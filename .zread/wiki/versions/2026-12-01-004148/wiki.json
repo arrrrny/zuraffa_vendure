@@ -1,0 +1,219 @@
+{
+  "id": "2026-12-01-004148",
+  "generated_at": "2026-11-30T21:41:48.458116Z",
+  "language": "en",
+  "pages": [
+    {
+      "slug": "1-overview-a-typed-graphql-commerce-seam-for-dart",
+      "title": "Overview: A Typed GraphQL Commerce Seam for Dart",
+      "file": "1-overview-a-typed-graphql-commerce-seam-for-dart.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "2-quick-start-install-initialize-and-make-your-first-call",
+      "title": "Quick Start: Install, Initialize, and Make Your First Call",
+      "file": "2-quick-start-install-initialize-and-make-your-first-call.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "3-opening-a-customer-session-native-firebase-custom-and-api-key-entry-points",
+      "title": "Opening a Customer Session: Native, Firebase, Custom, and API-Key Entry Points",
+      "file": "3-opening-a-customer-session-native-firebase-custom-and-api-key-entry-points.md",
+      "section": "Get Started",
+      "group": "Your First Commerce Flows",
+      "level": "Beginner"
+    },
+    {
+      "slug": "4-cart-to-checkout-active-order-items-addresses-shipping-payment",
+      "title": "Cart to Checkout: Active Order, Items, Addresses, Shipping, Payment",
+      "file": "4-cart-to-checkout-active-order-items-addresses-shipping-payment.md",
+      "section": "Get Started",
+      "group": "Your First Commerce Flows",
+      "level": "Beginner"
+    },
+    {
+      "slug": "5-browsing-the-catalog-products-collections-facets-and-search",
+      "title": "Browsing the Catalog: Products, Collections, Facets, and Search",
+      "file": "5-browsing-the-catalog-products-collections-facets-and-search.md",
+      "section": "Get Started",
+      "group": "Your First Commerce Flows",
+      "level": "Beginner"
+    },
+    {
+      "slug": "6-scripted-testing-with-the-in-memory-datasource",
+      "title": "Scripted Testing with the In-Memory Datasource",
+      "file": "6-scripted-testing-with-the-in-memory-datasource.md",
+      "section": "Get Started",
+      "group": "Developing Offline",
+      "level": "Beginner"
+    },
+    {
+      "slug": "7-local-toolchain-code-generation-analysis-and-test-commands",
+      "title": "Local Toolchain: Code Generation, Analysis, and Test Commands",
+      "file": "7-local-toolchain-code-generation-analysis-and-test-commands.md",
+      "section": "Get Started",
+      "group": "Developing Offline",
+      "level": "Beginner"
+    },
+    {
+      "slug": "8-fleet-release-model-mono-versioning-and-publishing",
+      "title": "Fleet Release Model: Mono Versioning and Publishing",
+      "file": "8-fleet-release-model-mono-versioning-and-publishing.md",
+      "section": "Get Started",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "9-contributing-in-the-fleet-agent-rules-pr-pool-and-dependency-hygiene",
+      "title": "Contributing in the Fleet: Agent Rules, PR Pool, and Dependency Hygiene",
+      "file": "9-contributing-in-the-fleet-agent-rules-pr-pool-and-dependency-hygiene.md",
+      "section": "Get Started",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "10-layered-structure-facade-use-cases-repositories-ports-adapters",
+      "title": "Layered Structure: Facade, Use Cases, Repositories, Ports, Adapters",
+      "file": "10-layered-structure-facade-use-cases-repositories-ports-adapters.md",
+      "section": "Deep Dive",
+      "group": "Architecture and Composition",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "11-the-facade-object-initializers-runtime-setters-and-teardown",
+      "title": "The Facade Object: Initializers, Runtime Setters, and Teardown",
+      "file": "11-the-facade-object-initializers-runtime-setters-and-teardown.md",
+      "section": "Deep Dive",
+      "group": "Architecture and Composition",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "12-the-outbound-port-one-contract-two-adapters",
+      "title": "The Outbound Port: One Contract, Two Adapters",
+      "file": "12-the-outbound-port-one-contract-two-adapters.md",
+      "section": "Deep Dive",
+      "group": "Architecture and Composition",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "13-service-location-and-instance-lifecycle",
+      "title": "Service Location and Instance Lifecycle",
+      "file": "13-service-location-and-instance-lifecycle.md",
+      "section": "Deep Dive",
+      "group": "Architecture and Composition",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "14-request-assembly-endpoint-routing-header-vocabulary-and-link-chain",
+      "title": "Request Assembly: Endpoint Routing, Header Vocabulary, and Link Chain",
+      "file": "14-request-assembly-endpoint-routing-header-vocabulary-and-link-chain.md",
+      "section": "Deep Dive",
+      "group": "Transport Mechanics",
+      "level": "Advanced"
+    },
+    {
+      "slug": "15-response-envelope-extraction-and-root-field-resolution",
+      "title": "Response Envelope Extraction and Root-Field Resolution",
+      "file": "15-response-envelope-extraction-and-root-field-resolution.md",
+      "section": "Deep Dive",
+      "group": "Transport Mechanics",
+      "level": "Advanced"
+    },
+    {
+      "slug": "16-unified-failure-surface-error-mapping-and-http-diagnostics",
+      "title": "Unified Failure Surface: Error Mapping and HTTP Diagnostics",
+      "file": "16-unified-failure-surface-error-mapping-and-http-diagnostics.md",
+      "section": "Deep Dive",
+      "group": "Transport Mechanics",
+      "level": "Advanced"
+    },
+    {
+      "slug": "17-timeouts-transient-retries-and-live-subscription-wiring",
+      "title": "Timeouts, Transient Retries, and Live Subscription Wiring",
+      "file": "17-timeouts-transient-retries-and-live-subscription-wiring.md",
+      "section": "Deep Dive",
+      "group": "Transport Mechanics",
+      "level": "Advanced"
+    },
+    {
+      "slug": "18-generated-entity-vocabulary-and-the-schema-manifest",
+      "title": "Generated Entity Vocabulary and the Schema Manifest",
+      "file": "18-generated-entity-vocabulary-and-the-schema-manifest.md",
+      "section": "Deep Dive",
+      "group": "Domain Model",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "19-sealed-result-unions-and-wire-discriminator-dispatch",
+      "title": "Sealed Result Unions and Wire Discriminator Dispatch",
+      "file": "19-sealed-result-unions-and-wire-discriminator-dispatch.md",
+      "section": "Deep Dive",
+      "group": "Domain Model",
+      "level": "Advanced"
+    },
+    {
+      "slug": "20-enum-wire-fidelity-and-value-normalization",
+      "title": "Enum Wire Fidelity and Value Normalization",
+      "file": "20-enum-wire-fidelity-and-value-normalization.md",
+      "section": "Deep Dive",
+      "group": "Domain Model",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "21-custom-fields-filter-sort-options-and-paginated-shapes",
+      "title": "Custom Fields, Filter/Sort Options, and Paginated Shapes",
+      "file": "21-custom-fields-filter-sort-options-and-paginated-shapes.md",
+      "section": "Deep Dive",
+      "group": "Domain Model",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "22-order-group-mutations-state-transitions-and-typed-results",
+      "title": "Order Group: Mutations, State Transitions, and Typed Results",
+      "file": "22-order-group-mutations-state-transitions-and-typed-results.md",
+      "section": "Deep Dive",
+      "group": "Operation Groups in Depth",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "23-auth-group-header-borne-tokens-refresh-and-credential-classification",
+      "title": "Auth Group: Header-Borne Tokens, Refresh, and Credential Classification",
+      "file": "23-auth-group-header-borne-tokens-refresh-and-credential-classification.md",
+      "section": "Deep Dive",
+      "group": "Operation Groups in Depth",
+      "level": "Advanced"
+    },
+    {
+      "slug": "24-catalog-customer-and-system-groups",
+      "title": "Catalog, Customer, and System Groups",
+      "file": "24-catalog-customer-and-system-groups.md",
+      "section": "Deep Dive",
+      "group": "Operation Groups in Depth",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "25-custom-group-raw-documents-pagination-and-header-extraction",
+      "title": "Custom Group: Raw Documents, Pagination, and Header Extraction",
+      "file": "25-custom-group-raw-documents-pagination-and-header-extraction.md",
+      "section": "Deep Dive",
+      "group": "Operation Groups in Depth",
+      "level": "Advanced"
+    },
+    {
+      "slug": "26-test-suite-map-what-each-suite-pins-down",
+      "title": "Test Suite Map: What Each Suite Pins Down",
+      "file": "26-test-suite-map-what-each-suite-pins-down.md",
+      "section": "Deep Dive",
+      "group": "Reference and Verification",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "27-specification-artifacts-contract-manifest-and-research-notes",
+      "title": "Specification Artifacts: Contract, Manifest, and Research Notes",
+      "file": "27-specification-artifacts-contract-manifest-and-research-notes.md",
+      "section": "Deep Dive",
+      "group": "Reference and Verification",
+      "level": "Beginner"
+    }
+  ]
+}
