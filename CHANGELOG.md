@@ -1,3 +1,20 @@
+## 8.0.0-dev.1 - 2026-12-08
+
+The v8 SDK surface (issue #19): typed intents/results, `fromWire` boundary
+validation with exact JSON pointers, cooperative cancellation and deadlines,
+a bounded retry policy on a deterministic clock, normalized listing/price
+projections that preserve seller identity, currency, timestamps and schema
+versions, a public versioned canonical scraper-config adapter, and a
+mock-first transport harness (malformed GraphQL, partial data, unknown
+typename, retry, cancellation). Additive: the 7.x facade, repositories and
+entities are unchanged and remain green (57 existing characterizations + 38
+new v8 contract tests).
+
+Not in this release, with reasons named in `MIGRATION-V8.md`: the zorphy 3
+entity regeneration and the `package:zuraffa` 8.0.0-dev.1 `ZfaContext` import
+(a 372-error measured migration of 179 declarations, codemod-marked), and the
+pub.dev publish itself (owned by the fleet publish lane).
+
 ## 7.6.1 - 2026-11-20
 
 7.6.1: pub.dev score improvements across the fleet — added a pana-recognized example/README.md to 12 packages (zuraffa_observability, session, storage, graphql, minio, tui, ffi, vendure, flutter, inappwebview, ocr, purchase); cleared all analyzer infos in zuraffa and zuraffa_flutter (deprecated flutter/material.dart -> material_ui, withOpacity -> withValues) for 50/50 static analysis.

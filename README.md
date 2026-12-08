@@ -29,7 +29,7 @@ mutation unions are hand-written sealed classes dispatched on the wire's
 
 ```yaml
 dependencies:
-  vendure: ^7.3.8
+  vendure: ^8.0.0-dev.1
 ```
 
 ## Usage
@@ -174,6 +174,75 @@ await for (final customer in vendure.customer.activeCustomerStream()) {
   // …
 }
 ```
+
+## v8 surface — typed intents, boundary validation, normalized commerce
+
+Issue #19's v8 layer is additive: the 7.x facade keeps working unchanged, and
+`package:vendure/v8.dart` (re-exported by `package:vendure/vendure.dart`)
+carries the typed data-source surface. Nothing in it needs
+`package:vendure/src/…`.
+
+```dart
+final source = VendureV8DataSource(
+  transport: VendurePortTransport(
+    port: GraphQLVendureDataSource(
+      VendureContext(endpoint: 'https://shop.example.com/shop-api'),
+    ),
+  ),
+);
+final outcome = await source.execute<Map<String, Object?>>(
+  intent: VendureQueryIntent(
+    operation: 'activeOrder',
+    document: 'query ActiveOrder { activeOrder { id currencyCode } }',
+  ),
+  context: VendureExecutionContext.root(),
+  sellerKey: const SellerKey(channelId: 'ch-eu', sellerId: 'sportzone'),
+  currency: 'EUR',
+  schemaVersion: canonicalSchemaVersion,
+  decode: (wire) => wire,
+);
+
+switch (outcome) {
+  case VendureOk(:final result):
+    print('${result.value} (${result.currency}, partial: ${result.isPartial})');
+  case VendureFailed(:final failure):
+    print('${failure.message} (retryable: ${failure.isRetryable})');
+}
+```
+
+What the surface guarantees:
+
+- **Typed intents and results.** `VendureQueryIntent` /
+  `VendureMutationIntent` / `VendureListIntent` /
+  `VendureSubscriptionIntent` in, `VendureOk`/`VendureFailed` out — the result
+  carries the seller, currency, schema version, fetch instant, attempt count
+  and any partial errors.
+- **`fromWire` boundary validation.** `NormalizedListing.fromWire`,
+  `ListingPage.fromWire` and `CanonicalScraperConfigBundle.fromWire` refuse at
+  the exact JSON pointer (`/items/1/price/currency`), report every violation in
+  one pass, and never throw a cast error.
+- **Cancellation and deadline.** `VendureExecutionContext` carries a
+  cooperative `VendureCancellationToken` and an advisory `VendureDeadline`; the
+  data source checks both before each attempt and races the in-flight request
+  against them.
+- **Retry with a budget.** `VendureRetryPolicy` repeats only transport
+  failures the transport itself calls retryable, sleeping on an injectable
+  `VendureClock` (deterministic in tests).
+- **Normalized commerce projections.** `NormalizedListing` / `NormalizedPrice`
+  keep seller identity, ISO-4217 currency, the UTC timestamp and the schema
+  version; money is minor units, so a fractional amount is refused rather than
+  rounded.
+- **Canonical scraper-config adapter.** `VendureScraperConfigAdapter` +
+  `VendureScraperConfigAdapterRegistry` consume a `CanonicalScraperConfigBundle`
+  (the `dart_web_scraper` DWS-V8-000 contract) by version; the SDK does not
+  re-implement `ConfigMapper`.
+- **Mock-first harness.** `MockGraphQLOperations` scripts frames
+  (data / failure / malformed / pending) and names scenarios
+  (`MockScenarioPolicy`), and `SellerScopedFixture` builds seller-scoped wires
+  that cannot cross sellers.
+
+Migration notes — including the zorphy-3 / `ZfaContext` adoption path — are in
+[`MIGRATION-V8.md`](MIGRATION-V8.md).
 
 ## Architecture
 
