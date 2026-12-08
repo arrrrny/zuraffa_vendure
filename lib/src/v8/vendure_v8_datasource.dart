@@ -84,7 +84,7 @@ final class VendureV8DataSource {
   const VendureV8DataSource({
     required this.transport,
     this.retry = const VendureRetryPolicy(),
-    this.clock = const VendureClock.fixed(),
+    this.clock = const VendureClock.system(),
   });
 
   /// The transport this data source drives.
@@ -93,7 +93,9 @@ final class VendureV8DataSource {
   /// The retry budget applied to retryable transport failures.
   final VendureRetryPolicy retry;
 
-  /// The time source (deterministic in tests).
+  /// The time source — the system clock by default; tests pass
+  /// `VendureClock.fixed()` to make `fetchedAt` and the retry backoff
+  /// deterministic.
   final VendureClock clock;
 
   /// Executes [intent] under [context].
@@ -222,12 +224,31 @@ final class VendureV8DataSource {
     required int attempts,
   }) {
     final data = response.data;
-    if (!response.isWellFormed || data == null) {
+    if (!response.isWellFormed) {
       return VendureFailed<T>(
         VendureMalformedGraphQLFailure(
-          detail: response.bodyExcerpt == null
-              ? 'the response carried no `data` object'
-              : 'the body is not a GraphQL envelope',
+          detail: 'the body is not a GraphQL envelope',
+          statusCode: response.statusCode,
+          contentType: response.contentType,
+          bodyExcerpt: response.bodyExcerpt,
+        ),
+      );
+    }
+    if (data == null) {
+      if (response.hasErrors) {
+        return VendureFailed<T>(
+          VendureTransportFailure(
+            message:
+                'GraphQL errors: '
+                '${response.errors.map((e) => e.message).join('; ')}',
+            statusCode: response.statusCode,
+            isRetryable: false,
+          ),
+        );
+      }
+      return VendureFailed<T>(
+        VendureMalformedGraphQLFailure(
+          detail: 'the response carried no `data` object',
           statusCode: response.statusCode,
           contentType: response.contentType,
           bodyExcerpt: response.bodyExcerpt,
@@ -253,6 +274,17 @@ final class VendureV8DataSource {
 
     final T value;
     if (decode == null) {
+      if (data is! T) {
+        return VendureFailed<T>(
+          VendureBoundaryFailure([
+            VendureWireViolation(
+              path: '',
+              expected: 'a payload readable as $T',
+              actual: '${data.runtimeType}',
+            ),
+          ]),
+        );
+      }
       value = data as T;
     } else {
       try {

@@ -74,6 +74,18 @@ final class CanonicalScraperConfigBundle {
     final urlPattern = reader.optionalString('urlPattern');
 
     final extensionsWire = wire['extensions'];
+    Map<String, Object?>? extensions;
+    if (extensionsWire != null) {
+      if (extensionsWire is Map) {
+        extensions = Map<String, Object?>.from(extensionsWire);
+      } else {
+        reader.refuse(
+          'extensions',
+          expected: 'an object',
+          actual: extensionsWire,
+        );
+      }
+    }
 
     final patterns = <String>[];
     if (pathPatterns != null) {
@@ -101,9 +113,7 @@ final class CanonicalScraperConfigBundle {
         currencyCode: currencyCode,
         updatedAt: updatedAt,
         urlPattern: urlPattern,
-        extensions: extensionsWire is Map
-            ? Map<String, Object?>.from(extensionsWire)
-            : null,
+        extensions: extensions,
       ),
     );
   }

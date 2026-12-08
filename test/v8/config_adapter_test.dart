@@ -103,6 +103,27 @@ void main() {
       final err = outcome as VendureWireErr<VendureChannelScope>;
       expect(err.violations.single.path, '/sellerKey/sellerId');
     });
+
+    test('C8: a non-object extensions field is refused at /extensions, never silently dropped', () {
+      final wire = bundle()..['extensions'] = 'not-a-map';
+
+      final err = CanonicalScraperConfigBundle.fromWire(
+        wire,
+      ) as VendureWireErr<CanonicalScraperConfigBundle>;
+      final extensions = err.violations.singleWhere(
+        (v) => v.path == '/extensions',
+      );
+      expect(extensions.expected, 'an object');
+      expect(extensions.actual, 'not-a-map');
+    });
+
+    test('C9: an object extensions field is still carried verbatim', () {
+      final wire = bundle()..['extensions'] = {'legacySelector': '.product'};
+
+      final decoded = CanonicalScraperConfigBundle.fromWire(wire).getOrThrow();
+
+      expect(decoded.extensions, {'legacySelector': '.product'});
+    });
   });
 
   group('v8 canonical bundle fixtures', () {

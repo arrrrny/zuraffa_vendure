@@ -50,16 +50,32 @@ final class VendureExecutionContext {
   /// Immutable key/value correlation carried across the causal chain.
   final Map<String, String> baggage;
 
-  /// A child scope: [timeout] installs a fresh deadline from now, and
+  /// A child scope: [timeout] asks for at most that much time from now, and
   /// [baggage] merges over the parent's (it never replaces it wholesale).
+  ///
+  /// The child deadline is the EARLIER of the parent's and the requested
+  /// timeout — a timeout can only tighten the parent's budget, never extend
+  /// it, so a child never outlives the scope that owns it.
   VendureExecutionContext childSpan({
     Duration? timeout,
     Map<String, String>? baggage,
   }) => VendureExecutionContext._(
     cancellation: cancellation,
-    deadline: timeout == null ? deadline : VendureDeadline.after(timeout),
+    deadline: _tighten(deadline, timeout),
     baggage: Map<String, String>.unmodifiable({...this.baggage, ...?baggage}),
   );
+
+  /// The child deadline: [parent]'s, unless [timeout] asks for a nearer one.
+  static VendureDeadline? _tighten(VendureDeadline? parent, Duration? timeout) {
+    if (timeout == null) {
+      return parent;
+    }
+    final requested = VendureDeadline.after(timeout);
+    if (parent == null) {
+      return requested;
+    }
+    return requested.expiresAt.isBefore(parent.expiresAt) ? requested : parent;
+  }
 
   @override
   String toString() =>
@@ -90,7 +106,7 @@ final class VendureCancellationToken {
   final Completer<void> _cancelled = Completer<void>();
 
   /// A future that never completes — the system token's `whenCancelled`.
-  final Completer<void> _never = Completer<void>();
+  static final Completer<void> _never = Completer<void>();
   String? _reason;
 
   /// Whether cancellation has been requested.

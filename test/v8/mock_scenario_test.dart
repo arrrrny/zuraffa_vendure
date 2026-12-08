@@ -69,6 +69,22 @@ void main() {
         isA<VendureMalformedGraphQLFailure>(),
       );
     });
+
+    test('M13: an errors-only envelope quotes the GraphQL errors instead of calling the body malformed', () async {
+      final transport = _ErrorsOnlyTransport(const [
+        VendureGraphQLError(message: 'Cannot query field "nope"'),
+        VendureGraphQLError(message: 'Field "price" is required'),
+      ]);
+
+      final outcome = await run(dataSource(transport));
+      final failed = outcome as VendureFailed<Map<String, Object?>>;
+      final failure = failed.failure as VendureTransportFailure;
+
+      expect(failure.message, contains('Cannot query field "nope"'));
+      expect(failure.message, contains('Field "price" is required'));
+      expect(failure.isRetryable, isFalse);
+      expect(transport.requests, hasLength(1));
+    });
   });
 
   group('v8 mock scenarios — partial data', () {
@@ -192,6 +208,94 @@ void main() {
     });
   });
 
+  group('v8 data-source defaults', () {
+    test('M12: a data source built without a clock reads real time and actually waits out the backoff', () async {
+      final transport = MockGraphQLOperations()
+        ..script('activeOrder', [
+          VendureMockFrame.failure('connection reset', retryable: true),
+          VendureMockFrame.data(const {
+            'activeOrder': {'id': 'o1'},
+          }),
+        ]);
+      final source = VendureV8DataSource(transport: transport);
+
+      final before = DateTime.now().toUtc();
+      final outcome = await run(source);
+      final after = DateTime.now().toUtc();
+
+      final ok = outcome as VendureOk<Map<String, Object?>>;
+      expect(
+        ok.result.fetchedAt.year,
+        greaterThan(2000),
+        reason: 'the default clock is the system clock, not the 1970 epoch',
+      );
+      expect(ok.result.fetchedAt.isBefore(before), isFalse);
+      expect(ok.result.fetchedAt.isAfter(after), isFalse);
+      expect(
+        after.difference(before),
+        greaterThanOrEqualTo(const Duration(milliseconds: 200)),
+        reason: 'the default 250 ms backoff is waited, not collapsed to zero',
+      );
+      expect(ok.result.attempts, 2);
+    });
+  });
+
+  group('v8 decode-less dispatch', () {
+    test('M14: a decode-less execute with a mismatched T answers a boundary failure, never a raw _TypeError', () async {
+      final transport = MockGraphQLOperations()
+        ..script('activeOrder', [
+          VendureMockFrame.data(const {
+            'activeOrder': {'id': 'o1'},
+          }),
+        ]);
+
+      final outcome = await dataSource(transport).execute<String>(
+        intent: intent(),
+        context: VendureExecutionContext.root(),
+        sellerKey: seller,
+        currency: 'EUR',
+        schemaVersion: canonicalSchemaVersion,
+      );
+
+      final failed = outcome as VendureFailed<String>;
+      final failure = failed.failure as VendureBoundaryFailure;
+      expect(failure.violations.single.path, '');
+      expect(failure.violations.single.expected, contains('String'));
+    });
+  });
+
+  group('v8 execution context — deadline hierarchy', () {
+    test(
+      'M15: a child span can only tighten the parent deadline, never extend it',
+      () {
+        final parent = VendureExecutionContext.root(
+          deadline: VendureDeadline.after(const Duration(seconds: 30)),
+        );
+
+        final wider = parent.childSpan(timeout: const Duration(days: 1));
+        expect(wider.deadline!.expiresAt, parent.deadline!.expiresAt);
+
+        final nearer = parent.childSpan(
+          timeout: const Duration(milliseconds: 1),
+        );
+        expect(
+          nearer.deadline!.expiresAt.isBefore(parent.deadline!.expiresAt),
+          isTrue,
+        );
+
+        expect(
+          parent.childSpan().deadline!.expiresAt,
+          parent.deadline!.expiresAt,
+        );
+
+        final bounded = VendureExecutionContext.root().childSpan(
+          timeout: const Duration(seconds: 5),
+        );
+        expect(bounded.deadline, isNotNull);
+      },
+    );
+  });
+
   group('v8 mock scenarios — cancellation and deadline', () {
     test('M9: a cancelled context never reaches the transport', () async {
       final transport = MockGraphQLOperations.scenario(
@@ -254,4 +358,27 @@ void main() {
       },
     );
   });
+}
+
+/// The ordinary Vendure rejection: an envelope carrying `errors` and no `data`
+/// key at all. The mock harness scripts frames WITH data, so this one shape is
+/// written out here rather than widening the public mock surface.
+final class _ErrorsOnlyTransport implements VendureTransport {
+  _ErrorsOnlyTransport(this.errors);
+
+  final List<VendureGraphQLError> errors;
+  final List<VendureIntentRecord> requests = [];
+
+  @override
+  Future<VendureRawResponse> send(VendureIntent intent) async {
+    requests.add(
+      VendureIntentRecord(
+        operation: intent.operation,
+        document: intent.document,
+        kind: intent.kind,
+        variables: intent.variables,
+      ),
+    );
+    return VendureRawResponse(errors: errors);
+  }
 }

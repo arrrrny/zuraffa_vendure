@@ -318,7 +318,11 @@ final class VendureWireReader {
     return raw;
   }
 
-  /// Merges [other]'s violations, re-rooted at this reader's pointer.
+  /// Merges [other]'s violations verbatim.
+  ///
+  /// [other] must have been opened with this reader's pointer as its base (as
+  /// [requireObject] does), so its paths are already absolute — nothing is
+  /// re-rooted here.
   void absorb(VendureWireReader other) => _violations.addAll(other.violations);
 
   /// Merges violations a nested decoder already rooted itself.
