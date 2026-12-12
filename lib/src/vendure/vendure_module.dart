@@ -86,6 +86,7 @@ const List<ZorphyEntityDescriptor> vendureEntityDescriptors =
       Product.descriptor,
       ProductOption.descriptor,
       ProductOptionGroup.descriptor,
+      ProductOptionGroupTranslation.descriptor,
       ProductOptionTranslation.descriptor,
       ProductTranslation.descriptor,
       ProductVariant.descriptor,

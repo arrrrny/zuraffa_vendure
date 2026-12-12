@@ -1,4 +1,6 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
+// Checked-in codec - hand-maintained: json_serializable is no longer wired
+// into this package (zorphy v3 owns the colocated .g.dart extension), so this
+// file cannot be regenerated; edit it together with the union class it serves.
 
 part of 'authentication_result.dart';
 

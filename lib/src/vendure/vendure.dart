@@ -675,14 +675,28 @@ class Vendure {
 /// from a global container.
 final class VendureDependencies {
   /// Builds the five repositories over [dataSource].
-  VendureDependencies({required this.dataSource})
-    : authRepository = DataAuthRepository(dataSource: dataSource),
-      orderRepository = DataOrderRepository(dataSource: dataSource),
-      catalogRepository = DataCatalogRepository(dataSource: dataSource),
-      customerRepository = DataCustomerRepository(dataSource: dataSource),
-      systemRepository = DataSystemRepository(dataSource: dataSource);
+  ///
+  /// [tokenLocalDataSource] is the session-token store the auth repository
+  /// persists into; when omitted it falls back to `TokenManager`'s default,
+  /// which is a DIFFERENT store from the one a datasource built with an
+  /// explicit token was given.
+  VendureDependencies({
+    required this.dataSource,
+    TokenLocalDataSource? tokenLocalDataSource,
+  }) : authRepository = DataAuthRepository(
+         dataSource: dataSource,
+         tokenLocalDataSource: tokenLocalDataSource,
+       ),
+       orderRepository = DataOrderRepository(dataSource: dataSource),
+       catalogRepository = DataCatalogRepository(dataSource: dataSource),
+       customerRepository = DataCustomerRepository(dataSource: dataSource),
+       systemRepository = DataSystemRepository(dataSource: dataSource);
 
   /// The live stack: the GraphQL datasource against a Vendure endpoint.
+  ///
+  /// Forwards the whole [VendureContext] vocabulary, so a consumer keeps the
+  /// guest session, App Check, the per-operation timeout, the custom-field
+  /// sanitizer and the default headers instead of silently losing them.
   factory VendureDependencies.graphql({
     required String endpoint,
     String? languageCode,
@@ -690,8 +704,15 @@ final class VendureDependencies {
     String? apiKey,
     String? apiKeyHeaderKey,
     String? token,
+    bool useVendureGuestSession = false,
+    Map<String, List<dynamic>>? customFieldsConfig,
+    Duration? timeout,
+    AppCheckConfig? appCheckConfig,
+    Map<String, String> defaultHeaders = const {},
+    TokenLocalDataSource? tokenLocalDataSource,
   }) {
     return VendureDependencies(
+      tokenLocalDataSource: tokenLocalDataSource,
       dataSource: GraphQLVendureDataSource(
         VendureContext(
           endpoint: endpoint,
@@ -700,6 +721,11 @@ final class VendureDependencies {
           apiKey: apiKey,
           apiKeyHeaderKey: apiKeyHeaderKey ?? 'vendure-api-key',
           token: token,
+          useVendureGuestSession: useVendureGuestSession,
+          customFieldsConfig: customFieldsConfig,
+          timeout: timeout,
+          appCheckConfig: appCheckConfig,
+          defaultHeaders: defaultHeaders,
         ),
       ),
     );
