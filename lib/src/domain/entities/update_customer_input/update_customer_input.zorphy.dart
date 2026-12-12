@@ -1,25 +1,27 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'update_customer_input.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class UpdateCustomerInput {
-  UpdateCustomerInput({
-    Map<String, dynamic>? this.customFields,
-    String? this.firstName,
-    String? this.lastName,
-    String? this.phoneNumber,
-    String? this.title,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory UpdateCustomerInput.fromJson(Map<String, dynamic> json) =>
-      _$UpdateCustomerInputFromJson(json);
+final class UpdateCustomerInput implements ZorphyValueBase {
+  UpdateCustomerInput.fromTrusted({
+    Map<String, dynamic>? customFields,
+    this.firstName,
+    this.lastName,
+    this.phoneNumber,
+    this.title,
+  }) : customFields = customFields == null
+           ? null
+           : Map<String, dynamic>.of(customFields);
 
   final Map<String, dynamic>? customFields;
 
@@ -31,362 +33,551 @@ class UpdateCustomerInput {
 
   final String? title;
 
-  UpdateCustomerInput copyWith({
-    Map<String, dynamic>? customFields,
-    String? firstName,
-    String? lastName,
-    String? phoneNumber,
-    String? title,
-  }) {
-    return UpdateCustomerInput(
-      customFields: customFields ?? this.customFields,
-      firstName: firstName ?? this.firstName,
-      lastName: lastName ?? this.lastName,
-      phoneNumber: phoneNumber ?? this.phoneNumber,
-      title: title ?? this.title,
-    );
-  }
+  static const UpdateCustomerInputLenses lenses = UpdateCustomerInputLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  UpdateCustomerInput copyWithField<T>(
-    Field<UpdateCustomerInput, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'customFields':
-        return copyWith(customFields: value as Map<String, dynamic>?);
-      case 'firstName':
-        return copyWith(firstName: value as String?);
-      case 'lastName':
-        return copyWith(lastName: value as String?);
-      case 'phoneNumber':
-        return copyWith(phoneNumber: value as String?);
-      case 'title':
-        return copyWith(title: value as String?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'UpdateCustomerInput has no settable field with this name',
-        );
-    }
-  }
+  static const String customFieldsPointer = '/customFields';
 
-  UpdateCustomerInput copyWithUpdateCustomerInput({
-    Map<String, dynamic>? customFields,
-    String? firstName,
-    String? lastName,
-    String? phoneNumber,
-    String? title,
-  }) {
-    return copyWith(
-      customFields: customFields,
-      firstName: firstName,
-      lastName: lastName,
-      phoneNumber: phoneNumber,
-      title: title,
-    );
-  }
+  static const String firstNamePointer = '/firstName';
 
-  UpdateCustomerInput patchWithUpdateCustomerInput([
-    UpdateCustomerInputPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? UpdateCustomerInputPatch();
-    final _patchMap = _patcher.patchMap;
-    return UpdateCustomerInput(
-      customFields: _patchMap.containsKey(UpdateCustomerInput$.customFields)
-          ? ((_patchMap[UpdateCustomerInput$.customFields] is Function)
-                    ? _patchMap[UpdateCustomerInput$.customFields](
-                        this.customFields,
-                      )
-                    : (_patchMap[UpdateCustomerInput$.customFields] is Patch)
-                    ? _patchMap[UpdateCustomerInput$.customFields].applyTo(
-                        this.customFields,
-                      )
-                    : _patchMap[UpdateCustomerInput$.customFields])
-                as Map<String, dynamic>?
-          : this.customFields,
-      firstName: _patchMap.containsKey(UpdateCustomerInput$.firstName)
-          ? ((_patchMap[UpdateCustomerInput$.firstName] is Function)
-                    ? _patchMap[UpdateCustomerInput$.firstName](this.firstName)
-                    : (_patchMap[UpdateCustomerInput$.firstName] is Patch)
-                    ? _patchMap[UpdateCustomerInput$.firstName].applyTo(
-                        this.firstName,
-                      )
-                    : _patchMap[UpdateCustomerInput$.firstName])
-                as String?
-          : this.firstName,
-      lastName: _patchMap.containsKey(UpdateCustomerInput$.lastName)
-          ? ((_patchMap[UpdateCustomerInput$.lastName] is Function)
-                    ? _patchMap[UpdateCustomerInput$.lastName](this.lastName)
-                    : (_patchMap[UpdateCustomerInput$.lastName] is Patch)
-                    ? _patchMap[UpdateCustomerInput$.lastName].applyTo(
-                        this.lastName,
-                      )
-                    : _patchMap[UpdateCustomerInput$.lastName])
-                as String?
-          : this.lastName,
-      phoneNumber: _patchMap.containsKey(UpdateCustomerInput$.phoneNumber)
-          ? ((_patchMap[UpdateCustomerInput$.phoneNumber] is Function)
-                    ? _patchMap[UpdateCustomerInput$.phoneNumber](
-                        this.phoneNumber,
-                      )
-                    : (_patchMap[UpdateCustomerInput$.phoneNumber] is Patch)
-                    ? _patchMap[UpdateCustomerInput$.phoneNumber].applyTo(
-                        this.phoneNumber,
-                      )
-                    : _patchMap[UpdateCustomerInput$.phoneNumber])
-                as String?
-          : this.phoneNumber,
-      title: _patchMap.containsKey(UpdateCustomerInput$.title)
-          ? ((_patchMap[UpdateCustomerInput$.title] is Function)
-                    ? _patchMap[UpdateCustomerInput$.title](this.title)
-                    : (_patchMap[UpdateCustomerInput$.title] is Patch)
-                    ? _patchMap[UpdateCustomerInput$.title].applyTo(this.title)
-                    : _patchMap[UpdateCustomerInput$.title])
-                as String?
-          : this.title,
-    );
-  }
+  static const String lastNamePointer = '/lastName';
+
+  static const String phoneNumberPointer = '/phoneNumber';
+
+  static const String titlePointer = '/title';
+
+  UpdateCustomerInputCopyWith get copyWith =>
+      _UpdateCustomerInputCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is UpdateCustomerInput &&
-        customFields == other.customFields &&
-        firstName == other.firstName &&
-        lastName == other.lastName &&
-        phoneNumber == other.phoneNumber &&
-        title == other.title;
+        ZorphyCollections.equals(this.customFields, other.customFields) &&
+        this.firstName == other.firstName &&
+        this.lastName == other.lastName &&
+        this.phoneNumber == other.phoneNumber &&
+        this.title == other.title;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.customFields,
-      this.firstName,
-      this.lastName,
-      this.phoneNumber,
-      this.title,
+  int get hashCode => Object.hashAll([
+    ZorphyCollections.hash(customFields),
+    firstName,
+    lastName,
+    phoneNumber,
+    title,
+  ]);
+
+  @override
+  String toString() =>
+      'UpdateCustomerInput(customFields: ${customFields}, firstName: ${firstName}, lastName: ${lastName}, phoneNumber: ${phoneNumber}, title: ${title})';
+
+  static ZorphyBoundaryResult<UpdateCustomerInput> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<UpdateCustomerInput>(
+        targetType: 'UpdateCustomerInput',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'customFields',
+          'firstName',
+          'lastName',
+          'phoneNumber',
+          'title',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_customFields = rawMap['customFields'];
+    Map<String, dynamic>? _customFields;
+    if (raw_customFields != null) {
+      final map_customFields = _boundaryObject(
+        raw_customFields,
+        customFieldsPointer,
+        violations,
+      );
+      if (map_customFields != null) {
+        final decoded_customFields = <String, dynamic>{};
+        for (final entry in map_customFields.entries) {
+          final path_customFields =
+              customFieldsPointer +
+              '/' +
+              ZorphyPatchWire.pointerToken(entry.key);
+          if (map_customFields[entry.key] == null) {
+            decoded_customFields[entry.key] = null;
+          } else {
+            final element_customFields = _boundaryAs<dynamic>(
+              map_customFields[entry.key],
+              path_customFields,
+              violations,
+            );
+            if (element_customFields != null) {
+              decoded_customFields[entry.key] = element_customFields;
+            }
+          }
+        }
+        _customFields = decoded_customFields;
+      }
+    }
+    final Object? raw_firstName = rawMap['firstName'];
+    String? _firstName;
+    if (raw_firstName != null) {
+      _firstName = _boundaryAs<String>(
+        raw_firstName,
+        firstNamePointer,
+        violations,
+      );
+    }
+    final Object? raw_lastName = rawMap['lastName'];
+    String? _lastName;
+    if (raw_lastName != null) {
+      _lastName = _boundaryAs<String>(
+        raw_lastName,
+        lastNamePointer,
+        violations,
+      );
+    }
+    final Object? raw_phoneNumber = rawMap['phoneNumber'];
+    String? _phoneNumber;
+    if (raw_phoneNumber != null) {
+      _phoneNumber = _boundaryAs<String>(
+        raw_phoneNumber,
+        phoneNumberPointer,
+        violations,
+      );
+    }
+    final Object? raw_title = rawMap['title'];
+    String? _title;
+    if (raw_title != null) {
+      _title = _boundaryAs<String>(raw_title, titlePointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<UpdateCustomerInput>(
+        targetType: 'UpdateCustomerInput',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<UpdateCustomerInput>(
+      UpdateCustomerInput.fromTrusted(
+        customFields: _customFields,
+        firstName: _firstName,
+        lastName: _lastName,
+        phoneNumber: _phoneNumber,
+        title: _title,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'UpdateCustomerInput(' +
-        'customFields: ${customFields}' +
-        ', ' +
-        'firstName: ${firstName}' +
-        ', ' +
-        'lastName: ${lastName}' +
-        ', ' +
-        'phoneNumber: ${phoneNumber}' +
-        ', ' +
-        'title: ${title})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$UpdateCustomerInputToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding UpdateCustomerInput',
+      );
     }
-    return json;
-  }
-}
-
-extension UpdateCustomerInputPropertyHelpers on UpdateCustomerInput {
-  Map<String, dynamic> get customFieldsRequired {
-    return this.customFields ??
-        (throw StateError('customFields is required but was null'));
-  }
-
-  bool get hasCustomFields {
-    return this.customFields?.isNotEmpty ?? false;
-  }
-
-  bool get noCustomFields {
-    return this.customFields?.isEmpty ?? true;
-  }
-
-  bool get hasFirstName {
-    return this.firstName?.isNotEmpty == true;
-  }
-
-  bool get noFirstName {
-    return this.firstName?.isEmpty ?? true;
+    final map = <String, Object?>{};
+    final _customFields = this.customFields;
+    if (_customFields != null) {
+      map['customFields'] = _customFields;
+    }
+    final _firstName = this.firstName;
+    if (_firstName != null) {
+      map['firstName'] = _firstName;
+    }
+    final _lastName = this.lastName;
+    if (_lastName != null) {
+      map['lastName'] = _lastName;
+    }
+    final _phoneNumber = this.phoneNumber;
+    if (_phoneNumber != null) {
+      map['phoneNumber'] = _phoneNumber;
+    }
+    final _title = this.title;
+    if (_title != null) {
+      map['title'] = _title;
+    }
+    return map;
   }
 
-  String get firstNameRequired {
-    return this.firstName ??
-        (throw StateError('firstName is required but was null'));
+  static ZorphyBoundaryResult<UpdateCustomerInput> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return UpdateCustomerInput.fromWire(json);
   }
 
-  bool get hasLastName {
-    return this.lastName?.isNotEmpty == true;
-  }
-
-  bool get noLastName {
-    return this.lastName?.isEmpty ?? true;
-  }
-
-  String get lastNameRequired {
-    return this.lastName ??
-        (throw StateError('lastName is required but was null'));
-  }
-
-  bool get hasPhoneNumber {
-    return this.phoneNumber?.isNotEmpty == true;
-  }
-
-  bool get noPhoneNumber {
-    return this.phoneNumber?.isEmpty ?? true;
-  }
-
-  String get phoneNumberRequired {
-    return this.phoneNumber ??
-        (throw StateError('phoneNumber is required but was null'));
-  }
-
-  bool get hasTitle {
-    return this.title?.isNotEmpty == true;
-  }
-
-  bool get noTitle {
-    return this.title?.isEmpty ?? true;
-  }
-
-  String get titleRequired {
-    return this.title ?? (throw StateError('title is required but was null'));
-  }
-}
-
-extension UpdateCustomerInputSerialization on UpdateCustomerInput {
   Map<String, dynamic> toJson() {
-    return _$UpdateCustomerInputToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [UpdateCustomerInput].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<UpdateCustomerInput, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      customFieldsPointer => ZorphyLens<UpdateCustomerInput, Object?>(
+        path: customFieldsPointer,
+        get: (root) => root.customFields,
+        set: (root, value) =>
+            root.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      firstNamePointer => ZorphyLens<UpdateCustomerInput, Object?>(
+        path: firstNamePointer,
+        get: (root) => root.firstName,
+        set: (root, value) => root.copyWith(firstName: value as String?),
+      ),
+      lastNamePointer => ZorphyLens<UpdateCustomerInput, Object?>(
+        path: lastNamePointer,
+        get: (root) => root.lastName,
+        set: (root, value) => root.copyWith(lastName: value as String?),
+      ),
+      phoneNumberPointer => ZorphyLens<UpdateCustomerInput, Object?>(
+        path: phoneNumberPointer,
+        get: (root) => root.phoneNumber,
+        set: (root, value) => root.copyWith(phoneNumber: value as String?),
+      ),
+      titlePointer => ZorphyLens<UpdateCustomerInput, Object?>(
+        path: titlePointer,
+        get: (root) => root.title,
+        set: (root, value) => root.copyWith(title: value as String?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum UpdateCustomerInput$ {
-  customFields,
-  firstName,
-  lastName,
-  phoneNumber,
-  title,
+abstract interface class UpdateCustomerInputCopyWith {
+  UpdateCustomerInput call({
+    Map<String, dynamic>? customFields,
+    String? firstName,
+    String? lastName,
+    String? phoneNumber,
+    String? title,
+  });
 }
 
-class UpdateCustomerInputPatch
-    extends PatchBase<UpdateCustomerInput, UpdateCustomerInput$> {
-  UpdateCustomerInput applyTo(UpdateCustomerInput entity) {
-    return entity.patchWithUpdateCustomerInput(this);
-  }
+final class _UpdateCustomerInputCopyWith
+    implements UpdateCustomerInputCopyWith {
+  const _UpdateCustomerInputCopyWith(this._value);
 
-  UpdateCustomerInputPatch withCustomFields(Map<String, dynamic>? value) {
-    patchMap[UpdateCustomerInput$.customFields] = value;
-    return this;
-  }
+  final UpdateCustomerInput _value;
 
-  UpdateCustomerInputPatch withFirstName(String? value) {
-    patchMap[UpdateCustomerInput$.firstName] = value;
-    return this;
-  }
-
-  UpdateCustomerInputPatch withLastName(String? value) {
-    patchMap[UpdateCustomerInput$.lastName] = value;
-    return this;
-  }
-
-  UpdateCustomerInputPatch withPhoneNumber(String? value) {
-    patchMap[UpdateCustomerInput$.phoneNumber] = value;
-    return this;
-  }
-
-  UpdateCustomerInputPatch withTitle(String? value) {
-    patchMap[UpdateCustomerInput$.title] = value;
-    return this;
+  @override
+  UpdateCustomerInput call({
+    Object? customFields = _sentinel,
+    Object? firstName = _sentinel,
+    Object? lastName = _sentinel,
+    Object? phoneNumber = _sentinel,
+    Object? title = _sentinel,
+  }) {
+    _value;
+    return UpdateCustomerInput.fromTrusted(
+      customFields: _zorphyCopyWithIdentical(customFields, _sentinel)
+          ? _value.customFields
+          : customFields as Map<String, dynamic>?,
+      firstName: _zorphyCopyWithIdentical(firstName, _sentinel)
+          ? _value.firstName
+          : firstName as String?,
+      lastName: _zorphyCopyWithIdentical(lastName, _sentinel)
+          ? _value.lastName
+          : lastName as String?,
+      phoneNumber: _zorphyCopyWithIdentical(phoneNumber, _sentinel)
+          ? _value.phoneNumber
+          : phoneNumber as String?,
+      title: _zorphyCopyWithIdentical(title, _sentinel)
+          ? _value.title
+          : title as String?,
+    );
   }
 }
 
-/// Field descriptors for [UpdateCustomerInput] query construction
+class UpdateCustomerInputMockData {
+  UpdateCustomerInputMockData._();
+
+  static UpdateCustomerInput single({int seed = 0, int depth = 0}) {
+    return UpdateCustomerInput.fromTrusted(
+      customFields: {},
+      firstName: 'firstname-${seed}',
+      lastName: 'lastname-${seed}',
+      phoneNumber: 'phonenumber-${seed}',
+      title: 'title-${seed}',
+    );
+  }
+
+  static UpdateCustomerInput? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<UpdateCustomerInput> list({int count = 10}) {
+    return List<UpdateCustomerInput>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [UpdateCustomerInput] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `UpdateCustomerInput.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class UpdateCustomerInputLenses {
+  const UpdateCustomerInputLenses();
+
+  ZorphyLens<UpdateCustomerInput, Map<String, dynamic>?> get customFields =>
+      const ZorphyLens<UpdateCustomerInput, Map<String, dynamic>?>(
+        path: UpdateCustomerInput.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
+
+  static Map<String, dynamic>? _getCustomFields(UpdateCustomerInput root) =>
+      root.customFields;
+
+  static UpdateCustomerInput _setCustomFields(
+    UpdateCustomerInput root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(customFields: value);
+
+  ZorphyLens<UpdateCustomerInput, String?> get firstName =>
+      const ZorphyLens<UpdateCustomerInput, String?>(
+        path: UpdateCustomerInput.firstNamePointer,
+        get: _getFirstName,
+        set: _setFirstName,
+      );
+
+  static String? _getFirstName(UpdateCustomerInput root) => root.firstName;
+
+  static UpdateCustomerInput _setFirstName(
+    UpdateCustomerInput root,
+    String? value,
+  ) => root.copyWith(firstName: value);
+
+  ZorphyLens<UpdateCustomerInput, String?> get lastName =>
+      const ZorphyLens<UpdateCustomerInput, String?>(
+        path: UpdateCustomerInput.lastNamePointer,
+        get: _getLastName,
+        set: _setLastName,
+      );
+
+  static String? _getLastName(UpdateCustomerInput root) => root.lastName;
+
+  static UpdateCustomerInput _setLastName(
+    UpdateCustomerInput root,
+    String? value,
+  ) => root.copyWith(lastName: value);
+
+  ZorphyLens<UpdateCustomerInput, String?> get phoneNumber =>
+      const ZorphyLens<UpdateCustomerInput, String?>(
+        path: UpdateCustomerInput.phoneNumberPointer,
+        get: _getPhoneNumber,
+        set: _setPhoneNumber,
+      );
+
+  static String? _getPhoneNumber(UpdateCustomerInput root) => root.phoneNumber;
+
+  static UpdateCustomerInput _setPhoneNumber(
+    UpdateCustomerInput root,
+    String? value,
+  ) => root.copyWith(phoneNumber: value);
+
+  ZorphyLens<UpdateCustomerInput, String?> get title =>
+      const ZorphyLens<UpdateCustomerInput, String?>(
+        path: UpdateCustomerInput.titlePointer,
+        get: _getTitle,
+        set: _setTitle,
+      );
+
+  static String? _getTitle(UpdateCustomerInput root) => root.title;
+
+  static UpdateCustomerInput _setTitle(
+    UpdateCustomerInput root,
+    String? value,
+  ) => root.copyWith(title: value);
+}
+
+/// Typed field descriptors over [UpdateCustomerInput] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `UpdateCustomerInputFields.all`.
 abstract final class UpdateCustomerInputFields {
-  static const customFields = Field<UpdateCustomerInput, Map<String, dynamic>?>(
-    'customFields',
-    _$customFields,
+  static const ZorphyField<UpdateCustomerInput, Map<String, dynamic>?>
+  customFields = ZorphyField<UpdateCustomerInput, Map<String, dynamic>?>(
+    name: 'customFields',
+    jsonKey: 'customFields',
+    pointer: UpdateCustomerInput.customFieldsPointer,
+    get: _getCustomFields,
+    set: _setCustomFields,
   );
 
-  static const firstName = Field<UpdateCustomerInput, String?>(
-    'firstName',
-    _$firstName,
-  );
+  static const ZorphyField<UpdateCustomerInput, String?> firstName =
+      ZorphyField<UpdateCustomerInput, String?>(
+        name: 'firstName',
+        jsonKey: 'firstName',
+        pointer: UpdateCustomerInput.firstNamePointer,
+        get: _getFirstName,
+        set: _setFirstName,
+      );
 
-  static const lastName = Field<UpdateCustomerInput, String?>(
-    'lastName',
-    _$lastName,
-  );
+  static const ZorphyField<UpdateCustomerInput, String?> lastName =
+      ZorphyField<UpdateCustomerInput, String?>(
+        name: 'lastName',
+        jsonKey: 'lastName',
+        pointer: UpdateCustomerInput.lastNamePointer,
+        get: _getLastName,
+        set: _setLastName,
+      );
 
-  static const phoneNumber = Field<UpdateCustomerInput, String?>(
-    'phoneNumber',
-    _$phoneNumber,
-  );
+  static const ZorphyField<UpdateCustomerInput, String?> phoneNumber =
+      ZorphyField<UpdateCustomerInput, String?>(
+        name: 'phoneNumber',
+        jsonKey: 'phoneNumber',
+        pointer: UpdateCustomerInput.phoneNumberPointer,
+        get: _getPhoneNumber,
+        set: _setPhoneNumber,
+      );
 
-  static const title = Field<UpdateCustomerInput, String?>('title', _$title);
+  static const ZorphyField<UpdateCustomerInput, String?> title =
+      ZorphyField<UpdateCustomerInput, String?>(
+        name: 'title',
+        jsonKey: 'title',
+        pointer: UpdateCustomerInput.titlePointer,
+        get: _getTitle,
+        set: _setTitle,
+      );
 
-  static Map<String, dynamic>? _$customFields(UpdateCustomerInput e) {
-    return e.customFields;
-  }
+  static final List<ZorphyField<UpdateCustomerInput, Object?>> all =
+      List.unmodifiable([
+        customFields.asObject,
+        firstName.asObject,
+        lastName.asObject,
+        phoneNumber.asObject,
+        title.asObject,
+      ]);
 
-  static String? _$firstName(UpdateCustomerInput e) {
-    return e.firstName;
-  }
+  static Map<String, dynamic>? _getCustomFields(UpdateCustomerInput root) =>
+      root.customFields;
 
-  static String? _$lastName(UpdateCustomerInput e) {
-    return e.lastName;
-  }
+  static UpdateCustomerInput _setCustomFields(
+    UpdateCustomerInput root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(customFields: value);
 
-  static String? _$phoneNumber(UpdateCustomerInput e) {
-    return e.phoneNumber;
-  }
+  static String? _getFirstName(UpdateCustomerInput root) => root.firstName;
 
-  static String? _$title(UpdateCustomerInput e) {
-    return e.title;
-  }
-}
+  static UpdateCustomerInput _setFirstName(
+    UpdateCustomerInput root,
+    String? value,
+  ) => root.copyWith(firstName: value);
 
-extension UpdateCustomerInputCompareE on UpdateCustomerInput {
-  Map<String, dynamic> compareToUpdateCustomerInput(UpdateCustomerInput other) {
-    final Map<String, dynamic> diff = {};
+  static String? _getLastName(UpdateCustomerInput root) => root.lastName;
 
-    if (customFields != other.customFields) {
-      diff['customFields'] = () => other.customFields;
-    }
+  static UpdateCustomerInput _setLastName(
+    UpdateCustomerInput root,
+    String? value,
+  ) => root.copyWith(lastName: value);
 
-    if (firstName != other.firstName) {
-      diff['firstName'] = () => other.firstName;
-    }
+  static String? _getPhoneNumber(UpdateCustomerInput root) => root.phoneNumber;
 
-    if (lastName != other.lastName) {
-      diff['lastName'] = () => other.lastName;
-    }
+  static UpdateCustomerInput _setPhoneNumber(
+    UpdateCustomerInput root,
+    String? value,
+  ) => root.copyWith(phoneNumber: value);
 
-    if (phoneNumber != other.phoneNumber) {
-      diff['phoneNumber'] = () => other.phoneNumber;
-    }
+  static String? _getTitle(UpdateCustomerInput root) => root.title;
 
-    if (title != other.title) {
-      diff['title'] = () => other.title;
-    }
-    return diff;
-  }
+  static UpdateCustomerInput _setTitle(
+    UpdateCustomerInput root,
+    String? value,
+  ) => root.copyWith(title: value);
 }

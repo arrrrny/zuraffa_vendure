@@ -1,27 +1,18 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'shipping_line.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class ShippingLine {
-  ShippingLine({
-    required double this.discountedPrice,
-    required double this.discountedPriceWithTax,
-    required List<Discount> this.discounts,
-    required String this.id,
-    required double this.price,
-    required double this.priceWithTax,
-    required ShippingMethod this.shippingMethod,
-  });
-
-  factory ShippingLine.fromJson(Map<String, dynamic> json) =>
-      _$ShippingLineFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class ShippingLine implements ZorphyEntityBase<String> {
+  ShippingLine.fromTrusted({
+    required this.discountedPrice,
+    required this.discountedPriceWithTax,
+    required List<Discount> discounts,
+    required this.id,
+    required this.price,
+    required this.priceWithTax,
+    required this.shippingMethod,
+  }) : discounts = List<Discount>.of(discounts);
 
   final double discountedPrice;
 
@@ -37,413 +28,1406 @@ class ShippingLine {
 
   final ShippingMethod shippingMethod;
 
-  ShippingLine copyWith({
-    double? discountedPrice,
-    double? discountedPriceWithTax,
-    List<Discount>? discounts,
-    String? id,
-    double? price,
-    double? priceWithTax,
-    ShippingMethod? shippingMethod,
-  }) {
-    return ShippingLine(
-      discountedPrice: discountedPrice ?? this.discountedPrice,
-      discountedPriceWithTax:
-          discountedPriceWithTax ?? this.discountedPriceWithTax,
-      discounts: discounts ?? this.discounts,
-      id: id ?? this.id,
-      price: price ?? this.price,
-      priceWithTax: priceWithTax ?? this.priceWithTax,
-      shippingMethod: shippingMethod ?? this.shippingMethod,
-    );
-  }
+  static const ShippingLineLenses lenses = ShippingLineLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  ShippingLine copyWithField<T>(Field<ShippingLine, T> field, T value) {
-    switch (field.name) {
-      case 'discountedPrice':
-        return copyWith(discountedPrice: value as double);
-      case 'discountedPriceWithTax':
-        return copyWith(discountedPriceWithTax: value as double);
-      case 'discounts':
-        return copyWith(discounts: value as List<Discount>);
-      case 'id':
-        return copyWith(id: value as String);
-      case 'price':
-        return copyWith(price: value as double);
-      case 'priceWithTax':
-        return copyWith(priceWithTax: value as double);
-      case 'shippingMethod':
-        return copyWith(shippingMethod: value as ShippingMethod);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'ShippingLine has no settable field with this name',
-        );
-    }
-  }
+  static const ZorphySingleKeyDescriptor<ShippingLine> descriptor =
+      _ShippingLineDescriptor._();
 
-  ShippingLine copyWithShippingLine({
-    double? discountedPrice,
-    double? discountedPriceWithTax,
-    List<Discount>? discounts,
-    String? id,
-    double? price,
-    double? priceWithTax,
-    ShippingMethod? shippingMethod,
-  }) {
-    return copyWith(
-      discountedPrice: discountedPrice,
-      discountedPriceWithTax: discountedPriceWithTax,
-      discounts: discounts,
-      id: id,
-      price: price,
-      priceWithTax: priceWithTax,
-      shippingMethod: shippingMethod,
-    );
-  }
+  static const String discountedPricePointer = '/discountedPrice';
 
-  ShippingLine patchWithShippingLine([ShippingLinePatch? patchInput]) {
-    final _patcher = patchInput ?? ShippingLinePatch();
-    final _patchMap = _patcher.patchMap;
-    return ShippingLine(
-      discountedPrice: _patchMap.containsKey(ShippingLine$.discountedPrice)
-          ? ((_patchMap[ShippingLine$.discountedPrice] is Function)
-                    ? _patchMap[ShippingLine$.discountedPrice](
-                        this.discountedPrice,
-                      )
-                    : (_patchMap[ShippingLine$.discountedPrice] is Patch)
-                    ? _patchMap[ShippingLine$.discountedPrice].applyTo(
-                        this.discountedPrice,
-                      )
-                    : _patchMap[ShippingLine$.discountedPrice])
-                as double
-          : this.discountedPrice,
-      discountedPriceWithTax:
-          _patchMap.containsKey(ShippingLine$.discountedPriceWithTax)
-          ? ((_patchMap[ShippingLine$.discountedPriceWithTax] is Function)
-                    ? _patchMap[ShippingLine$.discountedPriceWithTax](
-                        this.discountedPriceWithTax,
-                      )
-                    : (_patchMap[ShippingLine$.discountedPriceWithTax] is Patch)
-                    ? _patchMap[ShippingLine$.discountedPriceWithTax].applyTo(
-                        this.discountedPriceWithTax,
-                      )
-                    : _patchMap[ShippingLine$.discountedPriceWithTax])
-                as double
-          : this.discountedPriceWithTax,
-      discounts: _patchMap.containsKey(ShippingLine$.discounts)
-          ? ((_patchMap[ShippingLine$.discounts] is Function)
-                    ? _patchMap[ShippingLine$.discounts](this.discounts)
-                    : (_patchMap[ShippingLine$.discounts] is Patch)
-                    ? _patchMap[ShippingLine$.discounts].applyTo(this.discounts)
-                    : _patchMap[ShippingLine$.discounts])
-                as List<Discount>
-          : this.discounts,
-      id: _patchMap.containsKey(ShippingLine$.id)
-          ? ((_patchMap[ShippingLine$.id] is Function)
-                    ? _patchMap[ShippingLine$.id](this.id)
-                    : (_patchMap[ShippingLine$.id] is Patch)
-                    ? _patchMap[ShippingLine$.id].applyTo(this.id)
-                    : _patchMap[ShippingLine$.id])
-                as String
-          : this.id,
-      price: _patchMap.containsKey(ShippingLine$.price)
-          ? ((_patchMap[ShippingLine$.price] is Function)
-                    ? _patchMap[ShippingLine$.price](this.price)
-                    : (_patchMap[ShippingLine$.price] is Patch)
-                    ? _patchMap[ShippingLine$.price].applyTo(this.price)
-                    : _patchMap[ShippingLine$.price])
-                as double
-          : this.price,
-      priceWithTax: _patchMap.containsKey(ShippingLine$.priceWithTax)
-          ? ((_patchMap[ShippingLine$.priceWithTax] is Function)
-                    ? _patchMap[ShippingLine$.priceWithTax](this.priceWithTax)
-                    : (_patchMap[ShippingLine$.priceWithTax] is Patch)
-                    ? _patchMap[ShippingLine$.priceWithTax].applyTo(
-                        this.priceWithTax,
-                      )
-                    : _patchMap[ShippingLine$.priceWithTax])
-                as double
-          : this.priceWithTax,
-      shippingMethod: _patchMap.containsKey(ShippingLine$.shippingMethod)
-          ? ((_patchMap[ShippingLine$.shippingMethod] is Function)
-                    ? _patchMap[ShippingLine$.shippingMethod](
-                        this.shippingMethod,
-                      )
-                    : (_patchMap[ShippingLine$.shippingMethod] is Patch)
-                    ? _patchMap[ShippingLine$.shippingMethod].applyTo(
-                        this.shippingMethod,
-                      )
-                    : _patchMap[ShippingLine$.shippingMethod])
-                as ShippingMethod
-          : this.shippingMethod,
-    );
-  }
+  static const String discountedPriceWithTaxPointer = '/discountedPriceWithTax';
+
+  static const String discountsPointer = '/discounts';
+
+  static const String idPointer = '/id';
+
+  static const String pricePointer = '/price';
+
+  static const String priceWithTaxPointer = '/priceWithTax';
+
+  static const String shippingMethodPointer = '/shippingMethod';
+
+  ShippingLineCopyWith get copyWith => _ShippingLineCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ShippingLine &&
-        discountedPrice == other.discountedPrice &&
-        discountedPriceWithTax == other.discountedPriceWithTax &&
-        discounts == other.discounts &&
-        id == other.id &&
-        price == other.price &&
-        priceWithTax == other.priceWithTax &&
-        shippingMethod == other.shippingMethod;
+        this.discountedPrice == other.discountedPrice &&
+        this.discountedPriceWithTax == other.discountedPriceWithTax &&
+        ZorphyCollections.equals(this.discounts, other.discounts) &&
+        this.id == other.id &&
+        this.price == other.price &&
+        this.priceWithTax == other.priceWithTax &&
+        this.shippingMethod == other.shippingMethod;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.discountedPrice,
-      this.discountedPriceWithTax,
-      this.discounts,
-      this.id,
-      this.price,
-      this.priceWithTax,
-      this.shippingMethod,
+  int get hashCode => Object.hashAll([
+    discountedPrice,
+    discountedPriceWithTax,
+    ZorphyCollections.hash(discounts),
+    id,
+    price,
+    priceWithTax,
+    shippingMethod,
+  ]);
+
+  @override
+  String toString() =>
+      'ShippingLine(discountedPrice: ${discountedPrice}, discountedPriceWithTax: ${discountedPriceWithTax}, discounts: ${discounts}, id: ${id}, price: ${price}, priceWithTax: ${priceWithTax}, shippingMethod: ${shippingMethod})';
+
+  String get principalKey => id;
+
+  static ZorphyBoundaryResult<ShippingLine> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<ShippingLine>(
+        targetType: 'ShippingLine',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'discountedPrice',
+          'discountedPriceWithTax',
+          'discounts',
+          'id',
+          'price',
+          'priceWithTax',
+          'shippingMethod',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_discountedPrice = rawMap['discountedPrice'];
+    final double? _discountedPrice = _boundaryDouble(
+      raw_discountedPrice,
+      discountedPricePointer,
+      violations,
+    );
+    final Object? raw_discountedPriceWithTax = rawMap['discountedPriceWithTax'];
+    final double? _discountedPriceWithTax = _boundaryDouble(
+      raw_discountedPriceWithTax,
+      discountedPriceWithTaxPointer,
+      violations,
+    );
+    final Object? raw_discounts = rawMap['discounts'];
+    List<Discount>? _discounts;
+    final list_discounts = _boundaryList(
+      raw_discounts,
+      discountsPointer,
+      violations,
+    );
+    if (list_discounts != null) {
+      final decoded_discounts = <Discount>[];
+      for (var i = 0; i < list_discounts.length; i++) {
+        final path_discounts = discountsPointer + '[$i]';
+        final element_discounts = _boundaryObject(
+          list_discounts[i],
+          path_discounts,
+          violations,
+        );
+        if (element_discounts != null) {
+          Discount.fromWire(
+            element_discounts,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_discounts.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_discounts),
+            ),
+          );
+        }
+      }
+      _discounts = decoded_discounts;
+    }
+    final Object? raw_id = rawMap['id'];
+    final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
+    final Object? raw_price = rawMap['price'];
+    final double? _price = _boundaryDouble(raw_price, pricePointer, violations);
+    final Object? raw_priceWithTax = rawMap['priceWithTax'];
+    final double? _priceWithTax = _boundaryDouble(
+      raw_priceWithTax,
+      priceWithTaxPointer,
+      violations,
+    );
+    final Object? raw_shippingMethod = rawMap['shippingMethod'];
+    ShippingMethod? _shippingMethod;
+    final map_shippingMethod = _boundaryObject(
+      raw_shippingMethod,
+      shippingMethodPointer,
+      violations,
+    );
+    if (map_shippingMethod != null) {
+      ShippingMethod.fromWire(
+        map_shippingMethod,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _shippingMethod = value;
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, shippingMethodPointer),
+        ),
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ShippingLine>(
+        targetType: 'ShippingLine',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ShippingLine>(
+      ShippingLine.fromTrusted(
+        discountedPrice: _discountedPrice!,
+        discountedPriceWithTax: _discountedPriceWithTax!,
+        discounts: _discounts!,
+        id: _id!,
+        price: _price!,
+        priceWithTax: _priceWithTax!,
+        shippingMethod: _shippingMethod!,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding ShippingLine',
+      );
+    }
+    final map = <String, Object?>{};
+    map['discountedPrice'] = this.discountedPrice;
+    map['discountedPriceWithTax'] = this.discountedPriceWithTax;
+    map['discounts'] = this.discounts
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['id'] = this.id;
+    map['price'] = this.price;
+    map['priceWithTax'] = this.priceWithTax;
+    map['shippingMethod'] = this.shippingMethod.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
+    return map;
+  }
+
+  static ZorphyBoundaryResult<ShippingLine> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return ShippingLine.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [ShippingLine].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<ShippingLine, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/shippingMethod/')) {
+        final nested = ShippingMethod.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ShippingLine, ShippingMethod>(
+          path: shippingMethodPointer,
+          get: (root) => root.shippingMethod,
+          set: (root, value) =>
+              root.copyWith(shippingMethod: value as ShippingMethod),
+        ).then(nested);
+      }
+    }
+    return switch (pointer) {
+      discountedPricePointer => ZorphyLens<ShippingLine, Object?>(
+        path: discountedPricePointer,
+        get: (root) => root.discountedPrice,
+        set: (root, value) => root.copyWith(discountedPrice: value as double),
+      ),
+      discountedPriceWithTaxPointer => ZorphyLens<ShippingLine, Object?>(
+        path: discountedPriceWithTaxPointer,
+        get: (root) => root.discountedPriceWithTax,
+        set: (root, value) =>
+            root.copyWith(discountedPriceWithTax: value as double),
+      ),
+      discountsPointer => ZorphyLens<ShippingLine, Object?>(
+        path: discountsPointer,
+        get: (root) => root.discounts,
+        set: (root, value) => root.copyWith(discounts: value as List<Discount>),
+      ),
+      idPointer => ZorphyLens<ShippingLine, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String),
+      ),
+      pricePointer => ZorphyLens<ShippingLine, Object?>(
+        path: pricePointer,
+        get: (root) => root.price,
+        set: (root, value) => root.copyWith(price: value as double),
+      ),
+      priceWithTaxPointer => ZorphyLens<ShippingLine, Object?>(
+        path: priceWithTaxPointer,
+        get: (root) => root.priceWithTax,
+        set: (root, value) => root.copyWith(priceWithTax: value as double),
+      ),
+      shippingMethodPointer => ZorphyLens<ShippingLine, Object?>(
+        path: shippingMethodPointer,
+        get: (root) => root.shippingMethod,
+        set: (root, value) =>
+            root.copyWith(shippingMethod: value as ShippingMethod),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class ShippingLineCopyWith {
+  ShippingLine call({
+    double? discountedPrice,
+    double? discountedPriceWithTax,
+    List<Discount>? discounts,
+    String? id,
+    double? price,
+    double? priceWithTax,
+    ShippingMethod? shippingMethod,
+  });
+}
+
+final class _ShippingLineCopyWith implements ShippingLineCopyWith {
+  const _ShippingLineCopyWith(this._value);
+
+  final ShippingLine _value;
+
+  @override
+  ShippingLine call({
+    Object? discountedPrice,
+    Object? discountedPriceWithTax,
+    Object? discounts,
+    Object? id,
+    Object? price,
+    Object? priceWithTax,
+    Object? shippingMethod,
+  }) {
+    _value;
+    return ShippingLine.fromTrusted(
+      discountedPrice: discountedPrice == null
+          ? _value.discountedPrice
+          : discountedPrice as double,
+      discountedPriceWithTax: discountedPriceWithTax == null
+          ? _value.discountedPriceWithTax
+          : discountedPriceWithTax as double,
+      discounts: discounts == null
+          ? _value.discounts
+          : discounts as List<Discount>,
+      id: id == null ? _value.id : id as String,
+      price: price == null ? _value.price : price as double,
+      priceWithTax: priceWithTax == null
+          ? _value.priceWithTax
+          : priceWithTax as double,
+      shippingMethod: shippingMethod == null
+          ? _value.shippingMethod
+          : shippingMethod as ShippingMethod,
+    );
+  }
+}
+
+final class ShippingLinePatch implements ZorphyPatch<ShippingLine> {
+  ShippingLinePatch({
+    PatchValue<double> discountedPrice = const PatchValue.unchanged(),
+    PatchValue<double> discountedPriceWithTax = const PatchValue.unchanged(),
+    PatchValue<List<Discount>> discounts = const PatchValue.unchanged(),
+    PatchValue<String> id = const PatchValue.unchanged(),
+    PatchValue<double> price = const PatchValue.unchanged(),
+    PatchValue<double> priceWithTax = const PatchValue.unchanged(),
+    PatchValue<ShippingMethod> shippingMethod = const PatchValue.unchanged(),
+  }) : discountedPrice = discountedPrice,
+       discountedPriceWithTax = discountedPriceWithTax,
+       discounts = discounts,
+       id = id,
+       price = price,
+       priceWithTax = priceWithTax,
+       shippingMethod = shippingMethod;
+
+  final PatchValue<double> discountedPrice;
+
+  final PatchValue<double> discountedPriceWithTax;
+
+  final PatchValue<List<Discount>> discounts;
+
+  final PatchValue<String> id;
+
+  final PatchValue<double> price;
+
+  final PatchValue<double> priceWithTax;
+
+  final PatchValue<ShippingMethod> shippingMethod;
+
+  ShippingLinePatch withDiscountedPrice(double value) {
+    return ShippingLinePatch(
+      discountedPrice: PatchValue.set(value),
+      discountedPriceWithTax: this.discountedPriceWithTax,
+      discounts: this.discounts,
+      id: this.id,
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      shippingMethod: this.shippingMethod,
+    );
+  }
+
+  ShippingLinePatch withDiscountedPriceWithTax(double value) {
+    return ShippingLinePatch(
+      discountedPrice: this.discountedPrice,
+      discountedPriceWithTax: PatchValue.set(value),
+      discounts: this.discounts,
+      id: this.id,
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      shippingMethod: this.shippingMethod,
+    );
+  }
+
+  ShippingLinePatch withDiscounts(List<Discount> value) {
+    return ShippingLinePatch(
+      discountedPrice: this.discountedPrice,
+      discountedPriceWithTax: this.discountedPriceWithTax,
+      discounts: PatchValue.set(value),
+      id: this.id,
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      shippingMethod: this.shippingMethod,
+    );
+  }
+
+  ShippingLinePatch withId(String value) {
+    return ShippingLinePatch(
+      discountedPrice: this.discountedPrice,
+      discountedPriceWithTax: this.discountedPriceWithTax,
+      discounts: this.discounts,
+      id: PatchValue.set(value),
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      shippingMethod: this.shippingMethod,
+    );
+  }
+
+  ShippingLinePatch withPrice(double value) {
+    return ShippingLinePatch(
+      discountedPrice: this.discountedPrice,
+      discountedPriceWithTax: this.discountedPriceWithTax,
+      discounts: this.discounts,
+      id: this.id,
+      price: PatchValue.set(value),
+      priceWithTax: this.priceWithTax,
+      shippingMethod: this.shippingMethod,
+    );
+  }
+
+  ShippingLinePatch withPriceWithTax(double value) {
+    return ShippingLinePatch(
+      discountedPrice: this.discountedPrice,
+      discountedPriceWithTax: this.discountedPriceWithTax,
+      discounts: this.discounts,
+      id: this.id,
+      price: this.price,
+      priceWithTax: PatchValue.set(value),
+      shippingMethod: this.shippingMethod,
+    );
+  }
+
+  ShippingLinePatch withShippingMethod(ShippingMethod value) {
+    return ShippingLinePatch(
+      discountedPrice: this.discountedPrice,
+      discountedPriceWithTax: this.discountedPriceWithTax,
+      discounts: this.discounts,
+      id: this.id,
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      shippingMethod: PatchValue.set(value),
     );
   }
 
   @override
-  String toString() {
-    return 'ShippingLine(' +
-        'discountedPrice: ${discountedPrice}' +
-        ', ' +
-        'discountedPriceWithTax: ${discountedPriceWithTax}' +
-        ', ' +
-        'discounts: ${discounts}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'price: ${price}' +
-        ', ' +
-        'priceWithTax: ${priceWithTax}' +
-        ', ' +
-        'shippingMethod: ${shippingMethod})';
+  bool get isEmpty {
+    return discountedPrice.isUnchanged &&
+        discountedPriceWithTax.isUnchanged &&
+        discounts.isUnchanged &&
+        id.isUnchanged &&
+        price.isUnchanged &&
+        priceWithTax.isUnchanged &&
+        shippingMethod.isUnchanged;
   }
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$ShippingLineToJson(this);
-    _sanitizeJson(data);
-    return data;
+  @override
+  bool get isNotEmpty {
+    return !isEmpty;
   }
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  @override
+  Set<String> get changedPaths {
+    final paths = <String>{};
+    for (final pointer in this.discountedPrice.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ShippingLine.discountedPricePointer
+            : '${ShippingLine.discountedPricePointer}$pointer',
+      );
     }
-    return json;
-  }
-}
-
-extension ShippingLinePropertyHelpers on ShippingLine {
-  bool get hasDiscounts {
-    return this.discounts.isNotEmpty;
-  }
-
-  bool get noDiscounts {
-    return this.discounts.isEmpty;
-  }
-
-  bool get hasId {
-    return this.id.isNotEmpty;
-  }
-
-  bool get noId {
-    return this.id.isEmpty;
-  }
-}
-
-extension ShippingLineSerialization on ShippingLine {
-  Map<String, dynamic> toJson() {
-    return _$ShippingLineToJson(this);
-  }
-}
-
-enum ShippingLine$ {
-  discountedPrice,
-  discountedPriceWithTax,
-  discounts,
-  id,
-  price,
-  priceWithTax,
-  shippingMethod,
-}
-
-class ShippingLinePatch extends PatchBase<ShippingLine, ShippingLine$> {
-  ShippingLine applyTo(ShippingLine entity) {
-    return entity.patchWithShippingLine(this);
-  }
-
-  ShippingLinePatch withDiscountedPrice(double? value) {
-    patchMap[ShippingLine$.discountedPrice] = value;
-    return this;
+    for (final pointer in this.discountedPriceWithTax.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ShippingLine.discountedPriceWithTaxPointer
+            : '${ShippingLine.discountedPriceWithTaxPointer}$pointer',
+      );
+    }
+    for (final pointer in this.discounts.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ShippingLine.discountsPointer
+            : '${ShippingLine.discountsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.id.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ShippingLine.idPointer
+            : '${ShippingLine.idPointer}$pointer',
+      );
+    }
+    for (final pointer in this.price.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ShippingLine.pricePointer
+            : '${ShippingLine.pricePointer}$pointer',
+      );
+    }
+    for (final pointer in this.priceWithTax.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ShippingLine.priceWithTaxPointer
+            : '${ShippingLine.priceWithTaxPointer}$pointer',
+      );
+    }
+    for (final pointer in this.shippingMethod.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ShippingLine.shippingMethodPointer
+            : '${ShippingLine.shippingMethodPointer}$pointer',
+      );
+    }
+    return paths;
   }
 
-  ShippingLinePatch withDiscountedPriceWithTax(double? value) {
-    patchMap[ShippingLine$.discountedPriceWithTax] = value;
-    return this;
+  @override
+  ShippingLine apply(covariant ShippingLine target) {
+    if (isEmpty) return target;
+    return target.copyWith(
+      discountedPrice: this.discountedPrice.isUnchanged
+          ? target.discountedPrice
+          : this.discountedPrice.valueOrNull,
+      discountedPriceWithTax: this.discountedPriceWithTax.isUnchanged
+          ? target.discountedPriceWithTax
+          : this.discountedPriceWithTax.valueOrNull,
+      discounts: this.discounts.isUnchanged
+          ? target.discounts
+          : this.discounts.valueOrNull,
+      id: this.id.isUnchanged ? target.id : this.id.valueOrNull,
+      price: this.price.isUnchanged ? target.price : this.price.valueOrNull,
+      priceWithTax: this.priceWithTax.isUnchanged
+          ? target.priceWithTax
+          : this.priceWithTax.valueOrNull,
+      shippingMethod: this.shippingMethod.isUnchanged
+          ? target.shippingMethod
+          : this.shippingMethod.valueOrNull,
+    );
   }
 
-  ShippingLinePatch withDiscounts(List<Discount>? value) {
-    patchMap[ShippingLine$.discounts] = value;
-    return this;
+  @override
+  ShippingLinePatch compose(ZorphyPatch<ShippingLine> next) {
+    if (next.isEmpty) return this;
+    if (next is! ShippingLinePatch) {
+      throw ArgumentError.value(
+        next,
+        'next',
+        'ShippingLinePatch cannot compose ${next.runtimeType}',
+      );
+    }
+    if (isEmpty) return next;
+    return ShippingLinePatch(
+      discountedPrice: next.discountedPrice.isUnchanged
+          ? this.discountedPrice
+          : next.discountedPrice,
+      discountedPriceWithTax: next.discountedPriceWithTax.isUnchanged
+          ? this.discountedPriceWithTax
+          : next.discountedPriceWithTax,
+      discounts: next.discounts.isUnchanged ? this.discounts : next.discounts,
+      id: next.id.isUnchanged ? this.id : next.id,
+      price: next.price.isUnchanged ? this.price : next.price,
+      priceWithTax: next.priceWithTax.isUnchanged
+          ? this.priceWithTax
+          : next.priceWithTax,
+      shippingMethod: next.shippingMethod.isUnchanged
+          ? this.shippingMethod
+          : next.shippingMethod,
+    );
   }
 
-  ShippingLinePatch updateDiscountsAt(
-    int index,
-    DiscountPatch Function(DiscountPatch) patch,
-  ) {
-    patchMap[ShippingLine$.discounts] = (List<dynamic> list) {
-      var updatedList = List<Discount>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(DiscountPatch())
-            .applyTo(updatedList[index] as Discount);
-      }
-      return updatedList;
+  @override
+  ShippingLinePatch invert(ShippingLine before) {
+    return ShippingLinePatch(
+      discountedPrice: this.discountedPrice.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.discountedPrice),
+      discountedPriceWithTax: this.discountedPriceWithTax.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.discountedPriceWithTax),
+      discounts: this.discounts.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.discounts),
+      id: this.id.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.id),
+      price: this.price.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.price),
+      priceWithTax: this.priceWithTax.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.priceWithTax),
+      shippingMethod: this.shippingMethod.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.shippingMethod),
+    );
+  }
+
+  @override
+  Map<String, Object?> toWire() {
+    final wire = <String, Object?>{};
+    if (this.discountedPrice.isSet)
+      wire['discountedPrice'] = this.discountedPrice.valueOrNull;
+    if (this.discountedPriceWithTax.isSet)
+      wire['discountedPriceWithTax'] = this.discountedPriceWithTax.valueOrNull;
+    if (this.discounts.isSet)
+      wire['discounts'] = this.discounts.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.id.isSet) wire['id'] = this.id.valueOrNull;
+    if (this.price.isSet) wire['price'] = this.price.valueOrNull;
+    if (this.priceWithTax.isSet)
+      wire['priceWithTax'] = this.priceWithTax.valueOrNull;
+    if (this.shippingMethod.isSet)
+      wire['shippingMethod'] = this.shippingMethod.valueOrNull;
+    return wire;
+  }
+
+  Map<String, Object?> toEnvelope({Object? principalKey}) {
+    return <String, Object?>{
+      'entityType': 'ShippingLine',
+      'patchKind': 'ShippingLine',
+      'principalKey': principalKey,
+      'ops': toWire(),
     };
-    return this;
   }
 
-  ShippingLinePatch withId(String? value) {
-    patchMap[ShippingLine$.id] = value;
-    return this;
+  static ShippingLinePatch diff(ShippingLine previous, ShippingLine next) {
+    if (identical(previous, next)) return ShippingLinePatch();
+    final patch_discountedPrice =
+        previous.discountedPrice != next.discountedPrice
+        ? PatchValue<double>.set(next.discountedPrice)
+        : const PatchValue<double>.unchanged();
+    final patch_discountedPriceWithTax =
+        previous.discountedPriceWithTax != next.discountedPriceWithTax
+        ? PatchValue<double>.set(next.discountedPriceWithTax)
+        : const PatchValue<double>.unchanged();
+    final patch_discounts =
+        !zorphyCollectionEquals(previous.discounts, next.discounts)
+        ? PatchValue<List<Discount>>.set(next.discounts)
+        : const PatchValue<List<Discount>>.unchanged();
+    final patch_id = previous.id != next.id
+        ? PatchValue<String>.set(next.id)
+        : const PatchValue<String>.unchanged();
+    final patch_price = previous.price != next.price
+        ? PatchValue<double>.set(next.price)
+        : const PatchValue<double>.unchanged();
+    final patch_priceWithTax = previous.priceWithTax != next.priceWithTax
+        ? PatchValue<double>.set(next.priceWithTax)
+        : const PatchValue<double>.unchanged();
+    final patch_shippingMethod = previous.shippingMethod != next.shippingMethod
+        ? PatchValue<ShippingMethod>.set(next.shippingMethod)
+        : const PatchValue<ShippingMethod>.unchanged();
+    return ShippingLinePatch(
+      discountedPrice: patch_discountedPrice,
+      discountedPriceWithTax: patch_discountedPriceWithTax,
+      discounts: patch_discounts,
+      id: patch_id,
+      price: patch_price,
+      priceWithTax: patch_priceWithTax,
+      shippingMethod: patch_shippingMethod,
+    );
   }
 
-  ShippingLinePatch withPrice(double? value) {
-    patchMap[ShippingLine$.price] = value;
-    return this;
-  }
-
-  ShippingLinePatch withPriceWithTax(double? value) {
-    patchMap[ShippingLine$.priceWithTax] = value;
-    return this;
-  }
-
-  ShippingLinePatch withShippingMethod(ShippingMethod? value) {
-    patchMap[ShippingLine$.shippingMethod] = value;
-    return this;
-  }
-
-  ShippingLinePatch withShippingMethodPatch(ShippingMethodPatch patch) {
-    patchMap[ShippingLine$.shippingMethod] = patch;
-    return this;
-  }
-
-  ShippingLinePatch withShippingMethodPatchFunc(
-    ShippingMethodPatch Function(ShippingMethodPatch) patch,
+  static ZorphyBoundaryResult<ShippingLinePatch> fromWire(
+    Map<String, Object?> raw,
   ) {
-    patchMap[ShippingLine$.shippingMethod] = (dynamic current) {
-      var currentPatch = ShippingMethodPatch();
-      return patch(currentPatch).applyTo(current as ShippingMethod);
-    };
-    return this;
+    final violations = <FieldViolation>[];
+    final ops = ZorphyPatchWire.opsOf(raw, '', violations);
+    final prefix = ZorphyPatchWire.opsPathOf(raw);
+    PatchValue<double>? discountedPriceValue;
+    if (ops != null && ops.containsKey('discountedPrice')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['discountedPrice'],
+        '$prefix/discountedPrice',
+        violations,
+      );
+      discountedPriceValue = (() {
+        final discountedPriceDecoded = ZorphyPatchWire.asDouble(
+          rawValue,
+          '$prefix/discountedPrice',
+          violations,
+        );
+        return discountedPriceDecoded == null
+            ? null
+            : PatchValue<double>.set(discountedPriceDecoded);
+      })();
+    }
+    PatchValue<double>? discountedPriceWithTaxValue;
+    if (ops != null && ops.containsKey('discountedPriceWithTax')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['discountedPriceWithTax'],
+        '$prefix/discountedPriceWithTax',
+        violations,
+      );
+      discountedPriceWithTaxValue = (() {
+        final discountedPriceWithTaxDecoded = ZorphyPatchWire.asDouble(
+          rawValue,
+          '$prefix/discountedPriceWithTax',
+          violations,
+        );
+        return discountedPriceWithTaxDecoded == null
+            ? null
+            : PatchValue<double>.set(discountedPriceWithTaxDecoded);
+      })();
+    }
+    PatchValue<List<Discount>>? discountsValue;
+    if (ops != null && ops.containsKey('discounts')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['discounts'],
+        '$prefix/discounts',
+        violations,
+      );
+      discountsValue = (() {
+        final discountsDecoded = ZorphyPatchWire.listValue<Discount>(
+          rawValue,
+          '$prefix/discounts',
+          violations,
+          (element, elementPath, violations) =>
+              ZorphyPatchWire.as<Discount>(element, elementPath, violations),
+        );
+        return discountsDecoded == null
+            ? null
+            : PatchValue<List<Discount>>.set(discountsDecoded);
+      })();
+    }
+    PatchValue<String>? idValue;
+    if (ops != null && ops.containsKey('id')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['id'],
+        '$prefix/id',
+        violations,
+      );
+      idValue = (() {
+        final idDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/id',
+          violations,
+        );
+        return idDecoded == null ? null : PatchValue<String>.set(idDecoded);
+      })();
+    }
+    PatchValue<double>? priceValue;
+    if (ops != null && ops.containsKey('price')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['price'],
+        '$prefix/price',
+        violations,
+      );
+      priceValue = (() {
+        final priceDecoded = ZorphyPatchWire.asDouble(
+          rawValue,
+          '$prefix/price',
+          violations,
+        );
+        return priceDecoded == null
+            ? null
+            : PatchValue<double>.set(priceDecoded);
+      })();
+    }
+    PatchValue<double>? priceWithTaxValue;
+    if (ops != null && ops.containsKey('priceWithTax')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['priceWithTax'],
+        '$prefix/priceWithTax',
+        violations,
+      );
+      priceWithTaxValue = (() {
+        final priceWithTaxDecoded = ZorphyPatchWire.asDouble(
+          rawValue,
+          '$prefix/priceWithTax',
+          violations,
+        );
+        return priceWithTaxDecoded == null
+            ? null
+            : PatchValue<double>.set(priceWithTaxDecoded);
+      })();
+    }
+    PatchValue<ShippingMethod>? shippingMethodValue;
+    if (ops != null && ops.containsKey('shippingMethod')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['shippingMethod'],
+        '$prefix/shippingMethod',
+        violations,
+      );
+      shippingMethodValue = (() {
+        final shippingMethodDecoded = ZorphyPatchWire.as<ShippingMethod>(
+          rawValue,
+          '$prefix/shippingMethod',
+          violations,
+        );
+        return shippingMethodDecoded == null
+            ? null
+            : PatchValue<ShippingMethod>.set(shippingMethodDecoded);
+      })();
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ShippingLinePatch>(
+        targetType: 'ShippingLinePatch',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ShippingLinePatch>(
+      ShippingLinePatch(
+        discountedPrice:
+            discountedPriceValue ?? const PatchValue<double>.unchanged(),
+        discountedPriceWithTax:
+            discountedPriceWithTaxValue ?? const PatchValue<double>.unchanged(),
+        discounts:
+            discountsValue ?? const PatchValue<List<Discount>>.unchanged(),
+        id: idValue ?? const PatchValue<String>.unchanged(),
+        price: priceValue ?? const PatchValue<double>.unchanged(),
+        priceWithTax: priceWithTaxValue ?? const PatchValue<double>.unchanged(),
+        shippingMethod:
+            shippingMethodValue ?? const PatchValue<ShippingMethod>.unchanged(),
+      ),
+    );
   }
 }
 
-/// Field descriptors for [ShippingLine] query construction
+class ShippingLineMockData {
+  ShippingLineMockData._();
+
+  static ShippingLine single({int seed = 0, int depth = 0}) {
+    throw UnsupportedError(
+      'ShippingLineMockData has no seedable value: shippingMethod is ShippingMethod, which this emitter cannot seed',
+    );
+  }
+
+  static ShippingLine? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<ShippingLine> list({int count = 10}) {
+    return List<ShippingLine>.generate(count, (index) => single(seed: index));
+  }
+
+  static ShippingLinePatch samplePatch() {
+    var patch = ShippingLinePatch();
+    patch = patch.withDiscountedPrice((0 % 97 + 553).toDouble() + 0.5);
+    patch = patch.withDiscountedPriceWithTax((0 % 97 + 36).toDouble() + 0.5);
+    patch = patch.withDiscounts([]);
+    patch = patch.withId('id-${0}');
+    patch = patch.withPrice((0 % 97 + 601).toDouble() + 0.5);
+    patch = patch.withPriceWithTax((0 % 97 + 364).toDouble() + 0.5);
+    return patch;
+  }
+}
+
+class ShippingLineWireFixtures {
+  ShippingLineWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ShippingLineMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..remove('discountedPrice'));
+    maps.add(
+      Map<String, Object?>.of(base)..['discountedPrice'] = 'not-a-number',
+    );
+    maps.add(Map<String, Object?>.of(base)..remove('discountedPriceWithTax'));
+    maps.add(
+      Map<String, Object?>.of(base)
+        ..['discountedPriceWithTax'] = 'not-a-number',
+    );
+    maps.add(Map<String, Object?>.of(base)..remove('discounts'));
+    maps.add(Map<String, Object?>.of(base)..['discounts'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('id'));
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('price'));
+    maps.add(Map<String, Object?>.of(base)..['price'] = 'not-a-number');
+    maps.add(Map<String, Object?>.of(base)..remove('priceWithTax'));
+    maps.add(Map<String, Object?>.of(base)..['priceWithTax'] = 'not-a-number');
+    maps.add(Map<String, Object?>.of(base)..remove('shippingMethod'));
+    return maps;
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) return value;
+  if (value is num) return value.toDouble();
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [ShippingLine] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `ShippingLine.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ShippingLineLenses {
+  const ShippingLineLenses();
+
+  ZorphyLens<ShippingLine, double> get discountedPrice =>
+      const ZorphyLens<ShippingLine, double>(
+        path: ShippingLine.discountedPricePointer,
+        get: _getDiscountedPrice,
+        set: _setDiscountedPrice,
+      );
+
+  static double _getDiscountedPrice(ShippingLine root) => root.discountedPrice;
+
+  static ShippingLine _setDiscountedPrice(ShippingLine root, double value) =>
+      root.copyWith(discountedPrice: value);
+
+  ZorphyLens<ShippingLine, double> get discountedPriceWithTax =>
+      const ZorphyLens<ShippingLine, double>(
+        path: ShippingLine.discountedPriceWithTaxPointer,
+        get: _getDiscountedPriceWithTax,
+        set: _setDiscountedPriceWithTax,
+      );
+
+  static double _getDiscountedPriceWithTax(ShippingLine root) =>
+      root.discountedPriceWithTax;
+
+  static ShippingLine _setDiscountedPriceWithTax(
+    ShippingLine root,
+    double value,
+  ) => root.copyWith(discountedPriceWithTax: value);
+
+  ZorphyLens<ShippingLine, List<Discount>> get discounts =>
+      const ZorphyLens<ShippingLine, List<Discount>>(
+        path: ShippingLine.discountsPointer,
+        get: _getDiscounts,
+        set: _setDiscounts,
+      );
+
+  static List<Discount> _getDiscounts(ShippingLine root) => root.discounts;
+
+  static ShippingLine _setDiscounts(ShippingLine root, List<Discount> value) =>
+      root.copyWith(discounts: value);
+
+  ZorphyLens<ShippingLine, String> get id =>
+      const ZorphyLens<ShippingLine, String>(
+        path: ShippingLine.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static String _getId(ShippingLine root) => root.id;
+
+  static ShippingLine _setId(ShippingLine root, String value) =>
+      root.copyWith(id: value);
+
+  ZorphyLens<ShippingLine, double> get price =>
+      const ZorphyLens<ShippingLine, double>(
+        path: ShippingLine.pricePointer,
+        get: _getPrice,
+        set: _setPrice,
+      );
+
+  static double _getPrice(ShippingLine root) => root.price;
+
+  static ShippingLine _setPrice(ShippingLine root, double value) =>
+      root.copyWith(price: value);
+
+  ZorphyLens<ShippingLine, double> get priceWithTax =>
+      const ZorphyLens<ShippingLine, double>(
+        path: ShippingLine.priceWithTaxPointer,
+        get: _getPriceWithTax,
+        set: _setPriceWithTax,
+      );
+
+  static double _getPriceWithTax(ShippingLine root) => root.priceWithTax;
+
+  static ShippingLine _setPriceWithTax(ShippingLine root, double value) =>
+      root.copyWith(priceWithTax: value);
+
+  ZorphyLens<ShippingLine, ShippingMethod> get shippingMethod =>
+      const ZorphyLens<ShippingLine, ShippingMethod>(
+        path: ShippingLine.shippingMethodPointer,
+        get: _getShippingMethod,
+        set: _setShippingMethod,
+      );
+
+  static ShippingMethod _getShippingMethod(ShippingLine root) =>
+      root.shippingMethod;
+
+  static ShippingLine _setShippingMethod(
+    ShippingLine root,
+    ShippingMethod value,
+  ) => root.copyWith(shippingMethod: value);
+}
+
+/// Typed field descriptors over [ShippingLine] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `ShippingLineFields.all`.
 abstract final class ShippingLineFields {
-  static const discountedPrice = Field<ShippingLine, double>(
-    'discountedPrice',
-    _$discountedPrice,
+  static const ZorphyField<ShippingLine, double> discountedPrice =
+      ZorphyField<ShippingLine, double>(
+        name: 'discountedPrice',
+        jsonKey: 'discountedPrice',
+        pointer: ShippingLine.discountedPricePointer,
+        get: _getDiscountedPrice,
+        set: _setDiscountedPrice,
+      );
+
+  static const ZorphyField<ShippingLine, double> discountedPriceWithTax =
+      ZorphyField<ShippingLine, double>(
+        name: 'discountedPriceWithTax',
+        jsonKey: 'discountedPriceWithTax',
+        pointer: ShippingLine.discountedPriceWithTaxPointer,
+        get: _getDiscountedPriceWithTax,
+        set: _setDiscountedPriceWithTax,
+      );
+
+  static const ZorphyField<ShippingLine, List<Discount>> discounts =
+      ZorphyField<ShippingLine, List<Discount>>(
+        name: 'discounts',
+        jsonKey: 'discounts',
+        pointer: ShippingLine.discountsPointer,
+        get: _getDiscounts,
+        set: _setDiscounts,
+      );
+
+  static const ZorphyField<ShippingLine, String> id =
+      ZorphyField<ShippingLine, String>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: ShippingLine.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static const ZorphyField<ShippingLine, double> price =
+      ZorphyField<ShippingLine, double>(
+        name: 'price',
+        jsonKey: 'price',
+        pointer: ShippingLine.pricePointer,
+        get: _getPrice,
+        set: _setPrice,
+      );
+
+  static const ZorphyField<ShippingLine, double> priceWithTax =
+      ZorphyField<ShippingLine, double>(
+        name: 'priceWithTax',
+        jsonKey: 'priceWithTax',
+        pointer: ShippingLine.priceWithTaxPointer,
+        get: _getPriceWithTax,
+        set: _setPriceWithTax,
+      );
+
+  static const ZorphyField<ShippingLine, ShippingMethod> shippingMethod =
+      ZorphyField<ShippingLine, ShippingMethod>(
+        name: 'shippingMethod',
+        jsonKey: 'shippingMethod',
+        pointer: ShippingLine.shippingMethodPointer,
+        get: _getShippingMethod,
+        set: _setShippingMethod,
+      );
+
+  static final List<ZorphyField<ShippingLine, Object?>> all = List.unmodifiable(
+    [
+      discountedPrice.asObject,
+      discountedPriceWithTax.asObject,
+      discounts.asObject,
+      id.asObject,
+      price.asObject,
+      priceWithTax.asObject,
+      shippingMethod.asObject,
+    ],
   );
 
-  static const discountedPriceWithTax = Field<ShippingLine, double>(
-    'discountedPriceWithTax',
-    _$discountedPriceWithTax,
-  );
+  static double _getDiscountedPrice(ShippingLine root) => root.discountedPrice;
 
-  static const discounts = Field<ShippingLine, List<Discount>>(
-    'discounts',
-    _$discounts,
-  );
+  static ShippingLine _setDiscountedPrice(ShippingLine root, double value) =>
+      root.copyWith(discountedPrice: value);
 
-  static const id = Field<ShippingLine, String>('id', _$id);
+  static double _getDiscountedPriceWithTax(ShippingLine root) =>
+      root.discountedPriceWithTax;
 
-  static const price = Field<ShippingLine, double>('price', _$price);
+  static ShippingLine _setDiscountedPriceWithTax(
+    ShippingLine root,
+    double value,
+  ) => root.copyWith(discountedPriceWithTax: value);
 
-  static const priceWithTax = Field<ShippingLine, double>(
-    'priceWithTax',
-    _$priceWithTax,
-  );
+  static List<Discount> _getDiscounts(ShippingLine root) => root.discounts;
 
-  static const shippingMethod = Field<ShippingLine, ShippingMethod>(
-    'shippingMethod',
-    _$shippingMethod,
-  );
+  static ShippingLine _setDiscounts(ShippingLine root, List<Discount> value) =>
+      root.copyWith(discounts: value);
 
-  static double _$discountedPrice(ShippingLine e) {
-    return e.discountedPrice;
-  }
+  static String _getId(ShippingLine root) => root.id;
 
-  static double _$discountedPriceWithTax(ShippingLine e) {
-    return e.discountedPriceWithTax;
-  }
+  static ShippingLine _setId(ShippingLine root, String value) =>
+      root.copyWith(id: value);
 
-  static List<Discount> _$discounts(ShippingLine e) {
-    return e.discounts;
-  }
+  static double _getPrice(ShippingLine root) => root.price;
 
-  static String _$id(ShippingLine e) {
-    return e.id;
-  }
+  static ShippingLine _setPrice(ShippingLine root, double value) =>
+      root.copyWith(price: value);
 
-  static double _$price(ShippingLine e) {
-    return e.price;
-  }
+  static double _getPriceWithTax(ShippingLine root) => root.priceWithTax;
 
-  static double _$priceWithTax(ShippingLine e) {
-    return e.priceWithTax;
-  }
+  static ShippingLine _setPriceWithTax(ShippingLine root, double value) =>
+      root.copyWith(priceWithTax: value);
 
-  static ShippingMethod _$shippingMethod(ShippingLine e) {
-    return e.shippingMethod;
-  }
+  static ShippingMethod _getShippingMethod(ShippingLine root) =>
+      root.shippingMethod;
+
+  static ShippingLine _setShippingMethod(
+    ShippingLine root,
+    ShippingMethod value,
+  ) => root.copyWith(shippingMethod: value);
 }
 
-extension ShippingLineCompareE on ShippingLine {
-  Map<String, dynamic> compareToShippingLine(ShippingLine other) {
-    final Map<String, dynamic> diff = {};
+/// The reflection-free descriptor for [ShippingLine] (issue #251).
+final class _ShippingLineDescriptor
+    implements ZorphySingleKeyDescriptor<ShippingLine> {
+  const _ShippingLineDescriptor._();
 
-    if (discountedPrice != other.discountedPrice) {
-      diff['discountedPrice'] = () => other.discountedPrice;
-    }
+  String get typeName {
+    return 'ShippingLine';
+  }
 
-    if (discountedPriceWithTax != other.discountedPriceWithTax) {
-      diff['discountedPriceWithTax'] = () => other.discountedPriceWithTax;
-    }
+  int get schemaVersion {
+    return 1;
+  }
 
-    if (discounts != other.discounts) {
-      diff['discounts'] = () => other.discounts;
-    }
+  Map<String, Object?> Function(Map<String, Object?> raw, int fromVersion)?
+  get migrateWire {
+    return null;
+  }
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  List<Field<ShippingLine, Object?>> get principalKeyFields {
+    return [
+      Field<ShippingLine, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+    ];
+  }
 
-    if (price != other.price) {
-      diff['price'] = () => other.price;
-    }
+  Field<ShippingLine, Object?> get principalKeyField {
+    return principalKeyFields.single;
+  }
 
-    if (priceWithTax != other.priceWithTax) {
-      diff['priceWithTax'] = () => other.priceWithTax;
-    }
+  Map<String, Object?> encodeKey(ShippingLine entity) {
+    return <String, Object?>{'id': entity.id};
+  }
 
-    if (shippingMethod != other.shippingMethod) {
-      diff['shippingMethod'] = () => other.shippingMethod;
+  ZorphyBoundaryResult<void> validateKey(ShippingLine entity) {
+    final violations = <FieldViolation>[];
+    if (violations.isEmpty) return const BoundaryOk<void>(null);
+    return BoundaryErr<void>(
+      targetType: 'ShippingLine',
+      violations: List<FieldViolation>.unmodifiable(violations),
+    );
+  }
+
+  String keyDigest(ShippingLine entity) {
+    return _keySegment('id', entity.id);
+  }
+
+  static String _keySegment(String field, Object? value) {
+    final text = value == null ? '' : value.toString();
+    final tag = value == null ? '~' : '=';
+    return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  Object? keyComponent(ShippingLine entity, String field) {
+    switch (field) {
+      case 'id':
+        return entity.id;
     }
-    return diff;
+    return null;
+  }
+
+  ZorphyBoundaryResult<String> decodeKey(Map<String, Object?> key) {
+    final violations = <FieldViolation>[];
+    final c0 = key['id'];
+    if (c0 is! String) {
+      violations.add(
+        FieldViolation(
+          path: ShippingLine.idPointer,
+          expected: 'String',
+          actual: c0 == null ? 'null' : c0.runtimeType.toString(),
+          code: c0 == null ? 'missing_principal_key' : 'invalid_principal_key',
+        ),
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr(
+        targetType: 'ShippingLine',
+        violations: List<FieldViolation>.unmodifiable(violations),
+      );
+    }
+    return BoundaryOk(c0 as String);
+  }
+
+  List<Field<ShippingLine, Object?>> get fields {
+    return [
+      Field<ShippingLine, Object?>(
+        'discountedPrice',
+        (entity) => entity.discountedPrice,
+        (entity, value) => entity.copyWith(discountedPrice: value as double),
+      ),
+      Field<ShippingLine, Object?>(
+        'discountedPriceWithTax',
+        (entity) => entity.discountedPriceWithTax,
+        (entity, value) =>
+            entity.copyWith(discountedPriceWithTax: value as double),
+      ),
+      Field<ShippingLine, Object?>(
+        'discounts',
+        (entity) => entity.discounts,
+        (entity, value) => entity.copyWith(discounts: value as List<Discount>),
+      ),
+      Field<ShippingLine, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+      Field<ShippingLine, Object?>(
+        'price',
+        (entity) => entity.price,
+        (entity, value) => entity.copyWith(price: value as double),
+      ),
+      Field<ShippingLine, Object?>(
+        'priceWithTax',
+        (entity) => entity.priceWithTax,
+        (entity, value) => entity.copyWith(priceWithTax: value as double),
+      ),
+      Field<ShippingLine, Object?>(
+        'shippingMethod',
+        (entity) => entity.shippingMethod,
+        (entity, value) =>
+            entity.copyWith(shippingMethod: value as ShippingMethod),
+      ),
+    ];
+  }
+
+  List<ZorphyIndex<ShippingLine>> get indexes {
+    return const <ZorphyIndex<ShippingLine>>[];
+  }
+
+  ZorphyPatch<ShippingLine> diff(ShippingLine previous, ShippingLine next) {
+    return ShippingLinePatch.diff(previous, next);
+  }
+
+  ShippingLine applyPatch(
+    ShippingLine entity,
+    ZorphyPatch<ShippingLine> patch,
+  ) {
+    return patch.apply(entity);
+  }
+
+  Map<String, Object?> toWire(ShippingLine entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ShippingLine> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ShippingLine.fromWire(raw, mode: mode);
+  }
+
+  Object principalKeyOf(ShippingLine entity) {
+    return entity.id;
+  }
+
+  Field<ShippingLine, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+
+  Set<String> conflictingPaths(
+    ZorphyPatch<ShippingLine> a,
+    ZorphyPatch<ShippingLine> b,
+  ) {
+    final mine = a.toWire().keys.toSet();
+    final theirs = b.toWire().keys.toSet();
+    return <String>{for (final key in mine.intersection(theirs)) '/$key'};
+  }
+
+  ZorphyPatch<ShippingLine> composePatches(
+    ZorphyPatch<ShippingLine> base,
+    ZorphyPatch<ShippingLine> next,
+  ) {
+    return base.compose(next);
   }
 }

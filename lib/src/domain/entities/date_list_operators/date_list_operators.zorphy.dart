@@ -1,140 +1,257 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'date_list_operators.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class DateListOperators {
-  DateListOperators({required DateTime this.inList});
-
-  factory DateListOperators.fromJson(Map<String, dynamic> json) =>
-      _$DateListOperatorsFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class DateListOperators implements ZorphyValueBase {
+  const DateListOperators.fromTrusted({required this.inList});
 
   final DateTime inList;
 
-  DateListOperators copyWith({DateTime? inList}) {
-    return DateListOperators(inList: inList ?? this.inList);
-  }
+  static const DateListOperatorsLenses lenses = DateListOperatorsLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  DateListOperators copyWithField<T>(
-    Field<DateListOperators, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'inList':
-        return copyWith(inList: value as DateTime);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'DateListOperators has no settable field with this name',
-        );
-    }
-  }
+  static const String inListPointer = '/inList';
 
-  DateListOperators copyWithDateListOperators({DateTime? inList}) {
-    return copyWith(inList: inList);
-  }
-
-  DateListOperators patchWithDateListOperators([
-    DateListOperatorsPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? DateListOperatorsPatch();
-    final _patchMap = _patcher.patchMap;
-    return DateListOperators(
-      inList: _patchMap.containsKey(DateListOperators$.inList)
-          ? ((_patchMap[DateListOperators$.inList] is Function)
-                    ? _patchMap[DateListOperators$.inList](this.inList)
-                    : (_patchMap[DateListOperators$.inList] is Patch)
-                    ? _patchMap[DateListOperators$.inList].applyTo(this.inList)
-                    : _patchMap[DateListOperators$.inList])
-                as DateTime
-          : this.inList,
-    );
-  }
+  DateListOperatorsCopyWith get copyWith => _DateListOperatorsCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-    return other is DateListOperators && inList == other.inList;
+    return other is DateListOperators && this.inList == other.inList;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(inList, 0);
-  }
+  int get hashCode => Object.hashAll([inList]);
 
   @override
-  String toString() {
-    return 'DateListOperators(' + 'inList: ${inList})';
-  }
+  String toString() => 'DateListOperators(inList: ${inList})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$DateListOperatorsToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<DateListOperators> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<DateListOperators>(
+        targetType: 'DateListOperators',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'inList'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_inList = rawMap['inList'];
+    final DateTime? _inList = _boundaryDateTime(
+      raw_inList,
+      inListPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<DateListOperators>(
+        targetType: 'DateListOperators',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<DateListOperators>(
+      DateListOperators.fromTrusted(inList: _inList!),
+    );
   }
-}
 
-extension DateListOperatorsPropertyHelpers on DateListOperators {}
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding DateListOperators',
+      );
+    }
+    final map = <String, Object?>{};
+    map['inList'] = this.inList.toIso8601String();
+    return map;
+  }
 
-extension DateListOperatorsSerialization on DateListOperators {
+  static ZorphyBoundaryResult<DateListOperators> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return DateListOperators.fromWire(json);
+  }
+
   Map<String, dynamic> toJson() {
-    return _$DateListOperatorsToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [DateListOperators].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<DateListOperators, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      inListPointer => ZorphyLens<DateListOperators, Object?>(
+        path: inListPointer,
+        get: (root) => root.inList,
+        set: (root, value) => root.copyWith(inList: value as DateTime),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum DateListOperators$ { inList }
+abstract interface class DateListOperatorsCopyWith {
+  DateListOperators call({DateTime? inList});
+}
 
-class DateListOperatorsPatch
-    extends PatchBase<DateListOperators, DateListOperators$> {
-  DateListOperators applyTo(DateListOperators entity) {
-    return entity.patchWithDateListOperators(this);
-  }
+final class _DateListOperatorsCopyWith implements DateListOperatorsCopyWith {
+  const _DateListOperatorsCopyWith(this._value);
 
-  DateListOperatorsPatch withInList(DateTime? value) {
-    patchMap[DateListOperators$.inList] = value;
-    return this;
+  final DateListOperators _value;
+
+  @override
+  DateListOperators call({Object? inList}) {
+    _value;
+    return DateListOperators.fromTrusted(
+      inList: inList == null ? _value.inList : inList as DateTime,
+    );
   }
 }
 
-/// Field descriptors for [DateListOperators] query construction
-abstract final class DateListOperatorsFields {
-  static const inList = Field<DateListOperators, DateTime>('inList', _$inList);
+class DateListOperatorsMockData {
+  DateListOperatorsMockData._();
 
-  static DateTime _$inList(DateListOperators e) {
-    return e.inList;
+  static DateListOperators single({int seed = 0, int depth = 0}) {
+    return DateListOperators.fromTrusted(
+      inList: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 867)),
+    );
   }
-}
 
-extension DateListOperatorsCompareE on DateListOperators {
-  Map<String, dynamic> compareToDateListOperators(DateListOperators other) {
-    final Map<String, dynamic> diff = {};
-
-    if (inList != other.inList) {
-      diff['inList'] = () => other.inList;
+  static DateListOperators? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
     }
-    return diff;
   }
+
+  static List<DateListOperators> list({int count = 10}) {
+    return List<DateListOperators>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+DateTime? _boundaryDateTime(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is DateTime) return value;
+  if (value is String) {
+    final parsed = DateTime.tryParse(value);
+    if (parsed != null) return parsed;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'DateTime (ISO-8601 String)',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [DateListOperators] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `DateListOperators.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class DateListOperatorsLenses {
+  const DateListOperatorsLenses();
+
+  ZorphyLens<DateListOperators, DateTime> get inList =>
+      const ZorphyLens<DateListOperators, DateTime>(
+        path: DateListOperators.inListPointer,
+        get: _getInList,
+        set: _setInList,
+      );
+
+  static DateTime _getInList(DateListOperators root) => root.inList;
+
+  static DateListOperators _setInList(DateListOperators root, DateTime value) =>
+      root.copyWith(inList: value);
+}
+
+/// Typed field descriptors over [DateListOperators] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `DateListOperatorsFields.all`.
+abstract final class DateListOperatorsFields {
+  static const ZorphyField<DateListOperators, DateTime> inList =
+      ZorphyField<DateListOperators, DateTime>(
+        name: 'inList',
+        jsonKey: 'inList',
+        pointer: DateListOperators.inListPointer,
+        get: _getInList,
+        set: _setInList,
+      );
+
+  static final List<ZorphyField<DateListOperators, Object?>> all =
+      List.unmodifiable([inList.asObject]);
+
+  static DateTime _getInList(DateListOperators root) => root.inList;
+
+  static DateListOperators _setInList(DateListOperators root, DateTime value) =>
+      root.copyWith(inList: value);
 }

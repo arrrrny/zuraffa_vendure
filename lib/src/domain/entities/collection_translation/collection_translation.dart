@@ -3,11 +3,10 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../enums/language_code.dart';
 
 part 'collection_translation.zorphy.dart';
-part 'collection_translation.g.dart';
 
 /// Vendure `CollectionTranslation` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $CollectionTranslation {
   DateTime get createdAt;
   String get description;

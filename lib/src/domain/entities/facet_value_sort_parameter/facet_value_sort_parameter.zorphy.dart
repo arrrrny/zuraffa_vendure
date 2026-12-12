@@ -1,26 +1,26 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'facet_value_sort_parameter.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class FacetValueSortParameter {
-  FacetValueSortParameter({
-    SortOrder? this.code,
-    SortOrder? this.createdAt,
-    SortOrder? this.facetId,
-    SortOrder? this.id,
-    SortOrder? this.name,
-    SortOrder? this.updatedAt,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class FacetValueSortParameter implements ZorphyValueBase {
+  const FacetValueSortParameter.fromTrusted({
+    this.code,
+    this.createdAt,
+    this.facetId,
+    this.id,
+    this.name,
+    this.updatedAt,
   });
-
-  factory FacetValueSortParameter.fromJson(Map<String, dynamic> json) =>
-      _$FacetValueSortParameterFromJson(json);
 
   final SortOrder? code;
 
@@ -34,455 +34,570 @@ class FacetValueSortParameter {
 
   final SortOrder? updatedAt;
 
-  FacetValueSortParameter copyWith({
-    SortOrder? code,
-    SortOrder? createdAt,
-    SortOrder? facetId,
-    SortOrder? id,
-    SortOrder? name,
-    SortOrder? updatedAt,
-  }) {
-    return FacetValueSortParameter(
-      code: code ?? this.code,
-      createdAt: createdAt ?? this.createdAt,
-      facetId: facetId ?? this.facetId,
-      id: id ?? this.id,
-      name: name ?? this.name,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
+  static const FacetValueSortParameterLenses lenses =
+      FacetValueSortParameterLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  FacetValueSortParameter copyWithField<T>(
-    Field<FacetValueSortParameter, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'code':
-        return copyWith(code: value as SortOrder?);
-      case 'createdAt':
-        return copyWith(createdAt: value as SortOrder?);
-      case 'facetId':
-        return copyWith(facetId: value as SortOrder?);
-      case 'id':
-        return copyWith(id: value as SortOrder?);
-      case 'name':
-        return copyWith(name: value as SortOrder?);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as SortOrder?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'FacetValueSortParameter has no settable field with this name',
-        );
-    }
-  }
+  static const String codePointer = '/code';
 
-  FacetValueSortParameter copyWithFacetValueSortParameter({
-    SortOrder? code,
-    SortOrder? createdAt,
-    SortOrder? facetId,
-    SortOrder? id,
-    SortOrder? name,
-    SortOrder? updatedAt,
-  }) {
-    return copyWith(
-      code: code,
-      createdAt: createdAt,
-      facetId: facetId,
-      id: id,
-      name: name,
-      updatedAt: updatedAt,
-    );
-  }
+  static const String createdAtPointer = '/createdAt';
 
-  FacetValueSortParameter patchWithFacetValueSortParameter([
-    FacetValueSortParameterPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? FacetValueSortParameterPatch();
-    final _patchMap = _patcher.patchMap;
-    return FacetValueSortParameter(
-      code: _patchMap.containsKey(FacetValueSortParameter$.code)
-          ? ((_patchMap[FacetValueSortParameter$.code] is Function)
-                    ? _patchMap[FacetValueSortParameter$.code](this.code)
-                    : (_patchMap[FacetValueSortParameter$.code] is Patch)
-                    ? _patchMap[FacetValueSortParameter$.code].applyTo(
-                        this.code,
-                      )
-                    : _patchMap[FacetValueSortParameter$.code])
-                as SortOrder?
-          : this.code,
-      createdAt: _patchMap.containsKey(FacetValueSortParameter$.createdAt)
-          ? ((_patchMap[FacetValueSortParameter$.createdAt] is Function)
-                    ? _patchMap[FacetValueSortParameter$.createdAt](
-                        this.createdAt,
-                      )
-                    : (_patchMap[FacetValueSortParameter$.createdAt] is Patch)
-                    ? _patchMap[FacetValueSortParameter$.createdAt].applyTo(
-                        this.createdAt,
-                      )
-                    : _patchMap[FacetValueSortParameter$.createdAt])
-                as SortOrder?
-          : this.createdAt,
-      facetId: _patchMap.containsKey(FacetValueSortParameter$.facetId)
-          ? ((_patchMap[FacetValueSortParameter$.facetId] is Function)
-                    ? _patchMap[FacetValueSortParameter$.facetId](this.facetId)
-                    : (_patchMap[FacetValueSortParameter$.facetId] is Patch)
-                    ? _patchMap[FacetValueSortParameter$.facetId].applyTo(
-                        this.facetId,
-                      )
-                    : _patchMap[FacetValueSortParameter$.facetId])
-                as SortOrder?
-          : this.facetId,
-      id: _patchMap.containsKey(FacetValueSortParameter$.id)
-          ? ((_patchMap[FacetValueSortParameter$.id] is Function)
-                    ? _patchMap[FacetValueSortParameter$.id](this.id)
-                    : (_patchMap[FacetValueSortParameter$.id] is Patch)
-                    ? _patchMap[FacetValueSortParameter$.id].applyTo(this.id)
-                    : _patchMap[FacetValueSortParameter$.id])
-                as SortOrder?
-          : this.id,
-      name: _patchMap.containsKey(FacetValueSortParameter$.name_)
-          ? ((_patchMap[FacetValueSortParameter$.name_] is Function)
-                    ? _patchMap[FacetValueSortParameter$.name_](this.name)
-                    : (_patchMap[FacetValueSortParameter$.name_] is Patch)
-                    ? _patchMap[FacetValueSortParameter$.name_].applyTo(
-                        this.name,
-                      )
-                    : _patchMap[FacetValueSortParameter$.name_])
-                as SortOrder?
-          : this.name,
-      updatedAt: _patchMap.containsKey(FacetValueSortParameter$.updatedAt)
-          ? ((_patchMap[FacetValueSortParameter$.updatedAt] is Function)
-                    ? _patchMap[FacetValueSortParameter$.updatedAt](
-                        this.updatedAt,
-                      )
-                    : (_patchMap[FacetValueSortParameter$.updatedAt] is Patch)
-                    ? _patchMap[FacetValueSortParameter$.updatedAt].applyTo(
-                        this.updatedAt,
-                      )
-                    : _patchMap[FacetValueSortParameter$.updatedAt])
-                as SortOrder?
-          : this.updatedAt,
-    );
-  }
+  static const String facetIdPointer = '/facetId';
+
+  static const String idPointer = '/id';
+
+  static const String namePointer = '/name';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  FacetValueSortParameterCopyWith get copyWith =>
+      _FacetValueSortParameterCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is FacetValueSortParameter &&
-        code == other.code &&
-        createdAt == other.createdAt &&
-        facetId == other.facetId &&
-        id == other.id &&
-        name == other.name &&
-        updatedAt == other.updatedAt;
+        this.code == other.code &&
+        this.createdAt == other.createdAt &&
+        this.facetId == other.facetId &&
+        this.id == other.id &&
+        this.name == other.name &&
+        this.updatedAt == other.updatedAt;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.code,
-      this.createdAt,
-      this.facetId,
-      this.id,
-      this.name,
-      this.updatedAt,
+  int get hashCode =>
+      Object.hashAll([code, createdAt, facetId, id, name, updatedAt]);
+
+  @override
+  String toString() =>
+      'FacetValueSortParameter(code: ${code}, createdAt: ${createdAt}, facetId: ${facetId}, id: ${id}, name: ${name}, updatedAt: ${updatedAt})';
+
+  static ZorphyBoundaryResult<FacetValueSortParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<FacetValueSortParameter>(
+        targetType: 'FacetValueSortParameter',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'code',
+          'createdAt',
+          'facetId',
+          'id',
+          'name',
+          'updatedAt',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_code = rawMap['code'];
+    SortOrder? _code;
+    if (raw_code != null) {
+      _code = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_code,
+        codePointer,
+        violations,
+      );
+    }
+    final Object? raw_createdAt = rawMap['createdAt'];
+    SortOrder? _createdAt;
+    if (raw_createdAt != null) {
+      _createdAt = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_createdAt,
+        createdAtPointer,
+        violations,
+      );
+    }
+    final Object? raw_facetId = rawMap['facetId'];
+    SortOrder? _facetId;
+    if (raw_facetId != null) {
+      _facetId = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_facetId,
+        facetIdPointer,
+        violations,
+      );
+    }
+    final Object? raw_id = rawMap['id'];
+    SortOrder? _id;
+    if (raw_id != null) {
+      _id = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_id,
+        idPointer,
+        violations,
+      );
+    }
+    final Object? raw_name = rawMap['name'];
+    SortOrder? _name;
+    if (raw_name != null) {
+      _name = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_name,
+        namePointer,
+        violations,
+      );
+    }
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    SortOrder? _updatedAt;
+    if (raw_updatedAt != null) {
+      _updatedAt = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_updatedAt,
+        updatedAtPointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<FacetValueSortParameter>(
+        targetType: 'FacetValueSortParameter',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<FacetValueSortParameter>(
+      FacetValueSortParameter.fromTrusted(
+        code: _code,
+        createdAt: _createdAt,
+        facetId: _facetId,
+        id: _id,
+        name: _name,
+        updatedAt: _updatedAt,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'FacetValueSortParameter(' +
-        'code: ${code}' +
-        ', ' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'facetId: ${facetId}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'name: ${name}' +
-        ', ' +
-        'updatedAt: ${updatedAt})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$FacetValueSortParameterToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding FacetValueSortParameter',
+      );
     }
-    return json;
-  }
-}
-
-extension FacetValueSortParameterPropertyHelpers on FacetValueSortParameter {
-  bool get hasCode {
-    return this.code != null;
-  }
-
-  bool get noCode {
-    return this.code == null;
-  }
-
-  SortOrder get codeRequired {
-    return this.code ?? (throw StateError('code is required but was null'));
-  }
-
-  bool get isCodeAsc {
-    return this.code == SortOrder.asc;
-  }
-
-  bool get isCodeDesc {
-    return this.code == SortOrder.desc;
-  }
-
-  bool get hasCreatedAt {
-    return this.createdAt != null;
-  }
-
-  bool get noCreatedAt {
-    return this.createdAt == null;
+    final map = <String, Object?>{};
+    final _code = this.code;
+    if (_code != null) {
+      map['code'] = _code.name;
+    }
+    final _createdAt = this.createdAt;
+    if (_createdAt != null) {
+      map['createdAt'] = _createdAt.name;
+    }
+    final _facetId = this.facetId;
+    if (_facetId != null) {
+      map['facetId'] = _facetId.name;
+    }
+    final _id = this.id;
+    if (_id != null) {
+      map['id'] = _id.name;
+    }
+    final _name = this.name;
+    if (_name != null) {
+      map['name'] = _name.name;
+    }
+    final _updatedAt = this.updatedAt;
+    if (_updatedAt != null) {
+      map['updatedAt'] = _updatedAt.name;
+    }
+    return map;
   }
 
-  SortOrder get createdAtRequired {
-    return this.createdAt ??
-        (throw StateError('createdAt is required but was null'));
-  }
-
-  bool get isCreatedAtAsc {
-    return this.createdAt == SortOrder.asc;
-  }
-
-  bool get isCreatedAtDesc {
-    return this.createdAt == SortOrder.desc;
-  }
-
-  bool get hasFacetId {
-    return this.facetId != null;
-  }
-
-  bool get noFacetId {
-    return this.facetId == null;
-  }
-
-  SortOrder get facetIdRequired {
-    return this.facetId ??
-        (throw StateError('facetId is required but was null'));
-  }
-
-  bool get isFacetIdAsc {
-    return this.facetId == SortOrder.asc;
-  }
-
-  bool get isFacetIdDesc {
-    return this.facetId == SortOrder.desc;
-  }
-
-  bool get hasId {
-    return this.id != null;
-  }
-
-  bool get noId {
-    return this.id == null;
-  }
-
-  SortOrder get idRequired {
-    return this.id ?? (throw StateError('id is required but was null'));
-  }
-
-  bool get isIdAsc {
-    return this.id == SortOrder.asc;
-  }
-
-  bool get isIdDesc {
-    return this.id == SortOrder.desc;
-  }
-
-  bool get hasName {
-    return this.name != null;
-  }
-
-  bool get noName {
-    return this.name == null;
-  }
-
-  SortOrder get nameRequired {
-    return this.name ?? (throw StateError('name is required but was null'));
-  }
-
-  bool get isNameAsc {
-    return this.name == SortOrder.asc;
-  }
-
-  bool get isNameDesc {
-    return this.name == SortOrder.desc;
-  }
-
-  bool get hasUpdatedAt {
-    return this.updatedAt != null;
-  }
-
-  bool get noUpdatedAt {
-    return this.updatedAt == null;
-  }
-
-  SortOrder get updatedAtRequired {
-    return this.updatedAt ??
-        (throw StateError('updatedAt is required but was null'));
-  }
-
-  bool get isUpdatedAtAsc {
-    return this.updatedAt == SortOrder.asc;
-  }
-
-  bool get isUpdatedAtDesc {
-    return this.updatedAt == SortOrder.desc;
-  }
-}
-
-extension FacetValueSortParameterSerialization on FacetValueSortParameter {
-  Map<String, dynamic> toJson() {
-    return _$FacetValueSortParameterToJson(this);
-  }
-}
-
-enum FacetValueSortParameter$ { code, createdAt, facetId, id, name_, updatedAt }
-
-class FacetValueSortParameterPatch
-    extends PatchBase<FacetValueSortParameter, FacetValueSortParameter$> {
-  FacetValueSortParameter applyTo(FacetValueSortParameter entity) {
-    return entity.patchWithFacetValueSortParameter(this);
-  }
-
-  FacetValueSortParameterPatch withCode(SortOrder? value) {
-    patchMap[FacetValueSortParameter$.code] = value;
-    return this;
-  }
-
-  FacetValueSortParameterPatch withCreatedAt(SortOrder? value) {
-    patchMap[FacetValueSortParameter$.createdAt] = value;
-    return this;
-  }
-
-  FacetValueSortParameterPatch withFacetId(SortOrder? value) {
-    patchMap[FacetValueSortParameter$.facetId] = value;
-    return this;
-  }
-
-  FacetValueSortParameterPatch withId(SortOrder? value) {
-    patchMap[FacetValueSortParameter$.id] = value;
-    return this;
-  }
-
-  FacetValueSortParameterPatch withName(SortOrder? value) {
-    patchMap[FacetValueSortParameter$.name_] = value;
-    return this;
-  }
-
-  FacetValueSortParameterPatch withUpdatedAt(SortOrder? value) {
-    patchMap[FacetValueSortParameter$.updatedAt] = value;
-    return this;
-  }
-}
-
-/// Field descriptors for [FacetValueSortParameter] query construction
-abstract final class FacetValueSortParameterFields {
-  static const code = Field<FacetValueSortParameter, SortOrder?>(
-    'code',
-    _$code,
-  );
-
-  static const createdAt = Field<FacetValueSortParameter, SortOrder?>(
-    'createdAt',
-    _$createdAt,
-  );
-
-  static const facetId = Field<FacetValueSortParameter, SortOrder?>(
-    'facetId',
-    _$facetId,
-  );
-
-  static const id = Field<FacetValueSortParameter, SortOrder?>('id', _$id);
-
-  static const name = Field<FacetValueSortParameter, SortOrder?>(
-    'name',
-    _$name,
-  );
-
-  static const updatedAt = Field<FacetValueSortParameter, SortOrder?>(
-    'updatedAt',
-    _$updatedAt,
-  );
-
-  static SortOrder? _$code(FacetValueSortParameter e) {
-    return e.code;
-  }
-
-  static SortOrder? _$createdAt(FacetValueSortParameter e) {
-    return e.createdAt;
-  }
-
-  static SortOrder? _$facetId(FacetValueSortParameter e) {
-    return e.facetId;
-  }
-
-  static SortOrder? _$id(FacetValueSortParameter e) {
-    return e.id;
-  }
-
-  static SortOrder? _$name(FacetValueSortParameter e) {
-    return e.name;
-  }
-
-  static SortOrder? _$updatedAt(FacetValueSortParameter e) {
-    return e.updatedAt;
-  }
-}
-
-extension FacetValueSortParameterCompareE on FacetValueSortParameter {
-  Map<String, dynamic> compareToFacetValueSortParameter(
-    FacetValueSortParameter other,
+  static ZorphyBoundaryResult<FacetValueSortParameter> fromJson(
+    Map<String, dynamic> json,
   ) {
-    final Map<String, dynamic> diff = {};
-
-    if (code != other.code) {
-      diff['code'] = () => other.code;
-    }
-
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
-
-    if (facetId != other.facetId) {
-      diff['facetId'] = () => other.facetId;
-    }
-
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
-
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
-
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
-    }
-    return diff;
+    return FacetValueSortParameter.fromWire(json);
   }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [FacetValueSortParameter].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<FacetValueSortParameter, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      codePointer => ZorphyLens<FacetValueSortParameter, Object?>(
+        path: codePointer,
+        get: (root) => root.code,
+        set: (root, value) => root.copyWith(code: value as SortOrder?),
+      ),
+      createdAtPointer => ZorphyLens<FacetValueSortParameter, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as SortOrder?),
+      ),
+      facetIdPointer => ZorphyLens<FacetValueSortParameter, Object?>(
+        path: facetIdPointer,
+        get: (root) => root.facetId,
+        set: (root, value) => root.copyWith(facetId: value as SortOrder?),
+      ),
+      idPointer => ZorphyLens<FacetValueSortParameter, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as SortOrder?),
+      ),
+      namePointer => ZorphyLens<FacetValueSortParameter, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as SortOrder?),
+      ),
+      updatedAtPointer => ZorphyLens<FacetValueSortParameter, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as SortOrder?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class FacetValueSortParameterCopyWith {
+  FacetValueSortParameter call({
+    SortOrder? code,
+    SortOrder? createdAt,
+    SortOrder? facetId,
+    SortOrder? id,
+    SortOrder? name,
+    SortOrder? updatedAt,
+  });
+}
+
+final class _FacetValueSortParameterCopyWith
+    implements FacetValueSortParameterCopyWith {
+  const _FacetValueSortParameterCopyWith(this._value);
+
+  final FacetValueSortParameter _value;
+
+  @override
+  FacetValueSortParameter call({
+    Object? code = _sentinel,
+    Object? createdAt = _sentinel,
+    Object? facetId = _sentinel,
+    Object? id = _sentinel,
+    Object? name = _sentinel,
+    Object? updatedAt = _sentinel,
+  }) {
+    _value;
+    return FacetValueSortParameter.fromTrusted(
+      code: _zorphyCopyWithIdentical(code, _sentinel)
+          ? _value.code
+          : code as SortOrder?,
+      createdAt: _zorphyCopyWithIdentical(createdAt, _sentinel)
+          ? _value.createdAt
+          : createdAt as SortOrder?,
+      facetId: _zorphyCopyWithIdentical(facetId, _sentinel)
+          ? _value.facetId
+          : facetId as SortOrder?,
+      id: _zorphyCopyWithIdentical(id, _sentinel)
+          ? _value.id
+          : id as SortOrder?,
+      name: _zorphyCopyWithIdentical(name, _sentinel)
+          ? _value.name
+          : name as SortOrder?,
+      updatedAt: _zorphyCopyWithIdentical(updatedAt, _sentinel)
+          ? _value.updatedAt
+          : updatedAt as SortOrder?,
+    );
+  }
+}
+
+class FacetValueSortParameterMockData {
+  FacetValueSortParameterMockData._();
+
+  static FacetValueSortParameter single({int seed = 0, int depth = 0}) {
+    return FacetValueSortParameter.fromTrusted(
+      code: SortOrder.values[seed % SortOrder.values.length],
+      createdAt: SortOrder.values[seed % SortOrder.values.length],
+      facetId: SortOrder.values[seed % SortOrder.values.length],
+      id: SortOrder.values[seed % SortOrder.values.length],
+      name: SortOrder.values[seed % SortOrder.values.length],
+      updatedAt: SortOrder.values[seed % SortOrder.values.length],
+    );
+  }
+
+  static FacetValueSortParameter? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<FacetValueSortParameter> list({int count = 10}) {
+    return List<FacetValueSortParameter>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+/// Typed lenses over [FacetValueSortParameter] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `FacetValueSortParameter.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class FacetValueSortParameterLenses {
+  const FacetValueSortParameterLenses();
+
+  ZorphyLens<FacetValueSortParameter, SortOrder?> get code =>
+      const ZorphyLens<FacetValueSortParameter, SortOrder?>(
+        path: FacetValueSortParameter.codePointer,
+        get: _getCode,
+        set: _setCode,
+      );
+
+  static SortOrder? _getCode(FacetValueSortParameter root) => root.code;
+
+  static FacetValueSortParameter _setCode(
+    FacetValueSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(code: value);
+
+  ZorphyLens<FacetValueSortParameter, SortOrder?> get createdAt =>
+      const ZorphyLens<FacetValueSortParameter, SortOrder?>(
+        path: FacetValueSortParameter.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static SortOrder? _getCreatedAt(FacetValueSortParameter root) =>
+      root.createdAt;
+
+  static FacetValueSortParameter _setCreatedAt(
+    FacetValueSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(createdAt: value);
+
+  ZorphyLens<FacetValueSortParameter, SortOrder?> get facetId =>
+      const ZorphyLens<FacetValueSortParameter, SortOrder?>(
+        path: FacetValueSortParameter.facetIdPointer,
+        get: _getFacetId,
+        set: _setFacetId,
+      );
+
+  static SortOrder? _getFacetId(FacetValueSortParameter root) => root.facetId;
+
+  static FacetValueSortParameter _setFacetId(
+    FacetValueSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(facetId: value);
+
+  ZorphyLens<FacetValueSortParameter, SortOrder?> get id =>
+      const ZorphyLens<FacetValueSortParameter, SortOrder?>(
+        path: FacetValueSortParameter.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static SortOrder? _getId(FacetValueSortParameter root) => root.id;
+
+  static FacetValueSortParameter _setId(
+    FacetValueSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(id: value);
+
+  ZorphyLens<FacetValueSortParameter, SortOrder?> get name =>
+      const ZorphyLens<FacetValueSortParameter, SortOrder?>(
+        path: FacetValueSortParameter.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static SortOrder? _getName(FacetValueSortParameter root) => root.name;
+
+  static FacetValueSortParameter _setName(
+    FacetValueSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(name: value);
+
+  ZorphyLens<FacetValueSortParameter, SortOrder?> get updatedAt =>
+      const ZorphyLens<FacetValueSortParameter, SortOrder?>(
+        path: FacetValueSortParameter.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static SortOrder? _getUpdatedAt(FacetValueSortParameter root) =>
+      root.updatedAt;
+
+  static FacetValueSortParameter _setUpdatedAt(
+    FacetValueSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(updatedAt: value);
+}
+
+/// Typed field descriptors over [FacetValueSortParameter] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `FacetValueSortParameterFields.all`.
+abstract final class FacetValueSortParameterFields {
+  static const ZorphyField<FacetValueSortParameter, SortOrder?> code =
+      ZorphyField<FacetValueSortParameter, SortOrder?>(
+        name: 'code',
+        jsonKey: 'code',
+        pointer: FacetValueSortParameter.codePointer,
+        get: _getCode,
+        set: _setCode,
+      );
+
+  static const ZorphyField<FacetValueSortParameter, SortOrder?> createdAt =
+      ZorphyField<FacetValueSortParameter, SortOrder?>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: FacetValueSortParameter.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static const ZorphyField<FacetValueSortParameter, SortOrder?> facetId =
+      ZorphyField<FacetValueSortParameter, SortOrder?>(
+        name: 'facetId',
+        jsonKey: 'facetId',
+        pointer: FacetValueSortParameter.facetIdPointer,
+        get: _getFacetId,
+        set: _setFacetId,
+      );
+
+  static const ZorphyField<FacetValueSortParameter, SortOrder?> id =
+      ZorphyField<FacetValueSortParameter, SortOrder?>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: FacetValueSortParameter.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static const ZorphyField<FacetValueSortParameter, SortOrder?> name =
+      ZorphyField<FacetValueSortParameter, SortOrder?>(
+        name: 'name',
+        jsonKey: 'name',
+        pointer: FacetValueSortParameter.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static const ZorphyField<FacetValueSortParameter, SortOrder?> updatedAt =
+      ZorphyField<FacetValueSortParameter, SortOrder?>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: FacetValueSortParameter.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static final List<ZorphyField<FacetValueSortParameter, Object?>> all =
+      List.unmodifiable([
+        code.asObject,
+        createdAt.asObject,
+        facetId.asObject,
+        id.asObject,
+        name.asObject,
+        updatedAt.asObject,
+      ]);
+
+  static SortOrder? _getCode(FacetValueSortParameter root) => root.code;
+
+  static FacetValueSortParameter _setCode(
+    FacetValueSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(code: value);
+
+  static SortOrder? _getCreatedAt(FacetValueSortParameter root) =>
+      root.createdAt;
+
+  static FacetValueSortParameter _setCreatedAt(
+    FacetValueSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(createdAt: value);
+
+  static SortOrder? _getFacetId(FacetValueSortParameter root) => root.facetId;
+
+  static FacetValueSortParameter _setFacetId(
+    FacetValueSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(facetId: value);
+
+  static SortOrder? _getId(FacetValueSortParameter root) => root.id;
+
+  static FacetValueSortParameter _setId(
+    FacetValueSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(id: value);
+
+  static SortOrder? _getName(FacetValueSortParameter root) => root.name;
+
+  static FacetValueSortParameter _setName(
+    FacetValueSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(name: value);
+
+  static SortOrder? _getUpdatedAt(FacetValueSortParameter root) =>
+      root.updatedAt;
+
+  static FacetValueSortParameter _setUpdatedAt(
+    FacetValueSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(updatedAt: value);
 }

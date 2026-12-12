@@ -1,8 +1,6 @@
-import 'package:json_annotation/json_annotation.dart';
-
 import '../enums/error_code.dart';
-
-part 'update_customer_email_address_result.g.dart';
+import '../enum_wire.dart';
+part 'update_customer_email_address_result.json.dart';
 
 sealed class UpdateCustomerEmailAddressResult {
   const UpdateCustomerEmailAddressResult._();
@@ -11,12 +9,16 @@ sealed class UpdateCustomerEmailAddressResult {
     final runtimeType = json['runtimeType'] as String?;
     switch (runtimeType) {
       case 'identifierChangeTokenExpiredError':
+        // TODO(trust-boundary): handle BoundaryErr
         return IdentifierChangeTokenExpiredError.fromJson(json);
       case 'identifierChangeTokenInvalidError':
+        // TODO(trust-boundary): handle BoundaryErr
         return IdentifierChangeTokenInvalidError.fromJson(json);
       case 'nativeAuthStrategyError':
+        // TODO(trust-boundary): handle BoundaryErr
         return NativeAuthStrategyError.fromJson(json);
       case 'success':
+        // TODO(trust-boundary): handle BoundaryErr
         return Success.fromJson(json);
       default:
         throw ArgumentError(
@@ -28,7 +30,6 @@ sealed class UpdateCustomerEmailAddressResult {
   Map<String, dynamic> toJson();
 }
 
-@JsonSerializable(explicitToJson: true)
 class IdentifierChangeTokenExpiredError
     extends UpdateCustomerEmailAddressResult {
   ErrorCode? errorCode;
@@ -44,7 +45,6 @@ class IdentifierChangeTokenExpiredError
       _$IdentifierChangeTokenExpiredErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class IdentifierChangeTokenInvalidError
     extends UpdateCustomerEmailAddressResult {
   ErrorCode? errorCode;
@@ -60,7 +60,6 @@ class IdentifierChangeTokenInvalidError
       _$IdentifierChangeTokenInvalidErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class NativeAuthStrategyError extends UpdateCustomerEmailAddressResult {
   ErrorCode? errorCode;
   String? message;
@@ -73,7 +72,6 @@ class NativeAuthStrategyError extends UpdateCustomerEmailAddressResult {
   Map<String, dynamic> toJson() => _$NativeAuthStrategyErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class Success extends UpdateCustomerEmailAddressResult {
   bool? success;
 

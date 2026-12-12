@@ -1,28 +1,31 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'config_arg_definition.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class ConfigArgDefinition {
-  ConfigArgDefinition({
-    Map<String, dynamic>? this.defaultValue,
-    String? this.description,
-    String? this.label,
-    required bool this.list,
-    required String this.name,
-    required bool this.required_,
-    required String this.type,
-    Map<String, dynamic>? this.ui,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory ConfigArgDefinition.fromJson(Map<String, dynamic> json) =>
-      _$ConfigArgDefinitionFromJson(json);
+final class ConfigArgDefinition implements ZorphyValueBase {
+  ConfigArgDefinition.fromTrusted({
+    Map<String, dynamic>? defaultValue,
+    this.description,
+    this.label,
+    required this.list,
+    required this.name,
+    required this.required_,
+    required this.type,
+    Map<String, dynamic>? ui,
+  }) : defaultValue = defaultValue == null
+           ? null
+           : Map<String, dynamic>.of(defaultValue),
+       ui = ui == null ? null : Map<String, dynamic>.of(ui);
 
   final Map<String, dynamic>? defaultValue;
 
@@ -40,464 +43,702 @@ class ConfigArgDefinition {
 
   final Map<String, dynamic>? ui;
 
-  ConfigArgDefinition copyWith({
-    Map<String, dynamic>? defaultValue,
-    String? description,
-    String? label,
-    bool? list,
-    String? name,
-    bool? required_,
-    String? type,
-    Map<String, dynamic>? ui,
-  }) {
-    return ConfigArgDefinition(
-      defaultValue: defaultValue ?? this.defaultValue,
-      description: description ?? this.description,
-      label: label ?? this.label,
-      list: list ?? this.list,
-      name: name ?? this.name,
-      required_: required_ ?? this.required_,
-      type: type ?? this.type,
-      ui: ui ?? this.ui,
-    );
-  }
+  static const ConfigArgDefinitionLenses lenses = ConfigArgDefinitionLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  ConfigArgDefinition copyWithField<T>(
-    Field<ConfigArgDefinition, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'defaultValue':
-        return copyWith(defaultValue: value as Map<String, dynamic>?);
-      case 'description':
-        return copyWith(description: value as String?);
-      case 'label':
-        return copyWith(label: value as String?);
-      case 'list':
-        return copyWith(list: value as bool);
-      case 'name':
-        return copyWith(name: value as String);
-      case 'required_':
-        return copyWith(required_: value as bool);
-      case 'type':
-        return copyWith(type: value as String);
-      case 'ui':
-        return copyWith(ui: value as Map<String, dynamic>?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'ConfigArgDefinition has no settable field with this name',
-        );
-    }
-  }
+  static const String defaultValuePointer = '/defaultValue';
 
-  ConfigArgDefinition copyWithConfigArgDefinition({
-    Map<String, dynamic>? defaultValue,
-    String? description,
-    String? label,
-    bool? list,
-    String? name,
-    bool? required_,
-    String? type,
-    Map<String, dynamic>? ui,
-  }) {
-    return copyWith(
-      defaultValue: defaultValue,
-      description: description,
-      label: label,
-      list: list,
-      name: name,
-      required_: required_,
-      type: type,
-      ui: ui,
-    );
-  }
+  static const String descriptionPointer = '/description';
 
-  ConfigArgDefinition patchWithConfigArgDefinition([
-    ConfigArgDefinitionPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? ConfigArgDefinitionPatch();
-    final _patchMap = _patcher.patchMap;
-    return ConfigArgDefinition(
-      defaultValue: _patchMap.containsKey(ConfigArgDefinition$.defaultValue)
-          ? ((_patchMap[ConfigArgDefinition$.defaultValue] is Function)
-                    ? _patchMap[ConfigArgDefinition$.defaultValue](
-                        this.defaultValue,
-                      )
-                    : (_patchMap[ConfigArgDefinition$.defaultValue] is Patch)
-                    ? _patchMap[ConfigArgDefinition$.defaultValue].applyTo(
-                        this.defaultValue,
-                      )
-                    : _patchMap[ConfigArgDefinition$.defaultValue])
-                as Map<String, dynamic>?
-          : this.defaultValue,
-      description: _patchMap.containsKey(ConfigArgDefinition$.description)
-          ? ((_patchMap[ConfigArgDefinition$.description] is Function)
-                    ? _patchMap[ConfigArgDefinition$.description](
-                        this.description,
-                      )
-                    : (_patchMap[ConfigArgDefinition$.description] is Patch)
-                    ? _patchMap[ConfigArgDefinition$.description].applyTo(
-                        this.description,
-                      )
-                    : _patchMap[ConfigArgDefinition$.description])
-                as String?
-          : this.description,
-      label: _patchMap.containsKey(ConfigArgDefinition$.label)
-          ? ((_patchMap[ConfigArgDefinition$.label] is Function)
-                    ? _patchMap[ConfigArgDefinition$.label](this.label)
-                    : (_patchMap[ConfigArgDefinition$.label] is Patch)
-                    ? _patchMap[ConfigArgDefinition$.label].applyTo(this.label)
-                    : _patchMap[ConfigArgDefinition$.label])
-                as String?
-          : this.label,
-      list: _patchMap.containsKey(ConfigArgDefinition$.list)
-          ? ((_patchMap[ConfigArgDefinition$.list] is Function)
-                    ? _patchMap[ConfigArgDefinition$.list](this.list)
-                    : (_patchMap[ConfigArgDefinition$.list] is Patch)
-                    ? _patchMap[ConfigArgDefinition$.list].applyTo(this.list)
-                    : _patchMap[ConfigArgDefinition$.list])
-                as bool
-          : this.list,
-      name: _patchMap.containsKey(ConfigArgDefinition$.name_)
-          ? ((_patchMap[ConfigArgDefinition$.name_] is Function)
-                    ? _patchMap[ConfigArgDefinition$.name_](this.name)
-                    : (_patchMap[ConfigArgDefinition$.name_] is Patch)
-                    ? _patchMap[ConfigArgDefinition$.name_].applyTo(this.name)
-                    : _patchMap[ConfigArgDefinition$.name_])
-                as String
-          : this.name,
-      required_: _patchMap.containsKey(ConfigArgDefinition$.required_)
-          ? ((_patchMap[ConfigArgDefinition$.required_] is Function)
-                    ? _patchMap[ConfigArgDefinition$.required_](this.required_)
-                    : (_patchMap[ConfigArgDefinition$.required_] is Patch)
-                    ? _patchMap[ConfigArgDefinition$.required_].applyTo(
-                        this.required_,
-                      )
-                    : _patchMap[ConfigArgDefinition$.required_])
-                as bool
-          : this.required_,
-      type: _patchMap.containsKey(ConfigArgDefinition$.type)
-          ? ((_patchMap[ConfigArgDefinition$.type] is Function)
-                    ? _patchMap[ConfigArgDefinition$.type](this.type)
-                    : (_patchMap[ConfigArgDefinition$.type] is Patch)
-                    ? _patchMap[ConfigArgDefinition$.type].applyTo(this.type)
-                    : _patchMap[ConfigArgDefinition$.type])
-                as String
-          : this.type,
-      ui: _patchMap.containsKey(ConfigArgDefinition$.ui)
-          ? ((_patchMap[ConfigArgDefinition$.ui] is Function)
-                    ? _patchMap[ConfigArgDefinition$.ui](this.ui)
-                    : (_patchMap[ConfigArgDefinition$.ui] is Patch)
-                    ? _patchMap[ConfigArgDefinition$.ui].applyTo(this.ui)
-                    : _patchMap[ConfigArgDefinition$.ui])
-                as Map<String, dynamic>?
-          : this.ui,
-    );
-  }
+  static const String labelPointer = '/label';
+
+  static const String listPointer = '/list';
+
+  static const String namePointer = '/name';
+
+  static const String required_Pointer = '/required_';
+
+  static const String typePointer = '/type';
+
+  static const String uiPointer = '/ui';
+
+  ConfigArgDefinitionCopyWith get copyWith =>
+      _ConfigArgDefinitionCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ConfigArgDefinition &&
-        defaultValue == other.defaultValue &&
-        description == other.description &&
-        label == other.label &&
-        list == other.list &&
-        name == other.name &&
-        required_ == other.required_ &&
-        type == other.type &&
-        ui == other.ui;
+        ZorphyCollections.equals(this.defaultValue, other.defaultValue) &&
+        this.description == other.description &&
+        this.label == other.label &&
+        this.list == other.list &&
+        this.name == other.name &&
+        this.required_ == other.required_ &&
+        this.type == other.type &&
+        ZorphyCollections.equals(this.ui, other.ui);
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.defaultValue,
-      this.description,
-      this.label,
-      this.list,
-      this.name,
-      this.required_,
-      this.type,
-      this.ui,
+  int get hashCode => Object.hashAll([
+    ZorphyCollections.hash(defaultValue),
+    description,
+    label,
+    list,
+    name,
+    required_,
+    type,
+    ZorphyCollections.hash(ui),
+  ]);
+
+  @override
+  String toString() =>
+      'ConfigArgDefinition(defaultValue: ${defaultValue}, description: ${description}, label: ${label}, list: ${list}, name: ${name}, required_: ${required_}, type: ${type}, ui: ${ui})';
+
+  static ZorphyBoundaryResult<ConfigArgDefinition> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<ConfigArgDefinition>(
+        targetType: 'ConfigArgDefinition',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'defaultValue',
+          'description',
+          'label',
+          'list',
+          'name',
+          'required_',
+          'type',
+          'ui',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_defaultValue = rawMap['defaultValue'];
+    Map<String, dynamic>? _defaultValue;
+    if (raw_defaultValue != null) {
+      final map_defaultValue = _boundaryObject(
+        raw_defaultValue,
+        defaultValuePointer,
+        violations,
+      );
+      if (map_defaultValue != null) {
+        final decoded_defaultValue = <String, dynamic>{};
+        for (final entry in map_defaultValue.entries) {
+          final path_defaultValue =
+              defaultValuePointer +
+              '/' +
+              ZorphyPatchWire.pointerToken(entry.key);
+          if (map_defaultValue[entry.key] == null) {
+            decoded_defaultValue[entry.key] = null;
+          } else {
+            final element_defaultValue = _boundaryAs<dynamic>(
+              map_defaultValue[entry.key],
+              path_defaultValue,
+              violations,
+            );
+            if (element_defaultValue != null) {
+              decoded_defaultValue[entry.key] = element_defaultValue;
+            }
+          }
+        }
+        _defaultValue = decoded_defaultValue;
+      }
+    }
+    final Object? raw_description = rawMap['description'];
+    String? _description;
+    if (raw_description != null) {
+      _description = _boundaryAs<String>(
+        raw_description,
+        descriptionPointer,
+        violations,
+      );
+    }
+    final Object? raw_label = rawMap['label'];
+    String? _label;
+    if (raw_label != null) {
+      _label = _boundaryAs<String>(raw_label, labelPointer, violations);
+    }
+    final Object? raw_list = rawMap['list'];
+    final bool? _list = _boundaryAs<bool>(raw_list, listPointer, violations);
+    final Object? raw_name = rawMap['name'];
+    final String? _name = _boundaryAs<String>(
+      raw_name,
+      namePointer,
+      violations,
+    );
+    final Object? raw_required_ = rawMap['required_'];
+    final bool? _required_ = _boundaryAs<bool>(
+      raw_required_,
+      required_Pointer,
+      violations,
+    );
+    final Object? raw_type = rawMap['type'];
+    final String? _type = _boundaryAs<String>(
+      raw_type,
+      typePointer,
+      violations,
+    );
+    final Object? raw_ui = rawMap['ui'];
+    Map<String, dynamic>? _ui;
+    if (raw_ui != null) {
+      final map_ui = _boundaryObject(raw_ui, uiPointer, violations);
+      if (map_ui != null) {
+        final decoded_ui = <String, dynamic>{};
+        for (final entry in map_ui.entries) {
+          final path_ui =
+              uiPointer + '/' + ZorphyPatchWire.pointerToken(entry.key);
+          if (map_ui[entry.key] == null) {
+            decoded_ui[entry.key] = null;
+          } else {
+            final element_ui = _boundaryAs<dynamic>(
+              map_ui[entry.key],
+              path_ui,
+              violations,
+            );
+            if (element_ui != null) {
+              decoded_ui[entry.key] = element_ui;
+            }
+          }
+        }
+        _ui = decoded_ui;
+      }
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ConfigArgDefinition>(
+        targetType: 'ConfigArgDefinition',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ConfigArgDefinition>(
+      ConfigArgDefinition.fromTrusted(
+        defaultValue: _defaultValue,
+        description: _description,
+        label: _label,
+        list: _list!,
+        name: _name!,
+        required_: _required_!,
+        type: _type!,
+        ui: _ui,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'ConfigArgDefinition(' +
-        'defaultValue: ${defaultValue}' +
-        ', ' +
-        'description: ${description}' +
-        ', ' +
-        'label: ${label}' +
-        ', ' +
-        'list: ${list}' +
-        ', ' +
-        'name: ${name}' +
-        ', ' +
-        'required_: ${required_}' +
-        ', ' +
-        'type: ${type}' +
-        ', ' +
-        'ui: ${ui})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$ConfigArgDefinitionToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding ConfigArgDefinition',
+      );
     }
-    return json;
-  }
-}
-
-extension ConfigArgDefinitionPropertyHelpers on ConfigArgDefinition {
-  Map<String, dynamic> get defaultValueRequired {
-    return this.defaultValue ??
-        (throw StateError('defaultValue is required but was null'));
-  }
-
-  bool get hasDefaultValue {
-    return this.defaultValue?.isNotEmpty ?? false;
-  }
-
-  bool get noDefaultValue {
-    return this.defaultValue?.isEmpty ?? true;
-  }
-
-  bool get hasDescription {
-    return this.description?.isNotEmpty == true;
-  }
-
-  bool get noDescription {
-    return this.description?.isEmpty ?? true;
+    final map = <String, Object?>{};
+    final _defaultValue = this.defaultValue;
+    if (_defaultValue != null) {
+      map['defaultValue'] = _defaultValue;
+    }
+    final _description = this.description;
+    if (_description != null) {
+      map['description'] = _description;
+    }
+    final _label = this.label;
+    if (_label != null) {
+      map['label'] = _label;
+    }
+    map['list'] = this.list;
+    map['name'] = this.name;
+    map['required_'] = this.required_;
+    map['type'] = this.type;
+    final _ui = this.ui;
+    if (_ui != null) {
+      map['ui'] = _ui;
+    }
+    return map;
   }
 
-  String get descriptionRequired {
-    return this.description ??
-        (throw StateError('description is required but was null'));
+  static ZorphyBoundaryResult<ConfigArgDefinition> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return ConfigArgDefinition.fromWire(json);
   }
 
-  bool get hasLabel {
-    return this.label?.isNotEmpty == true;
-  }
-
-  bool get noLabel {
-    return this.label?.isEmpty ?? true;
-  }
-
-  String get labelRequired {
-    return this.label ?? (throw StateError('label is required but was null'));
-  }
-
-  bool get hasName {
-    return this.name.isNotEmpty;
-  }
-
-  bool get noName {
-    return this.name.isEmpty;
-  }
-
-  bool get hasType {
-    return this.type.isNotEmpty;
-  }
-
-  bool get noType {
-    return this.type.isEmpty;
-  }
-
-  Map<String, dynamic> get uiRequired {
-    return this.ui ?? (throw StateError('ui is required but was null'));
-  }
-
-  bool get hasUi {
-    return this.ui?.isNotEmpty ?? false;
-  }
-
-  bool get noUi {
-    return this.ui?.isEmpty ?? true;
-  }
-}
-
-extension ConfigArgDefinitionSerialization on ConfigArgDefinition {
   Map<String, dynamic> toJson() {
-    return _$ConfigArgDefinitionToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [ConfigArgDefinition].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<ConfigArgDefinition, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      defaultValuePointer => ZorphyLens<ConfigArgDefinition, Object?>(
+        path: defaultValuePointer,
+        get: (root) => root.defaultValue,
+        set: (root, value) =>
+            root.copyWith(defaultValue: value as Map<String, dynamic>?),
+      ),
+      descriptionPointer => ZorphyLens<ConfigArgDefinition, Object?>(
+        path: descriptionPointer,
+        get: (root) => root.description,
+        set: (root, value) => root.copyWith(description: value as String?),
+      ),
+      labelPointer => ZorphyLens<ConfigArgDefinition, Object?>(
+        path: labelPointer,
+        get: (root) => root.label,
+        set: (root, value) => root.copyWith(label: value as String?),
+      ),
+      listPointer => ZorphyLens<ConfigArgDefinition, Object?>(
+        path: listPointer,
+        get: (root) => root.list,
+        set: (root, value) => root.copyWith(list: value as bool),
+      ),
+      namePointer => ZorphyLens<ConfigArgDefinition, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as String),
+      ),
+      required_Pointer => ZorphyLens<ConfigArgDefinition, Object?>(
+        path: required_Pointer,
+        get: (root) => root.required_,
+        set: (root, value) => root.copyWith(required_: value as bool),
+      ),
+      typePointer => ZorphyLens<ConfigArgDefinition, Object?>(
+        path: typePointer,
+        get: (root) => root.type,
+        set: (root, value) => root.copyWith(type: value as String),
+      ),
+      uiPointer => ZorphyLens<ConfigArgDefinition, Object?>(
+        path: uiPointer,
+        get: (root) => root.ui,
+        set: (root, value) => root.copyWith(ui: value as Map<String, dynamic>?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum ConfigArgDefinition$ {
-  defaultValue,
-  description,
-  label,
-  list,
-  name_,
-  required_,
-  type,
-  ui,
+abstract interface class ConfigArgDefinitionCopyWith {
+  ConfigArgDefinition call({
+    Map<String, dynamic>? defaultValue,
+    String? description,
+    String? label,
+    bool? list,
+    String? name,
+    bool? required_,
+    String? type,
+    Map<String, dynamic>? ui,
+  });
 }
 
-class ConfigArgDefinitionPatch
-    extends PatchBase<ConfigArgDefinition, ConfigArgDefinition$> {
-  ConfigArgDefinition applyTo(ConfigArgDefinition entity) {
-    return entity.patchWithConfigArgDefinition(this);
-  }
+final class _ConfigArgDefinitionCopyWith
+    implements ConfigArgDefinitionCopyWith {
+  const _ConfigArgDefinitionCopyWith(this._value);
 
-  ConfigArgDefinitionPatch withDefaultValue(Map<String, dynamic>? value) {
-    patchMap[ConfigArgDefinition$.defaultValue] = value;
-    return this;
-  }
+  final ConfigArgDefinition _value;
 
-  ConfigArgDefinitionPatch withDescription(String? value) {
-    patchMap[ConfigArgDefinition$.description] = value;
-    return this;
-  }
-
-  ConfigArgDefinitionPatch withLabel(String? value) {
-    patchMap[ConfigArgDefinition$.label] = value;
-    return this;
-  }
-
-  ConfigArgDefinitionPatch withList(bool? value) {
-    patchMap[ConfigArgDefinition$.list] = value;
-    return this;
-  }
-
-  ConfigArgDefinitionPatch withName(String? value) {
-    patchMap[ConfigArgDefinition$.name_] = value;
-    return this;
-  }
-
-  ConfigArgDefinitionPatch withRequired_(bool? value) {
-    patchMap[ConfigArgDefinition$.required_] = value;
-    return this;
-  }
-
-  ConfigArgDefinitionPatch withType(String? value) {
-    patchMap[ConfigArgDefinition$.type] = value;
-    return this;
-  }
-
-  ConfigArgDefinitionPatch withUi(Map<String, dynamic>? value) {
-    patchMap[ConfigArgDefinition$.ui] = value;
-    return this;
+  @override
+  ConfigArgDefinition call({
+    Object? defaultValue = _sentinel,
+    Object? description = _sentinel,
+    Object? label = _sentinel,
+    Object? list,
+    Object? name,
+    Object? required_,
+    Object? type,
+    Object? ui = _sentinel,
+  }) {
+    _value;
+    return ConfigArgDefinition.fromTrusted(
+      defaultValue: _zorphyCopyWithIdentical(defaultValue, _sentinel)
+          ? _value.defaultValue
+          : defaultValue as Map<String, dynamic>?,
+      description: _zorphyCopyWithIdentical(description, _sentinel)
+          ? _value.description
+          : description as String?,
+      label: _zorphyCopyWithIdentical(label, _sentinel)
+          ? _value.label
+          : label as String?,
+      list: list == null ? _value.list : list as bool,
+      name: name == null ? _value.name : name as String,
+      required_: required_ == null ? _value.required_ : required_ as bool,
+      type: type == null ? _value.type : type as String,
+      ui: _zorphyCopyWithIdentical(ui, _sentinel)
+          ? _value.ui
+          : ui as Map<String, dynamic>?,
+    );
   }
 }
 
-/// Field descriptors for [ConfigArgDefinition] query construction
+class ConfigArgDefinitionMockData {
+  ConfigArgDefinitionMockData._();
+
+  static ConfigArgDefinition single({int seed = 0, int depth = 0}) {
+    return ConfigArgDefinition.fromTrusted(
+      defaultValue: {},
+      description: 'description-${seed}',
+      label: 'label-${seed}',
+      list: seed.isEven,
+      name: 'name-${seed}',
+      required_: seed.isEven,
+      type: 'type-${seed}',
+      ui: {},
+    );
+  }
+
+  static ConfigArgDefinition? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<ConfigArgDefinition> list({int count = 10}) {
+    return List<ConfigArgDefinition>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [ConfigArgDefinition] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `ConfigArgDefinition.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ConfigArgDefinitionLenses {
+  const ConfigArgDefinitionLenses();
+
+  ZorphyLens<ConfigArgDefinition, Map<String, dynamic>?> get defaultValue =>
+      const ZorphyLens<ConfigArgDefinition, Map<String, dynamic>?>(
+        path: ConfigArgDefinition.defaultValuePointer,
+        get: _getDefaultValue,
+        set: _setDefaultValue,
+      );
+
+  static Map<String, dynamic>? _getDefaultValue(ConfigArgDefinition root) =>
+      root.defaultValue;
+
+  static ConfigArgDefinition _setDefaultValue(
+    ConfigArgDefinition root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(defaultValue: value);
+
+  ZorphyLens<ConfigArgDefinition, String?> get description =>
+      const ZorphyLens<ConfigArgDefinition, String?>(
+        path: ConfigArgDefinition.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
+      );
+
+  static String? _getDescription(ConfigArgDefinition root) => root.description;
+
+  static ConfigArgDefinition _setDescription(
+    ConfigArgDefinition root,
+    String? value,
+  ) => root.copyWith(description: value);
+
+  ZorphyLens<ConfigArgDefinition, String?> get label =>
+      const ZorphyLens<ConfigArgDefinition, String?>(
+        path: ConfigArgDefinition.labelPointer,
+        get: _getLabel,
+        set: _setLabel,
+      );
+
+  static String? _getLabel(ConfigArgDefinition root) => root.label;
+
+  static ConfigArgDefinition _setLabel(
+    ConfigArgDefinition root,
+    String? value,
+  ) => root.copyWith(label: value);
+
+  ZorphyLens<ConfigArgDefinition, bool> get list =>
+      const ZorphyLens<ConfigArgDefinition, bool>(
+        path: ConfigArgDefinition.listPointer,
+        get: _getList,
+        set: _setList,
+      );
+
+  static bool _getList(ConfigArgDefinition root) => root.list;
+
+  static ConfigArgDefinition _setList(ConfigArgDefinition root, bool value) =>
+      root.copyWith(list: value);
+
+  ZorphyLens<ConfigArgDefinition, String> get name =>
+      const ZorphyLens<ConfigArgDefinition, String>(
+        path: ConfigArgDefinition.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static String _getName(ConfigArgDefinition root) => root.name;
+
+  static ConfigArgDefinition _setName(ConfigArgDefinition root, String value) =>
+      root.copyWith(name: value);
+
+  ZorphyLens<ConfigArgDefinition, bool> get required_ =>
+      const ZorphyLens<ConfigArgDefinition, bool>(
+        path: ConfigArgDefinition.required_Pointer,
+        get: _getRequired_,
+        set: _setRequired_,
+      );
+
+  static bool _getRequired_(ConfigArgDefinition root) => root.required_;
+
+  static ConfigArgDefinition _setRequired_(
+    ConfigArgDefinition root,
+    bool value,
+  ) => root.copyWith(required_: value);
+
+  ZorphyLens<ConfigArgDefinition, String> get type =>
+      const ZorphyLens<ConfigArgDefinition, String>(
+        path: ConfigArgDefinition.typePointer,
+        get: _getType,
+        set: _setType,
+      );
+
+  static String _getType(ConfigArgDefinition root) => root.type;
+
+  static ConfigArgDefinition _setType(ConfigArgDefinition root, String value) =>
+      root.copyWith(type: value);
+
+  ZorphyLens<ConfigArgDefinition, Map<String, dynamic>?> get ui =>
+      const ZorphyLens<ConfigArgDefinition, Map<String, dynamic>?>(
+        path: ConfigArgDefinition.uiPointer,
+        get: _getUi,
+        set: _setUi,
+      );
+
+  static Map<String, dynamic>? _getUi(ConfigArgDefinition root) => root.ui;
+
+  static ConfigArgDefinition _setUi(
+    ConfigArgDefinition root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(ui: value);
+}
+
+/// Typed field descriptors over [ConfigArgDefinition] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `ConfigArgDefinitionFields.all`.
 abstract final class ConfigArgDefinitionFields {
-  static const defaultValue = Field<ConfigArgDefinition, Map<String, dynamic>?>(
-    'defaultValue',
-    _$defaultValue,
+  static const ZorphyField<ConfigArgDefinition, Map<String, dynamic>?>
+  defaultValue = ZorphyField<ConfigArgDefinition, Map<String, dynamic>?>(
+    name: 'defaultValue',
+    jsonKey: 'defaultValue',
+    pointer: ConfigArgDefinition.defaultValuePointer,
+    get: _getDefaultValue,
+    set: _setDefaultValue,
   );
 
-  static const description = Field<ConfigArgDefinition, String?>(
-    'description',
-    _$description,
-  );
+  static const ZorphyField<ConfigArgDefinition, String?> description =
+      ZorphyField<ConfigArgDefinition, String?>(
+        name: 'description',
+        jsonKey: 'description',
+        pointer: ConfigArgDefinition.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
+      );
 
-  static const label = Field<ConfigArgDefinition, String?>('label', _$label);
+  static const ZorphyField<ConfigArgDefinition, String?> label =
+      ZorphyField<ConfigArgDefinition, String?>(
+        name: 'label',
+        jsonKey: 'label',
+        pointer: ConfigArgDefinition.labelPointer,
+        get: _getLabel,
+        set: _setLabel,
+      );
 
-  static const list = Field<ConfigArgDefinition, bool>('list', _$list);
+  static const ZorphyField<ConfigArgDefinition, bool> list =
+      ZorphyField<ConfigArgDefinition, bool>(
+        name: 'list',
+        jsonKey: 'list',
+        pointer: ConfigArgDefinition.listPointer,
+        get: _getList,
+        set: _setList,
+      );
 
-  static const name = Field<ConfigArgDefinition, String>('name', _$name);
+  static const ZorphyField<ConfigArgDefinition, String> name =
+      ZorphyField<ConfigArgDefinition, String>(
+        name: 'name',
+        jsonKey: 'name',
+        pointer: ConfigArgDefinition.namePointer,
+        get: _getName,
+        set: _setName,
+      );
 
-  static const required_ = Field<ConfigArgDefinition, bool>(
-    'required_',
-    _$required_,
-  );
+  static const ZorphyField<ConfigArgDefinition, bool> required_ =
+      ZorphyField<ConfigArgDefinition, bool>(
+        name: 'required_',
+        jsonKey: 'required_',
+        pointer: ConfigArgDefinition.required_Pointer,
+        get: _getRequired_,
+        set: _setRequired_,
+      );
 
-  static const type = Field<ConfigArgDefinition, String>('type', _$type);
+  static const ZorphyField<ConfigArgDefinition, String> type =
+      ZorphyField<ConfigArgDefinition, String>(
+        name: 'type',
+        jsonKey: 'type',
+        pointer: ConfigArgDefinition.typePointer,
+        get: _getType,
+        set: _setType,
+      );
 
-  static const ui = Field<ConfigArgDefinition, Map<String, dynamic>?>(
-    'ui',
-    _$ui,
-  );
+  static const ZorphyField<ConfigArgDefinition, Map<String, dynamic>?> ui =
+      ZorphyField<ConfigArgDefinition, Map<String, dynamic>?>(
+        name: 'ui',
+        jsonKey: 'ui',
+        pointer: ConfigArgDefinition.uiPointer,
+        get: _getUi,
+        set: _setUi,
+      );
 
-  static Map<String, dynamic>? _$defaultValue(ConfigArgDefinition e) {
-    return e.defaultValue;
-  }
+  static final List<ZorphyField<ConfigArgDefinition, Object?>> all =
+      List.unmodifiable([
+        defaultValue.asObject,
+        description.asObject,
+        label.asObject,
+        list.asObject,
+        name.asObject,
+        required_.asObject,
+        type.asObject,
+        ui.asObject,
+      ]);
 
-  static String? _$description(ConfigArgDefinition e) {
-    return e.description;
-  }
+  static Map<String, dynamic>? _getDefaultValue(ConfigArgDefinition root) =>
+      root.defaultValue;
 
-  static String? _$label(ConfigArgDefinition e) {
-    return e.label;
-  }
+  static ConfigArgDefinition _setDefaultValue(
+    ConfigArgDefinition root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(defaultValue: value);
 
-  static bool _$list(ConfigArgDefinition e) {
-    return e.list;
-  }
+  static String? _getDescription(ConfigArgDefinition root) => root.description;
 
-  static String _$name(ConfigArgDefinition e) {
-    return e.name;
-  }
+  static ConfigArgDefinition _setDescription(
+    ConfigArgDefinition root,
+    String? value,
+  ) => root.copyWith(description: value);
 
-  static bool _$required_(ConfigArgDefinition e) {
-    return e.required_;
-  }
+  static String? _getLabel(ConfigArgDefinition root) => root.label;
 
-  static String _$type(ConfigArgDefinition e) {
-    return e.type;
-  }
+  static ConfigArgDefinition _setLabel(
+    ConfigArgDefinition root,
+    String? value,
+  ) => root.copyWith(label: value);
 
-  static Map<String, dynamic>? _$ui(ConfigArgDefinition e) {
-    return e.ui;
-  }
-}
+  static bool _getList(ConfigArgDefinition root) => root.list;
 
-extension ConfigArgDefinitionCompareE on ConfigArgDefinition {
-  Map<String, dynamic> compareToConfigArgDefinition(ConfigArgDefinition other) {
-    final Map<String, dynamic> diff = {};
+  static ConfigArgDefinition _setList(ConfigArgDefinition root, bool value) =>
+      root.copyWith(list: value);
 
-    if (defaultValue != other.defaultValue) {
-      diff['defaultValue'] = () => other.defaultValue;
-    }
+  static String _getName(ConfigArgDefinition root) => root.name;
 
-    if (description != other.description) {
-      diff['description'] = () => other.description;
-    }
+  static ConfigArgDefinition _setName(ConfigArgDefinition root, String value) =>
+      root.copyWith(name: value);
 
-    if (label != other.label) {
-      diff['label'] = () => other.label;
-    }
+  static bool _getRequired_(ConfigArgDefinition root) => root.required_;
 
-    if (list != other.list) {
-      diff['list'] = () => other.list;
-    }
+  static ConfigArgDefinition _setRequired_(
+    ConfigArgDefinition root,
+    bool value,
+  ) => root.copyWith(required_: value);
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
+  static String _getType(ConfigArgDefinition root) => root.type;
 
-    if (required_ != other.required_) {
-      diff['required_'] = () => other.required_;
-    }
+  static ConfigArgDefinition _setType(ConfigArgDefinition root, String value) =>
+      root.copyWith(type: value);
 
-    if (type != other.type) {
-      diff['type'] = () => other.type;
-    }
+  static Map<String, dynamic>? _getUi(ConfigArgDefinition root) => root.ui;
 
-    if (ui != other.ui) {
-      diff['ui'] = () => other.ui;
-    }
-    return diff;
-  }
+  static ConfigArgDefinition _setUi(
+    ConfigArgDefinition root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(ui: value);
 }

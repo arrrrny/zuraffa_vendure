@@ -51,7 +51,7 @@ class DataOrderRepository implements OrderRepository {
   }) {
     return _dataSource.mutate<ActiveOrderResult>(
       setOrderShippingAddressMutation,
-      variables: {'input': input.toJson()},
+      variables: {'input': input.toWire()},
       headers: const {},
       fromJson: ActiveOrderResult.fromJson,
       expectedDataType: 'setOrderShippingAddress',
@@ -64,7 +64,7 @@ class DataOrderRepository implements OrderRepository {
   }) {
     return _dataSource.mutate<ActiveOrderResult>(
       setOrderBillingAddressMutation,
-      variables: {'input': input.toJson()},
+      variables: {'input': input.toWire()},
       headers: const {},
       fromJson: ActiveOrderResult.fromJson,
       expectedDataType: 'setOrderBillingAddress',
@@ -77,7 +77,7 @@ class DataOrderRepository implements OrderRepository {
       getActiveOrderQuery,
       variables: {},
       headers: const {},
-      fromJson: Order.fromJson,
+      fromJson: (json) => Order.fromWire(json).getOrThrow(),
       expectedDataType: 'activeOrder',
     );
   }
@@ -88,7 +88,7 @@ class DataOrderRepository implements OrderRepository {
   }) {
     return _dataSource.mutate<AddPaymentToOrderResult>(
       addPaymentToOrderMutation,
-      variables: {'input': input.toJson()},
+      variables: {'input': input.toWire()},
       headers: const {},
       fromJson: AddPaymentToOrderResult.fromJson,
       expectedDataType: 'addPaymentToOrder',
@@ -101,7 +101,7 @@ class DataOrderRepository implements OrderRepository {
       getOrderByCodeQuery,
       variables: {'code': code},
       headers: const {},
-      fromJson: Order.fromJson,
+      fromJson: (json) => Order.fromWire(json).getOrThrow(),
       expectedDataType: 'orderByCode',
     );
   }
@@ -112,7 +112,7 @@ class DataOrderRepository implements OrderRepository {
       getPaymentMethodsQuery,
       variables: {},
       headers: const {},
-      fromJson: PaymentMethodQuote.fromJson,
+      fromJson: (json) => PaymentMethodQuote.fromWire(json).getOrThrow(),
       expectedDataType: 'eligiblePaymentMethods',
     );
   }
@@ -123,7 +123,7 @@ class DataOrderRepository implements OrderRepository {
       getShippingMethodsQuery,
       variables: {},
       headers: const {},
-      fromJson: ShippingMethodQuote.fromJson,
+      fromJson: (json) => ShippingMethodQuote.fromWire(json).getOrThrow(),
       expectedDataType: 'eligibleShippingMethods',
     );
   }
@@ -134,7 +134,7 @@ class DataOrderRepository implements OrderRepository {
   }) {
     return _dataSource.mutate<SetCustomerForOrderResult>(
       setCustomerForOrderMutation,
-      variables: {'input': input.toJson()},
+      variables: {'input': input.toWire()},
       headers: const {},
       fromJson: SetCustomerForOrderResult.fromJson,
       expectedDataType: 'setCustomerForOrder',
@@ -206,7 +206,7 @@ class DataOrderRepository implements OrderRepository {
       removeCouponCodeMutation,
       variables: {'couponCode': couponCode},
       headers: const {},
-      fromJson: Order.fromJson,
+      fromJson: (json) => Order.fromWire(json).getOrThrow(),
       expectedDataType: 'removeCouponCode',
     );
   }
@@ -230,7 +230,7 @@ class DataOrderRepository implements OrderRepository {
   }) {
     return _dataSource.mutate<ActiveOrderResult>(
       setOrderCustomFieldsMutation,
-      variables: {'input': input.toJson()},
+      variables: {'input': input.toWire()},
       headers: const {},
       fromJson: ActiveOrderResult.fromJson,
       expectedDataType: 'setOrderCustomFields',

@@ -4,11 +4,10 @@ import '../configurable_operation/configurable_operation.dart';
 import '../promotion_translation/promotion_translation.dart';
 
 part 'promotion.zorphy.dart';
-part 'promotion.g.dart';
 
 /// Vendure `Promotion` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $Promotion {
   List<ConfigurableOperation> get actions;
   List<ConfigurableOperation> get conditions;

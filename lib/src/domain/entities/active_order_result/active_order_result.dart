@@ -1,5 +1,3 @@
-import 'package:json_annotation/json_annotation.dart';
-
 import '../discount/discount.dart';
 import '../fulfillment/fulfillment.dart';
 import '../history_entry_list/history_entry_list.dart';
@@ -13,8 +11,8 @@ import '../surcharge/surcharge.dart';
 import '../enums/currency_code.dart';
 import '../enums/error_code.dart';
 import '../enums/order_type.dart';
-
-part 'active_order_result.g.dart';
+import '../enum_wire.dart';
+part 'active_order_result.json.dart';
 
 sealed class ActiveOrderResult {
   const ActiveOrderResult._();
@@ -23,8 +21,10 @@ sealed class ActiveOrderResult {
     final runtimeType = json['runtimeType'] as String?;
     switch (runtimeType) {
       case 'noActiveOrderError':
+        // TODO(trust-boundary): handle BoundaryErr
         return NoActiveOrderError.fromJson(json);
       case 'order':
+        // TODO(trust-boundary): handle BoundaryErr
         return Order.fromJson(json);
       default:
         throw ArgumentError('Unknown ActiveOrderResult variant: $runtimeType');
@@ -34,7 +34,6 @@ sealed class ActiveOrderResult {
   Map<String, dynamic> toJson();
 }
 
-@JsonSerializable(explicitToJson: true)
 class NoActiveOrderError extends ActiveOrderResult {
   ErrorCode? errorCode;
   String? message;
@@ -47,7 +46,6 @@ class NoActiveOrderError extends ActiveOrderResult {
   Map<String, dynamic> toJson() => _$NoActiveOrderErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class Order extends ActiveOrderResult {
   bool? active;
   OrderAddress? billingAddress;

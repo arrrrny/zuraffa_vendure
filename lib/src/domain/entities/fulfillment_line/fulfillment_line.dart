@@ -4,11 +4,10 @@ import '../fulfillment/fulfillment.dart';
 import '../order_line/order_line.dart';
 
 part 'fulfillment_line.zorphy.dart';
-part 'fulfillment_line.g.dart';
 
 /// Vendure `FulfillmentLine` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyValue()
 abstract class $FulfillmentLine {
   Fulfillment get fulfillment;
   String get fulfillmentId;

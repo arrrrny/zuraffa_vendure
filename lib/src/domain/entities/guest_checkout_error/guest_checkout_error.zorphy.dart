@@ -1,23 +1,14 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'guest_checkout_error.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class GuestCheckoutError {
-  GuestCheckoutError({
-    required ErrorCode this.errorCode,
-    required String this.errorDetail,
-    required String this.message,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class GuestCheckoutError implements ZorphyValueBase {
+  const GuestCheckoutError.fromTrusted({
+    required this.errorCode,
+    required this.errorDetail,
+    required this.message,
   });
-
-  factory GuestCheckoutError.fromJson(Map<String, dynamic> json) =>
-      _$GuestCheckoutErrorFromJson(json);
 
   final ErrorCode errorCode;
 
@@ -25,351 +16,361 @@ class GuestCheckoutError {
 
   final String message;
 
-  GuestCheckoutError copyWith({
-    ErrorCode? errorCode,
-    String? errorDetail,
-    String? message,
-  }) {
-    return GuestCheckoutError(
-      errorCode: errorCode ?? this.errorCode,
-      errorDetail: errorDetail ?? this.errorDetail,
-      message: message ?? this.message,
-    );
-  }
+  static const GuestCheckoutErrorLenses lenses = GuestCheckoutErrorLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  GuestCheckoutError copyWithField<T>(
-    Field<GuestCheckoutError, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'errorCode':
-        return copyWith(errorCode: value as ErrorCode);
-      case 'errorDetail':
-        return copyWith(errorDetail: value as String);
-      case 'message':
-        return copyWith(message: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'GuestCheckoutError has no settable field with this name',
-        );
-    }
-  }
+  static const String errorCodePointer = '/errorCode';
 
-  GuestCheckoutError copyWithGuestCheckoutError({
-    ErrorCode? errorCode,
-    String? errorDetail,
-    String? message,
-  }) {
-    return copyWith(
-      errorCode: errorCode,
-      errorDetail: errorDetail,
-      message: message,
-    );
-  }
+  static const String errorDetailPointer = '/errorDetail';
 
-  GuestCheckoutError patchWithGuestCheckoutError([
-    GuestCheckoutErrorPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? GuestCheckoutErrorPatch();
-    final _patchMap = _patcher.patchMap;
-    return GuestCheckoutError(
-      errorCode: _patchMap.containsKey(GuestCheckoutError$.errorCode)
-          ? ((_patchMap[GuestCheckoutError$.errorCode] is Function)
-                    ? _patchMap[GuestCheckoutError$.errorCode](this.errorCode)
-                    : (_patchMap[GuestCheckoutError$.errorCode] is Patch)
-                    ? _patchMap[GuestCheckoutError$.errorCode].applyTo(
-                        this.errorCode,
-                      )
-                    : _patchMap[GuestCheckoutError$.errorCode])
-                as ErrorCode
-          : this.errorCode,
-      errorDetail: _patchMap.containsKey(GuestCheckoutError$.errorDetail)
-          ? ((_patchMap[GuestCheckoutError$.errorDetail] is Function)
-                    ? _patchMap[GuestCheckoutError$.errorDetail](
-                        this.errorDetail,
-                      )
-                    : (_patchMap[GuestCheckoutError$.errorDetail] is Patch)
-                    ? _patchMap[GuestCheckoutError$.errorDetail].applyTo(
-                        this.errorDetail,
-                      )
-                    : _patchMap[GuestCheckoutError$.errorDetail])
-                as String
-          : this.errorDetail,
-      message: _patchMap.containsKey(GuestCheckoutError$.message)
-          ? ((_patchMap[GuestCheckoutError$.message] is Function)
-                    ? _patchMap[GuestCheckoutError$.message](this.message)
-                    : (_patchMap[GuestCheckoutError$.message] is Patch)
-                    ? _patchMap[GuestCheckoutError$.message].applyTo(
-                        this.message,
-                      )
-                    : _patchMap[GuestCheckoutError$.message])
-                as String
-          : this.message,
-    );
-  }
+  static const String messagePointer = '/message';
+
+  GuestCheckoutErrorCopyWith get copyWith => _GuestCheckoutErrorCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is GuestCheckoutError &&
-        errorCode == other.errorCode &&
-        errorDetail == other.errorDetail &&
-        message == other.message;
+        this.errorCode == other.errorCode &&
+        this.errorDetail == other.errorDetail &&
+        this.message == other.message;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.errorCode, this.errorDetail, this.message);
-  }
+  int get hashCode => Object.hashAll([errorCode, errorDetail, message]);
 
   @override
-  String toString() {
-    return 'GuestCheckoutError(' +
-        'errorCode: ${errorCode}' +
-        ', ' +
-        'errorDetail: ${errorDetail}' +
-        ', ' +
-        'message: ${message})';
-  }
+  String toString() =>
+      'GuestCheckoutError(errorCode: ${errorCode}, errorDetail: ${errorDetail}, message: ${message})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$GuestCheckoutErrorToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<GuestCheckoutError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension GuestCheckoutErrorPropertyHelpers on GuestCheckoutError {
-  bool get isErrorCodeAlreadyLoggedInError {
-    return this.errorCode == ErrorCode.alreadyLoggedInError;
-  }
-
-  bool get isErrorCodeCouponCodeExpiredError {
-    return this.errorCode == ErrorCode.couponCodeExpiredError;
-  }
-
-  bool get isErrorCodeCouponCodeInvalidError {
-    return this.errorCode == ErrorCode.couponCodeInvalidError;
-  }
-
-  bool get isErrorCodeCouponCodeLimitError {
-    return this.errorCode == ErrorCode.couponCodeLimitError;
-  }
-
-  bool get isErrorCodeEmailAddressConflictError {
-    return this.errorCode == ErrorCode.emailAddressConflictError;
-  }
-
-  bool get isErrorCodeGuestCheckoutError {
-    return this.errorCode == ErrorCode.guestCheckoutError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenExpiredError {
-    return this.errorCode == ErrorCode.identifierChangeTokenExpiredError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenInvalidError {
-    return this.errorCode == ErrorCode.identifierChangeTokenInvalidError;
-  }
-
-  bool get isErrorCodeIneligiblePaymentMethodError {
-    return this.errorCode == ErrorCode.ineligiblePaymentMethodError;
-  }
-
-  bool get isErrorCodeIneligibleShippingMethodError {
-    return this.errorCode == ErrorCode.ineligibleShippingMethodError;
-  }
-
-  bool get isErrorCodeInsufficientStockError {
-    return this.errorCode == ErrorCode.insufficientStockError;
-  }
-
-  bool get isErrorCodeInvalidCredentialsError {
-    return this.errorCode == ErrorCode.invalidCredentialsError;
-  }
-
-  bool get isErrorCodeMissingPasswordError {
-    return this.errorCode == ErrorCode.missingPasswordError;
-  }
-
-  bool get isErrorCodeNativeAuthStrategyError {
-    return this.errorCode == ErrorCode.nativeAuthStrategyError;
-  }
-
-  bool get isErrorCodeNegativeQuantityError {
-    return this.errorCode == ErrorCode.negativeQuantityError;
-  }
-
-  bool get isErrorCodeNotVerifiedError {
-    return this.errorCode == ErrorCode.notVerifiedError;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<GuestCheckoutError>(
+        targetType: 'GuestCheckoutError',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'errorCode', 'errorDetail', 'message'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_errorCode = rawMap['errorCode'];
+    final ErrorCode? _errorCode = ZorphyPatchWire.enumByName<ErrorCode>(
+      ErrorCode.values,
+      raw_errorCode,
+      errorCodePointer,
+      violations,
+    );
+    final Object? raw_errorDetail = rawMap['errorDetail'];
+    final String? _errorDetail = _boundaryAs<String>(
+      raw_errorDetail,
+      errorDetailPointer,
+      violations,
+    );
+    final Object? raw_message = rawMap['message'];
+    final String? _message = _boundaryAs<String>(
+      raw_message,
+      messagePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<GuestCheckoutError>(
+        targetType: 'GuestCheckoutError',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<GuestCheckoutError>(
+      GuestCheckoutError.fromTrusted(
+        errorCode: _errorCode!,
+        errorDetail: _errorDetail!,
+        message: _message!,
+      ),
+    );
   }
 
-  bool get isErrorCodeNoActiveOrderError {
-    return this.errorCode == ErrorCode.noActiveOrderError;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding GuestCheckoutError',
+      );
+    }
+    final map = <String, Object?>{};
+    map['errorCode'] = this.errorCode.name;
+    map['errorDetail'] = this.errorDetail;
+    map['message'] = this.message;
+    return map;
   }
 
-  bool get isErrorCodeOrderLimitError {
-    return this.errorCode == ErrorCode.orderLimitError;
+  static ZorphyBoundaryResult<GuestCheckoutError> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return GuestCheckoutError.fromWire(json);
   }
 
-  bool get isErrorCodeOrderModificationError {
-    return this.errorCode == ErrorCode.orderModificationError;
-  }
-
-  bool get isErrorCodeOrderPaymentStateError {
-    return this.errorCode == ErrorCode.orderPaymentStateError;
-  }
-
-  bool get isErrorCodeOrderStateTransitionError {
-    return this.errorCode == ErrorCode.orderStateTransitionError;
-  }
-
-  bool get isErrorCodePasswordAlreadySetError {
-    return this.errorCode == ErrorCode.passwordAlreadySetError;
-  }
-
-  bool get isErrorCodePasswordResetTokenExpiredError {
-    return this.errorCode == ErrorCode.passwordResetTokenExpiredError;
-  }
-
-  bool get isErrorCodePasswordResetTokenInvalidError {
-    return this.errorCode == ErrorCode.passwordResetTokenInvalidError;
-  }
-
-  bool get isErrorCodePasswordValidationError {
-    return this.errorCode == ErrorCode.passwordValidationError;
-  }
-
-  bool get isErrorCodePaymentDeclinedError {
-    return this.errorCode == ErrorCode.paymentDeclinedError;
-  }
-
-  bool get isErrorCodePaymentFailedError {
-    return this.errorCode == ErrorCode.paymentFailedError;
-  }
-
-  bool get isErrorCodeUnknownError {
-    return this.errorCode == ErrorCode.unknownError;
-  }
-
-  bool get isErrorCodeVerificationTokenExpiredError {
-    return this.errorCode == ErrorCode.verificationTokenExpiredError;
-  }
-
-  bool get isErrorCodeVerificationTokenInvalidError {
-    return this.errorCode == ErrorCode.verificationTokenInvalidError;
-  }
-
-  bool get hasErrorDetail {
-    return this.errorDetail.isNotEmpty;
-  }
-
-  bool get noErrorDetail {
-    return this.errorDetail.isEmpty;
-  }
-
-  bool get hasMessage {
-    return this.message.isNotEmpty;
-  }
-
-  bool get noMessage {
-    return this.message.isEmpty;
-  }
-}
-
-extension GuestCheckoutErrorSerialization on GuestCheckoutError {
   Map<String, dynamic> toJson() {
-    return _$GuestCheckoutErrorToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [GuestCheckoutError].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<GuestCheckoutError, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      errorCodePointer => ZorphyLens<GuestCheckoutError, Object?>(
+        path: errorCodePointer,
+        get: (root) => root.errorCode,
+        set: (root, value) => root.copyWith(errorCode: value as ErrorCode),
+      ),
+      errorDetailPointer => ZorphyLens<GuestCheckoutError, Object?>(
+        path: errorDetailPointer,
+        get: (root) => root.errorDetail,
+        set: (root, value) => root.copyWith(errorDetail: value as String),
+      ),
+      messagePointer => ZorphyLens<GuestCheckoutError, Object?>(
+        path: messagePointer,
+        get: (root) => root.message,
+        set: (root, value) => root.copyWith(message: value as String),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum GuestCheckoutError$ { errorCode, errorDetail, message }
+abstract interface class GuestCheckoutErrorCopyWith {
+  GuestCheckoutError call({
+    ErrorCode? errorCode,
+    String? errorDetail,
+    String? message,
+  });
+}
 
-class GuestCheckoutErrorPatch
-    extends PatchBase<GuestCheckoutError, GuestCheckoutError$> {
-  GuestCheckoutError applyTo(GuestCheckoutError entity) {
-    return entity.patchWithGuestCheckoutError(this);
-  }
+final class _GuestCheckoutErrorCopyWith implements GuestCheckoutErrorCopyWith {
+  const _GuestCheckoutErrorCopyWith(this._value);
 
-  GuestCheckoutErrorPatch withErrorCode(ErrorCode? value) {
-    patchMap[GuestCheckoutError$.errorCode] = value;
-    return this;
-  }
+  final GuestCheckoutError _value;
 
-  GuestCheckoutErrorPatch withErrorDetail(String? value) {
-    patchMap[GuestCheckoutError$.errorDetail] = value;
-    return this;
-  }
-
-  GuestCheckoutErrorPatch withMessage(String? value) {
-    patchMap[GuestCheckoutError$.message] = value;
-    return this;
+  @override
+  GuestCheckoutError call({
+    Object? errorCode,
+    Object? errorDetail,
+    Object? message,
+  }) {
+    _value;
+    return GuestCheckoutError.fromTrusted(
+      errorCode: errorCode == null ? _value.errorCode : errorCode as ErrorCode,
+      errorDetail: errorDetail == null
+          ? _value.errorDetail
+          : errorDetail as String,
+      message: message == null ? _value.message : message as String,
+    );
   }
 }
 
-/// Field descriptors for [GuestCheckoutError] query construction
+class GuestCheckoutErrorMockData {
+  GuestCheckoutErrorMockData._();
+
+  static GuestCheckoutError single({int seed = 0, int depth = 0}) {
+    return GuestCheckoutError.fromTrusted(
+      errorCode: ErrorCode.values[seed % ErrorCode.values.length],
+      errorDetail: 'errordetail-${seed}',
+      message: 'message-${seed}',
+    );
+  }
+
+  static GuestCheckoutError? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<GuestCheckoutError> list({int count = 10}) {
+    return List<GuestCheckoutError>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [GuestCheckoutError] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `GuestCheckoutError.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class GuestCheckoutErrorLenses {
+  const GuestCheckoutErrorLenses();
+
+  ZorphyLens<GuestCheckoutError, ErrorCode> get errorCode =>
+      const ZorphyLens<GuestCheckoutError, ErrorCode>(
+        path: GuestCheckoutError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
+
+  static ErrorCode _getErrorCode(GuestCheckoutError root) => root.errorCode;
+
+  static GuestCheckoutError _setErrorCode(
+    GuestCheckoutError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
+
+  ZorphyLens<GuestCheckoutError, String> get errorDetail =>
+      const ZorphyLens<GuestCheckoutError, String>(
+        path: GuestCheckoutError.errorDetailPointer,
+        get: _getErrorDetail,
+        set: _setErrorDetail,
+      );
+
+  static String _getErrorDetail(GuestCheckoutError root) => root.errorDetail;
+
+  static GuestCheckoutError _setErrorDetail(
+    GuestCheckoutError root,
+    String value,
+  ) => root.copyWith(errorDetail: value);
+
+  ZorphyLens<GuestCheckoutError, String> get message =>
+      const ZorphyLens<GuestCheckoutError, String>(
+        path: GuestCheckoutError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static String _getMessage(GuestCheckoutError root) => root.message;
+
+  static GuestCheckoutError _setMessage(
+    GuestCheckoutError root,
+    String value,
+  ) => root.copyWith(message: value);
+}
+
+/// Typed field descriptors over [GuestCheckoutError] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `GuestCheckoutErrorFields.all`.
 abstract final class GuestCheckoutErrorFields {
-  static const errorCode = Field<GuestCheckoutError, ErrorCode>(
-    'errorCode',
-    _$errorCode,
-  );
+  static const ZorphyField<GuestCheckoutError, ErrorCode> errorCode =
+      ZorphyField<GuestCheckoutError, ErrorCode>(
+        name: 'errorCode',
+        jsonKey: 'errorCode',
+        pointer: GuestCheckoutError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
 
-  static const errorDetail = Field<GuestCheckoutError, String>(
-    'errorDetail',
-    _$errorDetail,
-  );
+  static const ZorphyField<GuestCheckoutError, String> errorDetail =
+      ZorphyField<GuestCheckoutError, String>(
+        name: 'errorDetail',
+        jsonKey: 'errorDetail',
+        pointer: GuestCheckoutError.errorDetailPointer,
+        get: _getErrorDetail,
+        set: _setErrorDetail,
+      );
 
-  static const message = Field<GuestCheckoutError, String>(
-    'message',
-    _$message,
-  );
+  static const ZorphyField<GuestCheckoutError, String> message =
+      ZorphyField<GuestCheckoutError, String>(
+        name: 'message',
+        jsonKey: 'message',
+        pointer: GuestCheckoutError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
 
-  static ErrorCode _$errorCode(GuestCheckoutError e) {
-    return e.errorCode;
-  }
+  static final List<ZorphyField<GuestCheckoutError, Object?>> all =
+      List.unmodifiable([
+        errorCode.asObject,
+        errorDetail.asObject,
+        message.asObject,
+      ]);
 
-  static String _$errorDetail(GuestCheckoutError e) {
-    return e.errorDetail;
-  }
+  static ErrorCode _getErrorCode(GuestCheckoutError root) => root.errorCode;
 
-  static String _$message(GuestCheckoutError e) {
-    return e.message;
-  }
-}
+  static GuestCheckoutError _setErrorCode(
+    GuestCheckoutError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
 
-extension GuestCheckoutErrorCompareE on GuestCheckoutError {
-  Map<String, dynamic> compareToGuestCheckoutError(GuestCheckoutError other) {
-    final Map<String, dynamic> diff = {};
+  static String _getErrorDetail(GuestCheckoutError root) => root.errorDetail;
 
-    if (errorCode != other.errorCode) {
-      diff['errorCode'] = () => other.errorCode;
-    }
+  static GuestCheckoutError _setErrorDetail(
+    GuestCheckoutError root,
+    String value,
+  ) => root.copyWith(errorDetail: value);
 
-    if (errorDetail != other.errorDetail) {
-      diff['errorDetail'] = () => other.errorDetail;
-    }
+  static String _getMessage(GuestCheckoutError root) => root.message;
 
-    if (message != other.message) {
-      diff['message'] = () => other.message;
-    }
-    return diff;
-  }
+  static GuestCheckoutError _setMessage(
+    GuestCheckoutError root,
+    String value,
+  ) => root.copyWith(message: value);
 }

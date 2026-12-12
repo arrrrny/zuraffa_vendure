@@ -1,23 +1,14 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'password_validation_error.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class PasswordValidationError {
-  PasswordValidationError({
-    required ErrorCode this.errorCode,
-    required String this.message,
-    required String this.validationErrorMessage,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class PasswordValidationError implements ZorphyValueBase {
+  const PasswordValidationError.fromTrusted({
+    required this.errorCode,
+    required this.message,
+    required this.validationErrorMessage,
   });
-
-  factory PasswordValidationError.fromJson(Map<String, dynamic> json) =>
-      _$PasswordValidationErrorFromJson(json);
 
   final ErrorCode errorCode;
 
@@ -25,363 +16,377 @@ class PasswordValidationError {
 
   final String validationErrorMessage;
 
-  PasswordValidationError copyWith({
-    ErrorCode? errorCode,
-    String? message,
-    String? validationErrorMessage,
-  }) {
-    return PasswordValidationError(
-      errorCode: errorCode ?? this.errorCode,
-      message: message ?? this.message,
-      validationErrorMessage:
-          validationErrorMessage ?? this.validationErrorMessage,
-    );
-  }
+  static const PasswordValidationErrorLenses lenses =
+      PasswordValidationErrorLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  PasswordValidationError copyWithField<T>(
-    Field<PasswordValidationError, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'errorCode':
-        return copyWith(errorCode: value as ErrorCode);
-      case 'message':
-        return copyWith(message: value as String);
-      case 'validationErrorMessage':
-        return copyWith(validationErrorMessage: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'PasswordValidationError has no settable field with this name',
-        );
-    }
-  }
+  static const String errorCodePointer = '/errorCode';
 
-  PasswordValidationError copyWithPasswordValidationError({
-    ErrorCode? errorCode,
-    String? message,
-    String? validationErrorMessage,
-  }) {
-    return copyWith(
-      errorCode: errorCode,
-      message: message,
-      validationErrorMessage: validationErrorMessage,
-    );
-  }
+  static const String messagePointer = '/message';
 
-  PasswordValidationError patchWithPasswordValidationError([
-    PasswordValidationErrorPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? PasswordValidationErrorPatch();
-    final _patchMap = _patcher.patchMap;
-    return PasswordValidationError(
-      errorCode: _patchMap.containsKey(PasswordValidationError$.errorCode)
-          ? ((_patchMap[PasswordValidationError$.errorCode] is Function)
-                    ? _patchMap[PasswordValidationError$.errorCode](
-                        this.errorCode,
-                      )
-                    : (_patchMap[PasswordValidationError$.errorCode] is Patch)
-                    ? _patchMap[PasswordValidationError$.errorCode].applyTo(
-                        this.errorCode,
-                      )
-                    : _patchMap[PasswordValidationError$.errorCode])
-                as ErrorCode
-          : this.errorCode,
-      message: _patchMap.containsKey(PasswordValidationError$.message)
-          ? ((_patchMap[PasswordValidationError$.message] is Function)
-                    ? _patchMap[PasswordValidationError$.message](this.message)
-                    : (_patchMap[PasswordValidationError$.message] is Patch)
-                    ? _patchMap[PasswordValidationError$.message].applyTo(
-                        this.message,
-                      )
-                    : _patchMap[PasswordValidationError$.message])
-                as String
-          : this.message,
-      validationErrorMessage:
-          _patchMap.containsKey(PasswordValidationError$.validationErrorMessage)
-          ? ((_patchMap[PasswordValidationError$.validationErrorMessage]
-                        is Function)
-                    ? _patchMap[PasswordValidationError$
-                          .validationErrorMessage](this.validationErrorMessage)
-                    : (_patchMap[PasswordValidationError$
-                              .validationErrorMessage]
-                          is Patch)
-                    ? _patchMap[PasswordValidationError$.validationErrorMessage]
-                          .applyTo(this.validationErrorMessage)
-                    : _patchMap[PasswordValidationError$
-                          .validationErrorMessage])
-                as String
-          : this.validationErrorMessage,
-    );
-  }
+  static const String validationErrorMessagePointer = '/validationErrorMessage';
+
+  PasswordValidationErrorCopyWith get copyWith =>
+      _PasswordValidationErrorCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is PasswordValidationError &&
-        errorCode == other.errorCode &&
-        message == other.message &&
-        validationErrorMessage == other.validationErrorMessage;
+        this.errorCode == other.errorCode &&
+        this.message == other.message &&
+        this.validationErrorMessage == other.validationErrorMessage;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.errorCode,
-      this.message,
-      this.validationErrorMessage,
+  int get hashCode =>
+      Object.hashAll([errorCode, message, validationErrorMessage]);
+
+  @override
+  String toString() =>
+      'PasswordValidationError(errorCode: ${errorCode}, message: ${message}, validationErrorMessage: ${validationErrorMessage})';
+
+  static ZorphyBoundaryResult<PasswordValidationError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<PasswordValidationError>(
+        targetType: 'PasswordValidationError',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'errorCode',
+          'message',
+          'validationErrorMessage',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_errorCode = rawMap['errorCode'];
+    final ErrorCode? _errorCode = ZorphyPatchWire.enumByName<ErrorCode>(
+      ErrorCode.values,
+      raw_errorCode,
+      errorCodePointer,
+      violations,
+    );
+    final Object? raw_message = rawMap['message'];
+    final String? _message = _boundaryAs<String>(
+      raw_message,
+      messagePointer,
+      violations,
+    );
+    final Object? raw_validationErrorMessage = rawMap['validationErrorMessage'];
+    final String? _validationErrorMessage = _boundaryAs<String>(
+      raw_validationErrorMessage,
+      validationErrorMessagePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<PasswordValidationError>(
+        targetType: 'PasswordValidationError',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<PasswordValidationError>(
+      PasswordValidationError.fromTrusted(
+        errorCode: _errorCode!,
+        message: _message!,
+        validationErrorMessage: _validationErrorMessage!,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'PasswordValidationError(' +
-        'errorCode: ${errorCode}' +
-        ', ' +
-        'message: ${message}' +
-        ', ' +
-        'validationErrorMessage: ${validationErrorMessage})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$PasswordValidationErrorToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding PasswordValidationError',
+      );
     }
-    return json;
-  }
-}
-
-extension PasswordValidationErrorPropertyHelpers on PasswordValidationError {
-  bool get isErrorCodeAlreadyLoggedInError {
-    return this.errorCode == ErrorCode.alreadyLoggedInError;
+    final map = <String, Object?>{};
+    map['errorCode'] = this.errorCode.name;
+    map['message'] = this.message;
+    map['validationErrorMessage'] = this.validationErrorMessage;
+    return map;
   }
 
-  bool get isErrorCodeCouponCodeExpiredError {
-    return this.errorCode == ErrorCode.couponCodeExpiredError;
-  }
-
-  bool get isErrorCodeCouponCodeInvalidError {
-    return this.errorCode == ErrorCode.couponCodeInvalidError;
-  }
-
-  bool get isErrorCodeCouponCodeLimitError {
-    return this.errorCode == ErrorCode.couponCodeLimitError;
-  }
-
-  bool get isErrorCodeEmailAddressConflictError {
-    return this.errorCode == ErrorCode.emailAddressConflictError;
-  }
-
-  bool get isErrorCodeGuestCheckoutError {
-    return this.errorCode == ErrorCode.guestCheckoutError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenExpiredError {
-    return this.errorCode == ErrorCode.identifierChangeTokenExpiredError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenInvalidError {
-    return this.errorCode == ErrorCode.identifierChangeTokenInvalidError;
-  }
-
-  bool get isErrorCodeIneligiblePaymentMethodError {
-    return this.errorCode == ErrorCode.ineligiblePaymentMethodError;
-  }
-
-  bool get isErrorCodeIneligibleShippingMethodError {
-    return this.errorCode == ErrorCode.ineligibleShippingMethodError;
-  }
-
-  bool get isErrorCodeInsufficientStockError {
-    return this.errorCode == ErrorCode.insufficientStockError;
-  }
-
-  bool get isErrorCodeInvalidCredentialsError {
-    return this.errorCode == ErrorCode.invalidCredentialsError;
-  }
-
-  bool get isErrorCodeMissingPasswordError {
-    return this.errorCode == ErrorCode.missingPasswordError;
-  }
-
-  bool get isErrorCodeNativeAuthStrategyError {
-    return this.errorCode == ErrorCode.nativeAuthStrategyError;
-  }
-
-  bool get isErrorCodeNegativeQuantityError {
-    return this.errorCode == ErrorCode.negativeQuantityError;
-  }
-
-  bool get isErrorCodeNotVerifiedError {
-    return this.errorCode == ErrorCode.notVerifiedError;
-  }
-
-  bool get isErrorCodeNoActiveOrderError {
-    return this.errorCode == ErrorCode.noActiveOrderError;
-  }
-
-  bool get isErrorCodeOrderLimitError {
-    return this.errorCode == ErrorCode.orderLimitError;
-  }
-
-  bool get isErrorCodeOrderModificationError {
-    return this.errorCode == ErrorCode.orderModificationError;
-  }
-
-  bool get isErrorCodeOrderPaymentStateError {
-    return this.errorCode == ErrorCode.orderPaymentStateError;
-  }
-
-  bool get isErrorCodeOrderStateTransitionError {
-    return this.errorCode == ErrorCode.orderStateTransitionError;
-  }
-
-  bool get isErrorCodePasswordAlreadySetError {
-    return this.errorCode == ErrorCode.passwordAlreadySetError;
-  }
-
-  bool get isErrorCodePasswordResetTokenExpiredError {
-    return this.errorCode == ErrorCode.passwordResetTokenExpiredError;
-  }
-
-  bool get isErrorCodePasswordResetTokenInvalidError {
-    return this.errorCode == ErrorCode.passwordResetTokenInvalidError;
-  }
-
-  bool get isErrorCodePasswordValidationError {
-    return this.errorCode == ErrorCode.passwordValidationError;
-  }
-
-  bool get isErrorCodePaymentDeclinedError {
-    return this.errorCode == ErrorCode.paymentDeclinedError;
-  }
-
-  bool get isErrorCodePaymentFailedError {
-    return this.errorCode == ErrorCode.paymentFailedError;
-  }
-
-  bool get isErrorCodeUnknownError {
-    return this.errorCode == ErrorCode.unknownError;
-  }
-
-  bool get isErrorCodeVerificationTokenExpiredError {
-    return this.errorCode == ErrorCode.verificationTokenExpiredError;
-  }
-
-  bool get isErrorCodeVerificationTokenInvalidError {
-    return this.errorCode == ErrorCode.verificationTokenInvalidError;
-  }
-
-  bool get hasMessage {
-    return this.message.isNotEmpty;
-  }
-
-  bool get noMessage {
-    return this.message.isEmpty;
-  }
-
-  bool get hasValidationErrorMessage {
-    return this.validationErrorMessage.isNotEmpty;
-  }
-
-  bool get noValidationErrorMessage {
-    return this.validationErrorMessage.isEmpty;
-  }
-}
-
-extension PasswordValidationErrorSerialization on PasswordValidationError {
-  Map<String, dynamic> toJson() {
-    return _$PasswordValidationErrorToJson(this);
-  }
-}
-
-enum PasswordValidationError$ { errorCode, message, validationErrorMessage }
-
-class PasswordValidationErrorPatch
-    extends PatchBase<PasswordValidationError, PasswordValidationError$> {
-  PasswordValidationError applyTo(PasswordValidationError entity) {
-    return entity.patchWithPasswordValidationError(this);
-  }
-
-  PasswordValidationErrorPatch withErrorCode(ErrorCode? value) {
-    patchMap[PasswordValidationError$.errorCode] = value;
-    return this;
-  }
-
-  PasswordValidationErrorPatch withMessage(String? value) {
-    patchMap[PasswordValidationError$.message] = value;
-    return this;
-  }
-
-  PasswordValidationErrorPatch withValidationErrorMessage(String? value) {
-    patchMap[PasswordValidationError$.validationErrorMessage] = value;
-    return this;
-  }
-}
-
-/// Field descriptors for [PasswordValidationError] query construction
-abstract final class PasswordValidationErrorFields {
-  static const errorCode = Field<PasswordValidationError, ErrorCode>(
-    'errorCode',
-    _$errorCode,
-  );
-
-  static const message = Field<PasswordValidationError, String>(
-    'message',
-    _$message,
-  );
-
-  static const validationErrorMessage = Field<PasswordValidationError, String>(
-    'validationErrorMessage',
-    _$validationErrorMessage,
-  );
-
-  static ErrorCode _$errorCode(PasswordValidationError e) {
-    return e.errorCode;
-  }
-
-  static String _$message(PasswordValidationError e) {
-    return e.message;
-  }
-
-  static String _$validationErrorMessage(PasswordValidationError e) {
-    return e.validationErrorMessage;
-  }
-}
-
-extension PasswordValidationErrorCompareE on PasswordValidationError {
-  Map<String, dynamic> compareToPasswordValidationError(
-    PasswordValidationError other,
+  static ZorphyBoundaryResult<PasswordValidationError> fromJson(
+    Map<String, dynamic> json,
   ) {
-    final Map<String, dynamic> diff = {};
-
-    if (errorCode != other.errorCode) {
-      diff['errorCode'] = () => other.errorCode;
-    }
-
-    if (message != other.message) {
-      diff['message'] = () => other.message;
-    }
-
-    if (validationErrorMessage != other.validationErrorMessage) {
-      diff['validationErrorMessage'] = () => other.validationErrorMessage;
-    }
-    return diff;
+    return PasswordValidationError.fromWire(json);
   }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [PasswordValidationError].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<PasswordValidationError, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      errorCodePointer => ZorphyLens<PasswordValidationError, Object?>(
+        path: errorCodePointer,
+        get: (root) => root.errorCode,
+        set: (root, value) => root.copyWith(errorCode: value as ErrorCode),
+      ),
+      messagePointer => ZorphyLens<PasswordValidationError, Object?>(
+        path: messagePointer,
+        get: (root) => root.message,
+        set: (root, value) => root.copyWith(message: value as String),
+      ),
+      validationErrorMessagePointer =>
+        ZorphyLens<PasswordValidationError, Object?>(
+          path: validationErrorMessagePointer,
+          get: (root) => root.validationErrorMessage,
+          set: (root, value) =>
+              root.copyWith(validationErrorMessage: value as String),
+        ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class PasswordValidationErrorCopyWith {
+  PasswordValidationError call({
+    ErrorCode? errorCode,
+    String? message,
+    String? validationErrorMessage,
+  });
+}
+
+final class _PasswordValidationErrorCopyWith
+    implements PasswordValidationErrorCopyWith {
+  const _PasswordValidationErrorCopyWith(this._value);
+
+  final PasswordValidationError _value;
+
+  @override
+  PasswordValidationError call({
+    Object? errorCode,
+    Object? message,
+    Object? validationErrorMessage,
+  }) {
+    _value;
+    return PasswordValidationError.fromTrusted(
+      errorCode: errorCode == null ? _value.errorCode : errorCode as ErrorCode,
+      message: message == null ? _value.message : message as String,
+      validationErrorMessage: validationErrorMessage == null
+          ? _value.validationErrorMessage
+          : validationErrorMessage as String,
+    );
+  }
+}
+
+class PasswordValidationErrorMockData {
+  PasswordValidationErrorMockData._();
+
+  static PasswordValidationError single({int seed = 0, int depth = 0}) {
+    return PasswordValidationError.fromTrusted(
+      errorCode: ErrorCode.values[seed % ErrorCode.values.length],
+      message: 'message-${seed}',
+      validationErrorMessage: 'validationerrormessage-${seed}',
+    );
+  }
+
+  static PasswordValidationError? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<PasswordValidationError> list({int count = 10}) {
+    return List<PasswordValidationError>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [PasswordValidationError] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `PasswordValidationError.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class PasswordValidationErrorLenses {
+  const PasswordValidationErrorLenses();
+
+  ZorphyLens<PasswordValidationError, ErrorCode> get errorCode =>
+      const ZorphyLens<PasswordValidationError, ErrorCode>(
+        path: PasswordValidationError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
+
+  static ErrorCode _getErrorCode(PasswordValidationError root) =>
+      root.errorCode;
+
+  static PasswordValidationError _setErrorCode(
+    PasswordValidationError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
+
+  ZorphyLens<PasswordValidationError, String> get message =>
+      const ZorphyLens<PasswordValidationError, String>(
+        path: PasswordValidationError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static String _getMessage(PasswordValidationError root) => root.message;
+
+  static PasswordValidationError _setMessage(
+    PasswordValidationError root,
+    String value,
+  ) => root.copyWith(message: value);
+
+  ZorphyLens<PasswordValidationError, String> get validationErrorMessage =>
+      const ZorphyLens<PasswordValidationError, String>(
+        path: PasswordValidationError.validationErrorMessagePointer,
+        get: _getValidationErrorMessage,
+        set: _setValidationErrorMessage,
+      );
+
+  static String _getValidationErrorMessage(PasswordValidationError root) =>
+      root.validationErrorMessage;
+
+  static PasswordValidationError _setValidationErrorMessage(
+    PasswordValidationError root,
+    String value,
+  ) => root.copyWith(validationErrorMessage: value);
+}
+
+/// Typed field descriptors over [PasswordValidationError] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `PasswordValidationErrorFields.all`.
+abstract final class PasswordValidationErrorFields {
+  static const ZorphyField<PasswordValidationError, ErrorCode> errorCode =
+      ZorphyField<PasswordValidationError, ErrorCode>(
+        name: 'errorCode',
+        jsonKey: 'errorCode',
+        pointer: PasswordValidationError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
+
+  static const ZorphyField<PasswordValidationError, String> message =
+      ZorphyField<PasswordValidationError, String>(
+        name: 'message',
+        jsonKey: 'message',
+        pointer: PasswordValidationError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static const ZorphyField<PasswordValidationError, String>
+  validationErrorMessage = ZorphyField<PasswordValidationError, String>(
+    name: 'validationErrorMessage',
+    jsonKey: 'validationErrorMessage',
+    pointer: PasswordValidationError.validationErrorMessagePointer,
+    get: _getValidationErrorMessage,
+    set: _setValidationErrorMessage,
+  );
+
+  static final List<ZorphyField<PasswordValidationError, Object?>> all =
+      List.unmodifiable([
+        errorCode.asObject,
+        message.asObject,
+        validationErrorMessage.asObject,
+      ]);
+
+  static ErrorCode _getErrorCode(PasswordValidationError root) =>
+      root.errorCode;
+
+  static PasswordValidationError _setErrorCode(
+    PasswordValidationError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
+
+  static String _getMessage(PasswordValidationError root) => root.message;
+
+  static PasswordValidationError _setMessage(
+    PasswordValidationError root,
+    String value,
+  ) => root.copyWith(message: value);
+
+  static String _getValidationErrorMessage(PasswordValidationError root) =>
+      root.validationErrorMessage;
+
+  static PasswordValidationError _setValidationErrorMessage(
+    PasswordValidationError root,
+    String value,
+  ) => root.copyWith(validationErrorMessage: value);
 }

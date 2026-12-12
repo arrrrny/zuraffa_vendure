@@ -1,8 +1,6 @@
-import 'package:json_annotation/json_annotation.dart';
-
 import '../enums/error_code.dart';
-
-part 'request_password_reset_result.g.dart';
+import '../enum_wire.dart';
+part 'request_password_reset_result.json.dart';
 
 sealed class RequestPasswordResetResult {
   const RequestPasswordResetResult._();
@@ -11,8 +9,10 @@ sealed class RequestPasswordResetResult {
     final runtimeType = json['runtimeType'] as String?;
     switch (runtimeType) {
       case 'nativeAuthStrategyError':
+        // TODO(trust-boundary): handle BoundaryErr
         return NativeAuthStrategyError.fromJson(json);
       case 'success':
+        // TODO(trust-boundary): handle BoundaryErr
         return Success.fromJson(json);
       default:
         throw ArgumentError(
@@ -24,7 +24,6 @@ sealed class RequestPasswordResetResult {
   Map<String, dynamic> toJson();
 }
 
-@JsonSerializable(explicitToJson: true)
 class NativeAuthStrategyError extends RequestPasswordResetResult {
   ErrorCode? errorCode;
   String? message;
@@ -37,7 +36,6 @@ class NativeAuthStrategyError extends RequestPasswordResetResult {
   Map<String, dynamic> toJson() => _$NativeAuthStrategyErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class Success extends RequestPasswordResetResult {
   bool? success;
 

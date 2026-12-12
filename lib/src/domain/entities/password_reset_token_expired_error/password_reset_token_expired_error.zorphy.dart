@@ -1,340 +1,323 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'password_reset_token_expired_error.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class PasswordResetTokenExpiredError {
-  PasswordResetTokenExpiredError({
-    required ErrorCode this.errorCode,
-    required String this.message,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class PasswordResetTokenExpiredError implements ZorphyValueBase {
+  const PasswordResetTokenExpiredError.fromTrusted({
+    required this.errorCode,
+    required this.message,
   });
-
-  factory PasswordResetTokenExpiredError.fromJson(Map<String, dynamic> json) =>
-      _$PasswordResetTokenExpiredErrorFromJson(json);
 
   final ErrorCode errorCode;
 
   final String message;
 
-  PasswordResetTokenExpiredError copyWith({
-    ErrorCode? errorCode,
-    String? message,
-  }) {
-    return PasswordResetTokenExpiredError(
-      errorCode: errorCode ?? this.errorCode,
-      message: message ?? this.message,
-    );
-  }
+  static const PasswordResetTokenExpiredErrorLenses lenses =
+      PasswordResetTokenExpiredErrorLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  PasswordResetTokenExpiredError copyWithField<T>(
-    Field<PasswordResetTokenExpiredError, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'errorCode':
-        return copyWith(errorCode: value as ErrorCode);
-      case 'message':
-        return copyWith(message: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'PasswordResetTokenExpiredError has no settable field with this name',
-        );
-    }
-  }
+  static const String errorCodePointer = '/errorCode';
 
-  PasswordResetTokenExpiredError copyWithPasswordResetTokenExpiredError({
-    ErrorCode? errorCode,
-    String? message,
-  }) {
-    return copyWith(errorCode: errorCode, message: message);
-  }
+  static const String messagePointer = '/message';
 
-  PasswordResetTokenExpiredError patchWithPasswordResetTokenExpiredError([
-    PasswordResetTokenExpiredErrorPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? PasswordResetTokenExpiredErrorPatch();
-    final _patchMap = _patcher.patchMap;
-    return PasswordResetTokenExpiredError(
-      errorCode:
-          _patchMap.containsKey(PasswordResetTokenExpiredError$.errorCode)
-          ? ((_patchMap[PasswordResetTokenExpiredError$.errorCode] is Function)
-                    ? _patchMap[PasswordResetTokenExpiredError$.errorCode](
-                        this.errorCode,
-                      )
-                    : (_patchMap[PasswordResetTokenExpiredError$.errorCode]
-                          is Patch)
-                    ? _patchMap[PasswordResetTokenExpiredError$.errorCode]
-                          .applyTo(this.errorCode)
-                    : _patchMap[PasswordResetTokenExpiredError$.errorCode])
-                as ErrorCode
-          : this.errorCode,
-      message: _patchMap.containsKey(PasswordResetTokenExpiredError$.message)
-          ? ((_patchMap[PasswordResetTokenExpiredError$.message] is Function)
-                    ? _patchMap[PasswordResetTokenExpiredError$.message](
-                        this.message,
-                      )
-                    : (_patchMap[PasswordResetTokenExpiredError$.message]
-                          is Patch)
-                    ? _patchMap[PasswordResetTokenExpiredError$.message]
-                          .applyTo(this.message)
-                    : _patchMap[PasswordResetTokenExpiredError$.message])
-                as String
-          : this.message,
-    );
-  }
+  PasswordResetTokenExpiredErrorCopyWith get copyWith =>
+      _PasswordResetTokenExpiredErrorCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is PasswordResetTokenExpiredError &&
-        errorCode == other.errorCode &&
-        message == other.message;
+        this.errorCode == other.errorCode &&
+        this.message == other.message;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.errorCode, this.message);
-  }
+  int get hashCode => Object.hashAll([errorCode, message]);
 
   @override
-  String toString() {
-    return 'PasswordResetTokenExpiredError(' +
-        'errorCode: ${errorCode}' +
-        ', ' +
-        'message: ${message})';
-  }
+  String toString() =>
+      'PasswordResetTokenExpiredError(errorCode: ${errorCode}, message: ${message})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$PasswordResetTokenExpiredErrorToJson(
-      this,
+  static ZorphyBoundaryResult<PasswordResetTokenExpiredError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<PasswordResetTokenExpiredError>(
+        targetType: 'PasswordResetTokenExpiredError',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'errorCode', 'message'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_errorCode = rawMap['errorCode'];
+    final ErrorCode? _errorCode = ZorphyPatchWire.enumByName<ErrorCode>(
+      ErrorCode.values,
+      raw_errorCode,
+      errorCodePointer,
+      violations,
     );
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+    final Object? raw_message = rawMap['message'];
+    final String? _message = _boundaryAs<String>(
+      raw_message,
+      messagePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<PasswordResetTokenExpiredError>(
+        targetType: 'PasswordResetTokenExpiredError',
+        violations: violations,
+      );
     }
-    return json;
-  }
-}
-
-extension PasswordResetTokenExpiredErrorPropertyHelpers
-    on PasswordResetTokenExpiredError {
-  bool get isErrorCodeAlreadyLoggedInError {
-    return this.errorCode == ErrorCode.alreadyLoggedInError;
+    return BoundaryOk<PasswordResetTokenExpiredError>(
+      PasswordResetTokenExpiredError.fromTrusted(
+        errorCode: _errorCode!,
+        message: _message!,
+      ),
+    );
   }
 
-  bool get isErrorCodeCouponCodeExpiredError {
-    return this.errorCode == ErrorCode.couponCodeExpiredError;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding PasswordResetTokenExpiredError',
+      );
+    }
+    final map = <String, Object?>{};
+    map['errorCode'] = this.errorCode.name;
+    map['message'] = this.message;
+    return map;
   }
 
-  bool get isErrorCodeCouponCodeInvalidError {
-    return this.errorCode == ErrorCode.couponCodeInvalidError;
+  static ZorphyBoundaryResult<PasswordResetTokenExpiredError> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return PasswordResetTokenExpiredError.fromWire(json);
   }
 
-  bool get isErrorCodeCouponCodeLimitError {
-    return this.errorCode == ErrorCode.couponCodeLimitError;
-  }
-
-  bool get isErrorCodeEmailAddressConflictError {
-    return this.errorCode == ErrorCode.emailAddressConflictError;
-  }
-
-  bool get isErrorCodeGuestCheckoutError {
-    return this.errorCode == ErrorCode.guestCheckoutError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenExpiredError {
-    return this.errorCode == ErrorCode.identifierChangeTokenExpiredError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenInvalidError {
-    return this.errorCode == ErrorCode.identifierChangeTokenInvalidError;
-  }
-
-  bool get isErrorCodeIneligiblePaymentMethodError {
-    return this.errorCode == ErrorCode.ineligiblePaymentMethodError;
-  }
-
-  bool get isErrorCodeIneligibleShippingMethodError {
-    return this.errorCode == ErrorCode.ineligibleShippingMethodError;
-  }
-
-  bool get isErrorCodeInsufficientStockError {
-    return this.errorCode == ErrorCode.insufficientStockError;
-  }
-
-  bool get isErrorCodeInvalidCredentialsError {
-    return this.errorCode == ErrorCode.invalidCredentialsError;
-  }
-
-  bool get isErrorCodeMissingPasswordError {
-    return this.errorCode == ErrorCode.missingPasswordError;
-  }
-
-  bool get isErrorCodeNativeAuthStrategyError {
-    return this.errorCode == ErrorCode.nativeAuthStrategyError;
-  }
-
-  bool get isErrorCodeNegativeQuantityError {
-    return this.errorCode == ErrorCode.negativeQuantityError;
-  }
-
-  bool get isErrorCodeNotVerifiedError {
-    return this.errorCode == ErrorCode.notVerifiedError;
-  }
-
-  bool get isErrorCodeNoActiveOrderError {
-    return this.errorCode == ErrorCode.noActiveOrderError;
-  }
-
-  bool get isErrorCodeOrderLimitError {
-    return this.errorCode == ErrorCode.orderLimitError;
-  }
-
-  bool get isErrorCodeOrderModificationError {
-    return this.errorCode == ErrorCode.orderModificationError;
-  }
-
-  bool get isErrorCodeOrderPaymentStateError {
-    return this.errorCode == ErrorCode.orderPaymentStateError;
-  }
-
-  bool get isErrorCodeOrderStateTransitionError {
-    return this.errorCode == ErrorCode.orderStateTransitionError;
-  }
-
-  bool get isErrorCodePasswordAlreadySetError {
-    return this.errorCode == ErrorCode.passwordAlreadySetError;
-  }
-
-  bool get isErrorCodePasswordResetTokenExpiredError {
-    return this.errorCode == ErrorCode.passwordResetTokenExpiredError;
-  }
-
-  bool get isErrorCodePasswordResetTokenInvalidError {
-    return this.errorCode == ErrorCode.passwordResetTokenInvalidError;
-  }
-
-  bool get isErrorCodePasswordValidationError {
-    return this.errorCode == ErrorCode.passwordValidationError;
-  }
-
-  bool get isErrorCodePaymentDeclinedError {
-    return this.errorCode == ErrorCode.paymentDeclinedError;
-  }
-
-  bool get isErrorCodePaymentFailedError {
-    return this.errorCode == ErrorCode.paymentFailedError;
-  }
-
-  bool get isErrorCodeUnknownError {
-    return this.errorCode == ErrorCode.unknownError;
-  }
-
-  bool get isErrorCodeVerificationTokenExpiredError {
-    return this.errorCode == ErrorCode.verificationTokenExpiredError;
-  }
-
-  bool get isErrorCodeVerificationTokenInvalidError {
-    return this.errorCode == ErrorCode.verificationTokenInvalidError;
-  }
-
-  bool get hasMessage {
-    return this.message.isNotEmpty;
-  }
-
-  bool get noMessage {
-    return this.message.isEmpty;
-  }
-}
-
-extension PasswordResetTokenExpiredErrorSerialization
-    on PasswordResetTokenExpiredError {
   Map<String, dynamic> toJson() {
-    return _$PasswordResetTokenExpiredErrorToJson(this);
+    return toWire();
   }
-}
 
-enum PasswordResetTokenExpiredError$ { errorCode, message }
-
-class PasswordResetTokenExpiredErrorPatch
-    extends
-        PatchBase<
-          PasswordResetTokenExpiredError,
-          PasswordResetTokenExpiredError$
-        > {
-  PasswordResetTokenExpiredError applyTo(
-    PasswordResetTokenExpiredError entity,
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [PasswordResetTokenExpiredError].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<PasswordResetTokenExpiredError, Object?>? resolvePath(
+    String pointer,
   ) {
-    return entity.patchWithPasswordResetTokenExpiredError(this);
-  }
-
-  PasswordResetTokenExpiredErrorPatch withErrorCode(ErrorCode? value) {
-    patchMap[PasswordResetTokenExpiredError$.errorCode] = value;
-    return this;
-  }
-
-  PasswordResetTokenExpiredErrorPatch withMessage(String? value) {
-    patchMap[PasswordResetTokenExpiredError$.message] = value;
-    return this;
+    return switch (pointer) {
+      errorCodePointer => ZorphyLens<PasswordResetTokenExpiredError, Object?>(
+        path: errorCodePointer,
+        get: (root) => root.errorCode,
+        set: (root, value) => root.copyWith(errorCode: value as ErrorCode),
+      ),
+      messagePointer => ZorphyLens<PasswordResetTokenExpiredError, Object?>(
+        path: messagePointer,
+        get: (root) => root.message,
+        set: (root, value) => root.copyWith(message: value as String),
+      ),
+      _ => null,
+    };
   }
 }
 
-/// Field descriptors for [PasswordResetTokenExpiredError] query construction
+abstract interface class PasswordResetTokenExpiredErrorCopyWith {
+  PasswordResetTokenExpiredError call({ErrorCode? errorCode, String? message});
+}
+
+final class _PasswordResetTokenExpiredErrorCopyWith
+    implements PasswordResetTokenExpiredErrorCopyWith {
+  const _PasswordResetTokenExpiredErrorCopyWith(this._value);
+
+  final PasswordResetTokenExpiredError _value;
+
+  @override
+  PasswordResetTokenExpiredError call({Object? errorCode, Object? message}) {
+    _value;
+    return PasswordResetTokenExpiredError.fromTrusted(
+      errorCode: errorCode == null ? _value.errorCode : errorCode as ErrorCode,
+      message: message == null ? _value.message : message as String,
+    );
+  }
+}
+
+class PasswordResetTokenExpiredErrorMockData {
+  PasswordResetTokenExpiredErrorMockData._();
+
+  static PasswordResetTokenExpiredError single({int seed = 0, int depth = 0}) {
+    return PasswordResetTokenExpiredError.fromTrusted(
+      errorCode: ErrorCode.values[seed % ErrorCode.values.length],
+      message: 'message-${seed}',
+    );
+  }
+
+  static PasswordResetTokenExpiredError? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<PasswordResetTokenExpiredError> list({int count = 10}) {
+    return List<PasswordResetTokenExpiredError>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [PasswordResetTokenExpiredError] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `PasswordResetTokenExpiredError.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class PasswordResetTokenExpiredErrorLenses {
+  const PasswordResetTokenExpiredErrorLenses();
+
+  ZorphyLens<PasswordResetTokenExpiredError, ErrorCode> get errorCode =>
+      const ZorphyLens<PasswordResetTokenExpiredError, ErrorCode>(
+        path: PasswordResetTokenExpiredError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
+
+  static ErrorCode _getErrorCode(PasswordResetTokenExpiredError root) =>
+      root.errorCode;
+
+  static PasswordResetTokenExpiredError _setErrorCode(
+    PasswordResetTokenExpiredError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
+
+  ZorphyLens<PasswordResetTokenExpiredError, String> get message =>
+      const ZorphyLens<PasswordResetTokenExpiredError, String>(
+        path: PasswordResetTokenExpiredError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static String _getMessage(PasswordResetTokenExpiredError root) =>
+      root.message;
+
+  static PasswordResetTokenExpiredError _setMessage(
+    PasswordResetTokenExpiredError root,
+    String value,
+  ) => root.copyWith(message: value);
+}
+
+/// Typed field descriptors over [PasswordResetTokenExpiredError] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `PasswordResetTokenExpiredErrorFields.all`.
 abstract final class PasswordResetTokenExpiredErrorFields {
-  static const errorCode = Field<PasswordResetTokenExpiredError, ErrorCode>(
-    'errorCode',
-    _$errorCode,
+  static const ZorphyField<PasswordResetTokenExpiredError, ErrorCode>
+  errorCode = ZorphyField<PasswordResetTokenExpiredError, ErrorCode>(
+    name: 'errorCode',
+    jsonKey: 'errorCode',
+    pointer: PasswordResetTokenExpiredError.errorCodePointer,
+    get: _getErrorCode,
+    set: _setErrorCode,
   );
 
-  static const message = Field<PasswordResetTokenExpiredError, String>(
-    'message',
-    _$message,
-  );
+  static const ZorphyField<PasswordResetTokenExpiredError, String> message =
+      ZorphyField<PasswordResetTokenExpiredError, String>(
+        name: 'message',
+        jsonKey: 'message',
+        pointer: PasswordResetTokenExpiredError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
 
-  static ErrorCode _$errorCode(PasswordResetTokenExpiredError e) {
-    return e.errorCode;
-  }
+  static final List<ZorphyField<PasswordResetTokenExpiredError, Object?>> all =
+      List.unmodifiable([errorCode.asObject, message.asObject]);
 
-  static String _$message(PasswordResetTokenExpiredError e) {
-    return e.message;
-  }
-}
+  static ErrorCode _getErrorCode(PasswordResetTokenExpiredError root) =>
+      root.errorCode;
 
-extension PasswordResetTokenExpiredErrorCompareE
-    on PasswordResetTokenExpiredError {
-  Map<String, dynamic> compareToPasswordResetTokenExpiredError(
-    PasswordResetTokenExpiredError other,
-  ) {
-    final Map<String, dynamic> diff = {};
+  static PasswordResetTokenExpiredError _setErrorCode(
+    PasswordResetTokenExpiredError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
 
-    if (errorCode != other.errorCode) {
-      diff['errorCode'] = () => other.errorCode;
-    }
+  static String _getMessage(PasswordResetTokenExpiredError root) =>
+      root.message;
 
-    if (message != other.message) {
-      diff['message'] = () => other.message;
-    }
-    return diff;
-  }
+  static PasswordResetTokenExpiredError _setMessage(
+    PasswordResetTokenExpiredError root,
+    String value,
+  ) => root.copyWith(message: value);
 }

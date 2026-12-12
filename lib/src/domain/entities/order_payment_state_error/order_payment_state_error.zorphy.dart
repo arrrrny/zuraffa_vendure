@@ -1,323 +1,316 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'order_payment_state_error.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class OrderPaymentStateError {
-  OrderPaymentStateError({
-    required ErrorCode this.errorCode,
-    required String this.message,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class OrderPaymentStateError implements ZorphyValueBase {
+  const OrderPaymentStateError.fromTrusted({
+    required this.errorCode,
+    required this.message,
   });
-
-  factory OrderPaymentStateError.fromJson(Map<String, dynamic> json) =>
-      _$OrderPaymentStateErrorFromJson(json);
 
   final ErrorCode errorCode;
 
   final String message;
 
-  OrderPaymentStateError copyWith({ErrorCode? errorCode, String? message}) {
-    return OrderPaymentStateError(
-      errorCode: errorCode ?? this.errorCode,
-      message: message ?? this.message,
-    );
-  }
+  static const OrderPaymentStateErrorLenses lenses =
+      OrderPaymentStateErrorLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  OrderPaymentStateError copyWithField<T>(
-    Field<OrderPaymentStateError, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'errorCode':
-        return copyWith(errorCode: value as ErrorCode);
-      case 'message':
-        return copyWith(message: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'OrderPaymentStateError has no settable field with this name',
-        );
-    }
-  }
+  static const String errorCodePointer = '/errorCode';
 
-  OrderPaymentStateError copyWithOrderPaymentStateError({
-    ErrorCode? errorCode,
-    String? message,
-  }) {
-    return copyWith(errorCode: errorCode, message: message);
-  }
+  static const String messagePointer = '/message';
 
-  OrderPaymentStateError patchWithOrderPaymentStateError([
-    OrderPaymentStateErrorPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? OrderPaymentStateErrorPatch();
-    final _patchMap = _patcher.patchMap;
-    return OrderPaymentStateError(
-      errorCode: _patchMap.containsKey(OrderPaymentStateError$.errorCode)
-          ? ((_patchMap[OrderPaymentStateError$.errorCode] is Function)
-                    ? _patchMap[OrderPaymentStateError$.errorCode](
-                        this.errorCode,
-                      )
-                    : (_patchMap[OrderPaymentStateError$.errorCode] is Patch)
-                    ? _patchMap[OrderPaymentStateError$.errorCode].applyTo(
-                        this.errorCode,
-                      )
-                    : _patchMap[OrderPaymentStateError$.errorCode])
-                as ErrorCode
-          : this.errorCode,
-      message: _patchMap.containsKey(OrderPaymentStateError$.message)
-          ? ((_patchMap[OrderPaymentStateError$.message] is Function)
-                    ? _patchMap[OrderPaymentStateError$.message](this.message)
-                    : (_patchMap[OrderPaymentStateError$.message] is Patch)
-                    ? _patchMap[OrderPaymentStateError$.message].applyTo(
-                        this.message,
-                      )
-                    : _patchMap[OrderPaymentStateError$.message])
-                as String
-          : this.message,
-    );
-  }
+  OrderPaymentStateErrorCopyWith get copyWith =>
+      _OrderPaymentStateErrorCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is OrderPaymentStateError &&
-        errorCode == other.errorCode &&
-        message == other.message;
+        this.errorCode == other.errorCode &&
+        this.message == other.message;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.errorCode, this.message);
-  }
+  int get hashCode => Object.hashAll([errorCode, message]);
 
   @override
-  String toString() {
-    return 'OrderPaymentStateError(' +
-        'errorCode: ${errorCode}' +
-        ', ' +
-        'message: ${message})';
-  }
+  String toString() =>
+      'OrderPaymentStateError(errorCode: ${errorCode}, message: ${message})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$OrderPaymentStateErrorToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<OrderPaymentStateError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension OrderPaymentStateErrorPropertyHelpers on OrderPaymentStateError {
-  bool get isErrorCodeAlreadyLoggedInError {
-    return this.errorCode == ErrorCode.alreadyLoggedInError;
-  }
-
-  bool get isErrorCodeCouponCodeExpiredError {
-    return this.errorCode == ErrorCode.couponCodeExpiredError;
-  }
-
-  bool get isErrorCodeCouponCodeInvalidError {
-    return this.errorCode == ErrorCode.couponCodeInvalidError;
-  }
-
-  bool get isErrorCodeCouponCodeLimitError {
-    return this.errorCode == ErrorCode.couponCodeLimitError;
-  }
-
-  bool get isErrorCodeEmailAddressConflictError {
-    return this.errorCode == ErrorCode.emailAddressConflictError;
-  }
-
-  bool get isErrorCodeGuestCheckoutError {
-    return this.errorCode == ErrorCode.guestCheckoutError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenExpiredError {
-    return this.errorCode == ErrorCode.identifierChangeTokenExpiredError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenInvalidError {
-    return this.errorCode == ErrorCode.identifierChangeTokenInvalidError;
-  }
-
-  bool get isErrorCodeIneligiblePaymentMethodError {
-    return this.errorCode == ErrorCode.ineligiblePaymentMethodError;
-  }
-
-  bool get isErrorCodeIneligibleShippingMethodError {
-    return this.errorCode == ErrorCode.ineligibleShippingMethodError;
-  }
-
-  bool get isErrorCodeInsufficientStockError {
-    return this.errorCode == ErrorCode.insufficientStockError;
-  }
-
-  bool get isErrorCodeInvalidCredentialsError {
-    return this.errorCode == ErrorCode.invalidCredentialsError;
-  }
-
-  bool get isErrorCodeMissingPasswordError {
-    return this.errorCode == ErrorCode.missingPasswordError;
-  }
-
-  bool get isErrorCodeNativeAuthStrategyError {
-    return this.errorCode == ErrorCode.nativeAuthStrategyError;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<OrderPaymentStateError>(
+        targetType: 'OrderPaymentStateError',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'errorCode', 'message'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_errorCode = rawMap['errorCode'];
+    final ErrorCode? _errorCode = ZorphyPatchWire.enumByName<ErrorCode>(
+      ErrorCode.values,
+      raw_errorCode,
+      errorCodePointer,
+      violations,
+    );
+    final Object? raw_message = rawMap['message'];
+    final String? _message = _boundaryAs<String>(
+      raw_message,
+      messagePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<OrderPaymentStateError>(
+        targetType: 'OrderPaymentStateError',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<OrderPaymentStateError>(
+      OrderPaymentStateError.fromTrusted(
+        errorCode: _errorCode!,
+        message: _message!,
+      ),
+    );
   }
 
-  bool get isErrorCodeNegativeQuantityError {
-    return this.errorCode == ErrorCode.negativeQuantityError;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding OrderPaymentStateError',
+      );
+    }
+    final map = <String, Object?>{};
+    map['errorCode'] = this.errorCode.name;
+    map['message'] = this.message;
+    return map;
   }
 
-  bool get isErrorCodeNotVerifiedError {
-    return this.errorCode == ErrorCode.notVerifiedError;
-  }
-
-  bool get isErrorCodeNoActiveOrderError {
-    return this.errorCode == ErrorCode.noActiveOrderError;
-  }
-
-  bool get isErrorCodeOrderLimitError {
-    return this.errorCode == ErrorCode.orderLimitError;
-  }
-
-  bool get isErrorCodeOrderModificationError {
-    return this.errorCode == ErrorCode.orderModificationError;
-  }
-
-  bool get isErrorCodeOrderPaymentStateError {
-    return this.errorCode == ErrorCode.orderPaymentStateError;
-  }
-
-  bool get isErrorCodeOrderStateTransitionError {
-    return this.errorCode == ErrorCode.orderStateTransitionError;
-  }
-
-  bool get isErrorCodePasswordAlreadySetError {
-    return this.errorCode == ErrorCode.passwordAlreadySetError;
-  }
-
-  bool get isErrorCodePasswordResetTokenExpiredError {
-    return this.errorCode == ErrorCode.passwordResetTokenExpiredError;
-  }
-
-  bool get isErrorCodePasswordResetTokenInvalidError {
-    return this.errorCode == ErrorCode.passwordResetTokenInvalidError;
-  }
-
-  bool get isErrorCodePasswordValidationError {
-    return this.errorCode == ErrorCode.passwordValidationError;
-  }
-
-  bool get isErrorCodePaymentDeclinedError {
-    return this.errorCode == ErrorCode.paymentDeclinedError;
-  }
-
-  bool get isErrorCodePaymentFailedError {
-    return this.errorCode == ErrorCode.paymentFailedError;
-  }
-
-  bool get isErrorCodeUnknownError {
-    return this.errorCode == ErrorCode.unknownError;
-  }
-
-  bool get isErrorCodeVerificationTokenExpiredError {
-    return this.errorCode == ErrorCode.verificationTokenExpiredError;
-  }
-
-  bool get isErrorCodeVerificationTokenInvalidError {
-    return this.errorCode == ErrorCode.verificationTokenInvalidError;
-  }
-
-  bool get hasMessage {
-    return this.message.isNotEmpty;
-  }
-
-  bool get noMessage {
-    return this.message.isEmpty;
-  }
-}
-
-extension OrderPaymentStateErrorSerialization on OrderPaymentStateError {
-  Map<String, dynamic> toJson() {
-    return _$OrderPaymentStateErrorToJson(this);
-  }
-}
-
-enum OrderPaymentStateError$ { errorCode, message }
-
-class OrderPaymentStateErrorPatch
-    extends PatchBase<OrderPaymentStateError, OrderPaymentStateError$> {
-  OrderPaymentStateError applyTo(OrderPaymentStateError entity) {
-    return entity.patchWithOrderPaymentStateError(this);
-  }
-
-  OrderPaymentStateErrorPatch withErrorCode(ErrorCode? value) {
-    patchMap[OrderPaymentStateError$.errorCode] = value;
-    return this;
-  }
-
-  OrderPaymentStateErrorPatch withMessage(String? value) {
-    patchMap[OrderPaymentStateError$.message] = value;
-    return this;
-  }
-}
-
-/// Field descriptors for [OrderPaymentStateError] query construction
-abstract final class OrderPaymentStateErrorFields {
-  static const errorCode = Field<OrderPaymentStateError, ErrorCode>(
-    'errorCode',
-    _$errorCode,
-  );
-
-  static const message = Field<OrderPaymentStateError, String>(
-    'message',
-    _$message,
-  );
-
-  static ErrorCode _$errorCode(OrderPaymentStateError e) {
-    return e.errorCode;
-  }
-
-  static String _$message(OrderPaymentStateError e) {
-    return e.message;
-  }
-}
-
-extension OrderPaymentStateErrorCompareE on OrderPaymentStateError {
-  Map<String, dynamic> compareToOrderPaymentStateError(
-    OrderPaymentStateError other,
+  static ZorphyBoundaryResult<OrderPaymentStateError> fromJson(
+    Map<String, dynamic> json,
   ) {
-    final Map<String, dynamic> diff = {};
-
-    if (errorCode != other.errorCode) {
-      diff['errorCode'] = () => other.errorCode;
-    }
-
-    if (message != other.message) {
-      diff['message'] = () => other.message;
-    }
-    return diff;
+    return OrderPaymentStateError.fromWire(json);
   }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [OrderPaymentStateError].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<OrderPaymentStateError, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      errorCodePointer => ZorphyLens<OrderPaymentStateError, Object?>(
+        path: errorCodePointer,
+        get: (root) => root.errorCode,
+        set: (root, value) => root.copyWith(errorCode: value as ErrorCode),
+      ),
+      messagePointer => ZorphyLens<OrderPaymentStateError, Object?>(
+        path: messagePointer,
+        get: (root) => root.message,
+        set: (root, value) => root.copyWith(message: value as String),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class OrderPaymentStateErrorCopyWith {
+  OrderPaymentStateError call({ErrorCode? errorCode, String? message});
+}
+
+final class _OrderPaymentStateErrorCopyWith
+    implements OrderPaymentStateErrorCopyWith {
+  const _OrderPaymentStateErrorCopyWith(this._value);
+
+  final OrderPaymentStateError _value;
+
+  @override
+  OrderPaymentStateError call({Object? errorCode, Object? message}) {
+    _value;
+    return OrderPaymentStateError.fromTrusted(
+      errorCode: errorCode == null ? _value.errorCode : errorCode as ErrorCode,
+      message: message == null ? _value.message : message as String,
+    );
+  }
+}
+
+class OrderPaymentStateErrorMockData {
+  OrderPaymentStateErrorMockData._();
+
+  static OrderPaymentStateError single({int seed = 0, int depth = 0}) {
+    return OrderPaymentStateError.fromTrusted(
+      errorCode: ErrorCode.values[seed % ErrorCode.values.length],
+      message: 'message-${seed}',
+    );
+  }
+
+  static OrderPaymentStateError? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<OrderPaymentStateError> list({int count = 10}) {
+    return List<OrderPaymentStateError>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [OrderPaymentStateError] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `OrderPaymentStateError.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class OrderPaymentStateErrorLenses {
+  const OrderPaymentStateErrorLenses();
+
+  ZorphyLens<OrderPaymentStateError, ErrorCode> get errorCode =>
+      const ZorphyLens<OrderPaymentStateError, ErrorCode>(
+        path: OrderPaymentStateError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
+
+  static ErrorCode _getErrorCode(OrderPaymentStateError root) => root.errorCode;
+
+  static OrderPaymentStateError _setErrorCode(
+    OrderPaymentStateError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
+
+  ZorphyLens<OrderPaymentStateError, String> get message =>
+      const ZorphyLens<OrderPaymentStateError, String>(
+        path: OrderPaymentStateError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static String _getMessage(OrderPaymentStateError root) => root.message;
+
+  static OrderPaymentStateError _setMessage(
+    OrderPaymentStateError root,
+    String value,
+  ) => root.copyWith(message: value);
+}
+
+/// Typed field descriptors over [OrderPaymentStateError] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `OrderPaymentStateErrorFields.all`.
+abstract final class OrderPaymentStateErrorFields {
+  static const ZorphyField<OrderPaymentStateError, ErrorCode> errorCode =
+      ZorphyField<OrderPaymentStateError, ErrorCode>(
+        name: 'errorCode',
+        jsonKey: 'errorCode',
+        pointer: OrderPaymentStateError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
+
+  static const ZorphyField<OrderPaymentStateError, String> message =
+      ZorphyField<OrderPaymentStateError, String>(
+        name: 'message',
+        jsonKey: 'message',
+        pointer: OrderPaymentStateError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static final List<ZorphyField<OrderPaymentStateError, Object?>> all =
+      List.unmodifiable([errorCode.asObject, message.asObject]);
+
+  static ErrorCode _getErrorCode(OrderPaymentStateError root) => root.errorCode;
+
+  static OrderPaymentStateError _setErrorCode(
+    OrderPaymentStateError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
+
+  static String _getMessage(OrderPaymentStateError root) => root.message;
+
+  static OrderPaymentStateError _setMessage(
+    OrderPaymentStateError root,
+    String value,
+  ) => root.copyWith(message: value);
 }

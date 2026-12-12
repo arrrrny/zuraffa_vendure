@@ -1,323 +1,318 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'password_already_set_error.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class PasswordAlreadySetError {
-  PasswordAlreadySetError({
-    required ErrorCode this.errorCode,
-    required String this.message,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class PasswordAlreadySetError implements ZorphyValueBase {
+  const PasswordAlreadySetError.fromTrusted({
+    required this.errorCode,
+    required this.message,
   });
-
-  factory PasswordAlreadySetError.fromJson(Map<String, dynamic> json) =>
-      _$PasswordAlreadySetErrorFromJson(json);
 
   final ErrorCode errorCode;
 
   final String message;
 
-  PasswordAlreadySetError copyWith({ErrorCode? errorCode, String? message}) {
-    return PasswordAlreadySetError(
-      errorCode: errorCode ?? this.errorCode,
-      message: message ?? this.message,
-    );
-  }
+  static const PasswordAlreadySetErrorLenses lenses =
+      PasswordAlreadySetErrorLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  PasswordAlreadySetError copyWithField<T>(
-    Field<PasswordAlreadySetError, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'errorCode':
-        return copyWith(errorCode: value as ErrorCode);
-      case 'message':
-        return copyWith(message: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'PasswordAlreadySetError has no settable field with this name',
-        );
-    }
-  }
+  static const String errorCodePointer = '/errorCode';
 
-  PasswordAlreadySetError copyWithPasswordAlreadySetError({
-    ErrorCode? errorCode,
-    String? message,
-  }) {
-    return copyWith(errorCode: errorCode, message: message);
-  }
+  static const String messagePointer = '/message';
 
-  PasswordAlreadySetError patchWithPasswordAlreadySetError([
-    PasswordAlreadySetErrorPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? PasswordAlreadySetErrorPatch();
-    final _patchMap = _patcher.patchMap;
-    return PasswordAlreadySetError(
-      errorCode: _patchMap.containsKey(PasswordAlreadySetError$.errorCode)
-          ? ((_patchMap[PasswordAlreadySetError$.errorCode] is Function)
-                    ? _patchMap[PasswordAlreadySetError$.errorCode](
-                        this.errorCode,
-                      )
-                    : (_patchMap[PasswordAlreadySetError$.errorCode] is Patch)
-                    ? _patchMap[PasswordAlreadySetError$.errorCode].applyTo(
-                        this.errorCode,
-                      )
-                    : _patchMap[PasswordAlreadySetError$.errorCode])
-                as ErrorCode
-          : this.errorCode,
-      message: _patchMap.containsKey(PasswordAlreadySetError$.message)
-          ? ((_patchMap[PasswordAlreadySetError$.message] is Function)
-                    ? _patchMap[PasswordAlreadySetError$.message](this.message)
-                    : (_patchMap[PasswordAlreadySetError$.message] is Patch)
-                    ? _patchMap[PasswordAlreadySetError$.message].applyTo(
-                        this.message,
-                      )
-                    : _patchMap[PasswordAlreadySetError$.message])
-                as String
-          : this.message,
-    );
-  }
+  PasswordAlreadySetErrorCopyWith get copyWith =>
+      _PasswordAlreadySetErrorCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is PasswordAlreadySetError &&
-        errorCode == other.errorCode &&
-        message == other.message;
+        this.errorCode == other.errorCode &&
+        this.message == other.message;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.errorCode, this.message);
-  }
+  int get hashCode => Object.hashAll([errorCode, message]);
 
   @override
-  String toString() {
-    return 'PasswordAlreadySetError(' +
-        'errorCode: ${errorCode}' +
-        ', ' +
-        'message: ${message})';
-  }
+  String toString() =>
+      'PasswordAlreadySetError(errorCode: ${errorCode}, message: ${message})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$PasswordAlreadySetErrorToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<PasswordAlreadySetError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension PasswordAlreadySetErrorPropertyHelpers on PasswordAlreadySetError {
-  bool get isErrorCodeAlreadyLoggedInError {
-    return this.errorCode == ErrorCode.alreadyLoggedInError;
-  }
-
-  bool get isErrorCodeCouponCodeExpiredError {
-    return this.errorCode == ErrorCode.couponCodeExpiredError;
-  }
-
-  bool get isErrorCodeCouponCodeInvalidError {
-    return this.errorCode == ErrorCode.couponCodeInvalidError;
-  }
-
-  bool get isErrorCodeCouponCodeLimitError {
-    return this.errorCode == ErrorCode.couponCodeLimitError;
-  }
-
-  bool get isErrorCodeEmailAddressConflictError {
-    return this.errorCode == ErrorCode.emailAddressConflictError;
-  }
-
-  bool get isErrorCodeGuestCheckoutError {
-    return this.errorCode == ErrorCode.guestCheckoutError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenExpiredError {
-    return this.errorCode == ErrorCode.identifierChangeTokenExpiredError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenInvalidError {
-    return this.errorCode == ErrorCode.identifierChangeTokenInvalidError;
-  }
-
-  bool get isErrorCodeIneligiblePaymentMethodError {
-    return this.errorCode == ErrorCode.ineligiblePaymentMethodError;
-  }
-
-  bool get isErrorCodeIneligibleShippingMethodError {
-    return this.errorCode == ErrorCode.ineligibleShippingMethodError;
-  }
-
-  bool get isErrorCodeInsufficientStockError {
-    return this.errorCode == ErrorCode.insufficientStockError;
-  }
-
-  bool get isErrorCodeInvalidCredentialsError {
-    return this.errorCode == ErrorCode.invalidCredentialsError;
-  }
-
-  bool get isErrorCodeMissingPasswordError {
-    return this.errorCode == ErrorCode.missingPasswordError;
-  }
-
-  bool get isErrorCodeNativeAuthStrategyError {
-    return this.errorCode == ErrorCode.nativeAuthStrategyError;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<PasswordAlreadySetError>(
+        targetType: 'PasswordAlreadySetError',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'errorCode', 'message'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_errorCode = rawMap['errorCode'];
+    final ErrorCode? _errorCode = ZorphyPatchWire.enumByName<ErrorCode>(
+      ErrorCode.values,
+      raw_errorCode,
+      errorCodePointer,
+      violations,
+    );
+    final Object? raw_message = rawMap['message'];
+    final String? _message = _boundaryAs<String>(
+      raw_message,
+      messagePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<PasswordAlreadySetError>(
+        targetType: 'PasswordAlreadySetError',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<PasswordAlreadySetError>(
+      PasswordAlreadySetError.fromTrusted(
+        errorCode: _errorCode!,
+        message: _message!,
+      ),
+    );
   }
 
-  bool get isErrorCodeNegativeQuantityError {
-    return this.errorCode == ErrorCode.negativeQuantityError;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding PasswordAlreadySetError',
+      );
+    }
+    final map = <String, Object?>{};
+    map['errorCode'] = this.errorCode.name;
+    map['message'] = this.message;
+    return map;
   }
 
-  bool get isErrorCodeNotVerifiedError {
-    return this.errorCode == ErrorCode.notVerifiedError;
-  }
-
-  bool get isErrorCodeNoActiveOrderError {
-    return this.errorCode == ErrorCode.noActiveOrderError;
-  }
-
-  bool get isErrorCodeOrderLimitError {
-    return this.errorCode == ErrorCode.orderLimitError;
-  }
-
-  bool get isErrorCodeOrderModificationError {
-    return this.errorCode == ErrorCode.orderModificationError;
-  }
-
-  bool get isErrorCodeOrderPaymentStateError {
-    return this.errorCode == ErrorCode.orderPaymentStateError;
-  }
-
-  bool get isErrorCodeOrderStateTransitionError {
-    return this.errorCode == ErrorCode.orderStateTransitionError;
-  }
-
-  bool get isErrorCodePasswordAlreadySetError {
-    return this.errorCode == ErrorCode.passwordAlreadySetError;
-  }
-
-  bool get isErrorCodePasswordResetTokenExpiredError {
-    return this.errorCode == ErrorCode.passwordResetTokenExpiredError;
-  }
-
-  bool get isErrorCodePasswordResetTokenInvalidError {
-    return this.errorCode == ErrorCode.passwordResetTokenInvalidError;
-  }
-
-  bool get isErrorCodePasswordValidationError {
-    return this.errorCode == ErrorCode.passwordValidationError;
-  }
-
-  bool get isErrorCodePaymentDeclinedError {
-    return this.errorCode == ErrorCode.paymentDeclinedError;
-  }
-
-  bool get isErrorCodePaymentFailedError {
-    return this.errorCode == ErrorCode.paymentFailedError;
-  }
-
-  bool get isErrorCodeUnknownError {
-    return this.errorCode == ErrorCode.unknownError;
-  }
-
-  bool get isErrorCodeVerificationTokenExpiredError {
-    return this.errorCode == ErrorCode.verificationTokenExpiredError;
-  }
-
-  bool get isErrorCodeVerificationTokenInvalidError {
-    return this.errorCode == ErrorCode.verificationTokenInvalidError;
-  }
-
-  bool get hasMessage {
-    return this.message.isNotEmpty;
-  }
-
-  bool get noMessage {
-    return this.message.isEmpty;
-  }
-}
-
-extension PasswordAlreadySetErrorSerialization on PasswordAlreadySetError {
-  Map<String, dynamic> toJson() {
-    return _$PasswordAlreadySetErrorToJson(this);
-  }
-}
-
-enum PasswordAlreadySetError$ { errorCode, message }
-
-class PasswordAlreadySetErrorPatch
-    extends PatchBase<PasswordAlreadySetError, PasswordAlreadySetError$> {
-  PasswordAlreadySetError applyTo(PasswordAlreadySetError entity) {
-    return entity.patchWithPasswordAlreadySetError(this);
-  }
-
-  PasswordAlreadySetErrorPatch withErrorCode(ErrorCode? value) {
-    patchMap[PasswordAlreadySetError$.errorCode] = value;
-    return this;
-  }
-
-  PasswordAlreadySetErrorPatch withMessage(String? value) {
-    patchMap[PasswordAlreadySetError$.message] = value;
-    return this;
-  }
-}
-
-/// Field descriptors for [PasswordAlreadySetError] query construction
-abstract final class PasswordAlreadySetErrorFields {
-  static const errorCode = Field<PasswordAlreadySetError, ErrorCode>(
-    'errorCode',
-    _$errorCode,
-  );
-
-  static const message = Field<PasswordAlreadySetError, String>(
-    'message',
-    _$message,
-  );
-
-  static ErrorCode _$errorCode(PasswordAlreadySetError e) {
-    return e.errorCode;
-  }
-
-  static String _$message(PasswordAlreadySetError e) {
-    return e.message;
-  }
-}
-
-extension PasswordAlreadySetErrorCompareE on PasswordAlreadySetError {
-  Map<String, dynamic> compareToPasswordAlreadySetError(
-    PasswordAlreadySetError other,
+  static ZorphyBoundaryResult<PasswordAlreadySetError> fromJson(
+    Map<String, dynamic> json,
   ) {
-    final Map<String, dynamic> diff = {};
-
-    if (errorCode != other.errorCode) {
-      diff['errorCode'] = () => other.errorCode;
-    }
-
-    if (message != other.message) {
-      diff['message'] = () => other.message;
-    }
-    return diff;
+    return PasswordAlreadySetError.fromWire(json);
   }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [PasswordAlreadySetError].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<PasswordAlreadySetError, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      errorCodePointer => ZorphyLens<PasswordAlreadySetError, Object?>(
+        path: errorCodePointer,
+        get: (root) => root.errorCode,
+        set: (root, value) => root.copyWith(errorCode: value as ErrorCode),
+      ),
+      messagePointer => ZorphyLens<PasswordAlreadySetError, Object?>(
+        path: messagePointer,
+        get: (root) => root.message,
+        set: (root, value) => root.copyWith(message: value as String),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class PasswordAlreadySetErrorCopyWith {
+  PasswordAlreadySetError call({ErrorCode? errorCode, String? message});
+}
+
+final class _PasswordAlreadySetErrorCopyWith
+    implements PasswordAlreadySetErrorCopyWith {
+  const _PasswordAlreadySetErrorCopyWith(this._value);
+
+  final PasswordAlreadySetError _value;
+
+  @override
+  PasswordAlreadySetError call({Object? errorCode, Object? message}) {
+    _value;
+    return PasswordAlreadySetError.fromTrusted(
+      errorCode: errorCode == null ? _value.errorCode : errorCode as ErrorCode,
+      message: message == null ? _value.message : message as String,
+    );
+  }
+}
+
+class PasswordAlreadySetErrorMockData {
+  PasswordAlreadySetErrorMockData._();
+
+  static PasswordAlreadySetError single({int seed = 0, int depth = 0}) {
+    return PasswordAlreadySetError.fromTrusted(
+      errorCode: ErrorCode.values[seed % ErrorCode.values.length],
+      message: 'message-${seed}',
+    );
+  }
+
+  static PasswordAlreadySetError? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<PasswordAlreadySetError> list({int count = 10}) {
+    return List<PasswordAlreadySetError>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [PasswordAlreadySetError] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `PasswordAlreadySetError.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class PasswordAlreadySetErrorLenses {
+  const PasswordAlreadySetErrorLenses();
+
+  ZorphyLens<PasswordAlreadySetError, ErrorCode> get errorCode =>
+      const ZorphyLens<PasswordAlreadySetError, ErrorCode>(
+        path: PasswordAlreadySetError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
+
+  static ErrorCode _getErrorCode(PasswordAlreadySetError root) =>
+      root.errorCode;
+
+  static PasswordAlreadySetError _setErrorCode(
+    PasswordAlreadySetError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
+
+  ZorphyLens<PasswordAlreadySetError, String> get message =>
+      const ZorphyLens<PasswordAlreadySetError, String>(
+        path: PasswordAlreadySetError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static String _getMessage(PasswordAlreadySetError root) => root.message;
+
+  static PasswordAlreadySetError _setMessage(
+    PasswordAlreadySetError root,
+    String value,
+  ) => root.copyWith(message: value);
+}
+
+/// Typed field descriptors over [PasswordAlreadySetError] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `PasswordAlreadySetErrorFields.all`.
+abstract final class PasswordAlreadySetErrorFields {
+  static const ZorphyField<PasswordAlreadySetError, ErrorCode> errorCode =
+      ZorphyField<PasswordAlreadySetError, ErrorCode>(
+        name: 'errorCode',
+        jsonKey: 'errorCode',
+        pointer: PasswordAlreadySetError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
+
+  static const ZorphyField<PasswordAlreadySetError, String> message =
+      ZorphyField<PasswordAlreadySetError, String>(
+        name: 'message',
+        jsonKey: 'message',
+        pointer: PasswordAlreadySetError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static final List<ZorphyField<PasswordAlreadySetError, Object?>> all =
+      List.unmodifiable([errorCode.asObject, message.asObject]);
+
+  static ErrorCode _getErrorCode(PasswordAlreadySetError root) =>
+      root.errorCode;
+
+  static PasswordAlreadySetError _setErrorCode(
+    PasswordAlreadySetError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
+
+  static String _getMessage(PasswordAlreadySetError root) => root.message;
+
+  static PasswordAlreadySetError _setMessage(
+    PasswordAlreadySetError root,
+    String value,
+  ) => root.copyWith(message: value);
 }

@@ -1,25 +1,25 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'product_variant_list_options.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class ProductVariantListOptions {
-  ProductVariantListOptions({
-    ProductVariantFilterParameter? this.filter,
-    LogicalOperator? this.filterOperator,
-    int? this.skip,
-    ProductVariantSortParameter? this.sort,
-    int? this.take,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class ProductVariantListOptions implements ZorphyValueBase {
+  const ProductVariantListOptions.fromTrusted({
+    this.filter,
+    this.filterOperator,
+    this.skip,
+    this.sort,
+    this.take,
   });
-
-  factory ProductVariantListOptions.fromJson(Map<String, dynamic> json) =>
-      _$ProductVariantListOptionsFromJson(json);
 
   final ProductVariantFilterParameter? filter;
 
@@ -31,407 +31,582 @@ class ProductVariantListOptions {
 
   final int? take;
 
-  ProductVariantListOptions copyWith({
-    ProductVariantFilterParameter? filter,
-    LogicalOperator? filterOperator,
-    int? skip,
-    ProductVariantSortParameter? sort,
-    int? take,
-  }) {
-    return ProductVariantListOptions(
-      filter: filter ?? this.filter,
-      filterOperator: filterOperator ?? this.filterOperator,
-      skip: skip ?? this.skip,
-      sort: sort ?? this.sort,
-      take: take ?? this.take,
-    );
-  }
+  static const ProductVariantListOptionsLenses lenses =
+      ProductVariantListOptionsLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  ProductVariantListOptions copyWithField<T>(
-    Field<ProductVariantListOptions, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'filter':
-        return copyWith(filter: value as ProductVariantFilterParameter?);
-      case 'filterOperator':
-        return copyWith(filterOperator: value as LogicalOperator?);
-      case 'skip':
-        return copyWith(skip: value as int?);
-      case 'sort':
-        return copyWith(sort: value as ProductVariantSortParameter?);
-      case 'take':
-        return copyWith(take: value as int?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'ProductVariantListOptions has no settable field with this name',
-        );
-    }
-  }
+  static const String filterPointer = '/filter';
 
-  ProductVariantListOptions copyWithProductVariantListOptions({
-    ProductVariantFilterParameter? filter,
-    LogicalOperator? filterOperator,
-    int? skip,
-    ProductVariantSortParameter? sort,
-    int? take,
-  }) {
-    return copyWith(
-      filter: filter,
-      filterOperator: filterOperator,
-      skip: skip,
-      sort: sort,
-      take: take,
-    );
-  }
+  static const String filterOperatorPointer = '/filterOperator';
 
-  ProductVariantListOptions patchWithProductVariantListOptions([
-    ProductVariantListOptionsPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? ProductVariantListOptionsPatch();
-    final _patchMap = _patcher.patchMap;
-    return ProductVariantListOptions(
-      filter: _patchMap.containsKey(ProductVariantListOptions$.filter)
-          ? ((_patchMap[ProductVariantListOptions$.filter] is Function)
-                    ? _patchMap[ProductVariantListOptions$.filter](this.filter)
-                    : (_patchMap[ProductVariantListOptions$.filter] is Patch)
-                    ? _patchMap[ProductVariantListOptions$.filter].applyTo(
-                        this.filter,
-                      )
-                    : _patchMap[ProductVariantListOptions$.filter])
-                as ProductVariantFilterParameter?
-          : this.filter,
-      filterOperator:
-          _patchMap.containsKey(ProductVariantListOptions$.filterOperator)
-          ? ((_patchMap[ProductVariantListOptions$.filterOperator] is Function)
-                    ? _patchMap[ProductVariantListOptions$.filterOperator](
-                        this.filterOperator,
-                      )
-                    : (_patchMap[ProductVariantListOptions$.filterOperator]
-                          is Patch)
-                    ? _patchMap[ProductVariantListOptions$.filterOperator]
-                          .applyTo(this.filterOperator)
-                    : _patchMap[ProductVariantListOptions$.filterOperator])
-                as LogicalOperator?
-          : this.filterOperator,
-      skip: _patchMap.containsKey(ProductVariantListOptions$.skip)
-          ? ((_patchMap[ProductVariantListOptions$.skip] is Function)
-                    ? _patchMap[ProductVariantListOptions$.skip](this.skip)
-                    : (_patchMap[ProductVariantListOptions$.skip] is Patch)
-                    ? _patchMap[ProductVariantListOptions$.skip].applyTo(
-                        this.skip,
-                      )
-                    : _patchMap[ProductVariantListOptions$.skip])
-                as int?
-          : this.skip,
-      sort: _patchMap.containsKey(ProductVariantListOptions$.sort)
-          ? ((_patchMap[ProductVariantListOptions$.sort] is Function)
-                    ? _patchMap[ProductVariantListOptions$.sort](this.sort)
-                    : (_patchMap[ProductVariantListOptions$.sort] is Patch)
-                    ? _patchMap[ProductVariantListOptions$.sort].applyTo(
-                        this.sort,
-                      )
-                    : _patchMap[ProductVariantListOptions$.sort])
-                as ProductVariantSortParameter?
-          : this.sort,
-      take: _patchMap.containsKey(ProductVariantListOptions$.take)
-          ? ((_patchMap[ProductVariantListOptions$.take] is Function)
-                    ? _patchMap[ProductVariantListOptions$.take](this.take)
-                    : (_patchMap[ProductVariantListOptions$.take] is Patch)
-                    ? _patchMap[ProductVariantListOptions$.take].applyTo(
-                        this.take,
-                      )
-                    : _patchMap[ProductVariantListOptions$.take])
-                as int?
-          : this.take,
-    );
-  }
+  static const String skipPointer = '/skip';
+
+  static const String sortPointer = '/sort';
+
+  static const String takePointer = '/take';
+
+  ProductVariantListOptionsCopyWith get copyWith =>
+      _ProductVariantListOptionsCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ProductVariantListOptions &&
-        filter == other.filter &&
-        filterOperator == other.filterOperator &&
-        skip == other.skip &&
-        sort == other.sort &&
-        take == other.take;
+        this.filter == other.filter &&
+        this.filterOperator == other.filterOperator &&
+        this.skip == other.skip &&
+        this.sort == other.sort &&
+        this.take == other.take;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.filter,
-      this.filterOperator,
-      this.skip,
-      this.sort,
-      this.take,
+  int get hashCode =>
+      Object.hashAll([filter, filterOperator, skip, sort, take]);
+
+  @override
+  String toString() =>
+      'ProductVariantListOptions(filter: ${filter}, filterOperator: ${filterOperator}, skip: ${skip}, sort: ${sort}, take: ${take})';
+
+  static ZorphyBoundaryResult<ProductVariantListOptions> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<ProductVariantListOptions>(
+        targetType: 'ProductVariantListOptions',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'filter',
+          'filterOperator',
+          'skip',
+          'sort',
+          'take',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_filter = rawMap['filter'];
+    ProductVariantFilterParameter? _filter;
+    if (raw_filter != null) {
+      final map_filter = _boundaryObject(raw_filter, filterPointer, violations);
+      if (map_filter != null) {
+        ProductVariantFilterParameter.fromWire(
+          map_filter,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _filter = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, filterPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_filterOperator = rawMap['filterOperator'];
+    LogicalOperator? _filterOperator;
+    if (raw_filterOperator != null) {
+      _filterOperator = ZorphyPatchWire.enumByName<LogicalOperator>(
+        LogicalOperator.values,
+        raw_filterOperator,
+        filterOperatorPointer,
+        violations,
+      );
+    }
+    final Object? raw_skip = rawMap['skip'];
+    int? _skip;
+    if (raw_skip != null) {
+      _skip = _boundaryAs<int>(raw_skip, skipPointer, violations);
+    }
+    final Object? raw_sort = rawMap['sort'];
+    ProductVariantSortParameter? _sort;
+    if (raw_sort != null) {
+      final map_sort = _boundaryObject(raw_sort, sortPointer, violations);
+      if (map_sort != null) {
+        ProductVariantSortParameter.fromWire(
+          map_sort,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _sort = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, sortPointer)),
+        );
+      }
+    }
+    final Object? raw_take = rawMap['take'];
+    int? _take;
+    if (raw_take != null) {
+      _take = _boundaryAs<int>(raw_take, takePointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ProductVariantListOptions>(
+        targetType: 'ProductVariantListOptions',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ProductVariantListOptions>(
+      ProductVariantListOptions.fromTrusted(
+        filter: _filter,
+        filterOperator: _filterOperator,
+        skip: _skip,
+        sort: _sort,
+        take: _take,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'ProductVariantListOptions(' +
-        'filter: ${filter}' +
-        ', ' +
-        'filterOperator: ${filterOperator}' +
-        ', ' +
-        'skip: ${skip}' +
-        ', ' +
-        'sort: ${sort}' +
-        ', ' +
-        'take: ${take})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$ProductVariantListOptionsToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding ProductVariantListOptions',
+      );
     }
-    return json;
-  }
-}
-
-extension ProductVariantListOptionsPropertyHelpers
-    on ProductVariantListOptions {
-  bool get hasFilter {
-    return this.filter != null;
-  }
-
-  bool get noFilter {
-    return this.filter == null;
-  }
-
-  ProductVariantFilterParameter get filterRequired {
-    return this.filter ?? (throw StateError('filter is required but was null'));
-  }
-
-  bool get hasFilterOperator {
-    return this.filterOperator != null;
-  }
-
-  bool get noFilterOperator {
-    return this.filterOperator == null;
+    final map = <String, Object?>{};
+    final _filter = this.filter;
+    if (_filter != null) {
+      map['filter'] = _filter.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _filterOperator = this.filterOperator;
+    if (_filterOperator != null) {
+      map['filterOperator'] = _filterOperator.name;
+    }
+    final _skip = this.skip;
+    if (_skip != null) {
+      map['skip'] = _skip;
+    }
+    final _sort = this.sort;
+    if (_sort != null) {
+      map['sort'] = _sort.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _take = this.take;
+    if (_take != null) {
+      map['take'] = _take;
+    }
+    return map;
   }
 
-  LogicalOperator get filterOperatorRequired {
-    return this.filterOperator ??
-        (throw StateError('filterOperator is required but was null'));
+  static ZorphyBoundaryResult<ProductVariantListOptions> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return ProductVariantListOptions.fromWire(json);
   }
 
-  bool get isFilterOperatorAnd {
-    return this.filterOperator == LogicalOperator.and;
-  }
-
-  bool get isFilterOperatorOr {
-    return this.filterOperator == LogicalOperator.or;
-  }
-
-  bool get hasSkip {
-    return this.skip != null;
-  }
-
-  bool get noSkip {
-    return this.skip == null;
-  }
-
-  int get skipRequired {
-    return this.skip ?? (throw StateError('skip is required but was null'));
-  }
-
-  bool get hasSort {
-    return this.sort != null;
-  }
-
-  bool get noSort {
-    return this.sort == null;
-  }
-
-  ProductVariantSortParameter get sortRequired {
-    return this.sort ?? (throw StateError('sort is required but was null'));
-  }
-
-  bool get hasTake {
-    return this.take != null;
-  }
-
-  bool get noTake {
-    return this.take == null;
-  }
-
-  int get takeRequired {
-    return this.take ?? (throw StateError('take is required but was null'));
-  }
-}
-
-extension ProductVariantListOptionsSerialization on ProductVariantListOptions {
   Map<String, dynamic> toJson() {
-    return _$ProductVariantListOptionsToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [ProductVariantListOptions].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<ProductVariantListOptions, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      filterPointer => ZorphyLens<ProductVariantListOptions, Object?>(
+        path: filterPointer,
+        get: (root) => root.filter,
+        set: (root, value) =>
+            root.copyWith(filter: value as ProductVariantFilterParameter?),
+      ),
+      filterOperatorPointer => ZorphyLens<ProductVariantListOptions, Object?>(
+        path: filterOperatorPointer,
+        get: (root) => root.filterOperator,
+        set: (root, value) =>
+            root.copyWith(filterOperator: value as LogicalOperator?),
+      ),
+      skipPointer => ZorphyLens<ProductVariantListOptions, Object?>(
+        path: skipPointer,
+        get: (root) => root.skip,
+        set: (root, value) => root.copyWith(skip: value as int?),
+      ),
+      sortPointer => ZorphyLens<ProductVariantListOptions, Object?>(
+        path: sortPointer,
+        get: (root) => root.sort,
+        set: (root, value) =>
+            root.copyWith(sort: value as ProductVariantSortParameter?),
+      ),
+      takePointer => ZorphyLens<ProductVariantListOptions, Object?>(
+        path: takePointer,
+        get: (root) => root.take,
+        set: (root, value) => root.copyWith(take: value as int?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum ProductVariantListOptions$ { filter, filterOperator, skip, sort, take }
+abstract interface class ProductVariantListOptionsCopyWith {
+  ProductVariantListOptions call({
+    ProductVariantFilterParameter? filter,
+    LogicalOperator? filterOperator,
+    int? skip,
+    ProductVariantSortParameter? sort,
+    int? take,
+  });
+}
 
-class ProductVariantListOptionsPatch
-    extends PatchBase<ProductVariantListOptions, ProductVariantListOptions$> {
-  ProductVariantListOptions applyTo(ProductVariantListOptions entity) {
-    return entity.patchWithProductVariantListOptions(this);
+final class _ProductVariantListOptionsCopyWith
+    implements ProductVariantListOptionsCopyWith {
+  const _ProductVariantListOptionsCopyWith(this._value);
+
+  final ProductVariantListOptions _value;
+
+  @override
+  ProductVariantListOptions call({
+    Object? filter = _sentinel,
+    Object? filterOperator = _sentinel,
+    Object? skip = _sentinel,
+    Object? sort = _sentinel,
+    Object? take = _sentinel,
+  }) {
+    _value;
+    return ProductVariantListOptions.fromTrusted(
+      filter: _zorphyCopyWithIdentical(filter, _sentinel)
+          ? _value.filter
+          : filter as ProductVariantFilterParameter?,
+      filterOperator: _zorphyCopyWithIdentical(filterOperator, _sentinel)
+          ? _value.filterOperator
+          : filterOperator as LogicalOperator?,
+      skip: _zorphyCopyWithIdentical(skip, _sentinel)
+          ? _value.skip
+          : skip as int?,
+      sort: _zorphyCopyWithIdentical(sort, _sentinel)
+          ? _value.sort
+          : sort as ProductVariantSortParameter?,
+      take: _zorphyCopyWithIdentical(take, _sentinel)
+          ? _value.take
+          : take as int?,
+    );
+  }
+}
+
+class ProductVariantListOptionsMockData {
+  ProductVariantListOptionsMockData._();
+
+  static ProductVariantListOptions single({int seed = 0, int depth = 0}) {
+    return ProductVariantListOptions.fromTrusted(
+      filterOperator:
+          LogicalOperator.values[seed % LogicalOperator.values.length],
+      skip: seed % 97 + 159,
+      take: seed % 97 + 391,
+    );
   }
 
-  ProductVariantListOptionsPatch withFilter(
+  static ProductVariantListOptions? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<ProductVariantListOptions> list({int count = 10}) {
+    return List<ProductVariantListOptions>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [ProductVariantListOptions] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `ProductVariantListOptions.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ProductVariantListOptionsLenses {
+  const ProductVariantListOptionsLenses();
+
+  ZorphyLens<ProductVariantListOptions, ProductVariantFilterParameter?>
+  get filter =>
+      const ZorphyLens<
+        ProductVariantListOptions,
+        ProductVariantFilterParameter?
+      >(
+        path: ProductVariantListOptions.filterPointer,
+        get: _getFilter,
+        set: _setFilter,
+      );
+
+  static ProductVariantFilterParameter? _getFilter(
+    ProductVariantListOptions root,
+  ) => root.filter;
+
+  static ProductVariantListOptions _setFilter(
+    ProductVariantListOptions root,
     ProductVariantFilterParameter? value,
-  ) {
-    patchMap[ProductVariantListOptions$.filter] = value;
-    return this;
-  }
+  ) => root.copyWith(filter: value);
 
-  ProductVariantListOptionsPatch withFilterPatch(
-    ProductVariantFilterParameterPatch patch,
-  ) {
-    patchMap[ProductVariantListOptions$.filter] = patch;
-    return this;
-  }
+  ZorphyLens<ProductVariantListOptions, LogicalOperator?> get filterOperator =>
+      const ZorphyLens<ProductVariantListOptions, LogicalOperator?>(
+        path: ProductVariantListOptions.filterOperatorPointer,
+        get: _getFilterOperator,
+        set: _setFilterOperator,
+      );
 
-  ProductVariantListOptionsPatch withFilterPatchFunc(
-    ProductVariantFilterParameterPatch Function(
-      ProductVariantFilterParameterPatch,
-    )
-    patch,
-  ) {
-    patchMap[ProductVariantListOptions$.filter] = (dynamic current) {
-      var currentPatch = ProductVariantFilterParameterPatch();
-      return patch(currentPatch)
-          .applyTo(current as ProductVariantFilterParameter);
-    };
-    return this;
-  }
+  static LogicalOperator? _getFilterOperator(ProductVariantListOptions root) =>
+      root.filterOperator;
 
-  ProductVariantListOptionsPatch withFilterOperator(LogicalOperator? value) {
-    patchMap[ProductVariantListOptions$.filterOperator] = value;
-    return this;
-  }
+  static ProductVariantListOptions _setFilterOperator(
+    ProductVariantListOptions root,
+    LogicalOperator? value,
+  ) => root.copyWith(filterOperator: value);
 
-  ProductVariantListOptionsPatch withSkip(int? value) {
-    patchMap[ProductVariantListOptions$.skip] = value;
-    return this;
-  }
+  ZorphyLens<ProductVariantListOptions, int?> get skip =>
+      const ZorphyLens<ProductVariantListOptions, int?>(
+        path: ProductVariantListOptions.skipPointer,
+        get: _getSkip,
+        set: _setSkip,
+      );
 
-  ProductVariantListOptionsPatch withSort(ProductVariantSortParameter? value) {
-    patchMap[ProductVariantListOptions$.sort] = value;
-    return this;
-  }
+  static int? _getSkip(ProductVariantListOptions root) => root.skip;
 
-  ProductVariantListOptionsPatch withSortPatch(
-    ProductVariantSortParameterPatch patch,
-  ) {
-    patchMap[ProductVariantListOptions$.sort] = patch;
-    return this;
-  }
+  static ProductVariantListOptions _setSkip(
+    ProductVariantListOptions root,
+    int? value,
+  ) => root.copyWith(skip: value);
 
-  ProductVariantListOptionsPatch withSortPatchFunc(
-    ProductVariantSortParameterPatch Function(ProductVariantSortParameterPatch)
-    patch,
-  ) {
-    patchMap[ProductVariantListOptions$.sort] = (dynamic current) {
-      var currentPatch = ProductVariantSortParameterPatch();
-      return patch(currentPatch)
-          .applyTo(current as ProductVariantSortParameter);
-    };
-    return this;
-  }
+  ZorphyLens<ProductVariantListOptions, ProductVariantSortParameter?>
+  get sort =>
+      const ZorphyLens<ProductVariantListOptions, ProductVariantSortParameter?>(
+        path: ProductVariantListOptions.sortPointer,
+        get: _getSort,
+        set: _setSort,
+      );
 
-  ProductVariantListOptionsPatch withTake(int? value) {
-    patchMap[ProductVariantListOptions$.take] = value;
-    return this;
-  }
+  static ProductVariantSortParameter? _getSort(
+    ProductVariantListOptions root,
+  ) => root.sort;
+
+  static ProductVariantListOptions _setSort(
+    ProductVariantListOptions root,
+    ProductVariantSortParameter? value,
+  ) => root.copyWith(sort: value);
+
+  ZorphyLens<ProductVariantListOptions, int?> get take =>
+      const ZorphyLens<ProductVariantListOptions, int?>(
+        path: ProductVariantListOptions.takePointer,
+        get: _getTake,
+        set: _setTake,
+      );
+
+  static int? _getTake(ProductVariantListOptions root) => root.take;
+
+  static ProductVariantListOptions _setTake(
+    ProductVariantListOptions root,
+    int? value,
+  ) => root.copyWith(take: value);
 }
 
-/// Field descriptors for [ProductVariantListOptions] query construction
+/// Typed field descriptors over [ProductVariantListOptions] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `ProductVariantListOptionsFields.all`.
 abstract final class ProductVariantListOptionsFields {
-  static const filter =
-      Field<ProductVariantListOptions, ProductVariantFilterParameter?>(
-        'filter',
-        _$filter,
+  static const ZorphyField<
+    ProductVariantListOptions,
+    ProductVariantFilterParameter?
+  >
+  filter =
+      ZorphyField<ProductVariantListOptions, ProductVariantFilterParameter?>(
+        name: 'filter',
+        jsonKey: 'filter',
+        pointer: ProductVariantListOptions.filterPointer,
+        get: _getFilter,
+        set: _setFilter,
       );
 
-  static const filterOperator =
-      Field<ProductVariantListOptions, LogicalOperator?>(
-        'filterOperator',
-        _$filterOperator,
+  static const ZorphyField<ProductVariantListOptions, LogicalOperator?>
+  filterOperator = ZorphyField<ProductVariantListOptions, LogicalOperator?>(
+    name: 'filterOperator',
+    jsonKey: 'filterOperator',
+    pointer: ProductVariantListOptions.filterOperatorPointer,
+    get: _getFilterOperator,
+    set: _setFilterOperator,
+  );
+
+  static const ZorphyField<ProductVariantListOptions, int?> skip =
+      ZorphyField<ProductVariantListOptions, int?>(
+        name: 'skip',
+        jsonKey: 'skip',
+        pointer: ProductVariantListOptions.skipPointer,
+        get: _getSkip,
+        set: _setSkip,
       );
 
-  static const skip = Field<ProductVariantListOptions, int?>('skip', _$skip);
+  static const ZorphyField<
+    ProductVariantListOptions,
+    ProductVariantSortParameter?
+  >
+  sort = ZorphyField<ProductVariantListOptions, ProductVariantSortParameter?>(
+    name: 'sort',
+    jsonKey: 'sort',
+    pointer: ProductVariantListOptions.sortPointer,
+    get: _getSort,
+    set: _setSort,
+  );
 
-  static const sort =
-      Field<ProductVariantListOptions, ProductVariantSortParameter?>(
-        'sort',
-        _$sort,
+  static const ZorphyField<ProductVariantListOptions, int?> take =
+      ZorphyField<ProductVariantListOptions, int?>(
+        name: 'take',
+        jsonKey: 'take',
+        pointer: ProductVariantListOptions.takePointer,
+        get: _getTake,
+        set: _setTake,
       );
 
-  static const take = Field<ProductVariantListOptions, int?>('take', _$take);
+  static final List<ZorphyField<ProductVariantListOptions, Object?>> all =
+      List.unmodifiable([
+        filter.asObject,
+        filterOperator.asObject,
+        skip.asObject,
+        sort.asObject,
+        take.asObject,
+      ]);
 
-  static ProductVariantFilterParameter? _$filter(ProductVariantListOptions e) {
-    return e.filter;
-  }
+  static ProductVariantFilterParameter? _getFilter(
+    ProductVariantListOptions root,
+  ) => root.filter;
 
-  static LogicalOperator? _$filterOperator(ProductVariantListOptions e) {
-    return e.filterOperator;
-  }
+  static ProductVariantListOptions _setFilter(
+    ProductVariantListOptions root,
+    ProductVariantFilterParameter? value,
+  ) => root.copyWith(filter: value);
 
-  static int? _$skip(ProductVariantListOptions e) {
-    return e.skip;
-  }
+  static LogicalOperator? _getFilterOperator(ProductVariantListOptions root) =>
+      root.filterOperator;
 
-  static ProductVariantSortParameter? _$sort(ProductVariantListOptions e) {
-    return e.sort;
-  }
+  static ProductVariantListOptions _setFilterOperator(
+    ProductVariantListOptions root,
+    LogicalOperator? value,
+  ) => root.copyWith(filterOperator: value);
 
-  static int? _$take(ProductVariantListOptions e) {
-    return e.take;
-  }
-}
+  static int? _getSkip(ProductVariantListOptions root) => root.skip;
 
-extension ProductVariantListOptionsCompareE on ProductVariantListOptions {
-  Map<String, dynamic> compareToProductVariantListOptions(
-    ProductVariantListOptions other,
-  ) {
-    final Map<String, dynamic> diff = {};
+  static ProductVariantListOptions _setSkip(
+    ProductVariantListOptions root,
+    int? value,
+  ) => root.copyWith(skip: value);
 
-    if (filter != other.filter) {
-      diff['filter'] = () => other.filter;
-    }
+  static ProductVariantSortParameter? _getSort(
+    ProductVariantListOptions root,
+  ) => root.sort;
 
-    if (filterOperator != other.filterOperator) {
-      diff['filterOperator'] = () => other.filterOperator;
-    }
+  static ProductVariantListOptions _setSort(
+    ProductVariantListOptions root,
+    ProductVariantSortParameter? value,
+  ) => root.copyWith(sort: value);
 
-    if (skip != other.skip) {
-      diff['skip'] = () => other.skip;
-    }
+  static int? _getTake(ProductVariantListOptions root) => root.take;
 
-    if (sort != other.sort) {
-      diff['sort'] = () => other.sort;
-    }
-
-    if (take != other.take) {
-      diff['take'] = () => other.take;
-    }
-    return diff;
-  }
+  static ProductVariantListOptions _setTake(
+    ProductVariantListOptions root,
+    int? value,
+  ) => root.copyWith(take: value);
 }

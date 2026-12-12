@@ -1,33 +1,40 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'int_custom_field_config.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class IntCustomFieldConfig {
-  IntCustomFieldConfig({
-    List<LocalizedString>? this.description,
-    bool? this.internal,
-    List<LocalizedString>? this.label,
-    required bool this.list,
-    int? this.max,
-    int? this.min,
-    required String this.name,
-    bool? this.nullable,
-    bool? this.readonly,
-    List<Permission>? this.requiresPermission,
-    int? this.step,
-    required String this.type,
-    Map<String, dynamic>? this.ui,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory IntCustomFieldConfig.fromJson(Map<String, dynamic> json) =>
-      _$IntCustomFieldConfigFromJson(json);
+final class IntCustomFieldConfig implements ZorphyValueBase {
+  IntCustomFieldConfig.fromTrusted({
+    List<LocalizedString>? description,
+    this.internal,
+    List<LocalizedString>? label,
+    required this.list,
+    this.max,
+    this.min,
+    required this.name,
+    this.nullable,
+    this.readonly,
+    List<Permission>? requiresPermission,
+    this.step,
+    required this.type,
+    Map<String, dynamic>? ui,
+  }) : description = description == null
+           ? null
+           : List<LocalizedString>.of(description),
+       label = label == null ? null : List<LocalizedString>.of(label),
+       requiresPermission = requiresPermission == null
+           ? null
+           : List<Permission>.of(requiresPermission),
+       ui = ui == null ? null : Map<String, dynamic>.of(ui);
 
   final List<LocalizedString>? description;
 
@@ -55,757 +62,1079 @@ class IntCustomFieldConfig {
 
   final Map<String, dynamic>? ui;
 
-  IntCustomFieldConfig copyWith({
-    List<LocalizedString>? description,
-    bool? internal,
-    List<LocalizedString>? label,
-    bool? list,
-    int? max,
-    int? min,
-    String? name,
-    bool? nullable,
-    bool? readonly,
-    List<Permission>? requiresPermission,
-    int? step,
-    String? type,
-    Map<String, dynamic>? ui,
-  }) {
-    return IntCustomFieldConfig(
-      description: description ?? this.description,
-      internal: internal ?? this.internal,
-      label: label ?? this.label,
-      list: list ?? this.list,
-      max: max ?? this.max,
-      min: min ?? this.min,
-      name: name ?? this.name,
-      nullable: nullable ?? this.nullable,
-      readonly: readonly ?? this.readonly,
-      requiresPermission: requiresPermission ?? this.requiresPermission,
-      step: step ?? this.step,
-      type: type ?? this.type,
-      ui: ui ?? this.ui,
-    );
-  }
+  static const IntCustomFieldConfigLenses lenses = IntCustomFieldConfigLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  IntCustomFieldConfig copyWithField<T>(
-    Field<IntCustomFieldConfig, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'description':
-        return copyWith(description: value as List<LocalizedString>?);
-      case 'internal':
-        return copyWith(internal: value as bool?);
-      case 'label':
-        return copyWith(label: value as List<LocalizedString>?);
-      case 'list':
-        return copyWith(list: value as bool);
-      case 'max':
-        return copyWith(max: value as int?);
-      case 'min':
-        return copyWith(min: value as int?);
-      case 'name':
-        return copyWith(name: value as String);
-      case 'nullable':
-        return copyWith(nullable: value as bool?);
-      case 'readonly':
-        return copyWith(readonly: value as bool?);
-      case 'requiresPermission':
-        return copyWith(requiresPermission: value as List<Permission>?);
-      case 'step':
-        return copyWith(step: value as int?);
-      case 'type':
-        return copyWith(type: value as String);
-      case 'ui':
-        return copyWith(ui: value as Map<String, dynamic>?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'IntCustomFieldConfig has no settable field with this name',
-        );
-    }
-  }
+  static const String descriptionPointer = '/description';
 
-  IntCustomFieldConfig copyWithIntCustomFieldConfig({
-    List<LocalizedString>? description,
-    bool? internal,
-    List<LocalizedString>? label,
-    bool? list,
-    int? max,
-    int? min,
-    String? name,
-    bool? nullable,
-    bool? readonly,
-    List<Permission>? requiresPermission,
-    int? step,
-    String? type,
-    Map<String, dynamic>? ui,
-  }) {
-    return copyWith(
-      description: description,
-      internal: internal,
-      label: label,
-      list: list,
-      max: max,
-      min: min,
-      name: name,
-      nullable: nullable,
-      readonly: readonly,
-      requiresPermission: requiresPermission,
-      step: step,
-      type: type,
-      ui: ui,
-    );
-  }
+  static const String internalPointer = '/internal';
 
-  IntCustomFieldConfig patchWithIntCustomFieldConfig([
-    IntCustomFieldConfigPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? IntCustomFieldConfigPatch();
-    final _patchMap = _patcher.patchMap;
-    return IntCustomFieldConfig(
-      description: _patchMap.containsKey(IntCustomFieldConfig$.description)
-          ? ((_patchMap[IntCustomFieldConfig$.description] is Function)
-                    ? _patchMap[IntCustomFieldConfig$.description](
-                        this.description,
-                      )
-                    : (_patchMap[IntCustomFieldConfig$.description] is Patch)
-                    ? _patchMap[IntCustomFieldConfig$.description].applyTo(
-                        this.description,
-                      )
-                    : _patchMap[IntCustomFieldConfig$.description])
-                as List<LocalizedString>?
-          : this.description,
-      internal: _patchMap.containsKey(IntCustomFieldConfig$.internal)
-          ? ((_patchMap[IntCustomFieldConfig$.internal] is Function)
-                    ? _patchMap[IntCustomFieldConfig$.internal](this.internal)
-                    : (_patchMap[IntCustomFieldConfig$.internal] is Patch)
-                    ? _patchMap[IntCustomFieldConfig$.internal].applyTo(
-                        this.internal,
-                      )
-                    : _patchMap[IntCustomFieldConfig$.internal])
-                as bool?
-          : this.internal,
-      label: _patchMap.containsKey(IntCustomFieldConfig$.label)
-          ? ((_patchMap[IntCustomFieldConfig$.label] is Function)
-                    ? _patchMap[IntCustomFieldConfig$.label](this.label)
-                    : (_patchMap[IntCustomFieldConfig$.label] is Patch)
-                    ? _patchMap[IntCustomFieldConfig$.label].applyTo(this.label)
-                    : _patchMap[IntCustomFieldConfig$.label])
-                as List<LocalizedString>?
-          : this.label,
-      list: _patchMap.containsKey(IntCustomFieldConfig$.list)
-          ? ((_patchMap[IntCustomFieldConfig$.list] is Function)
-                    ? _patchMap[IntCustomFieldConfig$.list](this.list)
-                    : (_patchMap[IntCustomFieldConfig$.list] is Patch)
-                    ? _patchMap[IntCustomFieldConfig$.list].applyTo(this.list)
-                    : _patchMap[IntCustomFieldConfig$.list])
-                as bool
-          : this.list,
-      max: _patchMap.containsKey(IntCustomFieldConfig$.max)
-          ? ((_patchMap[IntCustomFieldConfig$.max] is Function)
-                    ? _patchMap[IntCustomFieldConfig$.max](this.max)
-                    : (_patchMap[IntCustomFieldConfig$.max] is Patch)
-                    ? _patchMap[IntCustomFieldConfig$.max].applyTo(this.max)
-                    : _patchMap[IntCustomFieldConfig$.max])
-                as int?
-          : this.max,
-      min: _patchMap.containsKey(IntCustomFieldConfig$.min)
-          ? ((_patchMap[IntCustomFieldConfig$.min] is Function)
-                    ? _patchMap[IntCustomFieldConfig$.min](this.min)
-                    : (_patchMap[IntCustomFieldConfig$.min] is Patch)
-                    ? _patchMap[IntCustomFieldConfig$.min].applyTo(this.min)
-                    : _patchMap[IntCustomFieldConfig$.min])
-                as int?
-          : this.min,
-      name: _patchMap.containsKey(IntCustomFieldConfig$.name_)
-          ? ((_patchMap[IntCustomFieldConfig$.name_] is Function)
-                    ? _patchMap[IntCustomFieldConfig$.name_](this.name)
-                    : (_patchMap[IntCustomFieldConfig$.name_] is Patch)
-                    ? _patchMap[IntCustomFieldConfig$.name_].applyTo(this.name)
-                    : _patchMap[IntCustomFieldConfig$.name_])
-                as String
-          : this.name,
-      nullable: _patchMap.containsKey(IntCustomFieldConfig$.nullable)
-          ? ((_patchMap[IntCustomFieldConfig$.nullable] is Function)
-                    ? _patchMap[IntCustomFieldConfig$.nullable](this.nullable)
-                    : (_patchMap[IntCustomFieldConfig$.nullable] is Patch)
-                    ? _patchMap[IntCustomFieldConfig$.nullable].applyTo(
-                        this.nullable,
-                      )
-                    : _patchMap[IntCustomFieldConfig$.nullable])
-                as bool?
-          : this.nullable,
-      readonly: _patchMap.containsKey(IntCustomFieldConfig$.readonly)
-          ? ((_patchMap[IntCustomFieldConfig$.readonly] is Function)
-                    ? _patchMap[IntCustomFieldConfig$.readonly](this.readonly)
-                    : (_patchMap[IntCustomFieldConfig$.readonly] is Patch)
-                    ? _patchMap[IntCustomFieldConfig$.readonly].applyTo(
-                        this.readonly,
-                      )
-                    : _patchMap[IntCustomFieldConfig$.readonly])
-                as bool?
-          : this.readonly,
-      requiresPermission:
-          _patchMap.containsKey(IntCustomFieldConfig$.requiresPermission)
-          ? ((_patchMap[IntCustomFieldConfig$.requiresPermission] is Function)
-                    ? _patchMap[IntCustomFieldConfig$.requiresPermission](
-                        this.requiresPermission,
-                      )
-                    : (_patchMap[IntCustomFieldConfig$.requiresPermission]
-                          is Patch)
-                    ? _patchMap[IntCustomFieldConfig$.requiresPermission]
-                          .applyTo(this.requiresPermission)
-                    : _patchMap[IntCustomFieldConfig$.requiresPermission])
-                as List<Permission>?
-          : this.requiresPermission,
-      step: _patchMap.containsKey(IntCustomFieldConfig$.step)
-          ? ((_patchMap[IntCustomFieldConfig$.step] is Function)
-                    ? _patchMap[IntCustomFieldConfig$.step](this.step)
-                    : (_patchMap[IntCustomFieldConfig$.step] is Patch)
-                    ? _patchMap[IntCustomFieldConfig$.step].applyTo(this.step)
-                    : _patchMap[IntCustomFieldConfig$.step])
-                as int?
-          : this.step,
-      type: _patchMap.containsKey(IntCustomFieldConfig$.type)
-          ? ((_patchMap[IntCustomFieldConfig$.type] is Function)
-                    ? _patchMap[IntCustomFieldConfig$.type](this.type)
-                    : (_patchMap[IntCustomFieldConfig$.type] is Patch)
-                    ? _patchMap[IntCustomFieldConfig$.type].applyTo(this.type)
-                    : _patchMap[IntCustomFieldConfig$.type])
-                as String
-          : this.type,
-      ui: _patchMap.containsKey(IntCustomFieldConfig$.ui)
-          ? ((_patchMap[IntCustomFieldConfig$.ui] is Function)
-                    ? _patchMap[IntCustomFieldConfig$.ui](this.ui)
-                    : (_patchMap[IntCustomFieldConfig$.ui] is Patch)
-                    ? _patchMap[IntCustomFieldConfig$.ui].applyTo(this.ui)
-                    : _patchMap[IntCustomFieldConfig$.ui])
-                as Map<String, dynamic>?
-          : this.ui,
-    );
-  }
+  static const String labelPointer = '/label';
+
+  static const String listPointer = '/list';
+
+  static const String maxPointer = '/max';
+
+  static const String minPointer = '/min';
+
+  static const String namePointer = '/name';
+
+  static const String nullablePointer = '/nullable';
+
+  static const String readonlyPointer = '/readonly';
+
+  static const String requiresPermissionPointer = '/requiresPermission';
+
+  static const String stepPointer = '/step';
+
+  static const String typePointer = '/type';
+
+  static const String uiPointer = '/ui';
+
+  IntCustomFieldConfigCopyWith get copyWith =>
+      _IntCustomFieldConfigCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is IntCustomFieldConfig &&
-        description == other.description &&
-        internal == other.internal &&
-        label == other.label &&
-        list == other.list &&
-        max == other.max &&
-        min == other.min &&
-        name == other.name &&
-        nullable == other.nullable &&
-        readonly == other.readonly &&
-        requiresPermission == other.requiresPermission &&
-        step == other.step &&
-        type == other.type &&
-        ui == other.ui;
+        ZorphyCollections.equals(this.description, other.description) &&
+        this.internal == other.internal &&
+        ZorphyCollections.equals(this.label, other.label) &&
+        this.list == other.list &&
+        this.max == other.max &&
+        this.min == other.min &&
+        this.name == other.name &&
+        this.nullable == other.nullable &&
+        this.readonly == other.readonly &&
+        ZorphyCollections.equals(
+          this.requiresPermission,
+          other.requiresPermission,
+        ) &&
+        this.step == other.step &&
+        this.type == other.type &&
+        ZorphyCollections.equals(this.ui, other.ui);
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.description,
-      this.internal,
-      this.label,
-      this.list,
-      this.max,
-      this.min,
-      this.name,
-      this.nullable,
-      this.readonly,
-      this.requiresPermission,
-      this.step,
-      this.type,
-      this.ui,
+  int get hashCode => Object.hashAll([
+    ZorphyCollections.hash(description),
+    internal,
+    ZorphyCollections.hash(label),
+    list,
+    max,
+    min,
+    name,
+    nullable,
+    readonly,
+    ZorphyCollections.hash(requiresPermission),
+    step,
+    type,
+    ZorphyCollections.hash(ui),
+  ]);
+
+  @override
+  String toString() =>
+      'IntCustomFieldConfig(description: ${description}, internal: ${internal}, label: ${label}, list: ${list}, max: ${max}, min: ${min}, name: ${name}, nullable: ${nullable}, readonly: ${readonly}, requiresPermission: ${requiresPermission}, step: ${step}, type: ${type}, ui: ${ui})';
+
+  static ZorphyBoundaryResult<IntCustomFieldConfig> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<IntCustomFieldConfig>(
+        targetType: 'IntCustomFieldConfig',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'description',
+          'internal',
+          'label',
+          'list',
+          'max',
+          'min',
+          'name',
+          'nullable',
+          'readonly',
+          'requiresPermission',
+          'step',
+          'type',
+          'ui',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_description = rawMap['description'];
+    List<LocalizedString>? _description;
+    if (raw_description != null) {
+      final list_description = _boundaryList(
+        raw_description,
+        descriptionPointer,
+        violations,
+      );
+      if (list_description != null) {
+        final decoded_description = <LocalizedString>[];
+        for (var i = 0; i < list_description.length; i++) {
+          final path_description = descriptionPointer + '[$i]';
+          final element_description = _boundaryObject(
+            list_description[i],
+            path_description,
+            violations,
+          );
+          if (element_description != null) {
+            LocalizedString.fromWire(
+              element_description,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_description.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_description),
+              ),
+            );
+          }
+        }
+        _description = decoded_description;
+      }
+    }
+    final Object? raw_internal = rawMap['internal'];
+    bool? _internal;
+    if (raw_internal != null) {
+      _internal = _boundaryAs<bool>(raw_internal, internalPointer, violations);
+    }
+    final Object? raw_label = rawMap['label'];
+    List<LocalizedString>? _label;
+    if (raw_label != null) {
+      final list_label = _boundaryList(raw_label, labelPointer, violations);
+      if (list_label != null) {
+        final decoded_label = <LocalizedString>[];
+        for (var i = 0; i < list_label.length; i++) {
+          final path_label = labelPointer + '[$i]';
+          final element_label = _boundaryObject(
+            list_label[i],
+            path_label,
+            violations,
+          );
+          if (element_label != null) {
+            LocalizedString.fromWire(
+              element_label,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_label.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_label),
+              ),
+            );
+          }
+        }
+        _label = decoded_label;
+      }
+    }
+    final Object? raw_list = rawMap['list'];
+    final bool? _list = _boundaryAs<bool>(raw_list, listPointer, violations);
+    final Object? raw_max = rawMap['max'];
+    int? _max;
+    if (raw_max != null) {
+      _max = _boundaryAs<int>(raw_max, maxPointer, violations);
+    }
+    final Object? raw_min = rawMap['min'];
+    int? _min;
+    if (raw_min != null) {
+      _min = _boundaryAs<int>(raw_min, minPointer, violations);
+    }
+    final Object? raw_name = rawMap['name'];
+    final String? _name = _boundaryAs<String>(
+      raw_name,
+      namePointer,
+      violations,
+    );
+    final Object? raw_nullable = rawMap['nullable'];
+    bool? _nullable;
+    if (raw_nullable != null) {
+      _nullable = _boundaryAs<bool>(raw_nullable, nullablePointer, violations);
+    }
+    final Object? raw_readonly = rawMap['readonly'];
+    bool? _readonly;
+    if (raw_readonly != null) {
+      _readonly = _boundaryAs<bool>(raw_readonly, readonlyPointer, violations);
+    }
+    final Object? raw_requiresPermission = rawMap['requiresPermission'];
+    List<Permission>? _requiresPermission;
+    if (raw_requiresPermission != null) {
+      final list_requiresPermission = _boundaryList(
+        raw_requiresPermission,
+        requiresPermissionPointer,
+        violations,
+      );
+      if (list_requiresPermission != null) {
+        final decoded_requiresPermission = <Permission>[];
+        for (var i = 0; i < list_requiresPermission.length; i++) {
+          final path_requiresPermission = requiresPermissionPointer + '[$i]';
+          final element_requiresPermission =
+              ZorphyPatchWire.enumByName<Permission>(
+                Permission.values,
+                list_requiresPermission[i],
+                path_requiresPermission,
+                violations,
+              );
+          if (element_requiresPermission != null) {
+            decoded_requiresPermission.add(element_requiresPermission);
+          }
+        }
+        _requiresPermission = decoded_requiresPermission;
+      }
+    }
+    final Object? raw_step = rawMap['step'];
+    int? _step;
+    if (raw_step != null) {
+      _step = _boundaryAs<int>(raw_step, stepPointer, violations);
+    }
+    final Object? raw_type = rawMap['type'];
+    final String? _type = _boundaryAs<String>(
+      raw_type,
+      typePointer,
+      violations,
+    );
+    final Object? raw_ui = rawMap['ui'];
+    Map<String, dynamic>? _ui;
+    if (raw_ui != null) {
+      final map_ui = _boundaryObject(raw_ui, uiPointer, violations);
+      if (map_ui != null) {
+        final decoded_ui = <String, dynamic>{};
+        for (final entry in map_ui.entries) {
+          final path_ui =
+              uiPointer + '/' + ZorphyPatchWire.pointerToken(entry.key);
+          if (map_ui[entry.key] == null) {
+            decoded_ui[entry.key] = null;
+          } else {
+            final element_ui = _boundaryAs<dynamic>(
+              map_ui[entry.key],
+              path_ui,
+              violations,
+            );
+            if (element_ui != null) {
+              decoded_ui[entry.key] = element_ui;
+            }
+          }
+        }
+        _ui = decoded_ui;
+      }
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<IntCustomFieldConfig>(
+        targetType: 'IntCustomFieldConfig',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<IntCustomFieldConfig>(
+      IntCustomFieldConfig.fromTrusted(
+        description: _description,
+        internal: _internal,
+        label: _label,
+        list: _list!,
+        max: _max,
+        min: _min,
+        name: _name!,
+        nullable: _nullable,
+        readonly: _readonly,
+        requiresPermission: _requiresPermission,
+        step: _step,
+        type: _type!,
+        ui: _ui,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'IntCustomFieldConfig(' +
-        'description: ${description}' +
-        ', ' +
-        'internal: ${internal}' +
-        ', ' +
-        'label: ${label}' +
-        ', ' +
-        'list: ${list}' +
-        ', ' +
-        'max: ${max}' +
-        ', ' +
-        'min: ${min}' +
-        ', ' +
-        'name: ${name}' +
-        ', ' +
-        'nullable: ${nullable}' +
-        ', ' +
-        'readonly: ${readonly}' +
-        ', ' +
-        'requiresPermission: ${requiresPermission}' +
-        ', ' +
-        'step: ${step}' +
-        ', ' +
-        'type: ${type}' +
-        ', ' +
-        'ui: ${ui})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$IntCustomFieldConfigToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding IntCustomFieldConfig',
+      );
     }
-    return json;
-  }
-}
-
-extension IntCustomFieldConfigPropertyHelpers on IntCustomFieldConfig {
-  List<LocalizedString> get descriptionRequired {
-    return this.description ??
-        (throw StateError('description is required but was null'));
-  }
-
-  bool get hasDescription {
-    return this.description?.isNotEmpty ?? false;
-  }
-
-  bool get noDescription {
-    return this.description?.isEmpty ?? true;
-  }
-
-  bool get hasInternal {
-    return this.internal != null;
-  }
-
-  bool get noInternal {
-    return this.internal == null;
-  }
-
-  bool get internalRequired {
-    return this.internal ??
-        (throw StateError('internal is required but was null'));
-  }
-
-  List<LocalizedString> get labelRequired {
-    return this.label ?? (throw StateError('label is required but was null'));
-  }
-
-  bool get hasLabel {
-    return this.label?.isNotEmpty ?? false;
-  }
-
-  bool get noLabel {
-    return this.label?.isEmpty ?? true;
-  }
-
-  bool get hasMax {
-    return this.max != null;
-  }
-
-  bool get noMax {
-    return this.max == null;
-  }
-
-  int get maxRequired {
-    return this.max ?? (throw StateError('max is required but was null'));
+    final map = <String, Object?>{};
+    final _description = this.description;
+    if (_description != null) {
+      map['description'] = _description
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    final _internal = this.internal;
+    if (_internal != null) {
+      map['internal'] = _internal;
+    }
+    final _label = this.label;
+    if (_label != null) {
+      map['label'] = _label
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    map['list'] = this.list;
+    final _max = this.max;
+    if (_max != null) {
+      map['max'] = _max;
+    }
+    final _min = this.min;
+    if (_min != null) {
+      map['min'] = _min;
+    }
+    map['name'] = this.name;
+    final _nullable = this.nullable;
+    if (_nullable != null) {
+      map['nullable'] = _nullable;
+    }
+    final _readonly = this.readonly;
+    if (_readonly != null) {
+      map['readonly'] = _readonly;
+    }
+    final _requiresPermission = this.requiresPermission;
+    if (_requiresPermission != null) {
+      map['requiresPermission'] = _requiresPermission
+          .map((e) => e.name)
+          .toList();
+    }
+    final _step = this.step;
+    if (_step != null) {
+      map['step'] = _step;
+    }
+    map['type'] = this.type;
+    final _ui = this.ui;
+    if (_ui != null) {
+      map['ui'] = _ui;
+    }
+    return map;
   }
 
-  bool get hasMin {
-    return this.min != null;
+  static ZorphyBoundaryResult<IntCustomFieldConfig> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return IntCustomFieldConfig.fromWire(json);
   }
 
-  bool get noMin {
-    return this.min == null;
-  }
-
-  int get minRequired {
-    return this.min ?? (throw StateError('min is required but was null'));
-  }
-
-  bool get hasName {
-    return this.name.isNotEmpty;
-  }
-
-  bool get noName {
-    return this.name.isEmpty;
-  }
-
-  bool get hasNullable {
-    return this.nullable != null;
-  }
-
-  bool get noNullable {
-    return this.nullable == null;
-  }
-
-  bool get nullableRequired {
-    return this.nullable ??
-        (throw StateError('nullable is required but was null'));
-  }
-
-  bool get hasReadonly {
-    return this.readonly != null;
-  }
-
-  bool get noReadonly {
-    return this.readonly == null;
-  }
-
-  bool get readonlyRequired {
-    return this.readonly ??
-        (throw StateError('readonly is required but was null'));
-  }
-
-  List<Permission> get requiresPermissionRequired {
-    return this.requiresPermission ??
-        (throw StateError('requiresPermission is required but was null'));
-  }
-
-  bool get hasRequiresPermission {
-    return this.requiresPermission?.isNotEmpty ?? false;
-  }
-
-  bool get noRequiresPermission {
-    return this.requiresPermission?.isEmpty ?? true;
-  }
-
-  bool get hasStep {
-    return this.step != null;
-  }
-
-  bool get noStep {
-    return this.step == null;
-  }
-
-  int get stepRequired {
-    return this.step ?? (throw StateError('step is required but was null'));
-  }
-
-  bool get hasType {
-    return this.type.isNotEmpty;
-  }
-
-  bool get noType {
-    return this.type.isEmpty;
-  }
-
-  Map<String, dynamic> get uiRequired {
-    return this.ui ?? (throw StateError('ui is required but was null'));
-  }
-
-  bool get hasUi {
-    return this.ui?.isNotEmpty ?? false;
-  }
-
-  bool get noUi {
-    return this.ui?.isEmpty ?? true;
-  }
-}
-
-extension IntCustomFieldConfigSerialization on IntCustomFieldConfig {
   Map<String, dynamic> toJson() {
-    return _$IntCustomFieldConfigToJson(this);
-  }
-}
-
-enum IntCustomFieldConfig$ {
-  description,
-  internal,
-  label,
-  list,
-  max,
-  min,
-  name_,
-  nullable,
-  readonly,
-  requiresPermission,
-  step,
-  type,
-  ui,
-}
-
-class IntCustomFieldConfigPatch
-    extends PatchBase<IntCustomFieldConfig, IntCustomFieldConfig$> {
-  IntCustomFieldConfig applyTo(IntCustomFieldConfig entity) {
-    return entity.patchWithIntCustomFieldConfig(this);
+    return toWire();
   }
 
-  IntCustomFieldConfigPatch withDescription(List<LocalizedString>? value) {
-    patchMap[IntCustomFieldConfig$.description] = value;
-    return this;
-  }
-
-  IntCustomFieldConfigPatch updateDescriptionAt(
-    int index,
-    LocalizedStringPatch Function(LocalizedStringPatch) patch,
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [IntCustomFieldConfig].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<IntCustomFieldConfig, Object?>? resolvePath(
+    String pointer,
   ) {
-    patchMap[IntCustomFieldConfig$.description] = (List<dynamic> list) {
-      var updatedList = List<LocalizedString>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(LocalizedStringPatch())
-            .applyTo(updatedList[index] as LocalizedString);
-      }
-      return updatedList;
+    return switch (pointer) {
+      descriptionPointer => ZorphyLens<IntCustomFieldConfig, Object?>(
+        path: descriptionPointer,
+        get: (root) => root.description,
+        set: (root, value) =>
+            root.copyWith(description: value as List<LocalizedString>?),
+      ),
+      internalPointer => ZorphyLens<IntCustomFieldConfig, Object?>(
+        path: internalPointer,
+        get: (root) => root.internal,
+        set: (root, value) => root.copyWith(internal: value as bool?),
+      ),
+      labelPointer => ZorphyLens<IntCustomFieldConfig, Object?>(
+        path: labelPointer,
+        get: (root) => root.label,
+        set: (root, value) =>
+            root.copyWith(label: value as List<LocalizedString>?),
+      ),
+      listPointer => ZorphyLens<IntCustomFieldConfig, Object?>(
+        path: listPointer,
+        get: (root) => root.list,
+        set: (root, value) => root.copyWith(list: value as bool),
+      ),
+      maxPointer => ZorphyLens<IntCustomFieldConfig, Object?>(
+        path: maxPointer,
+        get: (root) => root.max,
+        set: (root, value) => root.copyWith(max: value as int?),
+      ),
+      minPointer => ZorphyLens<IntCustomFieldConfig, Object?>(
+        path: minPointer,
+        get: (root) => root.min,
+        set: (root, value) => root.copyWith(min: value as int?),
+      ),
+      namePointer => ZorphyLens<IntCustomFieldConfig, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as String),
+      ),
+      nullablePointer => ZorphyLens<IntCustomFieldConfig, Object?>(
+        path: nullablePointer,
+        get: (root) => root.nullable,
+        set: (root, value) => root.copyWith(nullable: value as bool?),
+      ),
+      readonlyPointer => ZorphyLens<IntCustomFieldConfig, Object?>(
+        path: readonlyPointer,
+        get: (root) => root.readonly,
+        set: (root, value) => root.copyWith(readonly: value as bool?),
+      ),
+      requiresPermissionPointer => ZorphyLens<IntCustomFieldConfig, Object?>(
+        path: requiresPermissionPointer,
+        get: (root) => root.requiresPermission,
+        set: (root, value) =>
+            root.copyWith(requiresPermission: value as List<Permission>?),
+      ),
+      stepPointer => ZorphyLens<IntCustomFieldConfig, Object?>(
+        path: stepPointer,
+        get: (root) => root.step,
+        set: (root, value) => root.copyWith(step: value as int?),
+      ),
+      typePointer => ZorphyLens<IntCustomFieldConfig, Object?>(
+        path: typePointer,
+        get: (root) => root.type,
+        set: (root, value) => root.copyWith(type: value as String),
+      ),
+      uiPointer => ZorphyLens<IntCustomFieldConfig, Object?>(
+        path: uiPointer,
+        get: (root) => root.ui,
+        set: (root, value) => root.copyWith(ui: value as Map<String, dynamic>?),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  IntCustomFieldConfigPatch withInternal(bool? value) {
-    patchMap[IntCustomFieldConfig$.internal] = value;
-    return this;
-  }
-
-  IntCustomFieldConfigPatch withLabel(List<LocalizedString>? value) {
-    patchMap[IntCustomFieldConfig$.label] = value;
-    return this;
-  }
-
-  IntCustomFieldConfigPatch updateLabelAt(
-    int index,
-    LocalizedStringPatch Function(LocalizedStringPatch) patch,
-  ) {
-    patchMap[IntCustomFieldConfig$.label] = (List<dynamic> list) {
-      var updatedList = List<LocalizedString>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(LocalizedStringPatch())
-            .applyTo(updatedList[index] as LocalizedString);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  IntCustomFieldConfigPatch withList(bool? value) {
-    patchMap[IntCustomFieldConfig$.list] = value;
-    return this;
-  }
-
-  IntCustomFieldConfigPatch withMax(int? value) {
-    patchMap[IntCustomFieldConfig$.max] = value;
-    return this;
-  }
-
-  IntCustomFieldConfigPatch withMin(int? value) {
-    patchMap[IntCustomFieldConfig$.min] = value;
-    return this;
-  }
-
-  IntCustomFieldConfigPatch withName(String? value) {
-    patchMap[IntCustomFieldConfig$.name_] = value;
-    return this;
-  }
-
-  IntCustomFieldConfigPatch withNullable(bool? value) {
-    patchMap[IntCustomFieldConfig$.nullable] = value;
-    return this;
-  }
-
-  IntCustomFieldConfigPatch withReadonly(bool? value) {
-    patchMap[IntCustomFieldConfig$.readonly] = value;
-    return this;
-  }
-
-  IntCustomFieldConfigPatch withRequiresPermission(List<Permission>? value) {
-    patchMap[IntCustomFieldConfig$.requiresPermission] = value;
-    return this;
-  }
-
-  IntCustomFieldConfigPatch withStep(int? value) {
-    patchMap[IntCustomFieldConfig$.step] = value;
-    return this;
-  }
-
-  IntCustomFieldConfigPatch withType(String? value) {
-    patchMap[IntCustomFieldConfig$.type] = value;
-    return this;
-  }
-
-  IntCustomFieldConfigPatch withUi(Map<String, dynamic>? value) {
-    patchMap[IntCustomFieldConfig$.ui] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [IntCustomFieldConfig] query construction
+abstract interface class IntCustomFieldConfigCopyWith {
+  IntCustomFieldConfig call({
+    List<LocalizedString>? description,
+    bool? internal,
+    List<LocalizedString>? label,
+    bool? list,
+    int? max,
+    int? min,
+    String? name,
+    bool? nullable,
+    bool? readonly,
+    List<Permission>? requiresPermission,
+    int? step,
+    String? type,
+    Map<String, dynamic>? ui,
+  });
+}
+
+final class _IntCustomFieldConfigCopyWith
+    implements IntCustomFieldConfigCopyWith {
+  const _IntCustomFieldConfigCopyWith(this._value);
+
+  final IntCustomFieldConfig _value;
+
+  @override
+  IntCustomFieldConfig call({
+    Object? description = _sentinel,
+    Object? internal = _sentinel,
+    Object? label = _sentinel,
+    Object? list,
+    Object? max = _sentinel,
+    Object? min = _sentinel,
+    Object? name,
+    Object? nullable = _sentinel,
+    Object? readonly = _sentinel,
+    Object? requiresPermission = _sentinel,
+    Object? step = _sentinel,
+    Object? type,
+    Object? ui = _sentinel,
+  }) {
+    _value;
+    return IntCustomFieldConfig.fromTrusted(
+      description: _zorphyCopyWithIdentical(description, _sentinel)
+          ? _value.description
+          : description as List<LocalizedString>?,
+      internal: _zorphyCopyWithIdentical(internal, _sentinel)
+          ? _value.internal
+          : internal as bool?,
+      label: _zorphyCopyWithIdentical(label, _sentinel)
+          ? _value.label
+          : label as List<LocalizedString>?,
+      list: list == null ? _value.list : list as bool,
+      max: _zorphyCopyWithIdentical(max, _sentinel) ? _value.max : max as int?,
+      min: _zorphyCopyWithIdentical(min, _sentinel) ? _value.min : min as int?,
+      name: name == null ? _value.name : name as String,
+      nullable: _zorphyCopyWithIdentical(nullable, _sentinel)
+          ? _value.nullable
+          : nullable as bool?,
+      readonly: _zorphyCopyWithIdentical(readonly, _sentinel)
+          ? _value.readonly
+          : readonly as bool?,
+      requiresPermission:
+          _zorphyCopyWithIdentical(requiresPermission, _sentinel)
+          ? _value.requiresPermission
+          : requiresPermission as List<Permission>?,
+      step: _zorphyCopyWithIdentical(step, _sentinel)
+          ? _value.step
+          : step as int?,
+      type: type == null ? _value.type : type as String,
+      ui: _zorphyCopyWithIdentical(ui, _sentinel)
+          ? _value.ui
+          : ui as Map<String, dynamic>?,
+    );
+  }
+}
+
+class IntCustomFieldConfigMockData {
+  IntCustomFieldConfigMockData._();
+
+  static IntCustomFieldConfig single({int seed = 0, int depth = 0}) {
+    return IntCustomFieldConfig.fromTrusted(
+      description: [],
+      internal: (seed + 701) % 2 == 0,
+      label: [],
+      list: seed.isEven,
+      max: seed % 97 + 876,
+      min: seed % 97 + 114,
+      name: 'name-${seed}',
+      nullable: (seed + 817) % 2 == 0,
+      readonly: seed.isEven,
+      requiresPermission: [],
+      step: seed % 97 + 684,
+      type: 'type-${seed}',
+      ui: {},
+    );
+  }
+
+  static IntCustomFieldConfig? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<IntCustomFieldConfig> list({int count = 10}) {
+    return List<IntCustomFieldConfig>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [IntCustomFieldConfig] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `IntCustomFieldConfig.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class IntCustomFieldConfigLenses {
+  const IntCustomFieldConfigLenses();
+
+  ZorphyLens<IntCustomFieldConfig, List<LocalizedString>?> get description =>
+      const ZorphyLens<IntCustomFieldConfig, List<LocalizedString>?>(
+        path: IntCustomFieldConfig.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
+      );
+
+  static List<LocalizedString>? _getDescription(IntCustomFieldConfig root) =>
+      root.description;
+
+  static IntCustomFieldConfig _setDescription(
+    IntCustomFieldConfig root,
+    List<LocalizedString>? value,
+  ) => root.copyWith(description: value);
+
+  ZorphyLens<IntCustomFieldConfig, bool?> get internal =>
+      const ZorphyLens<IntCustomFieldConfig, bool?>(
+        path: IntCustomFieldConfig.internalPointer,
+        get: _getInternal,
+        set: _setInternal,
+      );
+
+  static bool? _getInternal(IntCustomFieldConfig root) => root.internal;
+
+  static IntCustomFieldConfig _setInternal(
+    IntCustomFieldConfig root,
+    bool? value,
+  ) => root.copyWith(internal: value);
+
+  ZorphyLens<IntCustomFieldConfig, List<LocalizedString>?> get label =>
+      const ZorphyLens<IntCustomFieldConfig, List<LocalizedString>?>(
+        path: IntCustomFieldConfig.labelPointer,
+        get: _getLabel,
+        set: _setLabel,
+      );
+
+  static List<LocalizedString>? _getLabel(IntCustomFieldConfig root) =>
+      root.label;
+
+  static IntCustomFieldConfig _setLabel(
+    IntCustomFieldConfig root,
+    List<LocalizedString>? value,
+  ) => root.copyWith(label: value);
+
+  ZorphyLens<IntCustomFieldConfig, bool> get list =>
+      const ZorphyLens<IntCustomFieldConfig, bool>(
+        path: IntCustomFieldConfig.listPointer,
+        get: _getList,
+        set: _setList,
+      );
+
+  static bool _getList(IntCustomFieldConfig root) => root.list;
+
+  static IntCustomFieldConfig _setList(IntCustomFieldConfig root, bool value) =>
+      root.copyWith(list: value);
+
+  ZorphyLens<IntCustomFieldConfig, int?> get max =>
+      const ZorphyLens<IntCustomFieldConfig, int?>(
+        path: IntCustomFieldConfig.maxPointer,
+        get: _getMax,
+        set: _setMax,
+      );
+
+  static int? _getMax(IntCustomFieldConfig root) => root.max;
+
+  static IntCustomFieldConfig _setMax(IntCustomFieldConfig root, int? value) =>
+      root.copyWith(max: value);
+
+  ZorphyLens<IntCustomFieldConfig, int?> get min =>
+      const ZorphyLens<IntCustomFieldConfig, int?>(
+        path: IntCustomFieldConfig.minPointer,
+        get: _getMin,
+        set: _setMin,
+      );
+
+  static int? _getMin(IntCustomFieldConfig root) => root.min;
+
+  static IntCustomFieldConfig _setMin(IntCustomFieldConfig root, int? value) =>
+      root.copyWith(min: value);
+
+  ZorphyLens<IntCustomFieldConfig, String> get name =>
+      const ZorphyLens<IntCustomFieldConfig, String>(
+        path: IntCustomFieldConfig.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static String _getName(IntCustomFieldConfig root) => root.name;
+
+  static IntCustomFieldConfig _setName(
+    IntCustomFieldConfig root,
+    String value,
+  ) => root.copyWith(name: value);
+
+  ZorphyLens<IntCustomFieldConfig, bool?> get nullable =>
+      const ZorphyLens<IntCustomFieldConfig, bool?>(
+        path: IntCustomFieldConfig.nullablePointer,
+        get: _getNullable,
+        set: _setNullable,
+      );
+
+  static bool? _getNullable(IntCustomFieldConfig root) => root.nullable;
+
+  static IntCustomFieldConfig _setNullable(
+    IntCustomFieldConfig root,
+    bool? value,
+  ) => root.copyWith(nullable: value);
+
+  ZorphyLens<IntCustomFieldConfig, bool?> get readonly =>
+      const ZorphyLens<IntCustomFieldConfig, bool?>(
+        path: IntCustomFieldConfig.readonlyPointer,
+        get: _getReadonly,
+        set: _setReadonly,
+      );
+
+  static bool? _getReadonly(IntCustomFieldConfig root) => root.readonly;
+
+  static IntCustomFieldConfig _setReadonly(
+    IntCustomFieldConfig root,
+    bool? value,
+  ) => root.copyWith(readonly: value);
+
+  ZorphyLens<IntCustomFieldConfig, List<Permission>?> get requiresPermission =>
+      const ZorphyLens<IntCustomFieldConfig, List<Permission>?>(
+        path: IntCustomFieldConfig.requiresPermissionPointer,
+        get: _getRequiresPermission,
+        set: _setRequiresPermission,
+      );
+
+  static List<Permission>? _getRequiresPermission(IntCustomFieldConfig root) =>
+      root.requiresPermission;
+
+  static IntCustomFieldConfig _setRequiresPermission(
+    IntCustomFieldConfig root,
+    List<Permission>? value,
+  ) => root.copyWith(requiresPermission: value);
+
+  ZorphyLens<IntCustomFieldConfig, int?> get step =>
+      const ZorphyLens<IntCustomFieldConfig, int?>(
+        path: IntCustomFieldConfig.stepPointer,
+        get: _getStep,
+        set: _setStep,
+      );
+
+  static int? _getStep(IntCustomFieldConfig root) => root.step;
+
+  static IntCustomFieldConfig _setStep(IntCustomFieldConfig root, int? value) =>
+      root.copyWith(step: value);
+
+  ZorphyLens<IntCustomFieldConfig, String> get type =>
+      const ZorphyLens<IntCustomFieldConfig, String>(
+        path: IntCustomFieldConfig.typePointer,
+        get: _getType,
+        set: _setType,
+      );
+
+  static String _getType(IntCustomFieldConfig root) => root.type;
+
+  static IntCustomFieldConfig _setType(
+    IntCustomFieldConfig root,
+    String value,
+  ) => root.copyWith(type: value);
+
+  ZorphyLens<IntCustomFieldConfig, Map<String, dynamic>?> get ui =>
+      const ZorphyLens<IntCustomFieldConfig, Map<String, dynamic>?>(
+        path: IntCustomFieldConfig.uiPointer,
+        get: _getUi,
+        set: _setUi,
+      );
+
+  static Map<String, dynamic>? _getUi(IntCustomFieldConfig root) => root.ui;
+
+  static IntCustomFieldConfig _setUi(
+    IntCustomFieldConfig root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(ui: value);
+}
+
+/// Typed field descriptors over [IntCustomFieldConfig] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `IntCustomFieldConfigFields.all`.
 abstract final class IntCustomFieldConfigFields {
-  static const description =
-      Field<IntCustomFieldConfig, List<LocalizedString>?>(
-        'description',
-        _$description,
+  static const ZorphyField<IntCustomFieldConfig, List<LocalizedString>?>
+  description = ZorphyField<IntCustomFieldConfig, List<LocalizedString>?>(
+    name: 'description',
+    jsonKey: 'description',
+    pointer: IntCustomFieldConfig.descriptionPointer,
+    get: _getDescription,
+    set: _setDescription,
+  );
+
+  static const ZorphyField<IntCustomFieldConfig, bool?> internal =
+      ZorphyField<IntCustomFieldConfig, bool?>(
+        name: 'internal',
+        jsonKey: 'internal',
+        pointer: IntCustomFieldConfig.internalPointer,
+        get: _getInternal,
+        set: _setInternal,
       );
 
-  static const internal = Field<IntCustomFieldConfig, bool?>(
-    'internal',
-    _$internal,
-  );
-
-  static const label = Field<IntCustomFieldConfig, List<LocalizedString>?>(
-    'label',
-    _$label,
-  );
-
-  static const list = Field<IntCustomFieldConfig, bool>('list', _$list);
-
-  static const max = Field<IntCustomFieldConfig, int?>('max', _$max);
-
-  static const min = Field<IntCustomFieldConfig, int?>('min', _$min);
-
-  static const name = Field<IntCustomFieldConfig, String>('name', _$name);
-
-  static const nullable = Field<IntCustomFieldConfig, bool?>(
-    'nullable',
-    _$nullable,
-  );
-
-  static const readonly = Field<IntCustomFieldConfig, bool?>(
-    'readonly',
-    _$readonly,
-  );
-
-  static const requiresPermission =
-      Field<IntCustomFieldConfig, List<Permission>?>(
-        'requiresPermission',
-        _$requiresPermission,
+  static const ZorphyField<IntCustomFieldConfig, List<LocalizedString>?> label =
+      ZorphyField<IntCustomFieldConfig, List<LocalizedString>?>(
+        name: 'label',
+        jsonKey: 'label',
+        pointer: IntCustomFieldConfig.labelPointer,
+        get: _getLabel,
+        set: _setLabel,
       );
 
-  static const step = Field<IntCustomFieldConfig, int?>('step', _$step);
+  static const ZorphyField<IntCustomFieldConfig, bool> list =
+      ZorphyField<IntCustomFieldConfig, bool>(
+        name: 'list',
+        jsonKey: 'list',
+        pointer: IntCustomFieldConfig.listPointer,
+        get: _getList,
+        set: _setList,
+      );
 
-  static const type = Field<IntCustomFieldConfig, String>('type', _$type);
+  static const ZorphyField<IntCustomFieldConfig, int?> max =
+      ZorphyField<IntCustomFieldConfig, int?>(
+        name: 'max',
+        jsonKey: 'max',
+        pointer: IntCustomFieldConfig.maxPointer,
+        get: _getMax,
+        set: _setMax,
+      );
 
-  static const ui = Field<IntCustomFieldConfig, Map<String, dynamic>?>(
-    'ui',
-    _$ui,
+  static const ZorphyField<IntCustomFieldConfig, int?> min =
+      ZorphyField<IntCustomFieldConfig, int?>(
+        name: 'min',
+        jsonKey: 'min',
+        pointer: IntCustomFieldConfig.minPointer,
+        get: _getMin,
+        set: _setMin,
+      );
+
+  static const ZorphyField<IntCustomFieldConfig, String> name =
+      ZorphyField<IntCustomFieldConfig, String>(
+        name: 'name',
+        jsonKey: 'name',
+        pointer: IntCustomFieldConfig.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static const ZorphyField<IntCustomFieldConfig, bool?> nullable =
+      ZorphyField<IntCustomFieldConfig, bool?>(
+        name: 'nullable',
+        jsonKey: 'nullable',
+        pointer: IntCustomFieldConfig.nullablePointer,
+        get: _getNullable,
+        set: _setNullable,
+      );
+
+  static const ZorphyField<IntCustomFieldConfig, bool?> readonly =
+      ZorphyField<IntCustomFieldConfig, bool?>(
+        name: 'readonly',
+        jsonKey: 'readonly',
+        pointer: IntCustomFieldConfig.readonlyPointer,
+        get: _getReadonly,
+        set: _setReadonly,
+      );
+
+  static const ZorphyField<IntCustomFieldConfig, List<Permission>?>
+  requiresPermission = ZorphyField<IntCustomFieldConfig, List<Permission>?>(
+    name: 'requiresPermission',
+    jsonKey: 'requiresPermission',
+    pointer: IntCustomFieldConfig.requiresPermissionPointer,
+    get: _getRequiresPermission,
+    set: _setRequiresPermission,
   );
 
-  static List<LocalizedString>? _$description(IntCustomFieldConfig e) {
-    return e.description;
-  }
+  static const ZorphyField<IntCustomFieldConfig, int?> step =
+      ZorphyField<IntCustomFieldConfig, int?>(
+        name: 'step',
+        jsonKey: 'step',
+        pointer: IntCustomFieldConfig.stepPointer,
+        get: _getStep,
+        set: _setStep,
+      );
 
-  static bool? _$internal(IntCustomFieldConfig e) {
-    return e.internal;
-  }
+  static const ZorphyField<IntCustomFieldConfig, String> type =
+      ZorphyField<IntCustomFieldConfig, String>(
+        name: 'type',
+        jsonKey: 'type',
+        pointer: IntCustomFieldConfig.typePointer,
+        get: _getType,
+        set: _setType,
+      );
 
-  static List<LocalizedString>? _$label(IntCustomFieldConfig e) {
-    return e.label;
-  }
+  static const ZorphyField<IntCustomFieldConfig, Map<String, dynamic>?> ui =
+      ZorphyField<IntCustomFieldConfig, Map<String, dynamic>?>(
+        name: 'ui',
+        jsonKey: 'ui',
+        pointer: IntCustomFieldConfig.uiPointer,
+        get: _getUi,
+        set: _setUi,
+      );
 
-  static bool _$list(IntCustomFieldConfig e) {
-    return e.list;
-  }
+  static final List<ZorphyField<IntCustomFieldConfig, Object?>> all =
+      List.unmodifiable([
+        description.asObject,
+        internal.asObject,
+        label.asObject,
+        list.asObject,
+        max.asObject,
+        min.asObject,
+        name.asObject,
+        nullable.asObject,
+        readonly.asObject,
+        requiresPermission.asObject,
+        step.asObject,
+        type.asObject,
+        ui.asObject,
+      ]);
 
-  static int? _$max(IntCustomFieldConfig e) {
-    return e.max;
-  }
+  static List<LocalizedString>? _getDescription(IntCustomFieldConfig root) =>
+      root.description;
 
-  static int? _$min(IntCustomFieldConfig e) {
-    return e.min;
-  }
+  static IntCustomFieldConfig _setDescription(
+    IntCustomFieldConfig root,
+    List<LocalizedString>? value,
+  ) => root.copyWith(description: value);
 
-  static String _$name(IntCustomFieldConfig e) {
-    return e.name;
-  }
+  static bool? _getInternal(IntCustomFieldConfig root) => root.internal;
 
-  static bool? _$nullable(IntCustomFieldConfig e) {
-    return e.nullable;
-  }
+  static IntCustomFieldConfig _setInternal(
+    IntCustomFieldConfig root,
+    bool? value,
+  ) => root.copyWith(internal: value);
 
-  static bool? _$readonly(IntCustomFieldConfig e) {
-    return e.readonly;
-  }
+  static List<LocalizedString>? _getLabel(IntCustomFieldConfig root) =>
+      root.label;
 
-  static List<Permission>? _$requiresPermission(IntCustomFieldConfig e) {
-    return e.requiresPermission;
-  }
+  static IntCustomFieldConfig _setLabel(
+    IntCustomFieldConfig root,
+    List<LocalizedString>? value,
+  ) => root.copyWith(label: value);
 
-  static int? _$step(IntCustomFieldConfig e) {
-    return e.step;
-  }
+  static bool _getList(IntCustomFieldConfig root) => root.list;
 
-  static String _$type(IntCustomFieldConfig e) {
-    return e.type;
-  }
+  static IntCustomFieldConfig _setList(IntCustomFieldConfig root, bool value) =>
+      root.copyWith(list: value);
 
-  static Map<String, dynamic>? _$ui(IntCustomFieldConfig e) {
-    return e.ui;
-  }
-}
+  static int? _getMax(IntCustomFieldConfig root) => root.max;
 
-extension IntCustomFieldConfigCompareE on IntCustomFieldConfig {
-  Map<String, dynamic> compareToIntCustomFieldConfig(
-    IntCustomFieldConfig other,
-  ) {
-    final Map<String, dynamic> diff = {};
+  static IntCustomFieldConfig _setMax(IntCustomFieldConfig root, int? value) =>
+      root.copyWith(max: value);
 
-    if (description != other.description) {
-      diff['description'] = () => other.description;
-    }
+  static int? _getMin(IntCustomFieldConfig root) => root.min;
 
-    if (internal != other.internal) {
-      diff['internal'] = () => other.internal;
-    }
+  static IntCustomFieldConfig _setMin(IntCustomFieldConfig root, int? value) =>
+      root.copyWith(min: value);
 
-    if (label != other.label) {
-      diff['label'] = () => other.label;
-    }
+  static String _getName(IntCustomFieldConfig root) => root.name;
 
-    if (list != other.list) {
-      diff['list'] = () => other.list;
-    }
+  static IntCustomFieldConfig _setName(
+    IntCustomFieldConfig root,
+    String value,
+  ) => root.copyWith(name: value);
 
-    if (max != other.max) {
-      diff['max'] = () => other.max;
-    }
+  static bool? _getNullable(IntCustomFieldConfig root) => root.nullable;
 
-    if (min != other.min) {
-      diff['min'] = () => other.min;
-    }
+  static IntCustomFieldConfig _setNullable(
+    IntCustomFieldConfig root,
+    bool? value,
+  ) => root.copyWith(nullable: value);
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
+  static bool? _getReadonly(IntCustomFieldConfig root) => root.readonly;
 
-    if (nullable != other.nullable) {
-      diff['nullable'] = () => other.nullable;
-    }
+  static IntCustomFieldConfig _setReadonly(
+    IntCustomFieldConfig root,
+    bool? value,
+  ) => root.copyWith(readonly: value);
 
-    if (readonly != other.readonly) {
-      diff['readonly'] = () => other.readonly;
-    }
+  static List<Permission>? _getRequiresPermission(IntCustomFieldConfig root) =>
+      root.requiresPermission;
 
-    if (requiresPermission != other.requiresPermission) {
-      diff['requiresPermission'] = () => other.requiresPermission;
-    }
+  static IntCustomFieldConfig _setRequiresPermission(
+    IntCustomFieldConfig root,
+    List<Permission>? value,
+  ) => root.copyWith(requiresPermission: value);
 
-    if (step != other.step) {
-      diff['step'] = () => other.step;
-    }
+  static int? _getStep(IntCustomFieldConfig root) => root.step;
 
-    if (type != other.type) {
-      diff['type'] = () => other.type;
-    }
+  static IntCustomFieldConfig _setStep(IntCustomFieldConfig root, int? value) =>
+      root.copyWith(step: value);
 
-    if (ui != other.ui) {
-      diff['ui'] = () => other.ui;
-    }
-    return diff;
-  }
+  static String _getType(IntCustomFieldConfig root) => root.type;
+
+  static IntCustomFieldConfig _setType(
+    IntCustomFieldConfig root,
+    String value,
+  ) => root.copyWith(type: value);
+
+  static Map<String, dynamic>? _getUi(IntCustomFieldConfig root) => root.ui;
+
+  static IntCustomFieldConfig _setUi(
+    IntCustomFieldConfig root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(ui: value);
 }

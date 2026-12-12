@@ -4,11 +4,10 @@ import '../localized_string/localized_string.dart';
 import '../enums/permission.dart';
 
 part 'float_custom_field_config.zorphy.dart';
-part 'float_custom_field_config.g.dart';
 
 /// Vendure `FloatCustomFieldConfig` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyValue()
 abstract class $FloatCustomFieldConfig {
   List<LocalizedString>? get description;
   bool? get internal;

@@ -1,23 +1,14 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'order_limit_error.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class OrderLimitError {
-  OrderLimitError({
-    required ErrorCode this.errorCode,
-    required int this.maxItems,
-    required String this.message,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class OrderLimitError implements ZorphyValueBase {
+  const OrderLimitError.fromTrusted({
+    required this.errorCode,
+    required this.maxItems,
+    required this.message,
   });
-
-  factory OrderLimitError.fromJson(Map<String, dynamic> json) =>
-      _$OrderLimitErrorFromJson(json);
 
   final ErrorCode errorCode;
 
@@ -25,324 +16,339 @@ class OrderLimitError {
 
   final String message;
 
-  OrderLimitError copyWith({
-    ErrorCode? errorCode,
-    int? maxItems,
-    String? message,
-  }) {
-    return OrderLimitError(
-      errorCode: errorCode ?? this.errorCode,
-      maxItems: maxItems ?? this.maxItems,
-      message: message ?? this.message,
-    );
-  }
+  static const OrderLimitErrorLenses lenses = OrderLimitErrorLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  OrderLimitError copyWithField<T>(Field<OrderLimitError, T> field, T value) {
-    switch (field.name) {
-      case 'errorCode':
-        return copyWith(errorCode: value as ErrorCode);
-      case 'maxItems':
-        return copyWith(maxItems: value as int);
-      case 'message':
-        return copyWith(message: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'OrderLimitError has no settable field with this name',
-        );
-    }
-  }
+  static const String errorCodePointer = '/errorCode';
 
-  OrderLimitError copyWithOrderLimitError({
-    ErrorCode? errorCode,
-    int? maxItems,
-    String? message,
-  }) {
-    return copyWith(errorCode: errorCode, maxItems: maxItems, message: message);
-  }
+  static const String maxItemsPointer = '/maxItems';
 
-  OrderLimitError patchWithOrderLimitError([OrderLimitErrorPatch? patchInput]) {
-    final _patcher = patchInput ?? OrderLimitErrorPatch();
-    final _patchMap = _patcher.patchMap;
-    return OrderLimitError(
-      errorCode: _patchMap.containsKey(OrderLimitError$.errorCode)
-          ? ((_patchMap[OrderLimitError$.errorCode] is Function)
-                    ? _patchMap[OrderLimitError$.errorCode](this.errorCode)
-                    : (_patchMap[OrderLimitError$.errorCode] is Patch)
-                    ? _patchMap[OrderLimitError$.errorCode].applyTo(
-                        this.errorCode,
-                      )
-                    : _patchMap[OrderLimitError$.errorCode])
-                as ErrorCode
-          : this.errorCode,
-      maxItems: _patchMap.containsKey(OrderLimitError$.maxItems)
-          ? ((_patchMap[OrderLimitError$.maxItems] is Function)
-                    ? _patchMap[OrderLimitError$.maxItems](this.maxItems)
-                    : (_patchMap[OrderLimitError$.maxItems] is Patch)
-                    ? _patchMap[OrderLimitError$.maxItems].applyTo(
-                        this.maxItems,
-                      )
-                    : _patchMap[OrderLimitError$.maxItems])
-                as int
-          : this.maxItems,
-      message: _patchMap.containsKey(OrderLimitError$.message)
-          ? ((_patchMap[OrderLimitError$.message] is Function)
-                    ? _patchMap[OrderLimitError$.message](this.message)
-                    : (_patchMap[OrderLimitError$.message] is Patch)
-                    ? _patchMap[OrderLimitError$.message].applyTo(this.message)
-                    : _patchMap[OrderLimitError$.message])
-                as String
-          : this.message,
-    );
-  }
+  static const String messagePointer = '/message';
+
+  OrderLimitErrorCopyWith get copyWith => _OrderLimitErrorCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is OrderLimitError &&
-        errorCode == other.errorCode &&
-        maxItems == other.maxItems &&
-        message == other.message;
+        this.errorCode == other.errorCode &&
+        this.maxItems == other.maxItems &&
+        this.message == other.message;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.errorCode, this.maxItems, this.message);
-  }
+  int get hashCode => Object.hashAll([errorCode, maxItems, message]);
 
   @override
-  String toString() {
-    return 'OrderLimitError(' +
-        'errorCode: ${errorCode}' +
-        ', ' +
-        'maxItems: ${maxItems}' +
-        ', ' +
-        'message: ${message})';
-  }
+  String toString() =>
+      'OrderLimitError(errorCode: ${errorCode}, maxItems: ${maxItems}, message: ${message})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$OrderLimitErrorToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<OrderLimitError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension OrderLimitErrorPropertyHelpers on OrderLimitError {
-  bool get isErrorCodeAlreadyLoggedInError {
-    return this.errorCode == ErrorCode.alreadyLoggedInError;
-  }
-
-  bool get isErrorCodeCouponCodeExpiredError {
-    return this.errorCode == ErrorCode.couponCodeExpiredError;
-  }
-
-  bool get isErrorCodeCouponCodeInvalidError {
-    return this.errorCode == ErrorCode.couponCodeInvalidError;
-  }
-
-  bool get isErrorCodeCouponCodeLimitError {
-    return this.errorCode == ErrorCode.couponCodeLimitError;
-  }
-
-  bool get isErrorCodeEmailAddressConflictError {
-    return this.errorCode == ErrorCode.emailAddressConflictError;
-  }
-
-  bool get isErrorCodeGuestCheckoutError {
-    return this.errorCode == ErrorCode.guestCheckoutError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenExpiredError {
-    return this.errorCode == ErrorCode.identifierChangeTokenExpiredError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenInvalidError {
-    return this.errorCode == ErrorCode.identifierChangeTokenInvalidError;
-  }
-
-  bool get isErrorCodeIneligiblePaymentMethodError {
-    return this.errorCode == ErrorCode.ineligiblePaymentMethodError;
-  }
-
-  bool get isErrorCodeIneligibleShippingMethodError {
-    return this.errorCode == ErrorCode.ineligibleShippingMethodError;
-  }
-
-  bool get isErrorCodeInsufficientStockError {
-    return this.errorCode == ErrorCode.insufficientStockError;
-  }
-
-  bool get isErrorCodeInvalidCredentialsError {
-    return this.errorCode == ErrorCode.invalidCredentialsError;
-  }
-
-  bool get isErrorCodeMissingPasswordError {
-    return this.errorCode == ErrorCode.missingPasswordError;
-  }
-
-  bool get isErrorCodeNativeAuthStrategyError {
-    return this.errorCode == ErrorCode.nativeAuthStrategyError;
-  }
-
-  bool get isErrorCodeNegativeQuantityError {
-    return this.errorCode == ErrorCode.negativeQuantityError;
-  }
-
-  bool get isErrorCodeNotVerifiedError {
-    return this.errorCode == ErrorCode.notVerifiedError;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<OrderLimitError>(
+        targetType: 'OrderLimitError',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'errorCode', 'maxItems', 'message'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_errorCode = rawMap['errorCode'];
+    final ErrorCode? _errorCode = ZorphyPatchWire.enumByName<ErrorCode>(
+      ErrorCode.values,
+      raw_errorCode,
+      errorCodePointer,
+      violations,
+    );
+    final Object? raw_maxItems = rawMap['maxItems'];
+    final int? _maxItems = _boundaryAs<int>(
+      raw_maxItems,
+      maxItemsPointer,
+      violations,
+    );
+    final Object? raw_message = rawMap['message'];
+    final String? _message = _boundaryAs<String>(
+      raw_message,
+      messagePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<OrderLimitError>(
+        targetType: 'OrderLimitError',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<OrderLimitError>(
+      OrderLimitError.fromTrusted(
+        errorCode: _errorCode!,
+        maxItems: _maxItems!,
+        message: _message!,
+      ),
+    );
   }
 
-  bool get isErrorCodeNoActiveOrderError {
-    return this.errorCode == ErrorCode.noActiveOrderError;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding OrderLimitError',
+      );
+    }
+    final map = <String, Object?>{};
+    map['errorCode'] = this.errorCode.name;
+    map['maxItems'] = this.maxItems;
+    map['message'] = this.message;
+    return map;
   }
 
-  bool get isErrorCodeOrderLimitError {
-    return this.errorCode == ErrorCode.orderLimitError;
+  static ZorphyBoundaryResult<OrderLimitError> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return OrderLimitError.fromWire(json);
   }
 
-  bool get isErrorCodeOrderModificationError {
-    return this.errorCode == ErrorCode.orderModificationError;
-  }
-
-  bool get isErrorCodeOrderPaymentStateError {
-    return this.errorCode == ErrorCode.orderPaymentStateError;
-  }
-
-  bool get isErrorCodeOrderStateTransitionError {
-    return this.errorCode == ErrorCode.orderStateTransitionError;
-  }
-
-  bool get isErrorCodePasswordAlreadySetError {
-    return this.errorCode == ErrorCode.passwordAlreadySetError;
-  }
-
-  bool get isErrorCodePasswordResetTokenExpiredError {
-    return this.errorCode == ErrorCode.passwordResetTokenExpiredError;
-  }
-
-  bool get isErrorCodePasswordResetTokenInvalidError {
-    return this.errorCode == ErrorCode.passwordResetTokenInvalidError;
-  }
-
-  bool get isErrorCodePasswordValidationError {
-    return this.errorCode == ErrorCode.passwordValidationError;
-  }
-
-  bool get isErrorCodePaymentDeclinedError {
-    return this.errorCode == ErrorCode.paymentDeclinedError;
-  }
-
-  bool get isErrorCodePaymentFailedError {
-    return this.errorCode == ErrorCode.paymentFailedError;
-  }
-
-  bool get isErrorCodeUnknownError {
-    return this.errorCode == ErrorCode.unknownError;
-  }
-
-  bool get isErrorCodeVerificationTokenExpiredError {
-    return this.errorCode == ErrorCode.verificationTokenExpiredError;
-  }
-
-  bool get isErrorCodeVerificationTokenInvalidError {
-    return this.errorCode == ErrorCode.verificationTokenInvalidError;
-  }
-
-  bool get hasMessage {
-    return this.message.isNotEmpty;
-  }
-
-  bool get noMessage {
-    return this.message.isEmpty;
-  }
-}
-
-extension OrderLimitErrorSerialization on OrderLimitError {
   Map<String, dynamic> toJson() {
-    return _$OrderLimitErrorToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [OrderLimitError].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<OrderLimitError, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      errorCodePointer => ZorphyLens<OrderLimitError, Object?>(
+        path: errorCodePointer,
+        get: (root) => root.errorCode,
+        set: (root, value) => root.copyWith(errorCode: value as ErrorCode),
+      ),
+      maxItemsPointer => ZorphyLens<OrderLimitError, Object?>(
+        path: maxItemsPointer,
+        get: (root) => root.maxItems,
+        set: (root, value) => root.copyWith(maxItems: value as int),
+      ),
+      messagePointer => ZorphyLens<OrderLimitError, Object?>(
+        path: messagePointer,
+        get: (root) => root.message,
+        set: (root, value) => root.copyWith(message: value as String),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum OrderLimitError$ { errorCode, maxItems, message }
+abstract interface class OrderLimitErrorCopyWith {
+  OrderLimitError call({ErrorCode? errorCode, int? maxItems, String? message});
+}
 
-class OrderLimitErrorPatch
-    extends PatchBase<OrderLimitError, OrderLimitError$> {
-  OrderLimitError applyTo(OrderLimitError entity) {
-    return entity.patchWithOrderLimitError(this);
-  }
+final class _OrderLimitErrorCopyWith implements OrderLimitErrorCopyWith {
+  const _OrderLimitErrorCopyWith(this._value);
 
-  OrderLimitErrorPatch withErrorCode(ErrorCode? value) {
-    patchMap[OrderLimitError$.errorCode] = value;
-    return this;
-  }
+  final OrderLimitError _value;
 
-  OrderLimitErrorPatch withMaxItems(int? value) {
-    patchMap[OrderLimitError$.maxItems] = value;
-    return this;
-  }
-
-  OrderLimitErrorPatch withMessage(String? value) {
-    patchMap[OrderLimitError$.message] = value;
-    return this;
+  @override
+  OrderLimitError call({Object? errorCode, Object? maxItems, Object? message}) {
+    _value;
+    return OrderLimitError.fromTrusted(
+      errorCode: errorCode == null ? _value.errorCode : errorCode as ErrorCode,
+      maxItems: maxItems == null ? _value.maxItems : maxItems as int,
+      message: message == null ? _value.message : message as String,
+    );
   }
 }
 
-/// Field descriptors for [OrderLimitError] query construction
-abstract final class OrderLimitErrorFields {
-  static const errorCode = Field<OrderLimitError, ErrorCode>(
-    'errorCode',
-    _$errorCode,
+class OrderLimitErrorMockData {
+  OrderLimitErrorMockData._();
+
+  static OrderLimitError single({int seed = 0, int depth = 0}) {
+    return OrderLimitError.fromTrusted(
+      errorCode: ErrorCode.values[seed % ErrorCode.values.length],
+      maxItems: seed % 97 + 620,
+      message: 'message-${seed}',
+    );
+  }
+
+  static OrderLimitError? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<OrderLimitError> list({int count = 10}) {
+    return List<OrderLimitError>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
-
-  static const maxItems = Field<OrderLimitError, int>('maxItems', _$maxItems);
-
-  static const message = Field<OrderLimitError, String>('message', _$message);
-
-  static ErrorCode _$errorCode(OrderLimitError e) {
-    return e.errorCode;
-  }
-
-  static int _$maxItems(OrderLimitError e) {
-    return e.maxItems;
-  }
-
-  static String _$message(OrderLimitError e) {
-    return e.message;
-  }
+  return null;
 }
 
-extension OrderLimitErrorCompareE on OrderLimitError {
-  Map<String, dynamic> compareToOrderLimitError(OrderLimitError other) {
-    final Map<String, dynamic> diff = {};
+/// Typed lenses over [OrderLimitError] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `OrderLimitError.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class OrderLimitErrorLenses {
+  const OrderLimitErrorLenses();
 
-    if (errorCode != other.errorCode) {
-      diff['errorCode'] = () => other.errorCode;
-    }
+  ZorphyLens<OrderLimitError, ErrorCode> get errorCode =>
+      const ZorphyLens<OrderLimitError, ErrorCode>(
+        path: OrderLimitError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
 
-    if (maxItems != other.maxItems) {
-      diff['maxItems'] = () => other.maxItems;
-    }
+  static ErrorCode _getErrorCode(OrderLimitError root) => root.errorCode;
 
-    if (message != other.message) {
-      diff['message'] = () => other.message;
-    }
-    return diff;
-  }
+  static OrderLimitError _setErrorCode(OrderLimitError root, ErrorCode value) =>
+      root.copyWith(errorCode: value);
+
+  ZorphyLens<OrderLimitError, int> get maxItems =>
+      const ZorphyLens<OrderLimitError, int>(
+        path: OrderLimitError.maxItemsPointer,
+        get: _getMaxItems,
+        set: _setMaxItems,
+      );
+
+  static int _getMaxItems(OrderLimitError root) => root.maxItems;
+
+  static OrderLimitError _setMaxItems(OrderLimitError root, int value) =>
+      root.copyWith(maxItems: value);
+
+  ZorphyLens<OrderLimitError, String> get message =>
+      const ZorphyLens<OrderLimitError, String>(
+        path: OrderLimitError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static String _getMessage(OrderLimitError root) => root.message;
+
+  static OrderLimitError _setMessage(OrderLimitError root, String value) =>
+      root.copyWith(message: value);
+}
+
+/// Typed field descriptors over [OrderLimitError] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `OrderLimitErrorFields.all`.
+abstract final class OrderLimitErrorFields {
+  static const ZorphyField<OrderLimitError, ErrorCode> errorCode =
+      ZorphyField<OrderLimitError, ErrorCode>(
+        name: 'errorCode',
+        jsonKey: 'errorCode',
+        pointer: OrderLimitError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
+
+  static const ZorphyField<OrderLimitError, int> maxItems =
+      ZorphyField<OrderLimitError, int>(
+        name: 'maxItems',
+        jsonKey: 'maxItems',
+        pointer: OrderLimitError.maxItemsPointer,
+        get: _getMaxItems,
+        set: _setMaxItems,
+      );
+
+  static const ZorphyField<OrderLimitError, String> message =
+      ZorphyField<OrderLimitError, String>(
+        name: 'message',
+        jsonKey: 'message',
+        pointer: OrderLimitError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static final List<ZorphyField<OrderLimitError, Object?>> all =
+      List.unmodifiable([
+        errorCode.asObject,
+        maxItems.asObject,
+        message.asObject,
+      ]);
+
+  static ErrorCode _getErrorCode(OrderLimitError root) => root.errorCode;
+
+  static OrderLimitError _setErrorCode(OrderLimitError root, ErrorCode value) =>
+      root.copyWith(errorCode: value);
+
+  static int _getMaxItems(OrderLimitError root) => root.maxItems;
+
+  static OrderLimitError _setMaxItems(OrderLimitError root, int value) =>
+      root.copyWith(maxItems: value);
+
+  static String _getMessage(OrderLimitError root) => root.message;
+
+  static OrderLimitError _setMessage(OrderLimitError root, String value) =>
+      root.copyWith(message: value);
 }

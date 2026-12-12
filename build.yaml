@@ -5,15 +5,7 @@ targets:
         enabled: true
         generate_for:
           - lib/src/**
-          - test/**
-      json_serializable:
-        enabled: true
-        generate_for:
-          - lib/src/**
-          - test/**
-        options:
-          explicit_to_json: false
-          include_if_null: false
-          generic_argument_factories: true
-      source_gen:combining_builder:
-        enabled: true
+      # Zorphy v3 owns colocated .g.dart outputs for its scaffolds; source_gen's
+      # transitively auto-applied combining builder would claim the same files.
+      source_gen|combining_builder:
+        enabled: false

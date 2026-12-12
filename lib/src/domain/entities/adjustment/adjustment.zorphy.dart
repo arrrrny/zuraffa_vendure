@@ -1,25 +1,25 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'adjustment.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class Adjustment {
-  Adjustment({
-    required String this.adjustmentSource,
-    required double this.amount,
-    Map<String, dynamic>? this.data,
-    required String this.description,
-    required AdjustmentType this.type,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory Adjustment.fromJson(Map<String, dynamic> json) =>
-      _$AdjustmentFromJson(json);
+final class Adjustment implements ZorphyValueBase {
+  Adjustment.fromTrusted({
+    required this.adjustmentSource,
+    required this.amount,
+    Map<String, dynamic>? data,
+    required this.description,
+    required this.type,
+  }) : data = data == null ? null : Map<String, dynamic>.of(data);
 
   final String adjustmentSource;
 
@@ -31,314 +31,509 @@ class Adjustment {
 
   final AdjustmentType type;
 
-  Adjustment copyWith({
-    String? adjustmentSource,
-    double? amount,
-    Map<String, dynamic>? data,
-    String? description,
-    AdjustmentType? type,
-  }) {
-    return Adjustment(
-      adjustmentSource: adjustmentSource ?? this.adjustmentSource,
-      amount: amount ?? this.amount,
-      data: data ?? this.data,
-      description: description ?? this.description,
-      type: type ?? this.type,
-    );
-  }
+  static const AdjustmentLenses lenses = AdjustmentLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  Adjustment copyWithField<T>(Field<Adjustment, T> field, T value) {
-    switch (field.name) {
-      case 'adjustmentSource':
-        return copyWith(adjustmentSource: value as String);
-      case 'amount':
-        return copyWith(amount: value as double);
-      case 'data':
-        return copyWith(data: value as Map<String, dynamic>?);
-      case 'description':
-        return copyWith(description: value as String);
-      case 'type':
-        return copyWith(type: value as AdjustmentType);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'Adjustment has no settable field with this name',
-        );
-    }
-  }
+  static const String adjustmentSourcePointer = '/adjustmentSource';
 
-  Adjustment copyWithAdjustment({
-    String? adjustmentSource,
-    double? amount,
-    Map<String, dynamic>? data,
-    String? description,
-    AdjustmentType? type,
-  }) {
-    return copyWith(
-      adjustmentSource: adjustmentSource,
-      amount: amount,
-      data: data,
-      description: description,
-      type: type,
-    );
-  }
+  static const String amountPointer = '/amount';
 
-  Adjustment patchWithAdjustment([AdjustmentPatch? patchInput]) {
-    final _patcher = patchInput ?? AdjustmentPatch();
-    final _patchMap = _patcher.patchMap;
-    return Adjustment(
-      adjustmentSource: _patchMap.containsKey(Adjustment$.adjustmentSource)
-          ? ((_patchMap[Adjustment$.adjustmentSource] is Function)
-                    ? _patchMap[Adjustment$.adjustmentSource](
-                        this.adjustmentSource,
-                      )
-                    : (_patchMap[Adjustment$.adjustmentSource] is Patch)
-                    ? _patchMap[Adjustment$.adjustmentSource].applyTo(
-                        this.adjustmentSource,
-                      )
-                    : _patchMap[Adjustment$.adjustmentSource])
-                as String
-          : this.adjustmentSource,
-      amount: _patchMap.containsKey(Adjustment$.amount)
-          ? ((_patchMap[Adjustment$.amount] is Function)
-                    ? _patchMap[Adjustment$.amount](this.amount)
-                    : (_patchMap[Adjustment$.amount] is Patch)
-                    ? _patchMap[Adjustment$.amount].applyTo(this.amount)
-                    : _patchMap[Adjustment$.amount])
-                as double
-          : this.amount,
-      data: _patchMap.containsKey(Adjustment$.data)
-          ? ((_patchMap[Adjustment$.data] is Function)
-                    ? _patchMap[Adjustment$.data](this.data)
-                    : (_patchMap[Adjustment$.data] is Patch)
-                    ? _patchMap[Adjustment$.data].applyTo(this.data)
-                    : _patchMap[Adjustment$.data])
-                as Map<String, dynamic>?
-          : this.data,
-      description: _patchMap.containsKey(Adjustment$.description)
-          ? ((_patchMap[Adjustment$.description] is Function)
-                    ? _patchMap[Adjustment$.description](this.description)
-                    : (_patchMap[Adjustment$.description] is Patch)
-                    ? _patchMap[Adjustment$.description].applyTo(
-                        this.description,
-                      )
-                    : _patchMap[Adjustment$.description])
-                as String
-          : this.description,
-      type: _patchMap.containsKey(Adjustment$.type)
-          ? ((_patchMap[Adjustment$.type] is Function)
-                    ? _patchMap[Adjustment$.type](this.type)
-                    : (_patchMap[Adjustment$.type] is Patch)
-                    ? _patchMap[Adjustment$.type].applyTo(this.type)
-                    : _patchMap[Adjustment$.type])
-                as AdjustmentType
-          : this.type,
-    );
-  }
+  static const String dataPointer = '/data';
+
+  static const String descriptionPointer = '/description';
+
+  static const String typePointer = '/type';
+
+  AdjustmentCopyWith get copyWith => _AdjustmentCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is Adjustment &&
-        adjustmentSource == other.adjustmentSource &&
-        amount == other.amount &&
-        data == other.data &&
-        description == other.description &&
-        type == other.type;
+        this.adjustmentSource == other.adjustmentSource &&
+        this.amount == other.amount &&
+        ZorphyCollections.equals(this.data, other.data) &&
+        this.description == other.description &&
+        this.type == other.type;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.adjustmentSource,
-      this.amount,
-      this.data,
-      this.description,
-      this.type,
+  int get hashCode => Object.hashAll([
+    adjustmentSource,
+    amount,
+    ZorphyCollections.hash(data),
+    description,
+    type,
+  ]);
+
+  @override
+  String toString() =>
+      'Adjustment(adjustmentSource: ${adjustmentSource}, amount: ${amount}, data: ${data}, description: ${description}, type: ${type})';
+
+  static ZorphyBoundaryResult<Adjustment> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<Adjustment>(
+        targetType: 'Adjustment',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'adjustmentSource',
+          'amount',
+          'data',
+          'description',
+          'type',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_adjustmentSource = rawMap['adjustmentSource'];
+    final String? _adjustmentSource = _boundaryAs<String>(
+      raw_adjustmentSource,
+      adjustmentSourcePointer,
+      violations,
+    );
+    final Object? raw_amount = rawMap['amount'];
+    final double? _amount = _boundaryDouble(
+      raw_amount,
+      amountPointer,
+      violations,
+    );
+    final Object? raw_data = rawMap['data'];
+    Map<String, dynamic>? _data;
+    if (raw_data != null) {
+      final map_data = _boundaryObject(raw_data, dataPointer, violations);
+      if (map_data != null) {
+        final decoded_data = <String, dynamic>{};
+        for (final entry in map_data.entries) {
+          final path_data =
+              dataPointer + '/' + ZorphyPatchWire.pointerToken(entry.key);
+          if (map_data[entry.key] == null) {
+            decoded_data[entry.key] = null;
+          } else {
+            final element_data = _boundaryAs<dynamic>(
+              map_data[entry.key],
+              path_data,
+              violations,
+            );
+            if (element_data != null) {
+              decoded_data[entry.key] = element_data;
+            }
+          }
+        }
+        _data = decoded_data;
+      }
+    }
+    final Object? raw_description = rawMap['description'];
+    final String? _description = _boundaryAs<String>(
+      raw_description,
+      descriptionPointer,
+      violations,
+    );
+    final Object? raw_type = rawMap['type'];
+    final AdjustmentType? _type = ZorphyPatchWire.enumByName<AdjustmentType>(
+      AdjustmentType.values,
+      raw_type,
+      typePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<Adjustment>(
+        targetType: 'Adjustment',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<Adjustment>(
+      Adjustment.fromTrusted(
+        adjustmentSource: _adjustmentSource!,
+        amount: _amount!,
+        data: _data,
+        description: _description!,
+        type: _type!,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'Adjustment(' +
-        'adjustmentSource: ${adjustmentSource}' +
-        ', ' +
-        'amount: ${amount}' +
-        ', ' +
-        'data: ${data}' +
-        ', ' +
-        'description: ${description}' +
-        ', ' +
-        'type: ${type})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$AdjustmentToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding Adjustment',
+      );
     }
-    return json;
-  }
-}
-
-extension AdjustmentPropertyHelpers on Adjustment {
-  bool get hasAdjustmentSource {
-    return this.adjustmentSource.isNotEmpty;
-  }
-
-  bool get noAdjustmentSource {
-    return this.adjustmentSource.isEmpty;
-  }
-
-  Map<String, dynamic> get dataRequired {
-    return this.data ?? (throw StateError('data is required but was null'));
+    final map = <String, Object?>{};
+    map['adjustmentSource'] = this.adjustmentSource;
+    map['amount'] = this.amount;
+    final _data = this.data;
+    if (_data != null) {
+      map['data'] = _data;
+    }
+    map['description'] = this.description;
+    map['type'] = this.type.name;
+    return map;
   }
 
-  bool get hasData {
-    return this.data?.isNotEmpty ?? false;
+  static ZorphyBoundaryResult<Adjustment> fromJson(Map<String, dynamic> json) {
+    return Adjustment.fromWire(json);
   }
 
-  bool get noData {
-    return this.data?.isEmpty ?? true;
-  }
-
-  bool get hasDescription {
-    return this.description.isNotEmpty;
-  }
-
-  bool get noDescription {
-    return this.description.isEmpty;
-  }
-
-  bool get isTypeDistributedOrderPromotion {
-    return this.type == AdjustmentType.distributedOrderPromotion;
-  }
-
-  bool get isTypeOther {
-    return this.type == AdjustmentType.other;
-  }
-
-  bool get isTypePromotion {
-    return this.type == AdjustmentType.promotion;
-  }
-}
-
-extension AdjustmentSerialization on Adjustment {
   Map<String, dynamic> toJson() {
-    return _$AdjustmentToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [Adjustment].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<Adjustment, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      adjustmentSourcePointer => ZorphyLens<Adjustment, Object?>(
+        path: adjustmentSourcePointer,
+        get: (root) => root.adjustmentSource,
+        set: (root, value) => root.copyWith(adjustmentSource: value as String),
+      ),
+      amountPointer => ZorphyLens<Adjustment, Object?>(
+        path: amountPointer,
+        get: (root) => root.amount,
+        set: (root, value) => root.copyWith(amount: value as double),
+      ),
+      dataPointer => ZorphyLens<Adjustment, Object?>(
+        path: dataPointer,
+        get: (root) => root.data,
+        set: (root, value) =>
+            root.copyWith(data: value as Map<String, dynamic>?),
+      ),
+      descriptionPointer => ZorphyLens<Adjustment, Object?>(
+        path: descriptionPointer,
+        get: (root) => root.description,
+        set: (root, value) => root.copyWith(description: value as String),
+      ),
+      typePointer => ZorphyLens<Adjustment, Object?>(
+        path: typePointer,
+        get: (root) => root.type,
+        set: (root, value) => root.copyWith(type: value as AdjustmentType),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum Adjustment$ { adjustmentSource, amount, data, description, type }
+abstract interface class AdjustmentCopyWith {
+  Adjustment call({
+    String? adjustmentSource,
+    double? amount,
+    Map<String, dynamic>? data,
+    String? description,
+    AdjustmentType? type,
+  });
+}
 
-class AdjustmentPatch extends PatchBase<Adjustment, Adjustment$> {
-  Adjustment applyTo(Adjustment entity) {
-    return entity.patchWithAdjustment(this);
-  }
+final class _AdjustmentCopyWith implements AdjustmentCopyWith {
+  const _AdjustmentCopyWith(this._value);
 
-  AdjustmentPatch withAdjustmentSource(String? value) {
-    patchMap[Adjustment$.adjustmentSource] = value;
-    return this;
-  }
+  final Adjustment _value;
 
-  AdjustmentPatch withAmount(double? value) {
-    patchMap[Adjustment$.amount] = value;
-    return this;
-  }
-
-  AdjustmentPatch withData(Map<String, dynamic>? value) {
-    patchMap[Adjustment$.data] = value;
-    return this;
-  }
-
-  AdjustmentPatch withDescription(String? value) {
-    patchMap[Adjustment$.description] = value;
-    return this;
-  }
-
-  AdjustmentPatch withType(AdjustmentType? value) {
-    patchMap[Adjustment$.type] = value;
-    return this;
+  @override
+  Adjustment call({
+    Object? adjustmentSource,
+    Object? amount,
+    Object? data = _sentinel,
+    Object? description,
+    Object? type,
+  }) {
+    _value;
+    return Adjustment.fromTrusted(
+      adjustmentSource: adjustmentSource == null
+          ? _value.adjustmentSource
+          : adjustmentSource as String,
+      amount: amount == null ? _value.amount : amount as double,
+      data: _zorphyCopyWithIdentical(data, _sentinel)
+          ? _value.data
+          : data as Map<String, dynamic>?,
+      description: description == null
+          ? _value.description
+          : description as String,
+      type: type == null ? _value.type : type as AdjustmentType,
+    );
   }
 }
 
-/// Field descriptors for [Adjustment] query construction
+class AdjustmentMockData {
+  AdjustmentMockData._();
+
+  static Adjustment single({int seed = 0, int depth = 0}) {
+    return Adjustment.fromTrusted(
+      adjustmentSource: 'adjustmentsource-${seed}',
+      amount: (seed % 97 + 200).toDouble() + 0.5,
+      data: {},
+      description: 'description-${seed}',
+      type: AdjustmentType.values[seed % AdjustmentType.values.length],
+    );
+  }
+
+  static Adjustment? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<Adjustment> list({int count = 10}) {
+    return List<Adjustment>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) return value;
+  if (value is num) return value.toDouble();
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [Adjustment] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `Adjustment.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class AdjustmentLenses {
+  const AdjustmentLenses();
+
+  ZorphyLens<Adjustment, String> get adjustmentSource =>
+      const ZorphyLens<Adjustment, String>(
+        path: Adjustment.adjustmentSourcePointer,
+        get: _getAdjustmentSource,
+        set: _setAdjustmentSource,
+      );
+
+  static String _getAdjustmentSource(Adjustment root) => root.adjustmentSource;
+
+  static Adjustment _setAdjustmentSource(Adjustment root, String value) =>
+      root.copyWith(adjustmentSource: value);
+
+  ZorphyLens<Adjustment, double> get amount =>
+      const ZorphyLens<Adjustment, double>(
+        path: Adjustment.amountPointer,
+        get: _getAmount,
+        set: _setAmount,
+      );
+
+  static double _getAmount(Adjustment root) => root.amount;
+
+  static Adjustment _setAmount(Adjustment root, double value) =>
+      root.copyWith(amount: value);
+
+  ZorphyLens<Adjustment, Map<String, dynamic>?> get data =>
+      const ZorphyLens<Adjustment, Map<String, dynamic>?>(
+        path: Adjustment.dataPointer,
+        get: _getData,
+        set: _setData,
+      );
+
+  static Map<String, dynamic>? _getData(Adjustment root) => root.data;
+
+  static Adjustment _setData(Adjustment root, Map<String, dynamic>? value) =>
+      root.copyWith(data: value);
+
+  ZorphyLens<Adjustment, String> get description =>
+      const ZorphyLens<Adjustment, String>(
+        path: Adjustment.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
+      );
+
+  static String _getDescription(Adjustment root) => root.description;
+
+  static Adjustment _setDescription(Adjustment root, String value) =>
+      root.copyWith(description: value);
+
+  ZorphyLens<Adjustment, AdjustmentType> get type =>
+      const ZorphyLens<Adjustment, AdjustmentType>(
+        path: Adjustment.typePointer,
+        get: _getType,
+        set: _setType,
+      );
+
+  static AdjustmentType _getType(Adjustment root) => root.type;
+
+  static Adjustment _setType(Adjustment root, AdjustmentType value) =>
+      root.copyWith(type: value);
+}
+
+/// Typed field descriptors over [Adjustment] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `AdjustmentFields.all`.
 abstract final class AdjustmentFields {
-  static const adjustmentSource = Field<Adjustment, String>(
-    'adjustmentSource',
-    _$adjustmentSource,
-  );
+  static const ZorphyField<Adjustment, String> adjustmentSource =
+      ZorphyField<Adjustment, String>(
+        name: 'adjustmentSource',
+        jsonKey: 'adjustmentSource',
+        pointer: Adjustment.adjustmentSourcePointer,
+        get: _getAdjustmentSource,
+        set: _setAdjustmentSource,
+      );
 
-  static const amount = Field<Adjustment, double>('amount', _$amount);
+  static const ZorphyField<Adjustment, double> amount =
+      ZorphyField<Adjustment, double>(
+        name: 'amount',
+        jsonKey: 'amount',
+        pointer: Adjustment.amountPointer,
+        get: _getAmount,
+        set: _setAmount,
+      );
 
-  static const data = Field<Adjustment, Map<String, dynamic>?>('data', _$data);
+  static const ZorphyField<Adjustment, Map<String, dynamic>?> data =
+      ZorphyField<Adjustment, Map<String, dynamic>?>(
+        name: 'data',
+        jsonKey: 'data',
+        pointer: Adjustment.dataPointer,
+        get: _getData,
+        set: _setData,
+      );
 
-  static const description = Field<Adjustment, String>(
-    'description',
-    _$description,
-  );
+  static const ZorphyField<Adjustment, String> description =
+      ZorphyField<Adjustment, String>(
+        name: 'description',
+        jsonKey: 'description',
+        pointer: Adjustment.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
+      );
 
-  static const type = Field<Adjustment, AdjustmentType>('type', _$type);
+  static const ZorphyField<Adjustment, AdjustmentType> type =
+      ZorphyField<Adjustment, AdjustmentType>(
+        name: 'type',
+        jsonKey: 'type',
+        pointer: Adjustment.typePointer,
+        get: _getType,
+        set: _setType,
+      );
 
-  static String _$adjustmentSource(Adjustment e) {
-    return e.adjustmentSource;
-  }
+  static final List<ZorphyField<Adjustment, Object?>> all = List.unmodifiable([
+    adjustmentSource.asObject,
+    amount.asObject,
+    data.asObject,
+    description.asObject,
+    type.asObject,
+  ]);
 
-  static double _$amount(Adjustment e) {
-    return e.amount;
-  }
+  static String _getAdjustmentSource(Adjustment root) => root.adjustmentSource;
 
-  static Map<String, dynamic>? _$data(Adjustment e) {
-    return e.data;
-  }
+  static Adjustment _setAdjustmentSource(Adjustment root, String value) =>
+      root.copyWith(adjustmentSource: value);
 
-  static String _$description(Adjustment e) {
-    return e.description;
-  }
+  static double _getAmount(Adjustment root) => root.amount;
 
-  static AdjustmentType _$type(Adjustment e) {
-    return e.type;
-  }
-}
+  static Adjustment _setAmount(Adjustment root, double value) =>
+      root.copyWith(amount: value);
 
-extension AdjustmentCompareE on Adjustment {
-  Map<String, dynamic> compareToAdjustment(Adjustment other) {
-    final Map<String, dynamic> diff = {};
+  static Map<String, dynamic>? _getData(Adjustment root) => root.data;
 
-    if (adjustmentSource != other.adjustmentSource) {
-      diff['adjustmentSource'] = () => other.adjustmentSource;
-    }
+  static Adjustment _setData(Adjustment root, Map<String, dynamic>? value) =>
+      root.copyWith(data: value);
 
-    if (amount != other.amount) {
-      diff['amount'] = () => other.amount;
-    }
+  static String _getDescription(Adjustment root) => root.description;
 
-    if (data != other.data) {
-      diff['data'] = () => other.data;
-    }
+  static Adjustment _setDescription(Adjustment root, String value) =>
+      root.copyWith(description: value);
 
-    if (description != other.description) {
-      diff['description'] = () => other.description;
-    }
+  static AdjustmentType _getType(Adjustment root) => root.type;
 
-    if (type != other.type) {
-      diff['type'] = () => other.type;
-    }
-    return diff;
-  }
+  static Adjustment _setType(Adjustment root, AdjustmentType value) =>
+      root.copyWith(type: value);
 }

@@ -1,28 +1,28 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'customer_sort_parameter.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class CustomerSortParameter {
-  CustomerSortParameter({
-    SortOrder? this.createdAt,
-    SortOrder? this.emailAddress,
-    SortOrder? this.firstName,
-    SortOrder? this.id,
-    SortOrder? this.lastName,
-    SortOrder? this.phoneNumber,
-    SortOrder? this.title,
-    SortOrder? this.updatedAt,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class CustomerSortParameter implements ZorphyValueBase {
+  const CustomerSortParameter.fromTrusted({
+    this.createdAt,
+    this.emailAddress,
+    this.firstName,
+    this.id,
+    this.lastName,
+    this.phoneNumber,
+    this.title,
+    this.updatedAt,
   });
-
-  factory CustomerSortParameter.fromJson(Map<String, dynamic> json) =>
-      _$CustomerSortParameterFromJson(json);
 
   final SortOrder? createdAt;
 
@@ -40,589 +40,700 @@ class CustomerSortParameter {
 
   final SortOrder? updatedAt;
 
-  CustomerSortParameter copyWith({
-    SortOrder? createdAt,
-    SortOrder? emailAddress,
-    SortOrder? firstName,
-    SortOrder? id,
-    SortOrder? lastName,
-    SortOrder? phoneNumber,
-    SortOrder? title,
-    SortOrder? updatedAt,
-  }) {
-    return CustomerSortParameter(
-      createdAt: createdAt ?? this.createdAt,
-      emailAddress: emailAddress ?? this.emailAddress,
-      firstName: firstName ?? this.firstName,
-      id: id ?? this.id,
-      lastName: lastName ?? this.lastName,
-      phoneNumber: phoneNumber ?? this.phoneNumber,
-      title: title ?? this.title,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
+  static const CustomerSortParameterLenses lenses =
+      CustomerSortParameterLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  CustomerSortParameter copyWithField<T>(
-    Field<CustomerSortParameter, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'createdAt':
-        return copyWith(createdAt: value as SortOrder?);
-      case 'emailAddress':
-        return copyWith(emailAddress: value as SortOrder?);
-      case 'firstName':
-        return copyWith(firstName: value as SortOrder?);
-      case 'id':
-        return copyWith(id: value as SortOrder?);
-      case 'lastName':
-        return copyWith(lastName: value as SortOrder?);
-      case 'phoneNumber':
-        return copyWith(phoneNumber: value as SortOrder?);
-      case 'title':
-        return copyWith(title: value as SortOrder?);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as SortOrder?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'CustomerSortParameter has no settable field with this name',
-        );
-    }
-  }
+  static const String createdAtPointer = '/createdAt';
 
-  CustomerSortParameter copyWithCustomerSortParameter({
-    SortOrder? createdAt,
-    SortOrder? emailAddress,
-    SortOrder? firstName,
-    SortOrder? id,
-    SortOrder? lastName,
-    SortOrder? phoneNumber,
-    SortOrder? title,
-    SortOrder? updatedAt,
-  }) {
-    return copyWith(
-      createdAt: createdAt,
-      emailAddress: emailAddress,
-      firstName: firstName,
-      id: id,
-      lastName: lastName,
-      phoneNumber: phoneNumber,
-      title: title,
-      updatedAt: updatedAt,
-    );
-  }
+  static const String emailAddressPointer = '/emailAddress';
 
-  CustomerSortParameter patchWithCustomerSortParameter([
-    CustomerSortParameterPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? CustomerSortParameterPatch();
-    final _patchMap = _patcher.patchMap;
-    return CustomerSortParameter(
-      createdAt: _patchMap.containsKey(CustomerSortParameter$.createdAt)
-          ? ((_patchMap[CustomerSortParameter$.createdAt] is Function)
-                    ? _patchMap[CustomerSortParameter$.createdAt](
-                        this.createdAt,
-                      )
-                    : (_patchMap[CustomerSortParameter$.createdAt] is Patch)
-                    ? _patchMap[CustomerSortParameter$.createdAt].applyTo(
-                        this.createdAt,
-                      )
-                    : _patchMap[CustomerSortParameter$.createdAt])
-                as SortOrder?
-          : this.createdAt,
-      emailAddress: _patchMap.containsKey(CustomerSortParameter$.emailAddress)
-          ? ((_patchMap[CustomerSortParameter$.emailAddress] is Function)
-                    ? _patchMap[CustomerSortParameter$.emailAddress](
-                        this.emailAddress,
-                      )
-                    : (_patchMap[CustomerSortParameter$.emailAddress] is Patch)
-                    ? _patchMap[CustomerSortParameter$.emailAddress].applyTo(
-                        this.emailAddress,
-                      )
-                    : _patchMap[CustomerSortParameter$.emailAddress])
-                as SortOrder?
-          : this.emailAddress,
-      firstName: _patchMap.containsKey(CustomerSortParameter$.firstName)
-          ? ((_patchMap[CustomerSortParameter$.firstName] is Function)
-                    ? _patchMap[CustomerSortParameter$.firstName](
-                        this.firstName,
-                      )
-                    : (_patchMap[CustomerSortParameter$.firstName] is Patch)
-                    ? _patchMap[CustomerSortParameter$.firstName].applyTo(
-                        this.firstName,
-                      )
-                    : _patchMap[CustomerSortParameter$.firstName])
-                as SortOrder?
-          : this.firstName,
-      id: _patchMap.containsKey(CustomerSortParameter$.id)
-          ? ((_patchMap[CustomerSortParameter$.id] is Function)
-                    ? _patchMap[CustomerSortParameter$.id](this.id)
-                    : (_patchMap[CustomerSortParameter$.id] is Patch)
-                    ? _patchMap[CustomerSortParameter$.id].applyTo(this.id)
-                    : _patchMap[CustomerSortParameter$.id])
-                as SortOrder?
-          : this.id,
-      lastName: _patchMap.containsKey(CustomerSortParameter$.lastName)
-          ? ((_patchMap[CustomerSortParameter$.lastName] is Function)
-                    ? _patchMap[CustomerSortParameter$.lastName](this.lastName)
-                    : (_patchMap[CustomerSortParameter$.lastName] is Patch)
-                    ? _patchMap[CustomerSortParameter$.lastName].applyTo(
-                        this.lastName,
-                      )
-                    : _patchMap[CustomerSortParameter$.lastName])
-                as SortOrder?
-          : this.lastName,
-      phoneNumber: _patchMap.containsKey(CustomerSortParameter$.phoneNumber)
-          ? ((_patchMap[CustomerSortParameter$.phoneNumber] is Function)
-                    ? _patchMap[CustomerSortParameter$.phoneNumber](
-                        this.phoneNumber,
-                      )
-                    : (_patchMap[CustomerSortParameter$.phoneNumber] is Patch)
-                    ? _patchMap[CustomerSortParameter$.phoneNumber].applyTo(
-                        this.phoneNumber,
-                      )
-                    : _patchMap[CustomerSortParameter$.phoneNumber])
-                as SortOrder?
-          : this.phoneNumber,
-      title: _patchMap.containsKey(CustomerSortParameter$.title)
-          ? ((_patchMap[CustomerSortParameter$.title] is Function)
-                    ? _patchMap[CustomerSortParameter$.title](this.title)
-                    : (_patchMap[CustomerSortParameter$.title] is Patch)
-                    ? _patchMap[CustomerSortParameter$.title].applyTo(
-                        this.title,
-                      )
-                    : _patchMap[CustomerSortParameter$.title])
-                as SortOrder?
-          : this.title,
-      updatedAt: _patchMap.containsKey(CustomerSortParameter$.updatedAt)
-          ? ((_patchMap[CustomerSortParameter$.updatedAt] is Function)
-                    ? _patchMap[CustomerSortParameter$.updatedAt](
-                        this.updatedAt,
-                      )
-                    : (_patchMap[CustomerSortParameter$.updatedAt] is Patch)
-                    ? _patchMap[CustomerSortParameter$.updatedAt].applyTo(
-                        this.updatedAt,
-                      )
-                    : _patchMap[CustomerSortParameter$.updatedAt])
-                as SortOrder?
-          : this.updatedAt,
-    );
-  }
+  static const String firstNamePointer = '/firstName';
+
+  static const String idPointer = '/id';
+
+  static const String lastNamePointer = '/lastName';
+
+  static const String phoneNumberPointer = '/phoneNumber';
+
+  static const String titlePointer = '/title';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  CustomerSortParameterCopyWith get copyWith =>
+      _CustomerSortParameterCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is CustomerSortParameter &&
-        createdAt == other.createdAt &&
-        emailAddress == other.emailAddress &&
-        firstName == other.firstName &&
-        id == other.id &&
-        lastName == other.lastName &&
-        phoneNumber == other.phoneNumber &&
-        title == other.title &&
-        updatedAt == other.updatedAt;
+        this.createdAt == other.createdAt &&
+        this.emailAddress == other.emailAddress &&
+        this.firstName == other.firstName &&
+        this.id == other.id &&
+        this.lastName == other.lastName &&
+        this.phoneNumber == other.phoneNumber &&
+        this.title == other.title &&
+        this.updatedAt == other.updatedAt;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.createdAt,
-      this.emailAddress,
-      this.firstName,
-      this.id,
-      this.lastName,
-      this.phoneNumber,
-      this.title,
-      this.updatedAt,
+  int get hashCode => Object.hashAll([
+    createdAt,
+    emailAddress,
+    firstName,
+    id,
+    lastName,
+    phoneNumber,
+    title,
+    updatedAt,
+  ]);
+
+  @override
+  String toString() =>
+      'CustomerSortParameter(createdAt: ${createdAt}, emailAddress: ${emailAddress}, firstName: ${firstName}, id: ${id}, lastName: ${lastName}, phoneNumber: ${phoneNumber}, title: ${title}, updatedAt: ${updatedAt})';
+
+  static ZorphyBoundaryResult<CustomerSortParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<CustomerSortParameter>(
+        targetType: 'CustomerSortParameter',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'createdAt',
+          'emailAddress',
+          'firstName',
+          'id',
+          'lastName',
+          'phoneNumber',
+          'title',
+          'updatedAt',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_createdAt = rawMap['createdAt'];
+    SortOrder? _createdAt;
+    if (raw_createdAt != null) {
+      _createdAt = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_createdAt,
+        createdAtPointer,
+        violations,
+      );
+    }
+    final Object? raw_emailAddress = rawMap['emailAddress'];
+    SortOrder? _emailAddress;
+    if (raw_emailAddress != null) {
+      _emailAddress = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_emailAddress,
+        emailAddressPointer,
+        violations,
+      );
+    }
+    final Object? raw_firstName = rawMap['firstName'];
+    SortOrder? _firstName;
+    if (raw_firstName != null) {
+      _firstName = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_firstName,
+        firstNamePointer,
+        violations,
+      );
+    }
+    final Object? raw_id = rawMap['id'];
+    SortOrder? _id;
+    if (raw_id != null) {
+      _id = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_id,
+        idPointer,
+        violations,
+      );
+    }
+    final Object? raw_lastName = rawMap['lastName'];
+    SortOrder? _lastName;
+    if (raw_lastName != null) {
+      _lastName = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_lastName,
+        lastNamePointer,
+        violations,
+      );
+    }
+    final Object? raw_phoneNumber = rawMap['phoneNumber'];
+    SortOrder? _phoneNumber;
+    if (raw_phoneNumber != null) {
+      _phoneNumber = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_phoneNumber,
+        phoneNumberPointer,
+        violations,
+      );
+    }
+    final Object? raw_title = rawMap['title'];
+    SortOrder? _title;
+    if (raw_title != null) {
+      _title = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_title,
+        titlePointer,
+        violations,
+      );
+    }
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    SortOrder? _updatedAt;
+    if (raw_updatedAt != null) {
+      _updatedAt = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_updatedAt,
+        updatedAtPointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<CustomerSortParameter>(
+        targetType: 'CustomerSortParameter',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<CustomerSortParameter>(
+      CustomerSortParameter.fromTrusted(
+        createdAt: _createdAt,
+        emailAddress: _emailAddress,
+        firstName: _firstName,
+        id: _id,
+        lastName: _lastName,
+        phoneNumber: _phoneNumber,
+        title: _title,
+        updatedAt: _updatedAt,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'CustomerSortParameter(' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'emailAddress: ${emailAddress}' +
-        ', ' +
-        'firstName: ${firstName}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'lastName: ${lastName}' +
-        ', ' +
-        'phoneNumber: ${phoneNumber}' +
-        ', ' +
-        'title: ${title}' +
-        ', ' +
-        'updatedAt: ${updatedAt})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$CustomerSortParameterToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding CustomerSortParameter',
+      );
     }
-    return json;
-  }
-}
-
-extension CustomerSortParameterPropertyHelpers on CustomerSortParameter {
-  bool get hasCreatedAt {
-    return this.createdAt != null;
-  }
-
-  bool get noCreatedAt {
-    return this.createdAt == null;
-  }
-
-  SortOrder get createdAtRequired {
-    return this.createdAt ??
-        (throw StateError('createdAt is required but was null'));
-  }
-
-  bool get isCreatedAtAsc {
-    return this.createdAt == SortOrder.asc;
-  }
-
-  bool get isCreatedAtDesc {
-    return this.createdAt == SortOrder.desc;
-  }
-
-  bool get hasEmailAddress {
-    return this.emailAddress != null;
-  }
-
-  bool get noEmailAddress {
-    return this.emailAddress == null;
-  }
-
-  SortOrder get emailAddressRequired {
-    return this.emailAddress ??
-        (throw StateError('emailAddress is required but was null'));
+    final map = <String, Object?>{};
+    final _createdAt = this.createdAt;
+    if (_createdAt != null) {
+      map['createdAt'] = _createdAt.name;
+    }
+    final _emailAddress = this.emailAddress;
+    if (_emailAddress != null) {
+      map['emailAddress'] = _emailAddress.name;
+    }
+    final _firstName = this.firstName;
+    if (_firstName != null) {
+      map['firstName'] = _firstName.name;
+    }
+    final _id = this.id;
+    if (_id != null) {
+      map['id'] = _id.name;
+    }
+    final _lastName = this.lastName;
+    if (_lastName != null) {
+      map['lastName'] = _lastName.name;
+    }
+    final _phoneNumber = this.phoneNumber;
+    if (_phoneNumber != null) {
+      map['phoneNumber'] = _phoneNumber.name;
+    }
+    final _title = this.title;
+    if (_title != null) {
+      map['title'] = _title.name;
+    }
+    final _updatedAt = this.updatedAt;
+    if (_updatedAt != null) {
+      map['updatedAt'] = _updatedAt.name;
+    }
+    return map;
   }
 
-  bool get isEmailAddressAsc {
-    return this.emailAddress == SortOrder.asc;
-  }
-
-  bool get isEmailAddressDesc {
-    return this.emailAddress == SortOrder.desc;
-  }
-
-  bool get hasFirstName {
-    return this.firstName != null;
-  }
-
-  bool get noFirstName {
-    return this.firstName == null;
-  }
-
-  SortOrder get firstNameRequired {
-    return this.firstName ??
-        (throw StateError('firstName is required but was null'));
-  }
-
-  bool get isFirstNameAsc {
-    return this.firstName == SortOrder.asc;
-  }
-
-  bool get isFirstNameDesc {
-    return this.firstName == SortOrder.desc;
-  }
-
-  bool get hasId {
-    return this.id != null;
-  }
-
-  bool get noId {
-    return this.id == null;
-  }
-
-  SortOrder get idRequired {
-    return this.id ?? (throw StateError('id is required but was null'));
-  }
-
-  bool get isIdAsc {
-    return this.id == SortOrder.asc;
-  }
-
-  bool get isIdDesc {
-    return this.id == SortOrder.desc;
-  }
-
-  bool get hasLastName {
-    return this.lastName != null;
-  }
-
-  bool get noLastName {
-    return this.lastName == null;
-  }
-
-  SortOrder get lastNameRequired {
-    return this.lastName ??
-        (throw StateError('lastName is required but was null'));
-  }
-
-  bool get isLastNameAsc {
-    return this.lastName == SortOrder.asc;
-  }
-
-  bool get isLastNameDesc {
-    return this.lastName == SortOrder.desc;
-  }
-
-  bool get hasPhoneNumber {
-    return this.phoneNumber != null;
-  }
-
-  bool get noPhoneNumber {
-    return this.phoneNumber == null;
-  }
-
-  SortOrder get phoneNumberRequired {
-    return this.phoneNumber ??
-        (throw StateError('phoneNumber is required but was null'));
-  }
-
-  bool get isPhoneNumberAsc {
-    return this.phoneNumber == SortOrder.asc;
-  }
-
-  bool get isPhoneNumberDesc {
-    return this.phoneNumber == SortOrder.desc;
-  }
-
-  bool get hasTitle {
-    return this.title != null;
-  }
-
-  bool get noTitle {
-    return this.title == null;
-  }
-
-  SortOrder get titleRequired {
-    return this.title ?? (throw StateError('title is required but was null'));
-  }
-
-  bool get isTitleAsc {
-    return this.title == SortOrder.asc;
-  }
-
-  bool get isTitleDesc {
-    return this.title == SortOrder.desc;
-  }
-
-  bool get hasUpdatedAt {
-    return this.updatedAt != null;
-  }
-
-  bool get noUpdatedAt {
-    return this.updatedAt == null;
-  }
-
-  SortOrder get updatedAtRequired {
-    return this.updatedAt ??
-        (throw StateError('updatedAt is required but was null'));
-  }
-
-  bool get isUpdatedAtAsc {
-    return this.updatedAt == SortOrder.asc;
-  }
-
-  bool get isUpdatedAtDesc {
-    return this.updatedAt == SortOrder.desc;
-  }
-}
-
-extension CustomerSortParameterSerialization on CustomerSortParameter {
-  Map<String, dynamic> toJson() {
-    return _$CustomerSortParameterToJson(this);
-  }
-}
-
-enum CustomerSortParameter$ {
-  createdAt,
-  emailAddress,
-  firstName,
-  id,
-  lastName,
-  phoneNumber,
-  title,
-  updatedAt,
-}
-
-class CustomerSortParameterPatch
-    extends PatchBase<CustomerSortParameter, CustomerSortParameter$> {
-  CustomerSortParameter applyTo(CustomerSortParameter entity) {
-    return entity.patchWithCustomerSortParameter(this);
-  }
-
-  CustomerSortParameterPatch withCreatedAt(SortOrder? value) {
-    patchMap[CustomerSortParameter$.createdAt] = value;
-    return this;
-  }
-
-  CustomerSortParameterPatch withEmailAddress(SortOrder? value) {
-    patchMap[CustomerSortParameter$.emailAddress] = value;
-    return this;
-  }
-
-  CustomerSortParameterPatch withFirstName(SortOrder? value) {
-    patchMap[CustomerSortParameter$.firstName] = value;
-    return this;
-  }
-
-  CustomerSortParameterPatch withId(SortOrder? value) {
-    patchMap[CustomerSortParameter$.id] = value;
-    return this;
-  }
-
-  CustomerSortParameterPatch withLastName(SortOrder? value) {
-    patchMap[CustomerSortParameter$.lastName] = value;
-    return this;
-  }
-
-  CustomerSortParameterPatch withPhoneNumber(SortOrder? value) {
-    patchMap[CustomerSortParameter$.phoneNumber] = value;
-    return this;
-  }
-
-  CustomerSortParameterPatch withTitle(SortOrder? value) {
-    patchMap[CustomerSortParameter$.title] = value;
-    return this;
-  }
-
-  CustomerSortParameterPatch withUpdatedAt(SortOrder? value) {
-    patchMap[CustomerSortParameter$.updatedAt] = value;
-    return this;
-  }
-}
-
-/// Field descriptors for [CustomerSortParameter] query construction
-abstract final class CustomerSortParameterFields {
-  static const createdAt = Field<CustomerSortParameter, SortOrder?>(
-    'createdAt',
-    _$createdAt,
-  );
-
-  static const emailAddress = Field<CustomerSortParameter, SortOrder?>(
-    'emailAddress',
-    _$emailAddress,
-  );
-
-  static const firstName = Field<CustomerSortParameter, SortOrder?>(
-    'firstName',
-    _$firstName,
-  );
-
-  static const id = Field<CustomerSortParameter, SortOrder?>('id', _$id);
-
-  static const lastName = Field<CustomerSortParameter, SortOrder?>(
-    'lastName',
-    _$lastName,
-  );
-
-  static const phoneNumber = Field<CustomerSortParameter, SortOrder?>(
-    'phoneNumber',
-    _$phoneNumber,
-  );
-
-  static const title = Field<CustomerSortParameter, SortOrder?>(
-    'title',
-    _$title,
-  );
-
-  static const updatedAt = Field<CustomerSortParameter, SortOrder?>(
-    'updatedAt',
-    _$updatedAt,
-  );
-
-  static SortOrder? _$createdAt(CustomerSortParameter e) {
-    return e.createdAt;
-  }
-
-  static SortOrder? _$emailAddress(CustomerSortParameter e) {
-    return e.emailAddress;
-  }
-
-  static SortOrder? _$firstName(CustomerSortParameter e) {
-    return e.firstName;
-  }
-
-  static SortOrder? _$id(CustomerSortParameter e) {
-    return e.id;
-  }
-
-  static SortOrder? _$lastName(CustomerSortParameter e) {
-    return e.lastName;
-  }
-
-  static SortOrder? _$phoneNumber(CustomerSortParameter e) {
-    return e.phoneNumber;
-  }
-
-  static SortOrder? _$title(CustomerSortParameter e) {
-    return e.title;
-  }
-
-  static SortOrder? _$updatedAt(CustomerSortParameter e) {
-    return e.updatedAt;
-  }
-}
-
-extension CustomerSortParameterCompareE on CustomerSortParameter {
-  Map<String, dynamic> compareToCustomerSortParameter(
-    CustomerSortParameter other,
+  static ZorphyBoundaryResult<CustomerSortParameter> fromJson(
+    Map<String, dynamic> json,
   ) {
-    final Map<String, dynamic> diff = {};
-
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
-
-    if (emailAddress != other.emailAddress) {
-      diff['emailAddress'] = () => other.emailAddress;
-    }
-
-    if (firstName != other.firstName) {
-      diff['firstName'] = () => other.firstName;
-    }
-
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
-
-    if (lastName != other.lastName) {
-      diff['lastName'] = () => other.lastName;
-    }
-
-    if (phoneNumber != other.phoneNumber) {
-      diff['phoneNumber'] = () => other.phoneNumber;
-    }
-
-    if (title != other.title) {
-      diff['title'] = () => other.title;
-    }
-
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
-    }
-    return diff;
+    return CustomerSortParameter.fromWire(json);
   }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [CustomerSortParameter].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<CustomerSortParameter, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      createdAtPointer => ZorphyLens<CustomerSortParameter, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as SortOrder?),
+      ),
+      emailAddressPointer => ZorphyLens<CustomerSortParameter, Object?>(
+        path: emailAddressPointer,
+        get: (root) => root.emailAddress,
+        set: (root, value) => root.copyWith(emailAddress: value as SortOrder?),
+      ),
+      firstNamePointer => ZorphyLens<CustomerSortParameter, Object?>(
+        path: firstNamePointer,
+        get: (root) => root.firstName,
+        set: (root, value) => root.copyWith(firstName: value as SortOrder?),
+      ),
+      idPointer => ZorphyLens<CustomerSortParameter, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as SortOrder?),
+      ),
+      lastNamePointer => ZorphyLens<CustomerSortParameter, Object?>(
+        path: lastNamePointer,
+        get: (root) => root.lastName,
+        set: (root, value) => root.copyWith(lastName: value as SortOrder?),
+      ),
+      phoneNumberPointer => ZorphyLens<CustomerSortParameter, Object?>(
+        path: phoneNumberPointer,
+        get: (root) => root.phoneNumber,
+        set: (root, value) => root.copyWith(phoneNumber: value as SortOrder?),
+      ),
+      titlePointer => ZorphyLens<CustomerSortParameter, Object?>(
+        path: titlePointer,
+        get: (root) => root.title,
+        set: (root, value) => root.copyWith(title: value as SortOrder?),
+      ),
+      updatedAtPointer => ZorphyLens<CustomerSortParameter, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as SortOrder?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class CustomerSortParameterCopyWith {
+  CustomerSortParameter call({
+    SortOrder? createdAt,
+    SortOrder? emailAddress,
+    SortOrder? firstName,
+    SortOrder? id,
+    SortOrder? lastName,
+    SortOrder? phoneNumber,
+    SortOrder? title,
+    SortOrder? updatedAt,
+  });
+}
+
+final class _CustomerSortParameterCopyWith
+    implements CustomerSortParameterCopyWith {
+  const _CustomerSortParameterCopyWith(this._value);
+
+  final CustomerSortParameter _value;
+
+  @override
+  CustomerSortParameter call({
+    Object? createdAt = _sentinel,
+    Object? emailAddress = _sentinel,
+    Object? firstName = _sentinel,
+    Object? id = _sentinel,
+    Object? lastName = _sentinel,
+    Object? phoneNumber = _sentinel,
+    Object? title = _sentinel,
+    Object? updatedAt = _sentinel,
+  }) {
+    _value;
+    return CustomerSortParameter.fromTrusted(
+      createdAt: _zorphyCopyWithIdentical(createdAt, _sentinel)
+          ? _value.createdAt
+          : createdAt as SortOrder?,
+      emailAddress: _zorphyCopyWithIdentical(emailAddress, _sentinel)
+          ? _value.emailAddress
+          : emailAddress as SortOrder?,
+      firstName: _zorphyCopyWithIdentical(firstName, _sentinel)
+          ? _value.firstName
+          : firstName as SortOrder?,
+      id: _zorphyCopyWithIdentical(id, _sentinel)
+          ? _value.id
+          : id as SortOrder?,
+      lastName: _zorphyCopyWithIdentical(lastName, _sentinel)
+          ? _value.lastName
+          : lastName as SortOrder?,
+      phoneNumber: _zorphyCopyWithIdentical(phoneNumber, _sentinel)
+          ? _value.phoneNumber
+          : phoneNumber as SortOrder?,
+      title: _zorphyCopyWithIdentical(title, _sentinel)
+          ? _value.title
+          : title as SortOrder?,
+      updatedAt: _zorphyCopyWithIdentical(updatedAt, _sentinel)
+          ? _value.updatedAt
+          : updatedAt as SortOrder?,
+    );
+  }
+}
+
+class CustomerSortParameterMockData {
+  CustomerSortParameterMockData._();
+
+  static CustomerSortParameter single({int seed = 0, int depth = 0}) {
+    return CustomerSortParameter.fromTrusted(
+      createdAt: SortOrder.values[seed % SortOrder.values.length],
+      emailAddress: SortOrder.values[seed % SortOrder.values.length],
+      firstName: SortOrder.values[seed % SortOrder.values.length],
+      id: SortOrder.values[seed % SortOrder.values.length],
+      lastName: SortOrder.values[seed % SortOrder.values.length],
+      phoneNumber: SortOrder.values[seed % SortOrder.values.length],
+      title: SortOrder.values[seed % SortOrder.values.length],
+      updatedAt: SortOrder.values[seed % SortOrder.values.length],
+    );
+  }
+
+  static CustomerSortParameter? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<CustomerSortParameter> list({int count = 10}) {
+    return List<CustomerSortParameter>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+/// Typed lenses over [CustomerSortParameter] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `CustomerSortParameter.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class CustomerSortParameterLenses {
+  const CustomerSortParameterLenses();
+
+  ZorphyLens<CustomerSortParameter, SortOrder?> get createdAt =>
+      const ZorphyLens<CustomerSortParameter, SortOrder?>(
+        path: CustomerSortParameter.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static SortOrder? _getCreatedAt(CustomerSortParameter root) => root.createdAt;
+
+  static CustomerSortParameter _setCreatedAt(
+    CustomerSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(createdAt: value);
+
+  ZorphyLens<CustomerSortParameter, SortOrder?> get emailAddress =>
+      const ZorphyLens<CustomerSortParameter, SortOrder?>(
+        path: CustomerSortParameter.emailAddressPointer,
+        get: _getEmailAddress,
+        set: _setEmailAddress,
+      );
+
+  static SortOrder? _getEmailAddress(CustomerSortParameter root) =>
+      root.emailAddress;
+
+  static CustomerSortParameter _setEmailAddress(
+    CustomerSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(emailAddress: value);
+
+  ZorphyLens<CustomerSortParameter, SortOrder?> get firstName =>
+      const ZorphyLens<CustomerSortParameter, SortOrder?>(
+        path: CustomerSortParameter.firstNamePointer,
+        get: _getFirstName,
+        set: _setFirstName,
+      );
+
+  static SortOrder? _getFirstName(CustomerSortParameter root) => root.firstName;
+
+  static CustomerSortParameter _setFirstName(
+    CustomerSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(firstName: value);
+
+  ZorphyLens<CustomerSortParameter, SortOrder?> get id =>
+      const ZorphyLens<CustomerSortParameter, SortOrder?>(
+        path: CustomerSortParameter.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static SortOrder? _getId(CustomerSortParameter root) => root.id;
+
+  static CustomerSortParameter _setId(
+    CustomerSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(id: value);
+
+  ZorphyLens<CustomerSortParameter, SortOrder?> get lastName =>
+      const ZorphyLens<CustomerSortParameter, SortOrder?>(
+        path: CustomerSortParameter.lastNamePointer,
+        get: _getLastName,
+        set: _setLastName,
+      );
+
+  static SortOrder? _getLastName(CustomerSortParameter root) => root.lastName;
+
+  static CustomerSortParameter _setLastName(
+    CustomerSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(lastName: value);
+
+  ZorphyLens<CustomerSortParameter, SortOrder?> get phoneNumber =>
+      const ZorphyLens<CustomerSortParameter, SortOrder?>(
+        path: CustomerSortParameter.phoneNumberPointer,
+        get: _getPhoneNumber,
+        set: _setPhoneNumber,
+      );
+
+  static SortOrder? _getPhoneNumber(CustomerSortParameter root) =>
+      root.phoneNumber;
+
+  static CustomerSortParameter _setPhoneNumber(
+    CustomerSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(phoneNumber: value);
+
+  ZorphyLens<CustomerSortParameter, SortOrder?> get title =>
+      const ZorphyLens<CustomerSortParameter, SortOrder?>(
+        path: CustomerSortParameter.titlePointer,
+        get: _getTitle,
+        set: _setTitle,
+      );
+
+  static SortOrder? _getTitle(CustomerSortParameter root) => root.title;
+
+  static CustomerSortParameter _setTitle(
+    CustomerSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(title: value);
+
+  ZorphyLens<CustomerSortParameter, SortOrder?> get updatedAt =>
+      const ZorphyLens<CustomerSortParameter, SortOrder?>(
+        path: CustomerSortParameter.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static SortOrder? _getUpdatedAt(CustomerSortParameter root) => root.updatedAt;
+
+  static CustomerSortParameter _setUpdatedAt(
+    CustomerSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(updatedAt: value);
+}
+
+/// Typed field descriptors over [CustomerSortParameter] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `CustomerSortParameterFields.all`.
+abstract final class CustomerSortParameterFields {
+  static const ZorphyField<CustomerSortParameter, SortOrder?> createdAt =
+      ZorphyField<CustomerSortParameter, SortOrder?>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: CustomerSortParameter.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static const ZorphyField<CustomerSortParameter, SortOrder?> emailAddress =
+      ZorphyField<CustomerSortParameter, SortOrder?>(
+        name: 'emailAddress',
+        jsonKey: 'emailAddress',
+        pointer: CustomerSortParameter.emailAddressPointer,
+        get: _getEmailAddress,
+        set: _setEmailAddress,
+      );
+
+  static const ZorphyField<CustomerSortParameter, SortOrder?> firstName =
+      ZorphyField<CustomerSortParameter, SortOrder?>(
+        name: 'firstName',
+        jsonKey: 'firstName',
+        pointer: CustomerSortParameter.firstNamePointer,
+        get: _getFirstName,
+        set: _setFirstName,
+      );
+
+  static const ZorphyField<CustomerSortParameter, SortOrder?> id =
+      ZorphyField<CustomerSortParameter, SortOrder?>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: CustomerSortParameter.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static const ZorphyField<CustomerSortParameter, SortOrder?> lastName =
+      ZorphyField<CustomerSortParameter, SortOrder?>(
+        name: 'lastName',
+        jsonKey: 'lastName',
+        pointer: CustomerSortParameter.lastNamePointer,
+        get: _getLastName,
+        set: _setLastName,
+      );
+
+  static const ZorphyField<CustomerSortParameter, SortOrder?> phoneNumber =
+      ZorphyField<CustomerSortParameter, SortOrder?>(
+        name: 'phoneNumber',
+        jsonKey: 'phoneNumber',
+        pointer: CustomerSortParameter.phoneNumberPointer,
+        get: _getPhoneNumber,
+        set: _setPhoneNumber,
+      );
+
+  static const ZorphyField<CustomerSortParameter, SortOrder?> title =
+      ZorphyField<CustomerSortParameter, SortOrder?>(
+        name: 'title',
+        jsonKey: 'title',
+        pointer: CustomerSortParameter.titlePointer,
+        get: _getTitle,
+        set: _setTitle,
+      );
+
+  static const ZorphyField<CustomerSortParameter, SortOrder?> updatedAt =
+      ZorphyField<CustomerSortParameter, SortOrder?>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: CustomerSortParameter.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static final List<ZorphyField<CustomerSortParameter, Object?>> all =
+      List.unmodifiable([
+        createdAt.asObject,
+        emailAddress.asObject,
+        firstName.asObject,
+        id.asObject,
+        lastName.asObject,
+        phoneNumber.asObject,
+        title.asObject,
+        updatedAt.asObject,
+      ]);
+
+  static SortOrder? _getCreatedAt(CustomerSortParameter root) => root.createdAt;
+
+  static CustomerSortParameter _setCreatedAt(
+    CustomerSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(createdAt: value);
+
+  static SortOrder? _getEmailAddress(CustomerSortParameter root) =>
+      root.emailAddress;
+
+  static CustomerSortParameter _setEmailAddress(
+    CustomerSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(emailAddress: value);
+
+  static SortOrder? _getFirstName(CustomerSortParameter root) => root.firstName;
+
+  static CustomerSortParameter _setFirstName(
+    CustomerSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(firstName: value);
+
+  static SortOrder? _getId(CustomerSortParameter root) => root.id;
+
+  static CustomerSortParameter _setId(
+    CustomerSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(id: value);
+
+  static SortOrder? _getLastName(CustomerSortParameter root) => root.lastName;
+
+  static CustomerSortParameter _setLastName(
+    CustomerSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(lastName: value);
+
+  static SortOrder? _getPhoneNumber(CustomerSortParameter root) =>
+      root.phoneNumber;
+
+  static CustomerSortParameter _setPhoneNumber(
+    CustomerSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(phoneNumber: value);
+
+  static SortOrder? _getTitle(CustomerSortParameter root) => root.title;
+
+  static CustomerSortParameter _setTitle(
+    CustomerSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(title: value);
+
+  static SortOrder? _getUpdatedAt(CustomerSortParameter root) => root.updatedAt;
+
+  static CustomerSortParameter _setUpdatedAt(
+    CustomerSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(updatedAt: value);
 }

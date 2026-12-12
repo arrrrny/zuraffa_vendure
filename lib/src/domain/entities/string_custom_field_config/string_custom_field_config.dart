@@ -5,11 +5,10 @@ import '../enums/permission.dart';
 import '../string_field_option/string_field_option.dart';
 
 part 'string_custom_field_config.zorphy.dart';
-part 'string_custom_field_config.g.dart';
 
 /// Vendure `StringCustomFieldConfig` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyValue()
 abstract class $StringCustomFieldConfig {
   List<LocalizedString>? get description;
   bool? get internal;

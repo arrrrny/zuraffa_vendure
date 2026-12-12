@@ -1,25 +1,25 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'history_entry_list_options.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class HistoryEntryListOptions {
-  HistoryEntryListOptions({
-    HistoryEntryFilterParameter? this.filter,
-    LogicalOperator? this.filterOperator,
-    int? this.skip,
-    HistoryEntrySortParameter? this.sort,
-    int? this.take,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class HistoryEntryListOptions implements ZorphyValueBase {
+  const HistoryEntryListOptions.fromTrusted({
+    this.filter,
+    this.filterOperator,
+    this.skip,
+    this.sort,
+    this.take,
   });
-
-  factory HistoryEntryListOptions.fromJson(Map<String, dynamic> json) =>
-      _$HistoryEntryListOptionsFromJson(json);
 
   final HistoryEntryFilterParameter? filter;
 
@@ -31,401 +31,572 @@ class HistoryEntryListOptions {
 
   final int? take;
 
-  HistoryEntryListOptions copyWith({
-    HistoryEntryFilterParameter? filter,
-    LogicalOperator? filterOperator,
-    int? skip,
-    HistoryEntrySortParameter? sort,
-    int? take,
-  }) {
-    return HistoryEntryListOptions(
-      filter: filter ?? this.filter,
-      filterOperator: filterOperator ?? this.filterOperator,
-      skip: skip ?? this.skip,
-      sort: sort ?? this.sort,
-      take: take ?? this.take,
-    );
-  }
+  static const HistoryEntryListOptionsLenses lenses =
+      HistoryEntryListOptionsLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  HistoryEntryListOptions copyWithField<T>(
-    Field<HistoryEntryListOptions, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'filter':
-        return copyWith(filter: value as HistoryEntryFilterParameter?);
-      case 'filterOperator':
-        return copyWith(filterOperator: value as LogicalOperator?);
-      case 'skip':
-        return copyWith(skip: value as int?);
-      case 'sort':
-        return copyWith(sort: value as HistoryEntrySortParameter?);
-      case 'take':
-        return copyWith(take: value as int?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'HistoryEntryListOptions has no settable field with this name',
-        );
-    }
-  }
+  static const String filterPointer = '/filter';
 
-  HistoryEntryListOptions copyWithHistoryEntryListOptions({
-    HistoryEntryFilterParameter? filter,
-    LogicalOperator? filterOperator,
-    int? skip,
-    HistoryEntrySortParameter? sort,
-    int? take,
-  }) {
-    return copyWith(
-      filter: filter,
-      filterOperator: filterOperator,
-      skip: skip,
-      sort: sort,
-      take: take,
-    );
-  }
+  static const String filterOperatorPointer = '/filterOperator';
 
-  HistoryEntryListOptions patchWithHistoryEntryListOptions([
-    HistoryEntryListOptionsPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? HistoryEntryListOptionsPatch();
-    final _patchMap = _patcher.patchMap;
-    return HistoryEntryListOptions(
-      filter: _patchMap.containsKey(HistoryEntryListOptions$.filter)
-          ? ((_patchMap[HistoryEntryListOptions$.filter] is Function)
-                    ? _patchMap[HistoryEntryListOptions$.filter](this.filter)
-                    : (_patchMap[HistoryEntryListOptions$.filter] is Patch)
-                    ? _patchMap[HistoryEntryListOptions$.filter].applyTo(
-                        this.filter,
-                      )
-                    : _patchMap[HistoryEntryListOptions$.filter])
-                as HistoryEntryFilterParameter?
-          : this.filter,
-      filterOperator:
-          _patchMap.containsKey(HistoryEntryListOptions$.filterOperator)
-          ? ((_patchMap[HistoryEntryListOptions$.filterOperator] is Function)
-                    ? _patchMap[HistoryEntryListOptions$.filterOperator](
-                        this.filterOperator,
-                      )
-                    : (_patchMap[HistoryEntryListOptions$.filterOperator]
-                          is Patch)
-                    ? _patchMap[HistoryEntryListOptions$.filterOperator]
-                          .applyTo(this.filterOperator)
-                    : _patchMap[HistoryEntryListOptions$.filterOperator])
-                as LogicalOperator?
-          : this.filterOperator,
-      skip: _patchMap.containsKey(HistoryEntryListOptions$.skip)
-          ? ((_patchMap[HistoryEntryListOptions$.skip] is Function)
-                    ? _patchMap[HistoryEntryListOptions$.skip](this.skip)
-                    : (_patchMap[HistoryEntryListOptions$.skip] is Patch)
-                    ? _patchMap[HistoryEntryListOptions$.skip].applyTo(
-                        this.skip,
-                      )
-                    : _patchMap[HistoryEntryListOptions$.skip])
-                as int?
-          : this.skip,
-      sort: _patchMap.containsKey(HistoryEntryListOptions$.sort)
-          ? ((_patchMap[HistoryEntryListOptions$.sort] is Function)
-                    ? _patchMap[HistoryEntryListOptions$.sort](this.sort)
-                    : (_patchMap[HistoryEntryListOptions$.sort] is Patch)
-                    ? _patchMap[HistoryEntryListOptions$.sort].applyTo(
-                        this.sort,
-                      )
-                    : _patchMap[HistoryEntryListOptions$.sort])
-                as HistoryEntrySortParameter?
-          : this.sort,
-      take: _patchMap.containsKey(HistoryEntryListOptions$.take)
-          ? ((_patchMap[HistoryEntryListOptions$.take] is Function)
-                    ? _patchMap[HistoryEntryListOptions$.take](this.take)
-                    : (_patchMap[HistoryEntryListOptions$.take] is Patch)
-                    ? _patchMap[HistoryEntryListOptions$.take].applyTo(
-                        this.take,
-                      )
-                    : _patchMap[HistoryEntryListOptions$.take])
-                as int?
-          : this.take,
-    );
-  }
+  static const String skipPointer = '/skip';
+
+  static const String sortPointer = '/sort';
+
+  static const String takePointer = '/take';
+
+  HistoryEntryListOptionsCopyWith get copyWith =>
+      _HistoryEntryListOptionsCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is HistoryEntryListOptions &&
-        filter == other.filter &&
-        filterOperator == other.filterOperator &&
-        skip == other.skip &&
-        sort == other.sort &&
-        take == other.take;
+        this.filter == other.filter &&
+        this.filterOperator == other.filterOperator &&
+        this.skip == other.skip &&
+        this.sort == other.sort &&
+        this.take == other.take;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.filter,
-      this.filterOperator,
-      this.skip,
-      this.sort,
-      this.take,
+  int get hashCode =>
+      Object.hashAll([filter, filterOperator, skip, sort, take]);
+
+  @override
+  String toString() =>
+      'HistoryEntryListOptions(filter: ${filter}, filterOperator: ${filterOperator}, skip: ${skip}, sort: ${sort}, take: ${take})';
+
+  static ZorphyBoundaryResult<HistoryEntryListOptions> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<HistoryEntryListOptions>(
+        targetType: 'HistoryEntryListOptions',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'filter',
+          'filterOperator',
+          'skip',
+          'sort',
+          'take',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_filter = rawMap['filter'];
+    HistoryEntryFilterParameter? _filter;
+    if (raw_filter != null) {
+      final map_filter = _boundaryObject(raw_filter, filterPointer, violations);
+      if (map_filter != null) {
+        HistoryEntryFilterParameter.fromWire(
+          map_filter,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _filter = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, filterPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_filterOperator = rawMap['filterOperator'];
+    LogicalOperator? _filterOperator;
+    if (raw_filterOperator != null) {
+      _filterOperator = ZorphyPatchWire.enumByName<LogicalOperator>(
+        LogicalOperator.values,
+        raw_filterOperator,
+        filterOperatorPointer,
+        violations,
+      );
+    }
+    final Object? raw_skip = rawMap['skip'];
+    int? _skip;
+    if (raw_skip != null) {
+      _skip = _boundaryAs<int>(raw_skip, skipPointer, violations);
+    }
+    final Object? raw_sort = rawMap['sort'];
+    HistoryEntrySortParameter? _sort;
+    if (raw_sort != null) {
+      final map_sort = _boundaryObject(raw_sort, sortPointer, violations);
+      if (map_sort != null) {
+        HistoryEntrySortParameter.fromWire(
+          map_sort,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _sort = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, sortPointer)),
+        );
+      }
+    }
+    final Object? raw_take = rawMap['take'];
+    int? _take;
+    if (raw_take != null) {
+      _take = _boundaryAs<int>(raw_take, takePointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<HistoryEntryListOptions>(
+        targetType: 'HistoryEntryListOptions',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<HistoryEntryListOptions>(
+      HistoryEntryListOptions.fromTrusted(
+        filter: _filter,
+        filterOperator: _filterOperator,
+        skip: _skip,
+        sort: _sort,
+        take: _take,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'HistoryEntryListOptions(' +
-        'filter: ${filter}' +
-        ', ' +
-        'filterOperator: ${filterOperator}' +
-        ', ' +
-        'skip: ${skip}' +
-        ', ' +
-        'sort: ${sort}' +
-        ', ' +
-        'take: ${take})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$HistoryEntryListOptionsToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding HistoryEntryListOptions',
+      );
     }
-    return json;
-  }
-}
-
-extension HistoryEntryListOptionsPropertyHelpers on HistoryEntryListOptions {
-  bool get hasFilter {
-    return this.filter != null;
-  }
-
-  bool get noFilter {
-    return this.filter == null;
-  }
-
-  HistoryEntryFilterParameter get filterRequired {
-    return this.filter ?? (throw StateError('filter is required but was null'));
-  }
-
-  bool get hasFilterOperator {
-    return this.filterOperator != null;
-  }
-
-  bool get noFilterOperator {
-    return this.filterOperator == null;
-  }
-
-  LogicalOperator get filterOperatorRequired {
-    return this.filterOperator ??
-        (throw StateError('filterOperator is required but was null'));
+    final map = <String, Object?>{};
+    final _filter = this.filter;
+    if (_filter != null) {
+      map['filter'] = _filter.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _filterOperator = this.filterOperator;
+    if (_filterOperator != null) {
+      map['filterOperator'] = _filterOperator.name;
+    }
+    final _skip = this.skip;
+    if (_skip != null) {
+      map['skip'] = _skip;
+    }
+    final _sort = this.sort;
+    if (_sort != null) {
+      map['sort'] = _sort.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _take = this.take;
+    if (_take != null) {
+      map['take'] = _take;
+    }
+    return map;
   }
 
-  bool get isFilterOperatorAnd {
-    return this.filterOperator == LogicalOperator.and;
+  static ZorphyBoundaryResult<HistoryEntryListOptions> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return HistoryEntryListOptions.fromWire(json);
   }
 
-  bool get isFilterOperatorOr {
-    return this.filterOperator == LogicalOperator.or;
-  }
-
-  bool get hasSkip {
-    return this.skip != null;
-  }
-
-  bool get noSkip {
-    return this.skip == null;
-  }
-
-  int get skipRequired {
-    return this.skip ?? (throw StateError('skip is required but was null'));
-  }
-
-  bool get hasSort {
-    return this.sort != null;
-  }
-
-  bool get noSort {
-    return this.sort == null;
-  }
-
-  HistoryEntrySortParameter get sortRequired {
-    return this.sort ?? (throw StateError('sort is required but was null'));
-  }
-
-  bool get hasTake {
-    return this.take != null;
-  }
-
-  bool get noTake {
-    return this.take == null;
-  }
-
-  int get takeRequired {
-    return this.take ?? (throw StateError('take is required but was null'));
-  }
-}
-
-extension HistoryEntryListOptionsSerialization on HistoryEntryListOptions {
   Map<String, dynamic> toJson() {
-    return _$HistoryEntryListOptionsToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [HistoryEntryListOptions].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<HistoryEntryListOptions, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      filterPointer => ZorphyLens<HistoryEntryListOptions, Object?>(
+        path: filterPointer,
+        get: (root) => root.filter,
+        set: (root, value) =>
+            root.copyWith(filter: value as HistoryEntryFilterParameter?),
+      ),
+      filterOperatorPointer => ZorphyLens<HistoryEntryListOptions, Object?>(
+        path: filterOperatorPointer,
+        get: (root) => root.filterOperator,
+        set: (root, value) =>
+            root.copyWith(filterOperator: value as LogicalOperator?),
+      ),
+      skipPointer => ZorphyLens<HistoryEntryListOptions, Object?>(
+        path: skipPointer,
+        get: (root) => root.skip,
+        set: (root, value) => root.copyWith(skip: value as int?),
+      ),
+      sortPointer => ZorphyLens<HistoryEntryListOptions, Object?>(
+        path: sortPointer,
+        get: (root) => root.sort,
+        set: (root, value) =>
+            root.copyWith(sort: value as HistoryEntrySortParameter?),
+      ),
+      takePointer => ZorphyLens<HistoryEntryListOptions, Object?>(
+        path: takePointer,
+        get: (root) => root.take,
+        set: (root, value) => root.copyWith(take: value as int?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum HistoryEntryListOptions$ { filter, filterOperator, skip, sort, take }
+abstract interface class HistoryEntryListOptionsCopyWith {
+  HistoryEntryListOptions call({
+    HistoryEntryFilterParameter? filter,
+    LogicalOperator? filterOperator,
+    int? skip,
+    HistoryEntrySortParameter? sort,
+    int? take,
+  });
+}
 
-class HistoryEntryListOptionsPatch
-    extends PatchBase<HistoryEntryListOptions, HistoryEntryListOptions$> {
-  HistoryEntryListOptions applyTo(HistoryEntryListOptions entity) {
-    return entity.patchWithHistoryEntryListOptions(this);
-  }
+final class _HistoryEntryListOptionsCopyWith
+    implements HistoryEntryListOptionsCopyWith {
+  const _HistoryEntryListOptionsCopyWith(this._value);
 
-  HistoryEntryListOptionsPatch withFilter(HistoryEntryFilterParameter? value) {
-    patchMap[HistoryEntryListOptions$.filter] = value;
-    return this;
-  }
+  final HistoryEntryListOptions _value;
 
-  HistoryEntryListOptionsPatch withFilterPatch(
-    HistoryEntryFilterParameterPatch patch,
-  ) {
-    patchMap[HistoryEntryListOptions$.filter] = patch;
-    return this;
-  }
-
-  HistoryEntryListOptionsPatch withFilterPatchFunc(
-    HistoryEntryFilterParameterPatch Function(HistoryEntryFilterParameterPatch)
-    patch,
-  ) {
-    patchMap[HistoryEntryListOptions$.filter] = (dynamic current) {
-      var currentPatch = HistoryEntryFilterParameterPatch();
-      return patch(currentPatch)
-          .applyTo(current as HistoryEntryFilterParameter);
-    };
-    return this;
-  }
-
-  HistoryEntryListOptionsPatch withFilterOperator(LogicalOperator? value) {
-    patchMap[HistoryEntryListOptions$.filterOperator] = value;
-    return this;
-  }
-
-  HistoryEntryListOptionsPatch withSkip(int? value) {
-    patchMap[HistoryEntryListOptions$.skip] = value;
-    return this;
-  }
-
-  HistoryEntryListOptionsPatch withSort(HistoryEntrySortParameter? value) {
-    patchMap[HistoryEntryListOptions$.sort] = value;
-    return this;
-  }
-
-  HistoryEntryListOptionsPatch withSortPatch(
-    HistoryEntrySortParameterPatch patch,
-  ) {
-    patchMap[HistoryEntryListOptions$.sort] = patch;
-    return this;
-  }
-
-  HistoryEntryListOptionsPatch withSortPatchFunc(
-    HistoryEntrySortParameterPatch Function(HistoryEntrySortParameterPatch)
-    patch,
-  ) {
-    patchMap[HistoryEntryListOptions$.sort] = (dynamic current) {
-      var currentPatch = HistoryEntrySortParameterPatch();
-      return patch(currentPatch).applyTo(current as HistoryEntrySortParameter);
-    };
-    return this;
-  }
-
-  HistoryEntryListOptionsPatch withTake(int? value) {
-    patchMap[HistoryEntryListOptions$.take] = value;
-    return this;
+  @override
+  HistoryEntryListOptions call({
+    Object? filter = _sentinel,
+    Object? filterOperator = _sentinel,
+    Object? skip = _sentinel,
+    Object? sort = _sentinel,
+    Object? take = _sentinel,
+  }) {
+    _value;
+    return HistoryEntryListOptions.fromTrusted(
+      filter: _zorphyCopyWithIdentical(filter, _sentinel)
+          ? _value.filter
+          : filter as HistoryEntryFilterParameter?,
+      filterOperator: _zorphyCopyWithIdentical(filterOperator, _sentinel)
+          ? _value.filterOperator
+          : filterOperator as LogicalOperator?,
+      skip: _zorphyCopyWithIdentical(skip, _sentinel)
+          ? _value.skip
+          : skip as int?,
+      sort: _zorphyCopyWithIdentical(sort, _sentinel)
+          ? _value.sort
+          : sort as HistoryEntrySortParameter?,
+      take: _zorphyCopyWithIdentical(take, _sentinel)
+          ? _value.take
+          : take as int?,
+    );
   }
 }
 
-/// Field descriptors for [HistoryEntryListOptions] query construction
+class HistoryEntryListOptionsMockData {
+  HistoryEntryListOptionsMockData._();
+
+  static HistoryEntryListOptions single({int seed = 0, int depth = 0}) {
+    return HistoryEntryListOptions.fromTrusted(
+      filterOperator:
+          LogicalOperator.values[seed % LogicalOperator.values.length],
+      skip: seed % 97 + 159,
+      take: seed % 97 + 391,
+    );
+  }
+
+  static HistoryEntryListOptions? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<HistoryEntryListOptions> list({int count = 10}) {
+    return List<HistoryEntryListOptions>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [HistoryEntryListOptions] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `HistoryEntryListOptions.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class HistoryEntryListOptionsLenses {
+  const HistoryEntryListOptionsLenses();
+
+  ZorphyLens<HistoryEntryListOptions, HistoryEntryFilterParameter?>
+  get filter =>
+      const ZorphyLens<HistoryEntryListOptions, HistoryEntryFilterParameter?>(
+        path: HistoryEntryListOptions.filterPointer,
+        get: _getFilter,
+        set: _setFilter,
+      );
+
+  static HistoryEntryFilterParameter? _getFilter(
+    HistoryEntryListOptions root,
+  ) => root.filter;
+
+  static HistoryEntryListOptions _setFilter(
+    HistoryEntryListOptions root,
+    HistoryEntryFilterParameter? value,
+  ) => root.copyWith(filter: value);
+
+  ZorphyLens<HistoryEntryListOptions, LogicalOperator?> get filterOperator =>
+      const ZorphyLens<HistoryEntryListOptions, LogicalOperator?>(
+        path: HistoryEntryListOptions.filterOperatorPointer,
+        get: _getFilterOperator,
+        set: _setFilterOperator,
+      );
+
+  static LogicalOperator? _getFilterOperator(HistoryEntryListOptions root) =>
+      root.filterOperator;
+
+  static HistoryEntryListOptions _setFilterOperator(
+    HistoryEntryListOptions root,
+    LogicalOperator? value,
+  ) => root.copyWith(filterOperator: value);
+
+  ZorphyLens<HistoryEntryListOptions, int?> get skip =>
+      const ZorphyLens<HistoryEntryListOptions, int?>(
+        path: HistoryEntryListOptions.skipPointer,
+        get: _getSkip,
+        set: _setSkip,
+      );
+
+  static int? _getSkip(HistoryEntryListOptions root) => root.skip;
+
+  static HistoryEntryListOptions _setSkip(
+    HistoryEntryListOptions root,
+    int? value,
+  ) => root.copyWith(skip: value);
+
+  ZorphyLens<HistoryEntryListOptions, HistoryEntrySortParameter?> get sort =>
+      const ZorphyLens<HistoryEntryListOptions, HistoryEntrySortParameter?>(
+        path: HistoryEntryListOptions.sortPointer,
+        get: _getSort,
+        set: _setSort,
+      );
+
+  static HistoryEntrySortParameter? _getSort(HistoryEntryListOptions root) =>
+      root.sort;
+
+  static HistoryEntryListOptions _setSort(
+    HistoryEntryListOptions root,
+    HistoryEntrySortParameter? value,
+  ) => root.copyWith(sort: value);
+
+  ZorphyLens<HistoryEntryListOptions, int?> get take =>
+      const ZorphyLens<HistoryEntryListOptions, int?>(
+        path: HistoryEntryListOptions.takePointer,
+        get: _getTake,
+        set: _setTake,
+      );
+
+  static int? _getTake(HistoryEntryListOptions root) => root.take;
+
+  static HistoryEntryListOptions _setTake(
+    HistoryEntryListOptions root,
+    int? value,
+  ) => root.copyWith(take: value);
+}
+
+/// Typed field descriptors over [HistoryEntryListOptions] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `HistoryEntryListOptionsFields.all`.
 abstract final class HistoryEntryListOptionsFields {
-  static const filter =
-      Field<HistoryEntryListOptions, HistoryEntryFilterParameter?>(
-        'filter',
-        _$filter,
+  static const ZorphyField<
+    HistoryEntryListOptions,
+    HistoryEntryFilterParameter?
+  >
+  filter = ZorphyField<HistoryEntryListOptions, HistoryEntryFilterParameter?>(
+    name: 'filter',
+    jsonKey: 'filter',
+    pointer: HistoryEntryListOptions.filterPointer,
+    get: _getFilter,
+    set: _setFilter,
+  );
+
+  static const ZorphyField<HistoryEntryListOptions, LogicalOperator?>
+  filterOperator = ZorphyField<HistoryEntryListOptions, LogicalOperator?>(
+    name: 'filterOperator',
+    jsonKey: 'filterOperator',
+    pointer: HistoryEntryListOptions.filterOperatorPointer,
+    get: _getFilterOperator,
+    set: _setFilterOperator,
+  );
+
+  static const ZorphyField<HistoryEntryListOptions, int?> skip =
+      ZorphyField<HistoryEntryListOptions, int?>(
+        name: 'skip',
+        jsonKey: 'skip',
+        pointer: HistoryEntryListOptions.skipPointer,
+        get: _getSkip,
+        set: _setSkip,
       );
 
-  static const filterOperator =
-      Field<HistoryEntryListOptions, LogicalOperator?>(
-        'filterOperator',
-        _$filterOperator,
+  static const ZorphyField<HistoryEntryListOptions, HistoryEntrySortParameter?>
+  sort = ZorphyField<HistoryEntryListOptions, HistoryEntrySortParameter?>(
+    name: 'sort',
+    jsonKey: 'sort',
+    pointer: HistoryEntryListOptions.sortPointer,
+    get: _getSort,
+    set: _setSort,
+  );
+
+  static const ZorphyField<HistoryEntryListOptions, int?> take =
+      ZorphyField<HistoryEntryListOptions, int?>(
+        name: 'take',
+        jsonKey: 'take',
+        pointer: HistoryEntryListOptions.takePointer,
+        get: _getTake,
+        set: _setTake,
       );
 
-  static const skip = Field<HistoryEntryListOptions, int?>('skip', _$skip);
+  static final List<ZorphyField<HistoryEntryListOptions, Object?>> all =
+      List.unmodifiable([
+        filter.asObject,
+        filterOperator.asObject,
+        skip.asObject,
+        sort.asObject,
+        take.asObject,
+      ]);
 
-  static const sort =
-      Field<HistoryEntryListOptions, HistoryEntrySortParameter?>(
-        'sort',
-        _$sort,
-      );
+  static HistoryEntryFilterParameter? _getFilter(
+    HistoryEntryListOptions root,
+  ) => root.filter;
 
-  static const take = Field<HistoryEntryListOptions, int?>('take', _$take);
+  static HistoryEntryListOptions _setFilter(
+    HistoryEntryListOptions root,
+    HistoryEntryFilterParameter? value,
+  ) => root.copyWith(filter: value);
 
-  static HistoryEntryFilterParameter? _$filter(HistoryEntryListOptions e) {
-    return e.filter;
-  }
+  static LogicalOperator? _getFilterOperator(HistoryEntryListOptions root) =>
+      root.filterOperator;
 
-  static LogicalOperator? _$filterOperator(HistoryEntryListOptions e) {
-    return e.filterOperator;
-  }
+  static HistoryEntryListOptions _setFilterOperator(
+    HistoryEntryListOptions root,
+    LogicalOperator? value,
+  ) => root.copyWith(filterOperator: value);
 
-  static int? _$skip(HistoryEntryListOptions e) {
-    return e.skip;
-  }
+  static int? _getSkip(HistoryEntryListOptions root) => root.skip;
 
-  static HistoryEntrySortParameter? _$sort(HistoryEntryListOptions e) {
-    return e.sort;
-  }
+  static HistoryEntryListOptions _setSkip(
+    HistoryEntryListOptions root,
+    int? value,
+  ) => root.copyWith(skip: value);
 
-  static int? _$take(HistoryEntryListOptions e) {
-    return e.take;
-  }
-}
+  static HistoryEntrySortParameter? _getSort(HistoryEntryListOptions root) =>
+      root.sort;
 
-extension HistoryEntryListOptionsCompareE on HistoryEntryListOptions {
-  Map<String, dynamic> compareToHistoryEntryListOptions(
-    HistoryEntryListOptions other,
-  ) {
-    final Map<String, dynamic> diff = {};
+  static HistoryEntryListOptions _setSort(
+    HistoryEntryListOptions root,
+    HistoryEntrySortParameter? value,
+  ) => root.copyWith(sort: value);
 
-    if (filter != other.filter) {
-      diff['filter'] = () => other.filter;
-    }
+  static int? _getTake(HistoryEntryListOptions root) => root.take;
 
-    if (filterOperator != other.filterOperator) {
-      diff['filterOperator'] = () => other.filterOperator;
-    }
-
-    if (skip != other.skip) {
-      diff['skip'] = () => other.skip;
-    }
-
-    if (sort != other.sort) {
-      diff['sort'] = () => other.sort;
-    }
-
-    if (take != other.take) {
-      diff['take'] = () => other.take;
-    }
-    return diff;
-  }
+  static HistoryEntryListOptions _setTake(
+    HistoryEntryListOptions root,
+    int? value,
+  ) => root.copyWith(take: value);
 }

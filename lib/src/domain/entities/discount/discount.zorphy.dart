@@ -1,25 +1,16 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'discount.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class Discount {
-  Discount({
-    required String this.adjustmentSource,
-    required double this.amount,
-    required double this.amountWithTax,
-    required String this.description,
-    required AdjustmentType this.type,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class Discount implements ZorphyValueBase {
+  const Discount.fromTrusted({
+    required this.adjustmentSource,
+    required this.amount,
+    required this.amountWithTax,
+    required this.description,
+    required this.type,
   });
-
-  factory Discount.fromJson(Map<String, dynamic> json) =>
-      _$DiscountFromJson(json);
 
   final String adjustmentSource;
 
@@ -31,305 +22,469 @@ class Discount {
 
   final AdjustmentType type;
 
-  Discount copyWith({
-    String? adjustmentSource,
-    double? amount,
-    double? amountWithTax,
-    String? description,
-    AdjustmentType? type,
-  }) {
-    return Discount(
-      adjustmentSource: adjustmentSource ?? this.adjustmentSource,
-      amount: amount ?? this.amount,
-      amountWithTax: amountWithTax ?? this.amountWithTax,
-      description: description ?? this.description,
-      type: type ?? this.type,
-    );
-  }
+  static const DiscountLenses lenses = DiscountLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  Discount copyWithField<T>(Field<Discount, T> field, T value) {
-    switch (field.name) {
-      case 'adjustmentSource':
-        return copyWith(adjustmentSource: value as String);
-      case 'amount':
-        return copyWith(amount: value as double);
-      case 'amountWithTax':
-        return copyWith(amountWithTax: value as double);
-      case 'description':
-        return copyWith(description: value as String);
-      case 'type':
-        return copyWith(type: value as AdjustmentType);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'Discount has no settable field with this name',
-        );
-    }
-  }
+  static const String adjustmentSourcePointer = '/adjustmentSource';
 
-  Discount copyWithDiscount({
-    String? adjustmentSource,
-    double? amount,
-    double? amountWithTax,
-    String? description,
-    AdjustmentType? type,
-  }) {
-    return copyWith(
-      adjustmentSource: adjustmentSource,
-      amount: amount,
-      amountWithTax: amountWithTax,
-      description: description,
-      type: type,
-    );
-  }
+  static const String amountPointer = '/amount';
 
-  Discount patchWithDiscount([DiscountPatch? patchInput]) {
-    final _patcher = patchInput ?? DiscountPatch();
-    final _patchMap = _patcher.patchMap;
-    return Discount(
-      adjustmentSource: _patchMap.containsKey(Discount$.adjustmentSource)
-          ? ((_patchMap[Discount$.adjustmentSource] is Function)
-                    ? _patchMap[Discount$.adjustmentSource](
-                        this.adjustmentSource,
-                      )
-                    : (_patchMap[Discount$.adjustmentSource] is Patch)
-                    ? _patchMap[Discount$.adjustmentSource].applyTo(
-                        this.adjustmentSource,
-                      )
-                    : _patchMap[Discount$.adjustmentSource])
-                as String
-          : this.adjustmentSource,
-      amount: _patchMap.containsKey(Discount$.amount)
-          ? ((_patchMap[Discount$.amount] is Function)
-                    ? _patchMap[Discount$.amount](this.amount)
-                    : (_patchMap[Discount$.amount] is Patch)
-                    ? _patchMap[Discount$.amount].applyTo(this.amount)
-                    : _patchMap[Discount$.amount])
-                as double
-          : this.amount,
-      amountWithTax: _patchMap.containsKey(Discount$.amountWithTax)
-          ? ((_patchMap[Discount$.amountWithTax] is Function)
-                    ? _patchMap[Discount$.amountWithTax](this.amountWithTax)
-                    : (_patchMap[Discount$.amountWithTax] is Patch)
-                    ? _patchMap[Discount$.amountWithTax].applyTo(
-                        this.amountWithTax,
-                      )
-                    : _patchMap[Discount$.amountWithTax])
-                as double
-          : this.amountWithTax,
-      description: _patchMap.containsKey(Discount$.description)
-          ? ((_patchMap[Discount$.description] is Function)
-                    ? _patchMap[Discount$.description](this.description)
-                    : (_patchMap[Discount$.description] is Patch)
-                    ? _patchMap[Discount$.description].applyTo(this.description)
-                    : _patchMap[Discount$.description])
-                as String
-          : this.description,
-      type: _patchMap.containsKey(Discount$.type)
-          ? ((_patchMap[Discount$.type] is Function)
-                    ? _patchMap[Discount$.type](this.type)
-                    : (_patchMap[Discount$.type] is Patch)
-                    ? _patchMap[Discount$.type].applyTo(this.type)
-                    : _patchMap[Discount$.type])
-                as AdjustmentType
-          : this.type,
-    );
-  }
+  static const String amountWithTaxPointer = '/amountWithTax';
+
+  static const String descriptionPointer = '/description';
+
+  static const String typePointer = '/type';
+
+  DiscountCopyWith get copyWith => _DiscountCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is Discount &&
-        adjustmentSource == other.adjustmentSource &&
-        amount == other.amount &&
-        amountWithTax == other.amountWithTax &&
-        description == other.description &&
-        type == other.type;
+        this.adjustmentSource == other.adjustmentSource &&
+        this.amount == other.amount &&
+        this.amountWithTax == other.amountWithTax &&
+        this.description == other.description &&
+        this.type == other.type;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.adjustmentSource,
-      this.amount,
-      this.amountWithTax,
-      this.description,
-      this.type,
+  int get hashCode => Object.hashAll([
+    adjustmentSource,
+    amount,
+    amountWithTax,
+    description,
+    type,
+  ]);
+
+  @override
+  String toString() =>
+      'Discount(adjustmentSource: ${adjustmentSource}, amount: ${amount}, amountWithTax: ${amountWithTax}, description: ${description}, type: ${type})';
+
+  static ZorphyBoundaryResult<Discount> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<Discount>(
+        targetType: 'Discount',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'adjustmentSource',
+          'amount',
+          'amountWithTax',
+          'description',
+          'type',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_adjustmentSource = rawMap['adjustmentSource'];
+    final String? _adjustmentSource = _boundaryAs<String>(
+      raw_adjustmentSource,
+      adjustmentSourcePointer,
+      violations,
+    );
+    final Object? raw_amount = rawMap['amount'];
+    final double? _amount = _boundaryDouble(
+      raw_amount,
+      amountPointer,
+      violations,
+    );
+    final Object? raw_amountWithTax = rawMap['amountWithTax'];
+    final double? _amountWithTax = _boundaryDouble(
+      raw_amountWithTax,
+      amountWithTaxPointer,
+      violations,
+    );
+    final Object? raw_description = rawMap['description'];
+    final String? _description = _boundaryAs<String>(
+      raw_description,
+      descriptionPointer,
+      violations,
+    );
+    final Object? raw_type = rawMap['type'];
+    final AdjustmentType? _type = ZorphyPatchWire.enumByName<AdjustmentType>(
+      AdjustmentType.values,
+      raw_type,
+      typePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<Discount>(
+        targetType: 'Discount',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<Discount>(
+      Discount.fromTrusted(
+        adjustmentSource: _adjustmentSource!,
+        amount: _amount!,
+        amountWithTax: _amountWithTax!,
+        description: _description!,
+        type: _type!,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'Discount(' +
-        'adjustmentSource: ${adjustmentSource}' +
-        ', ' +
-        'amount: ${amount}' +
-        ', ' +
-        'amountWithTax: ${amountWithTax}' +
-        ', ' +
-        'description: ${description}' +
-        ', ' +
-        'type: ${type})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$DiscountToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding Discount',
+      );
     }
-    return json;
-  }
-}
-
-extension DiscountPropertyHelpers on Discount {
-  bool get hasAdjustmentSource {
-    return this.adjustmentSource.isNotEmpty;
-  }
-
-  bool get noAdjustmentSource {
-    return this.adjustmentSource.isEmpty;
+    final map = <String, Object?>{};
+    map['adjustmentSource'] = this.adjustmentSource;
+    map['amount'] = this.amount;
+    map['amountWithTax'] = this.amountWithTax;
+    map['description'] = this.description;
+    map['type'] = this.type.name;
+    return map;
   }
 
-  bool get hasDescription {
-    return this.description.isNotEmpty;
+  static ZorphyBoundaryResult<Discount> fromJson(Map<String, dynamic> json) {
+    return Discount.fromWire(json);
   }
 
-  bool get noDescription {
-    return this.description.isEmpty;
-  }
-
-  bool get isTypeDistributedOrderPromotion {
-    return this.type == AdjustmentType.distributedOrderPromotion;
-  }
-
-  bool get isTypeOther {
-    return this.type == AdjustmentType.other;
-  }
-
-  bool get isTypePromotion {
-    return this.type == AdjustmentType.promotion;
-  }
-}
-
-extension DiscountSerialization on Discount {
   Map<String, dynamic> toJson() {
-    return _$DiscountToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [Discount].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<Discount, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      adjustmentSourcePointer => ZorphyLens<Discount, Object?>(
+        path: adjustmentSourcePointer,
+        get: (root) => root.adjustmentSource,
+        set: (root, value) => root.copyWith(adjustmentSource: value as String),
+      ),
+      amountPointer => ZorphyLens<Discount, Object?>(
+        path: amountPointer,
+        get: (root) => root.amount,
+        set: (root, value) => root.copyWith(amount: value as double),
+      ),
+      amountWithTaxPointer => ZorphyLens<Discount, Object?>(
+        path: amountWithTaxPointer,
+        get: (root) => root.amountWithTax,
+        set: (root, value) => root.copyWith(amountWithTax: value as double),
+      ),
+      descriptionPointer => ZorphyLens<Discount, Object?>(
+        path: descriptionPointer,
+        get: (root) => root.description,
+        set: (root, value) => root.copyWith(description: value as String),
+      ),
+      typePointer => ZorphyLens<Discount, Object?>(
+        path: typePointer,
+        get: (root) => root.type,
+        set: (root, value) => root.copyWith(type: value as AdjustmentType),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum Discount$ { adjustmentSource, amount, amountWithTax, description, type }
+abstract interface class DiscountCopyWith {
+  Discount call({
+    String? adjustmentSource,
+    double? amount,
+    double? amountWithTax,
+    String? description,
+    AdjustmentType? type,
+  });
+}
 
-class DiscountPatch extends PatchBase<Discount, Discount$> {
-  Discount applyTo(Discount entity) {
-    return entity.patchWithDiscount(this);
-  }
+final class _DiscountCopyWith implements DiscountCopyWith {
+  const _DiscountCopyWith(this._value);
 
-  DiscountPatch withAdjustmentSource(String? value) {
-    patchMap[Discount$.adjustmentSource] = value;
-    return this;
-  }
+  final Discount _value;
 
-  DiscountPatch withAmount(double? value) {
-    patchMap[Discount$.amount] = value;
-    return this;
-  }
-
-  DiscountPatch withAmountWithTax(double? value) {
-    patchMap[Discount$.amountWithTax] = value;
-    return this;
-  }
-
-  DiscountPatch withDescription(String? value) {
-    patchMap[Discount$.description] = value;
-    return this;
-  }
-
-  DiscountPatch withType(AdjustmentType? value) {
-    patchMap[Discount$.type] = value;
-    return this;
+  @override
+  Discount call({
+    Object? adjustmentSource,
+    Object? amount,
+    Object? amountWithTax,
+    Object? description,
+    Object? type,
+  }) {
+    _value;
+    return Discount.fromTrusted(
+      adjustmentSource: adjustmentSource == null
+          ? _value.adjustmentSource
+          : adjustmentSource as String,
+      amount: amount == null ? _value.amount : amount as double,
+      amountWithTax: amountWithTax == null
+          ? _value.amountWithTax
+          : amountWithTax as double,
+      description: description == null
+          ? _value.description
+          : description as String,
+      type: type == null ? _value.type : type as AdjustmentType,
+    );
   }
 }
 
-/// Field descriptors for [Discount] query construction
+class DiscountMockData {
+  DiscountMockData._();
+
+  static Discount single({int seed = 0, int depth = 0}) {
+    return Discount.fromTrusted(
+      adjustmentSource: 'adjustmentsource-${seed}',
+      amount: (seed % 97 + 200).toDouble() + 0.5,
+      amountWithTax: (seed % 97 + 853).toDouble() + 0.5,
+      description: 'description-${seed}',
+      type: AdjustmentType.values[seed % AdjustmentType.values.length],
+    );
+  }
+
+  static Discount? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<Discount> list({int count = 10}) {
+    return List<Discount>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) return value;
+  if (value is num) return value.toDouble();
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [Discount] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `Discount.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class DiscountLenses {
+  const DiscountLenses();
+
+  ZorphyLens<Discount, String> get adjustmentSource =>
+      const ZorphyLens<Discount, String>(
+        path: Discount.adjustmentSourcePointer,
+        get: _getAdjustmentSource,
+        set: _setAdjustmentSource,
+      );
+
+  static String _getAdjustmentSource(Discount root) => root.adjustmentSource;
+
+  static Discount _setAdjustmentSource(Discount root, String value) =>
+      root.copyWith(adjustmentSource: value);
+
+  ZorphyLens<Discount, double> get amount => const ZorphyLens<Discount, double>(
+    path: Discount.amountPointer,
+    get: _getAmount,
+    set: _setAmount,
+  );
+
+  static double _getAmount(Discount root) => root.amount;
+
+  static Discount _setAmount(Discount root, double value) =>
+      root.copyWith(amount: value);
+
+  ZorphyLens<Discount, double> get amountWithTax =>
+      const ZorphyLens<Discount, double>(
+        path: Discount.amountWithTaxPointer,
+        get: _getAmountWithTax,
+        set: _setAmountWithTax,
+      );
+
+  static double _getAmountWithTax(Discount root) => root.amountWithTax;
+
+  static Discount _setAmountWithTax(Discount root, double value) =>
+      root.copyWith(amountWithTax: value);
+
+  ZorphyLens<Discount, String> get description =>
+      const ZorphyLens<Discount, String>(
+        path: Discount.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
+      );
+
+  static String _getDescription(Discount root) => root.description;
+
+  static Discount _setDescription(Discount root, String value) =>
+      root.copyWith(description: value);
+
+  ZorphyLens<Discount, AdjustmentType> get type =>
+      const ZorphyLens<Discount, AdjustmentType>(
+        path: Discount.typePointer,
+        get: _getType,
+        set: _setType,
+      );
+
+  static AdjustmentType _getType(Discount root) => root.type;
+
+  static Discount _setType(Discount root, AdjustmentType value) =>
+      root.copyWith(type: value);
+}
+
+/// Typed field descriptors over [Discount] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `DiscountFields.all`.
 abstract final class DiscountFields {
-  static const adjustmentSource = Field<Discount, String>(
-    'adjustmentSource',
-    _$adjustmentSource,
-  );
+  static const ZorphyField<Discount, String> adjustmentSource =
+      ZorphyField<Discount, String>(
+        name: 'adjustmentSource',
+        jsonKey: 'adjustmentSource',
+        pointer: Discount.adjustmentSourcePointer,
+        get: _getAdjustmentSource,
+        set: _setAdjustmentSource,
+      );
 
-  static const amount = Field<Discount, double>('amount', _$amount);
+  static const ZorphyField<Discount, double> amount =
+      ZorphyField<Discount, double>(
+        name: 'amount',
+        jsonKey: 'amount',
+        pointer: Discount.amountPointer,
+        get: _getAmount,
+        set: _setAmount,
+      );
 
-  static const amountWithTax = Field<Discount, double>(
-    'amountWithTax',
-    _$amountWithTax,
-  );
+  static const ZorphyField<Discount, double> amountWithTax =
+      ZorphyField<Discount, double>(
+        name: 'amountWithTax',
+        jsonKey: 'amountWithTax',
+        pointer: Discount.amountWithTaxPointer,
+        get: _getAmountWithTax,
+        set: _setAmountWithTax,
+      );
 
-  static const description = Field<Discount, String>(
-    'description',
-    _$description,
-  );
+  static const ZorphyField<Discount, String> description =
+      ZorphyField<Discount, String>(
+        name: 'description',
+        jsonKey: 'description',
+        pointer: Discount.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
+      );
 
-  static const type = Field<Discount, AdjustmentType>('type', _$type);
+  static const ZorphyField<Discount, AdjustmentType> type =
+      ZorphyField<Discount, AdjustmentType>(
+        name: 'type',
+        jsonKey: 'type',
+        pointer: Discount.typePointer,
+        get: _getType,
+        set: _setType,
+      );
 
-  static String _$adjustmentSource(Discount e) {
-    return e.adjustmentSource;
-  }
+  static final List<ZorphyField<Discount, Object?>> all = List.unmodifiable([
+    adjustmentSource.asObject,
+    amount.asObject,
+    amountWithTax.asObject,
+    description.asObject,
+    type.asObject,
+  ]);
 
-  static double _$amount(Discount e) {
-    return e.amount;
-  }
+  static String _getAdjustmentSource(Discount root) => root.adjustmentSource;
 
-  static double _$amountWithTax(Discount e) {
-    return e.amountWithTax;
-  }
+  static Discount _setAdjustmentSource(Discount root, String value) =>
+      root.copyWith(adjustmentSource: value);
 
-  static String _$description(Discount e) {
-    return e.description;
-  }
+  static double _getAmount(Discount root) => root.amount;
 
-  static AdjustmentType _$type(Discount e) {
-    return e.type;
-  }
-}
+  static Discount _setAmount(Discount root, double value) =>
+      root.copyWith(amount: value);
 
-extension DiscountCompareE on Discount {
-  Map<String, dynamic> compareToDiscount(Discount other) {
-    final Map<String, dynamic> diff = {};
+  static double _getAmountWithTax(Discount root) => root.amountWithTax;
 
-    if (adjustmentSource != other.adjustmentSource) {
-      diff['adjustmentSource'] = () => other.adjustmentSource;
-    }
+  static Discount _setAmountWithTax(Discount root, double value) =>
+      root.copyWith(amountWithTax: value);
 
-    if (amount != other.amount) {
-      diff['amount'] = () => other.amount;
-    }
+  static String _getDescription(Discount root) => root.description;
 
-    if (amountWithTax != other.amountWithTax) {
-      diff['amountWithTax'] = () => other.amountWithTax;
-    }
+  static Discount _setDescription(Discount root, String value) =>
+      root.copyWith(description: value);
 
-    if (description != other.description) {
-      diff['description'] = () => other.description;
-    }
+  static AdjustmentType _getType(Discount root) => root.type;
 
-    if (type != other.type) {
-      diff['type'] = () => other.type;
-    }
-    return diff;
-  }
+  static Discount _setType(Discount root, AdjustmentType value) =>
+      root.copyWith(type: value);
 }

@@ -1,200 +1,368 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'province_list.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class ProvinceList {
-  ProvinceList({
-    required List<Province> this.items,
-    required int this.totalItems,
-  });
-
-  factory ProvinceList.fromJson(Map<String, dynamic> json) =>
-      _$ProvinceListFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class ProvinceList implements ZorphyValueBase {
+  ProvinceList.fromTrusted({
+    required List<Province> items,
+    required this.totalItems,
+  }) : items = List<Province>.of(items);
 
   final List<Province> items;
 
   final int totalItems;
 
-  ProvinceList copyWith({List<Province>? items, int? totalItems}) {
-    return ProvinceList(
-      items: items ?? this.items,
-      totalItems: totalItems ?? this.totalItems,
-    );
-  }
+  static const ProvinceListLenses lenses = ProvinceListLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  ProvinceList copyWithField<T>(Field<ProvinceList, T> field, T value) {
-    switch (field.name) {
-      case 'items':
-        return copyWith(items: value as List<Province>);
-      case 'totalItems':
-        return copyWith(totalItems: value as int);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'ProvinceList has no settable field with this name',
-        );
-    }
-  }
+  static const String itemsPointer = '/items';
 
-  ProvinceList copyWithProvinceList({List<Province>? items, int? totalItems}) {
-    return copyWith(items: items, totalItems: totalItems);
-  }
+  static const String totalItemsPointer = '/totalItems';
 
-  ProvinceList patchWithProvinceList([ProvinceListPatch? patchInput]) {
-    final _patcher = patchInput ?? ProvinceListPatch();
-    final _patchMap = _patcher.patchMap;
-    return ProvinceList(
-      items: _patchMap.containsKey(ProvinceList$.items)
-          ? ((_patchMap[ProvinceList$.items] is Function)
-                    ? _patchMap[ProvinceList$.items](this.items)
-                    : (_patchMap[ProvinceList$.items] is Patch)
-                    ? _patchMap[ProvinceList$.items].applyTo(this.items)
-                    : _patchMap[ProvinceList$.items])
-                as List<Province>
-          : this.items,
-      totalItems: _patchMap.containsKey(ProvinceList$.totalItems)
-          ? ((_patchMap[ProvinceList$.totalItems] is Function)
-                    ? _patchMap[ProvinceList$.totalItems](this.totalItems)
-                    : (_patchMap[ProvinceList$.totalItems] is Patch)
-                    ? _patchMap[ProvinceList$.totalItems].applyTo(
-                        this.totalItems,
-                      )
-                    : _patchMap[ProvinceList$.totalItems])
-                as int
-          : this.totalItems,
-    );
-  }
+  ProvinceListCopyWith get copyWith => _ProvinceListCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ProvinceList &&
-        items == other.items &&
-        totalItems == other.totalItems;
+        ZorphyCollections.equals(this.items, other.items) &&
+        this.totalItems == other.totalItems;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.items, this.totalItems);
-  }
+  int get hashCode =>
+      Object.hashAll([ZorphyCollections.hash(items), totalItems]);
 
   @override
-  String toString() {
-    return 'ProvinceList(' +
-        'items: ${items}' +
-        ', ' +
-        'totalItems: ${totalItems})';
-  }
+  String toString() =>
+      'ProvinceList(items: ${items}, totalItems: ${totalItems})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$ProvinceListToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<ProvinceList> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension ProvinceListPropertyHelpers on ProvinceList {
-  bool get hasItems {
-    return this.items.isNotEmpty;
-  }
-
-  bool get noItems {
-    return this.items.isEmpty;
-  }
-}
-
-extension ProvinceListSerialization on ProvinceList {
-  Map<String, dynamic> toJson() {
-    return _$ProvinceListToJson(this);
-  }
-}
-
-enum ProvinceList$ { items, totalItems }
-
-class ProvinceListPatch extends PatchBase<ProvinceList, ProvinceList$> {
-  ProvinceList applyTo(ProvinceList entity) {
-    return entity.patchWithProvinceList(this);
-  }
-
-  ProvinceListPatch withItems(List<Province>? value) {
-    patchMap[ProvinceList$.items] = value;
-    return this;
-  }
-
-  ProvinceListPatch updateItemsAt(
-    int index,
-    ProvincePatch Function(ProvincePatch) patch,
-  ) {
-    patchMap[ProvinceList$.items] = (List<dynamic> list) {
-      var updatedList = List<Province>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(ProvincePatch())
-            .applyTo(updatedList[index] as Province);
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<ProvinceList>(
+        targetType: 'ProvinceList',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'items', 'totalItems'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
       }
-      return updatedList;
-    };
-    return this;
+    }
+    final Object? raw_items = rawMap['items'];
+    List<Province>? _items;
+    final list_items = _boundaryList(raw_items, itemsPointer, violations);
+    if (list_items != null) {
+      final decoded_items = <Province>[];
+      for (var i = 0; i < list_items.length; i++) {
+        final path_items = itemsPointer + '[$i]';
+        final element_items = _boundaryObject(
+          list_items[i],
+          path_items,
+          violations,
+        );
+        if (element_items != null) {
+          Province.fromWire(
+            element_items,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_items.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_items),
+            ),
+          );
+        }
+      }
+      _items = decoded_items;
+    }
+    final Object? raw_totalItems = rawMap['totalItems'];
+    final int? _totalItems = _boundaryAs<int>(
+      raw_totalItems,
+      totalItemsPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ProvinceList>(
+        targetType: 'ProvinceList',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ProvinceList>(
+      ProvinceList.fromTrusted(items: _items!, totalItems: _totalItems!),
+    );
   }
 
-  ProvinceListPatch withTotalItems(int? value) {
-    patchMap[ProvinceList$.totalItems] = value;
-    return this;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding ProvinceList',
+      );
+    }
+    final map = <String, Object?>{};
+    map['items'] = this.items
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['totalItems'] = this.totalItems;
+    return map;
+  }
+
+  static ZorphyBoundaryResult<ProvinceList> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return ProvinceList.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [ProvinceList].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<ProvinceList, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      itemsPointer => ZorphyLens<ProvinceList, Object?>(
+        path: itemsPointer,
+        get: (root) => root.items,
+        set: (root, value) => root.copyWith(items: value as List<Province>),
+      ),
+      totalItemsPointer => ZorphyLens<ProvinceList, Object?>(
+        path: totalItemsPointer,
+        get: (root) => root.totalItems,
+        set: (root, value) => root.copyWith(totalItems: value as int),
+      ),
+      _ => null,
+    };
   }
 }
 
-/// Field descriptors for [ProvinceList] query construction
-abstract final class ProvinceListFields {
-  static const items = Field<ProvinceList, List<Province>>('items', _$items);
+abstract interface class ProvinceListCopyWith {
+  ProvinceList call({List<Province>? items, int? totalItems});
+}
 
-  static const totalItems = Field<ProvinceList, int>(
-    'totalItems',
-    _$totalItems,
+final class _ProvinceListCopyWith implements ProvinceListCopyWith {
+  const _ProvinceListCopyWith(this._value);
+
+  final ProvinceList _value;
+
+  @override
+  ProvinceList call({Object? items, Object? totalItems}) {
+    _value;
+    return ProvinceList.fromTrusted(
+      items: items == null ? _value.items : items as List<Province>,
+      totalItems: totalItems == null ? _value.totalItems : totalItems as int,
+    );
+  }
+}
+
+class ProvinceListMockData {
+  ProvinceListMockData._();
+
+  static ProvinceList single({int seed = 0, int depth = 0}) {
+    return ProvinceList.fromTrusted(items: [], totalItems: seed % 97 + 372);
+  }
+
+  static ProvinceList? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<ProvinceList> list({int count = 10}) {
+    return List<ProvinceList>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [ProvinceList] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `ProvinceList.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ProvinceListLenses {
+  const ProvinceListLenses();
+
+  ZorphyLens<ProvinceList, List<Province>> get items =>
+      const ZorphyLens<ProvinceList, List<Province>>(
+        path: ProvinceList.itemsPointer,
+        get: _getItems,
+        set: _setItems,
+      );
+
+  static List<Province> _getItems(ProvinceList root) => root.items;
+
+  static ProvinceList _setItems(ProvinceList root, List<Province> value) =>
+      root.copyWith(items: value);
+
+  ZorphyLens<ProvinceList, int> get totalItems =>
+      const ZorphyLens<ProvinceList, int>(
+        path: ProvinceList.totalItemsPointer,
+        get: _getTotalItems,
+        set: _setTotalItems,
+      );
+
+  static int _getTotalItems(ProvinceList root) => root.totalItems;
+
+  static ProvinceList _setTotalItems(ProvinceList root, int value) =>
+      root.copyWith(totalItems: value);
+}
+
+/// Typed field descriptors over [ProvinceList] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `ProvinceListFields.all`.
+abstract final class ProvinceListFields {
+  static const ZorphyField<ProvinceList, List<Province>> items =
+      ZorphyField<ProvinceList, List<Province>>(
+        name: 'items',
+        jsonKey: 'items',
+        pointer: ProvinceList.itemsPointer,
+        get: _getItems,
+        set: _setItems,
+      );
+
+  static const ZorphyField<ProvinceList, int> totalItems =
+      ZorphyField<ProvinceList, int>(
+        name: 'totalItems',
+        jsonKey: 'totalItems',
+        pointer: ProvinceList.totalItemsPointer,
+        get: _getTotalItems,
+        set: _setTotalItems,
+      );
+
+  static final List<ZorphyField<ProvinceList, Object?>> all = List.unmodifiable(
+    [items.asObject, totalItems.asObject],
   );
 
-  static List<Province> _$items(ProvinceList e) {
-    return e.items;
-  }
+  static List<Province> _getItems(ProvinceList root) => root.items;
 
-  static int _$totalItems(ProvinceList e) {
-    return e.totalItems;
-  }
-}
+  static ProvinceList _setItems(ProvinceList root, List<Province> value) =>
+      root.copyWith(items: value);
 
-extension ProvinceListCompareE on ProvinceList {
-  Map<String, dynamic> compareToProvinceList(ProvinceList other) {
-    final Map<String, dynamic> diff = {};
+  static int _getTotalItems(ProvinceList root) => root.totalItems;
 
-    if (items != other.items) {
-      diff['items'] = () => other.items;
-    }
-
-    if (totalItems != other.totalItems) {
-      diff['totalItems'] = () => other.totalItems;
-    }
-    return diff;
-  }
+  static ProvinceList _setTotalItems(ProvinceList root, int value) =>
+      root.copyWith(totalItems: value);
 }

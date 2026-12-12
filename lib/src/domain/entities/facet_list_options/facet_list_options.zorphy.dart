@@ -1,25 +1,25 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'facet_list_options.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class FacetListOptions {
-  FacetListOptions({
-    FacetFilterParameter? this.filter,
-    LogicalOperator? this.filterOperator,
-    int? this.skip,
-    FacetSortParameter? this.sort,
-    int? this.take,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class FacetListOptions implements ZorphyValueBase {
+  const FacetListOptions.fromTrusted({
+    this.filter,
+    this.filterOperator,
+    this.skip,
+    this.sort,
+    this.take,
   });
-
-  factory FacetListOptions.fromJson(Map<String, dynamic> json) =>
-      _$FacetListOptionsFromJson(json);
 
   final FacetFilterParameter? filter;
 
@@ -31,377 +31,548 @@ class FacetListOptions {
 
   final int? take;
 
-  FacetListOptions copyWith({
-    FacetFilterParameter? filter,
-    LogicalOperator? filterOperator,
-    int? skip,
-    FacetSortParameter? sort,
-    int? take,
-  }) {
-    return FacetListOptions(
-      filter: filter ?? this.filter,
-      filterOperator: filterOperator ?? this.filterOperator,
-      skip: skip ?? this.skip,
-      sort: sort ?? this.sort,
-      take: take ?? this.take,
-    );
-  }
+  static const FacetListOptionsLenses lenses = FacetListOptionsLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  FacetListOptions copyWithField<T>(Field<FacetListOptions, T> field, T value) {
-    switch (field.name) {
-      case 'filter':
-        return copyWith(filter: value as FacetFilterParameter?);
-      case 'filterOperator':
-        return copyWith(filterOperator: value as LogicalOperator?);
-      case 'skip':
-        return copyWith(skip: value as int?);
-      case 'sort':
-        return copyWith(sort: value as FacetSortParameter?);
-      case 'take':
-        return copyWith(take: value as int?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'FacetListOptions has no settable field with this name',
-        );
-    }
-  }
+  static const String filterPointer = '/filter';
 
-  FacetListOptions copyWithFacetListOptions({
-    FacetFilterParameter? filter,
-    LogicalOperator? filterOperator,
-    int? skip,
-    FacetSortParameter? sort,
-    int? take,
-  }) {
-    return copyWith(
-      filter: filter,
-      filterOperator: filterOperator,
-      skip: skip,
-      sort: sort,
-      take: take,
-    );
-  }
+  static const String filterOperatorPointer = '/filterOperator';
 
-  FacetListOptions patchWithFacetListOptions([
-    FacetListOptionsPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? FacetListOptionsPatch();
-    final _patchMap = _patcher.patchMap;
-    return FacetListOptions(
-      filter: _patchMap.containsKey(FacetListOptions$.filter)
-          ? ((_patchMap[FacetListOptions$.filter] is Function)
-                    ? _patchMap[FacetListOptions$.filter](this.filter)
-                    : (_patchMap[FacetListOptions$.filter] is Patch)
-                    ? _patchMap[FacetListOptions$.filter].applyTo(this.filter)
-                    : _patchMap[FacetListOptions$.filter])
-                as FacetFilterParameter?
-          : this.filter,
-      filterOperator: _patchMap.containsKey(FacetListOptions$.filterOperator)
-          ? ((_patchMap[FacetListOptions$.filterOperator] is Function)
-                    ? _patchMap[FacetListOptions$.filterOperator](
-                        this.filterOperator,
-                      )
-                    : (_patchMap[FacetListOptions$.filterOperator] is Patch)
-                    ? _patchMap[FacetListOptions$.filterOperator].applyTo(
-                        this.filterOperator,
-                      )
-                    : _patchMap[FacetListOptions$.filterOperator])
-                as LogicalOperator?
-          : this.filterOperator,
-      skip: _patchMap.containsKey(FacetListOptions$.skip)
-          ? ((_patchMap[FacetListOptions$.skip] is Function)
-                    ? _patchMap[FacetListOptions$.skip](this.skip)
-                    : (_patchMap[FacetListOptions$.skip] is Patch)
-                    ? _patchMap[FacetListOptions$.skip].applyTo(this.skip)
-                    : _patchMap[FacetListOptions$.skip])
-                as int?
-          : this.skip,
-      sort: _patchMap.containsKey(FacetListOptions$.sort)
-          ? ((_patchMap[FacetListOptions$.sort] is Function)
-                    ? _patchMap[FacetListOptions$.sort](this.sort)
-                    : (_patchMap[FacetListOptions$.sort] is Patch)
-                    ? _patchMap[FacetListOptions$.sort].applyTo(this.sort)
-                    : _patchMap[FacetListOptions$.sort])
-                as FacetSortParameter?
-          : this.sort,
-      take: _patchMap.containsKey(FacetListOptions$.take)
-          ? ((_patchMap[FacetListOptions$.take] is Function)
-                    ? _patchMap[FacetListOptions$.take](this.take)
-                    : (_patchMap[FacetListOptions$.take] is Patch)
-                    ? _patchMap[FacetListOptions$.take].applyTo(this.take)
-                    : _patchMap[FacetListOptions$.take])
-                as int?
-          : this.take,
-    );
-  }
+  static const String skipPointer = '/skip';
+
+  static const String sortPointer = '/sort';
+
+  static const String takePointer = '/take';
+
+  FacetListOptionsCopyWith get copyWith => _FacetListOptionsCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is FacetListOptions &&
-        filter == other.filter &&
-        filterOperator == other.filterOperator &&
-        skip == other.skip &&
-        sort == other.sort &&
-        take == other.take;
+        this.filter == other.filter &&
+        this.filterOperator == other.filterOperator &&
+        this.skip == other.skip &&
+        this.sort == other.sort &&
+        this.take == other.take;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.filter,
-      this.filterOperator,
-      this.skip,
-      this.sort,
-      this.take,
+  int get hashCode =>
+      Object.hashAll([filter, filterOperator, skip, sort, take]);
+
+  @override
+  String toString() =>
+      'FacetListOptions(filter: ${filter}, filterOperator: ${filterOperator}, skip: ${skip}, sort: ${sort}, take: ${take})';
+
+  static ZorphyBoundaryResult<FacetListOptions> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<FacetListOptions>(
+        targetType: 'FacetListOptions',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'filter',
+          'filterOperator',
+          'skip',
+          'sort',
+          'take',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_filter = rawMap['filter'];
+    FacetFilterParameter? _filter;
+    if (raw_filter != null) {
+      final map_filter = _boundaryObject(raw_filter, filterPointer, violations);
+      if (map_filter != null) {
+        FacetFilterParameter.fromWire(
+          map_filter,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _filter = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, filterPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_filterOperator = rawMap['filterOperator'];
+    LogicalOperator? _filterOperator;
+    if (raw_filterOperator != null) {
+      _filterOperator = ZorphyPatchWire.enumByName<LogicalOperator>(
+        LogicalOperator.values,
+        raw_filterOperator,
+        filterOperatorPointer,
+        violations,
+      );
+    }
+    final Object? raw_skip = rawMap['skip'];
+    int? _skip;
+    if (raw_skip != null) {
+      _skip = _boundaryAs<int>(raw_skip, skipPointer, violations);
+    }
+    final Object? raw_sort = rawMap['sort'];
+    FacetSortParameter? _sort;
+    if (raw_sort != null) {
+      final map_sort = _boundaryObject(raw_sort, sortPointer, violations);
+      if (map_sort != null) {
+        FacetSortParameter.fromWire(
+          map_sort,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _sort = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, sortPointer)),
+        );
+      }
+    }
+    final Object? raw_take = rawMap['take'];
+    int? _take;
+    if (raw_take != null) {
+      _take = _boundaryAs<int>(raw_take, takePointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<FacetListOptions>(
+        targetType: 'FacetListOptions',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<FacetListOptions>(
+      FacetListOptions.fromTrusted(
+        filter: _filter,
+        filterOperator: _filterOperator,
+        skip: _skip,
+        sort: _sort,
+        take: _take,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'FacetListOptions(' +
-        'filter: ${filter}' +
-        ', ' +
-        'filterOperator: ${filterOperator}' +
-        ', ' +
-        'skip: ${skip}' +
-        ', ' +
-        'sort: ${sort}' +
-        ', ' +
-        'take: ${take})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$FacetListOptionsToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding FacetListOptions',
+      );
     }
-    return json;
-  }
-}
-
-extension FacetListOptionsPropertyHelpers on FacetListOptions {
-  bool get hasFilter {
-    return this.filter != null;
-  }
-
-  bool get noFilter {
-    return this.filter == null;
-  }
-
-  FacetFilterParameter get filterRequired {
-    return this.filter ?? (throw StateError('filter is required but was null'));
-  }
-
-  bool get hasFilterOperator {
-    return this.filterOperator != null;
-  }
-
-  bool get noFilterOperator {
-    return this.filterOperator == null;
-  }
-
-  LogicalOperator get filterOperatorRequired {
-    return this.filterOperator ??
-        (throw StateError('filterOperator is required but was null'));
+    final map = <String, Object?>{};
+    final _filter = this.filter;
+    if (_filter != null) {
+      map['filter'] = _filter.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _filterOperator = this.filterOperator;
+    if (_filterOperator != null) {
+      map['filterOperator'] = _filterOperator.name;
+    }
+    final _skip = this.skip;
+    if (_skip != null) {
+      map['skip'] = _skip;
+    }
+    final _sort = this.sort;
+    if (_sort != null) {
+      map['sort'] = _sort.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _take = this.take;
+    if (_take != null) {
+      map['take'] = _take;
+    }
+    return map;
   }
 
-  bool get isFilterOperatorAnd {
-    return this.filterOperator == LogicalOperator.and;
+  static ZorphyBoundaryResult<FacetListOptions> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return FacetListOptions.fromWire(json);
   }
 
-  bool get isFilterOperatorOr {
-    return this.filterOperator == LogicalOperator.or;
-  }
-
-  bool get hasSkip {
-    return this.skip != null;
-  }
-
-  bool get noSkip {
-    return this.skip == null;
-  }
-
-  int get skipRequired {
-    return this.skip ?? (throw StateError('skip is required but was null'));
-  }
-
-  bool get hasSort {
-    return this.sort != null;
-  }
-
-  bool get noSort {
-    return this.sort == null;
-  }
-
-  FacetSortParameter get sortRequired {
-    return this.sort ?? (throw StateError('sort is required but was null'));
-  }
-
-  bool get hasTake {
-    return this.take != null;
-  }
-
-  bool get noTake {
-    return this.take == null;
-  }
-
-  int get takeRequired {
-    return this.take ?? (throw StateError('take is required but was null'));
-  }
-}
-
-extension FacetListOptionsSerialization on FacetListOptions {
   Map<String, dynamic> toJson() {
-    return _$FacetListOptionsToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [FacetListOptions].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<FacetListOptions, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      filterPointer => ZorphyLens<FacetListOptions, Object?>(
+        path: filterPointer,
+        get: (root) => root.filter,
+        set: (root, value) =>
+            root.copyWith(filter: value as FacetFilterParameter?),
+      ),
+      filterOperatorPointer => ZorphyLens<FacetListOptions, Object?>(
+        path: filterOperatorPointer,
+        get: (root) => root.filterOperator,
+        set: (root, value) =>
+            root.copyWith(filterOperator: value as LogicalOperator?),
+      ),
+      skipPointer => ZorphyLens<FacetListOptions, Object?>(
+        path: skipPointer,
+        get: (root) => root.skip,
+        set: (root, value) => root.copyWith(skip: value as int?),
+      ),
+      sortPointer => ZorphyLens<FacetListOptions, Object?>(
+        path: sortPointer,
+        get: (root) => root.sort,
+        set: (root, value) => root.copyWith(sort: value as FacetSortParameter?),
+      ),
+      takePointer => ZorphyLens<FacetListOptions, Object?>(
+        path: takePointer,
+        get: (root) => root.take,
+        set: (root, value) => root.copyWith(take: value as int?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum FacetListOptions$ { filter, filterOperator, skip, sort, take }
+abstract interface class FacetListOptionsCopyWith {
+  FacetListOptions call({
+    FacetFilterParameter? filter,
+    LogicalOperator? filterOperator,
+    int? skip,
+    FacetSortParameter? sort,
+    int? take,
+  });
+}
 
-class FacetListOptionsPatch
-    extends PatchBase<FacetListOptions, FacetListOptions$> {
-  FacetListOptions applyTo(FacetListOptions entity) {
-    return entity.patchWithFacetListOptions(this);
-  }
+final class _FacetListOptionsCopyWith implements FacetListOptionsCopyWith {
+  const _FacetListOptionsCopyWith(this._value);
 
-  FacetListOptionsPatch withFilter(FacetFilterParameter? value) {
-    patchMap[FacetListOptions$.filter] = value;
-    return this;
-  }
+  final FacetListOptions _value;
 
-  FacetListOptionsPatch withFilterPatch(FacetFilterParameterPatch patch) {
-    patchMap[FacetListOptions$.filter] = patch;
-    return this;
-  }
-
-  FacetListOptionsPatch withFilterPatchFunc(
-    FacetFilterParameterPatch Function(FacetFilterParameterPatch) patch,
-  ) {
-    patchMap[FacetListOptions$.filter] = (dynamic current) {
-      var currentPatch = FacetFilterParameterPatch();
-      return patch(currentPatch).applyTo(current as FacetFilterParameter);
-    };
-    return this;
-  }
-
-  FacetListOptionsPatch withFilterOperator(LogicalOperator? value) {
-    patchMap[FacetListOptions$.filterOperator] = value;
-    return this;
-  }
-
-  FacetListOptionsPatch withSkip(int? value) {
-    patchMap[FacetListOptions$.skip] = value;
-    return this;
-  }
-
-  FacetListOptionsPatch withSort(FacetSortParameter? value) {
-    patchMap[FacetListOptions$.sort] = value;
-    return this;
-  }
-
-  FacetListOptionsPatch withSortPatch(FacetSortParameterPatch patch) {
-    patchMap[FacetListOptions$.sort] = patch;
-    return this;
-  }
-
-  FacetListOptionsPatch withSortPatchFunc(
-    FacetSortParameterPatch Function(FacetSortParameterPatch) patch,
-  ) {
-    patchMap[FacetListOptions$.sort] = (dynamic current) {
-      var currentPatch = FacetSortParameterPatch();
-      return patch(currentPatch).applyTo(current as FacetSortParameter);
-    };
-    return this;
-  }
-
-  FacetListOptionsPatch withTake(int? value) {
-    patchMap[FacetListOptions$.take] = value;
-    return this;
+  @override
+  FacetListOptions call({
+    Object? filter = _sentinel,
+    Object? filterOperator = _sentinel,
+    Object? skip = _sentinel,
+    Object? sort = _sentinel,
+    Object? take = _sentinel,
+  }) {
+    _value;
+    return FacetListOptions.fromTrusted(
+      filter: _zorphyCopyWithIdentical(filter, _sentinel)
+          ? _value.filter
+          : filter as FacetFilterParameter?,
+      filterOperator: _zorphyCopyWithIdentical(filterOperator, _sentinel)
+          ? _value.filterOperator
+          : filterOperator as LogicalOperator?,
+      skip: _zorphyCopyWithIdentical(skip, _sentinel)
+          ? _value.skip
+          : skip as int?,
+      sort: _zorphyCopyWithIdentical(sort, _sentinel)
+          ? _value.sort
+          : sort as FacetSortParameter?,
+      take: _zorphyCopyWithIdentical(take, _sentinel)
+          ? _value.take
+          : take as int?,
+    );
   }
 }
 
-/// Field descriptors for [FacetListOptions] query construction
+class FacetListOptionsMockData {
+  FacetListOptionsMockData._();
+
+  static FacetListOptions single({int seed = 0, int depth = 0}) {
+    return FacetListOptions.fromTrusted(
+      filterOperator:
+          LogicalOperator.values[seed % LogicalOperator.values.length],
+      skip: seed % 97 + 159,
+      take: seed % 97 + 391,
+    );
+  }
+
+  static FacetListOptions? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<FacetListOptions> list({int count = 10}) {
+    return List<FacetListOptions>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [FacetListOptions] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `FacetListOptions.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class FacetListOptionsLenses {
+  const FacetListOptionsLenses();
+
+  ZorphyLens<FacetListOptions, FacetFilterParameter?> get filter =>
+      const ZorphyLens<FacetListOptions, FacetFilterParameter?>(
+        path: FacetListOptions.filterPointer,
+        get: _getFilter,
+        set: _setFilter,
+      );
+
+  static FacetFilterParameter? _getFilter(FacetListOptions root) => root.filter;
+
+  static FacetListOptions _setFilter(
+    FacetListOptions root,
+    FacetFilterParameter? value,
+  ) => root.copyWith(filter: value);
+
+  ZorphyLens<FacetListOptions, LogicalOperator?> get filterOperator =>
+      const ZorphyLens<FacetListOptions, LogicalOperator?>(
+        path: FacetListOptions.filterOperatorPointer,
+        get: _getFilterOperator,
+        set: _setFilterOperator,
+      );
+
+  static LogicalOperator? _getFilterOperator(FacetListOptions root) =>
+      root.filterOperator;
+
+  static FacetListOptions _setFilterOperator(
+    FacetListOptions root,
+    LogicalOperator? value,
+  ) => root.copyWith(filterOperator: value);
+
+  ZorphyLens<FacetListOptions, int?> get skip =>
+      const ZorphyLens<FacetListOptions, int?>(
+        path: FacetListOptions.skipPointer,
+        get: _getSkip,
+        set: _setSkip,
+      );
+
+  static int? _getSkip(FacetListOptions root) => root.skip;
+
+  static FacetListOptions _setSkip(FacetListOptions root, int? value) =>
+      root.copyWith(skip: value);
+
+  ZorphyLens<FacetListOptions, FacetSortParameter?> get sort =>
+      const ZorphyLens<FacetListOptions, FacetSortParameter?>(
+        path: FacetListOptions.sortPointer,
+        get: _getSort,
+        set: _setSort,
+      );
+
+  static FacetSortParameter? _getSort(FacetListOptions root) => root.sort;
+
+  static FacetListOptions _setSort(
+    FacetListOptions root,
+    FacetSortParameter? value,
+  ) => root.copyWith(sort: value);
+
+  ZorphyLens<FacetListOptions, int?> get take =>
+      const ZorphyLens<FacetListOptions, int?>(
+        path: FacetListOptions.takePointer,
+        get: _getTake,
+        set: _setTake,
+      );
+
+  static int? _getTake(FacetListOptions root) => root.take;
+
+  static FacetListOptions _setTake(FacetListOptions root, int? value) =>
+      root.copyWith(take: value);
+}
+
+/// Typed field descriptors over [FacetListOptions] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `FacetListOptionsFields.all`.
 abstract final class FacetListOptionsFields {
-  static const filter = Field<FacetListOptions, FacetFilterParameter?>(
-    'filter',
-    _$filter,
-  );
+  static const ZorphyField<FacetListOptions, FacetFilterParameter?> filter =
+      ZorphyField<FacetListOptions, FacetFilterParameter?>(
+        name: 'filter',
+        jsonKey: 'filter',
+        pointer: FacetListOptions.filterPointer,
+        get: _getFilter,
+        set: _setFilter,
+      );
 
-  static const filterOperator = Field<FacetListOptions, LogicalOperator?>(
-    'filterOperator',
-    _$filterOperator,
-  );
+  static const ZorphyField<FacetListOptions, LogicalOperator?> filterOperator =
+      ZorphyField<FacetListOptions, LogicalOperator?>(
+        name: 'filterOperator',
+        jsonKey: 'filterOperator',
+        pointer: FacetListOptions.filterOperatorPointer,
+        get: _getFilterOperator,
+        set: _setFilterOperator,
+      );
 
-  static const skip = Field<FacetListOptions, int?>('skip', _$skip);
+  static const ZorphyField<FacetListOptions, int?> skip =
+      ZorphyField<FacetListOptions, int?>(
+        name: 'skip',
+        jsonKey: 'skip',
+        pointer: FacetListOptions.skipPointer,
+        get: _getSkip,
+        set: _setSkip,
+      );
 
-  static const sort = Field<FacetListOptions, FacetSortParameter?>(
-    'sort',
-    _$sort,
-  );
+  static const ZorphyField<FacetListOptions, FacetSortParameter?> sort =
+      ZorphyField<FacetListOptions, FacetSortParameter?>(
+        name: 'sort',
+        jsonKey: 'sort',
+        pointer: FacetListOptions.sortPointer,
+        get: _getSort,
+        set: _setSort,
+      );
 
-  static const take = Field<FacetListOptions, int?>('take', _$take);
+  static const ZorphyField<FacetListOptions, int?> take =
+      ZorphyField<FacetListOptions, int?>(
+        name: 'take',
+        jsonKey: 'take',
+        pointer: FacetListOptions.takePointer,
+        get: _getTake,
+        set: _setTake,
+      );
 
-  static FacetFilterParameter? _$filter(FacetListOptions e) {
-    return e.filter;
-  }
+  static final List<ZorphyField<FacetListOptions, Object?>> all =
+      List.unmodifiable([
+        filter.asObject,
+        filterOperator.asObject,
+        skip.asObject,
+        sort.asObject,
+        take.asObject,
+      ]);
 
-  static LogicalOperator? _$filterOperator(FacetListOptions e) {
-    return e.filterOperator;
-  }
+  static FacetFilterParameter? _getFilter(FacetListOptions root) => root.filter;
 
-  static int? _$skip(FacetListOptions e) {
-    return e.skip;
-  }
+  static FacetListOptions _setFilter(
+    FacetListOptions root,
+    FacetFilterParameter? value,
+  ) => root.copyWith(filter: value);
 
-  static FacetSortParameter? _$sort(FacetListOptions e) {
-    return e.sort;
-  }
+  static LogicalOperator? _getFilterOperator(FacetListOptions root) =>
+      root.filterOperator;
 
-  static int? _$take(FacetListOptions e) {
-    return e.take;
-  }
-}
+  static FacetListOptions _setFilterOperator(
+    FacetListOptions root,
+    LogicalOperator? value,
+  ) => root.copyWith(filterOperator: value);
 
-extension FacetListOptionsCompareE on FacetListOptions {
-  Map<String, dynamic> compareToFacetListOptions(FacetListOptions other) {
-    final Map<String, dynamic> diff = {};
+  static int? _getSkip(FacetListOptions root) => root.skip;
 
-    if (filter != other.filter) {
-      diff['filter'] = () => other.filter;
-    }
+  static FacetListOptions _setSkip(FacetListOptions root, int? value) =>
+      root.copyWith(skip: value);
 
-    if (filterOperator != other.filterOperator) {
-      diff['filterOperator'] = () => other.filterOperator;
-    }
+  static FacetSortParameter? _getSort(FacetListOptions root) => root.sort;
 
-    if (skip != other.skip) {
-      diff['skip'] = () => other.skip;
-    }
+  static FacetListOptions _setSort(
+    FacetListOptions root,
+    FacetSortParameter? value,
+  ) => root.copyWith(sort: value);
 
-    if (sort != other.sort) {
-      diff['sort'] = () => other.sort;
-    }
+  static int? _getTake(FacetListOptions root) => root.take;
 
-    if (take != other.take) {
-      diff['take'] = () => other.take;
-    }
-    return diff;
-  }
+  static FacetListOptions _setTake(FacetListOptions root, int? value) =>
+      root.copyWith(take: value);
 }

@@ -1,9 +1,7 @@
-import 'package:json_annotation/json_annotation.dart';
-
 import '../current_user_channel/current_user_channel.dart';
 import '../enums/error_code.dart';
-
-part 'reset_password_result.g.dart';
+import '../enum_wire.dart';
+part 'reset_password_result.json.dart';
 
 sealed class ResetPasswordResult {
   const ResetPasswordResult._();
@@ -12,16 +10,22 @@ sealed class ResetPasswordResult {
     final runtimeType = json['runtimeType'] as String?;
     switch (runtimeType) {
       case 'currentUser':
+        // TODO(trust-boundary): handle BoundaryErr
         return CurrentUser.fromJson(json);
       case 'nativeAuthStrategyError':
+        // TODO(trust-boundary): handle BoundaryErr
         return NativeAuthStrategyError.fromJson(json);
       case 'notVerifiedError':
+        // TODO(trust-boundary): handle BoundaryErr
         return NotVerifiedError.fromJson(json);
       case 'passwordResetTokenExpiredError':
+        // TODO(trust-boundary): handle BoundaryErr
         return PasswordResetTokenExpiredError.fromJson(json);
       case 'passwordResetTokenInvalidError':
+        // TODO(trust-boundary): handle BoundaryErr
         return PasswordResetTokenInvalidError.fromJson(json);
       case 'passwordValidationError':
+        // TODO(trust-boundary): handle BoundaryErr
         return PasswordValidationError.fromJson(json);
       default:
         throw ArgumentError(
@@ -33,7 +37,6 @@ sealed class ResetPasswordResult {
   Map<String, dynamic> toJson();
 }
 
-@JsonSerializable(explicitToJson: true)
 class CurrentUser extends ResetPasswordResult {
   List<CurrentUserChannel>? channels;
   String? id;
@@ -47,7 +50,6 @@ class CurrentUser extends ResetPasswordResult {
   Map<String, dynamic> toJson() => _$CurrentUserToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class NativeAuthStrategyError extends ResetPasswordResult {
   ErrorCode? errorCode;
   String? message;
@@ -60,7 +62,6 @@ class NativeAuthStrategyError extends ResetPasswordResult {
   Map<String, dynamic> toJson() => _$NativeAuthStrategyErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class NotVerifiedError extends ResetPasswordResult {
   ErrorCode? errorCode;
   String? message;
@@ -73,7 +74,6 @@ class NotVerifiedError extends ResetPasswordResult {
   Map<String, dynamic> toJson() => _$NotVerifiedErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class PasswordResetTokenExpiredError extends ResetPasswordResult {
   ErrorCode? errorCode;
   String? message;
@@ -86,7 +86,6 @@ class PasswordResetTokenExpiredError extends ResetPasswordResult {
   Map<String, dynamic> toJson() => _$PasswordResetTokenExpiredErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class PasswordResetTokenInvalidError extends ResetPasswordResult {
   ErrorCode? errorCode;
   String? message;
@@ -99,7 +98,6 @@ class PasswordResetTokenInvalidError extends ResetPasswordResult {
   Map<String, dynamic> toJson() => _$PasswordResetTokenInvalidErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class PasswordValidationError extends ResetPasswordResult {
   ErrorCode? errorCode;
   String? message;

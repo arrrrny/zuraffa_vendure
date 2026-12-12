@@ -1,26 +1,27 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'history_entry_filter_parameter.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class HistoryEntryFilterParameter {
-  HistoryEntryFilterParameter({
-    List<HistoryEntryFilterParameter>? this.and,
-    List<HistoryEntryFilterParameter>? this.or,
-    DateOperators? this.createdAt,
-    IdOperators? this.id,
-    StringOperators? this.type,
-    DateOperators? this.updatedAt,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory HistoryEntryFilterParameter.fromJson(Map<String, dynamic> json) =>
-      _$HistoryEntryFilterParameterFromJson(json);
+final class HistoryEntryFilterParameter implements ZorphyValueBase {
+  HistoryEntryFilterParameter.fromTrusted({
+    List<HistoryEntryFilterParameter>? and,
+    List<HistoryEntryFilterParameter>? or,
+    this.createdAt,
+    this.id,
+    this.type,
+    this.updatedAt,
+  }) : and = and == null ? null : List<HistoryEntryFilterParameter>.of(and),
+       or = or == null ? null : List<HistoryEntryFilterParameter>.of(or);
 
   final List<HistoryEntryFilterParameter>? and;
 
@@ -34,522 +35,742 @@ class HistoryEntryFilterParameter {
 
   final DateOperators? updatedAt;
 
-  HistoryEntryFilterParameter copyWith({
-    List<HistoryEntryFilterParameter>? and,
-    List<HistoryEntryFilterParameter>? or,
-    DateOperators? createdAt,
-    IdOperators? id,
-    StringOperators? type,
-    DateOperators? updatedAt,
-  }) {
-    return HistoryEntryFilterParameter(
-      and: and ?? this.and,
-      or: or ?? this.or,
-      createdAt: createdAt ?? this.createdAt,
-      id: id ?? this.id,
-      type: type ?? this.type,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
+  static const HistoryEntryFilterParameterLenses lenses =
+      HistoryEntryFilterParameterLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  HistoryEntryFilterParameter copyWithField<T>(
-    Field<HistoryEntryFilterParameter, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'and':
-        return copyWith(and: value as List<HistoryEntryFilterParameter>?);
-      case 'or':
-        return copyWith(or: value as List<HistoryEntryFilterParameter>?);
-      case 'createdAt':
-        return copyWith(createdAt: value as DateOperators?);
-      case 'id':
-        return copyWith(id: value as IdOperators?);
-      case 'type':
-        return copyWith(type: value as StringOperators?);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as DateOperators?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'HistoryEntryFilterParameter has no settable field with this name',
-        );
-    }
-  }
+  static const String andPointer = '/and';
 
-  HistoryEntryFilterParameter copyWithHistoryEntryFilterParameter({
-    List<HistoryEntryFilterParameter>? and,
-    List<HistoryEntryFilterParameter>? or,
-    DateOperators? createdAt,
-    IdOperators? id,
-    StringOperators? type,
-    DateOperators? updatedAt,
-  }) {
-    return copyWith(
-      and: and,
-      or: or,
-      createdAt: createdAt,
-      id: id,
-      type: type,
-      updatedAt: updatedAt,
-    );
-  }
+  static const String orPointer = '/or';
 
-  HistoryEntryFilterParameter patchWithHistoryEntryFilterParameter([
-    HistoryEntryFilterParameterPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? HistoryEntryFilterParameterPatch();
-    final _patchMap = _patcher.patchMap;
-    return HistoryEntryFilterParameter(
-      and: _patchMap.containsKey(HistoryEntryFilterParameter$.and)
-          ? ((_patchMap[HistoryEntryFilterParameter$.and] is Function)
-                    ? _patchMap[HistoryEntryFilterParameter$.and](this.and)
-                    : (_patchMap[HistoryEntryFilterParameter$.and] is Patch)
-                    ? _patchMap[HistoryEntryFilterParameter$.and].applyTo(
-                        this.and,
-                      )
-                    : _patchMap[HistoryEntryFilterParameter$.and])
-                as List<HistoryEntryFilterParameter>?
-          : this.and,
-      or: _patchMap.containsKey(HistoryEntryFilterParameter$.or)
-          ? ((_patchMap[HistoryEntryFilterParameter$.or] is Function)
-                    ? _patchMap[HistoryEntryFilterParameter$.or](this.or)
-                    : (_patchMap[HistoryEntryFilterParameter$.or] is Patch)
-                    ? _patchMap[HistoryEntryFilterParameter$.or].applyTo(
-                        this.or,
-                      )
-                    : _patchMap[HistoryEntryFilterParameter$.or])
-                as List<HistoryEntryFilterParameter>?
-          : this.or,
-      createdAt: _patchMap.containsKey(HistoryEntryFilterParameter$.createdAt)
-          ? ((_patchMap[HistoryEntryFilterParameter$.createdAt] is Function)
-                    ? _patchMap[HistoryEntryFilterParameter$.createdAt](
-                        this.createdAt,
-                      )
-                    : (_patchMap[HistoryEntryFilterParameter$.createdAt]
-                          is Patch)
-                    ? _patchMap[HistoryEntryFilterParameter$.createdAt].applyTo(
-                        this.createdAt,
-                      )
-                    : _patchMap[HistoryEntryFilterParameter$.createdAt])
-                as DateOperators?
-          : this.createdAt,
-      id: _patchMap.containsKey(HistoryEntryFilterParameter$.id)
-          ? ((_patchMap[HistoryEntryFilterParameter$.id] is Function)
-                    ? _patchMap[HistoryEntryFilterParameter$.id](this.id)
-                    : (_patchMap[HistoryEntryFilterParameter$.id] is Patch)
-                    ? _patchMap[HistoryEntryFilterParameter$.id].applyTo(
-                        this.id,
-                      )
-                    : _patchMap[HistoryEntryFilterParameter$.id])
-                as IdOperators?
-          : this.id,
-      type: _patchMap.containsKey(HistoryEntryFilterParameter$.type)
-          ? ((_patchMap[HistoryEntryFilterParameter$.type] is Function)
-                    ? _patchMap[HistoryEntryFilterParameter$.type](this.type)
-                    : (_patchMap[HistoryEntryFilterParameter$.type] is Patch)
-                    ? _patchMap[HistoryEntryFilterParameter$.type].applyTo(
-                        this.type,
-                      )
-                    : _patchMap[HistoryEntryFilterParameter$.type])
-                as StringOperators?
-          : this.type,
-      updatedAt: _patchMap.containsKey(HistoryEntryFilterParameter$.updatedAt)
-          ? ((_patchMap[HistoryEntryFilterParameter$.updatedAt] is Function)
-                    ? _patchMap[HistoryEntryFilterParameter$.updatedAt](
-                        this.updatedAt,
-                      )
-                    : (_patchMap[HistoryEntryFilterParameter$.updatedAt]
-                          is Patch)
-                    ? _patchMap[HistoryEntryFilterParameter$.updatedAt].applyTo(
-                        this.updatedAt,
-                      )
-                    : _patchMap[HistoryEntryFilterParameter$.updatedAt])
-                as DateOperators?
-          : this.updatedAt,
-    );
-  }
+  static const String createdAtPointer = '/createdAt';
+
+  static const String idPointer = '/id';
+
+  static const String typePointer = '/type';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  HistoryEntryFilterParameterCopyWith get copyWith =>
+      _HistoryEntryFilterParameterCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is HistoryEntryFilterParameter &&
-        and == other.and &&
-        or == other.or &&
-        createdAt == other.createdAt &&
-        id == other.id &&
-        type == other.type &&
-        updatedAt == other.updatedAt;
+        ZorphyCollections.equals(this.and, other.and) &&
+        ZorphyCollections.equals(this.or, other.or) &&
+        this.createdAt == other.createdAt &&
+        this.id == other.id &&
+        this.type == other.type &&
+        this.updatedAt == other.updatedAt;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.and,
-      this.or,
-      this.createdAt,
-      this.id,
-      this.type,
-      this.updatedAt,
+  int get hashCode => Object.hashAll([
+    ZorphyCollections.hash(and),
+    ZorphyCollections.hash(or),
+    createdAt,
+    id,
+    type,
+    updatedAt,
+  ]);
+
+  @override
+  String toString() =>
+      'HistoryEntryFilterParameter(and: ${and}, or: ${or}, createdAt: ${createdAt}, id: ${id}, type: ${type}, updatedAt: ${updatedAt})';
+
+  static ZorphyBoundaryResult<HistoryEntryFilterParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<HistoryEntryFilterParameter>(
+        targetType: 'HistoryEntryFilterParameter',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'and',
+          'or',
+          'createdAt',
+          'id',
+          'type',
+          'updatedAt',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_and = rawMap['and'];
+    List<HistoryEntryFilterParameter>? _and;
+    if (raw_and != null) {
+      final list_and = _boundaryList(raw_and, andPointer, violations);
+      if (list_and != null) {
+        final decoded_and = <HistoryEntryFilterParameter>[];
+        for (var i = 0; i < list_and.length; i++) {
+          final path_and = andPointer + '[$i]';
+          final element_and = _boundaryObject(
+            list_and[i],
+            path_and,
+            violations,
+          );
+          if (element_and != null) {
+            HistoryEntryFilterParameter.fromWire(
+              element_and,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_and.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_and),
+              ),
+            );
+          }
+        }
+        _and = decoded_and;
+      }
+    }
+    final Object? raw_or = rawMap['or'];
+    List<HistoryEntryFilterParameter>? _or;
+    if (raw_or != null) {
+      final list_or = _boundaryList(raw_or, orPointer, violations);
+      if (list_or != null) {
+        final decoded_or = <HistoryEntryFilterParameter>[];
+        for (var i = 0; i < list_or.length; i++) {
+          final path_or = orPointer + '[$i]';
+          final element_or = _boundaryObject(list_or[i], path_or, violations);
+          if (element_or != null) {
+            HistoryEntryFilterParameter.fromWire(
+              element_or,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_or.add(value),
+              (error) =>
+                  violations.addAll(_boundaryPrefix(error.violations, path_or)),
+            );
+          }
+        }
+        _or = decoded_or;
+      }
+    }
+    final Object? raw_createdAt = rawMap['createdAt'];
+    DateOperators? _createdAt;
+    if (raw_createdAt != null) {
+      final map_createdAt = _boundaryObject(
+        raw_createdAt,
+        createdAtPointer,
+        violations,
+      );
+      if (map_createdAt != null) {
+        DateOperators.fromWire(
+          map_createdAt,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _createdAt = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, createdAtPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_id = rawMap['id'];
+    IdOperators? _id;
+    if (raw_id != null) {
+      final map_id = _boundaryObject(raw_id, idPointer, violations);
+      if (map_id != null) {
+        IdOperators.fromWire(
+          map_id,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _id = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, idPointer)),
+        );
+      }
+    }
+    final Object? raw_type = rawMap['type'];
+    StringOperators? _type;
+    if (raw_type != null) {
+      final map_type = _boundaryObject(raw_type, typePointer, violations);
+      if (map_type != null) {
+        StringOperators.fromWire(
+          map_type,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _type = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, typePointer)),
+        );
+      }
+    }
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    DateOperators? _updatedAt;
+    if (raw_updatedAt != null) {
+      final map_updatedAt = _boundaryObject(
+        raw_updatedAt,
+        updatedAtPointer,
+        violations,
+      );
+      if (map_updatedAt != null) {
+        DateOperators.fromWire(
+          map_updatedAt,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _updatedAt = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, updatedAtPointer),
+          ),
+        );
+      }
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<HistoryEntryFilterParameter>(
+        targetType: 'HistoryEntryFilterParameter',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<HistoryEntryFilterParameter>(
+      HistoryEntryFilterParameter.fromTrusted(
+        and: _and,
+        or: _or,
+        createdAt: _createdAt,
+        id: _id,
+        type: _type,
+        updatedAt: _updatedAt,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'HistoryEntryFilterParameter(' +
-        'and: ${and}' +
-        ', ' +
-        'or: ${or}' +
-        ', ' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'type: ${type}' +
-        ', ' +
-        'updatedAt: ${updatedAt})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$HistoryEntryFilterParameterToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding HistoryEntryFilterParameter',
+      );
     }
-    return json;
-  }
-}
-
-extension HistoryEntryFilterParameterPropertyHelpers
-    on HistoryEntryFilterParameter {
-  List<HistoryEntryFilterParameter> get andRequired {
-    return this.and ?? (throw StateError('and is required but was null'));
-  }
-
-  bool get hasAnd {
-    return this.and?.isNotEmpty ?? false;
-  }
-
-  bool get noAnd {
-    return this.and?.isEmpty ?? true;
-  }
-
-  List<HistoryEntryFilterParameter> get orRequired {
-    return this.or ?? (throw StateError('or is required but was null'));
-  }
-
-  bool get hasOr {
-    return this.or?.isNotEmpty ?? false;
-  }
-
-  bool get noOr {
-    return this.or?.isEmpty ?? true;
-  }
-
-  bool get hasCreatedAt {
-    return this.createdAt != null;
-  }
-
-  bool get noCreatedAt {
-    return this.createdAt == null;
-  }
-
-  DateOperators get createdAtRequired {
-    return this.createdAt ??
-        (throw StateError('createdAt is required but was null'));
+    final map = <String, Object?>{};
+    final _and = this.and;
+    if (_and != null) {
+      map['and'] = _and
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    final _or = this.or;
+    if (_or != null) {
+      map['or'] = _or
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    final _createdAt = this.createdAt;
+    if (_createdAt != null) {
+      map['createdAt'] = _createdAt.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _id = this.id;
+    if (_id != null) {
+      map['id'] = _id.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _type = this.type;
+    if (_type != null) {
+      map['type'] = _type.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _updatedAt = this.updatedAt;
+    if (_updatedAt != null) {
+      map['updatedAt'] = _updatedAt.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    return map;
   }
 
-  bool get hasId {
-    return this.id != null;
+  static ZorphyBoundaryResult<HistoryEntryFilterParameter> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return HistoryEntryFilterParameter.fromWire(json);
   }
 
-  bool get noId {
-    return this.id == null;
-  }
-
-  IdOperators get idRequired {
-    return this.id ?? (throw StateError('id is required but was null'));
-  }
-
-  bool get hasType {
-    return this.type != null;
-  }
-
-  bool get noType {
-    return this.type == null;
-  }
-
-  StringOperators get typeRequired {
-    return this.type ?? (throw StateError('type is required but was null'));
-  }
-
-  bool get hasUpdatedAt {
-    return this.updatedAt != null;
-  }
-
-  bool get noUpdatedAt {
-    return this.updatedAt == null;
-  }
-
-  DateOperators get updatedAtRequired {
-    return this.updatedAt ??
-        (throw StateError('updatedAt is required but was null'));
-  }
-}
-
-extension HistoryEntryFilterParameterSerialization
-    on HistoryEntryFilterParameter {
   Map<String, dynamic> toJson() {
-    return _$HistoryEntryFilterParameterToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [HistoryEntryFilterParameter].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<HistoryEntryFilterParameter, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      andPointer => ZorphyLens<HistoryEntryFilterParameter, Object?>(
+        path: andPointer,
+        get: (root) => root.and,
+        set: (root, value) =>
+            root.copyWith(and: value as List<HistoryEntryFilterParameter>?),
+      ),
+      orPointer => ZorphyLens<HistoryEntryFilterParameter, Object?>(
+        path: orPointer,
+        get: (root) => root.or,
+        set: (root, value) =>
+            root.copyWith(or: value as List<HistoryEntryFilterParameter>?),
+      ),
+      createdAtPointer => ZorphyLens<HistoryEntryFilterParameter, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as DateOperators?),
+      ),
+      idPointer => ZorphyLens<HistoryEntryFilterParameter, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as IdOperators?),
+      ),
+      typePointer => ZorphyLens<HistoryEntryFilterParameter, Object?>(
+        path: typePointer,
+        get: (root) => root.type,
+        set: (root, value) => root.copyWith(type: value as StringOperators?),
+      ),
+      updatedAtPointer => ZorphyLens<HistoryEntryFilterParameter, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as DateOperators?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum HistoryEntryFilterParameter$ { and, or, createdAt, id, type, updatedAt }
+abstract interface class HistoryEntryFilterParameterCopyWith {
+  HistoryEntryFilterParameter call({
+    List<HistoryEntryFilterParameter>? and,
+    List<HistoryEntryFilterParameter>? or,
+    DateOperators? createdAt,
+    IdOperators? id,
+    StringOperators? type,
+    DateOperators? updatedAt,
+  });
+}
 
-class HistoryEntryFilterParameterPatch
-    extends
-        PatchBase<HistoryEntryFilterParameter, HistoryEntryFilterParameter$> {
-  HistoryEntryFilterParameter applyTo(HistoryEntryFilterParameter entity) {
-    return entity.patchWithHistoryEntryFilterParameter(this);
-  }
+final class _HistoryEntryFilterParameterCopyWith
+    implements HistoryEntryFilterParameterCopyWith {
+  const _HistoryEntryFilterParameterCopyWith(this._value);
 
-  HistoryEntryFilterParameterPatch withAnd(
-    List<HistoryEntryFilterParameter>? value,
-  ) {
-    patchMap[HistoryEntryFilterParameter$.and] = value;
-    return this;
-  }
+  final HistoryEntryFilterParameter _value;
 
-  HistoryEntryFilterParameterPatch updateAndAt(
-    int index,
-    HistoryEntryFilterParameterPatch Function(HistoryEntryFilterParameterPatch)
-    patch,
-  ) {
-    patchMap[HistoryEntryFilterParameter$.and] = (List<dynamic> list) {
-      var updatedList = List<HistoryEntryFilterParameter>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(HistoryEntryFilterParameterPatch())
-            .applyTo(updatedList[index] as HistoryEntryFilterParameter);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  HistoryEntryFilterParameterPatch withOr(
-    List<HistoryEntryFilterParameter>? value,
-  ) {
-    patchMap[HistoryEntryFilterParameter$.or] = value;
-    return this;
-  }
-
-  HistoryEntryFilterParameterPatch updateOrAt(
-    int index,
-    HistoryEntryFilterParameterPatch Function(HistoryEntryFilterParameterPatch)
-    patch,
-  ) {
-    patchMap[HistoryEntryFilterParameter$.or] = (List<dynamic> list) {
-      var updatedList = List<HistoryEntryFilterParameter>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(HistoryEntryFilterParameterPatch())
-            .applyTo(updatedList[index] as HistoryEntryFilterParameter);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  HistoryEntryFilterParameterPatch withCreatedAt(DateOperators? value) {
-    patchMap[HistoryEntryFilterParameter$.createdAt] = value;
-    return this;
-  }
-
-  HistoryEntryFilterParameterPatch withCreatedAtPatch(
-    DateOperatorsPatch patch,
-  ) {
-    patchMap[HistoryEntryFilterParameter$.createdAt] = patch;
-    return this;
-  }
-
-  HistoryEntryFilterParameterPatch withCreatedAtPatchFunc(
-    DateOperatorsPatch Function(DateOperatorsPatch) patch,
-  ) {
-    patchMap[HistoryEntryFilterParameter$.createdAt] = (dynamic current) {
-      var currentPatch = DateOperatorsPatch();
-      return patch(currentPatch).applyTo(current as DateOperators);
-    };
-    return this;
-  }
-
-  HistoryEntryFilterParameterPatch withId(IdOperators? value) {
-    patchMap[HistoryEntryFilterParameter$.id] = value;
-    return this;
-  }
-
-  HistoryEntryFilterParameterPatch withIdPatch(IdOperatorsPatch patch) {
-    patchMap[HistoryEntryFilterParameter$.id] = patch;
-    return this;
-  }
-
-  HistoryEntryFilterParameterPatch withIdPatchFunc(
-    IdOperatorsPatch Function(IdOperatorsPatch) patch,
-  ) {
-    patchMap[HistoryEntryFilterParameter$.id] = (dynamic current) {
-      var currentPatch = IdOperatorsPatch();
-      return patch(currentPatch).applyTo(current as IdOperators);
-    };
-    return this;
-  }
-
-  HistoryEntryFilterParameterPatch withType(StringOperators? value) {
-    patchMap[HistoryEntryFilterParameter$.type] = value;
-    return this;
-  }
-
-  HistoryEntryFilterParameterPatch withTypePatch(StringOperatorsPatch patch) {
-    patchMap[HistoryEntryFilterParameter$.type] = patch;
-    return this;
-  }
-
-  HistoryEntryFilterParameterPatch withTypePatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[HistoryEntryFilterParameter$.type] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
-
-  HistoryEntryFilterParameterPatch withUpdatedAt(DateOperators? value) {
-    patchMap[HistoryEntryFilterParameter$.updatedAt] = value;
-    return this;
-  }
-
-  HistoryEntryFilterParameterPatch withUpdatedAtPatch(
-    DateOperatorsPatch patch,
-  ) {
-    patchMap[HistoryEntryFilterParameter$.updatedAt] = patch;
-    return this;
-  }
-
-  HistoryEntryFilterParameterPatch withUpdatedAtPatchFunc(
-    DateOperatorsPatch Function(DateOperatorsPatch) patch,
-  ) {
-    patchMap[HistoryEntryFilterParameter$.updatedAt] = (dynamic current) {
-      var currentPatch = DateOperatorsPatch();
-      return patch(currentPatch).applyTo(current as DateOperators);
-    };
-    return this;
+  @override
+  HistoryEntryFilterParameter call({
+    Object? and = _sentinel,
+    Object? or = _sentinel,
+    Object? createdAt = _sentinel,
+    Object? id = _sentinel,
+    Object? type = _sentinel,
+    Object? updatedAt = _sentinel,
+  }) {
+    _value;
+    return HistoryEntryFilterParameter.fromTrusted(
+      and: _zorphyCopyWithIdentical(and, _sentinel)
+          ? _value.and
+          : and as List<HistoryEntryFilterParameter>?,
+      or: _zorphyCopyWithIdentical(or, _sentinel)
+          ? _value.or
+          : or as List<HistoryEntryFilterParameter>?,
+      createdAt: _zorphyCopyWithIdentical(createdAt, _sentinel)
+          ? _value.createdAt
+          : createdAt as DateOperators?,
+      id: _zorphyCopyWithIdentical(id, _sentinel)
+          ? _value.id
+          : id as IdOperators?,
+      type: _zorphyCopyWithIdentical(type, _sentinel)
+          ? _value.type
+          : type as StringOperators?,
+      updatedAt: _zorphyCopyWithIdentical(updatedAt, _sentinel)
+          ? _value.updatedAt
+          : updatedAt as DateOperators?,
+    );
   }
 }
 
-/// Field descriptors for [HistoryEntryFilterParameter] query construction
+class HistoryEntryFilterParameterMockData {
+  HistoryEntryFilterParameterMockData._();
+
+  static HistoryEntryFilterParameter single({int seed = 0, int depth = 0}) {
+    return HistoryEntryFilterParameter.fromTrusted(and: [], or: []);
+  }
+
+  static HistoryEntryFilterParameter? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<HistoryEntryFilterParameter> list({int count = 10}) {
+    return List<HistoryEntryFilterParameter>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [HistoryEntryFilterParameter] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `HistoryEntryFilterParameter.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class HistoryEntryFilterParameterLenses {
+  const HistoryEntryFilterParameterLenses();
+
+  ZorphyLens<HistoryEntryFilterParameter, List<HistoryEntryFilterParameter>?>
+  get and =>
+      const ZorphyLens<
+        HistoryEntryFilterParameter,
+        List<HistoryEntryFilterParameter>?
+      >(
+        path: HistoryEntryFilterParameter.andPointer,
+        get: _getAnd,
+        set: _setAnd,
+      );
+
+  static List<HistoryEntryFilterParameter>? _getAnd(
+    HistoryEntryFilterParameter root,
+  ) => root.and;
+
+  static HistoryEntryFilterParameter _setAnd(
+    HistoryEntryFilterParameter root,
+    List<HistoryEntryFilterParameter>? value,
+  ) => root.copyWith(and: value);
+
+  ZorphyLens<HistoryEntryFilterParameter, List<HistoryEntryFilterParameter>?>
+  get or =>
+      const ZorphyLens<
+        HistoryEntryFilterParameter,
+        List<HistoryEntryFilterParameter>?
+      >(path: HistoryEntryFilterParameter.orPointer, get: _getOr, set: _setOr);
+
+  static List<HistoryEntryFilterParameter>? _getOr(
+    HistoryEntryFilterParameter root,
+  ) => root.or;
+
+  static HistoryEntryFilterParameter _setOr(
+    HistoryEntryFilterParameter root,
+    List<HistoryEntryFilterParameter>? value,
+  ) => root.copyWith(or: value);
+
+  ZorphyLens<HistoryEntryFilterParameter, DateOperators?> get createdAt =>
+      const ZorphyLens<HistoryEntryFilterParameter, DateOperators?>(
+        path: HistoryEntryFilterParameter.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static DateOperators? _getCreatedAt(HistoryEntryFilterParameter root) =>
+      root.createdAt;
+
+  static HistoryEntryFilterParameter _setCreatedAt(
+    HistoryEntryFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(createdAt: value);
+
+  ZorphyLens<HistoryEntryFilterParameter, IdOperators?> get id =>
+      const ZorphyLens<HistoryEntryFilterParameter, IdOperators?>(
+        path: HistoryEntryFilterParameter.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static IdOperators? _getId(HistoryEntryFilterParameter root) => root.id;
+
+  static HistoryEntryFilterParameter _setId(
+    HistoryEntryFilterParameter root,
+    IdOperators? value,
+  ) => root.copyWith(id: value);
+
+  ZorphyLens<HistoryEntryFilterParameter, StringOperators?> get type =>
+      const ZorphyLens<HistoryEntryFilterParameter, StringOperators?>(
+        path: HistoryEntryFilterParameter.typePointer,
+        get: _getType,
+        set: _setType,
+      );
+
+  static StringOperators? _getType(HistoryEntryFilterParameter root) =>
+      root.type;
+
+  static HistoryEntryFilterParameter _setType(
+    HistoryEntryFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(type: value);
+
+  ZorphyLens<HistoryEntryFilterParameter, DateOperators?> get updatedAt =>
+      const ZorphyLens<HistoryEntryFilterParameter, DateOperators?>(
+        path: HistoryEntryFilterParameter.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static DateOperators? _getUpdatedAt(HistoryEntryFilterParameter root) =>
+      root.updatedAt;
+
+  static HistoryEntryFilterParameter _setUpdatedAt(
+    HistoryEntryFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(updatedAt: value);
+}
+
+/// Typed field descriptors over [HistoryEntryFilterParameter] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `HistoryEntryFilterParameterFields.all`.
 abstract final class HistoryEntryFilterParameterFields {
-  static const and =
-      Field<HistoryEntryFilterParameter, List<HistoryEntryFilterParameter>?>(
-        'and',
-        _$and,
+  static const ZorphyField<
+    HistoryEntryFilterParameter,
+    List<HistoryEntryFilterParameter>?
+  >
+  and =
+      ZorphyField<
+        HistoryEntryFilterParameter,
+        List<HistoryEntryFilterParameter>?
+      >(
+        name: 'and',
+        jsonKey: 'and',
+        pointer: HistoryEntryFilterParameter.andPointer,
+        get: _getAnd,
+        set: _setAnd,
       );
 
-  static const or =
-      Field<HistoryEntryFilterParameter, List<HistoryEntryFilterParameter>?>(
-        'or',
-        _$or,
+  static const ZorphyField<
+    HistoryEntryFilterParameter,
+    List<HistoryEntryFilterParameter>?
+  >
+  or =
+      ZorphyField<
+        HistoryEntryFilterParameter,
+        List<HistoryEntryFilterParameter>?
+      >(
+        name: 'or',
+        jsonKey: 'or',
+        pointer: HistoryEntryFilterParameter.orPointer,
+        get: _getOr,
+        set: _setOr,
       );
 
-  static const createdAt = Field<HistoryEntryFilterParameter, DateOperators?>(
-    'createdAt',
-    _$createdAt,
+  static const ZorphyField<HistoryEntryFilterParameter, DateOperators?>
+  createdAt = ZorphyField<HistoryEntryFilterParameter, DateOperators?>(
+    name: 'createdAt',
+    jsonKey: 'createdAt',
+    pointer: HistoryEntryFilterParameter.createdAtPointer,
+    get: _getCreatedAt,
+    set: _setCreatedAt,
   );
 
-  static const id = Field<HistoryEntryFilterParameter, IdOperators?>(
-    'id',
-    _$id,
+  static const ZorphyField<HistoryEntryFilterParameter, IdOperators?> id =
+      ZorphyField<HistoryEntryFilterParameter, IdOperators?>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: HistoryEntryFilterParameter.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static const ZorphyField<HistoryEntryFilterParameter, StringOperators?> type =
+      ZorphyField<HistoryEntryFilterParameter, StringOperators?>(
+        name: 'type',
+        jsonKey: 'type',
+        pointer: HistoryEntryFilterParameter.typePointer,
+        get: _getType,
+        set: _setType,
+      );
+
+  static const ZorphyField<HistoryEntryFilterParameter, DateOperators?>
+  updatedAt = ZorphyField<HistoryEntryFilterParameter, DateOperators?>(
+    name: 'updatedAt',
+    jsonKey: 'updatedAt',
+    pointer: HistoryEntryFilterParameter.updatedAtPointer,
+    get: _getUpdatedAt,
+    set: _setUpdatedAt,
   );
 
-  static const type = Field<HistoryEntryFilterParameter, StringOperators?>(
-    'type',
-    _$type,
-  );
+  static final List<ZorphyField<HistoryEntryFilterParameter, Object?>> all =
+      List.unmodifiable([
+        and.asObject,
+        or.asObject,
+        createdAt.asObject,
+        id.asObject,
+        type.asObject,
+        updatedAt.asObject,
+      ]);
 
-  static const updatedAt = Field<HistoryEntryFilterParameter, DateOperators?>(
-    'updatedAt',
-    _$updatedAt,
-  );
+  static List<HistoryEntryFilterParameter>? _getAnd(
+    HistoryEntryFilterParameter root,
+  ) => root.and;
 
-  static List<HistoryEntryFilterParameter>? _$and(
-    HistoryEntryFilterParameter e,
-  ) {
-    return e.and;
-  }
+  static HistoryEntryFilterParameter _setAnd(
+    HistoryEntryFilterParameter root,
+    List<HistoryEntryFilterParameter>? value,
+  ) => root.copyWith(and: value);
 
-  static List<HistoryEntryFilterParameter>? _$or(
-    HistoryEntryFilterParameter e,
-  ) {
-    return e.or;
-  }
+  static List<HistoryEntryFilterParameter>? _getOr(
+    HistoryEntryFilterParameter root,
+  ) => root.or;
 
-  static DateOperators? _$createdAt(HistoryEntryFilterParameter e) {
-    return e.createdAt;
-  }
+  static HistoryEntryFilterParameter _setOr(
+    HistoryEntryFilterParameter root,
+    List<HistoryEntryFilterParameter>? value,
+  ) => root.copyWith(or: value);
 
-  static IdOperators? _$id(HistoryEntryFilterParameter e) {
-    return e.id;
-  }
+  static DateOperators? _getCreatedAt(HistoryEntryFilterParameter root) =>
+      root.createdAt;
 
-  static StringOperators? _$type(HistoryEntryFilterParameter e) {
-    return e.type;
-  }
+  static HistoryEntryFilterParameter _setCreatedAt(
+    HistoryEntryFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(createdAt: value);
 
-  static DateOperators? _$updatedAt(HistoryEntryFilterParameter e) {
-    return e.updatedAt;
-  }
-}
+  static IdOperators? _getId(HistoryEntryFilterParameter root) => root.id;
 
-extension HistoryEntryFilterParameterCompareE on HistoryEntryFilterParameter {
-  Map<String, dynamic> compareToHistoryEntryFilterParameter(
-    HistoryEntryFilterParameter other,
-  ) {
-    final Map<String, dynamic> diff = {};
+  static HistoryEntryFilterParameter _setId(
+    HistoryEntryFilterParameter root,
+    IdOperators? value,
+  ) => root.copyWith(id: value);
 
-    if (and != other.and) {
-      diff['and'] = () => other.and;
-    }
+  static StringOperators? _getType(HistoryEntryFilterParameter root) =>
+      root.type;
 
-    if (or != other.or) {
-      diff['or'] = () => other.or;
-    }
+  static HistoryEntryFilterParameter _setType(
+    HistoryEntryFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(type: value);
 
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
+  static DateOperators? _getUpdatedAt(HistoryEntryFilterParameter root) =>
+      root.updatedAt;
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
-
-    if (type != other.type) {
-      diff['type'] = () => other.type;
-    }
-
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
-    }
-    return diff;
-  }
+  static HistoryEntryFilterParameter _setUpdatedAt(
+    HistoryEntryFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(updatedAt: value);
 }

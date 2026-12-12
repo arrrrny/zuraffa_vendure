@@ -1,33 +1,33 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'order_sort_parameter.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class OrderSortParameter {
-  OrderSortParameter({
-    SortOrder? this.code,
-    SortOrder? this.createdAt,
-    SortOrder? this.id,
-    SortOrder? this.orderPlacedAt,
-    SortOrder? this.shipping,
-    SortOrder? this.shippingWithTax,
-    SortOrder? this.state,
-    SortOrder? this.subTotal,
-    SortOrder? this.subTotalWithTax,
-    SortOrder? this.total,
-    SortOrder? this.totalQuantity,
-    SortOrder? this.totalWithTax,
-    SortOrder? this.updatedAt,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class OrderSortParameter implements ZorphyValueBase {
+  const OrderSortParameter.fromTrusted({
+    this.code,
+    this.createdAt,
+    this.id,
+    this.orderPlacedAt,
+    this.shipping,
+    this.shippingWithTax,
+    this.state,
+    this.subTotal,
+    this.subTotalWithTax,
+    this.total,
+    this.totalQuantity,
+    this.totalWithTax,
+    this.updatedAt,
   });
-
-  factory OrderSortParameter.fromJson(Map<String, dynamic> json) =>
-      _$OrderSortParameterFromJson(json);
 
   final SortOrder? code;
 
@@ -55,872 +55,1009 @@ class OrderSortParameter {
 
   final SortOrder? updatedAt;
 
-  OrderSortParameter copyWith({
-    SortOrder? code,
-    SortOrder? createdAt,
-    SortOrder? id,
-    SortOrder? orderPlacedAt,
-    SortOrder? shipping,
-    SortOrder? shippingWithTax,
-    SortOrder? state,
-    SortOrder? subTotal,
-    SortOrder? subTotalWithTax,
-    SortOrder? total,
-    SortOrder? totalQuantity,
-    SortOrder? totalWithTax,
-    SortOrder? updatedAt,
-  }) {
-    return OrderSortParameter(
-      code: code ?? this.code,
-      createdAt: createdAt ?? this.createdAt,
-      id: id ?? this.id,
-      orderPlacedAt: orderPlacedAt ?? this.orderPlacedAt,
-      shipping: shipping ?? this.shipping,
-      shippingWithTax: shippingWithTax ?? this.shippingWithTax,
-      state: state ?? this.state,
-      subTotal: subTotal ?? this.subTotal,
-      subTotalWithTax: subTotalWithTax ?? this.subTotalWithTax,
-      total: total ?? this.total,
-      totalQuantity: totalQuantity ?? this.totalQuantity,
-      totalWithTax: totalWithTax ?? this.totalWithTax,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
+  static const OrderSortParameterLenses lenses = OrderSortParameterLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  OrderSortParameter copyWithField<T>(
-    Field<OrderSortParameter, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'code':
-        return copyWith(code: value as SortOrder?);
-      case 'createdAt':
-        return copyWith(createdAt: value as SortOrder?);
-      case 'id':
-        return copyWith(id: value as SortOrder?);
-      case 'orderPlacedAt':
-        return copyWith(orderPlacedAt: value as SortOrder?);
-      case 'shipping':
-        return copyWith(shipping: value as SortOrder?);
-      case 'shippingWithTax':
-        return copyWith(shippingWithTax: value as SortOrder?);
-      case 'state':
-        return copyWith(state: value as SortOrder?);
-      case 'subTotal':
-        return copyWith(subTotal: value as SortOrder?);
-      case 'subTotalWithTax':
-        return copyWith(subTotalWithTax: value as SortOrder?);
-      case 'total':
-        return copyWith(total: value as SortOrder?);
-      case 'totalQuantity':
-        return copyWith(totalQuantity: value as SortOrder?);
-      case 'totalWithTax':
-        return copyWith(totalWithTax: value as SortOrder?);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as SortOrder?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'OrderSortParameter has no settable field with this name',
-        );
-    }
-  }
+  static const String codePointer = '/code';
 
-  OrderSortParameter copyWithOrderSortParameter({
-    SortOrder? code,
-    SortOrder? createdAt,
-    SortOrder? id,
-    SortOrder? orderPlacedAt,
-    SortOrder? shipping,
-    SortOrder? shippingWithTax,
-    SortOrder? state,
-    SortOrder? subTotal,
-    SortOrder? subTotalWithTax,
-    SortOrder? total,
-    SortOrder? totalQuantity,
-    SortOrder? totalWithTax,
-    SortOrder? updatedAt,
-  }) {
-    return copyWith(
-      code: code,
-      createdAt: createdAt,
-      id: id,
-      orderPlacedAt: orderPlacedAt,
-      shipping: shipping,
-      shippingWithTax: shippingWithTax,
-      state: state,
-      subTotal: subTotal,
-      subTotalWithTax: subTotalWithTax,
-      total: total,
-      totalQuantity: totalQuantity,
-      totalWithTax: totalWithTax,
-      updatedAt: updatedAt,
-    );
-  }
+  static const String createdAtPointer = '/createdAt';
 
-  OrderSortParameter patchWithOrderSortParameter([
-    OrderSortParameterPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? OrderSortParameterPatch();
-    final _patchMap = _patcher.patchMap;
-    return OrderSortParameter(
-      code: _patchMap.containsKey(OrderSortParameter$.code)
-          ? ((_patchMap[OrderSortParameter$.code] is Function)
-                    ? _patchMap[OrderSortParameter$.code](this.code)
-                    : (_patchMap[OrderSortParameter$.code] is Patch)
-                    ? _patchMap[OrderSortParameter$.code].applyTo(this.code)
-                    : _patchMap[OrderSortParameter$.code])
-                as SortOrder?
-          : this.code,
-      createdAt: _patchMap.containsKey(OrderSortParameter$.createdAt)
-          ? ((_patchMap[OrderSortParameter$.createdAt] is Function)
-                    ? _patchMap[OrderSortParameter$.createdAt](this.createdAt)
-                    : (_patchMap[OrderSortParameter$.createdAt] is Patch)
-                    ? _patchMap[OrderSortParameter$.createdAt].applyTo(
-                        this.createdAt,
-                      )
-                    : _patchMap[OrderSortParameter$.createdAt])
-                as SortOrder?
-          : this.createdAt,
-      id: _patchMap.containsKey(OrderSortParameter$.id)
-          ? ((_patchMap[OrderSortParameter$.id] is Function)
-                    ? _patchMap[OrderSortParameter$.id](this.id)
-                    : (_patchMap[OrderSortParameter$.id] is Patch)
-                    ? _patchMap[OrderSortParameter$.id].applyTo(this.id)
-                    : _patchMap[OrderSortParameter$.id])
-                as SortOrder?
-          : this.id,
-      orderPlacedAt: _patchMap.containsKey(OrderSortParameter$.orderPlacedAt)
-          ? ((_patchMap[OrderSortParameter$.orderPlacedAt] is Function)
-                    ? _patchMap[OrderSortParameter$.orderPlacedAt](
-                        this.orderPlacedAt,
-                      )
-                    : (_patchMap[OrderSortParameter$.orderPlacedAt] is Patch)
-                    ? _patchMap[OrderSortParameter$.orderPlacedAt].applyTo(
-                        this.orderPlacedAt,
-                      )
-                    : _patchMap[OrderSortParameter$.orderPlacedAt])
-                as SortOrder?
-          : this.orderPlacedAt,
-      shipping: _patchMap.containsKey(OrderSortParameter$.shipping)
-          ? ((_patchMap[OrderSortParameter$.shipping] is Function)
-                    ? _patchMap[OrderSortParameter$.shipping](this.shipping)
-                    : (_patchMap[OrderSortParameter$.shipping] is Patch)
-                    ? _patchMap[OrderSortParameter$.shipping].applyTo(
-                        this.shipping,
-                      )
-                    : _patchMap[OrderSortParameter$.shipping])
-                as SortOrder?
-          : this.shipping,
-      shippingWithTax:
-          _patchMap.containsKey(OrderSortParameter$.shippingWithTax)
-          ? ((_patchMap[OrderSortParameter$.shippingWithTax] is Function)
-                    ? _patchMap[OrderSortParameter$.shippingWithTax](
-                        this.shippingWithTax,
-                      )
-                    : (_patchMap[OrderSortParameter$.shippingWithTax] is Patch)
-                    ? _patchMap[OrderSortParameter$.shippingWithTax].applyTo(
-                        this.shippingWithTax,
-                      )
-                    : _patchMap[OrderSortParameter$.shippingWithTax])
-                as SortOrder?
-          : this.shippingWithTax,
-      state: _patchMap.containsKey(OrderSortParameter$.state)
-          ? ((_patchMap[OrderSortParameter$.state] is Function)
-                    ? _patchMap[OrderSortParameter$.state](this.state)
-                    : (_patchMap[OrderSortParameter$.state] is Patch)
-                    ? _patchMap[OrderSortParameter$.state].applyTo(this.state)
-                    : _patchMap[OrderSortParameter$.state])
-                as SortOrder?
-          : this.state,
-      subTotal: _patchMap.containsKey(OrderSortParameter$.subTotal)
-          ? ((_patchMap[OrderSortParameter$.subTotal] is Function)
-                    ? _patchMap[OrderSortParameter$.subTotal](this.subTotal)
-                    : (_patchMap[OrderSortParameter$.subTotal] is Patch)
-                    ? _patchMap[OrderSortParameter$.subTotal].applyTo(
-                        this.subTotal,
-                      )
-                    : _patchMap[OrderSortParameter$.subTotal])
-                as SortOrder?
-          : this.subTotal,
-      subTotalWithTax:
-          _patchMap.containsKey(OrderSortParameter$.subTotalWithTax)
-          ? ((_patchMap[OrderSortParameter$.subTotalWithTax] is Function)
-                    ? _patchMap[OrderSortParameter$.subTotalWithTax](
-                        this.subTotalWithTax,
-                      )
-                    : (_patchMap[OrderSortParameter$.subTotalWithTax] is Patch)
-                    ? _patchMap[OrderSortParameter$.subTotalWithTax].applyTo(
-                        this.subTotalWithTax,
-                      )
-                    : _patchMap[OrderSortParameter$.subTotalWithTax])
-                as SortOrder?
-          : this.subTotalWithTax,
-      total: _patchMap.containsKey(OrderSortParameter$.total)
-          ? ((_patchMap[OrderSortParameter$.total] is Function)
-                    ? _patchMap[OrderSortParameter$.total](this.total)
-                    : (_patchMap[OrderSortParameter$.total] is Patch)
-                    ? _patchMap[OrderSortParameter$.total].applyTo(this.total)
-                    : _patchMap[OrderSortParameter$.total])
-                as SortOrder?
-          : this.total,
-      totalQuantity: _patchMap.containsKey(OrderSortParameter$.totalQuantity)
-          ? ((_patchMap[OrderSortParameter$.totalQuantity] is Function)
-                    ? _patchMap[OrderSortParameter$.totalQuantity](
-                        this.totalQuantity,
-                      )
-                    : (_patchMap[OrderSortParameter$.totalQuantity] is Patch)
-                    ? _patchMap[OrderSortParameter$.totalQuantity].applyTo(
-                        this.totalQuantity,
-                      )
-                    : _patchMap[OrderSortParameter$.totalQuantity])
-                as SortOrder?
-          : this.totalQuantity,
-      totalWithTax: _patchMap.containsKey(OrderSortParameter$.totalWithTax)
-          ? ((_patchMap[OrderSortParameter$.totalWithTax] is Function)
-                    ? _patchMap[OrderSortParameter$.totalWithTax](
-                        this.totalWithTax,
-                      )
-                    : (_patchMap[OrderSortParameter$.totalWithTax] is Patch)
-                    ? _patchMap[OrderSortParameter$.totalWithTax].applyTo(
-                        this.totalWithTax,
-                      )
-                    : _patchMap[OrderSortParameter$.totalWithTax])
-                as SortOrder?
-          : this.totalWithTax,
-      updatedAt: _patchMap.containsKey(OrderSortParameter$.updatedAt)
-          ? ((_patchMap[OrderSortParameter$.updatedAt] is Function)
-                    ? _patchMap[OrderSortParameter$.updatedAt](this.updatedAt)
-                    : (_patchMap[OrderSortParameter$.updatedAt] is Patch)
-                    ? _patchMap[OrderSortParameter$.updatedAt].applyTo(
-                        this.updatedAt,
-                      )
-                    : _patchMap[OrderSortParameter$.updatedAt])
-                as SortOrder?
-          : this.updatedAt,
-    );
-  }
+  static const String idPointer = '/id';
+
+  static const String orderPlacedAtPointer = '/orderPlacedAt';
+
+  static const String shippingPointer = '/shipping';
+
+  static const String shippingWithTaxPointer = '/shippingWithTax';
+
+  static const String statePointer = '/state';
+
+  static const String subTotalPointer = '/subTotal';
+
+  static const String subTotalWithTaxPointer = '/subTotalWithTax';
+
+  static const String totalPointer = '/total';
+
+  static const String totalQuantityPointer = '/totalQuantity';
+
+  static const String totalWithTaxPointer = '/totalWithTax';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  OrderSortParameterCopyWith get copyWith => _OrderSortParameterCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is OrderSortParameter &&
-        code == other.code &&
-        createdAt == other.createdAt &&
-        id == other.id &&
-        orderPlacedAt == other.orderPlacedAt &&
-        shipping == other.shipping &&
-        shippingWithTax == other.shippingWithTax &&
-        state == other.state &&
-        subTotal == other.subTotal &&
-        subTotalWithTax == other.subTotalWithTax &&
-        total == other.total &&
-        totalQuantity == other.totalQuantity &&
-        totalWithTax == other.totalWithTax &&
-        updatedAt == other.updatedAt;
+        this.code == other.code &&
+        this.createdAt == other.createdAt &&
+        this.id == other.id &&
+        this.orderPlacedAt == other.orderPlacedAt &&
+        this.shipping == other.shipping &&
+        this.shippingWithTax == other.shippingWithTax &&
+        this.state == other.state &&
+        this.subTotal == other.subTotal &&
+        this.subTotalWithTax == other.subTotalWithTax &&
+        this.total == other.total &&
+        this.totalQuantity == other.totalQuantity &&
+        this.totalWithTax == other.totalWithTax &&
+        this.updatedAt == other.updatedAt;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.code,
-      this.createdAt,
-      this.id,
-      this.orderPlacedAt,
-      this.shipping,
-      this.shippingWithTax,
-      this.state,
-      this.subTotal,
-      this.subTotalWithTax,
-      this.total,
-      this.totalQuantity,
-      this.totalWithTax,
-      this.updatedAt,
+  int get hashCode => Object.hashAll([
+    code,
+    createdAt,
+    id,
+    orderPlacedAt,
+    shipping,
+    shippingWithTax,
+    state,
+    subTotal,
+    subTotalWithTax,
+    total,
+    totalQuantity,
+    totalWithTax,
+    updatedAt,
+  ]);
+
+  @override
+  String toString() =>
+      'OrderSortParameter(code: ${code}, createdAt: ${createdAt}, id: ${id}, orderPlacedAt: ${orderPlacedAt}, shipping: ${shipping}, shippingWithTax: ${shippingWithTax}, state: ${state}, subTotal: ${subTotal}, subTotalWithTax: ${subTotalWithTax}, total: ${total}, totalQuantity: ${totalQuantity}, totalWithTax: ${totalWithTax}, updatedAt: ${updatedAt})';
+
+  static ZorphyBoundaryResult<OrderSortParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<OrderSortParameter>(
+        targetType: 'OrderSortParameter',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'code',
+          'createdAt',
+          'id',
+          'orderPlacedAt',
+          'shipping',
+          'shippingWithTax',
+          'state',
+          'subTotal',
+          'subTotalWithTax',
+          'total',
+          'totalQuantity',
+          'totalWithTax',
+          'updatedAt',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_code = rawMap['code'];
+    SortOrder? _code;
+    if (raw_code != null) {
+      _code = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_code,
+        codePointer,
+        violations,
+      );
+    }
+    final Object? raw_createdAt = rawMap['createdAt'];
+    SortOrder? _createdAt;
+    if (raw_createdAt != null) {
+      _createdAt = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_createdAt,
+        createdAtPointer,
+        violations,
+      );
+    }
+    final Object? raw_id = rawMap['id'];
+    SortOrder? _id;
+    if (raw_id != null) {
+      _id = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_id,
+        idPointer,
+        violations,
+      );
+    }
+    final Object? raw_orderPlacedAt = rawMap['orderPlacedAt'];
+    SortOrder? _orderPlacedAt;
+    if (raw_orderPlacedAt != null) {
+      _orderPlacedAt = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_orderPlacedAt,
+        orderPlacedAtPointer,
+        violations,
+      );
+    }
+    final Object? raw_shipping = rawMap['shipping'];
+    SortOrder? _shipping;
+    if (raw_shipping != null) {
+      _shipping = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_shipping,
+        shippingPointer,
+        violations,
+      );
+    }
+    final Object? raw_shippingWithTax = rawMap['shippingWithTax'];
+    SortOrder? _shippingWithTax;
+    if (raw_shippingWithTax != null) {
+      _shippingWithTax = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_shippingWithTax,
+        shippingWithTaxPointer,
+        violations,
+      );
+    }
+    final Object? raw_state = rawMap['state'];
+    SortOrder? _state;
+    if (raw_state != null) {
+      _state = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_state,
+        statePointer,
+        violations,
+      );
+    }
+    final Object? raw_subTotal = rawMap['subTotal'];
+    SortOrder? _subTotal;
+    if (raw_subTotal != null) {
+      _subTotal = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_subTotal,
+        subTotalPointer,
+        violations,
+      );
+    }
+    final Object? raw_subTotalWithTax = rawMap['subTotalWithTax'];
+    SortOrder? _subTotalWithTax;
+    if (raw_subTotalWithTax != null) {
+      _subTotalWithTax = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_subTotalWithTax,
+        subTotalWithTaxPointer,
+        violations,
+      );
+    }
+    final Object? raw_total = rawMap['total'];
+    SortOrder? _total;
+    if (raw_total != null) {
+      _total = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_total,
+        totalPointer,
+        violations,
+      );
+    }
+    final Object? raw_totalQuantity = rawMap['totalQuantity'];
+    SortOrder? _totalQuantity;
+    if (raw_totalQuantity != null) {
+      _totalQuantity = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_totalQuantity,
+        totalQuantityPointer,
+        violations,
+      );
+    }
+    final Object? raw_totalWithTax = rawMap['totalWithTax'];
+    SortOrder? _totalWithTax;
+    if (raw_totalWithTax != null) {
+      _totalWithTax = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_totalWithTax,
+        totalWithTaxPointer,
+        violations,
+      );
+    }
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    SortOrder? _updatedAt;
+    if (raw_updatedAt != null) {
+      _updatedAt = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_updatedAt,
+        updatedAtPointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<OrderSortParameter>(
+        targetType: 'OrderSortParameter',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<OrderSortParameter>(
+      OrderSortParameter.fromTrusted(
+        code: _code,
+        createdAt: _createdAt,
+        id: _id,
+        orderPlacedAt: _orderPlacedAt,
+        shipping: _shipping,
+        shippingWithTax: _shippingWithTax,
+        state: _state,
+        subTotal: _subTotal,
+        subTotalWithTax: _subTotalWithTax,
+        total: _total,
+        totalQuantity: _totalQuantity,
+        totalWithTax: _totalWithTax,
+        updatedAt: _updatedAt,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'OrderSortParameter(' +
-        'code: ${code}' +
-        ', ' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'orderPlacedAt: ${orderPlacedAt}' +
-        ', ' +
-        'shipping: ${shipping}' +
-        ', ' +
-        'shippingWithTax: ${shippingWithTax}' +
-        ', ' +
-        'state: ${state}' +
-        ', ' +
-        'subTotal: ${subTotal}' +
-        ', ' +
-        'subTotalWithTax: ${subTotalWithTax}' +
-        ', ' +
-        'total: ${total}' +
-        ', ' +
-        'totalQuantity: ${totalQuantity}' +
-        ', ' +
-        'totalWithTax: ${totalWithTax}' +
-        ', ' +
-        'updatedAt: ${updatedAt})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$OrderSortParameterToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding OrderSortParameter',
+      );
     }
-    return json;
+    final map = <String, Object?>{};
+    final _code = this.code;
+    if (_code != null) {
+      map['code'] = _code.name;
+    }
+    final _createdAt = this.createdAt;
+    if (_createdAt != null) {
+      map['createdAt'] = _createdAt.name;
+    }
+    final _id = this.id;
+    if (_id != null) {
+      map['id'] = _id.name;
+    }
+    final _orderPlacedAt = this.orderPlacedAt;
+    if (_orderPlacedAt != null) {
+      map['orderPlacedAt'] = _orderPlacedAt.name;
+    }
+    final _shipping = this.shipping;
+    if (_shipping != null) {
+      map['shipping'] = _shipping.name;
+    }
+    final _shippingWithTax = this.shippingWithTax;
+    if (_shippingWithTax != null) {
+      map['shippingWithTax'] = _shippingWithTax.name;
+    }
+    final _state = this.state;
+    if (_state != null) {
+      map['state'] = _state.name;
+    }
+    final _subTotal = this.subTotal;
+    if (_subTotal != null) {
+      map['subTotal'] = _subTotal.name;
+    }
+    final _subTotalWithTax = this.subTotalWithTax;
+    if (_subTotalWithTax != null) {
+      map['subTotalWithTax'] = _subTotalWithTax.name;
+    }
+    final _total = this.total;
+    if (_total != null) {
+      map['total'] = _total.name;
+    }
+    final _totalQuantity = this.totalQuantity;
+    if (_totalQuantity != null) {
+      map['totalQuantity'] = _totalQuantity.name;
+    }
+    final _totalWithTax = this.totalWithTax;
+    if (_totalWithTax != null) {
+      map['totalWithTax'] = _totalWithTax.name;
+    }
+    final _updatedAt = this.updatedAt;
+    if (_updatedAt != null) {
+      map['updatedAt'] = _updatedAt.name;
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<OrderSortParameter> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return OrderSortParameter.fromWire(json);
   }
-}
 
-extension OrderSortParameterPropertyHelpers on OrderSortParameter {
-  bool get hasCode {
-    return this.code != null;
-  }
-
-  bool get noCode {
-    return this.code == null;
-  }
-
-  SortOrder get codeRequired {
-    return this.code ?? (throw StateError('code is required but was null'));
-  }
-
-  bool get isCodeAsc {
-    return this.code == SortOrder.asc;
-  }
-
-  bool get isCodeDesc {
-    return this.code == SortOrder.desc;
-  }
-
-  bool get hasCreatedAt {
-    return this.createdAt != null;
-  }
-
-  bool get noCreatedAt {
-    return this.createdAt == null;
-  }
-
-  SortOrder get createdAtRequired {
-    return this.createdAt ??
-        (throw StateError('createdAt is required but was null'));
-  }
-
-  bool get isCreatedAtAsc {
-    return this.createdAt == SortOrder.asc;
-  }
-
-  bool get isCreatedAtDesc {
-    return this.createdAt == SortOrder.desc;
-  }
-
-  bool get hasId {
-    return this.id != null;
-  }
-
-  bool get noId {
-    return this.id == null;
-  }
-
-  SortOrder get idRequired {
-    return this.id ?? (throw StateError('id is required but was null'));
-  }
-
-  bool get isIdAsc {
-    return this.id == SortOrder.asc;
-  }
-
-  bool get isIdDesc {
-    return this.id == SortOrder.desc;
-  }
-
-  bool get hasOrderPlacedAt {
-    return this.orderPlacedAt != null;
-  }
-
-  bool get noOrderPlacedAt {
-    return this.orderPlacedAt == null;
-  }
-
-  SortOrder get orderPlacedAtRequired {
-    return this.orderPlacedAt ??
-        (throw StateError('orderPlacedAt is required but was null'));
-  }
-
-  bool get isOrderPlacedAtAsc {
-    return this.orderPlacedAt == SortOrder.asc;
-  }
-
-  bool get isOrderPlacedAtDesc {
-    return this.orderPlacedAt == SortOrder.desc;
-  }
-
-  bool get hasShipping {
-    return this.shipping != null;
-  }
-
-  bool get noShipping {
-    return this.shipping == null;
-  }
-
-  SortOrder get shippingRequired {
-    return this.shipping ??
-        (throw StateError('shipping is required but was null'));
-  }
-
-  bool get isShippingAsc {
-    return this.shipping == SortOrder.asc;
-  }
-
-  bool get isShippingDesc {
-    return this.shipping == SortOrder.desc;
-  }
-
-  bool get hasShippingWithTax {
-    return this.shippingWithTax != null;
-  }
-
-  bool get noShippingWithTax {
-    return this.shippingWithTax == null;
-  }
-
-  SortOrder get shippingWithTaxRequired {
-    return this.shippingWithTax ??
-        (throw StateError('shippingWithTax is required but was null'));
-  }
-
-  bool get isShippingWithTaxAsc {
-    return this.shippingWithTax == SortOrder.asc;
-  }
-
-  bool get isShippingWithTaxDesc {
-    return this.shippingWithTax == SortOrder.desc;
-  }
-
-  bool get hasState {
-    return this.state != null;
-  }
-
-  bool get noState {
-    return this.state == null;
-  }
-
-  SortOrder get stateRequired {
-    return this.state ?? (throw StateError('state is required but was null'));
-  }
-
-  bool get isStateAsc {
-    return this.state == SortOrder.asc;
-  }
-
-  bool get isStateDesc {
-    return this.state == SortOrder.desc;
-  }
-
-  bool get hasSubTotal {
-    return this.subTotal != null;
-  }
-
-  bool get noSubTotal {
-    return this.subTotal == null;
-  }
-
-  SortOrder get subTotalRequired {
-    return this.subTotal ??
-        (throw StateError('subTotal is required but was null'));
-  }
-
-  bool get isSubTotalAsc {
-    return this.subTotal == SortOrder.asc;
-  }
-
-  bool get isSubTotalDesc {
-    return this.subTotal == SortOrder.desc;
-  }
-
-  bool get hasSubTotalWithTax {
-    return this.subTotalWithTax != null;
-  }
-
-  bool get noSubTotalWithTax {
-    return this.subTotalWithTax == null;
-  }
-
-  SortOrder get subTotalWithTaxRequired {
-    return this.subTotalWithTax ??
-        (throw StateError('subTotalWithTax is required but was null'));
-  }
-
-  bool get isSubTotalWithTaxAsc {
-    return this.subTotalWithTax == SortOrder.asc;
-  }
-
-  bool get isSubTotalWithTaxDesc {
-    return this.subTotalWithTax == SortOrder.desc;
-  }
-
-  bool get hasTotal {
-    return this.total != null;
-  }
-
-  bool get noTotal {
-    return this.total == null;
-  }
-
-  SortOrder get totalRequired {
-    return this.total ?? (throw StateError('total is required but was null'));
-  }
-
-  bool get isTotalAsc {
-    return this.total == SortOrder.asc;
-  }
-
-  bool get isTotalDesc {
-    return this.total == SortOrder.desc;
-  }
-
-  bool get hasTotalQuantity {
-    return this.totalQuantity != null;
-  }
-
-  bool get noTotalQuantity {
-    return this.totalQuantity == null;
-  }
-
-  SortOrder get totalQuantityRequired {
-    return this.totalQuantity ??
-        (throw StateError('totalQuantity is required but was null'));
-  }
-
-  bool get isTotalQuantityAsc {
-    return this.totalQuantity == SortOrder.asc;
-  }
-
-  bool get isTotalQuantityDesc {
-    return this.totalQuantity == SortOrder.desc;
-  }
-
-  bool get hasTotalWithTax {
-    return this.totalWithTax != null;
-  }
-
-  bool get noTotalWithTax {
-    return this.totalWithTax == null;
-  }
-
-  SortOrder get totalWithTaxRequired {
-    return this.totalWithTax ??
-        (throw StateError('totalWithTax is required but was null'));
-  }
-
-  bool get isTotalWithTaxAsc {
-    return this.totalWithTax == SortOrder.asc;
-  }
-
-  bool get isTotalWithTaxDesc {
-    return this.totalWithTax == SortOrder.desc;
-  }
-
-  bool get hasUpdatedAt {
-    return this.updatedAt != null;
-  }
-
-  bool get noUpdatedAt {
-    return this.updatedAt == null;
-  }
-
-  SortOrder get updatedAtRequired {
-    return this.updatedAt ??
-        (throw StateError('updatedAt is required but was null'));
-  }
-
-  bool get isUpdatedAtAsc {
-    return this.updatedAt == SortOrder.asc;
-  }
-
-  bool get isUpdatedAtDesc {
-    return this.updatedAt == SortOrder.desc;
-  }
-}
-
-extension OrderSortParameterSerialization on OrderSortParameter {
   Map<String, dynamic> toJson() {
-    return _$OrderSortParameterToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [OrderSortParameter].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<OrderSortParameter, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      codePointer => ZorphyLens<OrderSortParameter, Object?>(
+        path: codePointer,
+        get: (root) => root.code,
+        set: (root, value) => root.copyWith(code: value as SortOrder?),
+      ),
+      createdAtPointer => ZorphyLens<OrderSortParameter, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as SortOrder?),
+      ),
+      idPointer => ZorphyLens<OrderSortParameter, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as SortOrder?),
+      ),
+      orderPlacedAtPointer => ZorphyLens<OrderSortParameter, Object?>(
+        path: orderPlacedAtPointer,
+        get: (root) => root.orderPlacedAt,
+        set: (root, value) => root.copyWith(orderPlacedAt: value as SortOrder?),
+      ),
+      shippingPointer => ZorphyLens<OrderSortParameter, Object?>(
+        path: shippingPointer,
+        get: (root) => root.shipping,
+        set: (root, value) => root.copyWith(shipping: value as SortOrder?),
+      ),
+      shippingWithTaxPointer => ZorphyLens<OrderSortParameter, Object?>(
+        path: shippingWithTaxPointer,
+        get: (root) => root.shippingWithTax,
+        set: (root, value) =>
+            root.copyWith(shippingWithTax: value as SortOrder?),
+      ),
+      statePointer => ZorphyLens<OrderSortParameter, Object?>(
+        path: statePointer,
+        get: (root) => root.state,
+        set: (root, value) => root.copyWith(state: value as SortOrder?),
+      ),
+      subTotalPointer => ZorphyLens<OrderSortParameter, Object?>(
+        path: subTotalPointer,
+        get: (root) => root.subTotal,
+        set: (root, value) => root.copyWith(subTotal: value as SortOrder?),
+      ),
+      subTotalWithTaxPointer => ZorphyLens<OrderSortParameter, Object?>(
+        path: subTotalWithTaxPointer,
+        get: (root) => root.subTotalWithTax,
+        set: (root, value) =>
+            root.copyWith(subTotalWithTax: value as SortOrder?),
+      ),
+      totalPointer => ZorphyLens<OrderSortParameter, Object?>(
+        path: totalPointer,
+        get: (root) => root.total,
+        set: (root, value) => root.copyWith(total: value as SortOrder?),
+      ),
+      totalQuantityPointer => ZorphyLens<OrderSortParameter, Object?>(
+        path: totalQuantityPointer,
+        get: (root) => root.totalQuantity,
+        set: (root, value) => root.copyWith(totalQuantity: value as SortOrder?),
+      ),
+      totalWithTaxPointer => ZorphyLens<OrderSortParameter, Object?>(
+        path: totalWithTaxPointer,
+        get: (root) => root.totalWithTax,
+        set: (root, value) => root.copyWith(totalWithTax: value as SortOrder?),
+      ),
+      updatedAtPointer => ZorphyLens<OrderSortParameter, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as SortOrder?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum OrderSortParameter$ {
-  code,
-  createdAt,
-  id,
-  orderPlacedAt,
-  shipping,
-  shippingWithTax,
-  state,
-  subTotal,
-  subTotalWithTax,
-  total,
-  totalQuantity,
-  totalWithTax,
-  updatedAt,
+abstract interface class OrderSortParameterCopyWith {
+  OrderSortParameter call({
+    SortOrder? code,
+    SortOrder? createdAt,
+    SortOrder? id,
+    SortOrder? orderPlacedAt,
+    SortOrder? shipping,
+    SortOrder? shippingWithTax,
+    SortOrder? state,
+    SortOrder? subTotal,
+    SortOrder? subTotalWithTax,
+    SortOrder? total,
+    SortOrder? totalQuantity,
+    SortOrder? totalWithTax,
+    SortOrder? updatedAt,
+  });
 }
 
-class OrderSortParameterPatch
-    extends PatchBase<OrderSortParameter, OrderSortParameter$> {
-  OrderSortParameter applyTo(OrderSortParameter entity) {
-    return entity.patchWithOrderSortParameter(this);
-  }
+final class _OrderSortParameterCopyWith implements OrderSortParameterCopyWith {
+  const _OrderSortParameterCopyWith(this._value);
 
-  OrderSortParameterPatch withCode(SortOrder? value) {
-    patchMap[OrderSortParameter$.code] = value;
-    return this;
-  }
+  final OrderSortParameter _value;
 
-  OrderSortParameterPatch withCreatedAt(SortOrder? value) {
-    patchMap[OrderSortParameter$.createdAt] = value;
-    return this;
-  }
-
-  OrderSortParameterPatch withId(SortOrder? value) {
-    patchMap[OrderSortParameter$.id] = value;
-    return this;
-  }
-
-  OrderSortParameterPatch withOrderPlacedAt(SortOrder? value) {
-    patchMap[OrderSortParameter$.orderPlacedAt] = value;
-    return this;
-  }
-
-  OrderSortParameterPatch withShipping(SortOrder? value) {
-    patchMap[OrderSortParameter$.shipping] = value;
-    return this;
-  }
-
-  OrderSortParameterPatch withShippingWithTax(SortOrder? value) {
-    patchMap[OrderSortParameter$.shippingWithTax] = value;
-    return this;
-  }
-
-  OrderSortParameterPatch withState(SortOrder? value) {
-    patchMap[OrderSortParameter$.state] = value;
-    return this;
-  }
-
-  OrderSortParameterPatch withSubTotal(SortOrder? value) {
-    patchMap[OrderSortParameter$.subTotal] = value;
-    return this;
-  }
-
-  OrderSortParameterPatch withSubTotalWithTax(SortOrder? value) {
-    patchMap[OrderSortParameter$.subTotalWithTax] = value;
-    return this;
-  }
-
-  OrderSortParameterPatch withTotal(SortOrder? value) {
-    patchMap[OrderSortParameter$.total] = value;
-    return this;
-  }
-
-  OrderSortParameterPatch withTotalQuantity(SortOrder? value) {
-    patchMap[OrderSortParameter$.totalQuantity] = value;
-    return this;
-  }
-
-  OrderSortParameterPatch withTotalWithTax(SortOrder? value) {
-    patchMap[OrderSortParameter$.totalWithTax] = value;
-    return this;
-  }
-
-  OrderSortParameterPatch withUpdatedAt(SortOrder? value) {
-    patchMap[OrderSortParameter$.updatedAt] = value;
-    return this;
+  @override
+  OrderSortParameter call({
+    Object? code = _sentinel,
+    Object? createdAt = _sentinel,
+    Object? id = _sentinel,
+    Object? orderPlacedAt = _sentinel,
+    Object? shipping = _sentinel,
+    Object? shippingWithTax = _sentinel,
+    Object? state = _sentinel,
+    Object? subTotal = _sentinel,
+    Object? subTotalWithTax = _sentinel,
+    Object? total = _sentinel,
+    Object? totalQuantity = _sentinel,
+    Object? totalWithTax = _sentinel,
+    Object? updatedAt = _sentinel,
+  }) {
+    _value;
+    return OrderSortParameter.fromTrusted(
+      code: _zorphyCopyWithIdentical(code, _sentinel)
+          ? _value.code
+          : code as SortOrder?,
+      createdAt: _zorphyCopyWithIdentical(createdAt, _sentinel)
+          ? _value.createdAt
+          : createdAt as SortOrder?,
+      id: _zorphyCopyWithIdentical(id, _sentinel)
+          ? _value.id
+          : id as SortOrder?,
+      orderPlacedAt: _zorphyCopyWithIdentical(orderPlacedAt, _sentinel)
+          ? _value.orderPlacedAt
+          : orderPlacedAt as SortOrder?,
+      shipping: _zorphyCopyWithIdentical(shipping, _sentinel)
+          ? _value.shipping
+          : shipping as SortOrder?,
+      shippingWithTax: _zorphyCopyWithIdentical(shippingWithTax, _sentinel)
+          ? _value.shippingWithTax
+          : shippingWithTax as SortOrder?,
+      state: _zorphyCopyWithIdentical(state, _sentinel)
+          ? _value.state
+          : state as SortOrder?,
+      subTotal: _zorphyCopyWithIdentical(subTotal, _sentinel)
+          ? _value.subTotal
+          : subTotal as SortOrder?,
+      subTotalWithTax: _zorphyCopyWithIdentical(subTotalWithTax, _sentinel)
+          ? _value.subTotalWithTax
+          : subTotalWithTax as SortOrder?,
+      total: _zorphyCopyWithIdentical(total, _sentinel)
+          ? _value.total
+          : total as SortOrder?,
+      totalQuantity: _zorphyCopyWithIdentical(totalQuantity, _sentinel)
+          ? _value.totalQuantity
+          : totalQuantity as SortOrder?,
+      totalWithTax: _zorphyCopyWithIdentical(totalWithTax, _sentinel)
+          ? _value.totalWithTax
+          : totalWithTax as SortOrder?,
+      updatedAt: _zorphyCopyWithIdentical(updatedAt, _sentinel)
+          ? _value.updatedAt
+          : updatedAt as SortOrder?,
+    );
   }
 }
 
-/// Field descriptors for [OrderSortParameter] query construction
+class OrderSortParameterMockData {
+  OrderSortParameterMockData._();
+
+  static OrderSortParameter single({int seed = 0, int depth = 0}) {
+    return OrderSortParameter.fromTrusted(
+      code: SortOrder.values[seed % SortOrder.values.length],
+      createdAt: SortOrder.values[seed % SortOrder.values.length],
+      id: SortOrder.values[seed % SortOrder.values.length],
+      orderPlacedAt: SortOrder.values[seed % SortOrder.values.length],
+      shipping: SortOrder.values[seed % SortOrder.values.length],
+      shippingWithTax: SortOrder.values[seed % SortOrder.values.length],
+      state: SortOrder.values[seed % SortOrder.values.length],
+      subTotal: SortOrder.values[seed % SortOrder.values.length],
+      subTotalWithTax: SortOrder.values[seed % SortOrder.values.length],
+      total: SortOrder.values[seed % SortOrder.values.length],
+      totalQuantity: SortOrder.values[seed % SortOrder.values.length],
+      totalWithTax: SortOrder.values[seed % SortOrder.values.length],
+      updatedAt: SortOrder.values[seed % SortOrder.values.length],
+    );
+  }
+
+  static OrderSortParameter? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<OrderSortParameter> list({int count = 10}) {
+    return List<OrderSortParameter>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+/// Typed lenses over [OrderSortParameter] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `OrderSortParameter.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class OrderSortParameterLenses {
+  const OrderSortParameterLenses();
+
+  ZorphyLens<OrderSortParameter, SortOrder?> get code =>
+      const ZorphyLens<OrderSortParameter, SortOrder?>(
+        path: OrderSortParameter.codePointer,
+        get: _getCode,
+        set: _setCode,
+      );
+
+  static SortOrder? _getCode(OrderSortParameter root) => root.code;
+
+  static OrderSortParameter _setCode(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(code: value);
+
+  ZorphyLens<OrderSortParameter, SortOrder?> get createdAt =>
+      const ZorphyLens<OrderSortParameter, SortOrder?>(
+        path: OrderSortParameter.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static SortOrder? _getCreatedAt(OrderSortParameter root) => root.createdAt;
+
+  static OrderSortParameter _setCreatedAt(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(createdAt: value);
+
+  ZorphyLens<OrderSortParameter, SortOrder?> get id =>
+      const ZorphyLens<OrderSortParameter, SortOrder?>(
+        path: OrderSortParameter.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static SortOrder? _getId(OrderSortParameter root) => root.id;
+
+  static OrderSortParameter _setId(OrderSortParameter root, SortOrder? value) =>
+      root.copyWith(id: value);
+
+  ZorphyLens<OrderSortParameter, SortOrder?> get orderPlacedAt =>
+      const ZorphyLens<OrderSortParameter, SortOrder?>(
+        path: OrderSortParameter.orderPlacedAtPointer,
+        get: _getOrderPlacedAt,
+        set: _setOrderPlacedAt,
+      );
+
+  static SortOrder? _getOrderPlacedAt(OrderSortParameter root) =>
+      root.orderPlacedAt;
+
+  static OrderSortParameter _setOrderPlacedAt(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(orderPlacedAt: value);
+
+  ZorphyLens<OrderSortParameter, SortOrder?> get shipping =>
+      const ZorphyLens<OrderSortParameter, SortOrder?>(
+        path: OrderSortParameter.shippingPointer,
+        get: _getShipping,
+        set: _setShipping,
+      );
+
+  static SortOrder? _getShipping(OrderSortParameter root) => root.shipping;
+
+  static OrderSortParameter _setShipping(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(shipping: value);
+
+  ZorphyLens<OrderSortParameter, SortOrder?> get shippingWithTax =>
+      const ZorphyLens<OrderSortParameter, SortOrder?>(
+        path: OrderSortParameter.shippingWithTaxPointer,
+        get: _getShippingWithTax,
+        set: _setShippingWithTax,
+      );
+
+  static SortOrder? _getShippingWithTax(OrderSortParameter root) =>
+      root.shippingWithTax;
+
+  static OrderSortParameter _setShippingWithTax(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(shippingWithTax: value);
+
+  ZorphyLens<OrderSortParameter, SortOrder?> get state =>
+      const ZorphyLens<OrderSortParameter, SortOrder?>(
+        path: OrderSortParameter.statePointer,
+        get: _getState,
+        set: _setState,
+      );
+
+  static SortOrder? _getState(OrderSortParameter root) => root.state;
+
+  static OrderSortParameter _setState(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(state: value);
+
+  ZorphyLens<OrderSortParameter, SortOrder?> get subTotal =>
+      const ZorphyLens<OrderSortParameter, SortOrder?>(
+        path: OrderSortParameter.subTotalPointer,
+        get: _getSubTotal,
+        set: _setSubTotal,
+      );
+
+  static SortOrder? _getSubTotal(OrderSortParameter root) => root.subTotal;
+
+  static OrderSortParameter _setSubTotal(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(subTotal: value);
+
+  ZorphyLens<OrderSortParameter, SortOrder?> get subTotalWithTax =>
+      const ZorphyLens<OrderSortParameter, SortOrder?>(
+        path: OrderSortParameter.subTotalWithTaxPointer,
+        get: _getSubTotalWithTax,
+        set: _setSubTotalWithTax,
+      );
+
+  static SortOrder? _getSubTotalWithTax(OrderSortParameter root) =>
+      root.subTotalWithTax;
+
+  static OrderSortParameter _setSubTotalWithTax(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(subTotalWithTax: value);
+
+  ZorphyLens<OrderSortParameter, SortOrder?> get total =>
+      const ZorphyLens<OrderSortParameter, SortOrder?>(
+        path: OrderSortParameter.totalPointer,
+        get: _getTotal,
+        set: _setTotal,
+      );
+
+  static SortOrder? _getTotal(OrderSortParameter root) => root.total;
+
+  static OrderSortParameter _setTotal(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(total: value);
+
+  ZorphyLens<OrderSortParameter, SortOrder?> get totalQuantity =>
+      const ZorphyLens<OrderSortParameter, SortOrder?>(
+        path: OrderSortParameter.totalQuantityPointer,
+        get: _getTotalQuantity,
+        set: _setTotalQuantity,
+      );
+
+  static SortOrder? _getTotalQuantity(OrderSortParameter root) =>
+      root.totalQuantity;
+
+  static OrderSortParameter _setTotalQuantity(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(totalQuantity: value);
+
+  ZorphyLens<OrderSortParameter, SortOrder?> get totalWithTax =>
+      const ZorphyLens<OrderSortParameter, SortOrder?>(
+        path: OrderSortParameter.totalWithTaxPointer,
+        get: _getTotalWithTax,
+        set: _setTotalWithTax,
+      );
+
+  static SortOrder? _getTotalWithTax(OrderSortParameter root) =>
+      root.totalWithTax;
+
+  static OrderSortParameter _setTotalWithTax(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(totalWithTax: value);
+
+  ZorphyLens<OrderSortParameter, SortOrder?> get updatedAt =>
+      const ZorphyLens<OrderSortParameter, SortOrder?>(
+        path: OrderSortParameter.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static SortOrder? _getUpdatedAt(OrderSortParameter root) => root.updatedAt;
+
+  static OrderSortParameter _setUpdatedAt(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(updatedAt: value);
+}
+
+/// Typed field descriptors over [OrderSortParameter] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `OrderSortParameterFields.all`.
 abstract final class OrderSortParameterFields {
-  static const code = Field<OrderSortParameter, SortOrder?>('code', _$code);
+  static const ZorphyField<OrderSortParameter, SortOrder?> code =
+      ZorphyField<OrderSortParameter, SortOrder?>(
+        name: 'code',
+        jsonKey: 'code',
+        pointer: OrderSortParameter.codePointer,
+        get: _getCode,
+        set: _setCode,
+      );
 
-  static const createdAt = Field<OrderSortParameter, SortOrder?>(
-    'createdAt',
-    _$createdAt,
-  );
+  static const ZorphyField<OrderSortParameter, SortOrder?> createdAt =
+      ZorphyField<OrderSortParameter, SortOrder?>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: OrderSortParameter.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
 
-  static const id = Field<OrderSortParameter, SortOrder?>('id', _$id);
+  static const ZorphyField<OrderSortParameter, SortOrder?> id =
+      ZorphyField<OrderSortParameter, SortOrder?>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: OrderSortParameter.idPointer,
+        get: _getId,
+        set: _setId,
+      );
 
-  static const orderPlacedAt = Field<OrderSortParameter, SortOrder?>(
-    'orderPlacedAt',
-    _$orderPlacedAt,
-  );
+  static const ZorphyField<OrderSortParameter, SortOrder?> orderPlacedAt =
+      ZorphyField<OrderSortParameter, SortOrder?>(
+        name: 'orderPlacedAt',
+        jsonKey: 'orderPlacedAt',
+        pointer: OrderSortParameter.orderPlacedAtPointer,
+        get: _getOrderPlacedAt,
+        set: _setOrderPlacedAt,
+      );
 
-  static const shipping = Field<OrderSortParameter, SortOrder?>(
-    'shipping',
-    _$shipping,
-  );
+  static const ZorphyField<OrderSortParameter, SortOrder?> shipping =
+      ZorphyField<OrderSortParameter, SortOrder?>(
+        name: 'shipping',
+        jsonKey: 'shipping',
+        pointer: OrderSortParameter.shippingPointer,
+        get: _getShipping,
+        set: _setShipping,
+      );
 
-  static const shippingWithTax = Field<OrderSortParameter, SortOrder?>(
-    'shippingWithTax',
-    _$shippingWithTax,
-  );
+  static const ZorphyField<OrderSortParameter, SortOrder?> shippingWithTax =
+      ZorphyField<OrderSortParameter, SortOrder?>(
+        name: 'shippingWithTax',
+        jsonKey: 'shippingWithTax',
+        pointer: OrderSortParameter.shippingWithTaxPointer,
+        get: _getShippingWithTax,
+        set: _setShippingWithTax,
+      );
 
-  static const state = Field<OrderSortParameter, SortOrder?>('state', _$state);
+  static const ZorphyField<OrderSortParameter, SortOrder?> state =
+      ZorphyField<OrderSortParameter, SortOrder?>(
+        name: 'state',
+        jsonKey: 'state',
+        pointer: OrderSortParameter.statePointer,
+        get: _getState,
+        set: _setState,
+      );
 
-  static const subTotal = Field<OrderSortParameter, SortOrder?>(
-    'subTotal',
-    _$subTotal,
-  );
+  static const ZorphyField<OrderSortParameter, SortOrder?> subTotal =
+      ZorphyField<OrderSortParameter, SortOrder?>(
+        name: 'subTotal',
+        jsonKey: 'subTotal',
+        pointer: OrderSortParameter.subTotalPointer,
+        get: _getSubTotal,
+        set: _setSubTotal,
+      );
 
-  static const subTotalWithTax = Field<OrderSortParameter, SortOrder?>(
-    'subTotalWithTax',
-    _$subTotalWithTax,
-  );
+  static const ZorphyField<OrderSortParameter, SortOrder?> subTotalWithTax =
+      ZorphyField<OrderSortParameter, SortOrder?>(
+        name: 'subTotalWithTax',
+        jsonKey: 'subTotalWithTax',
+        pointer: OrderSortParameter.subTotalWithTaxPointer,
+        get: _getSubTotalWithTax,
+        set: _setSubTotalWithTax,
+      );
 
-  static const total = Field<OrderSortParameter, SortOrder?>('total', _$total);
+  static const ZorphyField<OrderSortParameter, SortOrder?> total =
+      ZorphyField<OrderSortParameter, SortOrder?>(
+        name: 'total',
+        jsonKey: 'total',
+        pointer: OrderSortParameter.totalPointer,
+        get: _getTotal,
+        set: _setTotal,
+      );
 
-  static const totalQuantity = Field<OrderSortParameter, SortOrder?>(
-    'totalQuantity',
-    _$totalQuantity,
-  );
+  static const ZorphyField<OrderSortParameter, SortOrder?> totalQuantity =
+      ZorphyField<OrderSortParameter, SortOrder?>(
+        name: 'totalQuantity',
+        jsonKey: 'totalQuantity',
+        pointer: OrderSortParameter.totalQuantityPointer,
+        get: _getTotalQuantity,
+        set: _setTotalQuantity,
+      );
 
-  static const totalWithTax = Field<OrderSortParameter, SortOrder?>(
-    'totalWithTax',
-    _$totalWithTax,
-  );
+  static const ZorphyField<OrderSortParameter, SortOrder?> totalWithTax =
+      ZorphyField<OrderSortParameter, SortOrder?>(
+        name: 'totalWithTax',
+        jsonKey: 'totalWithTax',
+        pointer: OrderSortParameter.totalWithTaxPointer,
+        get: _getTotalWithTax,
+        set: _setTotalWithTax,
+      );
 
-  static const updatedAt = Field<OrderSortParameter, SortOrder?>(
-    'updatedAt',
-    _$updatedAt,
-  );
+  static const ZorphyField<OrderSortParameter, SortOrder?> updatedAt =
+      ZorphyField<OrderSortParameter, SortOrder?>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: OrderSortParameter.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
 
-  static SortOrder? _$code(OrderSortParameter e) {
-    return e.code;
-  }
+  static final List<ZorphyField<OrderSortParameter, Object?>> all =
+      List.unmodifiable([
+        code.asObject,
+        createdAt.asObject,
+        id.asObject,
+        orderPlacedAt.asObject,
+        shipping.asObject,
+        shippingWithTax.asObject,
+        state.asObject,
+        subTotal.asObject,
+        subTotalWithTax.asObject,
+        total.asObject,
+        totalQuantity.asObject,
+        totalWithTax.asObject,
+        updatedAt.asObject,
+      ]);
 
-  static SortOrder? _$createdAt(OrderSortParameter e) {
-    return e.createdAt;
-  }
+  static SortOrder? _getCode(OrderSortParameter root) => root.code;
 
-  static SortOrder? _$id(OrderSortParameter e) {
-    return e.id;
-  }
+  static OrderSortParameter _setCode(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(code: value);
 
-  static SortOrder? _$orderPlacedAt(OrderSortParameter e) {
-    return e.orderPlacedAt;
-  }
+  static SortOrder? _getCreatedAt(OrderSortParameter root) => root.createdAt;
 
-  static SortOrder? _$shipping(OrderSortParameter e) {
-    return e.shipping;
-  }
+  static OrderSortParameter _setCreatedAt(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(createdAt: value);
 
-  static SortOrder? _$shippingWithTax(OrderSortParameter e) {
-    return e.shippingWithTax;
-  }
+  static SortOrder? _getId(OrderSortParameter root) => root.id;
 
-  static SortOrder? _$state(OrderSortParameter e) {
-    return e.state;
-  }
+  static OrderSortParameter _setId(OrderSortParameter root, SortOrder? value) =>
+      root.copyWith(id: value);
 
-  static SortOrder? _$subTotal(OrderSortParameter e) {
-    return e.subTotal;
-  }
+  static SortOrder? _getOrderPlacedAt(OrderSortParameter root) =>
+      root.orderPlacedAt;
 
-  static SortOrder? _$subTotalWithTax(OrderSortParameter e) {
-    return e.subTotalWithTax;
-  }
+  static OrderSortParameter _setOrderPlacedAt(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(orderPlacedAt: value);
 
-  static SortOrder? _$total(OrderSortParameter e) {
-    return e.total;
-  }
+  static SortOrder? _getShipping(OrderSortParameter root) => root.shipping;
 
-  static SortOrder? _$totalQuantity(OrderSortParameter e) {
-    return e.totalQuantity;
-  }
+  static OrderSortParameter _setShipping(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(shipping: value);
 
-  static SortOrder? _$totalWithTax(OrderSortParameter e) {
-    return e.totalWithTax;
-  }
+  static SortOrder? _getShippingWithTax(OrderSortParameter root) =>
+      root.shippingWithTax;
 
-  static SortOrder? _$updatedAt(OrderSortParameter e) {
-    return e.updatedAt;
-  }
-}
+  static OrderSortParameter _setShippingWithTax(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(shippingWithTax: value);
 
-extension OrderSortParameterCompareE on OrderSortParameter {
-  Map<String, dynamic> compareToOrderSortParameter(OrderSortParameter other) {
-    final Map<String, dynamic> diff = {};
+  static SortOrder? _getState(OrderSortParameter root) => root.state;
 
-    if (code != other.code) {
-      diff['code'] = () => other.code;
-    }
+  static OrderSortParameter _setState(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(state: value);
 
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
+  static SortOrder? _getSubTotal(OrderSortParameter root) => root.subTotal;
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  static OrderSortParameter _setSubTotal(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(subTotal: value);
 
-    if (orderPlacedAt != other.orderPlacedAt) {
-      diff['orderPlacedAt'] = () => other.orderPlacedAt;
-    }
+  static SortOrder? _getSubTotalWithTax(OrderSortParameter root) =>
+      root.subTotalWithTax;
 
-    if (shipping != other.shipping) {
-      diff['shipping'] = () => other.shipping;
-    }
+  static OrderSortParameter _setSubTotalWithTax(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(subTotalWithTax: value);
 
-    if (shippingWithTax != other.shippingWithTax) {
-      diff['shippingWithTax'] = () => other.shippingWithTax;
-    }
+  static SortOrder? _getTotal(OrderSortParameter root) => root.total;
 
-    if (state != other.state) {
-      diff['state'] = () => other.state;
-    }
+  static OrderSortParameter _setTotal(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(total: value);
 
-    if (subTotal != other.subTotal) {
-      diff['subTotal'] = () => other.subTotal;
-    }
+  static SortOrder? _getTotalQuantity(OrderSortParameter root) =>
+      root.totalQuantity;
 
-    if (subTotalWithTax != other.subTotalWithTax) {
-      diff['subTotalWithTax'] = () => other.subTotalWithTax;
-    }
+  static OrderSortParameter _setTotalQuantity(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(totalQuantity: value);
 
-    if (total != other.total) {
-      diff['total'] = () => other.total;
-    }
+  static SortOrder? _getTotalWithTax(OrderSortParameter root) =>
+      root.totalWithTax;
 
-    if (totalQuantity != other.totalQuantity) {
-      diff['totalQuantity'] = () => other.totalQuantity;
-    }
+  static OrderSortParameter _setTotalWithTax(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(totalWithTax: value);
 
-    if (totalWithTax != other.totalWithTax) {
-      diff['totalWithTax'] = () => other.totalWithTax;
-    }
+  static SortOrder? _getUpdatedAt(OrderSortParameter root) => root.updatedAt;
 
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
-    }
-    return diff;
-  }
+  static OrderSortParameter _setUpdatedAt(
+    OrderSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(updatedAt: value);
 }

@@ -1,29 +1,32 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'product_option.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class ProductOption {
-  ProductOption({
-    required String this.code,
-    required DateTime this.createdAt,
-    Map<String, dynamic>? this.customFields,
-    required String this.groupId,
-    required String this.id,
-    required LanguageCode this.languageCode,
-    required String this.name,
-    required List<ProductOptionTranslation> this.translations,
-    required DateTime this.updatedAt,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory ProductOption.fromJson(Map<String, dynamic> json) =>
-      _$ProductOptionFromJson(json);
+final class ProductOption implements ZorphyEntityBase<String> {
+  ProductOption.fromTrusted({
+    required this.code,
+    required this.createdAt,
+    Map<String, dynamic>? customFields,
+    required this.groupId,
+    required this.id,
+    required this.languageCode,
+    required this.name,
+    required List<ProductOptionTranslation> translations,
+    required this.updatedAt,
+  }) : customFields = customFields == null
+           ? null
+           : Map<String, dynamic>.of(customFields),
+       translations = List<ProductOptionTranslation>.of(translations);
 
   final String code;
 
@@ -43,1126 +46,1678 @@ class ProductOption {
 
   final DateTime updatedAt;
 
-  ProductOption copyWith({
-    String? code,
-    DateTime? createdAt,
-    Map<String, dynamic>? customFields,
-    String? groupId,
-    String? id,
-    LanguageCode? languageCode,
-    String? name,
-    List<ProductOptionTranslation>? translations,
-    DateTime? updatedAt,
-  }) {
-    return ProductOption(
-      code: code ?? this.code,
-      createdAt: createdAt ?? this.createdAt,
-      customFields: customFields ?? this.customFields,
-      groupId: groupId ?? this.groupId,
-      id: id ?? this.id,
-      languageCode: languageCode ?? this.languageCode,
-      name: name ?? this.name,
-      translations: translations ?? this.translations,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
+  static const ProductOptionLenses lenses = ProductOptionLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  ProductOption copyWithField<T>(Field<ProductOption, T> field, T value) {
-    switch (field.name) {
-      case 'code':
-        return copyWith(code: value as String);
-      case 'createdAt':
-        return copyWith(createdAt: value as DateTime);
-      case 'customFields':
-        return copyWith(customFields: value as Map<String, dynamic>?);
-      case 'groupId':
-        return copyWith(groupId: value as String);
-      case 'id':
-        return copyWith(id: value as String);
-      case 'languageCode':
-        return copyWith(languageCode: value as LanguageCode);
-      case 'name':
-        return copyWith(name: value as String);
-      case 'translations':
-        return copyWith(translations: value as List<ProductOptionTranslation>);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as DateTime);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'ProductOption has no settable field with this name',
-        );
-    }
-  }
+  static const ZorphySingleKeyDescriptor<ProductOption> descriptor =
+      _ProductOptionDescriptor._();
 
-  ProductOption copyWithProductOption({
-    String? code,
-    DateTime? createdAt,
-    Map<String, dynamic>? customFields,
-    String? groupId,
-    String? id,
-    LanguageCode? languageCode,
-    String? name,
-    List<ProductOptionTranslation>? translations,
-    DateTime? updatedAt,
-  }) {
-    return copyWith(
-      code: code,
-      createdAt: createdAt,
-      customFields: customFields,
-      groupId: groupId,
-      id: id,
-      languageCode: languageCode,
-      name: name,
-      translations: translations,
-      updatedAt: updatedAt,
-    );
-  }
+  static const String codePointer = '/code';
 
-  ProductOption patchWithProductOption([ProductOptionPatch? patchInput]) {
-    final _patcher = patchInput ?? ProductOptionPatch();
-    final _patchMap = _patcher.patchMap;
-    return ProductOption(
-      code: _patchMap.containsKey(ProductOption$.code)
-          ? ((_patchMap[ProductOption$.code] is Function)
-                    ? _patchMap[ProductOption$.code](this.code)
-                    : (_patchMap[ProductOption$.code] is Patch)
-                    ? _patchMap[ProductOption$.code].applyTo(this.code)
-                    : _patchMap[ProductOption$.code])
-                as String
-          : this.code,
-      createdAt: _patchMap.containsKey(ProductOption$.createdAt)
-          ? ((_patchMap[ProductOption$.createdAt] is Function)
-                    ? _patchMap[ProductOption$.createdAt](this.createdAt)
-                    : (_patchMap[ProductOption$.createdAt] is Patch)
-                    ? _patchMap[ProductOption$.createdAt].applyTo(
-                        this.createdAt,
-                      )
-                    : _patchMap[ProductOption$.createdAt])
-                as DateTime
-          : this.createdAt,
-      customFields: _patchMap.containsKey(ProductOption$.customFields)
-          ? ((_patchMap[ProductOption$.customFields] is Function)
-                    ? _patchMap[ProductOption$.customFields](this.customFields)
-                    : (_patchMap[ProductOption$.customFields] is Patch)
-                    ? _patchMap[ProductOption$.customFields].applyTo(
-                        this.customFields,
-                      )
-                    : _patchMap[ProductOption$.customFields])
-                as Map<String, dynamic>?
-          : this.customFields,
-      groupId: _patchMap.containsKey(ProductOption$.groupId)
-          ? ((_patchMap[ProductOption$.groupId] is Function)
-                    ? _patchMap[ProductOption$.groupId](this.groupId)
-                    : (_patchMap[ProductOption$.groupId] is Patch)
-                    ? _patchMap[ProductOption$.groupId].applyTo(this.groupId)
-                    : _patchMap[ProductOption$.groupId])
-                as String
-          : this.groupId,
-      id: _patchMap.containsKey(ProductOption$.id)
-          ? ((_patchMap[ProductOption$.id] is Function)
-                    ? _patchMap[ProductOption$.id](this.id)
-                    : (_patchMap[ProductOption$.id] is Patch)
-                    ? _patchMap[ProductOption$.id].applyTo(this.id)
-                    : _patchMap[ProductOption$.id])
-                as String
-          : this.id,
-      languageCode: _patchMap.containsKey(ProductOption$.languageCode)
-          ? ((_patchMap[ProductOption$.languageCode] is Function)
-                    ? _patchMap[ProductOption$.languageCode](this.languageCode)
-                    : (_patchMap[ProductOption$.languageCode] is Patch)
-                    ? _patchMap[ProductOption$.languageCode].applyTo(
-                        this.languageCode,
-                      )
-                    : _patchMap[ProductOption$.languageCode])
-                as LanguageCode
-          : this.languageCode,
-      name: _patchMap.containsKey(ProductOption$.name_)
-          ? ((_patchMap[ProductOption$.name_] is Function)
-                    ? _patchMap[ProductOption$.name_](this.name)
-                    : (_patchMap[ProductOption$.name_] is Patch)
-                    ? _patchMap[ProductOption$.name_].applyTo(this.name)
-                    : _patchMap[ProductOption$.name_])
-                as String
-          : this.name,
-      translations: _patchMap.containsKey(ProductOption$.translations)
-          ? ((_patchMap[ProductOption$.translations] is Function)
-                    ? _patchMap[ProductOption$.translations](this.translations)
-                    : (_patchMap[ProductOption$.translations] is Patch)
-                    ? _patchMap[ProductOption$.translations].applyTo(
-                        this.translations,
-                      )
-                    : _patchMap[ProductOption$.translations])
-                as List<ProductOptionTranslation>
-          : this.translations,
-      updatedAt: _patchMap.containsKey(ProductOption$.updatedAt)
-          ? ((_patchMap[ProductOption$.updatedAt] is Function)
-                    ? _patchMap[ProductOption$.updatedAt](this.updatedAt)
-                    : (_patchMap[ProductOption$.updatedAt] is Patch)
-                    ? _patchMap[ProductOption$.updatedAt].applyTo(
-                        this.updatedAt,
-                      )
-                    : _patchMap[ProductOption$.updatedAt])
-                as DateTime
-          : this.updatedAt,
-    );
-  }
+  static const String createdAtPointer = '/createdAt';
+
+  static const String customFieldsPointer = '/customFields';
+
+  static const String groupIdPointer = '/groupId';
+
+  static const String idPointer = '/id';
+
+  static const String languageCodePointer = '/languageCode';
+
+  static const String namePointer = '/name';
+
+  static const String translationsPointer = '/translations';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  ProductOptionCopyWith get copyWith => _ProductOptionCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ProductOption &&
-        code == other.code &&
-        createdAt == other.createdAt &&
-        customFields == other.customFields &&
-        groupId == other.groupId &&
-        id == other.id &&
-        languageCode == other.languageCode &&
-        name == other.name &&
-        translations == other.translations &&
-        updatedAt == other.updatedAt;
+        this.code == other.code &&
+        this.createdAt == other.createdAt &&
+        ZorphyCollections.equals(this.customFields, other.customFields) &&
+        this.groupId == other.groupId &&
+        this.id == other.id &&
+        this.languageCode == other.languageCode &&
+        this.name == other.name &&
+        ZorphyCollections.equals(this.translations, other.translations) &&
+        this.updatedAt == other.updatedAt;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.code,
-      this.createdAt,
-      this.customFields,
-      this.groupId,
-      this.id,
-      this.languageCode,
-      this.name,
-      this.translations,
-      this.updatedAt,
+  int get hashCode => Object.hashAll([
+    code,
+    createdAt,
+    ZorphyCollections.hash(customFields),
+    groupId,
+    id,
+    languageCode,
+    name,
+    ZorphyCollections.hash(translations),
+    updatedAt,
+  ]);
+
+  @override
+  String toString() =>
+      'ProductOption(code: ${code}, createdAt: ${createdAt}, customFields: ${customFields}, groupId: ${groupId}, id: ${id}, languageCode: ${languageCode}, name: ${name}, translations: ${translations}, updatedAt: ${updatedAt})';
+
+  String get principalKey => id;
+
+  static ZorphyBoundaryResult<ProductOption> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<ProductOption>(
+        targetType: 'ProductOption',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'code',
+          'createdAt',
+          'customFields',
+          'groupId',
+          'id',
+          'languageCode',
+          'name',
+          'translations',
+          'updatedAt',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_code = rawMap['code'];
+    final String? _code = _boundaryAs<String>(
+      raw_code,
+      codePointer,
+      violations,
+    );
+    final Object? raw_createdAt = rawMap['createdAt'];
+    final DateTime? _createdAt = _boundaryDateTime(
+      raw_createdAt,
+      createdAtPointer,
+      violations,
+    );
+    final Object? raw_customFields = rawMap['customFields'];
+    Map<String, dynamic>? _customFields;
+    if (raw_customFields != null) {
+      final map_customFields = _boundaryObject(
+        raw_customFields,
+        customFieldsPointer,
+        violations,
+      );
+      if (map_customFields != null) {
+        final decoded_customFields = <String, dynamic>{};
+        for (final entry in map_customFields.entries) {
+          final path_customFields =
+              customFieldsPointer +
+              '/' +
+              ZorphyPatchWire.pointerToken(entry.key);
+          if (map_customFields[entry.key] == null) {
+            decoded_customFields[entry.key] = null;
+          } else {
+            final element_customFields = _boundaryAs<dynamic>(
+              map_customFields[entry.key],
+              path_customFields,
+              violations,
+            );
+            if (element_customFields != null) {
+              decoded_customFields[entry.key] = element_customFields;
+            }
+          }
+        }
+        _customFields = decoded_customFields;
+      }
+    }
+    final Object? raw_groupId = rawMap['groupId'];
+    final String? _groupId = _boundaryAs<String>(
+      raw_groupId,
+      groupIdPointer,
+      violations,
+    );
+    final Object? raw_id = rawMap['id'];
+    final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
+    final Object? raw_languageCode = rawMap['languageCode'];
+    final LanguageCode? _languageCode =
+        ZorphyPatchWire.enumByName<LanguageCode>(
+          LanguageCode.values,
+          raw_languageCode,
+          languageCodePointer,
+          violations,
+        );
+    final Object? raw_name = rawMap['name'];
+    final String? _name = _boundaryAs<String>(
+      raw_name,
+      namePointer,
+      violations,
+    );
+    final Object? raw_translations = rawMap['translations'];
+    List<ProductOptionTranslation>? _translations;
+    final list_translations = _boundaryList(
+      raw_translations,
+      translationsPointer,
+      violations,
+    );
+    if (list_translations != null) {
+      final decoded_translations = <ProductOptionTranslation>[];
+      for (var i = 0; i < list_translations.length; i++) {
+        final path_translations = translationsPointer + '[$i]';
+        final element_translations = _boundaryObject(
+          list_translations[i],
+          path_translations,
+          violations,
+        );
+        if (element_translations != null) {
+          ProductOptionTranslation.fromWire(
+            element_translations,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_translations.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_translations),
+            ),
+          );
+        }
+      }
+      _translations = decoded_translations;
+    }
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    final DateTime? _updatedAt = _boundaryDateTime(
+      raw_updatedAt,
+      updatedAtPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ProductOption>(
+        targetType: 'ProductOption',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ProductOption>(
+      ProductOption.fromTrusted(
+        code: _code!,
+        createdAt: _createdAt!,
+        customFields: _customFields,
+        groupId: _groupId!,
+        id: _id!,
+        languageCode: _languageCode!,
+        name: _name!,
+        translations: _translations!,
+        updatedAt: _updatedAt!,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding ProductOption',
+      );
+    }
+    final map = <String, Object?>{};
+    map['code'] = this.code;
+    map['createdAt'] = this.createdAt.toIso8601String();
+    final _customFields = this.customFields;
+    if (_customFields != null) {
+      map['customFields'] = _customFields;
+    }
+    map['groupId'] = this.groupId;
+    map['id'] = this.id;
+    map['languageCode'] = this.languageCode.name;
+    map['name'] = this.name;
+    map['translations'] = this.translations
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['updatedAt'] = this.updatedAt.toIso8601String();
+    return map;
+  }
+
+  static ZorphyBoundaryResult<ProductOption> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return ProductOption.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [ProductOption].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<ProductOption, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      codePointer => ZorphyLens<ProductOption, Object?>(
+        path: codePointer,
+        get: (root) => root.code,
+        set: (root, value) => root.copyWith(code: value as String),
+      ),
+      createdAtPointer => ZorphyLens<ProductOption, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as DateTime),
+      ),
+      customFieldsPointer => ZorphyLens<ProductOption, Object?>(
+        path: customFieldsPointer,
+        get: (root) => root.customFields,
+        set: (root, value) =>
+            root.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      groupIdPointer => ZorphyLens<ProductOption, Object?>(
+        path: groupIdPointer,
+        get: (root) => root.groupId,
+        set: (root, value) => root.copyWith(groupId: value as String),
+      ),
+      idPointer => ZorphyLens<ProductOption, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String),
+      ),
+      languageCodePointer => ZorphyLens<ProductOption, Object?>(
+        path: languageCodePointer,
+        get: (root) => root.languageCode,
+        set: (root, value) =>
+            root.copyWith(languageCode: value as LanguageCode),
+      ),
+      namePointer => ZorphyLens<ProductOption, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as String),
+      ),
+      translationsPointer => ZorphyLens<ProductOption, Object?>(
+        path: translationsPointer,
+        get: (root) => root.translations,
+        set: (root, value) => root.copyWith(
+          translations: value as List<ProductOptionTranslation>,
+        ),
+      ),
+      updatedAtPointer => ZorphyLens<ProductOption, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as DateTime),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class ProductOptionCopyWith {
+  ProductOption call({
+    String? code,
+    DateTime? createdAt,
+    Map<String, dynamic>? customFields,
+    String? groupId,
+    String? id,
+    LanguageCode? languageCode,
+    String? name,
+    List<ProductOptionTranslation>? translations,
+    DateTime? updatedAt,
+  });
+}
+
+final class _ProductOptionCopyWith implements ProductOptionCopyWith {
+  const _ProductOptionCopyWith(this._value);
+
+  final ProductOption _value;
+
+  @override
+  ProductOption call({
+    Object? code,
+    Object? createdAt,
+    Object? customFields = _sentinel,
+    Object? groupId,
+    Object? id,
+    Object? languageCode,
+    Object? name,
+    Object? translations,
+    Object? updatedAt,
+  }) {
+    _value;
+    return ProductOption.fromTrusted(
+      code: code == null ? _value.code : code as String,
+      createdAt: createdAt == null ? _value.createdAt : createdAt as DateTime,
+      customFields: _zorphyCopyWithIdentical(customFields, _sentinel)
+          ? _value.customFields
+          : customFields as Map<String, dynamic>?,
+      groupId: groupId == null ? _value.groupId : groupId as String,
+      id: id == null ? _value.id : id as String,
+      languageCode: languageCode == null
+          ? _value.languageCode
+          : languageCode as LanguageCode,
+      name: name == null ? _value.name : name as String,
+      translations: translations == null
+          ? _value.translations
+          : translations as List<ProductOptionTranslation>,
+      updatedAt: updatedAt == null ? _value.updatedAt : updatedAt as DateTime,
+    );
+  }
+}
+
+final class ProductOptionPatch implements ZorphyPatch<ProductOption> {
+  ProductOptionPatch({
+    PatchValue<String> code = const PatchValue.unchanged(),
+    PatchValue<DateTime> createdAt = const PatchValue.unchanged(),
+    PatchValue<Map<String, dynamic>?> customFields =
+        const PatchValue.unchanged(),
+    PatchValue<String> groupId = const PatchValue.unchanged(),
+    PatchValue<String> id = const PatchValue.unchanged(),
+    PatchValue<LanguageCode> languageCode = const PatchValue.unchanged(),
+    PatchValue<String> name = const PatchValue.unchanged(),
+    PatchValue<List<ProductOptionTranslation>> translations =
+        const PatchValue.unchanged(),
+    PatchValue<DateTime> updatedAt = const PatchValue.unchanged(),
+  }) : code = code,
+       createdAt = createdAt,
+       customFields = customFields,
+       groupId = groupId,
+       id = id,
+       languageCode = languageCode,
+       name = name,
+       translations = translations,
+       updatedAt = updatedAt;
+
+  final PatchValue<String> code;
+
+  final PatchValue<DateTime> createdAt;
+
+  final PatchValue<Map<String, dynamic>?> customFields;
+
+  final PatchValue<String> groupId;
+
+  final PatchValue<String> id;
+
+  final PatchValue<LanguageCode> languageCode;
+
+  final PatchValue<String> name;
+
+  final PatchValue<List<ProductOptionTranslation>> translations;
+
+  final PatchValue<DateTime> updatedAt;
+
+  ProductOptionPatch withCode(String value) {
+    return ProductOptionPatch(
+      code: PatchValue.set(value),
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      groupId: this.groupId,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductOptionPatch withCreatedAt(DateTime value) {
+    return ProductOptionPatch(
+      code: this.code,
+      createdAt: PatchValue.set(value),
+      customFields: this.customFields,
+      groupId: this.groupId,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductOptionPatch withCustomFields(Map<String, dynamic>? value) {
+    return ProductOptionPatch(
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: PatchValue.set(value),
+      groupId: this.groupId,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductOptionPatch withGroupId(String value) {
+    return ProductOptionPatch(
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      groupId: PatchValue.set(value),
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductOptionPatch withId(String value) {
+    return ProductOptionPatch(
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      groupId: this.groupId,
+      id: PatchValue.set(value),
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductOptionPatch withLanguageCode(LanguageCode value) {
+    return ProductOptionPatch(
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      groupId: this.groupId,
+      id: this.id,
+      languageCode: PatchValue.set(value),
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductOptionPatch withName(String value) {
+    return ProductOptionPatch(
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      groupId: this.groupId,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: PatchValue.set(value),
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductOptionPatch withTranslations(List<ProductOptionTranslation> value) {
+    return ProductOptionPatch(
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      groupId: this.groupId,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: PatchValue.set(value),
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductOptionPatch withUpdatedAt(DateTime value) {
+    return ProductOptionPatch(
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      groupId: this.groupId,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: PatchValue.set(value),
     );
   }
 
   @override
-  String toString() {
-    return 'ProductOption(' +
-        'code: ${code}' +
-        ', ' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'customFields: ${customFields}' +
-        ', ' +
-        'groupId: ${groupId}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'languageCode: ${languageCode}' +
-        ', ' +
-        'name: ${name}' +
-        ', ' +
-        'translations: ${translations}' +
-        ', ' +
-        'updatedAt: ${updatedAt})';
+  bool get isEmpty {
+    return code.isUnchanged &&
+        createdAt.isUnchanged &&
+        customFields.isUnchanged &&
+        groupId.isUnchanged &&
+        id.isUnchanged &&
+        languageCode.isUnchanged &&
+        name.isUnchanged &&
+        translations.isUnchanged &&
+        updatedAt.isUnchanged;
   }
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$ProductOptionToJson(this);
-    _sanitizeJson(data);
-    return data;
+  @override
+  bool get isNotEmpty {
+    return !isEmpty;
   }
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  @override
+  Set<String> get changedPaths {
+    final paths = <String>{};
+    for (final pointer in this.code.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductOption.codePointer
+            : '${ProductOption.codePointer}$pointer',
+      );
     }
-    return json;
-  }
-}
-
-extension ProductOptionPropertyHelpers on ProductOption {
-  bool get hasCode {
-    return this.code.isNotEmpty;
-  }
-
-  bool get noCode {
-    return this.code.isEmpty;
-  }
-
-  Map<String, dynamic> get customFieldsRequired {
-    return this.customFields ??
-        (throw StateError('customFields is required but was null'));
-  }
-
-  bool get hasCustomFields {
-    return this.customFields?.isNotEmpty ?? false;
-  }
-
-  bool get noCustomFields {
-    return this.customFields?.isEmpty ?? true;
-  }
-
-  bool get hasGroupId {
-    return this.groupId.isNotEmpty;
-  }
-
-  bool get noGroupId {
-    return this.groupId.isEmpty;
-  }
-
-  bool get hasId {
-    return this.id.isNotEmpty;
-  }
-
-  bool get noId {
-    return this.id.isEmpty;
-  }
-
-  bool get isLanguageCodeAf {
-    return this.languageCode == LanguageCode.af;
-  }
-
-  bool get isLanguageCodeAk {
-    return this.languageCode == LanguageCode.ak;
-  }
-
-  bool get isLanguageCodeAm {
-    return this.languageCode == LanguageCode.am;
-  }
-
-  bool get isLanguageCodeAr {
-    return this.languageCode == LanguageCode.ar;
-  }
-
-  bool get isLanguageCodeAs_ {
-    return this.languageCode == LanguageCode.as_;
-  }
-
-  bool get isLanguageCodeAz {
-    return this.languageCode == LanguageCode.az;
-  }
-
-  bool get isLanguageCodeBe {
-    return this.languageCode == LanguageCode.be;
-  }
-
-  bool get isLanguageCodeBg {
-    return this.languageCode == LanguageCode.bg;
-  }
-
-  bool get isLanguageCodeBm {
-    return this.languageCode == LanguageCode.bm;
-  }
-
-  bool get isLanguageCodeBn {
-    return this.languageCode == LanguageCode.bn;
-  }
-
-  bool get isLanguageCodeBo {
-    return this.languageCode == LanguageCode.bo;
-  }
-
-  bool get isLanguageCodeBr {
-    return this.languageCode == LanguageCode.br;
-  }
-
-  bool get isLanguageCodeBs {
-    return this.languageCode == LanguageCode.bs;
-  }
-
-  bool get isLanguageCodeCa {
-    return this.languageCode == LanguageCode.ca;
-  }
-
-  bool get isLanguageCodeCe {
-    return this.languageCode == LanguageCode.ce;
-  }
-
-  bool get isLanguageCodeCo {
-    return this.languageCode == LanguageCode.co;
-  }
-
-  bool get isLanguageCodeCs {
-    return this.languageCode == LanguageCode.cs;
-  }
-
-  bool get isLanguageCodeCu {
-    return this.languageCode == LanguageCode.cu;
-  }
-
-  bool get isLanguageCodeCy {
-    return this.languageCode == LanguageCode.cy;
-  }
-
-  bool get isLanguageCodeDa {
-    return this.languageCode == LanguageCode.da;
-  }
-
-  bool get isLanguageCodeDe {
-    return this.languageCode == LanguageCode.de;
-  }
-
-  bool get isLanguageCodeDeAt {
-    return this.languageCode == LanguageCode.deAt;
-  }
-
-  bool get isLanguageCodeDeCh {
-    return this.languageCode == LanguageCode.deCh;
-  }
-
-  bool get isLanguageCodeDz {
-    return this.languageCode == LanguageCode.dz;
-  }
-
-  bool get isLanguageCodeEe {
-    return this.languageCode == LanguageCode.ee;
-  }
-
-  bool get isLanguageCodeEl {
-    return this.languageCode == LanguageCode.el;
-  }
-
-  bool get isLanguageCodeEn {
-    return this.languageCode == LanguageCode.en;
-  }
-
-  bool get isLanguageCodeEnAu {
-    return this.languageCode == LanguageCode.enAu;
-  }
-
-  bool get isLanguageCodeEnCa {
-    return this.languageCode == LanguageCode.enCa;
-  }
-
-  bool get isLanguageCodeEnGb {
-    return this.languageCode == LanguageCode.enGb;
-  }
-
-  bool get isLanguageCodeEnUs {
-    return this.languageCode == LanguageCode.enUs;
-  }
-
-  bool get isLanguageCodeEo {
-    return this.languageCode == LanguageCode.eo;
-  }
-
-  bool get isLanguageCodeEs {
-    return this.languageCode == LanguageCode.es;
-  }
-
-  bool get isLanguageCodeEsEs {
-    return this.languageCode == LanguageCode.esEs;
-  }
-
-  bool get isLanguageCodeEsMx {
-    return this.languageCode == LanguageCode.esMx;
-  }
-
-  bool get isLanguageCodeEt {
-    return this.languageCode == LanguageCode.et;
-  }
-
-  bool get isLanguageCodeEu {
-    return this.languageCode == LanguageCode.eu;
-  }
-
-  bool get isLanguageCodeFa {
-    return this.languageCode == LanguageCode.fa;
-  }
-
-  bool get isLanguageCodeFaAf {
-    return this.languageCode == LanguageCode.faAf;
-  }
-
-  bool get isLanguageCodeFf {
-    return this.languageCode == LanguageCode.ff;
-  }
-
-  bool get isLanguageCodeFi {
-    return this.languageCode == LanguageCode.fi;
-  }
-
-  bool get isLanguageCodeFo {
-    return this.languageCode == LanguageCode.fo;
-  }
-
-  bool get isLanguageCodeFr {
-    return this.languageCode == LanguageCode.fr;
-  }
-
-  bool get isLanguageCodeFrCa {
-    return this.languageCode == LanguageCode.frCa;
-  }
-
-  bool get isLanguageCodeFrCh {
-    return this.languageCode == LanguageCode.frCh;
-  }
-
-  bool get isLanguageCodeFy {
-    return this.languageCode == LanguageCode.fy;
-  }
-
-  bool get isLanguageCodeGa {
-    return this.languageCode == LanguageCode.ga;
-  }
-
-  bool get isLanguageCodeGd {
-    return this.languageCode == LanguageCode.gd;
-  }
-
-  bool get isLanguageCodeGl {
-    return this.languageCode == LanguageCode.gl;
-  }
-
-  bool get isLanguageCodeGu {
-    return this.languageCode == LanguageCode.gu;
-  }
-
-  bool get isLanguageCodeGv {
-    return this.languageCode == LanguageCode.gv;
-  }
-
-  bool get isLanguageCodeHa {
-    return this.languageCode == LanguageCode.ha;
-  }
-
-  bool get isLanguageCodeHe {
-    return this.languageCode == LanguageCode.he;
-  }
-
-  bool get isLanguageCodeHi {
-    return this.languageCode == LanguageCode.hi;
-  }
-
-  bool get isLanguageCodeHr {
-    return this.languageCode == LanguageCode.hr;
-  }
-
-  bool get isLanguageCodeHt {
-    return this.languageCode == LanguageCode.ht;
-  }
-
-  bool get isLanguageCodeHu {
-    return this.languageCode == LanguageCode.hu;
-  }
-
-  bool get isLanguageCodeHy {
-    return this.languageCode == LanguageCode.hy;
-  }
-
-  bool get isLanguageCodeIa {
-    return this.languageCode == LanguageCode.ia;
-  }
-
-  bool get isLanguageCodeId {
-    return this.languageCode == LanguageCode.id;
-  }
-
-  bool get isLanguageCodeIg {
-    return this.languageCode == LanguageCode.ig;
-  }
-
-  bool get isLanguageCodeIi {
-    return this.languageCode == LanguageCode.ii;
-  }
-
-  bool get isLanguageCodeIs_ {
-    return this.languageCode == LanguageCode.is_;
-  }
-
-  bool get isLanguageCodeIt {
-    return this.languageCode == LanguageCode.it;
-  }
-
-  bool get isLanguageCodeJa {
-    return this.languageCode == LanguageCode.ja;
-  }
-
-  bool get isLanguageCodeJv {
-    return this.languageCode == LanguageCode.jv;
-  }
-
-  bool get isLanguageCodeKa {
-    return this.languageCode == LanguageCode.ka;
-  }
-
-  bool get isLanguageCodeKi {
-    return this.languageCode == LanguageCode.ki;
-  }
-
-  bool get isLanguageCodeKk {
-    return this.languageCode == LanguageCode.kk;
-  }
-
-  bool get isLanguageCodeKl {
-    return this.languageCode == LanguageCode.kl;
-  }
-
-  bool get isLanguageCodeKm {
-    return this.languageCode == LanguageCode.km;
-  }
-
-  bool get isLanguageCodeKn {
-    return this.languageCode == LanguageCode.kn;
-  }
-
-  bool get isLanguageCodeKo {
-    return this.languageCode == LanguageCode.ko;
-  }
-
-  bool get isLanguageCodeKs {
-    return this.languageCode == LanguageCode.ks;
-  }
-
-  bool get isLanguageCodeKu {
-    return this.languageCode == LanguageCode.ku;
-  }
-
-  bool get isLanguageCodeKw {
-    return this.languageCode == LanguageCode.kw;
-  }
-
-  bool get isLanguageCodeKy {
-    return this.languageCode == LanguageCode.ky;
-  }
-
-  bool get isLanguageCodeLa {
-    return this.languageCode == LanguageCode.la;
-  }
-
-  bool get isLanguageCodeLb {
-    return this.languageCode == LanguageCode.lb;
-  }
-
-  bool get isLanguageCodeLg {
-    return this.languageCode == LanguageCode.lg;
-  }
-
-  bool get isLanguageCodeLn {
-    return this.languageCode == LanguageCode.ln;
-  }
-
-  bool get isLanguageCodeLo {
-    return this.languageCode == LanguageCode.lo;
-  }
-
-  bool get isLanguageCodeLt {
-    return this.languageCode == LanguageCode.lt;
-  }
-
-  bool get isLanguageCodeLu {
-    return this.languageCode == LanguageCode.lu;
-  }
-
-  bool get isLanguageCodeLv {
-    return this.languageCode == LanguageCode.lv;
-  }
-
-  bool get isLanguageCodeMg {
-    return this.languageCode == LanguageCode.mg;
-  }
-
-  bool get isLanguageCodeMi {
-    return this.languageCode == LanguageCode.mi;
-  }
-
-  bool get isLanguageCodeMk {
-    return this.languageCode == LanguageCode.mk;
-  }
-
-  bool get isLanguageCodeMl {
-    return this.languageCode == LanguageCode.ml;
-  }
-
-  bool get isLanguageCodeMn {
-    return this.languageCode == LanguageCode.mn;
-  }
-
-  bool get isLanguageCodeMr {
-    return this.languageCode == LanguageCode.mr;
-  }
-
-  bool get isLanguageCodeMs {
-    return this.languageCode == LanguageCode.ms;
-  }
-
-  bool get isLanguageCodeMt {
-    return this.languageCode == LanguageCode.mt;
-  }
-
-  bool get isLanguageCodeMy {
-    return this.languageCode == LanguageCode.my;
-  }
-
-  bool get isLanguageCodeNb {
-    return this.languageCode == LanguageCode.nb;
-  }
-
-  bool get isLanguageCodeNd {
-    return this.languageCode == LanguageCode.nd;
-  }
-
-  bool get isLanguageCodeNe {
-    return this.languageCode == LanguageCode.ne;
-  }
-
-  bool get isLanguageCodeNl {
-    return this.languageCode == LanguageCode.nl;
-  }
-
-  bool get isLanguageCodeNlBe {
-    return this.languageCode == LanguageCode.nlBe;
-  }
-
-  bool get isLanguageCodeNn {
-    return this.languageCode == LanguageCode.nn;
-  }
-
-  bool get isLanguageCodeNy {
-    return this.languageCode == LanguageCode.ny;
-  }
-
-  bool get isLanguageCodeOm {
-    return this.languageCode == LanguageCode.om;
-  }
-
-  bool get isLanguageCodeOr {
-    return this.languageCode == LanguageCode.or;
-  }
-
-  bool get isLanguageCodeOs {
-    return this.languageCode == LanguageCode.os;
-  }
-
-  bool get isLanguageCodePa {
-    return this.languageCode == LanguageCode.pa;
-  }
-
-  bool get isLanguageCodePl {
-    return this.languageCode == LanguageCode.pl;
-  }
-
-  bool get isLanguageCodePs {
-    return this.languageCode == LanguageCode.ps;
-  }
-
-  bool get isLanguageCodePt {
-    return this.languageCode == LanguageCode.pt;
-  }
-
-  bool get isLanguageCodePtBr {
-    return this.languageCode == LanguageCode.ptBr;
-  }
-
-  bool get isLanguageCodePtPt {
-    return this.languageCode == LanguageCode.ptPt;
-  }
-
-  bool get isLanguageCodeQu {
-    return this.languageCode == LanguageCode.qu;
-  }
-
-  bool get isLanguageCodeRm {
-    return this.languageCode == LanguageCode.rm;
-  }
-
-  bool get isLanguageCodeRn {
-    return this.languageCode == LanguageCode.rn;
-  }
-
-  bool get isLanguageCodeRo {
-    return this.languageCode == LanguageCode.ro;
-  }
-
-  bool get isLanguageCodeRoMd {
-    return this.languageCode == LanguageCode.roMd;
-  }
-
-  bool get isLanguageCodeRu {
-    return this.languageCode == LanguageCode.ru;
-  }
-
-  bool get isLanguageCodeRw {
-    return this.languageCode == LanguageCode.rw;
-  }
-
-  bool get isLanguageCodeSa {
-    return this.languageCode == LanguageCode.sa;
-  }
-
-  bool get isLanguageCodeSd {
-    return this.languageCode == LanguageCode.sd;
-  }
-
-  bool get isLanguageCodeSe {
-    return this.languageCode == LanguageCode.se;
-  }
-
-  bool get isLanguageCodeSg {
-    return this.languageCode == LanguageCode.sg;
-  }
-
-  bool get isLanguageCodeSi {
-    return this.languageCode == LanguageCode.si;
-  }
-
-  bool get isLanguageCodeSk {
-    return this.languageCode == LanguageCode.sk;
-  }
-
-  bool get isLanguageCodeSl {
-    return this.languageCode == LanguageCode.sl;
-  }
-
-  bool get isLanguageCodeSm {
-    return this.languageCode == LanguageCode.sm;
-  }
-
-  bool get isLanguageCodeSn {
-    return this.languageCode == LanguageCode.sn;
-  }
-
-  bool get isLanguageCodeSo {
-    return this.languageCode == LanguageCode.so;
-  }
-
-  bool get isLanguageCodeSq {
-    return this.languageCode == LanguageCode.sq;
-  }
-
-  bool get isLanguageCodeSr {
-    return this.languageCode == LanguageCode.sr;
-  }
-
-  bool get isLanguageCodeSt {
-    return this.languageCode == LanguageCode.st;
-  }
-
-  bool get isLanguageCodeSu {
-    return this.languageCode == LanguageCode.su;
-  }
-
-  bool get isLanguageCodeSv {
-    return this.languageCode == LanguageCode.sv;
-  }
-
-  bool get isLanguageCodeSw {
-    return this.languageCode == LanguageCode.sw;
-  }
-
-  bool get isLanguageCodeSwCd {
-    return this.languageCode == LanguageCode.swCd;
-  }
-
-  bool get isLanguageCodeTa {
-    return this.languageCode == LanguageCode.ta;
-  }
-
-  bool get isLanguageCodeTe {
-    return this.languageCode == LanguageCode.te;
-  }
-
-  bool get isLanguageCodeTg {
-    return this.languageCode == LanguageCode.tg;
-  }
-
-  bool get isLanguageCodeTh {
-    return this.languageCode == LanguageCode.th;
-  }
-
-  bool get isLanguageCodeTi {
-    return this.languageCode == LanguageCode.ti;
-  }
-
-  bool get isLanguageCodeTk {
-    return this.languageCode == LanguageCode.tk;
-  }
-
-  bool get isLanguageCodeTo {
-    return this.languageCode == LanguageCode.to;
-  }
-
-  bool get isLanguageCodeTr {
-    return this.languageCode == LanguageCode.tr;
-  }
-
-  bool get isLanguageCodeTt {
-    return this.languageCode == LanguageCode.tt;
-  }
-
-  bool get isLanguageCodeUg {
-    return this.languageCode == LanguageCode.ug;
-  }
-
-  bool get isLanguageCodeUk {
-    return this.languageCode == LanguageCode.uk;
-  }
-
-  bool get isLanguageCodeUr {
-    return this.languageCode == LanguageCode.ur;
-  }
-
-  bool get isLanguageCodeUz {
-    return this.languageCode == LanguageCode.uz;
-  }
-
-  bool get isLanguageCodeVi {
-    return this.languageCode == LanguageCode.vi;
-  }
-
-  bool get isLanguageCodeVo {
-    return this.languageCode == LanguageCode.vo;
-  }
-
-  bool get isLanguageCodeWo {
-    return this.languageCode == LanguageCode.wo;
-  }
-
-  bool get isLanguageCodeXh {
-    return this.languageCode == LanguageCode.xh;
-  }
-
-  bool get isLanguageCodeYi {
-    return this.languageCode == LanguageCode.yi;
-  }
-
-  bool get isLanguageCodeYo {
-    return this.languageCode == LanguageCode.yo;
-  }
-
-  bool get isLanguageCodeZh {
-    return this.languageCode == LanguageCode.zh;
-  }
-
-  bool get isLanguageCodeZhHans {
-    return this.languageCode == LanguageCode.zhHans;
-  }
-
-  bool get isLanguageCodeZhHant {
-    return this.languageCode == LanguageCode.zhHant;
-  }
-
-  bool get isLanguageCodeZu {
-    return this.languageCode == LanguageCode.zu;
-  }
-
-  bool get hasName {
-    return this.name.isNotEmpty;
-  }
-
-  bool get noName {
-    return this.name.isEmpty;
-  }
-
-  bool get hasTranslations {
-    return this.translations.isNotEmpty;
-  }
-
-  bool get noTranslations {
-    return this.translations.isEmpty;
-  }
-}
-
-extension ProductOptionSerialization on ProductOption {
-  Map<String, dynamic> toJson() {
-    return _$ProductOptionToJson(this);
-  }
-}
-
-enum ProductOption$ {
-  code,
-  createdAt,
-  customFields,
-  groupId,
-  id,
-  languageCode,
-  name_,
-  translations,
-  updatedAt,
-}
-
-class ProductOptionPatch extends PatchBase<ProductOption, ProductOption$> {
-  ProductOption applyTo(ProductOption entity) {
-    return entity.patchWithProductOption(this);
-  }
-
-  ProductOptionPatch withCode(String? value) {
-    patchMap[ProductOption$.code] = value;
-    return this;
-  }
-
-  ProductOptionPatch withCreatedAt(DateTime? value) {
-    patchMap[ProductOption$.createdAt] = value;
-    return this;
-  }
-
-  ProductOptionPatch withCustomFields(Map<String, dynamic>? value) {
-    patchMap[ProductOption$.customFields] = value;
-    return this;
-  }
-
-  ProductOptionPatch withGroupId(String? value) {
-    patchMap[ProductOption$.groupId] = value;
-    return this;
-  }
-
-  ProductOptionPatch withId(String? value) {
-    patchMap[ProductOption$.id] = value;
-    return this;
-  }
-
-  ProductOptionPatch withLanguageCode(LanguageCode? value) {
-    patchMap[ProductOption$.languageCode] = value;
-    return this;
-  }
-
-  ProductOptionPatch withName(String? value) {
-    patchMap[ProductOption$.name_] = value;
-    return this;
-  }
-
-  ProductOptionPatch withTranslations(List<ProductOptionTranslation>? value) {
-    patchMap[ProductOption$.translations] = value;
-    return this;
-  }
-
-  ProductOptionPatch updateTranslationsAt(
-    int index,
-    ProductOptionTranslationPatch Function(ProductOptionTranslationPatch) patch,
-  ) {
-    patchMap[ProductOption$.translations] = (List<dynamic> list) {
-      var updatedList = List<ProductOptionTranslation>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(ProductOptionTranslationPatch())
-            .applyTo(updatedList[index] as ProductOptionTranslation);
-      }
-      return updatedList;
+    for (final pointer in this.createdAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductOption.createdAtPointer
+            : '${ProductOption.createdAtPointer}$pointer',
+      );
+    }
+    for (final pointer in this.customFields.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductOption.customFieldsPointer
+            : '${ProductOption.customFieldsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.groupId.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductOption.groupIdPointer
+            : '${ProductOption.groupIdPointer}$pointer',
+      );
+    }
+    for (final pointer in this.id.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductOption.idPointer
+            : '${ProductOption.idPointer}$pointer',
+      );
+    }
+    for (final pointer in this.languageCode.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductOption.languageCodePointer
+            : '${ProductOption.languageCodePointer}$pointer',
+      );
+    }
+    for (final pointer in this.name.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductOption.namePointer
+            : '${ProductOption.namePointer}$pointer',
+      );
+    }
+    for (final pointer in this.translations.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductOption.translationsPointer
+            : '${ProductOption.translationsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.updatedAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductOption.updatedAtPointer
+            : '${ProductOption.updatedAtPointer}$pointer',
+      );
+    }
+    return paths;
+  }
+
+  @override
+  ProductOption apply(covariant ProductOption target) {
+    if (isEmpty) return target;
+    return target.copyWith(
+      code: this.code.isUnchanged ? target.code : this.code.valueOrNull,
+      createdAt: this.createdAt.isUnchanged
+          ? target.createdAt
+          : this.createdAt.valueOrNull,
+      customFields: this.customFields.isUnchanged
+          ? target.customFields
+          : this.customFields.valueOrNull,
+      groupId: this.groupId.isUnchanged
+          ? target.groupId
+          : this.groupId.valueOrNull,
+      id: this.id.isUnchanged ? target.id : this.id.valueOrNull,
+      languageCode: this.languageCode.isUnchanged
+          ? target.languageCode
+          : this.languageCode.valueOrNull,
+      name: this.name.isUnchanged ? target.name : this.name.valueOrNull,
+      translations: this.translations.isUnchanged
+          ? target.translations
+          : this.translations.valueOrNull,
+      updatedAt: this.updatedAt.isUnchanged
+          ? target.updatedAt
+          : this.updatedAt.valueOrNull,
+    );
+  }
+
+  @override
+  ProductOptionPatch compose(ZorphyPatch<ProductOption> next) {
+    if (next.isEmpty) return this;
+    if (next is! ProductOptionPatch) {
+      throw ArgumentError.value(
+        next,
+        'next',
+        'ProductOptionPatch cannot compose ${next.runtimeType}',
+      );
+    }
+    if (isEmpty) return next;
+    return ProductOptionPatch(
+      code: next.code.isUnchanged ? this.code : next.code,
+      createdAt: next.createdAt.isUnchanged ? this.createdAt : next.createdAt,
+      customFields: next.customFields.isUnchanged
+          ? this.customFields
+          : next.customFields,
+      groupId: next.groupId.isUnchanged ? this.groupId : next.groupId,
+      id: next.id.isUnchanged ? this.id : next.id,
+      languageCode: next.languageCode.isUnchanged
+          ? this.languageCode
+          : next.languageCode,
+      name: next.name.isUnchanged ? this.name : next.name,
+      translations: next.translations.isUnchanged
+          ? this.translations
+          : next.translations,
+      updatedAt: next.updatedAt.isUnchanged ? this.updatedAt : next.updatedAt,
+    );
+  }
+
+  @override
+  ProductOptionPatch invert(ProductOption before) {
+    return ProductOptionPatch(
+      code: this.code.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.code),
+      createdAt: this.createdAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.createdAt),
+      customFields: this.customFields.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.customFields),
+      groupId: this.groupId.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.groupId),
+      id: this.id.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.id),
+      languageCode: this.languageCode.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.languageCode),
+      name: this.name.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.name),
+      translations: this.translations.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.translations),
+      updatedAt: this.updatedAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.updatedAt),
+    );
+  }
+
+  @override
+  Map<String, Object?> toWire() {
+    final wire = <String, Object?>{};
+    if (this.code.isSet) wire['code'] = this.code.valueOrNull;
+    if (this.createdAt.isSet)
+      wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
+    if (this.customFields.isSet)
+      wire['customFields'] = this.customFields.valueOrNull?.map(
+        (key, value) => MapEntry(key, value),
+      );
+    if (this.groupId.isSet) wire['groupId'] = this.groupId.valueOrNull;
+    if (this.id.isSet) wire['id'] = this.id.valueOrNull;
+    if (this.languageCode.isSet)
+      wire['languageCode'] = this.languageCode.valueOrNull == null
+          ? null
+          : EnumName(this.languageCode.valueOrNull!).name;
+    if (this.name.isSet) wire['name'] = this.name.valueOrNull;
+    if (this.translations.isSet)
+      wire['translations'] = this.translations.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.updatedAt.isSet)
+      wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
+    return wire;
+  }
+
+  Map<String, Object?> toEnvelope({Object? principalKey}) {
+    return <String, Object?>{
+      'entityType': 'ProductOption',
+      'patchKind': 'ProductOption',
+      'principalKey': principalKey,
+      'ops': toWire(),
     };
-    return this;
   }
 
-  ProductOptionPatch withUpdatedAt(DateTime? value) {
-    patchMap[ProductOption$.updatedAt] = value;
-    return this;
+  static ProductOptionPatch diff(ProductOption previous, ProductOption next) {
+    if (identical(previous, next)) return ProductOptionPatch();
+    final patch_code = previous.code != next.code
+        ? PatchValue<String>.set(next.code)
+        : const PatchValue<String>.unchanged();
+    final patch_createdAt = previous.createdAt != next.createdAt
+        ? PatchValue<DateTime>.set(next.createdAt)
+        : const PatchValue<DateTime>.unchanged();
+    final patch_customFields =
+        !zorphyCollectionEquals(previous.customFields, next.customFields)
+        ? PatchValue<Map<String, dynamic>?>.set(next.customFields)
+        : const PatchValue<Map<String, dynamic>?>.unchanged();
+    final patch_groupId = previous.groupId != next.groupId
+        ? PatchValue<String>.set(next.groupId)
+        : const PatchValue<String>.unchanged();
+    final patch_id = previous.id != next.id
+        ? PatchValue<String>.set(next.id)
+        : const PatchValue<String>.unchanged();
+    final patch_languageCode = previous.languageCode != next.languageCode
+        ? PatchValue<LanguageCode>.set(next.languageCode)
+        : const PatchValue<LanguageCode>.unchanged();
+    final patch_name = previous.name != next.name
+        ? PatchValue<String>.set(next.name)
+        : const PatchValue<String>.unchanged();
+    final patch_translations =
+        !zorphyCollectionEquals(previous.translations, next.translations)
+        ? PatchValue<List<ProductOptionTranslation>>.set(next.translations)
+        : const PatchValue<List<ProductOptionTranslation>>.unchanged();
+    final patch_updatedAt = previous.updatedAt != next.updatedAt
+        ? PatchValue<DateTime>.set(next.updatedAt)
+        : const PatchValue<DateTime>.unchanged();
+    return ProductOptionPatch(
+      code: patch_code,
+      createdAt: patch_createdAt,
+      customFields: patch_customFields,
+      groupId: patch_groupId,
+      id: patch_id,
+      languageCode: patch_languageCode,
+      name: patch_name,
+      translations: patch_translations,
+      updatedAt: patch_updatedAt,
+    );
+  }
+
+  static ZorphyBoundaryResult<ProductOptionPatch> fromWire(
+    Map<String, Object?> raw,
+  ) {
+    final violations = <FieldViolation>[];
+    final ops = ZorphyPatchWire.opsOf(raw, '', violations);
+    final prefix = ZorphyPatchWire.opsPathOf(raw);
+    PatchValue<String>? codeValue;
+    if (ops != null && ops.containsKey('code')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['code'],
+        '$prefix/code',
+        violations,
+      );
+      codeValue = (() {
+        final codeDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/code',
+          violations,
+        );
+        return codeDecoded == null ? null : PatchValue<String>.set(codeDecoded);
+      })();
+    }
+    PatchValue<DateTime>? createdAtValue;
+    if (ops != null && ops.containsKey('createdAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['createdAt'],
+        '$prefix/createdAt',
+        violations,
+      );
+      createdAtValue = (() {
+        final createdAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/createdAt',
+          violations,
+        );
+        return createdAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(createdAtDecoded);
+      })();
+    }
+    PatchValue<Map<String, dynamic>?>? customFieldsValue;
+    if (ops != null && ops.containsKey('customFields')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['customFields'],
+        '$prefix/customFields',
+        violations,
+      );
+      customFieldsValue = (() {
+        if (rawValue == null)
+          return PatchValue<Map<String, dynamic>?>.set(null);
+        final customFieldsDecoded = ZorphyPatchWire.mapValue<String, dynamic>(
+          rawValue,
+          '$prefix/customFields',
+          violations,
+          decodeKey: (key, keyPath, violations) =>
+              ZorphyPatchWire.as<String>(key, keyPath, violations),
+          decodeValue: (entry, entryPath, violations) =>
+              ZorphyPatchWire.as<dynamic>(
+                entry,
+                entryPath,
+                violations,
+                nullable: true,
+              ),
+        );
+        return customFieldsDecoded == null
+            ? null
+            : PatchValue<Map<String, dynamic>?>.set(customFieldsDecoded);
+      })();
+    }
+    PatchValue<String>? groupIdValue;
+    if (ops != null && ops.containsKey('groupId')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['groupId'],
+        '$prefix/groupId',
+        violations,
+      );
+      groupIdValue = (() {
+        final groupIdDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/groupId',
+          violations,
+        );
+        return groupIdDecoded == null
+            ? null
+            : PatchValue<String>.set(groupIdDecoded);
+      })();
+    }
+    PatchValue<String>? idValue;
+    if (ops != null && ops.containsKey('id')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['id'],
+        '$prefix/id',
+        violations,
+      );
+      idValue = (() {
+        final idDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/id',
+          violations,
+        );
+        return idDecoded == null ? null : PatchValue<String>.set(idDecoded);
+      })();
+    }
+    PatchValue<LanguageCode>? languageCodeValue;
+    if (ops != null && ops.containsKey('languageCode')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['languageCode'],
+        '$prefix/languageCode',
+        violations,
+      );
+      languageCodeValue = (() {
+        final languageCodeDecoded = ZorphyPatchWire.enumByName<LanguageCode>(
+          LanguageCode.values,
+          rawValue,
+          '$prefix/languageCode',
+          violations,
+        );
+        return languageCodeDecoded == null
+            ? null
+            : PatchValue<LanguageCode>.set(languageCodeDecoded);
+      })();
+    }
+    PatchValue<String>? nameValue;
+    if (ops != null && ops.containsKey('name')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['name'],
+        '$prefix/name',
+        violations,
+      );
+      nameValue = (() {
+        final nameDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/name',
+          violations,
+        );
+        return nameDecoded == null ? null : PatchValue<String>.set(nameDecoded);
+      })();
+    }
+    PatchValue<List<ProductOptionTranslation>>? translationsValue;
+    if (ops != null && ops.containsKey('translations')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['translations'],
+        '$prefix/translations',
+        violations,
+      );
+      translationsValue = (() {
+        final translationsDecoded =
+            ZorphyPatchWire.listValue<ProductOptionTranslation>(
+              rawValue,
+              '$prefix/translations',
+              violations,
+              (element, elementPath, violations) =>
+                  ZorphyPatchWire.as<ProductOptionTranslation>(
+                    element,
+                    elementPath,
+                    violations,
+                  ),
+            );
+        return translationsDecoded == null
+            ? null
+            : PatchValue<List<ProductOptionTranslation>>.set(
+                translationsDecoded,
+              );
+      })();
+    }
+    PatchValue<DateTime>? updatedAtValue;
+    if (ops != null && ops.containsKey('updatedAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['updatedAt'],
+        '$prefix/updatedAt',
+        violations,
+      );
+      updatedAtValue = (() {
+        final updatedAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/updatedAt',
+          violations,
+        );
+        return updatedAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(updatedAtDecoded);
+      })();
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ProductOptionPatch>(
+        targetType: 'ProductOptionPatch',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ProductOptionPatch>(
+      ProductOptionPatch(
+        code: codeValue ?? const PatchValue<String>.unchanged(),
+        createdAt: createdAtValue ?? const PatchValue<DateTime>.unchanged(),
+        customFields:
+            customFieldsValue ??
+            const PatchValue<Map<String, dynamic>?>.unchanged(),
+        groupId: groupIdValue ?? const PatchValue<String>.unchanged(),
+        id: idValue ?? const PatchValue<String>.unchanged(),
+        languageCode:
+            languageCodeValue ?? const PatchValue<LanguageCode>.unchanged(),
+        name: nameValue ?? const PatchValue<String>.unchanged(),
+        translations:
+            translationsValue ??
+            const PatchValue<List<ProductOptionTranslation>>.unchanged(),
+        updatedAt: updatedAtValue ?? const PatchValue<DateTime>.unchanged(),
+      ),
+    );
   }
 }
 
-/// Field descriptors for [ProductOption] query construction
-abstract final class ProductOptionFields {
-  static const code = Field<ProductOption, String>('code', _$code);
+class ProductOptionMockData {
+  ProductOptionMockData._();
 
-  static const createdAt = Field<ProductOption, DateTime>(
-    'createdAt',
-    _$createdAt,
+  static ProductOption single({int seed = 0, int depth = 0}) {
+    return ProductOption.fromTrusted(
+      code: 'code-${seed}',
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      customFields: {},
+      groupId: 'groupid-${seed}',
+      id: 'id-${seed}',
+      languageCode: LanguageCode.values[seed % LanguageCode.values.length],
+      name: 'name-${seed}',
+      translations: [],
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
+    );
+  }
+
+  static ProductOption? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<ProductOption> list({int count = 10}) {
+    return List<ProductOption>.generate(count, (index) => single(seed: index));
+  }
+
+  static ProductOptionPatch samplePatch() {
+    var patch = ProductOptionPatch();
+    patch = patch.withCode('code-${0}');
+    patch = patch.withCreatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
+    );
+    patch = patch.withCustomFields({});
+    patch = patch.withGroupId('groupid-${0}');
+    patch = patch.withId('id-${0}');
+    patch = patch.withLanguageCode(
+      LanguageCode.values[0 % LanguageCode.values.length],
+    );
+    patch = patch.withName('name-${0}');
+    patch = patch.withTranslations([]);
+    patch = patch.withUpdatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
+    );
+    return patch;
+  }
+}
+
+class ProductOptionWireFixtures {
+  ProductOptionWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ProductOptionMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..remove('code'));
+    maps.add(Map<String, Object?>.of(base)..['code'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('createdAt'));
+    maps.add(Map<String, Object?>.of(base)..['createdAt'] = 'not-a-datetime');
+    maps.add(Map<String, Object?>.of(base)..['customFields'] = 'not-a-map');
+    maps.add(Map<String, Object?>.of(base)..remove('groupId'));
+    maps.add(Map<String, Object?>.of(base)..['groupId'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('id'));
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('languageCode'));
+    maps.add(Map<String, Object?>.of(base)..remove('name'));
+    maps.add(Map<String, Object?>.of(base)..['name'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('translations'));
+    maps.add(Map<String, Object?>.of(base)..['translations'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('updatedAt'));
+    maps.add(Map<String, Object?>.of(base)..['updatedAt'] = 'not-a-datetime');
+    return maps;
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
+  return null;
+}
 
-  static const customFields = Field<ProductOption, Map<String, dynamic>?>(
-    'customFields',
-    _$customFields,
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
   );
+  return null;
+}
 
-  static const groupId = Field<ProductOption, String>('groupId', _$groupId);
-
-  static const id = Field<ProductOption, String>('id', _$id);
-
-  static const languageCode = Field<ProductOption, LanguageCode>(
-    'languageCode',
-    _$languageCode,
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
   );
+  return null;
+}
 
-  static const name = Field<ProductOption, String>('name', _$name);
+DateTime? _boundaryDateTime(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is DateTime) return value;
+  if (value is String) {
+    final parsed = DateTime.tryParse(value);
+    if (parsed != null) return parsed;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'DateTime (ISO-8601 String)',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
 
-  static const translations =
-      Field<ProductOption, List<ProductOptionTranslation>>(
-        'translations',
-        _$translations,
+/// Typed lenses over [ProductOption] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `ProductOption.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ProductOptionLenses {
+  const ProductOptionLenses();
+
+  ZorphyLens<ProductOption, String> get code =>
+      const ZorphyLens<ProductOption, String>(
+        path: ProductOption.codePointer,
+        get: _getCode,
+        set: _setCode,
       );
 
-  static const updatedAt = Field<ProductOption, DateTime>(
-    'updatedAt',
-    _$updatedAt,
-  );
+  static String _getCode(ProductOption root) => root.code;
 
-  static String _$code(ProductOption e) {
-    return e.code;
-  }
+  static ProductOption _setCode(ProductOption root, String value) =>
+      root.copyWith(code: value);
 
-  static DateTime _$createdAt(ProductOption e) {
-    return e.createdAt;
-  }
+  ZorphyLens<ProductOption, DateTime> get createdAt =>
+      const ZorphyLens<ProductOption, DateTime>(
+        path: ProductOption.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
 
-  static Map<String, dynamic>? _$customFields(ProductOption e) {
-    return e.customFields;
-  }
+  static DateTime _getCreatedAt(ProductOption root) => root.createdAt;
 
-  static String _$groupId(ProductOption e) {
-    return e.groupId;
-  }
+  static ProductOption _setCreatedAt(ProductOption root, DateTime value) =>
+      root.copyWith(createdAt: value);
 
-  static String _$id(ProductOption e) {
-    return e.id;
-  }
+  ZorphyLens<ProductOption, Map<String, dynamic>?> get customFields =>
+      const ZorphyLens<ProductOption, Map<String, dynamic>?>(
+        path: ProductOption.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
 
-  static LanguageCode _$languageCode(ProductOption e) {
-    return e.languageCode;
-  }
+  static Map<String, dynamic>? _getCustomFields(ProductOption root) =>
+      root.customFields;
 
-  static String _$name(ProductOption e) {
-    return e.name;
-  }
+  static ProductOption _setCustomFields(
+    ProductOption root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(customFields: value);
 
-  static List<ProductOptionTranslation> _$translations(ProductOption e) {
-    return e.translations;
-  }
+  ZorphyLens<ProductOption, String> get groupId =>
+      const ZorphyLens<ProductOption, String>(
+        path: ProductOption.groupIdPointer,
+        get: _getGroupId,
+        set: _setGroupId,
+      );
 
-  static DateTime _$updatedAt(ProductOption e) {
-    return e.updatedAt;
-  }
+  static String _getGroupId(ProductOption root) => root.groupId;
+
+  static ProductOption _setGroupId(ProductOption root, String value) =>
+      root.copyWith(groupId: value);
+
+  ZorphyLens<ProductOption, String> get id =>
+      const ZorphyLens<ProductOption, String>(
+        path: ProductOption.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static String _getId(ProductOption root) => root.id;
+
+  static ProductOption _setId(ProductOption root, String value) =>
+      root.copyWith(id: value);
+
+  ZorphyLens<ProductOption, LanguageCode> get languageCode =>
+      const ZorphyLens<ProductOption, LanguageCode>(
+        path: ProductOption.languageCodePointer,
+        get: _getLanguageCode,
+        set: _setLanguageCode,
+      );
+
+  static LanguageCode _getLanguageCode(ProductOption root) => root.languageCode;
+
+  static ProductOption _setLanguageCode(
+    ProductOption root,
+    LanguageCode value,
+  ) => root.copyWith(languageCode: value);
+
+  ZorphyLens<ProductOption, String> get name =>
+      const ZorphyLens<ProductOption, String>(
+        path: ProductOption.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static String _getName(ProductOption root) => root.name;
+
+  static ProductOption _setName(ProductOption root, String value) =>
+      root.copyWith(name: value);
+
+  ZorphyLens<ProductOption, List<ProductOptionTranslation>> get translations =>
+      const ZorphyLens<ProductOption, List<ProductOptionTranslation>>(
+        path: ProductOption.translationsPointer,
+        get: _getTranslations,
+        set: _setTranslations,
+      );
+
+  static List<ProductOptionTranslation> _getTranslations(ProductOption root) =>
+      root.translations;
+
+  static ProductOption _setTranslations(
+    ProductOption root,
+    List<ProductOptionTranslation> value,
+  ) => root.copyWith(translations: value);
+
+  ZorphyLens<ProductOption, DateTime> get updatedAt =>
+      const ZorphyLens<ProductOption, DateTime>(
+        path: ProductOption.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static DateTime _getUpdatedAt(ProductOption root) => root.updatedAt;
+
+  static ProductOption _setUpdatedAt(ProductOption root, DateTime value) =>
+      root.copyWith(updatedAt: value);
 }
 
-extension ProductOptionCompareE on ProductOption {
-  Map<String, dynamic> compareToProductOption(ProductOption other) {
-    final Map<String, dynamic> diff = {};
+/// Typed field descriptors over [ProductOption] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `ProductOptionFields.all`.
+abstract final class ProductOptionFields {
+  static const ZorphyField<ProductOption, String> code =
+      ZorphyField<ProductOption, String>(
+        name: 'code',
+        jsonKey: 'code',
+        pointer: ProductOption.codePointer,
+        get: _getCode,
+        set: _setCode,
+      );
 
-    if (code != other.code) {
-      diff['code'] = () => other.code;
-    }
+  static const ZorphyField<ProductOption, DateTime> createdAt =
+      ZorphyField<ProductOption, DateTime>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: ProductOption.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
 
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
+  static const ZorphyField<ProductOption, Map<String, dynamic>?> customFields =
+      ZorphyField<ProductOption, Map<String, dynamic>?>(
+        name: 'customFields',
+        jsonKey: 'customFields',
+        pointer: ProductOption.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
 
-    if (customFields != other.customFields) {
-      diff['customFields'] = () => other.customFields;
-    }
+  static const ZorphyField<ProductOption, String> groupId =
+      ZorphyField<ProductOption, String>(
+        name: 'groupId',
+        jsonKey: 'groupId',
+        pointer: ProductOption.groupIdPointer,
+        get: _getGroupId,
+        set: _setGroupId,
+      );
 
-    if (groupId != other.groupId) {
-      diff['groupId'] = () => other.groupId;
-    }
+  static const ZorphyField<ProductOption, String> id =
+      ZorphyField<ProductOption, String>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: ProductOption.idPointer,
+        get: _getId,
+        set: _setId,
+      );
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  static const ZorphyField<ProductOption, LanguageCode> languageCode =
+      ZorphyField<ProductOption, LanguageCode>(
+        name: 'languageCode',
+        jsonKey: 'languageCode',
+        pointer: ProductOption.languageCodePointer,
+        get: _getLanguageCode,
+        set: _setLanguageCode,
+      );
 
-    if (languageCode != other.languageCode) {
-      diff['languageCode'] = () => other.languageCode;
-    }
+  static const ZorphyField<ProductOption, String> name =
+      ZorphyField<ProductOption, String>(
+        name: 'name',
+        jsonKey: 'name',
+        pointer: ProductOption.namePointer,
+        get: _getName,
+        set: _setName,
+      );
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
+  static const ZorphyField<ProductOption, List<ProductOptionTranslation>>
+  translations = ZorphyField<ProductOption, List<ProductOptionTranslation>>(
+    name: 'translations',
+    jsonKey: 'translations',
+    pointer: ProductOption.translationsPointer,
+    get: _getTranslations,
+    set: _setTranslations,
+  );
 
-    if (translations != other.translations) {
-      diff['translations'] = () => other.translations;
-    }
+  static const ZorphyField<ProductOption, DateTime> updatedAt =
+      ZorphyField<ProductOption, DateTime>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: ProductOption.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
 
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
+  static final List<ZorphyField<ProductOption, Object?>> all =
+      List.unmodifiable([
+        code.asObject,
+        createdAt.asObject,
+        customFields.asObject,
+        groupId.asObject,
+        id.asObject,
+        languageCode.asObject,
+        name.asObject,
+        translations.asObject,
+        updatedAt.asObject,
+      ]);
+
+  static String _getCode(ProductOption root) => root.code;
+
+  static ProductOption _setCode(ProductOption root, String value) =>
+      root.copyWith(code: value);
+
+  static DateTime _getCreatedAt(ProductOption root) => root.createdAt;
+
+  static ProductOption _setCreatedAt(ProductOption root, DateTime value) =>
+      root.copyWith(createdAt: value);
+
+  static Map<String, dynamic>? _getCustomFields(ProductOption root) =>
+      root.customFields;
+
+  static ProductOption _setCustomFields(
+    ProductOption root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(customFields: value);
+
+  static String _getGroupId(ProductOption root) => root.groupId;
+
+  static ProductOption _setGroupId(ProductOption root, String value) =>
+      root.copyWith(groupId: value);
+
+  static String _getId(ProductOption root) => root.id;
+
+  static ProductOption _setId(ProductOption root, String value) =>
+      root.copyWith(id: value);
+
+  static LanguageCode _getLanguageCode(ProductOption root) => root.languageCode;
+
+  static ProductOption _setLanguageCode(
+    ProductOption root,
+    LanguageCode value,
+  ) => root.copyWith(languageCode: value);
+
+  static String _getName(ProductOption root) => root.name;
+
+  static ProductOption _setName(ProductOption root, String value) =>
+      root.copyWith(name: value);
+
+  static List<ProductOptionTranslation> _getTranslations(ProductOption root) =>
+      root.translations;
+
+  static ProductOption _setTranslations(
+    ProductOption root,
+    List<ProductOptionTranslation> value,
+  ) => root.copyWith(translations: value);
+
+  static DateTime _getUpdatedAt(ProductOption root) => root.updatedAt;
+
+  static ProductOption _setUpdatedAt(ProductOption root, DateTime value) =>
+      root.copyWith(updatedAt: value);
+}
+
+/// The reflection-free descriptor for [ProductOption] (issue #251).
+final class _ProductOptionDescriptor
+    implements ZorphySingleKeyDescriptor<ProductOption> {
+  const _ProductOptionDescriptor._();
+
+  String get typeName {
+    return 'ProductOption';
+  }
+
+  int get schemaVersion {
+    return 1;
+  }
+
+  Map<String, Object?> Function(Map<String, Object?> raw, int fromVersion)?
+  get migrateWire {
+    return null;
+  }
+
+  List<Field<ProductOption, Object?>> get principalKeyFields {
+    return [
+      Field<ProductOption, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+    ];
+  }
+
+  Field<ProductOption, Object?> get principalKeyField {
+    return principalKeyFields.single;
+  }
+
+  Map<String, Object?> encodeKey(ProductOption entity) {
+    return <String, Object?>{'id': entity.id};
+  }
+
+  ZorphyBoundaryResult<void> validateKey(ProductOption entity) {
+    final violations = <FieldViolation>[];
+    if (violations.isEmpty) return const BoundaryOk<void>(null);
+    return BoundaryErr<void>(
+      targetType: 'ProductOption',
+      violations: List<FieldViolation>.unmodifiable(violations),
+    );
+  }
+
+  String keyDigest(ProductOption entity) {
+    return _keySegment('id', entity.id);
+  }
+
+  static String _keySegment(String field, Object? value) {
+    final text = value == null ? '' : value.toString();
+    final tag = value == null ? '~' : '=';
+    return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  Object? keyComponent(ProductOption entity, String field) {
+    switch (field) {
+      case 'id':
+        return entity.id;
     }
-    return diff;
+    return null;
+  }
+
+  ZorphyBoundaryResult<String> decodeKey(Map<String, Object?> key) {
+    final violations = <FieldViolation>[];
+    final c0 = key['id'];
+    if (c0 is! String) {
+      violations.add(
+        FieldViolation(
+          path: ProductOption.idPointer,
+          expected: 'String',
+          actual: c0 == null ? 'null' : c0.runtimeType.toString(),
+          code: c0 == null ? 'missing_principal_key' : 'invalid_principal_key',
+        ),
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr(
+        targetType: 'ProductOption',
+        violations: List<FieldViolation>.unmodifiable(violations),
+      );
+    }
+    return BoundaryOk(c0 as String);
+  }
+
+  List<Field<ProductOption, Object?>> get fields {
+    return [
+      Field<ProductOption, Object?>(
+        'code',
+        (entity) => entity.code,
+        (entity, value) => entity.copyWith(code: value as String),
+      ),
+      Field<ProductOption, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as DateTime),
+      ),
+      Field<ProductOption, Object?>(
+        'customFields',
+        (entity) => entity.customFields,
+        (entity, value) =>
+            entity.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      Field<ProductOption, Object?>(
+        'groupId',
+        (entity) => entity.groupId,
+        (entity, value) => entity.copyWith(groupId: value as String),
+      ),
+      Field<ProductOption, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+      Field<ProductOption, Object?>(
+        'languageCode',
+        (entity) => entity.languageCode,
+        (entity, value) => entity.copyWith(languageCode: value as LanguageCode),
+      ),
+      Field<ProductOption, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as String),
+      ),
+      Field<ProductOption, Object?>(
+        'translations',
+        (entity) => entity.translations,
+        (entity, value) => entity.copyWith(
+          translations: value as List<ProductOptionTranslation>,
+        ),
+      ),
+      Field<ProductOption, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as DateTime),
+      ),
+    ];
+  }
+
+  List<ZorphyIndex<ProductOption>> get indexes {
+    return const <ZorphyIndex<ProductOption>>[];
+  }
+
+  ZorphyPatch<ProductOption> diff(ProductOption previous, ProductOption next) {
+    return ProductOptionPatch.diff(previous, next);
+  }
+
+  ProductOption applyPatch(
+    ProductOption entity,
+    ZorphyPatch<ProductOption> patch,
+  ) {
+    return patch.apply(entity);
+  }
+
+  Map<String, Object?> toWire(ProductOption entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ProductOption> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ProductOption.fromWire(raw, mode: mode);
+  }
+
+  Object principalKeyOf(ProductOption entity) {
+    return entity.id;
+  }
+
+  Field<ProductOption, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+
+  Set<String> conflictingPaths(
+    ZorphyPatch<ProductOption> a,
+    ZorphyPatch<ProductOption> b,
+  ) {
+    final mine = a.toWire().keys.toSet();
+    final theirs = b.toWire().keys.toSet();
+    return <String>{for (final key in mine.intersection(theirs)) '/$key'};
+  }
+
+  ZorphyPatch<ProductOption> composePatches(
+    ZorphyPatch<ProductOption> base,
+    ZorphyPatch<ProductOption> next,
+  ) {
+    return base.compose(next);
   }
 }

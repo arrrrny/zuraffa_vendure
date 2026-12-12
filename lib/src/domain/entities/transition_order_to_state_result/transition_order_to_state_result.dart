@@ -1,5 +1,3 @@
-import 'package:json_annotation/json_annotation.dart';
-
 import '../discount/discount.dart';
 import '../fulfillment/fulfillment.dart';
 import '../history_entry_list/history_entry_list.dart';
@@ -13,8 +11,8 @@ import '../surcharge/surcharge.dart';
 import '../enums/currency_code.dart';
 import '../enums/error_code.dart';
 import '../enums/order_type.dart';
-
-part 'transition_order_to_state_result.g.dart';
+import '../enum_wire.dart';
+part 'transition_order_to_state_result.json.dart';
 
 sealed class TransitionOrderToStateResult {
   const TransitionOrderToStateResult._();
@@ -23,8 +21,10 @@ sealed class TransitionOrderToStateResult {
     final runtimeType = json['runtimeType'] as String?;
     switch (runtimeType) {
       case 'order':
+        // TODO(trust-boundary): handle BoundaryErr
         return Order.fromJson(json);
       case 'orderStateTransitionError':
+        // TODO(trust-boundary): handle BoundaryErr
         return OrderStateTransitionError.fromJson(json);
       default:
         throw ArgumentError(
@@ -36,7 +36,6 @@ sealed class TransitionOrderToStateResult {
   Map<String, dynamic> toJson();
 }
 
-@JsonSerializable(explicitToJson: true)
 class Order extends TransitionOrderToStateResult {
   bool? active;
   OrderAddress? billingAddress;
@@ -105,7 +104,6 @@ class Order extends TransitionOrderToStateResult {
   Map<String, dynamic> toJson() => _$OrderToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class OrderStateTransitionError extends TransitionOrderToStateResult {
   ErrorCode? errorCode;
   String? fromState;

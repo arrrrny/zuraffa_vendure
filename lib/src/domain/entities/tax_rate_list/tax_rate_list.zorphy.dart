@@ -1,197 +1,367 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'tax_rate_list.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class TaxRateList {
-  TaxRateList({
-    required List<TaxRate> this.items,
-    required int this.totalItems,
-  });
-
-  factory TaxRateList.fromJson(Map<String, dynamic> json) =>
-      _$TaxRateListFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class TaxRateList implements ZorphyValueBase {
+  TaxRateList.fromTrusted({
+    required List<TaxRate> items,
+    required this.totalItems,
+  }) : items = List<TaxRate>.of(items);
 
   final List<TaxRate> items;
 
   final int totalItems;
 
-  TaxRateList copyWith({List<TaxRate>? items, int? totalItems}) {
-    return TaxRateList(
-      items: items ?? this.items,
-      totalItems: totalItems ?? this.totalItems,
-    );
-  }
+  static const TaxRateListLenses lenses = TaxRateListLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  TaxRateList copyWithField<T>(Field<TaxRateList, T> field, T value) {
-    switch (field.name) {
-      case 'items':
-        return copyWith(items: value as List<TaxRate>);
-      case 'totalItems':
-        return copyWith(totalItems: value as int);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'TaxRateList has no settable field with this name',
-        );
-    }
-  }
+  static const String itemsPointer = '/items';
 
-  TaxRateList copyWithTaxRateList({List<TaxRate>? items, int? totalItems}) {
-    return copyWith(items: items, totalItems: totalItems);
-  }
+  static const String totalItemsPointer = '/totalItems';
 
-  TaxRateList patchWithTaxRateList([TaxRateListPatch? patchInput]) {
-    final _patcher = patchInput ?? TaxRateListPatch();
-    final _patchMap = _patcher.patchMap;
-    return TaxRateList(
-      items: _patchMap.containsKey(TaxRateList$.items)
-          ? ((_patchMap[TaxRateList$.items] is Function)
-                    ? _patchMap[TaxRateList$.items](this.items)
-                    : (_patchMap[TaxRateList$.items] is Patch)
-                    ? _patchMap[TaxRateList$.items].applyTo(this.items)
-                    : _patchMap[TaxRateList$.items])
-                as List<TaxRate>
-          : this.items,
-      totalItems: _patchMap.containsKey(TaxRateList$.totalItems)
-          ? ((_patchMap[TaxRateList$.totalItems] is Function)
-                    ? _patchMap[TaxRateList$.totalItems](this.totalItems)
-                    : (_patchMap[TaxRateList$.totalItems] is Patch)
-                    ? _patchMap[TaxRateList$.totalItems].applyTo(
-                        this.totalItems,
-                      )
-                    : _patchMap[TaxRateList$.totalItems])
-                as int
-          : this.totalItems,
-    );
-  }
+  TaxRateListCopyWith get copyWith => _TaxRateListCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is TaxRateList &&
-        items == other.items &&
-        totalItems == other.totalItems;
+        ZorphyCollections.equals(this.items, other.items) &&
+        this.totalItems == other.totalItems;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.items, this.totalItems);
-  }
+  int get hashCode =>
+      Object.hashAll([ZorphyCollections.hash(items), totalItems]);
 
   @override
-  String toString() {
-    return 'TaxRateList(' +
-        'items: ${items}' +
-        ', ' +
-        'totalItems: ${totalItems})';
-  }
+  String toString() =>
+      'TaxRateList(items: ${items}, totalItems: ${totalItems})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$TaxRateListToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<TaxRateList> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension TaxRateListPropertyHelpers on TaxRateList {
-  bool get hasItems {
-    return this.items.isNotEmpty;
-  }
-
-  bool get noItems {
-    return this.items.isEmpty;
-  }
-}
-
-extension TaxRateListSerialization on TaxRateList {
-  Map<String, dynamic> toJson() {
-    return _$TaxRateListToJson(this);
-  }
-}
-
-enum TaxRateList$ { items, totalItems }
-
-class TaxRateListPatch extends PatchBase<TaxRateList, TaxRateList$> {
-  TaxRateList applyTo(TaxRateList entity) {
-    return entity.patchWithTaxRateList(this);
-  }
-
-  TaxRateListPatch withItems(List<TaxRate>? value) {
-    patchMap[TaxRateList$.items] = value;
-    return this;
-  }
-
-  TaxRateListPatch updateItemsAt(
-    int index,
-    TaxRatePatch Function(TaxRatePatch) patch,
-  ) {
-    patchMap[TaxRateList$.items] = (List<dynamic> list) {
-      var updatedList = List<TaxRate>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(TaxRatePatch())
-            .applyTo(updatedList[index] as TaxRate);
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<TaxRateList>(
+        targetType: 'TaxRateList',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'items', 'totalItems'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
       }
-      return updatedList;
+    }
+    final Object? raw_items = rawMap['items'];
+    List<TaxRate>? _items;
+    final list_items = _boundaryList(raw_items, itemsPointer, violations);
+    if (list_items != null) {
+      final decoded_items = <TaxRate>[];
+      for (var i = 0; i < list_items.length; i++) {
+        final path_items = itemsPointer + '[$i]';
+        final element_items = _boundaryObject(
+          list_items[i],
+          path_items,
+          violations,
+        );
+        if (element_items != null) {
+          TaxRate.fromWire(
+            element_items,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_items.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_items),
+            ),
+          );
+        }
+      }
+      _items = decoded_items;
+    }
+    final Object? raw_totalItems = rawMap['totalItems'];
+    final int? _totalItems = _boundaryAs<int>(
+      raw_totalItems,
+      totalItemsPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<TaxRateList>(
+        targetType: 'TaxRateList',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<TaxRateList>(
+      TaxRateList.fromTrusted(items: _items!, totalItems: _totalItems!),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding TaxRateList',
+      );
+    }
+    final map = <String, Object?>{};
+    map['items'] = this.items
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['totalItems'] = this.totalItems;
+    return map;
+  }
+
+  static ZorphyBoundaryResult<TaxRateList> fromJson(Map<String, dynamic> json) {
+    return TaxRateList.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [TaxRateList].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<TaxRateList, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      itemsPointer => ZorphyLens<TaxRateList, Object?>(
+        path: itemsPointer,
+        get: (root) => root.items,
+        set: (root, value) => root.copyWith(items: value as List<TaxRate>),
+      ),
+      totalItemsPointer => ZorphyLens<TaxRateList, Object?>(
+        path: totalItemsPointer,
+        get: (root) => root.totalItems,
+        set: (root, value) => root.copyWith(totalItems: value as int),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  TaxRateListPatch withTotalItems(int? value) {
-    patchMap[TaxRateList$.totalItems] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [TaxRateList] query construction
+abstract interface class TaxRateListCopyWith {
+  TaxRateList call({List<TaxRate>? items, int? totalItems});
+}
+
+final class _TaxRateListCopyWith implements TaxRateListCopyWith {
+  const _TaxRateListCopyWith(this._value);
+
+  final TaxRateList _value;
+
+  @override
+  TaxRateList call({Object? items, Object? totalItems}) {
+    _value;
+    return TaxRateList.fromTrusted(
+      items: items == null ? _value.items : items as List<TaxRate>,
+      totalItems: totalItems == null ? _value.totalItems : totalItems as int,
+    );
+  }
+}
+
+class TaxRateListMockData {
+  TaxRateListMockData._();
+
+  static TaxRateList single({int seed = 0, int depth = 0}) {
+    return TaxRateList.fromTrusted(items: [], totalItems: seed % 97 + 372);
+  }
+
+  static TaxRateList? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<TaxRateList> list({int count = 10}) {
+    return List<TaxRateList>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [TaxRateList] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `TaxRateList.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class TaxRateListLenses {
+  const TaxRateListLenses();
+
+  ZorphyLens<TaxRateList, List<TaxRate>> get items =>
+      const ZorphyLens<TaxRateList, List<TaxRate>>(
+        path: TaxRateList.itemsPointer,
+        get: _getItems,
+        set: _setItems,
+      );
+
+  static List<TaxRate> _getItems(TaxRateList root) => root.items;
+
+  static TaxRateList _setItems(TaxRateList root, List<TaxRate> value) =>
+      root.copyWith(items: value);
+
+  ZorphyLens<TaxRateList, int> get totalItems =>
+      const ZorphyLens<TaxRateList, int>(
+        path: TaxRateList.totalItemsPointer,
+        get: _getTotalItems,
+        set: _setTotalItems,
+      );
+
+  static int _getTotalItems(TaxRateList root) => root.totalItems;
+
+  static TaxRateList _setTotalItems(TaxRateList root, int value) =>
+      root.copyWith(totalItems: value);
+}
+
+/// Typed field descriptors over [TaxRateList] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `TaxRateListFields.all`.
 abstract final class TaxRateListFields {
-  static const items = Field<TaxRateList, List<TaxRate>>('items', _$items);
+  static const ZorphyField<TaxRateList, List<TaxRate>> items =
+      ZorphyField<TaxRateList, List<TaxRate>>(
+        name: 'items',
+        jsonKey: 'items',
+        pointer: TaxRateList.itemsPointer,
+        get: _getItems,
+        set: _setItems,
+      );
 
-  static const totalItems = Field<TaxRateList, int>('totalItems', _$totalItems);
+  static const ZorphyField<TaxRateList, int> totalItems =
+      ZorphyField<TaxRateList, int>(
+        name: 'totalItems',
+        jsonKey: 'totalItems',
+        pointer: TaxRateList.totalItemsPointer,
+        get: _getTotalItems,
+        set: _setTotalItems,
+      );
 
-  static List<TaxRate> _$items(TaxRateList e) {
-    return e.items;
-  }
+  static final List<ZorphyField<TaxRateList, Object?>> all = List.unmodifiable([
+    items.asObject,
+    totalItems.asObject,
+  ]);
 
-  static int _$totalItems(TaxRateList e) {
-    return e.totalItems;
-  }
-}
+  static List<TaxRate> _getItems(TaxRateList root) => root.items;
 
-extension TaxRateListCompareE on TaxRateList {
-  Map<String, dynamic> compareToTaxRateList(TaxRateList other) {
-    final Map<String, dynamic> diff = {};
+  static TaxRateList _setItems(TaxRateList root, List<TaxRate> value) =>
+      root.copyWith(items: value);
 
-    if (items != other.items) {
-      diff['items'] = () => other.items;
-    }
+  static int _getTotalItems(TaxRateList root) => root.totalItems;
 
-    if (totalItems != other.totalItems) {
-      diff['totalItems'] = () => other.totalItems;
-    }
-    return diff;
-  }
+  static TaxRateList _setTotalItems(TaxRateList root, int value) =>
+      root.copyWith(totalItems: value);
 }

@@ -5,11 +5,10 @@ import '../order_list/order_list.dart';
 import '../user/user.dart';
 
 part 'customer.zorphy.dart';
-part 'customer.g.dart';
 
 /// Vendure `Customer` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $Customer {
   List<Address>? get addresses;
   DateTime get createdAt;

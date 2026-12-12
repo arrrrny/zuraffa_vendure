@@ -1,198 +1,364 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'facet_value_result.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class FacetValueResult {
-  FacetValueResult({
-    required int this.count,
-    required FacetValue this.facetValue,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class FacetValueResult implements ZorphyValueBase {
+  const FacetValueResult.fromTrusted({
+    required this.count,
+    required this.facetValue,
   });
-
-  factory FacetValueResult.fromJson(Map<String, dynamic> json) =>
-      _$FacetValueResultFromJson(json);
 
   final int count;
 
   final FacetValue facetValue;
 
-  FacetValueResult copyWith({int? count, FacetValue? facetValue}) {
-    return FacetValueResult(
-      count: count ?? this.count,
-      facetValue: facetValue ?? this.facetValue,
-    );
-  }
+  static const FacetValueResultLenses lenses = FacetValueResultLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  FacetValueResult copyWithField<T>(Field<FacetValueResult, T> field, T value) {
-    switch (field.name) {
-      case 'count':
-        return copyWith(count: value as int);
-      case 'facetValue':
-        return copyWith(facetValue: value as FacetValue);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'FacetValueResult has no settable field with this name',
-        );
-    }
-  }
+  static const String countPointer = '/count';
 
-  FacetValueResult copyWithFacetValueResult({
-    int? count,
-    FacetValue? facetValue,
-  }) {
-    return copyWith(count: count, facetValue: facetValue);
-  }
+  static const String facetValuePointer = '/facetValue';
 
-  FacetValueResult patchWithFacetValueResult([
-    FacetValueResultPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? FacetValueResultPatch();
-    final _patchMap = _patcher.patchMap;
-    return FacetValueResult(
-      count: _patchMap.containsKey(FacetValueResult$.count)
-          ? ((_patchMap[FacetValueResult$.count] is Function)
-                    ? _patchMap[FacetValueResult$.count](this.count)
-                    : (_patchMap[FacetValueResult$.count] is Patch)
-                    ? _patchMap[FacetValueResult$.count].applyTo(this.count)
-                    : _patchMap[FacetValueResult$.count])
-                as int
-          : this.count,
-      facetValue: _patchMap.containsKey(FacetValueResult$.facetValue)
-          ? ((_patchMap[FacetValueResult$.facetValue] is Function)
-                    ? _patchMap[FacetValueResult$.facetValue](this.facetValue)
-                    : (_patchMap[FacetValueResult$.facetValue] is Patch)
-                    ? _patchMap[FacetValueResult$.facetValue].applyTo(
-                        this.facetValue,
-                      )
-                    : _patchMap[FacetValueResult$.facetValue])
-                as FacetValue
-          : this.facetValue,
-    );
-  }
+  FacetValueResultCopyWith get copyWith => _FacetValueResultCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is FacetValueResult &&
-        count == other.count &&
-        facetValue == other.facetValue;
+        this.count == other.count &&
+        this.facetValue == other.facetValue;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.count, this.facetValue);
-  }
+  int get hashCode => Object.hashAll([count, facetValue]);
 
   @override
-  String toString() {
-    return 'FacetValueResult(' +
-        'count: ${count}' +
-        ', ' +
-        'facetValue: ${facetValue})';
-  }
+  String toString() =>
+      'FacetValueResult(count: ${count}, facetValue: ${facetValue})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$FacetValueResultToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<FacetValueResult> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<FacetValueResult>(
+        targetType: 'FacetValueResult',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'count', 'facetValue'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_count = rawMap['count'];
+    final int? _count = _boundaryAs<int>(raw_count, countPointer, violations);
+    final Object? raw_facetValue = rawMap['facetValue'];
+    FacetValue? _facetValue;
+    final map_facetValue = _boundaryObject(
+      raw_facetValue,
+      facetValuePointer,
+      violations,
+    );
+    if (map_facetValue != null) {
+      FacetValue.fromWire(
+        map_facetValue,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _facetValue = value;
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, facetValuePointer),
+        ),
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<FacetValueResult>(
+        targetType: 'FacetValueResult',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<FacetValueResult>(
+      FacetValueResult.fromTrusted(count: _count!, facetValue: _facetValue!),
+    );
   }
-}
 
-extension FacetValueResultPropertyHelpers on FacetValueResult {}
-
-extension FacetValueResultSerialization on FacetValueResult {
-  Map<String, dynamic> toJson() {
-    return _$FacetValueResultToJson(this);
-  }
-}
-
-enum FacetValueResult$ { count, facetValue }
-
-class FacetValueResultPatch
-    extends PatchBase<FacetValueResult, FacetValueResult$> {
-  FacetValueResult applyTo(FacetValueResult entity) {
-    return entity.patchWithFacetValueResult(this);
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding FacetValueResult',
+      );
+    }
+    final map = <String, Object?>{};
+    map['count'] = this.count;
+    map['facetValue'] = this.facetValue.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
+    return map;
   }
 
-  FacetValueResultPatch withCount(int? value) {
-    patchMap[FacetValueResult$.count] = value;
-    return this;
-  }
-
-  FacetValueResultPatch withFacetValue(FacetValue? value) {
-    patchMap[FacetValueResult$.facetValue] = value;
-    return this;
-  }
-
-  FacetValueResultPatch withFacetValuePatch(FacetValuePatch patch) {
-    patchMap[FacetValueResult$.facetValue] = patch;
-    return this;
-  }
-
-  FacetValueResultPatch withFacetValuePatchFunc(
-    FacetValuePatch Function(FacetValuePatch) patch,
+  static ZorphyBoundaryResult<FacetValueResult> fromJson(
+    Map<String, dynamic> json,
   ) {
-    patchMap[FacetValueResult$.facetValue] = (dynamic current) {
-      var currentPatch = FacetValuePatch();
-      return patch(currentPatch).applyTo(current as FacetValue);
+    return FacetValueResult.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [FacetValueResult].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<FacetValueResult, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/facetValue/')) {
+        final nested = FacetValue.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<FacetValueResult, FacetValue>(
+          path: facetValuePointer,
+          get: (root) => root.facetValue,
+          set: (root, value) => root.copyWith(facetValue: value as FacetValue),
+        ).then(nested);
+      }
+    }
+    return switch (pointer) {
+      countPointer => ZorphyLens<FacetValueResult, Object?>(
+        path: countPointer,
+        get: (root) => root.count,
+        set: (root, value) => root.copyWith(count: value as int),
+      ),
+      facetValuePointer => ZorphyLens<FacetValueResult, Object?>(
+        path: facetValuePointer,
+        get: (root) => root.facetValue,
+        set: (root, value) => root.copyWith(facetValue: value as FacetValue),
+      ),
+      _ => null,
     };
-    return this;
   }
 }
 
-/// Field descriptors for [FacetValueResult] query construction
-abstract final class FacetValueResultFields {
-  static const count = Field<FacetValueResult, int>('count', _$count);
+abstract interface class FacetValueResultCopyWith {
+  FacetValueResult call({int? count, FacetValue? facetValue});
+}
 
-  static const facetValue = Field<FacetValueResult, FacetValue>(
-    'facetValue',
-    _$facetValue,
+final class _FacetValueResultCopyWith implements FacetValueResultCopyWith {
+  const _FacetValueResultCopyWith(this._value);
+
+  final FacetValueResult _value;
+
+  @override
+  FacetValueResult call({Object? count, Object? facetValue}) {
+    _value;
+    return FacetValueResult.fromTrusted(
+      count: count == null ? _value.count : count as int,
+      facetValue: facetValue == null
+          ? _value.facetValue
+          : facetValue as FacetValue,
+    );
+  }
+}
+
+class FacetValueResultMockData {
+  FacetValueResultMockData._();
+
+  static FacetValueResult single({int seed = 0, int depth = 0}) {
+    throw UnsupportedError(
+      'FacetValueResultMockData has no seedable value: facetValue is FacetValue, which this emitter cannot seed',
+    );
+  }
+
+  static FacetValueResult? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<FacetValueResult> list({int count = 10}) {
+    return List<FacetValueResult>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
-
-  static int _$count(FacetValueResult e) {
-    return e.count;
-  }
-
-  static FacetValue _$facetValue(FacetValueResult e) {
-    return e.facetValue;
-  }
+  return null;
 }
 
-extension FacetValueResultCompareE on FacetValueResult {
-  Map<String, dynamic> compareToFacetValueResult(FacetValueResult other) {
-    final Map<String, dynamic> diff = {};
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
 
-    if (count != other.count) {
-      diff['count'] = () => other.count;
-    }
+/// Typed lenses over [FacetValueResult] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `FacetValueResult.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class FacetValueResultLenses {
+  const FacetValueResultLenses();
 
-    if (facetValue != other.facetValue) {
-      diff['facetValue'] = () => other.facetValue;
-    }
-    return diff;
-  }
+  ZorphyLens<FacetValueResult, int> get count =>
+      const ZorphyLens<FacetValueResult, int>(
+        path: FacetValueResult.countPointer,
+        get: _getCount,
+        set: _setCount,
+      );
+
+  static int _getCount(FacetValueResult root) => root.count;
+
+  static FacetValueResult _setCount(FacetValueResult root, int value) =>
+      root.copyWith(count: value);
+
+  ZorphyLens<FacetValueResult, FacetValue> get facetValue =>
+      const ZorphyLens<FacetValueResult, FacetValue>(
+        path: FacetValueResult.facetValuePointer,
+        get: _getFacetValue,
+        set: _setFacetValue,
+      );
+
+  static FacetValue _getFacetValue(FacetValueResult root) => root.facetValue;
+
+  static FacetValueResult _setFacetValue(
+    FacetValueResult root,
+    FacetValue value,
+  ) => root.copyWith(facetValue: value);
+}
+
+/// Typed field descriptors over [FacetValueResult] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `FacetValueResultFields.all`.
+abstract final class FacetValueResultFields {
+  static const ZorphyField<FacetValueResult, int> count =
+      ZorphyField<FacetValueResult, int>(
+        name: 'count',
+        jsonKey: 'count',
+        pointer: FacetValueResult.countPointer,
+        get: _getCount,
+        set: _setCount,
+      );
+
+  static const ZorphyField<FacetValueResult, FacetValue> facetValue =
+      ZorphyField<FacetValueResult, FacetValue>(
+        name: 'facetValue',
+        jsonKey: 'facetValue',
+        pointer: FacetValueResult.facetValuePointer,
+        get: _getFacetValue,
+        set: _setFacetValue,
+      );
+
+  static final List<ZorphyField<FacetValueResult, Object?>> all =
+      List.unmodifiable([count.asObject, facetValue.asObject]);
+
+  static int _getCount(FacetValueResult root) => root.count;
+
+  static FacetValueResult _setCount(FacetValueResult root, int value) =>
+      root.copyWith(count: value);
+
+  static FacetValue _getFacetValue(FacetValueResult root) => root.facetValue;
+
+  static FacetValueResult _setFacetValue(
+    FacetValueResult root,
+    FacetValue value,
+  ) => root.copyWith(facetValue: value);
 }

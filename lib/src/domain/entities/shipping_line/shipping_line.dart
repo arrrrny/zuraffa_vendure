@@ -4,11 +4,10 @@ import '../discount/discount.dart';
 import '../shipping_method/shipping_method.dart';
 
 part 'shipping_line.zorphy.dart';
-part 'shipping_line.g.dart';
 
 /// Vendure `ShippingLine` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $ShippingLine {
   double get discountedPrice;
   double get discountedPriceWithTax;

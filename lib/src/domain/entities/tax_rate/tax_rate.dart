@@ -5,11 +5,10 @@ import '../tax_category/tax_category.dart';
 import '../zone/zone.dart';
 
 part 'tax_rate.zorphy.dart';
-part 'tax_rate.g.dart';
 
 /// Vendure `TaxRate` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $TaxRate {
   TaxCategory get category;
   DateTime get createdAt;

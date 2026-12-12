@@ -1,186 +1,362 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'tag_list.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class TagList {
-  TagList({required List<Tag> this.items, required int this.totalItems});
-
-  factory TagList.fromJson(Map<String, dynamic> json) =>
-      _$TagListFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class TagList implements ZorphyValueBase {
+  TagList.fromTrusted({required List<Tag> items, required this.totalItems})
+    : items = List<Tag>.of(items);
 
   final List<Tag> items;
 
   final int totalItems;
 
-  TagList copyWith({List<Tag>? items, int? totalItems}) {
-    return TagList(
-      items: items ?? this.items,
-      totalItems: totalItems ?? this.totalItems,
-    );
-  }
+  static const TagListLenses lenses = TagListLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  TagList copyWithField<T>(Field<TagList, T> field, T value) {
-    switch (field.name) {
-      case 'items':
-        return copyWith(items: value as List<Tag>);
-      case 'totalItems':
-        return copyWith(totalItems: value as int);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'TagList has no settable field with this name',
-        );
-    }
-  }
+  static const String itemsPointer = '/items';
 
-  TagList copyWithTagList({List<Tag>? items, int? totalItems}) {
-    return copyWith(items: items, totalItems: totalItems);
-  }
+  static const String totalItemsPointer = '/totalItems';
 
-  TagList patchWithTagList([TagListPatch? patchInput]) {
-    final _patcher = patchInput ?? TagListPatch();
-    final _patchMap = _patcher.patchMap;
-    return TagList(
-      items: _patchMap.containsKey(TagList$.items)
-          ? ((_patchMap[TagList$.items] is Function)
-                    ? _patchMap[TagList$.items](this.items)
-                    : (_patchMap[TagList$.items] is Patch)
-                    ? _patchMap[TagList$.items].applyTo(this.items)
-                    : _patchMap[TagList$.items])
-                as List<Tag>
-          : this.items,
-      totalItems: _patchMap.containsKey(TagList$.totalItems)
-          ? ((_patchMap[TagList$.totalItems] is Function)
-                    ? _patchMap[TagList$.totalItems](this.totalItems)
-                    : (_patchMap[TagList$.totalItems] is Patch)
-                    ? _patchMap[TagList$.totalItems].applyTo(this.totalItems)
-                    : _patchMap[TagList$.totalItems])
-                as int
-          : this.totalItems,
-    );
-  }
+  TagListCopyWith get copyWith => _TagListCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is TagList &&
-        items == other.items &&
-        totalItems == other.totalItems;
+        ZorphyCollections.equals(this.items, other.items) &&
+        this.totalItems == other.totalItems;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.items, this.totalItems);
-  }
+  int get hashCode =>
+      Object.hashAll([ZorphyCollections.hash(items), totalItems]);
 
   @override
-  String toString() {
-    return 'TagList(' + 'items: ${items}' + ', ' + 'totalItems: ${totalItems})';
-  }
+  String toString() => 'TagList(items: ${items}, totalItems: ${totalItems})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$TagListToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<TagList> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension TagListPropertyHelpers on TagList {
-  bool get hasItems {
-    return this.items.isNotEmpty;
-  }
-
-  bool get noItems {
-    return this.items.isEmpty;
-  }
-}
-
-extension TagListSerialization on TagList {
-  Map<String, dynamic> toJson() {
-    return _$TagListToJson(this);
-  }
-}
-
-enum TagList$ { items, totalItems }
-
-class TagListPatch extends PatchBase<TagList, TagList$> {
-  TagList applyTo(TagList entity) {
-    return entity.patchWithTagList(this);
-  }
-
-  TagListPatch withItems(List<Tag>? value) {
-    patchMap[TagList$.items] = value;
-    return this;
-  }
-
-  TagListPatch updateItemsAt(int index, TagPatch Function(TagPatch) patch) {
-    patchMap[TagList$.items] = (List<dynamic> list) {
-      var updatedList = List<Tag>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(TagPatch())
-            .applyTo(updatedList[index] as Tag);
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<TagList>(
+        targetType: 'TagList',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'items', 'totalItems'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
       }
-      return updatedList;
+    }
+    final Object? raw_items = rawMap['items'];
+    List<Tag>? _items;
+    final list_items = _boundaryList(raw_items, itemsPointer, violations);
+    if (list_items != null) {
+      final decoded_items = <Tag>[];
+      for (var i = 0; i < list_items.length; i++) {
+        final path_items = itemsPointer + '[$i]';
+        final element_items = _boundaryObject(
+          list_items[i],
+          path_items,
+          violations,
+        );
+        if (element_items != null) {
+          Tag.fromWire(
+            element_items,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_items.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_items),
+            ),
+          );
+        }
+      }
+      _items = decoded_items;
+    }
+    final Object? raw_totalItems = rawMap['totalItems'];
+    final int? _totalItems = _boundaryAs<int>(
+      raw_totalItems,
+      totalItemsPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<TagList>(
+        targetType: 'TagList',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<TagList>(
+      TagList.fromTrusted(items: _items!, totalItems: _totalItems!),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding TagList',
+      );
+    }
+    final map = <String, Object?>{};
+    map['items'] = this.items
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['totalItems'] = this.totalItems;
+    return map;
+  }
+
+  static ZorphyBoundaryResult<TagList> fromJson(Map<String, dynamic> json) {
+    return TagList.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [TagList].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<TagList, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      itemsPointer => ZorphyLens<TagList, Object?>(
+        path: itemsPointer,
+        get: (root) => root.items,
+        set: (root, value) => root.copyWith(items: value as List<Tag>),
+      ),
+      totalItemsPointer => ZorphyLens<TagList, Object?>(
+        path: totalItemsPointer,
+        get: (root) => root.totalItems,
+        set: (root, value) => root.copyWith(totalItems: value as int),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  TagListPatch withTotalItems(int? value) {
-    patchMap[TagList$.totalItems] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [TagList] query construction
+abstract interface class TagListCopyWith {
+  TagList call({List<Tag>? items, int? totalItems});
+}
+
+final class _TagListCopyWith implements TagListCopyWith {
+  const _TagListCopyWith(this._value);
+
+  final TagList _value;
+
+  @override
+  TagList call({Object? items, Object? totalItems}) {
+    _value;
+    return TagList.fromTrusted(
+      items: items == null ? _value.items : items as List<Tag>,
+      totalItems: totalItems == null ? _value.totalItems : totalItems as int,
+    );
+  }
+}
+
+class TagListMockData {
+  TagListMockData._();
+
+  static TagList single({int seed = 0, int depth = 0}) {
+    return TagList.fromTrusted(items: [], totalItems: seed % 97 + 372);
+  }
+
+  static TagList? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<TagList> list({int count = 10}) {
+    return List<TagList>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [TagList] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `TagList.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class TagListLenses {
+  const TagListLenses();
+
+  ZorphyLens<TagList, List<Tag>> get items =>
+      const ZorphyLens<TagList, List<Tag>>(
+        path: TagList.itemsPointer,
+        get: _getItems,
+        set: _setItems,
+      );
+
+  static List<Tag> _getItems(TagList root) => root.items;
+
+  static TagList _setItems(TagList root, List<Tag> value) =>
+      root.copyWith(items: value);
+
+  ZorphyLens<TagList, int> get totalItems => const ZorphyLens<TagList, int>(
+    path: TagList.totalItemsPointer,
+    get: _getTotalItems,
+    set: _setTotalItems,
+  );
+
+  static int _getTotalItems(TagList root) => root.totalItems;
+
+  static TagList _setTotalItems(TagList root, int value) =>
+      root.copyWith(totalItems: value);
+}
+
+/// Typed field descriptors over [TagList] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `TagListFields.all`.
 abstract final class TagListFields {
-  static const items = Field<TagList, List<Tag>>('items', _$items);
+  static const ZorphyField<TagList, List<Tag>> items =
+      ZorphyField<TagList, List<Tag>>(
+        name: 'items',
+        jsonKey: 'items',
+        pointer: TagList.itemsPointer,
+        get: _getItems,
+        set: _setItems,
+      );
 
-  static const totalItems = Field<TagList, int>('totalItems', _$totalItems);
+  static const ZorphyField<TagList, int> totalItems = ZorphyField<TagList, int>(
+    name: 'totalItems',
+    jsonKey: 'totalItems',
+    pointer: TagList.totalItemsPointer,
+    get: _getTotalItems,
+    set: _setTotalItems,
+  );
 
-  static List<Tag> _$items(TagList e) {
-    return e.items;
-  }
+  static final List<ZorphyField<TagList, Object?>> all = List.unmodifiable([
+    items.asObject,
+    totalItems.asObject,
+  ]);
 
-  static int _$totalItems(TagList e) {
-    return e.totalItems;
-  }
-}
+  static List<Tag> _getItems(TagList root) => root.items;
 
-extension TagListCompareE on TagList {
-  Map<String, dynamic> compareToTagList(TagList other) {
-    final Map<String, dynamic> diff = {};
+  static TagList _setItems(TagList root, List<Tag> value) =>
+      root.copyWith(items: value);
 
-    if (items != other.items) {
-      diff['items'] = () => other.items;
-    }
+  static int _getTotalItems(TagList root) => root.totalItems;
 
-    if (totalItems != other.totalItems) {
-      diff['totalItems'] = () => other.totalItems;
-    }
-    return diff;
-  }
+  static TagList _setTotalItems(TagList root, int value) =>
+      root.copyWith(totalItems: value);
 }

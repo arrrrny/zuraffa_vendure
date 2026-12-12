@@ -1,23 +1,23 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'history_entry_sort_parameter.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class HistoryEntrySortParameter {
-  HistoryEntrySortParameter({
-    SortOrder? this.createdAt,
-    SortOrder? this.id,
-    SortOrder? this.updatedAt,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class HistoryEntrySortParameter implements ZorphyValueBase {
+  const HistoryEntrySortParameter.fromTrusted({
+    this.createdAt,
+    this.id,
+    this.updatedAt,
   });
-
-  factory HistoryEntrySortParameter.fromJson(Map<String, dynamic> json) =>
-      _$HistoryEntrySortParameterFromJson(json);
 
   final SortOrder? createdAt;
 
@@ -25,273 +25,378 @@ class HistoryEntrySortParameter {
 
   final SortOrder? updatedAt;
 
-  HistoryEntrySortParameter copyWith({
-    SortOrder? createdAt,
-    SortOrder? id,
-    SortOrder? updatedAt,
-  }) {
-    return HistoryEntrySortParameter(
-      createdAt: createdAt ?? this.createdAt,
-      id: id ?? this.id,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
+  static const HistoryEntrySortParameterLenses lenses =
+      HistoryEntrySortParameterLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  HistoryEntrySortParameter copyWithField<T>(
-    Field<HistoryEntrySortParameter, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'createdAt':
-        return copyWith(createdAt: value as SortOrder?);
-      case 'id':
-        return copyWith(id: value as SortOrder?);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as SortOrder?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'HistoryEntrySortParameter has no settable field with this name',
-        );
-    }
-  }
+  static const String createdAtPointer = '/createdAt';
 
-  HistoryEntrySortParameter copyWithHistoryEntrySortParameter({
-    SortOrder? createdAt,
-    SortOrder? id,
-    SortOrder? updatedAt,
-  }) {
-    return copyWith(createdAt: createdAt, id: id, updatedAt: updatedAt);
-  }
+  static const String idPointer = '/id';
 
-  HistoryEntrySortParameter patchWithHistoryEntrySortParameter([
-    HistoryEntrySortParameterPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? HistoryEntrySortParameterPatch();
-    final _patchMap = _patcher.patchMap;
-    return HistoryEntrySortParameter(
-      createdAt: _patchMap.containsKey(HistoryEntrySortParameter$.createdAt)
-          ? ((_patchMap[HistoryEntrySortParameter$.createdAt] is Function)
-                    ? _patchMap[HistoryEntrySortParameter$.createdAt](
-                        this.createdAt,
-                      )
-                    : (_patchMap[HistoryEntrySortParameter$.createdAt] is Patch)
-                    ? _patchMap[HistoryEntrySortParameter$.createdAt].applyTo(
-                        this.createdAt,
-                      )
-                    : _patchMap[HistoryEntrySortParameter$.createdAt])
-                as SortOrder?
-          : this.createdAt,
-      id: _patchMap.containsKey(HistoryEntrySortParameter$.id)
-          ? ((_patchMap[HistoryEntrySortParameter$.id] is Function)
-                    ? _patchMap[HistoryEntrySortParameter$.id](this.id)
-                    : (_patchMap[HistoryEntrySortParameter$.id] is Patch)
-                    ? _patchMap[HistoryEntrySortParameter$.id].applyTo(this.id)
-                    : _patchMap[HistoryEntrySortParameter$.id])
-                as SortOrder?
-          : this.id,
-      updatedAt: _patchMap.containsKey(HistoryEntrySortParameter$.updatedAt)
-          ? ((_patchMap[HistoryEntrySortParameter$.updatedAt] is Function)
-                    ? _patchMap[HistoryEntrySortParameter$.updatedAt](
-                        this.updatedAt,
-                      )
-                    : (_patchMap[HistoryEntrySortParameter$.updatedAt] is Patch)
-                    ? _patchMap[HistoryEntrySortParameter$.updatedAt].applyTo(
-                        this.updatedAt,
-                      )
-                    : _patchMap[HistoryEntrySortParameter$.updatedAt])
-                as SortOrder?
-          : this.updatedAt,
-    );
-  }
+  static const String updatedAtPointer = '/updatedAt';
+
+  HistoryEntrySortParameterCopyWith get copyWith =>
+      _HistoryEntrySortParameterCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is HistoryEntrySortParameter &&
-        createdAt == other.createdAt &&
-        id == other.id &&
-        updatedAt == other.updatedAt;
+        this.createdAt == other.createdAt &&
+        this.id == other.id &&
+        this.updatedAt == other.updatedAt;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.createdAt, this.id, this.updatedAt);
-  }
+  int get hashCode => Object.hashAll([createdAt, id, updatedAt]);
 
   @override
-  String toString() {
-    return 'HistoryEntrySortParameter(' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'updatedAt: ${updatedAt})';
-  }
+  String toString() =>
+      'HistoryEntrySortParameter(createdAt: ${createdAt}, id: ${id}, updatedAt: ${updatedAt})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$HistoryEntrySortParameterToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<HistoryEntrySortParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension HistoryEntrySortParameterPropertyHelpers
-    on HistoryEntrySortParameter {
-  bool get hasCreatedAt {
-    return this.createdAt != null;
-  }
-
-  bool get noCreatedAt {
-    return this.createdAt == null;
-  }
-
-  SortOrder get createdAtRequired {
-    return this.createdAt ??
-        (throw StateError('createdAt is required but was null'));
-  }
-
-  bool get isCreatedAtAsc {
-    return this.createdAt == SortOrder.asc;
-  }
-
-  bool get isCreatedAtDesc {
-    return this.createdAt == SortOrder.desc;
-  }
-
-  bool get hasId {
-    return this.id != null;
-  }
-
-  bool get noId {
-    return this.id == null;
-  }
-
-  SortOrder get idRequired {
-    return this.id ?? (throw StateError('id is required but was null'));
-  }
-
-  bool get isIdAsc {
-    return this.id == SortOrder.asc;
-  }
-
-  bool get isIdDesc {
-    return this.id == SortOrder.desc;
-  }
-
-  bool get hasUpdatedAt {
-    return this.updatedAt != null;
-  }
-
-  bool get noUpdatedAt {
-    return this.updatedAt == null;
-  }
-
-  SortOrder get updatedAtRequired {
-    return this.updatedAt ??
-        (throw StateError('updatedAt is required but was null'));
-  }
-
-  bool get isUpdatedAtAsc {
-    return this.updatedAt == SortOrder.asc;
-  }
-
-  bool get isUpdatedAtDesc {
-    return this.updatedAt == SortOrder.desc;
-  }
-}
-
-extension HistoryEntrySortParameterSerialization on HistoryEntrySortParameter {
-  Map<String, dynamic> toJson() {
-    return _$HistoryEntrySortParameterToJson(this);
-  }
-}
-
-enum HistoryEntrySortParameter$ { createdAt, id, updatedAt }
-
-class HistoryEntrySortParameterPatch
-    extends PatchBase<HistoryEntrySortParameter, HistoryEntrySortParameter$> {
-  HistoryEntrySortParameter applyTo(HistoryEntrySortParameter entity) {
-    return entity.patchWithHistoryEntrySortParameter(this);
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<HistoryEntrySortParameter>(
+        targetType: 'HistoryEntrySortParameter',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'createdAt', 'id', 'updatedAt'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_createdAt = rawMap['createdAt'];
+    SortOrder? _createdAt;
+    if (raw_createdAt != null) {
+      _createdAt = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_createdAt,
+        createdAtPointer,
+        violations,
+      );
+    }
+    final Object? raw_id = rawMap['id'];
+    SortOrder? _id;
+    if (raw_id != null) {
+      _id = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_id,
+        idPointer,
+        violations,
+      );
+    }
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    SortOrder? _updatedAt;
+    if (raw_updatedAt != null) {
+      _updatedAt = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_updatedAt,
+        updatedAtPointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<HistoryEntrySortParameter>(
+        targetType: 'HistoryEntrySortParameter',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<HistoryEntrySortParameter>(
+      HistoryEntrySortParameter.fromTrusted(
+        createdAt: _createdAt,
+        id: _id,
+        updatedAt: _updatedAt,
+      ),
+    );
   }
 
-  HistoryEntrySortParameterPatch withCreatedAt(SortOrder? value) {
-    patchMap[HistoryEntrySortParameter$.createdAt] = value;
-    return this;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding HistoryEntrySortParameter',
+      );
+    }
+    final map = <String, Object?>{};
+    final _createdAt = this.createdAt;
+    if (_createdAt != null) {
+      map['createdAt'] = _createdAt.name;
+    }
+    final _id = this.id;
+    if (_id != null) {
+      map['id'] = _id.name;
+    }
+    final _updatedAt = this.updatedAt;
+    if (_updatedAt != null) {
+      map['updatedAt'] = _updatedAt.name;
+    }
+    return map;
   }
 
-  HistoryEntrySortParameterPatch withId(SortOrder? value) {
-    patchMap[HistoryEntrySortParameter$.id] = value;
-    return this;
-  }
-
-  HistoryEntrySortParameterPatch withUpdatedAt(SortOrder? value) {
-    patchMap[HistoryEntrySortParameter$.updatedAt] = value;
-    return this;
-  }
-}
-
-/// Field descriptors for [HistoryEntrySortParameter] query construction
-abstract final class HistoryEntrySortParameterFields {
-  static const createdAt = Field<HistoryEntrySortParameter, SortOrder?>(
-    'createdAt',
-    _$createdAt,
-  );
-
-  static const id = Field<HistoryEntrySortParameter, SortOrder?>('id', _$id);
-
-  static const updatedAt = Field<HistoryEntrySortParameter, SortOrder?>(
-    'updatedAt',
-    _$updatedAt,
-  );
-
-  static SortOrder? _$createdAt(HistoryEntrySortParameter e) {
-    return e.createdAt;
-  }
-
-  static SortOrder? _$id(HistoryEntrySortParameter e) {
-    return e.id;
-  }
-
-  static SortOrder? _$updatedAt(HistoryEntrySortParameter e) {
-    return e.updatedAt;
-  }
-}
-
-extension HistoryEntrySortParameterCompareE on HistoryEntrySortParameter {
-  Map<String, dynamic> compareToHistoryEntrySortParameter(
-    HistoryEntrySortParameter other,
+  static ZorphyBoundaryResult<HistoryEntrySortParameter> fromJson(
+    Map<String, dynamic> json,
   ) {
-    final Map<String, dynamic> diff = {};
-
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
-
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
-
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
-    }
-    return diff;
+    return HistoryEntrySortParameter.fromWire(json);
   }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [HistoryEntrySortParameter].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<HistoryEntrySortParameter, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      createdAtPointer => ZorphyLens<HistoryEntrySortParameter, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as SortOrder?),
+      ),
+      idPointer => ZorphyLens<HistoryEntrySortParameter, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as SortOrder?),
+      ),
+      updatedAtPointer => ZorphyLens<HistoryEntrySortParameter, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as SortOrder?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class HistoryEntrySortParameterCopyWith {
+  HistoryEntrySortParameter call({
+    SortOrder? createdAt,
+    SortOrder? id,
+    SortOrder? updatedAt,
+  });
+}
+
+final class _HistoryEntrySortParameterCopyWith
+    implements HistoryEntrySortParameterCopyWith {
+  const _HistoryEntrySortParameterCopyWith(this._value);
+
+  final HistoryEntrySortParameter _value;
+
+  @override
+  HistoryEntrySortParameter call({
+    Object? createdAt = _sentinel,
+    Object? id = _sentinel,
+    Object? updatedAt = _sentinel,
+  }) {
+    _value;
+    return HistoryEntrySortParameter.fromTrusted(
+      createdAt: _zorphyCopyWithIdentical(createdAt, _sentinel)
+          ? _value.createdAt
+          : createdAt as SortOrder?,
+      id: _zorphyCopyWithIdentical(id, _sentinel)
+          ? _value.id
+          : id as SortOrder?,
+      updatedAt: _zorphyCopyWithIdentical(updatedAt, _sentinel)
+          ? _value.updatedAt
+          : updatedAt as SortOrder?,
+    );
+  }
+}
+
+class HistoryEntrySortParameterMockData {
+  HistoryEntrySortParameterMockData._();
+
+  static HistoryEntrySortParameter single({int seed = 0, int depth = 0}) {
+    return HistoryEntrySortParameter.fromTrusted(
+      createdAt: SortOrder.values[seed % SortOrder.values.length],
+      id: SortOrder.values[seed % SortOrder.values.length],
+      updatedAt: SortOrder.values[seed % SortOrder.values.length],
+    );
+  }
+
+  static HistoryEntrySortParameter? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<HistoryEntrySortParameter> list({int count = 10}) {
+    return List<HistoryEntrySortParameter>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+/// Typed lenses over [HistoryEntrySortParameter] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `HistoryEntrySortParameter.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class HistoryEntrySortParameterLenses {
+  const HistoryEntrySortParameterLenses();
+
+  ZorphyLens<HistoryEntrySortParameter, SortOrder?> get createdAt =>
+      const ZorphyLens<HistoryEntrySortParameter, SortOrder?>(
+        path: HistoryEntrySortParameter.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static SortOrder? _getCreatedAt(HistoryEntrySortParameter root) =>
+      root.createdAt;
+
+  static HistoryEntrySortParameter _setCreatedAt(
+    HistoryEntrySortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(createdAt: value);
+
+  ZorphyLens<HistoryEntrySortParameter, SortOrder?> get id =>
+      const ZorphyLens<HistoryEntrySortParameter, SortOrder?>(
+        path: HistoryEntrySortParameter.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static SortOrder? _getId(HistoryEntrySortParameter root) => root.id;
+
+  static HistoryEntrySortParameter _setId(
+    HistoryEntrySortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(id: value);
+
+  ZorphyLens<HistoryEntrySortParameter, SortOrder?> get updatedAt =>
+      const ZorphyLens<HistoryEntrySortParameter, SortOrder?>(
+        path: HistoryEntrySortParameter.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static SortOrder? _getUpdatedAt(HistoryEntrySortParameter root) =>
+      root.updatedAt;
+
+  static HistoryEntrySortParameter _setUpdatedAt(
+    HistoryEntrySortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(updatedAt: value);
+}
+
+/// Typed field descriptors over [HistoryEntrySortParameter] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `HistoryEntrySortParameterFields.all`.
+abstract final class HistoryEntrySortParameterFields {
+  static const ZorphyField<HistoryEntrySortParameter, SortOrder?> createdAt =
+      ZorphyField<HistoryEntrySortParameter, SortOrder?>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: HistoryEntrySortParameter.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static const ZorphyField<HistoryEntrySortParameter, SortOrder?> id =
+      ZorphyField<HistoryEntrySortParameter, SortOrder?>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: HistoryEntrySortParameter.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static const ZorphyField<HistoryEntrySortParameter, SortOrder?> updatedAt =
+      ZorphyField<HistoryEntrySortParameter, SortOrder?>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: HistoryEntrySortParameter.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static final List<ZorphyField<HistoryEntrySortParameter, Object?>> all =
+      List.unmodifiable([createdAt.asObject, id.asObject, updatedAt.asObject]);
+
+  static SortOrder? _getCreatedAt(HistoryEntrySortParameter root) =>
+      root.createdAt;
+
+  static HistoryEntrySortParameter _setCreatedAt(
+    HistoryEntrySortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(createdAt: value);
+
+  static SortOrder? _getId(HistoryEntrySortParameter root) => root.id;
+
+  static HistoryEntrySortParameter _setId(
+    HistoryEntrySortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(id: value);
+
+  static SortOrder? _getUpdatedAt(HistoryEntrySortParameter root) =>
+      root.updatedAt;
+
+  static HistoryEntrySortParameter _setUpdatedAt(
+    HistoryEntrySortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(updatedAt: value);
 }

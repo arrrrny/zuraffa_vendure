@@ -1,24 +1,15 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'order_tax_summary.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class OrderTaxSummary {
-  OrderTaxSummary({
-    required String this.description,
-    required double this.taxBase,
-    required double this.taxRate,
-    required double this.taxTotal,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class OrderTaxSummary implements ZorphyValueBase {
+  const OrderTaxSummary.fromTrusted({
+    required this.description,
+    required this.taxBase,
+    required this.taxRate,
+    required this.taxTotal,
   });
-
-  factory OrderTaxSummary.fromJson(Map<String, dynamic> json) =>
-      _$OrderTaxSummaryFromJson(json);
 
   final String description;
 
@@ -28,248 +19,417 @@ class OrderTaxSummary {
 
   final double taxTotal;
 
-  OrderTaxSummary copyWith({
-    String? description,
-    double? taxBase,
-    double? taxRate,
-    double? taxTotal,
-  }) {
-    return OrderTaxSummary(
-      description: description ?? this.description,
-      taxBase: taxBase ?? this.taxBase,
-      taxRate: taxRate ?? this.taxRate,
-      taxTotal: taxTotal ?? this.taxTotal,
-    );
-  }
+  static const OrderTaxSummaryLenses lenses = OrderTaxSummaryLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  OrderTaxSummary copyWithField<T>(Field<OrderTaxSummary, T> field, T value) {
-    switch (field.name) {
-      case 'description':
-        return copyWith(description: value as String);
-      case 'taxBase':
-        return copyWith(taxBase: value as double);
-      case 'taxRate':
-        return copyWith(taxRate: value as double);
-      case 'taxTotal':
-        return copyWith(taxTotal: value as double);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'OrderTaxSummary has no settable field with this name',
-        );
-    }
-  }
+  static const String descriptionPointer = '/description';
 
-  OrderTaxSummary copyWithOrderTaxSummary({
-    String? description,
-    double? taxBase,
-    double? taxRate,
-    double? taxTotal,
-  }) {
-    return copyWith(
-      description: description,
-      taxBase: taxBase,
-      taxRate: taxRate,
-      taxTotal: taxTotal,
-    );
-  }
+  static const String taxBasePointer = '/taxBase';
 
-  OrderTaxSummary patchWithOrderTaxSummary([OrderTaxSummaryPatch? patchInput]) {
-    final _patcher = patchInput ?? OrderTaxSummaryPatch();
-    final _patchMap = _patcher.patchMap;
-    return OrderTaxSummary(
-      description: _patchMap.containsKey(OrderTaxSummary$.description)
-          ? ((_patchMap[OrderTaxSummary$.description] is Function)
-                    ? _patchMap[OrderTaxSummary$.description](this.description)
-                    : (_patchMap[OrderTaxSummary$.description] is Patch)
-                    ? _patchMap[OrderTaxSummary$.description].applyTo(
-                        this.description,
-                      )
-                    : _patchMap[OrderTaxSummary$.description])
-                as String
-          : this.description,
-      taxBase: _patchMap.containsKey(OrderTaxSummary$.taxBase)
-          ? ((_patchMap[OrderTaxSummary$.taxBase] is Function)
-                    ? _patchMap[OrderTaxSummary$.taxBase](this.taxBase)
-                    : (_patchMap[OrderTaxSummary$.taxBase] is Patch)
-                    ? _patchMap[OrderTaxSummary$.taxBase].applyTo(this.taxBase)
-                    : _patchMap[OrderTaxSummary$.taxBase])
-                as double
-          : this.taxBase,
-      taxRate: _patchMap.containsKey(OrderTaxSummary$.taxRate)
-          ? ((_patchMap[OrderTaxSummary$.taxRate] is Function)
-                    ? _patchMap[OrderTaxSummary$.taxRate](this.taxRate)
-                    : (_patchMap[OrderTaxSummary$.taxRate] is Patch)
-                    ? _patchMap[OrderTaxSummary$.taxRate].applyTo(this.taxRate)
-                    : _patchMap[OrderTaxSummary$.taxRate])
-                as double
-          : this.taxRate,
-      taxTotal: _patchMap.containsKey(OrderTaxSummary$.taxTotal)
-          ? ((_patchMap[OrderTaxSummary$.taxTotal] is Function)
-                    ? _patchMap[OrderTaxSummary$.taxTotal](this.taxTotal)
-                    : (_patchMap[OrderTaxSummary$.taxTotal] is Patch)
-                    ? _patchMap[OrderTaxSummary$.taxTotal].applyTo(
-                        this.taxTotal,
-                      )
-                    : _patchMap[OrderTaxSummary$.taxTotal])
-                as double
-          : this.taxTotal,
-    );
-  }
+  static const String taxRatePointer = '/taxRate';
+
+  static const String taxTotalPointer = '/taxTotal';
+
+  OrderTaxSummaryCopyWith get copyWith => _OrderTaxSummaryCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is OrderTaxSummary &&
-        description == other.description &&
-        taxBase == other.taxBase &&
-        taxRate == other.taxRate &&
-        taxTotal == other.taxTotal;
+        this.description == other.description &&
+        this.taxBase == other.taxBase &&
+        this.taxRate == other.taxRate &&
+        this.taxTotal == other.taxTotal;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.description,
-      this.taxBase,
-      this.taxRate,
-      this.taxTotal,
+  int get hashCode => Object.hashAll([description, taxBase, taxRate, taxTotal]);
+
+  @override
+  String toString() =>
+      'OrderTaxSummary(description: ${description}, taxBase: ${taxBase}, taxRate: ${taxRate}, taxTotal: ${taxTotal})';
+
+  static ZorphyBoundaryResult<OrderTaxSummary> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<OrderTaxSummary>(
+        targetType: 'OrderTaxSummary',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'description',
+          'taxBase',
+          'taxRate',
+          'taxTotal',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_description = rawMap['description'];
+    final String? _description = _boundaryAs<String>(
+      raw_description,
+      descriptionPointer,
+      violations,
+    );
+    final Object? raw_taxBase = rawMap['taxBase'];
+    final double? _taxBase = _boundaryDouble(
+      raw_taxBase,
+      taxBasePointer,
+      violations,
+    );
+    final Object? raw_taxRate = rawMap['taxRate'];
+    final double? _taxRate = _boundaryDouble(
+      raw_taxRate,
+      taxRatePointer,
+      violations,
+    );
+    final Object? raw_taxTotal = rawMap['taxTotal'];
+    final double? _taxTotal = _boundaryDouble(
+      raw_taxTotal,
+      taxTotalPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<OrderTaxSummary>(
+        targetType: 'OrderTaxSummary',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<OrderTaxSummary>(
+      OrderTaxSummary.fromTrusted(
+        description: _description!,
+        taxBase: _taxBase!,
+        taxRate: _taxRate!,
+        taxTotal: _taxTotal!,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'OrderTaxSummary(' +
-        'description: ${description}' +
-        ', ' +
-        'taxBase: ${taxBase}' +
-        ', ' +
-        'taxRate: ${taxRate}' +
-        ', ' +
-        'taxTotal: ${taxTotal})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$OrderTaxSummaryToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding OrderTaxSummary',
+      );
     }
-    return json;
+    final map = <String, Object?>{};
+    map['description'] = this.description;
+    map['taxBase'] = this.taxBase;
+    map['taxRate'] = this.taxRate;
+    map['taxTotal'] = this.taxTotal;
+    return map;
   }
-}
 
-extension OrderTaxSummaryPropertyHelpers on OrderTaxSummary {
-  bool get hasDescription {
-    return this.description.isNotEmpty;
+  static ZorphyBoundaryResult<OrderTaxSummary> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return OrderTaxSummary.fromWire(json);
   }
 
-  bool get noDescription {
-    return this.description.isEmpty;
-  }
-}
-
-extension OrderTaxSummarySerialization on OrderTaxSummary {
   Map<String, dynamic> toJson() {
-    return _$OrderTaxSummaryToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [OrderTaxSummary].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<OrderTaxSummary, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      descriptionPointer => ZorphyLens<OrderTaxSummary, Object?>(
+        path: descriptionPointer,
+        get: (root) => root.description,
+        set: (root, value) => root.copyWith(description: value as String),
+      ),
+      taxBasePointer => ZorphyLens<OrderTaxSummary, Object?>(
+        path: taxBasePointer,
+        get: (root) => root.taxBase,
+        set: (root, value) => root.copyWith(taxBase: value as double),
+      ),
+      taxRatePointer => ZorphyLens<OrderTaxSummary, Object?>(
+        path: taxRatePointer,
+        get: (root) => root.taxRate,
+        set: (root, value) => root.copyWith(taxRate: value as double),
+      ),
+      taxTotalPointer => ZorphyLens<OrderTaxSummary, Object?>(
+        path: taxTotalPointer,
+        get: (root) => root.taxTotal,
+        set: (root, value) => root.copyWith(taxTotal: value as double),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum OrderTaxSummary$ { description, taxBase, taxRate, taxTotal }
+abstract interface class OrderTaxSummaryCopyWith {
+  OrderTaxSummary call({
+    String? description,
+    double? taxBase,
+    double? taxRate,
+    double? taxTotal,
+  });
+}
 
-class OrderTaxSummaryPatch
-    extends PatchBase<OrderTaxSummary, OrderTaxSummary$> {
-  OrderTaxSummary applyTo(OrderTaxSummary entity) {
-    return entity.patchWithOrderTaxSummary(this);
-  }
+final class _OrderTaxSummaryCopyWith implements OrderTaxSummaryCopyWith {
+  const _OrderTaxSummaryCopyWith(this._value);
 
-  OrderTaxSummaryPatch withDescription(String? value) {
-    patchMap[OrderTaxSummary$.description] = value;
-    return this;
-  }
+  final OrderTaxSummary _value;
 
-  OrderTaxSummaryPatch withTaxBase(double? value) {
-    patchMap[OrderTaxSummary$.taxBase] = value;
-    return this;
-  }
-
-  OrderTaxSummaryPatch withTaxRate(double? value) {
-    patchMap[OrderTaxSummary$.taxRate] = value;
-    return this;
-  }
-
-  OrderTaxSummaryPatch withTaxTotal(double? value) {
-    patchMap[OrderTaxSummary$.taxTotal] = value;
-    return this;
+  @override
+  OrderTaxSummary call({
+    Object? description,
+    Object? taxBase,
+    Object? taxRate,
+    Object? taxTotal,
+  }) {
+    _value;
+    return OrderTaxSummary.fromTrusted(
+      description: description == null
+          ? _value.description
+          : description as String,
+      taxBase: taxBase == null ? _value.taxBase : taxBase as double,
+      taxRate: taxRate == null ? _value.taxRate : taxRate as double,
+      taxTotal: taxTotal == null ? _value.taxTotal : taxTotal as double,
+    );
   }
 }
 
-/// Field descriptors for [OrderTaxSummary] query construction
+class OrderTaxSummaryMockData {
+  OrderTaxSummaryMockData._();
+
+  static OrderTaxSummary single({int seed = 0, int depth = 0}) {
+    return OrderTaxSummary.fromTrusted(
+      description: 'description-${seed}',
+      taxBase: (seed % 97 + 252).toDouble() + 0.5,
+      taxRate: (seed % 97 + 939).toDouble() + 0.5,
+      taxTotal: (seed % 97 + 209).toDouble() + 0.5,
+    );
+  }
+
+  static OrderTaxSummary? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<OrderTaxSummary> list({int count = 10}) {
+    return List<OrderTaxSummary>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) return value;
+  if (value is num) return value.toDouble();
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [OrderTaxSummary] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `OrderTaxSummary.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class OrderTaxSummaryLenses {
+  const OrderTaxSummaryLenses();
+
+  ZorphyLens<OrderTaxSummary, String> get description =>
+      const ZorphyLens<OrderTaxSummary, String>(
+        path: OrderTaxSummary.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
+      );
+
+  static String _getDescription(OrderTaxSummary root) => root.description;
+
+  static OrderTaxSummary _setDescription(OrderTaxSummary root, String value) =>
+      root.copyWith(description: value);
+
+  ZorphyLens<OrderTaxSummary, double> get taxBase =>
+      const ZorphyLens<OrderTaxSummary, double>(
+        path: OrderTaxSummary.taxBasePointer,
+        get: _getTaxBase,
+        set: _setTaxBase,
+      );
+
+  static double _getTaxBase(OrderTaxSummary root) => root.taxBase;
+
+  static OrderTaxSummary _setTaxBase(OrderTaxSummary root, double value) =>
+      root.copyWith(taxBase: value);
+
+  ZorphyLens<OrderTaxSummary, double> get taxRate =>
+      const ZorphyLens<OrderTaxSummary, double>(
+        path: OrderTaxSummary.taxRatePointer,
+        get: _getTaxRate,
+        set: _setTaxRate,
+      );
+
+  static double _getTaxRate(OrderTaxSummary root) => root.taxRate;
+
+  static OrderTaxSummary _setTaxRate(OrderTaxSummary root, double value) =>
+      root.copyWith(taxRate: value);
+
+  ZorphyLens<OrderTaxSummary, double> get taxTotal =>
+      const ZorphyLens<OrderTaxSummary, double>(
+        path: OrderTaxSummary.taxTotalPointer,
+        get: _getTaxTotal,
+        set: _setTaxTotal,
+      );
+
+  static double _getTaxTotal(OrderTaxSummary root) => root.taxTotal;
+
+  static OrderTaxSummary _setTaxTotal(OrderTaxSummary root, double value) =>
+      root.copyWith(taxTotal: value);
+}
+
+/// Typed field descriptors over [OrderTaxSummary] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `OrderTaxSummaryFields.all`.
 abstract final class OrderTaxSummaryFields {
-  static const description = Field<OrderTaxSummary, String>(
-    'description',
-    _$description,
-  );
+  static const ZorphyField<OrderTaxSummary, String> description =
+      ZorphyField<OrderTaxSummary, String>(
+        name: 'description',
+        jsonKey: 'description',
+        pointer: OrderTaxSummary.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
+      );
 
-  static const taxBase = Field<OrderTaxSummary, double>('taxBase', _$taxBase);
+  static const ZorphyField<OrderTaxSummary, double> taxBase =
+      ZorphyField<OrderTaxSummary, double>(
+        name: 'taxBase',
+        jsonKey: 'taxBase',
+        pointer: OrderTaxSummary.taxBasePointer,
+        get: _getTaxBase,
+        set: _setTaxBase,
+      );
 
-  static const taxRate = Field<OrderTaxSummary, double>('taxRate', _$taxRate);
+  static const ZorphyField<OrderTaxSummary, double> taxRate =
+      ZorphyField<OrderTaxSummary, double>(
+        name: 'taxRate',
+        jsonKey: 'taxRate',
+        pointer: OrderTaxSummary.taxRatePointer,
+        get: _getTaxRate,
+        set: _setTaxRate,
+      );
 
-  static const taxTotal = Field<OrderTaxSummary, double>(
-    'taxTotal',
-    _$taxTotal,
-  );
+  static const ZorphyField<OrderTaxSummary, double> taxTotal =
+      ZorphyField<OrderTaxSummary, double>(
+        name: 'taxTotal',
+        jsonKey: 'taxTotal',
+        pointer: OrderTaxSummary.taxTotalPointer,
+        get: _getTaxTotal,
+        set: _setTaxTotal,
+      );
 
-  static String _$description(OrderTaxSummary e) {
-    return e.description;
-  }
+  static final List<ZorphyField<OrderTaxSummary, Object?>> all =
+      List.unmodifiable([
+        description.asObject,
+        taxBase.asObject,
+        taxRate.asObject,
+        taxTotal.asObject,
+      ]);
 
-  static double _$taxBase(OrderTaxSummary e) {
-    return e.taxBase;
-  }
+  static String _getDescription(OrderTaxSummary root) => root.description;
 
-  static double _$taxRate(OrderTaxSummary e) {
-    return e.taxRate;
-  }
+  static OrderTaxSummary _setDescription(OrderTaxSummary root, String value) =>
+      root.copyWith(description: value);
 
-  static double _$taxTotal(OrderTaxSummary e) {
-    return e.taxTotal;
-  }
-}
+  static double _getTaxBase(OrderTaxSummary root) => root.taxBase;
 
-extension OrderTaxSummaryCompareE on OrderTaxSummary {
-  Map<String, dynamic> compareToOrderTaxSummary(OrderTaxSummary other) {
-    final Map<String, dynamic> diff = {};
+  static OrderTaxSummary _setTaxBase(OrderTaxSummary root, double value) =>
+      root.copyWith(taxBase: value);
 
-    if (description != other.description) {
-      diff['description'] = () => other.description;
-    }
+  static double _getTaxRate(OrderTaxSummary root) => root.taxRate;
 
-    if (taxBase != other.taxBase) {
-      diff['taxBase'] = () => other.taxBase;
-    }
+  static OrderTaxSummary _setTaxRate(OrderTaxSummary root, double value) =>
+      root.copyWith(taxRate: value);
 
-    if (taxRate != other.taxRate) {
-      diff['taxRate'] = () => other.taxRate;
-    }
+  static double _getTaxTotal(OrderTaxSummary root) => root.taxTotal;
 
-    if (taxTotal != other.taxTotal) {
-      diff['taxTotal'] = () => other.taxTotal;
-    }
-    return diff;
-  }
+  static OrderTaxSummary _setTaxTotal(OrderTaxSummary root, double value) =>
+      root.copyWith(taxTotal: value);
 }

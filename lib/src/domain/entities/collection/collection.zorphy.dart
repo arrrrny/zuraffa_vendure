@@ -1,38 +1,45 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'collection.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class Collection {
-  Collection({
-    required List<Asset> this.assets,
-    required List<CollectionBreadcrumb> this.breadcrumbs,
-    List<Collection>? this.children,
-    required DateTime this.createdAt,
-    Map<String, dynamic>? this.customFields,
-    required String this.description,
-    Asset? this.featuredAsset,
-    required List<ConfigurableOperation> this.filters,
-    required String this.id,
-    LanguageCode? this.languageCode,
-    required String this.name,
-    Collection? this.parent,
-    String? this.parentId,
-    required int this.position,
-    ProductVariantList? this.productVariants,
-    required String this.slug,
-    required List<CollectionTranslation> this.translations,
-    required DateTime this.updatedAt,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory Collection.fromJson(Map<String, dynamic> json) =>
-      _$CollectionFromJson(json);
+final class Collection implements ZorphyEntityBase<String> {
+  Collection.fromTrusted({
+    required List<Asset> assets,
+    required List<CollectionBreadcrumb> breadcrumbs,
+    List<Collection>? children,
+    required this.createdAt,
+    Map<String, dynamic>? customFields,
+    required this.description,
+    this.featuredAsset,
+    required List<ConfigurableOperation> filters,
+    required this.id,
+    this.languageCode,
+    required this.name,
+    this.parent,
+    this.parentId,
+    required this.position,
+    this.productVariants,
+    required this.slug,
+    required List<CollectionTranslation> translations,
+    required this.updatedAt,
+  }) : assets = List<Asset>.of(assets),
+       breadcrumbs = List<CollectionBreadcrumb>.of(breadcrumbs),
+       children = children == null ? null : List<Collection>.of(children),
+       customFields = customFields == null
+           ? null
+           : Map<String, dynamic>.of(customFields),
+       filters = List<ConfigurableOperation>.of(filters),
+       translations = List<CollectionTranslation>.of(translations);
 
   final List<Asset> assets;
 
@@ -70,1661 +77,3120 @@ class Collection {
 
   final DateTime updatedAt;
 
-  Collection copyWith({
-    List<Asset>? assets,
-    List<CollectionBreadcrumb>? breadcrumbs,
-    List<Collection>? children,
-    DateTime? createdAt,
-    Map<String, dynamic>? customFields,
-    String? description,
-    Asset? featuredAsset,
-    List<ConfigurableOperation>? filters,
-    String? id,
-    LanguageCode? languageCode,
-    String? name,
-    Collection? parent,
-    String? parentId,
-    int? position,
-    ProductVariantList? productVariants,
-    String? slug,
-    List<CollectionTranslation>? translations,
-    DateTime? updatedAt,
-  }) {
-    return Collection(
-      assets: assets ?? this.assets,
-      breadcrumbs: breadcrumbs ?? this.breadcrumbs,
-      children: children ?? this.children,
-      createdAt: createdAt ?? this.createdAt,
-      customFields: customFields ?? this.customFields,
-      description: description ?? this.description,
-      featuredAsset: featuredAsset ?? this.featuredAsset,
-      filters: filters ?? this.filters,
-      id: id ?? this.id,
-      languageCode: languageCode ?? this.languageCode,
-      name: name ?? this.name,
-      parent: parent ?? this.parent,
-      parentId: parentId ?? this.parentId,
-      position: position ?? this.position,
-      productVariants: productVariants ?? this.productVariants,
-      slug: slug ?? this.slug,
-      translations: translations ?? this.translations,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
+  static const CollectionLenses lenses = CollectionLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  Collection copyWithField<T>(Field<Collection, T> field, T value) {
-    switch (field.name) {
-      case 'assets':
-        return copyWith(assets: value as List<Asset>);
-      case 'breadcrumbs':
-        return copyWith(breadcrumbs: value as List<CollectionBreadcrumb>);
-      case 'children':
-        return copyWith(children: value as List<Collection>?);
-      case 'createdAt':
-        return copyWith(createdAt: value as DateTime);
-      case 'customFields':
-        return copyWith(customFields: value as Map<String, dynamic>?);
-      case 'description':
-        return copyWith(description: value as String);
-      case 'featuredAsset':
-        return copyWith(featuredAsset: value as Asset?);
-      case 'filters':
-        return copyWith(filters: value as List<ConfigurableOperation>);
-      case 'id':
-        return copyWith(id: value as String);
-      case 'languageCode':
-        return copyWith(languageCode: value as LanguageCode?);
-      case 'name':
-        return copyWith(name: value as String);
-      case 'parent':
-        return copyWith(parent: value as Collection?);
-      case 'parentId':
-        return copyWith(parentId: value as String?);
-      case 'position':
-        return copyWith(position: value as int);
-      case 'productVariants':
-        return copyWith(productVariants: value as ProductVariantList?);
-      case 'slug':
-        return copyWith(slug: value as String);
-      case 'translations':
-        return copyWith(translations: value as List<CollectionTranslation>);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as DateTime);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'Collection has no settable field with this name',
-        );
-    }
-  }
+  static const ZorphySingleKeyDescriptor<Collection> descriptor =
+      _CollectionDescriptor._();
 
-  Collection copyWithCollection({
-    List<Asset>? assets,
-    List<CollectionBreadcrumb>? breadcrumbs,
-    List<Collection>? children,
-    DateTime? createdAt,
-    Map<String, dynamic>? customFields,
-    String? description,
-    Asset? featuredAsset,
-    List<ConfigurableOperation>? filters,
-    String? id,
-    LanguageCode? languageCode,
-    String? name,
-    Collection? parent,
-    String? parentId,
-    int? position,
-    ProductVariantList? productVariants,
-    String? slug,
-    List<CollectionTranslation>? translations,
-    DateTime? updatedAt,
-  }) {
-    return copyWith(
-      assets: assets,
-      breadcrumbs: breadcrumbs,
-      children: children,
-      createdAt: createdAt,
-      customFields: customFields,
-      description: description,
-      featuredAsset: featuredAsset,
-      filters: filters,
-      id: id,
-      languageCode: languageCode,
-      name: name,
-      parent: parent,
-      parentId: parentId,
-      position: position,
-      productVariants: productVariants,
-      slug: slug,
-      translations: translations,
-      updatedAt: updatedAt,
-    );
-  }
+  static const String assetsPointer = '/assets';
 
-  Collection patchWithCollection([CollectionPatch? patchInput]) {
-    final _patcher = patchInput ?? CollectionPatch();
-    final _patchMap = _patcher.patchMap;
-    return Collection(
-      assets: _patchMap.containsKey(Collection$.assets)
-          ? ((_patchMap[Collection$.assets] is Function)
-                    ? _patchMap[Collection$.assets](this.assets)
-                    : (_patchMap[Collection$.assets] is Patch)
-                    ? _patchMap[Collection$.assets].applyTo(this.assets)
-                    : _patchMap[Collection$.assets])
-                as List<Asset>
-          : this.assets,
-      breadcrumbs: _patchMap.containsKey(Collection$.breadcrumbs)
-          ? ((_patchMap[Collection$.breadcrumbs] is Function)
-                    ? _patchMap[Collection$.breadcrumbs](this.breadcrumbs)
-                    : (_patchMap[Collection$.breadcrumbs] is Patch)
-                    ? _patchMap[Collection$.breadcrumbs].applyTo(
-                        this.breadcrumbs,
-                      )
-                    : _patchMap[Collection$.breadcrumbs])
-                as List<CollectionBreadcrumb>
-          : this.breadcrumbs,
-      children: _patchMap.containsKey(Collection$.children)
-          ? ((_patchMap[Collection$.children] is Function)
-                    ? _patchMap[Collection$.children](this.children)
-                    : (_patchMap[Collection$.children] is Patch)
-                    ? _patchMap[Collection$.children].applyTo(this.children)
-                    : _patchMap[Collection$.children])
-                as List<Collection>?
-          : this.children,
-      createdAt: _patchMap.containsKey(Collection$.createdAt)
-          ? ((_patchMap[Collection$.createdAt] is Function)
-                    ? _patchMap[Collection$.createdAt](this.createdAt)
-                    : (_patchMap[Collection$.createdAt] is Patch)
-                    ? _patchMap[Collection$.createdAt].applyTo(this.createdAt)
-                    : _patchMap[Collection$.createdAt])
-                as DateTime
-          : this.createdAt,
-      customFields: _patchMap.containsKey(Collection$.customFields)
-          ? ((_patchMap[Collection$.customFields] is Function)
-                    ? _patchMap[Collection$.customFields](this.customFields)
-                    : (_patchMap[Collection$.customFields] is Patch)
-                    ? _patchMap[Collection$.customFields].applyTo(
-                        this.customFields,
-                      )
-                    : _patchMap[Collection$.customFields])
-                as Map<String, dynamic>?
-          : this.customFields,
-      description: _patchMap.containsKey(Collection$.description)
-          ? ((_patchMap[Collection$.description] is Function)
-                    ? _patchMap[Collection$.description](this.description)
-                    : (_patchMap[Collection$.description] is Patch)
-                    ? _patchMap[Collection$.description].applyTo(
-                        this.description,
-                      )
-                    : _patchMap[Collection$.description])
-                as String
-          : this.description,
-      featuredAsset: _patchMap.containsKey(Collection$.featuredAsset)
-          ? ((_patchMap[Collection$.featuredAsset] is Function)
-                    ? _patchMap[Collection$.featuredAsset](this.featuredAsset)
-                    : (_patchMap[Collection$.featuredAsset] is Patch)
-                    ? _patchMap[Collection$.featuredAsset].applyTo(
-                        this.featuredAsset,
-                      )
-                    : _patchMap[Collection$.featuredAsset])
-                as Asset?
-          : this.featuredAsset,
-      filters: _patchMap.containsKey(Collection$.filters)
-          ? ((_patchMap[Collection$.filters] is Function)
-                    ? _patchMap[Collection$.filters](this.filters)
-                    : (_patchMap[Collection$.filters] is Patch)
-                    ? _patchMap[Collection$.filters].applyTo(this.filters)
-                    : _patchMap[Collection$.filters])
-                as List<ConfigurableOperation>
-          : this.filters,
-      id: _patchMap.containsKey(Collection$.id)
-          ? ((_patchMap[Collection$.id] is Function)
-                    ? _patchMap[Collection$.id](this.id)
-                    : (_patchMap[Collection$.id] is Patch)
-                    ? _patchMap[Collection$.id].applyTo(this.id)
-                    : _patchMap[Collection$.id])
-                as String
-          : this.id,
-      languageCode: _patchMap.containsKey(Collection$.languageCode)
-          ? ((_patchMap[Collection$.languageCode] is Function)
-                    ? _patchMap[Collection$.languageCode](this.languageCode)
-                    : (_patchMap[Collection$.languageCode] is Patch)
-                    ? _patchMap[Collection$.languageCode].applyTo(
-                        this.languageCode,
-                      )
-                    : _patchMap[Collection$.languageCode])
-                as LanguageCode?
-          : this.languageCode,
-      name: _patchMap.containsKey(Collection$.name_)
-          ? ((_patchMap[Collection$.name_] is Function)
-                    ? _patchMap[Collection$.name_](this.name)
-                    : (_patchMap[Collection$.name_] is Patch)
-                    ? _patchMap[Collection$.name_].applyTo(this.name)
-                    : _patchMap[Collection$.name_])
-                as String
-          : this.name,
-      parent: _patchMap.containsKey(Collection$.parent)
-          ? ((_patchMap[Collection$.parent] is Function)
-                    ? _patchMap[Collection$.parent](this.parent)
-                    : (_patchMap[Collection$.parent] is Patch)
-                    ? _patchMap[Collection$.parent].applyTo(this.parent)
-                    : _patchMap[Collection$.parent])
-                as Collection?
-          : this.parent,
-      parentId: _patchMap.containsKey(Collection$.parentId)
-          ? ((_patchMap[Collection$.parentId] is Function)
-                    ? _patchMap[Collection$.parentId](this.parentId)
-                    : (_patchMap[Collection$.parentId] is Patch)
-                    ? _patchMap[Collection$.parentId].applyTo(this.parentId)
-                    : _patchMap[Collection$.parentId])
-                as String?
-          : this.parentId,
-      position: _patchMap.containsKey(Collection$.position)
-          ? ((_patchMap[Collection$.position] is Function)
-                    ? _patchMap[Collection$.position](this.position)
-                    : (_patchMap[Collection$.position] is Patch)
-                    ? _patchMap[Collection$.position].applyTo(this.position)
-                    : _patchMap[Collection$.position])
-                as int
-          : this.position,
-      productVariants: _patchMap.containsKey(Collection$.productVariants)
-          ? ((_patchMap[Collection$.productVariants] is Function)
-                    ? _patchMap[Collection$.productVariants](
-                        this.productVariants,
-                      )
-                    : (_patchMap[Collection$.productVariants] is Patch)
-                    ? _patchMap[Collection$.productVariants].applyTo(
-                        this.productVariants,
-                      )
-                    : _patchMap[Collection$.productVariants])
-                as ProductVariantList?
-          : this.productVariants,
-      slug: _patchMap.containsKey(Collection$.slug)
-          ? ((_patchMap[Collection$.slug] is Function)
-                    ? _patchMap[Collection$.slug](this.slug)
-                    : (_patchMap[Collection$.slug] is Patch)
-                    ? _patchMap[Collection$.slug].applyTo(this.slug)
-                    : _patchMap[Collection$.slug])
-                as String
-          : this.slug,
-      translations: _patchMap.containsKey(Collection$.translations)
-          ? ((_patchMap[Collection$.translations] is Function)
-                    ? _patchMap[Collection$.translations](this.translations)
-                    : (_patchMap[Collection$.translations] is Patch)
-                    ? _patchMap[Collection$.translations].applyTo(
-                        this.translations,
-                      )
-                    : _patchMap[Collection$.translations])
-                as List<CollectionTranslation>
-          : this.translations,
-      updatedAt: _patchMap.containsKey(Collection$.updatedAt)
-          ? ((_patchMap[Collection$.updatedAt] is Function)
-                    ? _patchMap[Collection$.updatedAt](this.updatedAt)
-                    : (_patchMap[Collection$.updatedAt] is Patch)
-                    ? _patchMap[Collection$.updatedAt].applyTo(this.updatedAt)
-                    : _patchMap[Collection$.updatedAt])
-                as DateTime
-          : this.updatedAt,
-    );
-  }
+  static const String breadcrumbsPointer = '/breadcrumbs';
+
+  static const String childrenPointer = '/children';
+
+  static const String createdAtPointer = '/createdAt';
+
+  static const String customFieldsPointer = '/customFields';
+
+  static const String descriptionPointer = '/description';
+
+  static const String featuredAssetPointer = '/featuredAsset';
+
+  static const String filtersPointer = '/filters';
+
+  static const String idPointer = '/id';
+
+  static const String languageCodePointer = '/languageCode';
+
+  static const String namePointer = '/name';
+
+  static const String parentPointer = '/parent';
+
+  static const String parentIdPointer = '/parentId';
+
+  static const String positionPointer = '/position';
+
+  static const String productVariantsPointer = '/productVariants';
+
+  static const String slugPointer = '/slug';
+
+  static const String translationsPointer = '/translations';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  CollectionCopyWith get copyWith => _CollectionCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is Collection &&
-        assets == other.assets &&
-        breadcrumbs == other.breadcrumbs &&
-        children == other.children &&
-        createdAt == other.createdAt &&
-        customFields == other.customFields &&
-        description == other.description &&
-        featuredAsset == other.featuredAsset &&
-        filters == other.filters &&
-        id == other.id &&
-        languageCode == other.languageCode &&
-        name == other.name &&
-        parent == other.parent &&
-        parentId == other.parentId &&
-        position == other.position &&
-        productVariants == other.productVariants &&
-        slug == other.slug &&
-        translations == other.translations &&
-        updatedAt == other.updatedAt;
+        ZorphyCollections.equals(this.assets, other.assets) &&
+        ZorphyCollections.equals(this.breadcrumbs, other.breadcrumbs) &&
+        ZorphyCollections.equals(this.children, other.children) &&
+        this.createdAt == other.createdAt &&
+        ZorphyCollections.equals(this.customFields, other.customFields) &&
+        this.description == other.description &&
+        this.featuredAsset == other.featuredAsset &&
+        ZorphyCollections.equals(this.filters, other.filters) &&
+        this.id == other.id &&
+        this.languageCode == other.languageCode &&
+        this.name == other.name &&
+        this.parent == other.parent &&
+        this.parentId == other.parentId &&
+        this.position == other.position &&
+        this.productVariants == other.productVariants &&
+        this.slug == other.slug &&
+        ZorphyCollections.equals(this.translations, other.translations) &&
+        this.updatedAt == other.updatedAt;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.assets,
-      this.breadcrumbs,
-      this.children,
-      this.createdAt,
-      this.customFields,
-      this.description,
-      this.featuredAsset,
-      this.filters,
-      this.id,
-      this.languageCode,
-      this.name,
-      this.parent,
-      this.parentId,
-      this.position,
-      this.productVariants,
-      this.slug,
-      this.translations,
-      this.updatedAt,
+  int get hashCode => Object.hashAll([
+    ZorphyCollections.hash(assets),
+    ZorphyCollections.hash(breadcrumbs),
+    ZorphyCollections.hash(children),
+    createdAt,
+    ZorphyCollections.hash(customFields),
+    description,
+    featuredAsset,
+    ZorphyCollections.hash(filters),
+    id,
+    languageCode,
+    name,
+    parent,
+    parentId,
+    position,
+    productVariants,
+    slug,
+    ZorphyCollections.hash(translations),
+    updatedAt,
+  ]);
+
+  @override
+  String toString() =>
+      'Collection(assets: ${assets}, breadcrumbs: ${breadcrumbs}, children: ${children}, createdAt: ${createdAt}, customFields: ${customFields}, description: ${description}, featuredAsset: ${featuredAsset}, filters: ${filters}, id: ${id}, languageCode: ${languageCode}, name: ${name}, parent: ${parent}, parentId: ${parentId}, position: ${position}, productVariants: ${productVariants}, slug: ${slug}, translations: ${translations}, updatedAt: ${updatedAt})';
+
+  String get principalKey => id;
+
+  static ZorphyBoundaryResult<Collection> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<Collection>(
+        targetType: 'Collection',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'assets',
+          'breadcrumbs',
+          'children',
+          'createdAt',
+          'customFields',
+          'description',
+          'featuredAsset',
+          'filters',
+          'id',
+          'languageCode',
+          'name',
+          'parent',
+          'parentId',
+          'position',
+          'productVariants',
+          'slug',
+          'translations',
+          'updatedAt',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_assets = rawMap['assets'];
+    List<Asset>? _assets;
+    final list_assets = _boundaryList(raw_assets, assetsPointer, violations);
+    if (list_assets != null) {
+      final decoded_assets = <Asset>[];
+      for (var i = 0; i < list_assets.length; i++) {
+        final path_assets = assetsPointer + '[$i]';
+        final element_assets = _boundaryObject(
+          list_assets[i],
+          path_assets,
+          violations,
+        );
+        if (element_assets != null) {
+          Asset.fromWire(
+            element_assets,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_assets.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_assets),
+            ),
+          );
+        }
+      }
+      _assets = decoded_assets;
+    }
+    final Object? raw_breadcrumbs = rawMap['breadcrumbs'];
+    List<CollectionBreadcrumb>? _breadcrumbs;
+    final list_breadcrumbs = _boundaryList(
+      raw_breadcrumbs,
+      breadcrumbsPointer,
+      violations,
+    );
+    if (list_breadcrumbs != null) {
+      final decoded_breadcrumbs = <CollectionBreadcrumb>[];
+      for (var i = 0; i < list_breadcrumbs.length; i++) {
+        final path_breadcrumbs = breadcrumbsPointer + '[$i]';
+        final element_breadcrumbs = _boundaryObject(
+          list_breadcrumbs[i],
+          path_breadcrumbs,
+          violations,
+        );
+        if (element_breadcrumbs != null) {
+          CollectionBreadcrumb.fromWire(
+            element_breadcrumbs,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_breadcrumbs.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_breadcrumbs),
+            ),
+          );
+        }
+      }
+      _breadcrumbs = decoded_breadcrumbs;
+    }
+    final Object? raw_children = rawMap['children'];
+    List<Collection>? _children;
+    if (raw_children != null) {
+      final list_children = _boundaryList(
+        raw_children,
+        childrenPointer,
+        violations,
+      );
+      if (list_children != null) {
+        final decoded_children = <Collection>[];
+        for (var i = 0; i < list_children.length; i++) {
+          final path_children = childrenPointer + '[$i]';
+          final element_children = _boundaryObject(
+            list_children[i],
+            path_children,
+            violations,
+          );
+          if (element_children != null) {
+            Collection.fromWire(
+              element_children,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_children.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_children),
+              ),
+            );
+          }
+        }
+        _children = decoded_children;
+      }
+    }
+    final Object? raw_createdAt = rawMap['createdAt'];
+    final DateTime? _createdAt = _boundaryDateTime(
+      raw_createdAt,
+      createdAtPointer,
+      violations,
+    );
+    final Object? raw_customFields = rawMap['customFields'];
+    Map<String, dynamic>? _customFields;
+    if (raw_customFields != null) {
+      final map_customFields = _boundaryObject(
+        raw_customFields,
+        customFieldsPointer,
+        violations,
+      );
+      if (map_customFields != null) {
+        final decoded_customFields = <String, dynamic>{};
+        for (final entry in map_customFields.entries) {
+          final path_customFields =
+              customFieldsPointer +
+              '/' +
+              ZorphyPatchWire.pointerToken(entry.key);
+          if (map_customFields[entry.key] == null) {
+            decoded_customFields[entry.key] = null;
+          } else {
+            final element_customFields = _boundaryAs<dynamic>(
+              map_customFields[entry.key],
+              path_customFields,
+              violations,
+            );
+            if (element_customFields != null) {
+              decoded_customFields[entry.key] = element_customFields;
+            }
+          }
+        }
+        _customFields = decoded_customFields;
+      }
+    }
+    final Object? raw_description = rawMap['description'];
+    final String? _description = _boundaryAs<String>(
+      raw_description,
+      descriptionPointer,
+      violations,
+    );
+    final Object? raw_featuredAsset = rawMap['featuredAsset'];
+    Asset? _featuredAsset;
+    if (raw_featuredAsset != null) {
+      final map_featuredAsset = _boundaryObject(
+        raw_featuredAsset,
+        featuredAssetPointer,
+        violations,
+      );
+      if (map_featuredAsset != null) {
+        Asset.fromWire(
+          map_featuredAsset,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _featuredAsset = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, featuredAssetPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_filters = rawMap['filters'];
+    List<ConfigurableOperation>? _filters;
+    final list_filters = _boundaryList(raw_filters, filtersPointer, violations);
+    if (list_filters != null) {
+      final decoded_filters = <ConfigurableOperation>[];
+      for (var i = 0; i < list_filters.length; i++) {
+        final path_filters = filtersPointer + '[$i]';
+        final element_filters = _boundaryObject(
+          list_filters[i],
+          path_filters,
+          violations,
+        );
+        if (element_filters != null) {
+          ConfigurableOperation.fromWire(
+            element_filters,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_filters.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_filters),
+            ),
+          );
+        }
+      }
+      _filters = decoded_filters;
+    }
+    final Object? raw_id = rawMap['id'];
+    final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
+    final Object? raw_languageCode = rawMap['languageCode'];
+    LanguageCode? _languageCode;
+    if (raw_languageCode != null) {
+      _languageCode = ZorphyPatchWire.enumByName<LanguageCode>(
+        LanguageCode.values,
+        raw_languageCode,
+        languageCodePointer,
+        violations,
+      );
+    }
+    final Object? raw_name = rawMap['name'];
+    final String? _name = _boundaryAs<String>(
+      raw_name,
+      namePointer,
+      violations,
+    );
+    final Object? raw_parent = rawMap['parent'];
+    Collection? _parent;
+    if (raw_parent != null) {
+      final map_parent = _boundaryObject(raw_parent, parentPointer, violations);
+      if (map_parent != null) {
+        Collection.fromWire(
+          map_parent,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _parent = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, parentPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_parentId = rawMap['parentId'];
+    String? _parentId;
+    if (raw_parentId != null) {
+      _parentId = _boundaryAs<String>(
+        raw_parentId,
+        parentIdPointer,
+        violations,
+      );
+    }
+    final Object? raw_position = rawMap['position'];
+    final int? _position = _boundaryAs<int>(
+      raw_position,
+      positionPointer,
+      violations,
+    );
+    final Object? raw_productVariants = rawMap['productVariants'];
+    ProductVariantList? _productVariants;
+    if (raw_productVariants != null) {
+      final map_productVariants = _boundaryObject(
+        raw_productVariants,
+        productVariantsPointer,
+        violations,
+      );
+      if (map_productVariants != null) {
+        ProductVariantList.fromWire(
+          map_productVariants,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _productVariants = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, productVariantsPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_slug = rawMap['slug'];
+    final String? _slug = _boundaryAs<String>(
+      raw_slug,
+      slugPointer,
+      violations,
+    );
+    final Object? raw_translations = rawMap['translations'];
+    List<CollectionTranslation>? _translations;
+    final list_translations = _boundaryList(
+      raw_translations,
+      translationsPointer,
+      violations,
+    );
+    if (list_translations != null) {
+      final decoded_translations = <CollectionTranslation>[];
+      for (var i = 0; i < list_translations.length; i++) {
+        final path_translations = translationsPointer + '[$i]';
+        final element_translations = _boundaryObject(
+          list_translations[i],
+          path_translations,
+          violations,
+        );
+        if (element_translations != null) {
+          CollectionTranslation.fromWire(
+            element_translations,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_translations.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_translations),
+            ),
+          );
+        }
+      }
+      _translations = decoded_translations;
+    }
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    final DateTime? _updatedAt = _boundaryDateTime(
+      raw_updatedAt,
+      updatedAtPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<Collection>(
+        targetType: 'Collection',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<Collection>(
+      Collection.fromTrusted(
+        assets: _assets!,
+        breadcrumbs: _breadcrumbs!,
+        children: _children,
+        createdAt: _createdAt!,
+        customFields: _customFields,
+        description: _description!,
+        featuredAsset: _featuredAsset,
+        filters: _filters!,
+        id: _id!,
+        languageCode: _languageCode,
+        name: _name!,
+        parent: _parent,
+        parentId: _parentId,
+        position: _position!,
+        productVariants: _productVariants,
+        slug: _slug!,
+        translations: _translations!,
+        updatedAt: _updatedAt!,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding Collection',
+      );
+    }
+    final map = <String, Object?>{};
+    map['assets'] = this.assets
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['breadcrumbs'] = this.breadcrumbs
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    final _children = this.children;
+    if (_children != null) {
+      map['children'] = _children
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    map['createdAt'] = this.createdAt.toIso8601String();
+    final _customFields = this.customFields;
+    if (_customFields != null) {
+      map['customFields'] = _customFields;
+    }
+    map['description'] = this.description;
+    final _featuredAsset = this.featuredAsset;
+    if (_featuredAsset != null) {
+      map['featuredAsset'] = _featuredAsset.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    map['filters'] = this.filters
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['id'] = this.id;
+    final _languageCode = this.languageCode;
+    if (_languageCode != null) {
+      map['languageCode'] = _languageCode.name;
+    }
+    map['name'] = this.name;
+    final _parent = this.parent;
+    if (_parent != null) {
+      map['parent'] = _parent.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _parentId = this.parentId;
+    if (_parentId != null) {
+      map['parentId'] = _parentId;
+    }
+    map['position'] = this.position;
+    final _productVariants = this.productVariants;
+    if (_productVariants != null) {
+      map['productVariants'] = _productVariants.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    map['slug'] = this.slug;
+    map['translations'] = this.translations
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['updatedAt'] = this.updatedAt.toIso8601String();
+    return map;
+  }
+
+  static ZorphyBoundaryResult<Collection> fromJson(Map<String, dynamic> json) {
+    return Collection.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [Collection].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<Collection, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      assetsPointer => ZorphyLens<Collection, Object?>(
+        path: assetsPointer,
+        get: (root) => root.assets,
+        set: (root, value) => root.copyWith(assets: value as List<Asset>),
+      ),
+      breadcrumbsPointer => ZorphyLens<Collection, Object?>(
+        path: breadcrumbsPointer,
+        get: (root) => root.breadcrumbs,
+        set: (root, value) =>
+            root.copyWith(breadcrumbs: value as List<CollectionBreadcrumb>),
+      ),
+      childrenPointer => ZorphyLens<Collection, Object?>(
+        path: childrenPointer,
+        get: (root) => root.children,
+        set: (root, value) =>
+            root.copyWith(children: value as List<Collection>?),
+      ),
+      createdAtPointer => ZorphyLens<Collection, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as DateTime),
+      ),
+      customFieldsPointer => ZorphyLens<Collection, Object?>(
+        path: customFieldsPointer,
+        get: (root) => root.customFields,
+        set: (root, value) =>
+            root.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      descriptionPointer => ZorphyLens<Collection, Object?>(
+        path: descriptionPointer,
+        get: (root) => root.description,
+        set: (root, value) => root.copyWith(description: value as String),
+      ),
+      featuredAssetPointer => ZorphyLens<Collection, Object?>(
+        path: featuredAssetPointer,
+        get: (root) => root.featuredAsset,
+        set: (root, value) => root.copyWith(featuredAsset: value as Asset?),
+      ),
+      filtersPointer => ZorphyLens<Collection, Object?>(
+        path: filtersPointer,
+        get: (root) => root.filters,
+        set: (root, value) =>
+            root.copyWith(filters: value as List<ConfigurableOperation>),
+      ),
+      idPointer => ZorphyLens<Collection, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String),
+      ),
+      languageCodePointer => ZorphyLens<Collection, Object?>(
+        path: languageCodePointer,
+        get: (root) => root.languageCode,
+        set: (root, value) =>
+            root.copyWith(languageCode: value as LanguageCode?),
+      ),
+      namePointer => ZorphyLens<Collection, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as String),
+      ),
+      parentPointer => ZorphyLens<Collection, Object?>(
+        path: parentPointer,
+        get: (root) => root.parent,
+        set: (root, value) => root.copyWith(parent: value as Collection?),
+      ),
+      parentIdPointer => ZorphyLens<Collection, Object?>(
+        path: parentIdPointer,
+        get: (root) => root.parentId,
+        set: (root, value) => root.copyWith(parentId: value as String?),
+      ),
+      positionPointer => ZorphyLens<Collection, Object?>(
+        path: positionPointer,
+        get: (root) => root.position,
+        set: (root, value) => root.copyWith(position: value as int),
+      ),
+      productVariantsPointer => ZorphyLens<Collection, Object?>(
+        path: productVariantsPointer,
+        get: (root) => root.productVariants,
+        set: (root, value) =>
+            root.copyWith(productVariants: value as ProductVariantList?),
+      ),
+      slugPointer => ZorphyLens<Collection, Object?>(
+        path: slugPointer,
+        get: (root) => root.slug,
+        set: (root, value) => root.copyWith(slug: value as String),
+      ),
+      translationsPointer => ZorphyLens<Collection, Object?>(
+        path: translationsPointer,
+        get: (root) => root.translations,
+        set: (root, value) =>
+            root.copyWith(translations: value as List<CollectionTranslation>),
+      ),
+      updatedAtPointer => ZorphyLens<Collection, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as DateTime),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class CollectionCopyWith {
+  Collection call({
+    List<Asset>? assets,
+    List<CollectionBreadcrumb>? breadcrumbs,
+    List<Collection>? children,
+    DateTime? createdAt,
+    Map<String, dynamic>? customFields,
+    String? description,
+    Asset? featuredAsset,
+    List<ConfigurableOperation>? filters,
+    String? id,
+    LanguageCode? languageCode,
+    String? name,
+    Collection? parent,
+    String? parentId,
+    int? position,
+    ProductVariantList? productVariants,
+    String? slug,
+    List<CollectionTranslation>? translations,
+    DateTime? updatedAt,
+  });
+}
+
+final class _CollectionCopyWith implements CollectionCopyWith {
+  const _CollectionCopyWith(this._value);
+
+  final Collection _value;
+
+  @override
+  Collection call({
+    Object? assets,
+    Object? breadcrumbs,
+    Object? children = _sentinel,
+    Object? createdAt,
+    Object? customFields = _sentinel,
+    Object? description,
+    Object? featuredAsset = _sentinel,
+    Object? filters,
+    Object? id,
+    Object? languageCode = _sentinel,
+    Object? name,
+    Object? parent = _sentinel,
+    Object? parentId = _sentinel,
+    Object? position,
+    Object? productVariants = _sentinel,
+    Object? slug,
+    Object? translations,
+    Object? updatedAt,
+  }) {
+    _value;
+    return Collection.fromTrusted(
+      assets: assets == null ? _value.assets : assets as List<Asset>,
+      breadcrumbs: breadcrumbs == null
+          ? _value.breadcrumbs
+          : breadcrumbs as List<CollectionBreadcrumb>,
+      children: _zorphyCopyWithIdentical(children, _sentinel)
+          ? _value.children
+          : children as List<Collection>?,
+      createdAt: createdAt == null ? _value.createdAt : createdAt as DateTime,
+      customFields: _zorphyCopyWithIdentical(customFields, _sentinel)
+          ? _value.customFields
+          : customFields as Map<String, dynamic>?,
+      description: description == null
+          ? _value.description
+          : description as String,
+      featuredAsset: _zorphyCopyWithIdentical(featuredAsset, _sentinel)
+          ? _value.featuredAsset
+          : featuredAsset as Asset?,
+      filters: filters == null
+          ? _value.filters
+          : filters as List<ConfigurableOperation>,
+      id: id == null ? _value.id : id as String,
+      languageCode: _zorphyCopyWithIdentical(languageCode, _sentinel)
+          ? _value.languageCode
+          : languageCode as LanguageCode?,
+      name: name == null ? _value.name : name as String,
+      parent: _zorphyCopyWithIdentical(parent, _sentinel)
+          ? _value.parent
+          : parent as Collection?,
+      parentId: _zorphyCopyWithIdentical(parentId, _sentinel)
+          ? _value.parentId
+          : parentId as String?,
+      position: position == null ? _value.position : position as int,
+      productVariants: _zorphyCopyWithIdentical(productVariants, _sentinel)
+          ? _value.productVariants
+          : productVariants as ProductVariantList?,
+      slug: slug == null ? _value.slug : slug as String,
+      translations: translations == null
+          ? _value.translations
+          : translations as List<CollectionTranslation>,
+      updatedAt: updatedAt == null ? _value.updatedAt : updatedAt as DateTime,
+    );
+  }
+}
+
+final class CollectionPatch implements ZorphyPatch<Collection> {
+  CollectionPatch({
+    PatchValue<List<Asset>> assets = const PatchValue.unchanged(),
+    PatchValue<List<CollectionBreadcrumb>> breadcrumbs =
+        const PatchValue.unchanged(),
+    PatchValue<List<Collection>?> children = const PatchValue.unchanged(),
+    PatchValue<DateTime> createdAt = const PatchValue.unchanged(),
+    PatchValue<Map<String, dynamic>?> customFields =
+        const PatchValue.unchanged(),
+    PatchValue<String> description = const PatchValue.unchanged(),
+    PatchValue<Asset?> featuredAsset = const PatchValue.unchanged(),
+    PatchValue<List<ConfigurableOperation>> filters =
+        const PatchValue.unchanged(),
+    PatchValue<String> id = const PatchValue.unchanged(),
+    PatchValue<LanguageCode?> languageCode = const PatchValue.unchanged(),
+    PatchValue<String> name = const PatchValue.unchanged(),
+    PatchValue<Collection?> parent = const PatchValue.unchanged(),
+    PatchValue<String?> parentId = const PatchValue.unchanged(),
+    PatchValue<int> position = const PatchValue.unchanged(),
+    PatchValue<ProductVariantList?> productVariants =
+        const PatchValue.unchanged(),
+    PatchValue<String> slug = const PatchValue.unchanged(),
+    PatchValue<List<CollectionTranslation>> translations =
+        const PatchValue.unchanged(),
+    PatchValue<DateTime> updatedAt = const PatchValue.unchanged(),
+  }) : assets = assets,
+       breadcrumbs = breadcrumbs,
+       children = children,
+       createdAt = createdAt,
+       customFields = customFields,
+       description = description,
+       featuredAsset = featuredAsset,
+       filters = filters,
+       id = id,
+       languageCode = languageCode,
+       name = name,
+       parent = parent,
+       parentId = parentId,
+       position = position,
+       productVariants = productVariants,
+       slug = slug,
+       translations = translations,
+       updatedAt = updatedAt;
+
+  final PatchValue<List<Asset>> assets;
+
+  final PatchValue<List<CollectionBreadcrumb>> breadcrumbs;
+
+  final PatchValue<List<Collection>?> children;
+
+  final PatchValue<DateTime> createdAt;
+
+  final PatchValue<Map<String, dynamic>?> customFields;
+
+  final PatchValue<String> description;
+
+  final PatchValue<Asset?> featuredAsset;
+
+  final PatchValue<List<ConfigurableOperation>> filters;
+
+  final PatchValue<String> id;
+
+  final PatchValue<LanguageCode?> languageCode;
+
+  final PatchValue<String> name;
+
+  final PatchValue<Collection?> parent;
+
+  final PatchValue<String?> parentId;
+
+  final PatchValue<int> position;
+
+  final PatchValue<ProductVariantList?> productVariants;
+
+  final PatchValue<String> slug;
+
+  final PatchValue<List<CollectionTranslation>> translations;
+
+  final PatchValue<DateTime> updatedAt;
+
+  CollectionPatch withAssets(List<Asset> value) {
+    return CollectionPatch(
+      assets: PatchValue.set(value),
+      breadcrumbs: this.breadcrumbs,
+      children: this.children,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      featuredAsset: this.featuredAsset,
+      filters: this.filters,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      parent: this.parent,
+      parentId: this.parentId,
+      position: this.position,
+      productVariants: this.productVariants,
+      slug: this.slug,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  CollectionPatch withBreadcrumbs(List<CollectionBreadcrumb> value) {
+    return CollectionPatch(
+      assets: this.assets,
+      breadcrumbs: PatchValue.set(value),
+      children: this.children,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      featuredAsset: this.featuredAsset,
+      filters: this.filters,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      parent: this.parent,
+      parentId: this.parentId,
+      position: this.position,
+      productVariants: this.productVariants,
+      slug: this.slug,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  CollectionPatch withChildren(List<Collection>? value) {
+    return CollectionPatch(
+      assets: this.assets,
+      breadcrumbs: this.breadcrumbs,
+      children: PatchValue.set(value),
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      featuredAsset: this.featuredAsset,
+      filters: this.filters,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      parent: this.parent,
+      parentId: this.parentId,
+      position: this.position,
+      productVariants: this.productVariants,
+      slug: this.slug,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  CollectionPatch withCreatedAt(DateTime value) {
+    return CollectionPatch(
+      assets: this.assets,
+      breadcrumbs: this.breadcrumbs,
+      children: this.children,
+      createdAt: PatchValue.set(value),
+      customFields: this.customFields,
+      description: this.description,
+      featuredAsset: this.featuredAsset,
+      filters: this.filters,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      parent: this.parent,
+      parentId: this.parentId,
+      position: this.position,
+      productVariants: this.productVariants,
+      slug: this.slug,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  CollectionPatch withCustomFields(Map<String, dynamic>? value) {
+    return CollectionPatch(
+      assets: this.assets,
+      breadcrumbs: this.breadcrumbs,
+      children: this.children,
+      createdAt: this.createdAt,
+      customFields: PatchValue.set(value),
+      description: this.description,
+      featuredAsset: this.featuredAsset,
+      filters: this.filters,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      parent: this.parent,
+      parentId: this.parentId,
+      position: this.position,
+      productVariants: this.productVariants,
+      slug: this.slug,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  CollectionPatch withDescription(String value) {
+    return CollectionPatch(
+      assets: this.assets,
+      breadcrumbs: this.breadcrumbs,
+      children: this.children,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: PatchValue.set(value),
+      featuredAsset: this.featuredAsset,
+      filters: this.filters,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      parent: this.parent,
+      parentId: this.parentId,
+      position: this.position,
+      productVariants: this.productVariants,
+      slug: this.slug,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  CollectionPatch withFeaturedAsset(Asset? value) {
+    return CollectionPatch(
+      assets: this.assets,
+      breadcrumbs: this.breadcrumbs,
+      children: this.children,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      featuredAsset: PatchValue.set(value),
+      filters: this.filters,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      parent: this.parent,
+      parentId: this.parentId,
+      position: this.position,
+      productVariants: this.productVariants,
+      slug: this.slug,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  CollectionPatch withFilters(List<ConfigurableOperation> value) {
+    return CollectionPatch(
+      assets: this.assets,
+      breadcrumbs: this.breadcrumbs,
+      children: this.children,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      featuredAsset: this.featuredAsset,
+      filters: PatchValue.set(value),
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      parent: this.parent,
+      parentId: this.parentId,
+      position: this.position,
+      productVariants: this.productVariants,
+      slug: this.slug,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  CollectionPatch withId(String value) {
+    return CollectionPatch(
+      assets: this.assets,
+      breadcrumbs: this.breadcrumbs,
+      children: this.children,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      featuredAsset: this.featuredAsset,
+      filters: this.filters,
+      id: PatchValue.set(value),
+      languageCode: this.languageCode,
+      name: this.name,
+      parent: this.parent,
+      parentId: this.parentId,
+      position: this.position,
+      productVariants: this.productVariants,
+      slug: this.slug,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  CollectionPatch withLanguageCode(LanguageCode? value) {
+    return CollectionPatch(
+      assets: this.assets,
+      breadcrumbs: this.breadcrumbs,
+      children: this.children,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      featuredAsset: this.featuredAsset,
+      filters: this.filters,
+      id: this.id,
+      languageCode: PatchValue.set(value),
+      name: this.name,
+      parent: this.parent,
+      parentId: this.parentId,
+      position: this.position,
+      productVariants: this.productVariants,
+      slug: this.slug,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  CollectionPatch withName(String value) {
+    return CollectionPatch(
+      assets: this.assets,
+      breadcrumbs: this.breadcrumbs,
+      children: this.children,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      featuredAsset: this.featuredAsset,
+      filters: this.filters,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: PatchValue.set(value),
+      parent: this.parent,
+      parentId: this.parentId,
+      position: this.position,
+      productVariants: this.productVariants,
+      slug: this.slug,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  CollectionPatch withParent(Collection? value) {
+    return CollectionPatch(
+      assets: this.assets,
+      breadcrumbs: this.breadcrumbs,
+      children: this.children,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      featuredAsset: this.featuredAsset,
+      filters: this.filters,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      parent: PatchValue.set(value),
+      parentId: this.parentId,
+      position: this.position,
+      productVariants: this.productVariants,
+      slug: this.slug,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  CollectionPatch withParentId(String? value) {
+    return CollectionPatch(
+      assets: this.assets,
+      breadcrumbs: this.breadcrumbs,
+      children: this.children,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      featuredAsset: this.featuredAsset,
+      filters: this.filters,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      parent: this.parent,
+      parentId: PatchValue.set(value),
+      position: this.position,
+      productVariants: this.productVariants,
+      slug: this.slug,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  CollectionPatch withPosition(int value) {
+    return CollectionPatch(
+      assets: this.assets,
+      breadcrumbs: this.breadcrumbs,
+      children: this.children,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      featuredAsset: this.featuredAsset,
+      filters: this.filters,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      parent: this.parent,
+      parentId: this.parentId,
+      position: PatchValue.set(value),
+      productVariants: this.productVariants,
+      slug: this.slug,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  CollectionPatch withProductVariants(ProductVariantList? value) {
+    return CollectionPatch(
+      assets: this.assets,
+      breadcrumbs: this.breadcrumbs,
+      children: this.children,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      featuredAsset: this.featuredAsset,
+      filters: this.filters,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      parent: this.parent,
+      parentId: this.parentId,
+      position: this.position,
+      productVariants: PatchValue.set(value),
+      slug: this.slug,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  CollectionPatch withSlug(String value) {
+    return CollectionPatch(
+      assets: this.assets,
+      breadcrumbs: this.breadcrumbs,
+      children: this.children,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      featuredAsset: this.featuredAsset,
+      filters: this.filters,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      parent: this.parent,
+      parentId: this.parentId,
+      position: this.position,
+      productVariants: this.productVariants,
+      slug: PatchValue.set(value),
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  CollectionPatch withTranslations(List<CollectionTranslation> value) {
+    return CollectionPatch(
+      assets: this.assets,
+      breadcrumbs: this.breadcrumbs,
+      children: this.children,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      featuredAsset: this.featuredAsset,
+      filters: this.filters,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      parent: this.parent,
+      parentId: this.parentId,
+      position: this.position,
+      productVariants: this.productVariants,
+      slug: this.slug,
+      translations: PatchValue.set(value),
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  CollectionPatch withUpdatedAt(DateTime value) {
+    return CollectionPatch(
+      assets: this.assets,
+      breadcrumbs: this.breadcrumbs,
+      children: this.children,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      featuredAsset: this.featuredAsset,
+      filters: this.filters,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      parent: this.parent,
+      parentId: this.parentId,
+      position: this.position,
+      productVariants: this.productVariants,
+      slug: this.slug,
+      translations: this.translations,
+      updatedAt: PatchValue.set(value),
     );
   }
 
   @override
-  String toString() {
-    return 'Collection(' +
-        'assets: ${assets}' +
-        ', ' +
-        'breadcrumbs: ${breadcrumbs}' +
-        ', ' +
-        'children: ${children}' +
-        ', ' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'customFields: ${customFields}' +
-        ', ' +
-        'description: ${description}' +
-        ', ' +
-        'featuredAsset: ${featuredAsset}' +
-        ', ' +
-        'filters: ${filters}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'languageCode: ${languageCode}' +
-        ', ' +
-        'name: ${name}' +
-        ', ' +
-        'parent: ${parent}' +
-        ', ' +
-        'parentId: ${parentId}' +
-        ', ' +
-        'position: ${position}' +
-        ', ' +
-        'productVariants: ${productVariants}' +
-        ', ' +
-        'slug: ${slug}' +
-        ', ' +
-        'translations: ${translations}' +
-        ', ' +
-        'updatedAt: ${updatedAt})';
+  bool get isEmpty {
+    return assets.isUnchanged &&
+        breadcrumbs.isUnchanged &&
+        children.isUnchanged &&
+        createdAt.isUnchanged &&
+        customFields.isUnchanged &&
+        description.isUnchanged &&
+        featuredAsset.isUnchanged &&
+        filters.isUnchanged &&
+        id.isUnchanged &&
+        languageCode.isUnchanged &&
+        name.isUnchanged &&
+        parent.isUnchanged &&
+        parentId.isUnchanged &&
+        position.isUnchanged &&
+        productVariants.isUnchanged &&
+        slug.isUnchanged &&
+        translations.isUnchanged &&
+        updatedAt.isUnchanged;
   }
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$CollectionToJson(this);
-    _sanitizeJson(data);
-    return data;
+  @override
+  bool get isNotEmpty {
+    return !isEmpty;
   }
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  @override
+  Set<String> get changedPaths {
+    final paths = <String>{};
+    for (final pointer in this.assets.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Collection.assetsPointer
+            : '${Collection.assetsPointer}$pointer',
+      );
     }
-    return json;
+    for (final pointer in this.breadcrumbs.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Collection.breadcrumbsPointer
+            : '${Collection.breadcrumbsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.children.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Collection.childrenPointer
+            : '${Collection.childrenPointer}$pointer',
+      );
+    }
+    for (final pointer in this.createdAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Collection.createdAtPointer
+            : '${Collection.createdAtPointer}$pointer',
+      );
+    }
+    for (final pointer in this.customFields.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Collection.customFieldsPointer
+            : '${Collection.customFieldsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.description.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Collection.descriptionPointer
+            : '${Collection.descriptionPointer}$pointer',
+      );
+    }
+    for (final pointer in this.featuredAsset.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Collection.featuredAssetPointer
+            : '${Collection.featuredAssetPointer}$pointer',
+      );
+    }
+    for (final pointer in this.filters.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Collection.filtersPointer
+            : '${Collection.filtersPointer}$pointer',
+      );
+    }
+    for (final pointer in this.id.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Collection.idPointer
+            : '${Collection.idPointer}$pointer',
+      );
+    }
+    for (final pointer in this.languageCode.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Collection.languageCodePointer
+            : '${Collection.languageCodePointer}$pointer',
+      );
+    }
+    for (final pointer in this.name.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Collection.namePointer
+            : '${Collection.namePointer}$pointer',
+      );
+    }
+    for (final pointer in this.parent.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Collection.parentPointer
+            : '${Collection.parentPointer}$pointer',
+      );
+    }
+    for (final pointer in this.parentId.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Collection.parentIdPointer
+            : '${Collection.parentIdPointer}$pointer',
+      );
+    }
+    for (final pointer in this.position.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Collection.positionPointer
+            : '${Collection.positionPointer}$pointer',
+      );
+    }
+    for (final pointer in this.productVariants.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Collection.productVariantsPointer
+            : '${Collection.productVariantsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.slug.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Collection.slugPointer
+            : '${Collection.slugPointer}$pointer',
+      );
+    }
+    for (final pointer in this.translations.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Collection.translationsPointer
+            : '${Collection.translationsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.updatedAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Collection.updatedAtPointer
+            : '${Collection.updatedAtPointer}$pointer',
+      );
+    }
+    return paths;
+  }
+
+  @override
+  Collection apply(covariant Collection target) {
+    if (isEmpty) return target;
+    return target.copyWith(
+      assets: this.assets.isUnchanged ? target.assets : this.assets.valueOrNull,
+      breadcrumbs: this.breadcrumbs.isUnchanged
+          ? target.breadcrumbs
+          : this.breadcrumbs.valueOrNull,
+      children: this.children.isUnchanged
+          ? target.children
+          : this.children.valueOrNull,
+      createdAt: this.createdAt.isUnchanged
+          ? target.createdAt
+          : this.createdAt.valueOrNull,
+      customFields: this.customFields.isUnchanged
+          ? target.customFields
+          : this.customFields.valueOrNull,
+      description: this.description.isUnchanged
+          ? target.description
+          : this.description.valueOrNull,
+      featuredAsset: this.featuredAsset.isUnchanged
+          ? target.featuredAsset
+          : this.featuredAsset.valueOrNull,
+      filters: this.filters.isUnchanged
+          ? target.filters
+          : this.filters.valueOrNull,
+      id: this.id.isUnchanged ? target.id : this.id.valueOrNull,
+      languageCode: this.languageCode.isUnchanged
+          ? target.languageCode
+          : this.languageCode.valueOrNull,
+      name: this.name.isUnchanged ? target.name : this.name.valueOrNull,
+      parent: this.parent.isUnchanged ? target.parent : this.parent.valueOrNull,
+      parentId: this.parentId.isUnchanged
+          ? target.parentId
+          : this.parentId.valueOrNull,
+      position: this.position.isUnchanged
+          ? target.position
+          : this.position.valueOrNull,
+      productVariants: this.productVariants.isUnchanged
+          ? target.productVariants
+          : this.productVariants.valueOrNull,
+      slug: this.slug.isUnchanged ? target.slug : this.slug.valueOrNull,
+      translations: this.translations.isUnchanged
+          ? target.translations
+          : this.translations.valueOrNull,
+      updatedAt: this.updatedAt.isUnchanged
+          ? target.updatedAt
+          : this.updatedAt.valueOrNull,
+    );
+  }
+
+  @override
+  CollectionPatch compose(ZorphyPatch<Collection> next) {
+    if (next.isEmpty) return this;
+    if (next is! CollectionPatch) {
+      throw ArgumentError.value(
+        next,
+        'next',
+        'CollectionPatch cannot compose ${next.runtimeType}',
+      );
+    }
+    if (isEmpty) return next;
+    return CollectionPatch(
+      assets: next.assets.isUnchanged ? this.assets : next.assets,
+      breadcrumbs: next.breadcrumbs.isUnchanged
+          ? this.breadcrumbs
+          : next.breadcrumbs,
+      children: next.children.isUnchanged ? this.children : next.children,
+      createdAt: next.createdAt.isUnchanged ? this.createdAt : next.createdAt,
+      customFields: next.customFields.isUnchanged
+          ? this.customFields
+          : next.customFields,
+      description: next.description.isUnchanged
+          ? this.description
+          : next.description,
+      featuredAsset: next.featuredAsset.isUnchanged
+          ? this.featuredAsset
+          : next.featuredAsset,
+      filters: next.filters.isUnchanged ? this.filters : next.filters,
+      id: next.id.isUnchanged ? this.id : next.id,
+      languageCode: next.languageCode.isUnchanged
+          ? this.languageCode
+          : next.languageCode,
+      name: next.name.isUnchanged ? this.name : next.name,
+      parent: next.parent.isUnchanged ? this.parent : next.parent,
+      parentId: next.parentId.isUnchanged ? this.parentId : next.parentId,
+      position: next.position.isUnchanged ? this.position : next.position,
+      productVariants: next.productVariants.isUnchanged
+          ? this.productVariants
+          : next.productVariants,
+      slug: next.slug.isUnchanged ? this.slug : next.slug,
+      translations: next.translations.isUnchanged
+          ? this.translations
+          : next.translations,
+      updatedAt: next.updatedAt.isUnchanged ? this.updatedAt : next.updatedAt,
+    );
+  }
+
+  @override
+  CollectionPatch invert(Collection before) {
+    return CollectionPatch(
+      assets: this.assets.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.assets),
+      breadcrumbs: this.breadcrumbs.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.breadcrumbs),
+      children: this.children.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.children),
+      createdAt: this.createdAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.createdAt),
+      customFields: this.customFields.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.customFields),
+      description: this.description.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.description),
+      featuredAsset: this.featuredAsset.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.featuredAsset),
+      filters: this.filters.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.filters),
+      id: this.id.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.id),
+      languageCode: this.languageCode.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.languageCode),
+      name: this.name.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.name),
+      parent: this.parent.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.parent),
+      parentId: this.parentId.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.parentId),
+      position: this.position.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.position),
+      productVariants: this.productVariants.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.productVariants),
+      slug: this.slug.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.slug),
+      translations: this.translations.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.translations),
+      updatedAt: this.updatedAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.updatedAt),
+    );
+  }
+
+  @override
+  Map<String, Object?> toWire() {
+    final wire = <String, Object?>{};
+    if (this.assets.isSet)
+      wire['assets'] = this.assets.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.breadcrumbs.isSet)
+      wire['breadcrumbs'] = this.breadcrumbs.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.children.isSet)
+      wire['children'] = this.children.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.createdAt.isSet)
+      wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
+    if (this.customFields.isSet)
+      wire['customFields'] = this.customFields.valueOrNull?.map(
+        (key, value) => MapEntry(key, value),
+      );
+    if (this.description.isSet)
+      wire['description'] = this.description.valueOrNull;
+    if (this.featuredAsset.isSet)
+      wire['featuredAsset'] = this.featuredAsset.valueOrNull;
+    if (this.filters.isSet)
+      wire['filters'] = this.filters.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.id.isSet) wire['id'] = this.id.valueOrNull;
+    if (this.languageCode.isSet)
+      wire['languageCode'] = this.languageCode.valueOrNull == null
+          ? null
+          : EnumName(this.languageCode.valueOrNull!).name;
+    if (this.name.isSet) wire['name'] = this.name.valueOrNull;
+    if (this.parent.isSet) wire['parent'] = this.parent.valueOrNull;
+    if (this.parentId.isSet) wire['parentId'] = this.parentId.valueOrNull;
+    if (this.position.isSet) wire['position'] = this.position.valueOrNull;
+    if (this.productVariants.isSet)
+      wire['productVariants'] = this.productVariants.valueOrNull;
+    if (this.slug.isSet) wire['slug'] = this.slug.valueOrNull;
+    if (this.translations.isSet)
+      wire['translations'] = this.translations.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.updatedAt.isSet)
+      wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
+    return wire;
+  }
+
+  Map<String, Object?> toEnvelope({Object? principalKey}) {
+    return <String, Object?>{
+      'entityType': 'Collection',
+      'patchKind': 'Collection',
+      'principalKey': principalKey,
+      'ops': toWire(),
+    };
+  }
+
+  static CollectionPatch diff(Collection previous, Collection next) {
+    if (identical(previous, next)) return CollectionPatch();
+    final patch_assets = !zorphyCollectionEquals(previous.assets, next.assets)
+        ? PatchValue<List<Asset>>.set(next.assets)
+        : const PatchValue<List<Asset>>.unchanged();
+    final patch_breadcrumbs =
+        !zorphyCollectionEquals(previous.breadcrumbs, next.breadcrumbs)
+        ? PatchValue<List<CollectionBreadcrumb>>.set(next.breadcrumbs)
+        : const PatchValue<List<CollectionBreadcrumb>>.unchanged();
+    final patch_children =
+        !zorphyCollectionEquals(previous.children, next.children)
+        ? PatchValue<List<Collection>?>.set(next.children)
+        : const PatchValue<List<Collection>?>.unchanged();
+    final patch_createdAt = previous.createdAt != next.createdAt
+        ? PatchValue<DateTime>.set(next.createdAt)
+        : const PatchValue<DateTime>.unchanged();
+    final patch_customFields =
+        !zorphyCollectionEquals(previous.customFields, next.customFields)
+        ? PatchValue<Map<String, dynamic>?>.set(next.customFields)
+        : const PatchValue<Map<String, dynamic>?>.unchanged();
+    final patch_description = previous.description != next.description
+        ? PatchValue<String>.set(next.description)
+        : const PatchValue<String>.unchanged();
+    final patch_featuredAsset = previous.featuredAsset != next.featuredAsset
+        ? PatchValue<Asset?>.set(next.featuredAsset)
+        : const PatchValue<Asset?>.unchanged();
+    final patch_filters =
+        !zorphyCollectionEquals(previous.filters, next.filters)
+        ? PatchValue<List<ConfigurableOperation>>.set(next.filters)
+        : const PatchValue<List<ConfigurableOperation>>.unchanged();
+    final patch_id = previous.id != next.id
+        ? PatchValue<String>.set(next.id)
+        : const PatchValue<String>.unchanged();
+    final patch_languageCode = previous.languageCode != next.languageCode
+        ? PatchValue<LanguageCode?>.set(next.languageCode)
+        : const PatchValue<LanguageCode?>.unchanged();
+    final patch_name = previous.name != next.name
+        ? PatchValue<String>.set(next.name)
+        : const PatchValue<String>.unchanged();
+    final patch_parent = previous.parent != next.parent
+        ? PatchValue<Collection?>.set(next.parent)
+        : const PatchValue<Collection?>.unchanged();
+    final patch_parentId = previous.parentId != next.parentId
+        ? PatchValue<String?>.set(next.parentId)
+        : const PatchValue<String?>.unchanged();
+    final patch_position = previous.position != next.position
+        ? PatchValue<int>.set(next.position)
+        : const PatchValue<int>.unchanged();
+    final patch_productVariants =
+        previous.productVariants != next.productVariants
+        ? PatchValue<ProductVariantList?>.set(next.productVariants)
+        : const PatchValue<ProductVariantList?>.unchanged();
+    final patch_slug = previous.slug != next.slug
+        ? PatchValue<String>.set(next.slug)
+        : const PatchValue<String>.unchanged();
+    final patch_translations =
+        !zorphyCollectionEquals(previous.translations, next.translations)
+        ? PatchValue<List<CollectionTranslation>>.set(next.translations)
+        : const PatchValue<List<CollectionTranslation>>.unchanged();
+    final patch_updatedAt = previous.updatedAt != next.updatedAt
+        ? PatchValue<DateTime>.set(next.updatedAt)
+        : const PatchValue<DateTime>.unchanged();
+    return CollectionPatch(
+      assets: patch_assets,
+      breadcrumbs: patch_breadcrumbs,
+      children: patch_children,
+      createdAt: patch_createdAt,
+      customFields: patch_customFields,
+      description: patch_description,
+      featuredAsset: patch_featuredAsset,
+      filters: patch_filters,
+      id: patch_id,
+      languageCode: patch_languageCode,
+      name: patch_name,
+      parent: patch_parent,
+      parentId: patch_parentId,
+      position: patch_position,
+      productVariants: patch_productVariants,
+      slug: patch_slug,
+      translations: patch_translations,
+      updatedAt: patch_updatedAt,
+    );
+  }
+
+  static ZorphyBoundaryResult<CollectionPatch> fromWire(
+    Map<String, Object?> raw,
+  ) {
+    final violations = <FieldViolation>[];
+    final ops = ZorphyPatchWire.opsOf(raw, '', violations);
+    final prefix = ZorphyPatchWire.opsPathOf(raw);
+    PatchValue<List<Asset>>? assetsValue;
+    if (ops != null && ops.containsKey('assets')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['assets'],
+        '$prefix/assets',
+        violations,
+      );
+      assetsValue = (() {
+        final assetsDecoded = ZorphyPatchWire.listValue<Asset>(
+          rawValue,
+          '$prefix/assets',
+          violations,
+          (element, elementPath, violations) =>
+              ZorphyPatchWire.as<Asset>(element, elementPath, violations),
+        );
+        return assetsDecoded == null
+            ? null
+            : PatchValue<List<Asset>>.set(assetsDecoded);
+      })();
+    }
+    PatchValue<List<CollectionBreadcrumb>>? breadcrumbsValue;
+    if (ops != null && ops.containsKey('breadcrumbs')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['breadcrumbs'],
+        '$prefix/breadcrumbs',
+        violations,
+      );
+      breadcrumbsValue = (() {
+        final breadcrumbsDecoded =
+            ZorphyPatchWire.listValue<CollectionBreadcrumb>(
+              rawValue,
+              '$prefix/breadcrumbs',
+              violations,
+              (element, elementPath, violations) =>
+                  ZorphyPatchWire.as<CollectionBreadcrumb>(
+                    element,
+                    elementPath,
+                    violations,
+                  ),
+            );
+        return breadcrumbsDecoded == null
+            ? null
+            : PatchValue<List<CollectionBreadcrumb>>.set(breadcrumbsDecoded);
+      })();
+    }
+    PatchValue<List<Collection>?>? childrenValue;
+    if (ops != null && ops.containsKey('children')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['children'],
+        '$prefix/children',
+        violations,
+      );
+      childrenValue = (() {
+        if (rawValue == null) return PatchValue<List<Collection>?>.set(null);
+        final childrenDecoded = ZorphyPatchWire.listValue<Collection>(
+          rawValue,
+          '$prefix/children',
+          violations,
+          (element, elementPath, violations) =>
+              ZorphyPatchWire.as<Collection>(element, elementPath, violations),
+        );
+        return childrenDecoded == null
+            ? null
+            : PatchValue<List<Collection>?>.set(childrenDecoded);
+      })();
+    }
+    PatchValue<DateTime>? createdAtValue;
+    if (ops != null && ops.containsKey('createdAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['createdAt'],
+        '$prefix/createdAt',
+        violations,
+      );
+      createdAtValue = (() {
+        final createdAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/createdAt',
+          violations,
+        );
+        return createdAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(createdAtDecoded);
+      })();
+    }
+    PatchValue<Map<String, dynamic>?>? customFieldsValue;
+    if (ops != null && ops.containsKey('customFields')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['customFields'],
+        '$prefix/customFields',
+        violations,
+      );
+      customFieldsValue = (() {
+        if (rawValue == null)
+          return PatchValue<Map<String, dynamic>?>.set(null);
+        final customFieldsDecoded = ZorphyPatchWire.mapValue<String, dynamic>(
+          rawValue,
+          '$prefix/customFields',
+          violations,
+          decodeKey: (key, keyPath, violations) =>
+              ZorphyPatchWire.as<String>(key, keyPath, violations),
+          decodeValue: (entry, entryPath, violations) =>
+              ZorphyPatchWire.as<dynamic>(
+                entry,
+                entryPath,
+                violations,
+                nullable: true,
+              ),
+        );
+        return customFieldsDecoded == null
+            ? null
+            : PatchValue<Map<String, dynamic>?>.set(customFieldsDecoded);
+      })();
+    }
+    PatchValue<String>? descriptionValue;
+    if (ops != null && ops.containsKey('description')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['description'],
+        '$prefix/description',
+        violations,
+      );
+      descriptionValue = (() {
+        final descriptionDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/description',
+          violations,
+        );
+        return descriptionDecoded == null
+            ? null
+            : PatchValue<String>.set(descriptionDecoded);
+      })();
+    }
+    PatchValue<Asset?>? featuredAssetValue;
+    if (ops != null && ops.containsKey('featuredAsset')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['featuredAsset'],
+        '$prefix/featuredAsset',
+        violations,
+      );
+      featuredAssetValue = (() {
+        if (rawValue == null) return PatchValue<Asset?>.set(null);
+        final featuredAssetDecoded = ZorphyPatchWire.as<Asset>(
+          rawValue,
+          '$prefix/featuredAsset',
+          violations,
+        );
+        return featuredAssetDecoded == null
+            ? null
+            : PatchValue<Asset?>.set(featuredAssetDecoded);
+      })();
+    }
+    PatchValue<List<ConfigurableOperation>>? filtersValue;
+    if (ops != null && ops.containsKey('filters')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['filters'],
+        '$prefix/filters',
+        violations,
+      );
+      filtersValue = (() {
+        final filtersDecoded = ZorphyPatchWire.listValue<ConfigurableOperation>(
+          rawValue,
+          '$prefix/filters',
+          violations,
+          (element, elementPath, violations) =>
+              ZorphyPatchWire.as<ConfigurableOperation>(
+                element,
+                elementPath,
+                violations,
+              ),
+        );
+        return filtersDecoded == null
+            ? null
+            : PatchValue<List<ConfigurableOperation>>.set(filtersDecoded);
+      })();
+    }
+    PatchValue<String>? idValue;
+    if (ops != null && ops.containsKey('id')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['id'],
+        '$prefix/id',
+        violations,
+      );
+      idValue = (() {
+        final idDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/id',
+          violations,
+        );
+        return idDecoded == null ? null : PatchValue<String>.set(idDecoded);
+      })();
+    }
+    PatchValue<LanguageCode?>? languageCodeValue;
+    if (ops != null && ops.containsKey('languageCode')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['languageCode'],
+        '$prefix/languageCode',
+        violations,
+      );
+      languageCodeValue = (() {
+        if (rawValue == null) return PatchValue<LanguageCode?>.set(null);
+        final languageCodeDecoded = ZorphyPatchWire.enumByName<LanguageCode>(
+          LanguageCode.values,
+          rawValue,
+          '$prefix/languageCode',
+          violations,
+        );
+        return languageCodeDecoded == null
+            ? null
+            : PatchValue<LanguageCode?>.set(languageCodeDecoded);
+      })();
+    }
+    PatchValue<String>? nameValue;
+    if (ops != null && ops.containsKey('name')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['name'],
+        '$prefix/name',
+        violations,
+      );
+      nameValue = (() {
+        final nameDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/name',
+          violations,
+        );
+        return nameDecoded == null ? null : PatchValue<String>.set(nameDecoded);
+      })();
+    }
+    PatchValue<Collection?>? parentValue;
+    if (ops != null && ops.containsKey('parent')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['parent'],
+        '$prefix/parent',
+        violations,
+      );
+      parentValue = (() {
+        if (rawValue == null) return PatchValue<Collection?>.set(null);
+        final parentDecoded = ZorphyPatchWire.as<Collection>(
+          rawValue,
+          '$prefix/parent',
+          violations,
+        );
+        return parentDecoded == null
+            ? null
+            : PatchValue<Collection?>.set(parentDecoded);
+      })();
+    }
+    PatchValue<String?>? parentIdValue;
+    if (ops != null && ops.containsKey('parentId')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['parentId'],
+        '$prefix/parentId',
+        violations,
+      );
+      parentIdValue = (() {
+        if (rawValue == null) return PatchValue<String?>.set(null);
+        final parentIdDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/parentId',
+          violations,
+        );
+        return parentIdDecoded == null
+            ? null
+            : PatchValue<String?>.set(parentIdDecoded);
+      })();
+    }
+    PatchValue<int>? positionValue;
+    if (ops != null && ops.containsKey('position')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['position'],
+        '$prefix/position',
+        violations,
+      );
+      positionValue = (() {
+        final positionDecoded = ZorphyPatchWire.as<int>(
+          rawValue,
+          '$prefix/position',
+          violations,
+        );
+        return positionDecoded == null
+            ? null
+            : PatchValue<int>.set(positionDecoded);
+      })();
+    }
+    PatchValue<ProductVariantList?>? productVariantsValue;
+    if (ops != null && ops.containsKey('productVariants')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['productVariants'],
+        '$prefix/productVariants',
+        violations,
+      );
+      productVariantsValue = (() {
+        if (rawValue == null) return PatchValue<ProductVariantList?>.set(null);
+        final productVariantsDecoded = ZorphyPatchWire.as<ProductVariantList>(
+          rawValue,
+          '$prefix/productVariants',
+          violations,
+        );
+        return productVariantsDecoded == null
+            ? null
+            : PatchValue<ProductVariantList?>.set(productVariantsDecoded);
+      })();
+    }
+    PatchValue<String>? slugValue;
+    if (ops != null && ops.containsKey('slug')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['slug'],
+        '$prefix/slug',
+        violations,
+      );
+      slugValue = (() {
+        final slugDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/slug',
+          violations,
+        );
+        return slugDecoded == null ? null : PatchValue<String>.set(slugDecoded);
+      })();
+    }
+    PatchValue<List<CollectionTranslation>>? translationsValue;
+    if (ops != null && ops.containsKey('translations')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['translations'],
+        '$prefix/translations',
+        violations,
+      );
+      translationsValue = (() {
+        final translationsDecoded =
+            ZorphyPatchWire.listValue<CollectionTranslation>(
+              rawValue,
+              '$prefix/translations',
+              violations,
+              (element, elementPath, violations) =>
+                  ZorphyPatchWire.as<CollectionTranslation>(
+                    element,
+                    elementPath,
+                    violations,
+                  ),
+            );
+        return translationsDecoded == null
+            ? null
+            : PatchValue<List<CollectionTranslation>>.set(translationsDecoded);
+      })();
+    }
+    PatchValue<DateTime>? updatedAtValue;
+    if (ops != null && ops.containsKey('updatedAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['updatedAt'],
+        '$prefix/updatedAt',
+        violations,
+      );
+      updatedAtValue = (() {
+        final updatedAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/updatedAt',
+          violations,
+        );
+        return updatedAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(updatedAtDecoded);
+      })();
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<CollectionPatch>(
+        targetType: 'CollectionPatch',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<CollectionPatch>(
+      CollectionPatch(
+        assets: assetsValue ?? const PatchValue<List<Asset>>.unchanged(),
+        breadcrumbs:
+            breadcrumbsValue ??
+            const PatchValue<List<CollectionBreadcrumb>>.unchanged(),
+        children:
+            childrenValue ?? const PatchValue<List<Collection>?>.unchanged(),
+        createdAt: createdAtValue ?? const PatchValue<DateTime>.unchanged(),
+        customFields:
+            customFieldsValue ??
+            const PatchValue<Map<String, dynamic>?>.unchanged(),
+        description: descriptionValue ?? const PatchValue<String>.unchanged(),
+        featuredAsset:
+            featuredAssetValue ?? const PatchValue<Asset?>.unchanged(),
+        filters:
+            filtersValue ??
+            const PatchValue<List<ConfigurableOperation>>.unchanged(),
+        id: idValue ?? const PatchValue<String>.unchanged(),
+        languageCode:
+            languageCodeValue ?? const PatchValue<LanguageCode?>.unchanged(),
+        name: nameValue ?? const PatchValue<String>.unchanged(),
+        parent: parentValue ?? const PatchValue<Collection?>.unchanged(),
+        parentId: parentIdValue ?? const PatchValue<String?>.unchanged(),
+        position: positionValue ?? const PatchValue<int>.unchanged(),
+        productVariants:
+            productVariantsValue ??
+            const PatchValue<ProductVariantList?>.unchanged(),
+        slug: slugValue ?? const PatchValue<String>.unchanged(),
+        translations:
+            translationsValue ??
+            const PatchValue<List<CollectionTranslation>>.unchanged(),
+        updatedAt: updatedAtValue ?? const PatchValue<DateTime>.unchanged(),
+      ),
+    );
   }
 }
 
-extension CollectionPropertyHelpers on Collection {
-  bool get hasAssets {
-    return this.assets.isNotEmpty;
-  }
-
-  bool get noAssets {
-    return this.assets.isEmpty;
-  }
-
-  bool get hasBreadcrumbs {
-    return this.breadcrumbs.isNotEmpty;
-  }
-
-  bool get noBreadcrumbs {
-    return this.breadcrumbs.isEmpty;
-  }
-
-  List<Collection> get childrenRequired {
-    return this.children ??
-        (throw StateError('children is required but was null'));
-  }
-
-  bool get hasChildren {
-    return this.children?.isNotEmpty ?? false;
-  }
-
-  bool get noChildren {
-    return this.children?.isEmpty ?? true;
-  }
-
-  Map<String, dynamic> get customFieldsRequired {
-    return this.customFields ??
-        (throw StateError('customFields is required but was null'));
-  }
-
-  bool get hasCustomFields {
-    return this.customFields?.isNotEmpty ?? false;
-  }
-
-  bool get noCustomFields {
-    return this.customFields?.isEmpty ?? true;
-  }
-
-  bool get hasDescription {
-    return this.description.isNotEmpty;
-  }
-
-  bool get noDescription {
-    return this.description.isEmpty;
-  }
-
-  bool get hasFeaturedAsset {
-    return this.featuredAsset != null;
-  }
-
-  bool get noFeaturedAsset {
-    return this.featuredAsset == null;
-  }
-
-  Asset get featuredAssetRequired {
-    return this.featuredAsset ??
-        (throw StateError('featuredAsset is required but was null'));
-  }
-
-  bool get hasFilters {
-    return this.filters.isNotEmpty;
-  }
-
-  bool get noFilters {
-    return this.filters.isEmpty;
-  }
-
-  bool get hasId {
-    return this.id.isNotEmpty;
-  }
-
-  bool get noId {
-    return this.id.isEmpty;
-  }
-
-  bool get hasLanguageCode {
-    return this.languageCode != null;
-  }
-
-  bool get noLanguageCode {
-    return this.languageCode == null;
-  }
-
-  LanguageCode get languageCodeRequired {
-    return this.languageCode ??
-        (throw StateError('languageCode is required but was null'));
-  }
-
-  bool get isLanguageCodeAf {
-    return this.languageCode == LanguageCode.af;
-  }
-
-  bool get isLanguageCodeAk {
-    return this.languageCode == LanguageCode.ak;
-  }
-
-  bool get isLanguageCodeAm {
-    return this.languageCode == LanguageCode.am;
-  }
-
-  bool get isLanguageCodeAr {
-    return this.languageCode == LanguageCode.ar;
-  }
-
-  bool get isLanguageCodeAs_ {
-    return this.languageCode == LanguageCode.as_;
-  }
-
-  bool get isLanguageCodeAz {
-    return this.languageCode == LanguageCode.az;
-  }
-
-  bool get isLanguageCodeBe {
-    return this.languageCode == LanguageCode.be;
-  }
-
-  bool get isLanguageCodeBg {
-    return this.languageCode == LanguageCode.bg;
-  }
-
-  bool get isLanguageCodeBm {
-    return this.languageCode == LanguageCode.bm;
-  }
-
-  bool get isLanguageCodeBn {
-    return this.languageCode == LanguageCode.bn;
-  }
-
-  bool get isLanguageCodeBo {
-    return this.languageCode == LanguageCode.bo;
-  }
-
-  bool get isLanguageCodeBr {
-    return this.languageCode == LanguageCode.br;
-  }
-
-  bool get isLanguageCodeBs {
-    return this.languageCode == LanguageCode.bs;
-  }
-
-  bool get isLanguageCodeCa {
-    return this.languageCode == LanguageCode.ca;
-  }
-
-  bool get isLanguageCodeCe {
-    return this.languageCode == LanguageCode.ce;
-  }
-
-  bool get isLanguageCodeCo {
-    return this.languageCode == LanguageCode.co;
-  }
-
-  bool get isLanguageCodeCs {
-    return this.languageCode == LanguageCode.cs;
-  }
-
-  bool get isLanguageCodeCu {
-    return this.languageCode == LanguageCode.cu;
-  }
-
-  bool get isLanguageCodeCy {
-    return this.languageCode == LanguageCode.cy;
-  }
-
-  bool get isLanguageCodeDa {
-    return this.languageCode == LanguageCode.da;
-  }
-
-  bool get isLanguageCodeDe {
-    return this.languageCode == LanguageCode.de;
-  }
-
-  bool get isLanguageCodeDeAt {
-    return this.languageCode == LanguageCode.deAt;
-  }
-
-  bool get isLanguageCodeDeCh {
-    return this.languageCode == LanguageCode.deCh;
-  }
-
-  bool get isLanguageCodeDz {
-    return this.languageCode == LanguageCode.dz;
-  }
-
-  bool get isLanguageCodeEe {
-    return this.languageCode == LanguageCode.ee;
-  }
-
-  bool get isLanguageCodeEl {
-    return this.languageCode == LanguageCode.el;
-  }
-
-  bool get isLanguageCodeEn {
-    return this.languageCode == LanguageCode.en;
-  }
-
-  bool get isLanguageCodeEnAu {
-    return this.languageCode == LanguageCode.enAu;
-  }
-
-  bool get isLanguageCodeEnCa {
-    return this.languageCode == LanguageCode.enCa;
-  }
-
-  bool get isLanguageCodeEnGb {
-    return this.languageCode == LanguageCode.enGb;
-  }
-
-  bool get isLanguageCodeEnUs {
-    return this.languageCode == LanguageCode.enUs;
-  }
-
-  bool get isLanguageCodeEo {
-    return this.languageCode == LanguageCode.eo;
-  }
-
-  bool get isLanguageCodeEs {
-    return this.languageCode == LanguageCode.es;
-  }
-
-  bool get isLanguageCodeEsEs {
-    return this.languageCode == LanguageCode.esEs;
-  }
-
-  bool get isLanguageCodeEsMx {
-    return this.languageCode == LanguageCode.esMx;
-  }
-
-  bool get isLanguageCodeEt {
-    return this.languageCode == LanguageCode.et;
-  }
-
-  bool get isLanguageCodeEu {
-    return this.languageCode == LanguageCode.eu;
-  }
-
-  bool get isLanguageCodeFa {
-    return this.languageCode == LanguageCode.fa;
-  }
-
-  bool get isLanguageCodeFaAf {
-    return this.languageCode == LanguageCode.faAf;
-  }
-
-  bool get isLanguageCodeFf {
-    return this.languageCode == LanguageCode.ff;
-  }
-
-  bool get isLanguageCodeFi {
-    return this.languageCode == LanguageCode.fi;
-  }
-
-  bool get isLanguageCodeFo {
-    return this.languageCode == LanguageCode.fo;
-  }
-
-  bool get isLanguageCodeFr {
-    return this.languageCode == LanguageCode.fr;
-  }
-
-  bool get isLanguageCodeFrCa {
-    return this.languageCode == LanguageCode.frCa;
-  }
-
-  bool get isLanguageCodeFrCh {
-    return this.languageCode == LanguageCode.frCh;
-  }
-
-  bool get isLanguageCodeFy {
-    return this.languageCode == LanguageCode.fy;
-  }
-
-  bool get isLanguageCodeGa {
-    return this.languageCode == LanguageCode.ga;
-  }
-
-  bool get isLanguageCodeGd {
-    return this.languageCode == LanguageCode.gd;
-  }
-
-  bool get isLanguageCodeGl {
-    return this.languageCode == LanguageCode.gl;
-  }
-
-  bool get isLanguageCodeGu {
-    return this.languageCode == LanguageCode.gu;
-  }
-
-  bool get isLanguageCodeGv {
-    return this.languageCode == LanguageCode.gv;
-  }
-
-  bool get isLanguageCodeHa {
-    return this.languageCode == LanguageCode.ha;
-  }
-
-  bool get isLanguageCodeHe {
-    return this.languageCode == LanguageCode.he;
-  }
-
-  bool get isLanguageCodeHi {
-    return this.languageCode == LanguageCode.hi;
-  }
-
-  bool get isLanguageCodeHr {
-    return this.languageCode == LanguageCode.hr;
-  }
-
-  bool get isLanguageCodeHt {
-    return this.languageCode == LanguageCode.ht;
-  }
-
-  bool get isLanguageCodeHu {
-    return this.languageCode == LanguageCode.hu;
-  }
-
-  bool get isLanguageCodeHy {
-    return this.languageCode == LanguageCode.hy;
-  }
-
-  bool get isLanguageCodeIa {
-    return this.languageCode == LanguageCode.ia;
-  }
-
-  bool get isLanguageCodeId {
-    return this.languageCode == LanguageCode.id;
-  }
-
-  bool get isLanguageCodeIg {
-    return this.languageCode == LanguageCode.ig;
-  }
-
-  bool get isLanguageCodeIi {
-    return this.languageCode == LanguageCode.ii;
-  }
-
-  bool get isLanguageCodeIs_ {
-    return this.languageCode == LanguageCode.is_;
-  }
-
-  bool get isLanguageCodeIt {
-    return this.languageCode == LanguageCode.it;
-  }
-
-  bool get isLanguageCodeJa {
-    return this.languageCode == LanguageCode.ja;
-  }
-
-  bool get isLanguageCodeJv {
-    return this.languageCode == LanguageCode.jv;
-  }
-
-  bool get isLanguageCodeKa {
-    return this.languageCode == LanguageCode.ka;
-  }
-
-  bool get isLanguageCodeKi {
-    return this.languageCode == LanguageCode.ki;
-  }
-
-  bool get isLanguageCodeKk {
-    return this.languageCode == LanguageCode.kk;
-  }
-
-  bool get isLanguageCodeKl {
-    return this.languageCode == LanguageCode.kl;
-  }
-
-  bool get isLanguageCodeKm {
-    return this.languageCode == LanguageCode.km;
-  }
-
-  bool get isLanguageCodeKn {
-    return this.languageCode == LanguageCode.kn;
-  }
-
-  bool get isLanguageCodeKo {
-    return this.languageCode == LanguageCode.ko;
-  }
-
-  bool get isLanguageCodeKs {
-    return this.languageCode == LanguageCode.ks;
-  }
-
-  bool get isLanguageCodeKu {
-    return this.languageCode == LanguageCode.ku;
-  }
-
-  bool get isLanguageCodeKw {
-    return this.languageCode == LanguageCode.kw;
-  }
-
-  bool get isLanguageCodeKy {
-    return this.languageCode == LanguageCode.ky;
-  }
-
-  bool get isLanguageCodeLa {
-    return this.languageCode == LanguageCode.la;
-  }
-
-  bool get isLanguageCodeLb {
-    return this.languageCode == LanguageCode.lb;
-  }
-
-  bool get isLanguageCodeLg {
-    return this.languageCode == LanguageCode.lg;
-  }
-
-  bool get isLanguageCodeLn {
-    return this.languageCode == LanguageCode.ln;
-  }
-
-  bool get isLanguageCodeLo {
-    return this.languageCode == LanguageCode.lo;
-  }
-
-  bool get isLanguageCodeLt {
-    return this.languageCode == LanguageCode.lt;
-  }
-
-  bool get isLanguageCodeLu {
-    return this.languageCode == LanguageCode.lu;
-  }
-
-  bool get isLanguageCodeLv {
-    return this.languageCode == LanguageCode.lv;
-  }
-
-  bool get isLanguageCodeMg {
-    return this.languageCode == LanguageCode.mg;
-  }
-
-  bool get isLanguageCodeMi {
-    return this.languageCode == LanguageCode.mi;
-  }
-
-  bool get isLanguageCodeMk {
-    return this.languageCode == LanguageCode.mk;
-  }
-
-  bool get isLanguageCodeMl {
-    return this.languageCode == LanguageCode.ml;
-  }
-
-  bool get isLanguageCodeMn {
-    return this.languageCode == LanguageCode.mn;
-  }
-
-  bool get isLanguageCodeMr {
-    return this.languageCode == LanguageCode.mr;
-  }
-
-  bool get isLanguageCodeMs {
-    return this.languageCode == LanguageCode.ms;
-  }
-
-  bool get isLanguageCodeMt {
-    return this.languageCode == LanguageCode.mt;
-  }
-
-  bool get isLanguageCodeMy {
-    return this.languageCode == LanguageCode.my;
-  }
-
-  bool get isLanguageCodeNb {
-    return this.languageCode == LanguageCode.nb;
-  }
-
-  bool get isLanguageCodeNd {
-    return this.languageCode == LanguageCode.nd;
-  }
-
-  bool get isLanguageCodeNe {
-    return this.languageCode == LanguageCode.ne;
-  }
-
-  bool get isLanguageCodeNl {
-    return this.languageCode == LanguageCode.nl;
-  }
-
-  bool get isLanguageCodeNlBe {
-    return this.languageCode == LanguageCode.nlBe;
-  }
-
-  bool get isLanguageCodeNn {
-    return this.languageCode == LanguageCode.nn;
-  }
-
-  bool get isLanguageCodeNy {
-    return this.languageCode == LanguageCode.ny;
-  }
-
-  bool get isLanguageCodeOm {
-    return this.languageCode == LanguageCode.om;
-  }
-
-  bool get isLanguageCodeOr {
-    return this.languageCode == LanguageCode.or;
-  }
-
-  bool get isLanguageCodeOs {
-    return this.languageCode == LanguageCode.os;
-  }
-
-  bool get isLanguageCodePa {
-    return this.languageCode == LanguageCode.pa;
-  }
-
-  bool get isLanguageCodePl {
-    return this.languageCode == LanguageCode.pl;
-  }
-
-  bool get isLanguageCodePs {
-    return this.languageCode == LanguageCode.ps;
-  }
-
-  bool get isLanguageCodePt {
-    return this.languageCode == LanguageCode.pt;
-  }
-
-  bool get isLanguageCodePtBr {
-    return this.languageCode == LanguageCode.ptBr;
-  }
-
-  bool get isLanguageCodePtPt {
-    return this.languageCode == LanguageCode.ptPt;
-  }
-
-  bool get isLanguageCodeQu {
-    return this.languageCode == LanguageCode.qu;
-  }
-
-  bool get isLanguageCodeRm {
-    return this.languageCode == LanguageCode.rm;
-  }
-
-  bool get isLanguageCodeRn {
-    return this.languageCode == LanguageCode.rn;
-  }
-
-  bool get isLanguageCodeRo {
-    return this.languageCode == LanguageCode.ro;
-  }
-
-  bool get isLanguageCodeRoMd {
-    return this.languageCode == LanguageCode.roMd;
-  }
-
-  bool get isLanguageCodeRu {
-    return this.languageCode == LanguageCode.ru;
-  }
-
-  bool get isLanguageCodeRw {
-    return this.languageCode == LanguageCode.rw;
-  }
-
-  bool get isLanguageCodeSa {
-    return this.languageCode == LanguageCode.sa;
-  }
-
-  bool get isLanguageCodeSd {
-    return this.languageCode == LanguageCode.sd;
-  }
-
-  bool get isLanguageCodeSe {
-    return this.languageCode == LanguageCode.se;
-  }
-
-  bool get isLanguageCodeSg {
-    return this.languageCode == LanguageCode.sg;
-  }
-
-  bool get isLanguageCodeSi {
-    return this.languageCode == LanguageCode.si;
-  }
-
-  bool get isLanguageCodeSk {
-    return this.languageCode == LanguageCode.sk;
-  }
-
-  bool get isLanguageCodeSl {
-    return this.languageCode == LanguageCode.sl;
-  }
-
-  bool get isLanguageCodeSm {
-    return this.languageCode == LanguageCode.sm;
-  }
-
-  bool get isLanguageCodeSn {
-    return this.languageCode == LanguageCode.sn;
-  }
-
-  bool get isLanguageCodeSo {
-    return this.languageCode == LanguageCode.so;
-  }
-
-  bool get isLanguageCodeSq {
-    return this.languageCode == LanguageCode.sq;
-  }
-
-  bool get isLanguageCodeSr {
-    return this.languageCode == LanguageCode.sr;
-  }
-
-  bool get isLanguageCodeSt {
-    return this.languageCode == LanguageCode.st;
-  }
-
-  bool get isLanguageCodeSu {
-    return this.languageCode == LanguageCode.su;
-  }
-
-  bool get isLanguageCodeSv {
-    return this.languageCode == LanguageCode.sv;
-  }
-
-  bool get isLanguageCodeSw {
-    return this.languageCode == LanguageCode.sw;
-  }
-
-  bool get isLanguageCodeSwCd {
-    return this.languageCode == LanguageCode.swCd;
-  }
-
-  bool get isLanguageCodeTa {
-    return this.languageCode == LanguageCode.ta;
-  }
-
-  bool get isLanguageCodeTe {
-    return this.languageCode == LanguageCode.te;
-  }
-
-  bool get isLanguageCodeTg {
-    return this.languageCode == LanguageCode.tg;
-  }
-
-  bool get isLanguageCodeTh {
-    return this.languageCode == LanguageCode.th;
-  }
-
-  bool get isLanguageCodeTi {
-    return this.languageCode == LanguageCode.ti;
-  }
-
-  bool get isLanguageCodeTk {
-    return this.languageCode == LanguageCode.tk;
-  }
-
-  bool get isLanguageCodeTo {
-    return this.languageCode == LanguageCode.to;
-  }
-
-  bool get isLanguageCodeTr {
-    return this.languageCode == LanguageCode.tr;
-  }
-
-  bool get isLanguageCodeTt {
-    return this.languageCode == LanguageCode.tt;
-  }
-
-  bool get isLanguageCodeUg {
-    return this.languageCode == LanguageCode.ug;
-  }
-
-  bool get isLanguageCodeUk {
-    return this.languageCode == LanguageCode.uk;
-  }
-
-  bool get isLanguageCodeUr {
-    return this.languageCode == LanguageCode.ur;
-  }
-
-  bool get isLanguageCodeUz {
-    return this.languageCode == LanguageCode.uz;
-  }
-
-  bool get isLanguageCodeVi {
-    return this.languageCode == LanguageCode.vi;
-  }
-
-  bool get isLanguageCodeVo {
-    return this.languageCode == LanguageCode.vo;
-  }
-
-  bool get isLanguageCodeWo {
-    return this.languageCode == LanguageCode.wo;
-  }
-
-  bool get isLanguageCodeXh {
-    return this.languageCode == LanguageCode.xh;
-  }
-
-  bool get isLanguageCodeYi {
-    return this.languageCode == LanguageCode.yi;
-  }
-
-  bool get isLanguageCodeYo {
-    return this.languageCode == LanguageCode.yo;
-  }
-
-  bool get isLanguageCodeZh {
-    return this.languageCode == LanguageCode.zh;
-  }
-
-  bool get isLanguageCodeZhHans {
-    return this.languageCode == LanguageCode.zhHans;
-  }
-
-  bool get isLanguageCodeZhHant {
-    return this.languageCode == LanguageCode.zhHant;
-  }
-
-  bool get isLanguageCodeZu {
-    return this.languageCode == LanguageCode.zu;
-  }
-
-  bool get hasName {
-    return this.name.isNotEmpty;
-  }
-
-  bool get noName {
-    return this.name.isEmpty;
-  }
-
-  bool get hasParent {
-    return this.parent != null;
-  }
-
-  bool get noParent {
-    return this.parent == null;
-  }
-
-  Collection get parentRequired {
-    return this.parent ?? (throw StateError('parent is required but was null'));
-  }
-
-  bool get hasParentId {
-    return this.parentId?.isNotEmpty == true;
-  }
-
-  bool get noParentId {
-    return this.parentId?.isEmpty ?? true;
-  }
-
-  String get parentIdRequired {
-    return this.parentId ??
-        (throw StateError('parentId is required but was null'));
-  }
-
-  bool get hasProductVariants {
-    return this.productVariants != null;
-  }
-
-  bool get noProductVariants {
-    return this.productVariants == null;
-  }
-
-  ProductVariantList get productVariantsRequired {
-    return this.productVariants ??
-        (throw StateError('productVariants is required but was null'));
-  }
-
-  bool get hasSlug {
-    return this.slug.isNotEmpty;
-  }
-
-  bool get noSlug {
-    return this.slug.isEmpty;
-  }
-
-  bool get hasTranslations {
-    return this.translations.isNotEmpty;
-  }
-
-  bool get noTranslations {
-    return this.translations.isEmpty;
+class CollectionMockData {
+  CollectionMockData._();
+
+  static Collection single({int seed = 0, int depth = 0}) {
+    return Collection.fromTrusted(
+      assets: [],
+      breadcrumbs: [],
+      children: [],
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      customFields: {},
+      description: 'description-${seed}',
+      filters: [],
+      id: 'id-${seed}',
+      languageCode: LanguageCode.values[seed % LanguageCode.values.length],
+      name: 'name-${seed}',
+      parentId: 'parentid-${seed}',
+      position: seed % 97 + 305,
+      slug: 'slug-${seed}',
+      translations: [],
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
+    );
+  }
+
+  static Collection? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<Collection> list({int count = 10}) {
+    return List<Collection>.generate(count, (index) => single(seed: index));
+  }
+
+  static CollectionPatch samplePatch() {
+    var patch = CollectionPatch();
+    patch = patch.withAssets([]);
+    patch = patch.withBreadcrumbs([]);
+    patch = patch.withChildren([]);
+    patch = patch.withCreatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
+    );
+    patch = patch.withCustomFields({});
+    patch = patch.withDescription('description-${0}');
+    patch = patch.withFilters([]);
+    patch = patch.withId('id-${0}');
+    patch = patch.withLanguageCode(
+      LanguageCode.values[0 % LanguageCode.values.length],
+    );
+    patch = patch.withName('name-${0}');
+    patch = patch.withParentId('parentid-${0}');
+    patch = patch.withPosition(0 % 97 + 305);
+    patch = patch.withSlug('slug-${0}');
+    patch = patch.withTranslations([]);
+    patch = patch.withUpdatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
+    );
+    return patch;
   }
 }
 
-extension CollectionSerialization on Collection {
-  Map<String, dynamic> toJson() {
-    return _$CollectionToJson(this);
+class CollectionWireFixtures {
+  CollectionWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return CollectionMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..remove('assets'));
+    maps.add(Map<String, Object?>.of(base)..['assets'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('breadcrumbs'));
+    maps.add(Map<String, Object?>.of(base)..['breadcrumbs'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..['children'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('createdAt'));
+    maps.add(Map<String, Object?>.of(base)..['createdAt'] = 'not-a-datetime');
+    maps.add(Map<String, Object?>.of(base)..['customFields'] = 'not-a-map');
+    maps.add(Map<String, Object?>.of(base)..remove('description'));
+    maps.add(Map<String, Object?>.of(base)..['description'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('filters'));
+    maps.add(Map<String, Object?>.of(base)..['filters'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('id'));
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('name'));
+    maps.add(Map<String, Object?>.of(base)..['name'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['parentId'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('position'));
+    maps.add(Map<String, Object?>.of(base)..['position'] = 'not-an-int');
+    maps.add(Map<String, Object?>.of(base)..remove('slug'));
+    maps.add(Map<String, Object?>.of(base)..['slug'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('translations'));
+    maps.add(Map<String, Object?>.of(base)..['translations'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('updatedAt'));
+    maps.add(Map<String, Object?>.of(base)..['updatedAt'] = 'not-a-datetime');
+    return maps;
   }
 }
 
-enum Collection$ {
-  assets,
-  breadcrumbs,
-  children,
-  createdAt,
-  customFields,
-  description,
-  featuredAsset,
-  filters,
-  id,
-  languageCode,
-  name_,
-  parent,
-  parentId,
-  position,
-  productVariants,
-  slug,
-  translations,
-  updatedAt,
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
 }
 
-class CollectionPatch extends PatchBase<Collection, Collection$> {
-  Collection applyTo(Collection entity) {
-    return entity.patchWithCollection(this);
-  }
-
-  CollectionPatch withAssets(List<Asset>? value) {
-    patchMap[Collection$.assets] = value;
-    return this;
-  }
-
-  CollectionPatch updateAssetsAt(
-    int index,
-    AssetPatch Function(AssetPatch) patch,
-  ) {
-    patchMap[Collection$.assets] = (List<dynamic> list) {
-      var updatedList = List<Asset>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(AssetPatch())
-            .applyTo(updatedList[index] as Asset);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  CollectionPatch withBreadcrumbs(List<CollectionBreadcrumb>? value) {
-    patchMap[Collection$.breadcrumbs] = value;
-    return this;
-  }
-
-  CollectionPatch updateBreadcrumbsAt(
-    int index,
-    CollectionBreadcrumbPatch Function(CollectionBreadcrumbPatch) patch,
-  ) {
-    patchMap[Collection$.breadcrumbs] = (List<dynamic> list) {
-      var updatedList = List<CollectionBreadcrumb>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(CollectionBreadcrumbPatch())
-            .applyTo(updatedList[index] as CollectionBreadcrumb);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  CollectionPatch withChildren(List<Collection>? value) {
-    patchMap[Collection$.children] = value;
-    return this;
-  }
-
-  CollectionPatch updateChildrenAt(
-    int index,
-    CollectionPatch Function(CollectionPatch) patch,
-  ) {
-    patchMap[Collection$.children] = (List<dynamic> list) {
-      var updatedList = List<Collection>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(CollectionPatch())
-            .applyTo(updatedList[index] as Collection);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  CollectionPatch withCreatedAt(DateTime? value) {
-    patchMap[Collection$.createdAt] = value;
-    return this;
-  }
-
-  CollectionPatch withCustomFields(Map<String, dynamic>? value) {
-    patchMap[Collection$.customFields] = value;
-    return this;
-  }
-
-  CollectionPatch withDescription(String? value) {
-    patchMap[Collection$.description] = value;
-    return this;
-  }
-
-  CollectionPatch withFeaturedAsset(Asset? value) {
-    patchMap[Collection$.featuredAsset] = value;
-    return this;
-  }
-
-  CollectionPatch withFeaturedAssetPatch(AssetPatch patch) {
-    patchMap[Collection$.featuredAsset] = patch;
-    return this;
-  }
-
-  CollectionPatch withFeaturedAssetPatchFunc(
-    AssetPatch Function(AssetPatch) patch,
-  ) {
-    patchMap[Collection$.featuredAsset] = (dynamic current) {
-      var currentPatch = AssetPatch();
-      return patch(currentPatch).applyTo(current as Asset);
-    };
-    return this;
-  }
-
-  CollectionPatch withFilters(List<ConfigurableOperation>? value) {
-    patchMap[Collection$.filters] = value;
-    return this;
-  }
-
-  CollectionPatch updateFiltersAt(
-    int index,
-    ConfigurableOperationPatch Function(ConfigurableOperationPatch) patch,
-  ) {
-    patchMap[Collection$.filters] = (List<dynamic> list) {
-      var updatedList = List<ConfigurableOperation>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(ConfigurableOperationPatch())
-            .applyTo(updatedList[index] as ConfigurableOperation);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  CollectionPatch withId(String? value) {
-    patchMap[Collection$.id] = value;
-    return this;
-  }
-
-  CollectionPatch withLanguageCode(LanguageCode? value) {
-    patchMap[Collection$.languageCode] = value;
-    return this;
-  }
-
-  CollectionPatch withName(String? value) {
-    patchMap[Collection$.name_] = value;
-    return this;
-  }
-
-  CollectionPatch withParent(Collection? value) {
-    patchMap[Collection$.parent] = value;
-    return this;
-  }
-
-  CollectionPatch withParentPatch(CollectionPatch patch) {
-    patchMap[Collection$.parent] = patch;
-    return this;
-  }
-
-  CollectionPatch withParentPatchFunc(
-    CollectionPatch Function(CollectionPatch) patch,
-  ) {
-    patchMap[Collection$.parent] = (dynamic current) {
-      var currentPatch = CollectionPatch();
-      return patch(currentPatch).applyTo(current as Collection);
-    };
-    return this;
-  }
-
-  CollectionPatch withParentId(String? value) {
-    patchMap[Collection$.parentId] = value;
-    return this;
-  }
-
-  CollectionPatch withPosition(int? value) {
-    patchMap[Collection$.position] = value;
-    return this;
-  }
-
-  CollectionPatch withProductVariants(ProductVariantList? value) {
-    patchMap[Collection$.productVariants] = value;
-    return this;
-  }
-
-  CollectionPatch withProductVariantsPatch(ProductVariantListPatch patch) {
-    patchMap[Collection$.productVariants] = patch;
-    return this;
-  }
-
-  CollectionPatch withProductVariantsPatchFunc(
-    ProductVariantListPatch Function(ProductVariantListPatch) patch,
-  ) {
-    patchMap[Collection$.productVariants] = (dynamic current) {
-      var currentPatch = ProductVariantListPatch();
-      return patch(currentPatch).applyTo(current as ProductVariantList);
-    };
-    return this;
-  }
-
-  CollectionPatch withSlug(String? value) {
-    patchMap[Collection$.slug] = value;
-    return this;
-  }
-
-  CollectionPatch withTranslations(List<CollectionTranslation>? value) {
-    patchMap[Collection$.translations] = value;
-    return this;
-  }
-
-  CollectionPatch updateTranslationsAt(
-    int index,
-    CollectionTranslationPatch Function(CollectionTranslationPatch) patch,
-  ) {
-    patchMap[Collection$.translations] = (List<dynamic> list) {
-      var updatedList = List<CollectionTranslation>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(CollectionTranslationPatch())
-            .applyTo(updatedList[index] as CollectionTranslation);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  CollectionPatch withUpdatedAt(DateTime? value) {
-    patchMap[Collection$.updatedAt] = value;
-    return this;
-  }
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
 }
 
-/// Field descriptors for [Collection] query construction
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+DateTime? _boundaryDateTime(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is DateTime) return value;
+  if (value is String) {
+    final parsed = DateTime.tryParse(value);
+    if (parsed != null) return parsed;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'DateTime (ISO-8601 String)',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [Collection] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `Collection.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class CollectionLenses {
+  const CollectionLenses();
+
+  ZorphyLens<Collection, List<Asset>> get assets =>
+      const ZorphyLens<Collection, List<Asset>>(
+        path: Collection.assetsPointer,
+        get: _getAssets,
+        set: _setAssets,
+      );
+
+  static List<Asset> _getAssets(Collection root) => root.assets;
+
+  static Collection _setAssets(Collection root, List<Asset> value) =>
+      root.copyWith(assets: value);
+
+  ZorphyLens<Collection, List<CollectionBreadcrumb>> get breadcrumbs =>
+      const ZorphyLens<Collection, List<CollectionBreadcrumb>>(
+        path: Collection.breadcrumbsPointer,
+        get: _getBreadcrumbs,
+        set: _setBreadcrumbs,
+      );
+
+  static List<CollectionBreadcrumb> _getBreadcrumbs(Collection root) =>
+      root.breadcrumbs;
+
+  static Collection _setBreadcrumbs(
+    Collection root,
+    List<CollectionBreadcrumb> value,
+  ) => root.copyWith(breadcrumbs: value);
+
+  ZorphyLens<Collection, List<Collection>?> get children =>
+      const ZorphyLens<Collection, List<Collection>?>(
+        path: Collection.childrenPointer,
+        get: _getChildren,
+        set: _setChildren,
+      );
+
+  static List<Collection>? _getChildren(Collection root) => root.children;
+
+  static Collection _setChildren(Collection root, List<Collection>? value) =>
+      root.copyWith(children: value);
+
+  ZorphyLens<Collection, DateTime> get createdAt =>
+      const ZorphyLens<Collection, DateTime>(
+        path: Collection.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static DateTime _getCreatedAt(Collection root) => root.createdAt;
+
+  static Collection _setCreatedAt(Collection root, DateTime value) =>
+      root.copyWith(createdAt: value);
+
+  ZorphyLens<Collection, Map<String, dynamic>?> get customFields =>
+      const ZorphyLens<Collection, Map<String, dynamic>?>(
+        path: Collection.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
+
+  static Map<String, dynamic>? _getCustomFields(Collection root) =>
+      root.customFields;
+
+  static Collection _setCustomFields(
+    Collection root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(customFields: value);
+
+  ZorphyLens<Collection, String> get description =>
+      const ZorphyLens<Collection, String>(
+        path: Collection.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
+      );
+
+  static String _getDescription(Collection root) => root.description;
+
+  static Collection _setDescription(Collection root, String value) =>
+      root.copyWith(description: value);
+
+  ZorphyLens<Collection, Asset?> get featuredAsset =>
+      const ZorphyLens<Collection, Asset?>(
+        path: Collection.featuredAssetPointer,
+        get: _getFeaturedAsset,
+        set: _setFeaturedAsset,
+      );
+
+  static Asset? _getFeaturedAsset(Collection root) => root.featuredAsset;
+
+  static Collection _setFeaturedAsset(Collection root, Asset? value) =>
+      root.copyWith(featuredAsset: value);
+
+  ZorphyLens<Collection, List<ConfigurableOperation>> get filters =>
+      const ZorphyLens<Collection, List<ConfigurableOperation>>(
+        path: Collection.filtersPointer,
+        get: _getFilters,
+        set: _setFilters,
+      );
+
+  static List<ConfigurableOperation> _getFilters(Collection root) =>
+      root.filters;
+
+  static Collection _setFilters(
+    Collection root,
+    List<ConfigurableOperation> value,
+  ) => root.copyWith(filters: value);
+
+  ZorphyLens<Collection, String> get id => const ZorphyLens<Collection, String>(
+    path: Collection.idPointer,
+    get: _getId,
+    set: _setId,
+  );
+
+  static String _getId(Collection root) => root.id;
+
+  static Collection _setId(Collection root, String value) =>
+      root.copyWith(id: value);
+
+  ZorphyLens<Collection, LanguageCode?> get languageCode =>
+      const ZorphyLens<Collection, LanguageCode?>(
+        path: Collection.languageCodePointer,
+        get: _getLanguageCode,
+        set: _setLanguageCode,
+      );
+
+  static LanguageCode? _getLanguageCode(Collection root) => root.languageCode;
+
+  static Collection _setLanguageCode(Collection root, LanguageCode? value) =>
+      root.copyWith(languageCode: value);
+
+  ZorphyLens<Collection, String> get name =>
+      const ZorphyLens<Collection, String>(
+        path: Collection.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static String _getName(Collection root) => root.name;
+
+  static Collection _setName(Collection root, String value) =>
+      root.copyWith(name: value);
+
+  ZorphyLens<Collection, Collection?> get parent =>
+      const ZorphyLens<Collection, Collection?>(
+        path: Collection.parentPointer,
+        get: _getParent,
+        set: _setParent,
+      );
+
+  static Collection? _getParent(Collection root) => root.parent;
+
+  static Collection _setParent(Collection root, Collection? value) =>
+      root.copyWith(parent: value);
+
+  ZorphyLens<Collection, String?> get parentId =>
+      const ZorphyLens<Collection, String?>(
+        path: Collection.parentIdPointer,
+        get: _getParentId,
+        set: _setParentId,
+      );
+
+  static String? _getParentId(Collection root) => root.parentId;
+
+  static Collection _setParentId(Collection root, String? value) =>
+      root.copyWith(parentId: value);
+
+  ZorphyLens<Collection, int> get position => const ZorphyLens<Collection, int>(
+    path: Collection.positionPointer,
+    get: _getPosition,
+    set: _setPosition,
+  );
+
+  static int _getPosition(Collection root) => root.position;
+
+  static Collection _setPosition(Collection root, int value) =>
+      root.copyWith(position: value);
+
+  ZorphyLens<Collection, ProductVariantList?> get productVariants =>
+      const ZorphyLens<Collection, ProductVariantList?>(
+        path: Collection.productVariantsPointer,
+        get: _getProductVariants,
+        set: _setProductVariants,
+      );
+
+  static ProductVariantList? _getProductVariants(Collection root) =>
+      root.productVariants;
+
+  static Collection _setProductVariants(
+    Collection root,
+    ProductVariantList? value,
+  ) => root.copyWith(productVariants: value);
+
+  ZorphyLens<Collection, String> get slug =>
+      const ZorphyLens<Collection, String>(
+        path: Collection.slugPointer,
+        get: _getSlug,
+        set: _setSlug,
+      );
+
+  static String _getSlug(Collection root) => root.slug;
+
+  static Collection _setSlug(Collection root, String value) =>
+      root.copyWith(slug: value);
+
+  ZorphyLens<Collection, List<CollectionTranslation>> get translations =>
+      const ZorphyLens<Collection, List<CollectionTranslation>>(
+        path: Collection.translationsPointer,
+        get: _getTranslations,
+        set: _setTranslations,
+      );
+
+  static List<CollectionTranslation> _getTranslations(Collection root) =>
+      root.translations;
+
+  static Collection _setTranslations(
+    Collection root,
+    List<CollectionTranslation> value,
+  ) => root.copyWith(translations: value);
+
+  ZorphyLens<Collection, DateTime> get updatedAt =>
+      const ZorphyLens<Collection, DateTime>(
+        path: Collection.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static DateTime _getUpdatedAt(Collection root) => root.updatedAt;
+
+  static Collection _setUpdatedAt(Collection root, DateTime value) =>
+      root.copyWith(updatedAt: value);
+}
+
+/// Typed field descriptors over [Collection] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `CollectionFields.all`.
 abstract final class CollectionFields {
-  static const assets = Field<Collection, List<Asset>>('assets', _$assets);
+  static const ZorphyField<Collection, List<Asset>> assets =
+      ZorphyField<Collection, List<Asset>>(
+        name: 'assets',
+        jsonKey: 'assets',
+        pointer: Collection.assetsPointer,
+        get: _getAssets,
+        set: _setAssets,
+      );
 
-  static const breadcrumbs = Field<Collection, List<CollectionBreadcrumb>>(
-    'breadcrumbs',
-    _$breadcrumbs,
+  static const ZorphyField<Collection, List<CollectionBreadcrumb>> breadcrumbs =
+      ZorphyField<Collection, List<CollectionBreadcrumb>>(
+        name: 'breadcrumbs',
+        jsonKey: 'breadcrumbs',
+        pointer: Collection.breadcrumbsPointer,
+        get: _getBreadcrumbs,
+        set: _setBreadcrumbs,
+      );
+
+  static const ZorphyField<Collection, List<Collection>?> children =
+      ZorphyField<Collection, List<Collection>?>(
+        name: 'children',
+        jsonKey: 'children',
+        pointer: Collection.childrenPointer,
+        get: _getChildren,
+        set: _setChildren,
+      );
+
+  static const ZorphyField<Collection, DateTime> createdAt =
+      ZorphyField<Collection, DateTime>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: Collection.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static const ZorphyField<Collection, Map<String, dynamic>?> customFields =
+      ZorphyField<Collection, Map<String, dynamic>?>(
+        name: 'customFields',
+        jsonKey: 'customFields',
+        pointer: Collection.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
+
+  static const ZorphyField<Collection, String> description =
+      ZorphyField<Collection, String>(
+        name: 'description',
+        jsonKey: 'description',
+        pointer: Collection.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
+      );
+
+  static const ZorphyField<Collection, Asset?> featuredAsset =
+      ZorphyField<Collection, Asset?>(
+        name: 'featuredAsset',
+        jsonKey: 'featuredAsset',
+        pointer: Collection.featuredAssetPointer,
+        get: _getFeaturedAsset,
+        set: _setFeaturedAsset,
+      );
+
+  static const ZorphyField<Collection, List<ConfigurableOperation>> filters =
+      ZorphyField<Collection, List<ConfigurableOperation>>(
+        name: 'filters',
+        jsonKey: 'filters',
+        pointer: Collection.filtersPointer,
+        get: _getFilters,
+        set: _setFilters,
+      );
+
+  static const ZorphyField<Collection, String> id =
+      ZorphyField<Collection, String>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: Collection.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static const ZorphyField<Collection, LanguageCode?> languageCode =
+      ZorphyField<Collection, LanguageCode?>(
+        name: 'languageCode',
+        jsonKey: 'languageCode',
+        pointer: Collection.languageCodePointer,
+        get: _getLanguageCode,
+        set: _setLanguageCode,
+      );
+
+  static const ZorphyField<Collection, String> name =
+      ZorphyField<Collection, String>(
+        name: 'name',
+        jsonKey: 'name',
+        pointer: Collection.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static const ZorphyField<Collection, Collection?> parent =
+      ZorphyField<Collection, Collection?>(
+        name: 'parent',
+        jsonKey: 'parent',
+        pointer: Collection.parentPointer,
+        get: _getParent,
+        set: _setParent,
+      );
+
+  static const ZorphyField<Collection, String?> parentId =
+      ZorphyField<Collection, String?>(
+        name: 'parentId',
+        jsonKey: 'parentId',
+        pointer: Collection.parentIdPointer,
+        get: _getParentId,
+        set: _setParentId,
+      );
+
+  static const ZorphyField<Collection, int> position =
+      ZorphyField<Collection, int>(
+        name: 'position',
+        jsonKey: 'position',
+        pointer: Collection.positionPointer,
+        get: _getPosition,
+        set: _setPosition,
+      );
+
+  static const ZorphyField<Collection, ProductVariantList?> productVariants =
+      ZorphyField<Collection, ProductVariantList?>(
+        name: 'productVariants',
+        jsonKey: 'productVariants',
+        pointer: Collection.productVariantsPointer,
+        get: _getProductVariants,
+        set: _setProductVariants,
+      );
+
+  static const ZorphyField<Collection, String> slug =
+      ZorphyField<Collection, String>(
+        name: 'slug',
+        jsonKey: 'slug',
+        pointer: Collection.slugPointer,
+        get: _getSlug,
+        set: _setSlug,
+      );
+
+  static const ZorphyField<Collection, List<CollectionTranslation>>
+  translations = ZorphyField<Collection, List<CollectionTranslation>>(
+    name: 'translations',
+    jsonKey: 'translations',
+    pointer: Collection.translationsPointer,
+    get: _getTranslations,
+    set: _setTranslations,
   );
 
-  static const children = Field<Collection, List<Collection>?>(
-    'children',
-    _$children,
-  );
+  static const ZorphyField<Collection, DateTime> updatedAt =
+      ZorphyField<Collection, DateTime>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: Collection.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
 
-  static const createdAt = Field<Collection, DateTime>(
-    'createdAt',
-    _$createdAt,
-  );
+  static final List<ZorphyField<Collection, Object?>> all = List.unmodifiable([
+    assets.asObject,
+    breadcrumbs.asObject,
+    children.asObject,
+    createdAt.asObject,
+    customFields.asObject,
+    description.asObject,
+    featuredAsset.asObject,
+    filters.asObject,
+    id.asObject,
+    languageCode.asObject,
+    name.asObject,
+    parent.asObject,
+    parentId.asObject,
+    position.asObject,
+    productVariants.asObject,
+    slug.asObject,
+    translations.asObject,
+    updatedAt.asObject,
+  ]);
 
-  static const customFields = Field<Collection, Map<String, dynamic>?>(
-    'customFields',
-    _$customFields,
-  );
+  static List<Asset> _getAssets(Collection root) => root.assets;
 
-  static const description = Field<Collection, String>(
-    'description',
-    _$description,
-  );
+  static Collection _setAssets(Collection root, List<Asset> value) =>
+      root.copyWith(assets: value);
 
-  static const featuredAsset = Field<Collection, Asset?>(
-    'featuredAsset',
-    _$featuredAsset,
-  );
+  static List<CollectionBreadcrumb> _getBreadcrumbs(Collection root) =>
+      root.breadcrumbs;
 
-  static const filters = Field<Collection, List<ConfigurableOperation>>(
-    'filters',
-    _$filters,
-  );
+  static Collection _setBreadcrumbs(
+    Collection root,
+    List<CollectionBreadcrumb> value,
+  ) => root.copyWith(breadcrumbs: value);
 
-  static const id = Field<Collection, String>('id', _$id);
+  static List<Collection>? _getChildren(Collection root) => root.children;
 
-  static const languageCode = Field<Collection, LanguageCode?>(
-    'languageCode',
-    _$languageCode,
-  );
+  static Collection _setChildren(Collection root, List<Collection>? value) =>
+      root.copyWith(children: value);
 
-  static const name = Field<Collection, String>('name', _$name);
+  static DateTime _getCreatedAt(Collection root) => root.createdAt;
 
-  static const parent = Field<Collection, Collection?>('parent', _$parent);
+  static Collection _setCreatedAt(Collection root, DateTime value) =>
+      root.copyWith(createdAt: value);
 
-  static const parentId = Field<Collection, String?>('parentId', _$parentId);
+  static Map<String, dynamic>? _getCustomFields(Collection root) =>
+      root.customFields;
 
-  static const position = Field<Collection, int>('position', _$position);
+  static Collection _setCustomFields(
+    Collection root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(customFields: value);
 
-  static const productVariants = Field<Collection, ProductVariantList?>(
-    'productVariants',
-    _$productVariants,
-  );
+  static String _getDescription(Collection root) => root.description;
 
-  static const slug = Field<Collection, String>('slug', _$slug);
+  static Collection _setDescription(Collection root, String value) =>
+      root.copyWith(description: value);
 
-  static const translations = Field<Collection, List<CollectionTranslation>>(
-    'translations',
-    _$translations,
-  );
+  static Asset? _getFeaturedAsset(Collection root) => root.featuredAsset;
 
-  static const updatedAt = Field<Collection, DateTime>(
-    'updatedAt',
-    _$updatedAt,
-  );
+  static Collection _setFeaturedAsset(Collection root, Asset? value) =>
+      root.copyWith(featuredAsset: value);
 
-  static List<Asset> _$assets(Collection e) {
-    return e.assets;
-  }
+  static List<ConfigurableOperation> _getFilters(Collection root) =>
+      root.filters;
 
-  static List<CollectionBreadcrumb> _$breadcrumbs(Collection e) {
-    return e.breadcrumbs;
-  }
+  static Collection _setFilters(
+    Collection root,
+    List<ConfigurableOperation> value,
+  ) => root.copyWith(filters: value);
 
-  static List<Collection>? _$children(Collection e) {
-    return e.children;
-  }
+  static String _getId(Collection root) => root.id;
 
-  static DateTime _$createdAt(Collection e) {
-    return e.createdAt;
-  }
+  static Collection _setId(Collection root, String value) =>
+      root.copyWith(id: value);
 
-  static Map<String, dynamic>? _$customFields(Collection e) {
-    return e.customFields;
-  }
+  static LanguageCode? _getLanguageCode(Collection root) => root.languageCode;
 
-  static String _$description(Collection e) {
-    return e.description;
-  }
+  static Collection _setLanguageCode(Collection root, LanguageCode? value) =>
+      root.copyWith(languageCode: value);
 
-  static Asset? _$featuredAsset(Collection e) {
-    return e.featuredAsset;
-  }
+  static String _getName(Collection root) => root.name;
 
-  static List<ConfigurableOperation> _$filters(Collection e) {
-    return e.filters;
-  }
+  static Collection _setName(Collection root, String value) =>
+      root.copyWith(name: value);
 
-  static String _$id(Collection e) {
-    return e.id;
-  }
+  static Collection? _getParent(Collection root) => root.parent;
 
-  static LanguageCode? _$languageCode(Collection e) {
-    return e.languageCode;
-  }
+  static Collection _setParent(Collection root, Collection? value) =>
+      root.copyWith(parent: value);
 
-  static String _$name(Collection e) {
-    return e.name;
-  }
+  static String? _getParentId(Collection root) => root.parentId;
 
-  static Collection? _$parent(Collection e) {
-    return e.parent;
-  }
+  static Collection _setParentId(Collection root, String? value) =>
+      root.copyWith(parentId: value);
 
-  static String? _$parentId(Collection e) {
-    return e.parentId;
-  }
+  static int _getPosition(Collection root) => root.position;
 
-  static int _$position(Collection e) {
-    return e.position;
-  }
+  static Collection _setPosition(Collection root, int value) =>
+      root.copyWith(position: value);
 
-  static ProductVariantList? _$productVariants(Collection e) {
-    return e.productVariants;
-  }
+  static ProductVariantList? _getProductVariants(Collection root) =>
+      root.productVariants;
 
-  static String _$slug(Collection e) {
-    return e.slug;
-  }
+  static Collection _setProductVariants(
+    Collection root,
+    ProductVariantList? value,
+  ) => root.copyWith(productVariants: value);
 
-  static List<CollectionTranslation> _$translations(Collection e) {
-    return e.translations;
-  }
+  static String _getSlug(Collection root) => root.slug;
 
-  static DateTime _$updatedAt(Collection e) {
-    return e.updatedAt;
-  }
+  static Collection _setSlug(Collection root, String value) =>
+      root.copyWith(slug: value);
+
+  static List<CollectionTranslation> _getTranslations(Collection root) =>
+      root.translations;
+
+  static Collection _setTranslations(
+    Collection root,
+    List<CollectionTranslation> value,
+  ) => root.copyWith(translations: value);
+
+  static DateTime _getUpdatedAt(Collection root) => root.updatedAt;
+
+  static Collection _setUpdatedAt(Collection root, DateTime value) =>
+      root.copyWith(updatedAt: value);
 }
 
-extension CollectionCompareE on Collection {
-  Map<String, dynamic> compareToCollection(Collection other) {
-    final Map<String, dynamic> diff = {};
+/// The reflection-free descriptor for [Collection] (issue #251).
+final class _CollectionDescriptor
+    implements ZorphySingleKeyDescriptor<Collection> {
+  const _CollectionDescriptor._();
 
-    if (assets != other.assets) {
-      diff['assets'] = () => other.assets;
-    }
+  String get typeName {
+    return 'Collection';
+  }
 
-    if (breadcrumbs != other.breadcrumbs) {
-      diff['breadcrumbs'] = () => other.breadcrumbs;
-    }
+  int get schemaVersion {
+    return 1;
+  }
 
-    if (children != other.children) {
-      diff['children'] = () => other.children;
-    }
+  Map<String, Object?> Function(Map<String, Object?> raw, int fromVersion)?
+  get migrateWire {
+    return null;
+  }
 
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
+  List<Field<Collection, Object?>> get principalKeyFields {
+    return [
+      Field<Collection, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+    ];
+  }
 
-    if (customFields != other.customFields) {
-      diff['customFields'] = () => other.customFields;
-    }
+  Field<Collection, Object?> get principalKeyField {
+    return principalKeyFields.single;
+  }
 
-    if (description != other.description) {
-      diff['description'] = () => other.description;
-    }
+  Map<String, Object?> encodeKey(Collection entity) {
+    return <String, Object?>{'id': entity.id};
+  }
 
-    if (featuredAsset != other.featuredAsset) {
-      diff['featuredAsset'] = () => other.featuredAsset;
-    }
+  ZorphyBoundaryResult<void> validateKey(Collection entity) {
+    final violations = <FieldViolation>[];
+    if (violations.isEmpty) return const BoundaryOk<void>(null);
+    return BoundaryErr<void>(
+      targetType: 'Collection',
+      violations: List<FieldViolation>.unmodifiable(violations),
+    );
+  }
 
-    if (filters != other.filters) {
-      diff['filters'] = () => other.filters;
-    }
+  String keyDigest(Collection entity) {
+    return _keySegment('id', entity.id);
+  }
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  static String _keySegment(String field, Object? value) {
+    final text = value == null ? '' : value.toString();
+    final tag = value == null ? '~' : '=';
+    return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
 
-    if (languageCode != other.languageCode) {
-      diff['languageCode'] = () => other.languageCode;
+  Object? keyComponent(Collection entity, String field) {
+    switch (field) {
+      case 'id':
+        return entity.id;
     }
+    return null;
+  }
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
+  ZorphyBoundaryResult<String> decodeKey(Map<String, Object?> key) {
+    final violations = <FieldViolation>[];
+    final c0 = key['id'];
+    if (c0 is! String) {
+      violations.add(
+        FieldViolation(
+          path: Collection.idPointer,
+          expected: 'String',
+          actual: c0 == null ? 'null' : c0.runtimeType.toString(),
+          code: c0 == null ? 'missing_principal_key' : 'invalid_principal_key',
+        ),
+      );
     }
+    if (violations.isNotEmpty) {
+      return BoundaryErr(
+        targetType: 'Collection',
+        violations: List<FieldViolation>.unmodifiable(violations),
+      );
+    }
+    return BoundaryOk(c0 as String);
+  }
 
-    if (parent != other.parent) {
-      diff['parent'] = () => other.parent;
-    }
+  List<Field<Collection, Object?>> get fields {
+    return [
+      Field<Collection, Object?>(
+        'assets',
+        (entity) => entity.assets,
+        (entity, value) => entity.copyWith(assets: value as List<Asset>),
+      ),
+      Field<Collection, Object?>(
+        'breadcrumbs',
+        (entity) => entity.breadcrumbs,
+        (entity, value) =>
+            entity.copyWith(breadcrumbs: value as List<CollectionBreadcrumb>),
+      ),
+      Field<Collection, Object?>(
+        'children',
+        (entity) => entity.children,
+        (entity, value) =>
+            entity.copyWith(children: value as List<Collection>?),
+      ),
+      Field<Collection, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as DateTime),
+      ),
+      Field<Collection, Object?>(
+        'customFields',
+        (entity) => entity.customFields,
+        (entity, value) =>
+            entity.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      Field<Collection, Object?>(
+        'description',
+        (entity) => entity.description,
+        (entity, value) => entity.copyWith(description: value as String),
+      ),
+      Field<Collection, Object?>(
+        'featuredAsset',
+        (entity) => entity.featuredAsset,
+        (entity, value) => entity.copyWith(featuredAsset: value as Asset?),
+      ),
+      Field<Collection, Object?>(
+        'filters',
+        (entity) => entity.filters,
+        (entity, value) =>
+            entity.copyWith(filters: value as List<ConfigurableOperation>),
+      ),
+      Field<Collection, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+      Field<Collection, Object?>(
+        'languageCode',
+        (entity) => entity.languageCode,
+        (entity, value) =>
+            entity.copyWith(languageCode: value as LanguageCode?),
+      ),
+      Field<Collection, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as String),
+      ),
+      Field<Collection, Object?>(
+        'parent',
+        (entity) => entity.parent,
+        (entity, value) => entity.copyWith(parent: value as Collection?),
+      ),
+      Field<Collection, Object?>(
+        'parentId',
+        (entity) => entity.parentId,
+        (entity, value) => entity.copyWith(parentId: value as String?),
+      ),
+      Field<Collection, Object?>(
+        'position',
+        (entity) => entity.position,
+        (entity, value) => entity.copyWith(position: value as int),
+      ),
+      Field<Collection, Object?>(
+        'productVariants',
+        (entity) => entity.productVariants,
+        (entity, value) =>
+            entity.copyWith(productVariants: value as ProductVariantList?),
+      ),
+      Field<Collection, Object?>(
+        'slug',
+        (entity) => entity.slug,
+        (entity, value) => entity.copyWith(slug: value as String),
+      ),
+      Field<Collection, Object?>(
+        'translations',
+        (entity) => entity.translations,
+        (entity, value) =>
+            entity.copyWith(translations: value as List<CollectionTranslation>),
+      ),
+      Field<Collection, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as DateTime),
+      ),
+    ];
+  }
 
-    if (parentId != other.parentId) {
-      diff['parentId'] = () => other.parentId;
-    }
+  List<ZorphyIndex<Collection>> get indexes {
+    return const <ZorphyIndex<Collection>>[];
+  }
 
-    if (position != other.position) {
-      diff['position'] = () => other.position;
-    }
+  ZorphyPatch<Collection> diff(Collection previous, Collection next) {
+    return CollectionPatch.diff(previous, next);
+  }
 
-    if (productVariants != other.productVariants) {
-      diff['productVariants'] = () => other.productVariants;
-    }
+  Collection applyPatch(Collection entity, ZorphyPatch<Collection> patch) {
+    return patch.apply(entity);
+  }
 
-    if (slug != other.slug) {
-      diff['slug'] = () => other.slug;
-    }
+  Map<String, Object?> toWire(Collection entity) {
+    return entity.toWire();
+  }
 
-    if (translations != other.translations) {
-      diff['translations'] = () => other.translations;
-    }
+  ZorphyBoundaryResult<Collection> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return Collection.fromWire(raw, mode: mode);
+  }
 
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
+  Object principalKeyOf(Collection entity) {
+    return entity.id;
+  }
+
+  Field<Collection, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
     }
-    return diff;
+    return null;
+  }
+
+  Set<String> conflictingPaths(
+    ZorphyPatch<Collection> a,
+    ZorphyPatch<Collection> b,
+  ) {
+    final mine = a.toWire().keys.toSet();
+    final theirs = b.toWire().keys.toSet();
+    return <String>{for (final key in mine.intersection(theirs)) '/$key'};
+  }
+
+  ZorphyPatch<Collection> composePatches(
+    ZorphyPatch<Collection> base,
+    ZorphyPatch<Collection> next,
+  ) {
+    return base.compose(next);
   }
 }

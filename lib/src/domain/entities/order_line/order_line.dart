@@ -7,11 +7,10 @@ import '../product_variant/product_variant.dart';
 import '../tax_line/tax_line.dart';
 
 part 'order_line.zorphy.dart';
-part 'order_line.g.dart';
 
 /// Vendure `OrderLine` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $OrderLine {
   DateTime get createdAt;
   Map<String, dynamic>? get customFields;

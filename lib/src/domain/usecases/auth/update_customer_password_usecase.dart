@@ -1,7 +1,5 @@
 import '../../../domain/repositories/auth_repository.dart';
 
-import 'package:zuraffa/zuraffa.dart' hide Success, Failure;
-
 import '../../entities/exports.dart';
 
 class UpdateCustomerPasswordParams {
@@ -14,17 +12,13 @@ class UpdateCustomerPasswordParams {
   });
 }
 
-class UpdateCustomerPasswordUseCase
-    extends
-        UseCase<UpdateCustomerPasswordResult, UpdateCustomerPasswordParams> {
+class UpdateCustomerPasswordUseCase {
   final AuthRepository _repository;
 
   UpdateCustomerPasswordUseCase(this._repository);
 
-  @override
   Future<UpdateCustomerPasswordResult> execute(
     UpdateCustomerPasswordParams params,
-    CancelToken? cancelToken,
   ) {
     return _repository.updateCustomerPassword(
       currentPassword: params.currentPassword,

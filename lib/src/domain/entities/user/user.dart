@@ -5,11 +5,10 @@ import '../role/role.dart';
 import '../user_custom_fields/user_custom_fields.dart';
 
 part 'user.zorphy.dart';
-part 'user.g.dart';
 
 /// Vendure `User` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $User {
   List<AuthenticationMethod> get authenticationMethods;
   DateTime get createdAt;

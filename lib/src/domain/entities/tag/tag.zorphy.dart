@@ -1,23 +1,15 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'tag.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class Tag {
-  Tag({
-    required DateTime this.createdAt,
-    required String this.id,
-    required DateTime this.updatedAt,
-    required String this.value,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class Tag implements ZorphyEntityBase<String> {
+  const Tag.fromTrusted({
+    required this.createdAt,
+    required this.id,
+    required this.updatedAt,
+    required this.value,
   });
-
-  factory Tag.fromJson(Map<String, dynamic> json) => _$TagFromJson(json);
 
   final DateTime createdAt;
 
@@ -27,240 +19,866 @@ class Tag {
 
   final String value;
 
-  Tag copyWith({
-    DateTime? createdAt,
-    String? id,
-    DateTime? updatedAt,
-    String? value,
-  }) {
-    return Tag(
-      createdAt: createdAt ?? this.createdAt,
-      id: id ?? this.id,
-      updatedAt: updatedAt ?? this.updatedAt,
-      value: value ?? this.value,
-    );
-  }
+  static const TagLenses lenses = TagLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  Tag copyWithField<T>(Field<Tag, T> field, T value) {
-    switch (field.name) {
-      case 'createdAt':
-        return copyWith(createdAt: value as DateTime);
-      case 'id':
-        return copyWith(id: value as String);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as DateTime);
-      case 'value':
-        return copyWith(value: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'Tag has no settable field with this name',
-        );
-    }
-  }
+  static const ZorphySingleKeyDescriptor<Tag> descriptor = _TagDescriptor._();
 
-  Tag copyWithTag({
-    DateTime? createdAt,
-    String? id,
-    DateTime? updatedAt,
-    String? value,
-  }) {
-    return copyWith(
-      createdAt: createdAt,
-      id: id,
-      updatedAt: updatedAt,
-      value: value,
-    );
-  }
+  static const String createdAtPointer = '/createdAt';
 
-  Tag patchWithTag([TagPatch? patchInput]) {
-    final _patcher = patchInput ?? TagPatch();
-    final _patchMap = _patcher.patchMap;
-    return Tag(
-      createdAt: _patchMap.containsKey(Tag$.createdAt)
-          ? ((_patchMap[Tag$.createdAt] is Function)
-                    ? _patchMap[Tag$.createdAt](this.createdAt)
-                    : (_patchMap[Tag$.createdAt] is Patch)
-                    ? _patchMap[Tag$.createdAt].applyTo(this.createdAt)
-                    : _patchMap[Tag$.createdAt])
-                as DateTime
-          : this.createdAt,
-      id: _patchMap.containsKey(Tag$.id)
-          ? ((_patchMap[Tag$.id] is Function)
-                    ? _patchMap[Tag$.id](this.id)
-                    : (_patchMap[Tag$.id] is Patch)
-                    ? _patchMap[Tag$.id].applyTo(this.id)
-                    : _patchMap[Tag$.id])
-                as String
-          : this.id,
-      updatedAt: _patchMap.containsKey(Tag$.updatedAt)
-          ? ((_patchMap[Tag$.updatedAt] is Function)
-                    ? _patchMap[Tag$.updatedAt](this.updatedAt)
-                    : (_patchMap[Tag$.updatedAt] is Patch)
-                    ? _patchMap[Tag$.updatedAt].applyTo(this.updatedAt)
-                    : _patchMap[Tag$.updatedAt])
-                as DateTime
-          : this.updatedAt,
-      value: _patchMap.containsKey(Tag$.value)
-          ? ((_patchMap[Tag$.value] is Function)
-                    ? _patchMap[Tag$.value](this.value)
-                    : (_patchMap[Tag$.value] is Patch)
-                    ? _patchMap[Tag$.value].applyTo(this.value)
-                    : _patchMap[Tag$.value])
-                as String
-          : this.value,
-    );
-  }
+  static const String idPointer = '/id';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  static const String valuePointer = '/value';
+
+  TagCopyWith get copyWith => _TagCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is Tag &&
-        createdAt == other.createdAt &&
-        id == other.id &&
-        updatedAt == other.updatedAt &&
-        value == other.value;
+        this.createdAt == other.createdAt &&
+        this.id == other.id &&
+        this.updatedAt == other.updatedAt &&
+        this.value == other.value;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.createdAt, this.id, this.updatedAt, this.value);
-  }
+  int get hashCode => Object.hashAll([createdAt, id, updatedAt, value]);
 
   @override
-  String toString() {
-    return 'Tag(' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'updatedAt: ${updatedAt}' +
-        ', ' +
-        'value: ${value})';
-  }
+  String toString() =>
+      'Tag(createdAt: ${createdAt}, id: ${id}, updatedAt: ${updatedAt}, value: ${value})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$TagToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  String get principalKey => id;
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<Tag> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<Tag>(
+        targetType: 'Tag',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'createdAt', 'id', 'updatedAt', 'value'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_createdAt = rawMap['createdAt'];
+    final DateTime? _createdAt = _boundaryDateTime(
+      raw_createdAt,
+      createdAtPointer,
+      violations,
+    );
+    final Object? raw_id = rawMap['id'];
+    final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    final DateTime? _updatedAt = _boundaryDateTime(
+      raw_updatedAt,
+      updatedAtPointer,
+      violations,
+    );
+    final Object? raw_value = rawMap['value'];
+    final String? _value = _boundaryAs<String>(
+      raw_value,
+      valuePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<Tag>(targetType: 'Tag', violations: violations);
+    }
+    return BoundaryOk<Tag>(
+      Tag.fromTrusted(
+        createdAt: _createdAt!,
+        id: _id!,
+        updatedAt: _updatedAt!,
+        value: _value!,
+      ),
+    );
   }
-}
 
-extension TagPropertyHelpers on Tag {
-  bool get hasId {
-    return this.id.isNotEmpty;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding Tag',
+      );
+    }
+    final map = <String, Object?>{};
+    map['createdAt'] = this.createdAt.toIso8601String();
+    map['id'] = this.id;
+    map['updatedAt'] = this.updatedAt.toIso8601String();
+    map['value'] = this.value;
+    return map;
   }
 
-  bool get noId {
-    return this.id.isEmpty;
+  static ZorphyBoundaryResult<Tag> fromJson(Map<String, dynamic> json) {
+    return Tag.fromWire(json);
   }
 
-  bool get hasValue {
-    return this.value.isNotEmpty;
-  }
-
-  bool get noValue {
-    return this.value.isEmpty;
-  }
-}
-
-extension TagSerialization on Tag {
   Map<String, dynamic> toJson() {
-    return _$TagToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [Tag].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<Tag, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      createdAtPointer => ZorphyLens<Tag, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as DateTime),
+      ),
+      idPointer => ZorphyLens<Tag, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String),
+      ),
+      updatedAtPointer => ZorphyLens<Tag, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as DateTime),
+      ),
+      valuePointer => ZorphyLens<Tag, Object?>(
+        path: valuePointer,
+        get: (root) => root.value,
+        set: (root, value) => root.copyWith(value: value as String),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum Tag$ { createdAt, id, updatedAt, value }
+abstract interface class TagCopyWith {
+  Tag call({
+    DateTime? createdAt,
+    String? id,
+    DateTime? updatedAt,
+    String? value,
+  });
+}
 
-class TagPatch extends PatchBase<Tag, Tag$> {
-  Tag applyTo(Tag entity) {
-    return entity.patchWithTag(this);
-  }
+final class _TagCopyWith implements TagCopyWith {
+  const _TagCopyWith(this._value);
 
-  TagPatch withCreatedAt(DateTime? value) {
-    patchMap[Tag$.createdAt] = value;
-    return this;
-  }
+  final Tag _value;
 
-  TagPatch withId(String? value) {
-    patchMap[Tag$.id] = value;
-    return this;
-  }
-
-  TagPatch withUpdatedAt(DateTime? value) {
-    patchMap[Tag$.updatedAt] = value;
-    return this;
-  }
-
-  TagPatch withValue(String? value) {
-    patchMap[Tag$.value] = value;
-    return this;
+  @override
+  Tag call({Object? createdAt, Object? id, Object? updatedAt, Object? value}) {
+    _value;
+    return Tag.fromTrusted(
+      createdAt: createdAt == null ? _value.createdAt : createdAt as DateTime,
+      id: id == null ? _value.id : id as String,
+      updatedAt: updatedAt == null ? _value.updatedAt : updatedAt as DateTime,
+      value: value == null ? _value.value : value as String,
+    );
   }
 }
 
-/// Field descriptors for [Tag] query construction
+final class TagPatch implements ZorphyPatch<Tag> {
+  TagPatch({
+    PatchValue<DateTime> createdAt = const PatchValue.unchanged(),
+    PatchValue<String> id = const PatchValue.unchanged(),
+    PatchValue<DateTime> updatedAt = const PatchValue.unchanged(),
+    PatchValue<String> value = const PatchValue.unchanged(),
+  }) : createdAt = createdAt,
+       id = id,
+       updatedAt = updatedAt,
+       value = value;
+
+  final PatchValue<DateTime> createdAt;
+
+  final PatchValue<String> id;
+
+  final PatchValue<DateTime> updatedAt;
+
+  final PatchValue<String> value;
+
+  TagPatch withCreatedAt(DateTime value) {
+    return TagPatch(
+      createdAt: PatchValue.set(value),
+      id: this.id,
+      updatedAt: this.updatedAt,
+      value: this.value,
+    );
+  }
+
+  TagPatch withId(String value) {
+    return TagPatch(
+      createdAt: this.createdAt,
+      id: PatchValue.set(value),
+      updatedAt: this.updatedAt,
+      value: this.value,
+    );
+  }
+
+  TagPatch withUpdatedAt(DateTime value) {
+    return TagPatch(
+      createdAt: this.createdAt,
+      id: this.id,
+      updatedAt: PatchValue.set(value),
+      value: this.value,
+    );
+  }
+
+  TagPatch withValue(String value) {
+    return TagPatch(
+      createdAt: this.createdAt,
+      id: this.id,
+      updatedAt: this.updatedAt,
+      value: PatchValue.set(value),
+    );
+  }
+
+  @override
+  bool get isEmpty {
+    return createdAt.isUnchanged &&
+        id.isUnchanged &&
+        updatedAt.isUnchanged &&
+        value.isUnchanged;
+  }
+
+  @override
+  bool get isNotEmpty {
+    return !isEmpty;
+  }
+
+  @override
+  Set<String> get changedPaths {
+    final paths = <String>{};
+    for (final pointer in this.createdAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Tag.createdAtPointer
+            : '${Tag.createdAtPointer}$pointer',
+      );
+    }
+    for (final pointer in this.id.changedPaths) {
+      paths.add(pointer.isEmpty ? Tag.idPointer : '${Tag.idPointer}$pointer');
+    }
+    for (final pointer in this.updatedAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Tag.updatedAtPointer
+            : '${Tag.updatedAtPointer}$pointer',
+      );
+    }
+    for (final pointer in this.value.changedPaths) {
+      paths.add(
+        pointer.isEmpty ? Tag.valuePointer : '${Tag.valuePointer}$pointer',
+      );
+    }
+    return paths;
+  }
+
+  @override
+  Tag apply(covariant Tag target) {
+    if (isEmpty) return target;
+    return target.copyWith(
+      createdAt: this.createdAt.isUnchanged
+          ? target.createdAt
+          : this.createdAt.valueOrNull,
+      id: this.id.isUnchanged ? target.id : this.id.valueOrNull,
+      updatedAt: this.updatedAt.isUnchanged
+          ? target.updatedAt
+          : this.updatedAt.valueOrNull,
+      value: this.value.isUnchanged ? target.value : this.value.valueOrNull,
+    );
+  }
+
+  @override
+  TagPatch compose(ZorphyPatch<Tag> next) {
+    if (next.isEmpty) return this;
+    if (next is! TagPatch) {
+      throw ArgumentError.value(
+        next,
+        'next',
+        'TagPatch cannot compose ${next.runtimeType}',
+      );
+    }
+    if (isEmpty) return next;
+    return TagPatch(
+      createdAt: next.createdAt.isUnchanged ? this.createdAt : next.createdAt,
+      id: next.id.isUnchanged ? this.id : next.id,
+      updatedAt: next.updatedAt.isUnchanged ? this.updatedAt : next.updatedAt,
+      value: next.value.isUnchanged ? this.value : next.value,
+    );
+  }
+
+  @override
+  TagPatch invert(Tag before) {
+    return TagPatch(
+      createdAt: this.createdAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.createdAt),
+      id: this.id.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.id),
+      updatedAt: this.updatedAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.updatedAt),
+      value: this.value.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.value),
+    );
+  }
+
+  @override
+  Map<String, Object?> toWire() {
+    final wire = <String, Object?>{};
+    if (this.createdAt.isSet)
+      wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
+    if (this.id.isSet) wire['id'] = this.id.valueOrNull;
+    if (this.updatedAt.isSet)
+      wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
+    if (this.value.isSet) wire['value'] = this.value.valueOrNull;
+    return wire;
+  }
+
+  Map<String, Object?> toEnvelope({Object? principalKey}) {
+    return <String, Object?>{
+      'entityType': 'Tag',
+      'patchKind': 'Tag',
+      'principalKey': principalKey,
+      'ops': toWire(),
+    };
+  }
+
+  static TagPatch diff(Tag previous, Tag next) {
+    if (identical(previous, next)) return TagPatch();
+    final patch_createdAt = previous.createdAt != next.createdAt
+        ? PatchValue<DateTime>.set(next.createdAt)
+        : const PatchValue<DateTime>.unchanged();
+    final patch_id = previous.id != next.id
+        ? PatchValue<String>.set(next.id)
+        : const PatchValue<String>.unchanged();
+    final patch_updatedAt = previous.updatedAt != next.updatedAt
+        ? PatchValue<DateTime>.set(next.updatedAt)
+        : const PatchValue<DateTime>.unchanged();
+    final patch_value = previous.value != next.value
+        ? PatchValue<String>.set(next.value)
+        : const PatchValue<String>.unchanged();
+    return TagPatch(
+      createdAt: patch_createdAt,
+      id: patch_id,
+      updatedAt: patch_updatedAt,
+      value: patch_value,
+    );
+  }
+
+  static ZorphyBoundaryResult<TagPatch> fromWire(Map<String, Object?> raw) {
+    final violations = <FieldViolation>[];
+    final ops = ZorphyPatchWire.opsOf(raw, '', violations);
+    final prefix = ZorphyPatchWire.opsPathOf(raw);
+    PatchValue<DateTime>? createdAtValue;
+    if (ops != null && ops.containsKey('createdAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['createdAt'],
+        '$prefix/createdAt',
+        violations,
+      );
+      createdAtValue = (() {
+        final createdAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/createdAt',
+          violations,
+        );
+        return createdAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(createdAtDecoded);
+      })();
+    }
+    PatchValue<String>? idValue;
+    if (ops != null && ops.containsKey('id')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['id'],
+        '$prefix/id',
+        violations,
+      );
+      idValue = (() {
+        final idDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/id',
+          violations,
+        );
+        return idDecoded == null ? null : PatchValue<String>.set(idDecoded);
+      })();
+    }
+    PatchValue<DateTime>? updatedAtValue;
+    if (ops != null && ops.containsKey('updatedAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['updatedAt'],
+        '$prefix/updatedAt',
+        violations,
+      );
+      updatedAtValue = (() {
+        final updatedAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/updatedAt',
+          violations,
+        );
+        return updatedAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(updatedAtDecoded);
+      })();
+    }
+    PatchValue<String>? valueValue;
+    if (ops != null && ops.containsKey('value')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['value'],
+        '$prefix/value',
+        violations,
+      );
+      valueValue = (() {
+        final valueDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/value',
+          violations,
+        );
+        return valueDecoded == null
+            ? null
+            : PatchValue<String>.set(valueDecoded);
+      })();
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<TagPatch>(
+        targetType: 'TagPatch',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<TagPatch>(
+      TagPatch(
+        createdAt: createdAtValue ?? const PatchValue<DateTime>.unchanged(),
+        id: idValue ?? const PatchValue<String>.unchanged(),
+        updatedAt: updatedAtValue ?? const PatchValue<DateTime>.unchanged(),
+        value: valueValue ?? const PatchValue<String>.unchanged(),
+      ),
+    );
+  }
+}
+
+class TagMockData {
+  TagMockData._();
+
+  static Tag single({int seed = 0, int depth = 0}) {
+    return Tag.fromTrusted(
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      id: 'id-${seed}',
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
+      value: 'value-${seed}',
+    );
+  }
+
+  static Tag? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<Tag> list({int count = 10}) {
+    return List<Tag>.generate(count, (index) => single(seed: index));
+  }
+
+  static TagPatch samplePatch() {
+    var patch = TagPatch();
+    patch = patch.withCreatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
+    );
+    patch = patch.withId('id-${0}');
+    patch = patch.withUpdatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
+    );
+    patch = patch.withValue('value-${0}');
+    return patch;
+  }
+}
+
+class TagWireFixtures {
+  TagWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return TagMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..remove('createdAt'));
+    maps.add(Map<String, Object?>.of(base)..['createdAt'] = 'not-a-datetime');
+    maps.add(Map<String, Object?>.of(base)..remove('id'));
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('updatedAt'));
+    maps.add(Map<String, Object?>.of(base)..['updatedAt'] = 'not-a-datetime');
+    maps.add(Map<String, Object?>.of(base)..remove('value'));
+    maps.add(Map<String, Object?>.of(base)..['value'] = 12345);
+    return maps;
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+DateTime? _boundaryDateTime(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is DateTime) return value;
+  if (value is String) {
+    final parsed = DateTime.tryParse(value);
+    if (parsed != null) return parsed;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'DateTime (ISO-8601 String)',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [Tag] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `Tag.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class TagLenses {
+  const TagLenses();
+
+  ZorphyLens<Tag, DateTime> get createdAt => const ZorphyLens<Tag, DateTime>(
+    path: Tag.createdAtPointer,
+    get: _getCreatedAt,
+    set: _setCreatedAt,
+  );
+
+  static DateTime _getCreatedAt(Tag root) => root.createdAt;
+
+  static Tag _setCreatedAt(Tag root, DateTime value) =>
+      root.copyWith(createdAt: value);
+
+  ZorphyLens<Tag, String> get id => const ZorphyLens<Tag, String>(
+    path: Tag.idPointer,
+    get: _getId,
+    set: _setId,
+  );
+
+  static String _getId(Tag root) => root.id;
+
+  static Tag _setId(Tag root, String value) => root.copyWith(id: value);
+
+  ZorphyLens<Tag, DateTime> get updatedAt => const ZorphyLens<Tag, DateTime>(
+    path: Tag.updatedAtPointer,
+    get: _getUpdatedAt,
+    set: _setUpdatedAt,
+  );
+
+  static DateTime _getUpdatedAt(Tag root) => root.updatedAt;
+
+  static Tag _setUpdatedAt(Tag root, DateTime value) =>
+      root.copyWith(updatedAt: value);
+
+  ZorphyLens<Tag, String> get value => const ZorphyLens<Tag, String>(
+    path: Tag.valuePointer,
+    get: _getValue,
+    set: _setValue,
+  );
+
+  static String _getValue(Tag root) => root.value;
+
+  static Tag _setValue(Tag root, String value) => root.copyWith(value: value);
+}
+
+/// Typed field descriptors over [Tag] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `TagFields.all`.
 abstract final class TagFields {
-  static const createdAt = Field<Tag, DateTime>('createdAt', _$createdAt);
+  static const ZorphyField<Tag, DateTime> createdAt =
+      ZorphyField<Tag, DateTime>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: Tag.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
 
-  static const id = Field<Tag, String>('id', _$id);
+  static const ZorphyField<Tag, String> id = ZorphyField<Tag, String>(
+    name: 'id',
+    jsonKey: 'id',
+    pointer: Tag.idPointer,
+    get: _getId,
+    set: _setId,
+  );
 
-  static const updatedAt = Field<Tag, DateTime>('updatedAt', _$updatedAt);
+  static const ZorphyField<Tag, DateTime> updatedAt =
+      ZorphyField<Tag, DateTime>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: Tag.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
 
-  static const value = Field<Tag, String>('value', _$value);
+  static const ZorphyField<Tag, String> value = ZorphyField<Tag, String>(
+    name: 'value',
+    jsonKey: 'value',
+    pointer: Tag.valuePointer,
+    get: _getValue,
+    set: _setValue,
+  );
 
-  static DateTime _$createdAt(Tag e) {
-    return e.createdAt;
-  }
+  static final List<ZorphyField<Tag, Object?>> all = List.unmodifiable([
+    createdAt.asObject,
+    id.asObject,
+    updatedAt.asObject,
+    value.asObject,
+  ]);
 
-  static String _$id(Tag e) {
-    return e.id;
-  }
+  static DateTime _getCreatedAt(Tag root) => root.createdAt;
 
-  static DateTime _$updatedAt(Tag e) {
-    return e.updatedAt;
-  }
+  static Tag _setCreatedAt(Tag root, DateTime value) =>
+      root.copyWith(createdAt: value);
 
-  static String _$value(Tag e) {
-    return e.value;
-  }
+  static String _getId(Tag root) => root.id;
+
+  static Tag _setId(Tag root, String value) => root.copyWith(id: value);
+
+  static DateTime _getUpdatedAt(Tag root) => root.updatedAt;
+
+  static Tag _setUpdatedAt(Tag root, DateTime value) =>
+      root.copyWith(updatedAt: value);
+
+  static String _getValue(Tag root) => root.value;
+
+  static Tag _setValue(Tag root, String value) => root.copyWith(value: value);
 }
 
-extension TagCompareE on Tag {
-  Map<String, dynamic> compareToTag(Tag other) {
-    final Map<String, dynamic> diff = {};
+/// The reflection-free descriptor for [Tag] (issue #251).
+final class _TagDescriptor implements ZorphySingleKeyDescriptor<Tag> {
+  const _TagDescriptor._();
 
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
+  String get typeName {
+    return 'Tag';
+  }
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  int get schemaVersion {
+    return 1;
+  }
 
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
-    }
+  Map<String, Object?> Function(Map<String, Object?> raw, int fromVersion)?
+  get migrateWire {
+    return null;
+  }
 
-    if (value != other.value) {
-      diff['value'] = () => other.value;
+  List<Field<Tag, Object?>> get principalKeyFields {
+    return [
+      Field<Tag, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+    ];
+  }
+
+  Field<Tag, Object?> get principalKeyField {
+    return principalKeyFields.single;
+  }
+
+  Map<String, Object?> encodeKey(Tag entity) {
+    return <String, Object?>{'id': entity.id};
+  }
+
+  ZorphyBoundaryResult<void> validateKey(Tag entity) {
+    final violations = <FieldViolation>[];
+    if (violations.isEmpty) return const BoundaryOk<void>(null);
+    return BoundaryErr<void>(
+      targetType: 'Tag',
+      violations: List<FieldViolation>.unmodifiable(violations),
+    );
+  }
+
+  String keyDigest(Tag entity) {
+    return _keySegment('id', entity.id);
+  }
+
+  static String _keySegment(String field, Object? value) {
+    final text = value == null ? '' : value.toString();
+    final tag = value == null ? '~' : '=';
+    return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  Object? keyComponent(Tag entity, String field) {
+    switch (field) {
+      case 'id':
+        return entity.id;
     }
-    return diff;
+    return null;
+  }
+
+  ZorphyBoundaryResult<String> decodeKey(Map<String, Object?> key) {
+    final violations = <FieldViolation>[];
+    final c0 = key['id'];
+    if (c0 is! String) {
+      violations.add(
+        FieldViolation(
+          path: Tag.idPointer,
+          expected: 'String',
+          actual: c0 == null ? 'null' : c0.runtimeType.toString(),
+          code: c0 == null ? 'missing_principal_key' : 'invalid_principal_key',
+        ),
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr(
+        targetType: 'Tag',
+        violations: List<FieldViolation>.unmodifiable(violations),
+      );
+    }
+    return BoundaryOk(c0 as String);
+  }
+
+  List<Field<Tag, Object?>> get fields {
+    return [
+      Field<Tag, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as DateTime),
+      ),
+      Field<Tag, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+      Field<Tag, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as DateTime),
+      ),
+      Field<Tag, Object?>(
+        'value',
+        (entity) => entity.value,
+        (entity, value) => entity.copyWith(value: value as String),
+      ),
+    ];
+  }
+
+  List<ZorphyIndex<Tag>> get indexes {
+    return const <ZorphyIndex<Tag>>[];
+  }
+
+  ZorphyPatch<Tag> diff(Tag previous, Tag next) {
+    return TagPatch.diff(previous, next);
+  }
+
+  Tag applyPatch(Tag entity, ZorphyPatch<Tag> patch) {
+    return patch.apply(entity);
+  }
+
+  Map<String, Object?> toWire(Tag entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<Tag> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return Tag.fromWire(raw, mode: mode);
+  }
+
+  Object principalKeyOf(Tag entity) {
+    return entity.id;
+  }
+
+  Field<Tag, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+
+  Set<String> conflictingPaths(ZorphyPatch<Tag> a, ZorphyPatch<Tag> b) {
+    final mine = a.toWire().keys.toSet();
+    final theirs = b.toWire().keys.toSet();
+    return <String>{for (final key in mine.intersection(theirs)) '/$key'};
+  }
+
+  ZorphyPatch<Tag> composePatches(
+    ZorphyPatch<Tag> base,
+    ZorphyPatch<Tag> next,
+  ) {
+    return base.compose(next);
   }
 }

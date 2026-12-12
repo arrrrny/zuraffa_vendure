@@ -1,8 +1,6 @@
-import 'package:json_annotation/json_annotation.dart';
-
 import '../enums/error_code.dart';
-
-part 'register_customer_account_result.g.dart';
+import '../enum_wire.dart';
+part 'register_customer_account_result.json.dart';
 
 sealed class RegisterCustomerAccountResult {
   const RegisterCustomerAccountResult._();
@@ -11,12 +9,16 @@ sealed class RegisterCustomerAccountResult {
     final runtimeType = json['runtimeType'] as String?;
     switch (runtimeType) {
       case 'missingPasswordError':
+        // TODO(trust-boundary): handle BoundaryErr
         return MissingPasswordError.fromJson(json);
       case 'nativeAuthStrategyError':
+        // TODO(trust-boundary): handle BoundaryErr
         return NativeAuthStrategyError.fromJson(json);
       case 'passwordValidationError':
+        // TODO(trust-boundary): handle BoundaryErr
         return PasswordValidationError.fromJson(json);
       case 'success':
+        // TODO(trust-boundary): handle BoundaryErr
         return Success.fromJson(json);
       default:
         throw ArgumentError(
@@ -28,7 +30,6 @@ sealed class RegisterCustomerAccountResult {
   Map<String, dynamic> toJson();
 }
 
-@JsonSerializable(explicitToJson: true)
 class MissingPasswordError extends RegisterCustomerAccountResult {
   ErrorCode? errorCode;
   String? message;
@@ -41,7 +42,6 @@ class MissingPasswordError extends RegisterCustomerAccountResult {
   Map<String, dynamic> toJson() => _$MissingPasswordErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class NativeAuthStrategyError extends RegisterCustomerAccountResult {
   ErrorCode? errorCode;
   String? message;
@@ -54,7 +54,6 @@ class NativeAuthStrategyError extends RegisterCustomerAccountResult {
   Map<String, dynamic> toJson() => _$NativeAuthStrategyErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class PasswordValidationError extends RegisterCustomerAccountResult {
   ErrorCode? errorCode;
   String? message;
@@ -72,7 +71,6 @@ class PasswordValidationError extends RegisterCustomerAccountResult {
   Map<String, dynamic> toJson() => _$PasswordValidationErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class Success extends RegisterCustomerAccountResult {
   bool? success;
 

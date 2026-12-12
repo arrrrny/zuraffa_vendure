@@ -1,7 +1,5 @@
 import '../../../domain/repositories/auth_repository.dart';
 
-import 'package:zuraffa/zuraffa.dart' hide Success, Failure;
-
 import '../../entities/exports.dart';
 
 class LoginParams {
@@ -16,16 +14,12 @@ class LoginParams {
   });
 }
 
-class LoginUseCase extends UseCase<NativeAuthenticationResult, LoginParams> {
+class LoginUseCase {
   final AuthRepository _repository;
 
   LoginUseCase(this._repository);
 
-  @override
-  Future<NativeAuthenticationResult> execute(
-    LoginParams params,
-    CancelToken? cancelToken,
-  ) {
+  Future<NativeAuthenticationResult> execute(LoginParams params) {
     return _repository.login(
       username: params.username,
       password: params.password,

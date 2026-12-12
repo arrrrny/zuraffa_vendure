@@ -1,209 +1,374 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'history_entry_list.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class HistoryEntryList {
-  HistoryEntryList({
-    required List<HistoryEntry> this.items,
-    required int this.totalItems,
-  });
-
-  factory HistoryEntryList.fromJson(Map<String, dynamic> json) =>
-      _$HistoryEntryListFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class HistoryEntryList implements ZorphyValueBase {
+  HistoryEntryList.fromTrusted({
+    required List<HistoryEntry> items,
+    required this.totalItems,
+  }) : items = List<HistoryEntry>.of(items);
 
   final List<HistoryEntry> items;
 
   final int totalItems;
 
-  HistoryEntryList copyWith({List<HistoryEntry>? items, int? totalItems}) {
-    return HistoryEntryList(
-      items: items ?? this.items,
-      totalItems: totalItems ?? this.totalItems,
-    );
-  }
+  static const HistoryEntryListLenses lenses = HistoryEntryListLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  HistoryEntryList copyWithField<T>(Field<HistoryEntryList, T> field, T value) {
-    switch (field.name) {
-      case 'items':
-        return copyWith(items: value as List<HistoryEntry>);
-      case 'totalItems':
-        return copyWith(totalItems: value as int);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'HistoryEntryList has no settable field with this name',
-        );
-    }
-  }
+  static const String itemsPointer = '/items';
 
-  HistoryEntryList copyWithHistoryEntryList({
-    List<HistoryEntry>? items,
-    int? totalItems,
-  }) {
-    return copyWith(items: items, totalItems: totalItems);
-  }
+  static const String totalItemsPointer = '/totalItems';
 
-  HistoryEntryList patchWithHistoryEntryList([
-    HistoryEntryListPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? HistoryEntryListPatch();
-    final _patchMap = _patcher.patchMap;
-    return HistoryEntryList(
-      items: _patchMap.containsKey(HistoryEntryList$.items)
-          ? ((_patchMap[HistoryEntryList$.items] is Function)
-                    ? _patchMap[HistoryEntryList$.items](this.items)
-                    : (_patchMap[HistoryEntryList$.items] is Patch)
-                    ? _patchMap[HistoryEntryList$.items].applyTo(this.items)
-                    : _patchMap[HistoryEntryList$.items])
-                as List<HistoryEntry>
-          : this.items,
-      totalItems: _patchMap.containsKey(HistoryEntryList$.totalItems)
-          ? ((_patchMap[HistoryEntryList$.totalItems] is Function)
-                    ? _patchMap[HistoryEntryList$.totalItems](this.totalItems)
-                    : (_patchMap[HistoryEntryList$.totalItems] is Patch)
-                    ? _patchMap[HistoryEntryList$.totalItems].applyTo(
-                        this.totalItems,
-                      )
-                    : _patchMap[HistoryEntryList$.totalItems])
-                as int
-          : this.totalItems,
-    );
-  }
+  HistoryEntryListCopyWith get copyWith => _HistoryEntryListCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is HistoryEntryList &&
-        items == other.items &&
-        totalItems == other.totalItems;
+        ZorphyCollections.equals(this.items, other.items) &&
+        this.totalItems == other.totalItems;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.items, this.totalItems);
-  }
+  int get hashCode =>
+      Object.hashAll([ZorphyCollections.hash(items), totalItems]);
 
   @override
-  String toString() {
-    return 'HistoryEntryList(' +
-        'items: ${items}' +
-        ', ' +
-        'totalItems: ${totalItems})';
-  }
+  String toString() =>
+      'HistoryEntryList(items: ${items}, totalItems: ${totalItems})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$HistoryEntryListToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<HistoryEntryList> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension HistoryEntryListPropertyHelpers on HistoryEntryList {
-  bool get hasItems {
-    return this.items.isNotEmpty;
-  }
-
-  bool get noItems {
-    return this.items.isEmpty;
-  }
-}
-
-extension HistoryEntryListSerialization on HistoryEntryList {
-  Map<String, dynamic> toJson() {
-    return _$HistoryEntryListToJson(this);
-  }
-}
-
-enum HistoryEntryList$ { items, totalItems }
-
-class HistoryEntryListPatch
-    extends PatchBase<HistoryEntryList, HistoryEntryList$> {
-  HistoryEntryList applyTo(HistoryEntryList entity) {
-    return entity.patchWithHistoryEntryList(this);
-  }
-
-  HistoryEntryListPatch withItems(List<HistoryEntry>? value) {
-    patchMap[HistoryEntryList$.items] = value;
-    return this;
-  }
-
-  HistoryEntryListPatch updateItemsAt(
-    int index,
-    HistoryEntryPatch Function(HistoryEntryPatch) patch,
-  ) {
-    patchMap[HistoryEntryList$.items] = (List<dynamic> list) {
-      var updatedList = List<HistoryEntry>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(HistoryEntryPatch())
-            .applyTo(updatedList[index] as HistoryEntry);
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<HistoryEntryList>(
+        targetType: 'HistoryEntryList',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'items', 'totalItems'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
       }
-      return updatedList;
+    }
+    final Object? raw_items = rawMap['items'];
+    List<HistoryEntry>? _items;
+    final list_items = _boundaryList(raw_items, itemsPointer, violations);
+    if (list_items != null) {
+      final decoded_items = <HistoryEntry>[];
+      for (var i = 0; i < list_items.length; i++) {
+        final path_items = itemsPointer + '[$i]';
+        final element_items = _boundaryObject(
+          list_items[i],
+          path_items,
+          violations,
+        );
+        if (element_items != null) {
+          HistoryEntry.fromWire(
+            element_items,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_items.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_items),
+            ),
+          );
+        }
+      }
+      _items = decoded_items;
+    }
+    final Object? raw_totalItems = rawMap['totalItems'];
+    final int? _totalItems = _boundaryAs<int>(
+      raw_totalItems,
+      totalItemsPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<HistoryEntryList>(
+        targetType: 'HistoryEntryList',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<HistoryEntryList>(
+      HistoryEntryList.fromTrusted(items: _items!, totalItems: _totalItems!),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding HistoryEntryList',
+      );
+    }
+    final map = <String, Object?>{};
+    map['items'] = this.items
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['totalItems'] = this.totalItems;
+    return map;
+  }
+
+  static ZorphyBoundaryResult<HistoryEntryList> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return HistoryEntryList.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [HistoryEntryList].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<HistoryEntryList, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      itemsPointer => ZorphyLens<HistoryEntryList, Object?>(
+        path: itemsPointer,
+        get: (root) => root.items,
+        set: (root, value) => root.copyWith(items: value as List<HistoryEntry>),
+      ),
+      totalItemsPointer => ZorphyLens<HistoryEntryList, Object?>(
+        path: totalItemsPointer,
+        get: (root) => root.totalItems,
+        set: (root, value) => root.copyWith(totalItems: value as int),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  HistoryEntryListPatch withTotalItems(int? value) {
-    patchMap[HistoryEntryList$.totalItems] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [HistoryEntryList] query construction
+abstract interface class HistoryEntryListCopyWith {
+  HistoryEntryList call({List<HistoryEntry>? items, int? totalItems});
+}
+
+final class _HistoryEntryListCopyWith implements HistoryEntryListCopyWith {
+  const _HistoryEntryListCopyWith(this._value);
+
+  final HistoryEntryList _value;
+
+  @override
+  HistoryEntryList call({Object? items, Object? totalItems}) {
+    _value;
+    return HistoryEntryList.fromTrusted(
+      items: items == null ? _value.items : items as List<HistoryEntry>,
+      totalItems: totalItems == null ? _value.totalItems : totalItems as int,
+    );
+  }
+}
+
+class HistoryEntryListMockData {
+  HistoryEntryListMockData._();
+
+  static HistoryEntryList single({int seed = 0, int depth = 0}) {
+    return HistoryEntryList.fromTrusted(items: [], totalItems: seed % 97 + 372);
+  }
+
+  static HistoryEntryList? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<HistoryEntryList> list({int count = 10}) {
+    return List<HistoryEntryList>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [HistoryEntryList] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `HistoryEntryList.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class HistoryEntryListLenses {
+  const HistoryEntryListLenses();
+
+  ZorphyLens<HistoryEntryList, List<HistoryEntry>> get items =>
+      const ZorphyLens<HistoryEntryList, List<HistoryEntry>>(
+        path: HistoryEntryList.itemsPointer,
+        get: _getItems,
+        set: _setItems,
+      );
+
+  static List<HistoryEntry> _getItems(HistoryEntryList root) => root.items;
+
+  static HistoryEntryList _setItems(
+    HistoryEntryList root,
+    List<HistoryEntry> value,
+  ) => root.copyWith(items: value);
+
+  ZorphyLens<HistoryEntryList, int> get totalItems =>
+      const ZorphyLens<HistoryEntryList, int>(
+        path: HistoryEntryList.totalItemsPointer,
+        get: _getTotalItems,
+        set: _setTotalItems,
+      );
+
+  static int _getTotalItems(HistoryEntryList root) => root.totalItems;
+
+  static HistoryEntryList _setTotalItems(HistoryEntryList root, int value) =>
+      root.copyWith(totalItems: value);
+}
+
+/// Typed field descriptors over [HistoryEntryList] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `HistoryEntryListFields.all`.
 abstract final class HistoryEntryListFields {
-  static const items = Field<HistoryEntryList, List<HistoryEntry>>(
-    'items',
-    _$items,
-  );
+  static const ZorphyField<HistoryEntryList, List<HistoryEntry>> items =
+      ZorphyField<HistoryEntryList, List<HistoryEntry>>(
+        name: 'items',
+        jsonKey: 'items',
+        pointer: HistoryEntryList.itemsPointer,
+        get: _getItems,
+        set: _setItems,
+      );
 
-  static const totalItems = Field<HistoryEntryList, int>(
-    'totalItems',
-    _$totalItems,
-  );
+  static const ZorphyField<HistoryEntryList, int> totalItems =
+      ZorphyField<HistoryEntryList, int>(
+        name: 'totalItems',
+        jsonKey: 'totalItems',
+        pointer: HistoryEntryList.totalItemsPointer,
+        get: _getTotalItems,
+        set: _setTotalItems,
+      );
 
-  static List<HistoryEntry> _$items(HistoryEntryList e) {
-    return e.items;
-  }
+  static final List<ZorphyField<HistoryEntryList, Object?>> all =
+      List.unmodifiable([items.asObject, totalItems.asObject]);
 
-  static int _$totalItems(HistoryEntryList e) {
-    return e.totalItems;
-  }
-}
+  static List<HistoryEntry> _getItems(HistoryEntryList root) => root.items;
 
-extension HistoryEntryListCompareE on HistoryEntryList {
-  Map<String, dynamic> compareToHistoryEntryList(HistoryEntryList other) {
-    final Map<String, dynamic> diff = {};
+  static HistoryEntryList _setItems(
+    HistoryEntryList root,
+    List<HistoryEntry> value,
+  ) => root.copyWith(items: value);
 
-    if (items != other.items) {
-      diff['items'] = () => other.items;
-    }
+  static int _getTotalItems(HistoryEntryList root) => root.totalItems;
 
-    if (totalItems != other.totalItems) {
-      diff['totalItems'] = () => other.totalItems;
-    }
-    return diff;
-  }
+  static HistoryEntryList _setTotalItems(HistoryEntryList root, int value) =>
+      root.copyWith(totalItems: value);
 }

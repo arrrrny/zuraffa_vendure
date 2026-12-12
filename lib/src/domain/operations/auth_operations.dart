@@ -1,5 +1,3 @@
-import 'package:zuraffa/zuraffa.dart' hide Success, Failure;
-
 import '../entities/exports.dart';
 import '../../vendure/token_manager.dart';
 import '../repositories/auth_repository.dart';
@@ -23,10 +21,8 @@ import '../usecases/auth/verify_customer_account_usecase.dart';
 /// `AuthOperations` re-shape; the old group built the stack itself from a
 /// bare GraphQLClient, the facade now wires it once).
 ///
-/// The use cases return zuraffa [Result]s; the facade's contract is the
-/// source SDK's `Future<T>` — so each method unwraps: success yields the
-/// value, failure rethrows the underlying error (one error path, the
-/// datasource's).
+/// Each method delegates to one auth use case; a failure propagates as the
+/// datasource's own error (one error path, the datasource's).
 class AuthOperations {
   AuthOperations(this._repository);
 
@@ -36,26 +32,16 @@ class AuthOperations {
     required String username,
     required String password,
   }) async {
-    final result = await AuthenticateUseCase(_repository)(
-      AuthenticateParams(username: username, password: password),
-    );
-    return result.fold(
-      (value) => value,
-      (failure) => throw failure.cause ?? Exception(failure.message),
-    );
+    return AuthenticateUseCase(_repository)
+        .execute(AuthenticateParams(username: username, password: password));
   }
 
   Future<AuthenticationResult> authenticateFirebase({
     required String uid,
     required String jwt,
   }) async {
-    final result = await AuthenticateFirebaseUseCase(_repository)(
-      AuthenticateFirebaseParams(uid: uid, jwt: jwt),
-    );
-    return result.fold(
-      (value) => value,
-      (failure) => throw failure.cause ?? Exception(failure.message),
-    );
+    return AuthenticateFirebaseUseCase(_repository)
+        .execute(AuthenticateFirebaseParams(uid: uid, jwt: jwt));
   }
 
   Future<String?> getToken({
@@ -63,16 +49,12 @@ class AuthOperations {
     required String password,
     String tokenName = 'vendure-auth-token',
   }) async {
-    final result = await GetTokenUseCase(_repository)(
+    return GetTokenUseCase(_repository).execute(
       GetTokenParams(
         username: username,
         password: password,
         tokenName: tokenName,
       ),
-    );
-    return result.fold(
-      (value) => value,
-      (failure) => throw failure.cause ?? Exception(failure.message),
     );
   }
 
@@ -81,13 +63,9 @@ class AuthOperations {
     required String jwt,
     String tokenName = 'vendure-auth-token',
   }) async {
-    final result = await GetTokenFirebaseUseCase(_repository)(
-      GetTokenFirebaseParams(uid: uid, jwt: jwt, tokenName: tokenName),
-    );
-    return result.fold(
-      (value) => value,
-      (failure) => throw failure.cause ?? Exception(failure.message),
-    );
+    return GetTokenFirebaseUseCase(
+      _repository,
+    ).execute(GetTokenFirebaseParams(uid: uid, jwt: jwt, tokenName: tokenName));
   }
 
   TokenFetcher get getTokenFetcher => (params) {
@@ -111,77 +89,50 @@ class AuthOperations {
     required String password,
     bool? rememberMe,
   }) async {
-    final result = await LoginUseCase(_repository)(
+    return LoginUseCase(_repository).execute(
       LoginParams(
         username: username,
         password: password,
         rememberMe: rememberMe,
       ),
     );
-    return result.fold(
-      (value) => value,
-      (failure) => throw failure.cause ?? Exception(failure.message),
-    );
   }
 
   Future<Success> logout() async {
-    final result = await LogoutUseCase(_repository)(const NoParams());
-    return result.fold(
-      (value) => value,
-      (failure) => throw failure.cause ?? Exception(failure.message),
-    );
+    return LogoutUseCase(_repository).execute();
   }
 
   Future<RegisterCustomerAccountResult> registerCustomerAccount({
     required RegisterCustomerInput input,
   }) async {
-    final result = await RegisterCustomerAccountUseCase(_repository)(
-      RegisterCustomerAccountParams(input: input),
-    );
-    return result.fold(
-      (value) => value,
-      (failure) => throw failure.cause ?? Exception(failure.message),
-    );
+    return RegisterCustomerAccountUseCase(_repository)
+        .execute(RegisterCustomerAccountParams(input: input));
   }
 
   Future<RefreshCustomerVerificationResult> refreshCustomerVerification({
     required String emailAddress,
   }) async {
-    final result = await RefreshCustomerVerificationUseCase(_repository)(
-      RefreshCustomerVerificationParams(emailAddress: emailAddress),
-    );
-    return result.fold(
-      (value) => value,
-      (failure) => throw failure.cause ?? Exception(failure.message),
-    );
+    return RefreshCustomerVerificationUseCase(_repository)
+        .execute(RefreshCustomerVerificationParams(emailAddress: emailAddress));
   }
 
   Future<VerifyCustomerAccountResult> verifyCustomerAccount({
     required String token,
     String? password,
   }) async {
-    final result = await VerifyCustomerAccountUseCase(_repository)(
-      VerifyCustomerAccountParams(token: token, password: password),
-    );
-    return result.fold(
-      (value) => value,
-      (failure) => throw failure.cause ?? Exception(failure.message),
-    );
+    return VerifyCustomerAccountUseCase(_repository)
+        .execute(VerifyCustomerAccountParams(token: token, password: password));
   }
 
   Future<UpdateCustomerPasswordResult> updateCustomerPassword({
     required String currentPassword,
     required String newPassword,
   }) async {
-    final result = await UpdateCustomerPasswordUseCase(_repository)(
+    return UpdateCustomerPasswordUseCase(_repository).execute(
       UpdateCustomerPasswordParams(
         currentPassword: currentPassword,
         newPassword: newPassword,
       ),
-    );
-    return result.fold(
-      (value) => value,
-      (failure) => throw failure.cause ?? Exception(failure.message),
     );
   }
 
@@ -190,52 +141,33 @@ class AuthOperations {
     required String password,
     required String newEmailAddress,
   }) async {
-    final result = await RequestUpdateCustomerEmailAddressUseCase(_repository)(
+    return RequestUpdateCustomerEmailAddressUseCase(_repository).execute(
       RequestUpdateCustomerEmailAddressParams(
         password: password,
         newEmailAddress: newEmailAddress,
       ),
-    );
-    return result.fold(
-      (value) => value,
-      (failure) => throw failure.cause ?? Exception(failure.message),
     );
   }
 
   Future<UpdateCustomerEmailAddressResult> updateCustomerEmailAddress({
     required String token,
   }) async {
-    final result = await UpdateCustomerEmailAddressUseCase(_repository)(
-      UpdateCustomerEmailAddressParams(token: token),
-    );
-    return result.fold(
-      (value) => value,
-      (failure) => throw failure.cause ?? Exception(failure.message),
-    );
+    return UpdateCustomerEmailAddressUseCase(_repository)
+        .execute(UpdateCustomerEmailAddressParams(token: token));
   }
 
   Future<RequestPasswordResetResult> requestPasswordReset({
     required String emailAddress,
   }) async {
-    final result = await RequestPasswordResetUseCase(_repository)(
-      RequestPasswordResetParams(emailAddress: emailAddress),
-    );
-    return result.fold(
-      (value) => value,
-      (failure) => throw failure.cause ?? Exception(failure.message),
-    );
+    return RequestPasswordResetUseCase(_repository)
+        .execute(RequestPasswordResetParams(emailAddress: emailAddress));
   }
 
   Future<ResetPasswordResult> resetPassword({
     required String token,
     required String password,
   }) async {
-    final result = await ResetPasswordUseCase(_repository)(
-      ResetPasswordParams(token: token, password: password),
-    );
-    return result.fold(
-      (value) => value,
-      (failure) => throw failure.cause ?? Exception(failure.message),
-    );
+    return ResetPasswordUseCase(_repository)
+        .execute(ResetPasswordParams(token: token, password: password));
   }
 }

@@ -1,5 +1,3 @@
-import 'package:json_annotation/json_annotation.dart';
-
 import '../discount/discount.dart';
 import '../fulfillment/fulfillment.dart';
 import '../history_entry_list/history_entry_list.dart';
@@ -13,8 +11,8 @@ import '../surcharge/surcharge.dart';
 import '../enums/currency_code.dart';
 import '../enums/error_code.dart';
 import '../enums/order_type.dart';
-
-part 'apply_coupon_code_result.g.dart';
+import '../enum_wire.dart';
+part 'apply_coupon_code_result.json.dart';
 
 sealed class ApplyCouponCodeResult {
   const ApplyCouponCodeResult._();
@@ -23,12 +21,16 @@ sealed class ApplyCouponCodeResult {
     final runtimeType = json['runtimeType'] as String?;
     switch (runtimeType) {
       case 'couponCodeExpiredError':
+        // TODO(trust-boundary): handle BoundaryErr
         return CouponCodeExpiredError.fromJson(json);
       case 'couponCodeInvalidError':
+        // TODO(trust-boundary): handle BoundaryErr
         return CouponCodeInvalidError.fromJson(json);
       case 'couponCodeLimitError':
+        // TODO(trust-boundary): handle BoundaryErr
         return CouponCodeLimitError.fromJson(json);
       case 'order':
+        // TODO(trust-boundary): handle BoundaryErr
         return Order.fromJson(json);
       default:
         throw ArgumentError(
@@ -40,7 +42,6 @@ sealed class ApplyCouponCodeResult {
   Map<String, dynamic> toJson();
 }
 
-@JsonSerializable(explicitToJson: true)
 class CouponCodeExpiredError extends ApplyCouponCodeResult {
   String? couponCode;
   ErrorCode? errorCode;
@@ -55,7 +56,6 @@ class CouponCodeExpiredError extends ApplyCouponCodeResult {
   Map<String, dynamic> toJson() => _$CouponCodeExpiredErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class CouponCodeInvalidError extends ApplyCouponCodeResult {
   String? couponCode;
   ErrorCode? errorCode;
@@ -70,7 +70,6 @@ class CouponCodeInvalidError extends ApplyCouponCodeResult {
   Map<String, dynamic> toJson() => _$CouponCodeInvalidErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class CouponCodeLimitError extends ApplyCouponCodeResult {
   String? couponCode;
   ErrorCode? errorCode;
@@ -90,7 +89,6 @@ class CouponCodeLimitError extends ApplyCouponCodeResult {
   Map<String, dynamic> toJson() => _$CouponCodeLimitErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class Order extends ApplyCouponCodeResult {
   bool? active;
   OrderAddress? billingAddress;

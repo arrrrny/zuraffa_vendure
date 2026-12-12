@@ -1,25 +1,25 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'order_list_options.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class OrderListOptions {
-  OrderListOptions({
-    OrderFilterParameter? this.filter,
-    LogicalOperator? this.filterOperator,
-    int? this.skip,
-    OrderSortParameter? this.sort,
-    int? this.take,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class OrderListOptions implements ZorphyValueBase {
+  const OrderListOptions.fromTrusted({
+    this.filter,
+    this.filterOperator,
+    this.skip,
+    this.sort,
+    this.take,
   });
-
-  factory OrderListOptions.fromJson(Map<String, dynamic> json) =>
-      _$OrderListOptionsFromJson(json);
 
   final OrderFilterParameter? filter;
 
@@ -31,377 +31,548 @@ class OrderListOptions {
 
   final int? take;
 
-  OrderListOptions copyWith({
-    OrderFilterParameter? filter,
-    LogicalOperator? filterOperator,
-    int? skip,
-    OrderSortParameter? sort,
-    int? take,
-  }) {
-    return OrderListOptions(
-      filter: filter ?? this.filter,
-      filterOperator: filterOperator ?? this.filterOperator,
-      skip: skip ?? this.skip,
-      sort: sort ?? this.sort,
-      take: take ?? this.take,
-    );
-  }
+  static const OrderListOptionsLenses lenses = OrderListOptionsLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  OrderListOptions copyWithField<T>(Field<OrderListOptions, T> field, T value) {
-    switch (field.name) {
-      case 'filter':
-        return copyWith(filter: value as OrderFilterParameter?);
-      case 'filterOperator':
-        return copyWith(filterOperator: value as LogicalOperator?);
-      case 'skip':
-        return copyWith(skip: value as int?);
-      case 'sort':
-        return copyWith(sort: value as OrderSortParameter?);
-      case 'take':
-        return copyWith(take: value as int?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'OrderListOptions has no settable field with this name',
-        );
-    }
-  }
+  static const String filterPointer = '/filter';
 
-  OrderListOptions copyWithOrderListOptions({
-    OrderFilterParameter? filter,
-    LogicalOperator? filterOperator,
-    int? skip,
-    OrderSortParameter? sort,
-    int? take,
-  }) {
-    return copyWith(
-      filter: filter,
-      filterOperator: filterOperator,
-      skip: skip,
-      sort: sort,
-      take: take,
-    );
-  }
+  static const String filterOperatorPointer = '/filterOperator';
 
-  OrderListOptions patchWithOrderListOptions([
-    OrderListOptionsPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? OrderListOptionsPatch();
-    final _patchMap = _patcher.patchMap;
-    return OrderListOptions(
-      filter: _patchMap.containsKey(OrderListOptions$.filter)
-          ? ((_patchMap[OrderListOptions$.filter] is Function)
-                    ? _patchMap[OrderListOptions$.filter](this.filter)
-                    : (_patchMap[OrderListOptions$.filter] is Patch)
-                    ? _patchMap[OrderListOptions$.filter].applyTo(this.filter)
-                    : _patchMap[OrderListOptions$.filter])
-                as OrderFilterParameter?
-          : this.filter,
-      filterOperator: _patchMap.containsKey(OrderListOptions$.filterOperator)
-          ? ((_patchMap[OrderListOptions$.filterOperator] is Function)
-                    ? _patchMap[OrderListOptions$.filterOperator](
-                        this.filterOperator,
-                      )
-                    : (_patchMap[OrderListOptions$.filterOperator] is Patch)
-                    ? _patchMap[OrderListOptions$.filterOperator].applyTo(
-                        this.filterOperator,
-                      )
-                    : _patchMap[OrderListOptions$.filterOperator])
-                as LogicalOperator?
-          : this.filterOperator,
-      skip: _patchMap.containsKey(OrderListOptions$.skip)
-          ? ((_patchMap[OrderListOptions$.skip] is Function)
-                    ? _patchMap[OrderListOptions$.skip](this.skip)
-                    : (_patchMap[OrderListOptions$.skip] is Patch)
-                    ? _patchMap[OrderListOptions$.skip].applyTo(this.skip)
-                    : _patchMap[OrderListOptions$.skip])
-                as int?
-          : this.skip,
-      sort: _patchMap.containsKey(OrderListOptions$.sort)
-          ? ((_patchMap[OrderListOptions$.sort] is Function)
-                    ? _patchMap[OrderListOptions$.sort](this.sort)
-                    : (_patchMap[OrderListOptions$.sort] is Patch)
-                    ? _patchMap[OrderListOptions$.sort].applyTo(this.sort)
-                    : _patchMap[OrderListOptions$.sort])
-                as OrderSortParameter?
-          : this.sort,
-      take: _patchMap.containsKey(OrderListOptions$.take)
-          ? ((_patchMap[OrderListOptions$.take] is Function)
-                    ? _patchMap[OrderListOptions$.take](this.take)
-                    : (_patchMap[OrderListOptions$.take] is Patch)
-                    ? _patchMap[OrderListOptions$.take].applyTo(this.take)
-                    : _patchMap[OrderListOptions$.take])
-                as int?
-          : this.take,
-    );
-  }
+  static const String skipPointer = '/skip';
+
+  static const String sortPointer = '/sort';
+
+  static const String takePointer = '/take';
+
+  OrderListOptionsCopyWith get copyWith => _OrderListOptionsCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is OrderListOptions &&
-        filter == other.filter &&
-        filterOperator == other.filterOperator &&
-        skip == other.skip &&
-        sort == other.sort &&
-        take == other.take;
+        this.filter == other.filter &&
+        this.filterOperator == other.filterOperator &&
+        this.skip == other.skip &&
+        this.sort == other.sort &&
+        this.take == other.take;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.filter,
-      this.filterOperator,
-      this.skip,
-      this.sort,
-      this.take,
+  int get hashCode =>
+      Object.hashAll([filter, filterOperator, skip, sort, take]);
+
+  @override
+  String toString() =>
+      'OrderListOptions(filter: ${filter}, filterOperator: ${filterOperator}, skip: ${skip}, sort: ${sort}, take: ${take})';
+
+  static ZorphyBoundaryResult<OrderListOptions> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<OrderListOptions>(
+        targetType: 'OrderListOptions',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'filter',
+          'filterOperator',
+          'skip',
+          'sort',
+          'take',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_filter = rawMap['filter'];
+    OrderFilterParameter? _filter;
+    if (raw_filter != null) {
+      final map_filter = _boundaryObject(raw_filter, filterPointer, violations);
+      if (map_filter != null) {
+        OrderFilterParameter.fromWire(
+          map_filter,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _filter = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, filterPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_filterOperator = rawMap['filterOperator'];
+    LogicalOperator? _filterOperator;
+    if (raw_filterOperator != null) {
+      _filterOperator = ZorphyPatchWire.enumByName<LogicalOperator>(
+        LogicalOperator.values,
+        raw_filterOperator,
+        filterOperatorPointer,
+        violations,
+      );
+    }
+    final Object? raw_skip = rawMap['skip'];
+    int? _skip;
+    if (raw_skip != null) {
+      _skip = _boundaryAs<int>(raw_skip, skipPointer, violations);
+    }
+    final Object? raw_sort = rawMap['sort'];
+    OrderSortParameter? _sort;
+    if (raw_sort != null) {
+      final map_sort = _boundaryObject(raw_sort, sortPointer, violations);
+      if (map_sort != null) {
+        OrderSortParameter.fromWire(
+          map_sort,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _sort = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, sortPointer)),
+        );
+      }
+    }
+    final Object? raw_take = rawMap['take'];
+    int? _take;
+    if (raw_take != null) {
+      _take = _boundaryAs<int>(raw_take, takePointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<OrderListOptions>(
+        targetType: 'OrderListOptions',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<OrderListOptions>(
+      OrderListOptions.fromTrusted(
+        filter: _filter,
+        filterOperator: _filterOperator,
+        skip: _skip,
+        sort: _sort,
+        take: _take,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'OrderListOptions(' +
-        'filter: ${filter}' +
-        ', ' +
-        'filterOperator: ${filterOperator}' +
-        ', ' +
-        'skip: ${skip}' +
-        ', ' +
-        'sort: ${sort}' +
-        ', ' +
-        'take: ${take})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$OrderListOptionsToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding OrderListOptions',
+      );
     }
-    return json;
-  }
-}
-
-extension OrderListOptionsPropertyHelpers on OrderListOptions {
-  bool get hasFilter {
-    return this.filter != null;
-  }
-
-  bool get noFilter {
-    return this.filter == null;
-  }
-
-  OrderFilterParameter get filterRequired {
-    return this.filter ?? (throw StateError('filter is required but was null'));
-  }
-
-  bool get hasFilterOperator {
-    return this.filterOperator != null;
-  }
-
-  bool get noFilterOperator {
-    return this.filterOperator == null;
-  }
-
-  LogicalOperator get filterOperatorRequired {
-    return this.filterOperator ??
-        (throw StateError('filterOperator is required but was null'));
+    final map = <String, Object?>{};
+    final _filter = this.filter;
+    if (_filter != null) {
+      map['filter'] = _filter.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _filterOperator = this.filterOperator;
+    if (_filterOperator != null) {
+      map['filterOperator'] = _filterOperator.name;
+    }
+    final _skip = this.skip;
+    if (_skip != null) {
+      map['skip'] = _skip;
+    }
+    final _sort = this.sort;
+    if (_sort != null) {
+      map['sort'] = _sort.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _take = this.take;
+    if (_take != null) {
+      map['take'] = _take;
+    }
+    return map;
   }
 
-  bool get isFilterOperatorAnd {
-    return this.filterOperator == LogicalOperator.and;
+  static ZorphyBoundaryResult<OrderListOptions> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return OrderListOptions.fromWire(json);
   }
 
-  bool get isFilterOperatorOr {
-    return this.filterOperator == LogicalOperator.or;
-  }
-
-  bool get hasSkip {
-    return this.skip != null;
-  }
-
-  bool get noSkip {
-    return this.skip == null;
-  }
-
-  int get skipRequired {
-    return this.skip ?? (throw StateError('skip is required but was null'));
-  }
-
-  bool get hasSort {
-    return this.sort != null;
-  }
-
-  bool get noSort {
-    return this.sort == null;
-  }
-
-  OrderSortParameter get sortRequired {
-    return this.sort ?? (throw StateError('sort is required but was null'));
-  }
-
-  bool get hasTake {
-    return this.take != null;
-  }
-
-  bool get noTake {
-    return this.take == null;
-  }
-
-  int get takeRequired {
-    return this.take ?? (throw StateError('take is required but was null'));
-  }
-}
-
-extension OrderListOptionsSerialization on OrderListOptions {
   Map<String, dynamic> toJson() {
-    return _$OrderListOptionsToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [OrderListOptions].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<OrderListOptions, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      filterPointer => ZorphyLens<OrderListOptions, Object?>(
+        path: filterPointer,
+        get: (root) => root.filter,
+        set: (root, value) =>
+            root.copyWith(filter: value as OrderFilterParameter?),
+      ),
+      filterOperatorPointer => ZorphyLens<OrderListOptions, Object?>(
+        path: filterOperatorPointer,
+        get: (root) => root.filterOperator,
+        set: (root, value) =>
+            root.copyWith(filterOperator: value as LogicalOperator?),
+      ),
+      skipPointer => ZorphyLens<OrderListOptions, Object?>(
+        path: skipPointer,
+        get: (root) => root.skip,
+        set: (root, value) => root.copyWith(skip: value as int?),
+      ),
+      sortPointer => ZorphyLens<OrderListOptions, Object?>(
+        path: sortPointer,
+        get: (root) => root.sort,
+        set: (root, value) => root.copyWith(sort: value as OrderSortParameter?),
+      ),
+      takePointer => ZorphyLens<OrderListOptions, Object?>(
+        path: takePointer,
+        get: (root) => root.take,
+        set: (root, value) => root.copyWith(take: value as int?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum OrderListOptions$ { filter, filterOperator, skip, sort, take }
+abstract interface class OrderListOptionsCopyWith {
+  OrderListOptions call({
+    OrderFilterParameter? filter,
+    LogicalOperator? filterOperator,
+    int? skip,
+    OrderSortParameter? sort,
+    int? take,
+  });
+}
 
-class OrderListOptionsPatch
-    extends PatchBase<OrderListOptions, OrderListOptions$> {
-  OrderListOptions applyTo(OrderListOptions entity) {
-    return entity.patchWithOrderListOptions(this);
-  }
+final class _OrderListOptionsCopyWith implements OrderListOptionsCopyWith {
+  const _OrderListOptionsCopyWith(this._value);
 
-  OrderListOptionsPatch withFilter(OrderFilterParameter? value) {
-    patchMap[OrderListOptions$.filter] = value;
-    return this;
-  }
+  final OrderListOptions _value;
 
-  OrderListOptionsPatch withFilterPatch(OrderFilterParameterPatch patch) {
-    patchMap[OrderListOptions$.filter] = patch;
-    return this;
-  }
-
-  OrderListOptionsPatch withFilterPatchFunc(
-    OrderFilterParameterPatch Function(OrderFilterParameterPatch) patch,
-  ) {
-    patchMap[OrderListOptions$.filter] = (dynamic current) {
-      var currentPatch = OrderFilterParameterPatch();
-      return patch(currentPatch).applyTo(current as OrderFilterParameter);
-    };
-    return this;
-  }
-
-  OrderListOptionsPatch withFilterOperator(LogicalOperator? value) {
-    patchMap[OrderListOptions$.filterOperator] = value;
-    return this;
-  }
-
-  OrderListOptionsPatch withSkip(int? value) {
-    patchMap[OrderListOptions$.skip] = value;
-    return this;
-  }
-
-  OrderListOptionsPatch withSort(OrderSortParameter? value) {
-    patchMap[OrderListOptions$.sort] = value;
-    return this;
-  }
-
-  OrderListOptionsPatch withSortPatch(OrderSortParameterPatch patch) {
-    patchMap[OrderListOptions$.sort] = patch;
-    return this;
-  }
-
-  OrderListOptionsPatch withSortPatchFunc(
-    OrderSortParameterPatch Function(OrderSortParameterPatch) patch,
-  ) {
-    patchMap[OrderListOptions$.sort] = (dynamic current) {
-      var currentPatch = OrderSortParameterPatch();
-      return patch(currentPatch).applyTo(current as OrderSortParameter);
-    };
-    return this;
-  }
-
-  OrderListOptionsPatch withTake(int? value) {
-    patchMap[OrderListOptions$.take] = value;
-    return this;
+  @override
+  OrderListOptions call({
+    Object? filter = _sentinel,
+    Object? filterOperator = _sentinel,
+    Object? skip = _sentinel,
+    Object? sort = _sentinel,
+    Object? take = _sentinel,
+  }) {
+    _value;
+    return OrderListOptions.fromTrusted(
+      filter: _zorphyCopyWithIdentical(filter, _sentinel)
+          ? _value.filter
+          : filter as OrderFilterParameter?,
+      filterOperator: _zorphyCopyWithIdentical(filterOperator, _sentinel)
+          ? _value.filterOperator
+          : filterOperator as LogicalOperator?,
+      skip: _zorphyCopyWithIdentical(skip, _sentinel)
+          ? _value.skip
+          : skip as int?,
+      sort: _zorphyCopyWithIdentical(sort, _sentinel)
+          ? _value.sort
+          : sort as OrderSortParameter?,
+      take: _zorphyCopyWithIdentical(take, _sentinel)
+          ? _value.take
+          : take as int?,
+    );
   }
 }
 
-/// Field descriptors for [OrderListOptions] query construction
+class OrderListOptionsMockData {
+  OrderListOptionsMockData._();
+
+  static OrderListOptions single({int seed = 0, int depth = 0}) {
+    return OrderListOptions.fromTrusted(
+      filterOperator:
+          LogicalOperator.values[seed % LogicalOperator.values.length],
+      skip: seed % 97 + 159,
+      take: seed % 97 + 391,
+    );
+  }
+
+  static OrderListOptions? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<OrderListOptions> list({int count = 10}) {
+    return List<OrderListOptions>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [OrderListOptions] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `OrderListOptions.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class OrderListOptionsLenses {
+  const OrderListOptionsLenses();
+
+  ZorphyLens<OrderListOptions, OrderFilterParameter?> get filter =>
+      const ZorphyLens<OrderListOptions, OrderFilterParameter?>(
+        path: OrderListOptions.filterPointer,
+        get: _getFilter,
+        set: _setFilter,
+      );
+
+  static OrderFilterParameter? _getFilter(OrderListOptions root) => root.filter;
+
+  static OrderListOptions _setFilter(
+    OrderListOptions root,
+    OrderFilterParameter? value,
+  ) => root.copyWith(filter: value);
+
+  ZorphyLens<OrderListOptions, LogicalOperator?> get filterOperator =>
+      const ZorphyLens<OrderListOptions, LogicalOperator?>(
+        path: OrderListOptions.filterOperatorPointer,
+        get: _getFilterOperator,
+        set: _setFilterOperator,
+      );
+
+  static LogicalOperator? _getFilterOperator(OrderListOptions root) =>
+      root.filterOperator;
+
+  static OrderListOptions _setFilterOperator(
+    OrderListOptions root,
+    LogicalOperator? value,
+  ) => root.copyWith(filterOperator: value);
+
+  ZorphyLens<OrderListOptions, int?> get skip =>
+      const ZorphyLens<OrderListOptions, int?>(
+        path: OrderListOptions.skipPointer,
+        get: _getSkip,
+        set: _setSkip,
+      );
+
+  static int? _getSkip(OrderListOptions root) => root.skip;
+
+  static OrderListOptions _setSkip(OrderListOptions root, int? value) =>
+      root.copyWith(skip: value);
+
+  ZorphyLens<OrderListOptions, OrderSortParameter?> get sort =>
+      const ZorphyLens<OrderListOptions, OrderSortParameter?>(
+        path: OrderListOptions.sortPointer,
+        get: _getSort,
+        set: _setSort,
+      );
+
+  static OrderSortParameter? _getSort(OrderListOptions root) => root.sort;
+
+  static OrderListOptions _setSort(
+    OrderListOptions root,
+    OrderSortParameter? value,
+  ) => root.copyWith(sort: value);
+
+  ZorphyLens<OrderListOptions, int?> get take =>
+      const ZorphyLens<OrderListOptions, int?>(
+        path: OrderListOptions.takePointer,
+        get: _getTake,
+        set: _setTake,
+      );
+
+  static int? _getTake(OrderListOptions root) => root.take;
+
+  static OrderListOptions _setTake(OrderListOptions root, int? value) =>
+      root.copyWith(take: value);
+}
+
+/// Typed field descriptors over [OrderListOptions] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `OrderListOptionsFields.all`.
 abstract final class OrderListOptionsFields {
-  static const filter = Field<OrderListOptions, OrderFilterParameter?>(
-    'filter',
-    _$filter,
-  );
+  static const ZorphyField<OrderListOptions, OrderFilterParameter?> filter =
+      ZorphyField<OrderListOptions, OrderFilterParameter?>(
+        name: 'filter',
+        jsonKey: 'filter',
+        pointer: OrderListOptions.filterPointer,
+        get: _getFilter,
+        set: _setFilter,
+      );
 
-  static const filterOperator = Field<OrderListOptions, LogicalOperator?>(
-    'filterOperator',
-    _$filterOperator,
-  );
+  static const ZorphyField<OrderListOptions, LogicalOperator?> filterOperator =
+      ZorphyField<OrderListOptions, LogicalOperator?>(
+        name: 'filterOperator',
+        jsonKey: 'filterOperator',
+        pointer: OrderListOptions.filterOperatorPointer,
+        get: _getFilterOperator,
+        set: _setFilterOperator,
+      );
 
-  static const skip = Field<OrderListOptions, int?>('skip', _$skip);
+  static const ZorphyField<OrderListOptions, int?> skip =
+      ZorphyField<OrderListOptions, int?>(
+        name: 'skip',
+        jsonKey: 'skip',
+        pointer: OrderListOptions.skipPointer,
+        get: _getSkip,
+        set: _setSkip,
+      );
 
-  static const sort = Field<OrderListOptions, OrderSortParameter?>(
-    'sort',
-    _$sort,
-  );
+  static const ZorphyField<OrderListOptions, OrderSortParameter?> sort =
+      ZorphyField<OrderListOptions, OrderSortParameter?>(
+        name: 'sort',
+        jsonKey: 'sort',
+        pointer: OrderListOptions.sortPointer,
+        get: _getSort,
+        set: _setSort,
+      );
 
-  static const take = Field<OrderListOptions, int?>('take', _$take);
+  static const ZorphyField<OrderListOptions, int?> take =
+      ZorphyField<OrderListOptions, int?>(
+        name: 'take',
+        jsonKey: 'take',
+        pointer: OrderListOptions.takePointer,
+        get: _getTake,
+        set: _setTake,
+      );
 
-  static OrderFilterParameter? _$filter(OrderListOptions e) {
-    return e.filter;
-  }
+  static final List<ZorphyField<OrderListOptions, Object?>> all =
+      List.unmodifiable([
+        filter.asObject,
+        filterOperator.asObject,
+        skip.asObject,
+        sort.asObject,
+        take.asObject,
+      ]);
 
-  static LogicalOperator? _$filterOperator(OrderListOptions e) {
-    return e.filterOperator;
-  }
+  static OrderFilterParameter? _getFilter(OrderListOptions root) => root.filter;
 
-  static int? _$skip(OrderListOptions e) {
-    return e.skip;
-  }
+  static OrderListOptions _setFilter(
+    OrderListOptions root,
+    OrderFilterParameter? value,
+  ) => root.copyWith(filter: value);
 
-  static OrderSortParameter? _$sort(OrderListOptions e) {
-    return e.sort;
-  }
+  static LogicalOperator? _getFilterOperator(OrderListOptions root) =>
+      root.filterOperator;
 
-  static int? _$take(OrderListOptions e) {
-    return e.take;
-  }
-}
+  static OrderListOptions _setFilterOperator(
+    OrderListOptions root,
+    LogicalOperator? value,
+  ) => root.copyWith(filterOperator: value);
 
-extension OrderListOptionsCompareE on OrderListOptions {
-  Map<String, dynamic> compareToOrderListOptions(OrderListOptions other) {
-    final Map<String, dynamic> diff = {};
+  static int? _getSkip(OrderListOptions root) => root.skip;
 
-    if (filter != other.filter) {
-      diff['filter'] = () => other.filter;
-    }
+  static OrderListOptions _setSkip(OrderListOptions root, int? value) =>
+      root.copyWith(skip: value);
 
-    if (filterOperator != other.filterOperator) {
-      diff['filterOperator'] = () => other.filterOperator;
-    }
+  static OrderSortParameter? _getSort(OrderListOptions root) => root.sort;
 
-    if (skip != other.skip) {
-      diff['skip'] = () => other.skip;
-    }
+  static OrderListOptions _setSort(
+    OrderListOptions root,
+    OrderSortParameter? value,
+  ) => root.copyWith(sort: value);
 
-    if (sort != other.sort) {
-      diff['sort'] = () => other.sort;
-    }
+  static int? _getTake(OrderListOptions root) => root.take;
 
-    if (take != other.take) {
-      diff['take'] = () => other.take;
-    }
-    return diff;
-  }
+  static OrderListOptions _setTake(OrderListOptions root, int? value) =>
+      root.copyWith(take: value);
 }

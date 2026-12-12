@@ -1,33 +1,35 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'refund.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class Refund {
-  Refund({
-    required double this.adjustment,
-    required DateTime this.createdAt,
-    required String this.id,
-    required double this.items,
-    required List<RefundLine> this.lines,
-    Map<String, dynamic>? this.metadata,
-    String? this.method,
-    required String this.paymentId,
-    String? this.reason,
-    required double this.shipping,
-    required String this.state,
-    required double this.total,
-    String? this.transactionId,
-    required DateTime this.updatedAt,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory Refund.fromJson(Map<String, dynamic> json) => _$RefundFromJson(json);
+final class Refund implements ZorphyEntityBase<String> {
+  Refund.fromTrusted({
+    required this.adjustment,
+    required this.createdAt,
+    required this.id,
+    required this.items,
+    required List<RefundLine> lines,
+    Map<String, dynamic>? metadata,
+    this.method,
+    required this.paymentId,
+    this.reason,
+    required this.shipping,
+    required this.state,
+    required this.total,
+    this.transactionId,
+    required this.updatedAt,
+  }) : lines = List<RefundLine>.of(lines),
+       metadata = metadata == null ? null : Map<String, dynamic>.of(metadata);
 
   final double adjustment;
 
@@ -57,679 +59,2256 @@ class Refund {
 
   final DateTime updatedAt;
 
-  Refund copyWith({
-    double? adjustment,
-    DateTime? createdAt,
-    String? id,
-    double? items,
-    List<RefundLine>? lines,
-    Map<String, dynamic>? metadata,
-    String? method,
-    String? paymentId,
-    String? reason,
-    double? shipping,
-    String? state,
-    double? total,
-    String? transactionId,
-    DateTime? updatedAt,
-  }) {
-    return Refund(
-      adjustment: adjustment ?? this.adjustment,
-      createdAt: createdAt ?? this.createdAt,
-      id: id ?? this.id,
-      items: items ?? this.items,
-      lines: lines ?? this.lines,
-      metadata: metadata ?? this.metadata,
-      method: method ?? this.method,
-      paymentId: paymentId ?? this.paymentId,
-      reason: reason ?? this.reason,
-      shipping: shipping ?? this.shipping,
-      state: state ?? this.state,
-      total: total ?? this.total,
-      transactionId: transactionId ?? this.transactionId,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
+  static const RefundLenses lenses = RefundLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  Refund copyWithField<T>(Field<Refund, T> field, T value) {
-    switch (field.name) {
-      case 'adjustment':
-        return copyWith(adjustment: value as double);
-      case 'createdAt':
-        return copyWith(createdAt: value as DateTime);
-      case 'id':
-        return copyWith(id: value as String);
-      case 'items':
-        return copyWith(items: value as double);
-      case 'lines':
-        return copyWith(lines: value as List<RefundLine>);
-      case 'metadata':
-        return copyWith(metadata: value as Map<String, dynamic>?);
-      case 'method':
-        return copyWith(method: value as String?);
-      case 'paymentId':
-        return copyWith(paymentId: value as String);
-      case 'reason':
-        return copyWith(reason: value as String?);
-      case 'shipping':
-        return copyWith(shipping: value as double);
-      case 'state':
-        return copyWith(state: value as String);
-      case 'total':
-        return copyWith(total: value as double);
-      case 'transactionId':
-        return copyWith(transactionId: value as String?);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as DateTime);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'Refund has no settable field with this name',
-        );
-    }
-  }
+  static const ZorphySingleKeyDescriptor<Refund> descriptor =
+      _RefundDescriptor._();
 
-  Refund copyWithRefund({
-    double? adjustment,
-    DateTime? createdAt,
-    String? id,
-    double? items,
-    List<RefundLine>? lines,
-    Map<String, dynamic>? metadata,
-    String? method,
-    String? paymentId,
-    String? reason,
-    double? shipping,
-    String? state,
-    double? total,
-    String? transactionId,
-    DateTime? updatedAt,
-  }) {
-    return copyWith(
-      adjustment: adjustment,
-      createdAt: createdAt,
-      id: id,
-      items: items,
-      lines: lines,
-      metadata: metadata,
-      method: method,
-      paymentId: paymentId,
-      reason: reason,
-      shipping: shipping,
-      state: state,
-      total: total,
-      transactionId: transactionId,
-      updatedAt: updatedAt,
-    );
-  }
+  static const String adjustmentPointer = '/adjustment';
 
-  Refund patchWithRefund([RefundPatch? patchInput]) {
-    final _patcher = patchInput ?? RefundPatch();
-    final _patchMap = _patcher.patchMap;
-    return Refund(
-      adjustment: _patchMap.containsKey(Refund$.adjustment)
-          ? ((_patchMap[Refund$.adjustment] is Function)
-                    ? _patchMap[Refund$.adjustment](this.adjustment)
-                    : (_patchMap[Refund$.adjustment] is Patch)
-                    ? _patchMap[Refund$.adjustment].applyTo(this.adjustment)
-                    : _patchMap[Refund$.adjustment])
-                as double
-          : this.adjustment,
-      createdAt: _patchMap.containsKey(Refund$.createdAt)
-          ? ((_patchMap[Refund$.createdAt] is Function)
-                    ? _patchMap[Refund$.createdAt](this.createdAt)
-                    : (_patchMap[Refund$.createdAt] is Patch)
-                    ? _patchMap[Refund$.createdAt].applyTo(this.createdAt)
-                    : _patchMap[Refund$.createdAt])
-                as DateTime
-          : this.createdAt,
-      id: _patchMap.containsKey(Refund$.id)
-          ? ((_patchMap[Refund$.id] is Function)
-                    ? _patchMap[Refund$.id](this.id)
-                    : (_patchMap[Refund$.id] is Patch)
-                    ? _patchMap[Refund$.id].applyTo(this.id)
-                    : _patchMap[Refund$.id])
-                as String
-          : this.id,
-      items: _patchMap.containsKey(Refund$.items)
-          ? ((_patchMap[Refund$.items] is Function)
-                    ? _patchMap[Refund$.items](this.items)
-                    : (_patchMap[Refund$.items] is Patch)
-                    ? _patchMap[Refund$.items].applyTo(this.items)
-                    : _patchMap[Refund$.items])
-                as double
-          : this.items,
-      lines: _patchMap.containsKey(Refund$.lines)
-          ? ((_patchMap[Refund$.lines] is Function)
-                    ? _patchMap[Refund$.lines](this.lines)
-                    : (_patchMap[Refund$.lines] is Patch)
-                    ? _patchMap[Refund$.lines].applyTo(this.lines)
-                    : _patchMap[Refund$.lines])
-                as List<RefundLine>
-          : this.lines,
-      metadata: _patchMap.containsKey(Refund$.metadata)
-          ? ((_patchMap[Refund$.metadata] is Function)
-                    ? _patchMap[Refund$.metadata](this.metadata)
-                    : (_patchMap[Refund$.metadata] is Patch)
-                    ? _patchMap[Refund$.metadata].applyTo(this.metadata)
-                    : _patchMap[Refund$.metadata])
-                as Map<String, dynamic>?
-          : this.metadata,
-      method: _patchMap.containsKey(Refund$.method)
-          ? ((_patchMap[Refund$.method] is Function)
-                    ? _patchMap[Refund$.method](this.method)
-                    : (_patchMap[Refund$.method] is Patch)
-                    ? _patchMap[Refund$.method].applyTo(this.method)
-                    : _patchMap[Refund$.method])
-                as String?
-          : this.method,
-      paymentId: _patchMap.containsKey(Refund$.paymentId)
-          ? ((_patchMap[Refund$.paymentId] is Function)
-                    ? _patchMap[Refund$.paymentId](this.paymentId)
-                    : (_patchMap[Refund$.paymentId] is Patch)
-                    ? _patchMap[Refund$.paymentId].applyTo(this.paymentId)
-                    : _patchMap[Refund$.paymentId])
-                as String
-          : this.paymentId,
-      reason: _patchMap.containsKey(Refund$.reason)
-          ? ((_patchMap[Refund$.reason] is Function)
-                    ? _patchMap[Refund$.reason](this.reason)
-                    : (_patchMap[Refund$.reason] is Patch)
-                    ? _patchMap[Refund$.reason].applyTo(this.reason)
-                    : _patchMap[Refund$.reason])
-                as String?
-          : this.reason,
-      shipping: _patchMap.containsKey(Refund$.shipping)
-          ? ((_patchMap[Refund$.shipping] is Function)
-                    ? _patchMap[Refund$.shipping](this.shipping)
-                    : (_patchMap[Refund$.shipping] is Patch)
-                    ? _patchMap[Refund$.shipping].applyTo(this.shipping)
-                    : _patchMap[Refund$.shipping])
-                as double
-          : this.shipping,
-      state: _patchMap.containsKey(Refund$.state)
-          ? ((_patchMap[Refund$.state] is Function)
-                    ? _patchMap[Refund$.state](this.state)
-                    : (_patchMap[Refund$.state] is Patch)
-                    ? _patchMap[Refund$.state].applyTo(this.state)
-                    : _patchMap[Refund$.state])
-                as String
-          : this.state,
-      total: _patchMap.containsKey(Refund$.total)
-          ? ((_patchMap[Refund$.total] is Function)
-                    ? _patchMap[Refund$.total](this.total)
-                    : (_patchMap[Refund$.total] is Patch)
-                    ? _patchMap[Refund$.total].applyTo(this.total)
-                    : _patchMap[Refund$.total])
-                as double
-          : this.total,
-      transactionId: _patchMap.containsKey(Refund$.transactionId)
-          ? ((_patchMap[Refund$.transactionId] is Function)
-                    ? _patchMap[Refund$.transactionId](this.transactionId)
-                    : (_patchMap[Refund$.transactionId] is Patch)
-                    ? _patchMap[Refund$.transactionId].applyTo(
-                        this.transactionId,
-                      )
-                    : _patchMap[Refund$.transactionId])
-                as String?
-          : this.transactionId,
-      updatedAt: _patchMap.containsKey(Refund$.updatedAt)
-          ? ((_patchMap[Refund$.updatedAt] is Function)
-                    ? _patchMap[Refund$.updatedAt](this.updatedAt)
-                    : (_patchMap[Refund$.updatedAt] is Patch)
-                    ? _patchMap[Refund$.updatedAt].applyTo(this.updatedAt)
-                    : _patchMap[Refund$.updatedAt])
-                as DateTime
-          : this.updatedAt,
-    );
-  }
+  static const String createdAtPointer = '/createdAt';
+
+  static const String idPointer = '/id';
+
+  static const String itemsPointer = '/items';
+
+  static const String linesPointer = '/lines';
+
+  static const String metadataPointer = '/metadata';
+
+  static const String methodPointer = '/method';
+
+  static const String paymentIdPointer = '/paymentId';
+
+  static const String reasonPointer = '/reason';
+
+  static const String shippingPointer = '/shipping';
+
+  static const String statePointer = '/state';
+
+  static const String totalPointer = '/total';
+
+  static const String transactionIdPointer = '/transactionId';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  RefundCopyWith get copyWith => _RefundCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is Refund &&
-        adjustment == other.adjustment &&
-        createdAt == other.createdAt &&
-        id == other.id &&
-        items == other.items &&
-        lines == other.lines &&
-        metadata == other.metadata &&
-        method == other.method &&
-        paymentId == other.paymentId &&
-        reason == other.reason &&
-        shipping == other.shipping &&
-        state == other.state &&
-        total == other.total &&
-        transactionId == other.transactionId &&
-        updatedAt == other.updatedAt;
+        this.adjustment == other.adjustment &&
+        this.createdAt == other.createdAt &&
+        this.id == other.id &&
+        this.items == other.items &&
+        ZorphyCollections.equals(this.lines, other.lines) &&
+        ZorphyCollections.equals(this.metadata, other.metadata) &&
+        this.method == other.method &&
+        this.paymentId == other.paymentId &&
+        this.reason == other.reason &&
+        this.shipping == other.shipping &&
+        this.state == other.state &&
+        this.total == other.total &&
+        this.transactionId == other.transactionId &&
+        this.updatedAt == other.updatedAt;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.adjustment,
-      this.createdAt,
-      this.id,
-      this.items,
-      this.lines,
-      this.metadata,
-      this.method,
-      this.paymentId,
-      this.reason,
-      this.shipping,
-      this.state,
-      this.total,
-      this.transactionId,
-      this.updatedAt,
+  int get hashCode => Object.hashAll([
+    adjustment,
+    createdAt,
+    id,
+    items,
+    ZorphyCollections.hash(lines),
+    ZorphyCollections.hash(metadata),
+    method,
+    paymentId,
+    reason,
+    shipping,
+    state,
+    total,
+    transactionId,
+    updatedAt,
+  ]);
+
+  @override
+  String toString() =>
+      'Refund(adjustment: ${adjustment}, createdAt: ${createdAt}, id: ${id}, items: ${items}, lines: ${lines}, metadata: ${metadata}, method: ${method}, paymentId: ${paymentId}, reason: ${reason}, shipping: ${shipping}, state: ${state}, total: ${total}, transactionId: ${transactionId}, updatedAt: ${updatedAt})';
+
+  String get principalKey => id;
+
+  static ZorphyBoundaryResult<Refund> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<Refund>(
+        targetType: 'Refund',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'adjustment',
+          'createdAt',
+          'id',
+          'items',
+          'lines',
+          'metadata',
+          'method',
+          'paymentId',
+          'reason',
+          'shipping',
+          'state',
+          'total',
+          'transactionId',
+          'updatedAt',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_adjustment = rawMap['adjustment'];
+    final double? _adjustment = _boundaryDouble(
+      raw_adjustment,
+      adjustmentPointer,
+      violations,
+    );
+    final Object? raw_createdAt = rawMap['createdAt'];
+    final DateTime? _createdAt = _boundaryDateTime(
+      raw_createdAt,
+      createdAtPointer,
+      violations,
+    );
+    final Object? raw_id = rawMap['id'];
+    final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
+    final Object? raw_items = rawMap['items'];
+    final double? _items = _boundaryDouble(raw_items, itemsPointer, violations);
+    final Object? raw_lines = rawMap['lines'];
+    List<RefundLine>? _lines;
+    final list_lines = _boundaryList(raw_lines, linesPointer, violations);
+    if (list_lines != null) {
+      final decoded_lines = <RefundLine>[];
+      for (var i = 0; i < list_lines.length; i++) {
+        final path_lines = linesPointer + '[$i]';
+        final element_lines = _boundaryObject(
+          list_lines[i],
+          path_lines,
+          violations,
+        );
+        if (element_lines != null) {
+          RefundLine.fromWire(
+            element_lines,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_lines.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_lines),
+            ),
+          );
+        }
+      }
+      _lines = decoded_lines;
+    }
+    final Object? raw_metadata = rawMap['metadata'];
+    Map<String, dynamic>? _metadata;
+    if (raw_metadata != null) {
+      final map_metadata = _boundaryObject(
+        raw_metadata,
+        metadataPointer,
+        violations,
+      );
+      if (map_metadata != null) {
+        final decoded_metadata = <String, dynamic>{};
+        for (final entry in map_metadata.entries) {
+          final path_metadata =
+              metadataPointer + '/' + ZorphyPatchWire.pointerToken(entry.key);
+          if (map_metadata[entry.key] == null) {
+            decoded_metadata[entry.key] = null;
+          } else {
+            final element_metadata = _boundaryAs<dynamic>(
+              map_metadata[entry.key],
+              path_metadata,
+              violations,
+            );
+            if (element_metadata != null) {
+              decoded_metadata[entry.key] = element_metadata;
+            }
+          }
+        }
+        _metadata = decoded_metadata;
+      }
+    }
+    final Object? raw_method = rawMap['method'];
+    String? _method;
+    if (raw_method != null) {
+      _method = _boundaryAs<String>(raw_method, methodPointer, violations);
+    }
+    final Object? raw_paymentId = rawMap['paymentId'];
+    final String? _paymentId = _boundaryAs<String>(
+      raw_paymentId,
+      paymentIdPointer,
+      violations,
+    );
+    final Object? raw_reason = rawMap['reason'];
+    String? _reason;
+    if (raw_reason != null) {
+      _reason = _boundaryAs<String>(raw_reason, reasonPointer, violations);
+    }
+    final Object? raw_shipping = rawMap['shipping'];
+    final double? _shipping = _boundaryDouble(
+      raw_shipping,
+      shippingPointer,
+      violations,
+    );
+    final Object? raw_state = rawMap['state'];
+    final String? _state = _boundaryAs<String>(
+      raw_state,
+      statePointer,
+      violations,
+    );
+    final Object? raw_total = rawMap['total'];
+    final double? _total = _boundaryDouble(raw_total, totalPointer, violations);
+    final Object? raw_transactionId = rawMap['transactionId'];
+    String? _transactionId;
+    if (raw_transactionId != null) {
+      _transactionId = _boundaryAs<String>(
+        raw_transactionId,
+        transactionIdPointer,
+        violations,
+      );
+    }
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    final DateTime? _updatedAt = _boundaryDateTime(
+      raw_updatedAt,
+      updatedAtPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<Refund>(targetType: 'Refund', violations: violations);
+    }
+    return BoundaryOk<Refund>(
+      Refund.fromTrusted(
+        adjustment: _adjustment!,
+        createdAt: _createdAt!,
+        id: _id!,
+        items: _items!,
+        lines: _lines!,
+        metadata: _metadata,
+        method: _method,
+        paymentId: _paymentId!,
+        reason: _reason,
+        shipping: _shipping!,
+        state: _state!,
+        total: _total!,
+        transactionId: _transactionId,
+        updatedAt: _updatedAt!,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding Refund',
+      );
+    }
+    final map = <String, Object?>{};
+    map['adjustment'] = this.adjustment;
+    map['createdAt'] = this.createdAt.toIso8601String();
+    map['id'] = this.id;
+    map['items'] = this.items;
+    map['lines'] = this.lines
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    final _metadata = this.metadata;
+    if (_metadata != null) {
+      map['metadata'] = _metadata;
+    }
+    final _method = this.method;
+    if (_method != null) {
+      map['method'] = _method;
+    }
+    map['paymentId'] = this.paymentId;
+    final _reason = this.reason;
+    if (_reason != null) {
+      map['reason'] = _reason;
+    }
+    map['shipping'] = this.shipping;
+    map['state'] = this.state;
+    map['total'] = this.total;
+    final _transactionId = this.transactionId;
+    if (_transactionId != null) {
+      map['transactionId'] = _transactionId;
+    }
+    map['updatedAt'] = this.updatedAt.toIso8601String();
+    return map;
+  }
+
+  static ZorphyBoundaryResult<Refund> fromJson(Map<String, dynamic> json) {
+    return Refund.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [Refund].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<Refund, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      adjustmentPointer => ZorphyLens<Refund, Object?>(
+        path: adjustmentPointer,
+        get: (root) => root.adjustment,
+        set: (root, value) => root.copyWith(adjustment: value as double),
+      ),
+      createdAtPointer => ZorphyLens<Refund, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as DateTime),
+      ),
+      idPointer => ZorphyLens<Refund, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String),
+      ),
+      itemsPointer => ZorphyLens<Refund, Object?>(
+        path: itemsPointer,
+        get: (root) => root.items,
+        set: (root, value) => root.copyWith(items: value as double),
+      ),
+      linesPointer => ZorphyLens<Refund, Object?>(
+        path: linesPointer,
+        get: (root) => root.lines,
+        set: (root, value) => root.copyWith(lines: value as List<RefundLine>),
+      ),
+      metadataPointer => ZorphyLens<Refund, Object?>(
+        path: metadataPointer,
+        get: (root) => root.metadata,
+        set: (root, value) =>
+            root.copyWith(metadata: value as Map<String, dynamic>?),
+      ),
+      methodPointer => ZorphyLens<Refund, Object?>(
+        path: methodPointer,
+        get: (root) => root.method,
+        set: (root, value) => root.copyWith(method: value as String?),
+      ),
+      paymentIdPointer => ZorphyLens<Refund, Object?>(
+        path: paymentIdPointer,
+        get: (root) => root.paymentId,
+        set: (root, value) => root.copyWith(paymentId: value as String),
+      ),
+      reasonPointer => ZorphyLens<Refund, Object?>(
+        path: reasonPointer,
+        get: (root) => root.reason,
+        set: (root, value) => root.copyWith(reason: value as String?),
+      ),
+      shippingPointer => ZorphyLens<Refund, Object?>(
+        path: shippingPointer,
+        get: (root) => root.shipping,
+        set: (root, value) => root.copyWith(shipping: value as double),
+      ),
+      statePointer => ZorphyLens<Refund, Object?>(
+        path: statePointer,
+        get: (root) => root.state,
+        set: (root, value) => root.copyWith(state: value as String),
+      ),
+      totalPointer => ZorphyLens<Refund, Object?>(
+        path: totalPointer,
+        get: (root) => root.total,
+        set: (root, value) => root.copyWith(total: value as double),
+      ),
+      transactionIdPointer => ZorphyLens<Refund, Object?>(
+        path: transactionIdPointer,
+        get: (root) => root.transactionId,
+        set: (root, value) => root.copyWith(transactionId: value as String?),
+      ),
+      updatedAtPointer => ZorphyLens<Refund, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as DateTime),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class RefundCopyWith {
+  Refund call({
+    double? adjustment,
+    DateTime? createdAt,
+    String? id,
+    double? items,
+    List<RefundLine>? lines,
+    Map<String, dynamic>? metadata,
+    String? method,
+    String? paymentId,
+    String? reason,
+    double? shipping,
+    String? state,
+    double? total,
+    String? transactionId,
+    DateTime? updatedAt,
+  });
+}
+
+final class _RefundCopyWith implements RefundCopyWith {
+  const _RefundCopyWith(this._value);
+
+  final Refund _value;
+
+  @override
+  Refund call({
+    Object? adjustment,
+    Object? createdAt,
+    Object? id,
+    Object? items,
+    Object? lines,
+    Object? metadata = _sentinel,
+    Object? method = _sentinel,
+    Object? paymentId,
+    Object? reason = _sentinel,
+    Object? shipping,
+    Object? state,
+    Object? total,
+    Object? transactionId = _sentinel,
+    Object? updatedAt,
+  }) {
+    _value;
+    return Refund.fromTrusted(
+      adjustment: adjustment == null ? _value.adjustment : adjustment as double,
+      createdAt: createdAt == null ? _value.createdAt : createdAt as DateTime,
+      id: id == null ? _value.id : id as String,
+      items: items == null ? _value.items : items as double,
+      lines: lines == null ? _value.lines : lines as List<RefundLine>,
+      metadata: _zorphyCopyWithIdentical(metadata, _sentinel)
+          ? _value.metadata
+          : metadata as Map<String, dynamic>?,
+      method: _zorphyCopyWithIdentical(method, _sentinel)
+          ? _value.method
+          : method as String?,
+      paymentId: paymentId == null ? _value.paymentId : paymentId as String,
+      reason: _zorphyCopyWithIdentical(reason, _sentinel)
+          ? _value.reason
+          : reason as String?,
+      shipping: shipping == null ? _value.shipping : shipping as double,
+      state: state == null ? _value.state : state as String,
+      total: total == null ? _value.total : total as double,
+      transactionId: _zorphyCopyWithIdentical(transactionId, _sentinel)
+          ? _value.transactionId
+          : transactionId as String?,
+      updatedAt: updatedAt == null ? _value.updatedAt : updatedAt as DateTime,
+    );
+  }
+}
+
+final class RefundPatch implements ZorphyPatch<Refund> {
+  RefundPatch({
+    PatchValue<double> adjustment = const PatchValue.unchanged(),
+    PatchValue<DateTime> createdAt = const PatchValue.unchanged(),
+    PatchValue<String> id = const PatchValue.unchanged(),
+    PatchValue<double> items = const PatchValue.unchanged(),
+    PatchValue<List<RefundLine>> lines = const PatchValue.unchanged(),
+    PatchValue<Map<String, dynamic>?> metadata = const PatchValue.unchanged(),
+    PatchValue<String?> method = const PatchValue.unchanged(),
+    PatchValue<String> paymentId = const PatchValue.unchanged(),
+    PatchValue<String?> reason = const PatchValue.unchanged(),
+    PatchValue<double> shipping = const PatchValue.unchanged(),
+    PatchValue<String> state = const PatchValue.unchanged(),
+    PatchValue<double> total = const PatchValue.unchanged(),
+    PatchValue<String?> transactionId = const PatchValue.unchanged(),
+    PatchValue<DateTime> updatedAt = const PatchValue.unchanged(),
+  }) : adjustment = adjustment,
+       createdAt = createdAt,
+       id = id,
+       items = items,
+       lines = lines,
+       metadata = metadata,
+       method = method,
+       paymentId = paymentId,
+       reason = reason,
+       shipping = shipping,
+       state = state,
+       total = total,
+       transactionId = transactionId,
+       updatedAt = updatedAt;
+
+  final PatchValue<double> adjustment;
+
+  final PatchValue<DateTime> createdAt;
+
+  final PatchValue<String> id;
+
+  final PatchValue<double> items;
+
+  final PatchValue<List<RefundLine>> lines;
+
+  final PatchValue<Map<String, dynamic>?> metadata;
+
+  final PatchValue<String?> method;
+
+  final PatchValue<String> paymentId;
+
+  final PatchValue<String?> reason;
+
+  final PatchValue<double> shipping;
+
+  final PatchValue<String> state;
+
+  final PatchValue<double> total;
+
+  final PatchValue<String?> transactionId;
+
+  final PatchValue<DateTime> updatedAt;
+
+  RefundPatch withAdjustment(double value) {
+    return RefundPatch(
+      adjustment: PatchValue.set(value),
+      createdAt: this.createdAt,
+      id: this.id,
+      items: this.items,
+      lines: this.lines,
+      metadata: this.metadata,
+      method: this.method,
+      paymentId: this.paymentId,
+      reason: this.reason,
+      shipping: this.shipping,
+      state: this.state,
+      total: this.total,
+      transactionId: this.transactionId,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  RefundPatch withCreatedAt(DateTime value) {
+    return RefundPatch(
+      adjustment: this.adjustment,
+      createdAt: PatchValue.set(value),
+      id: this.id,
+      items: this.items,
+      lines: this.lines,
+      metadata: this.metadata,
+      method: this.method,
+      paymentId: this.paymentId,
+      reason: this.reason,
+      shipping: this.shipping,
+      state: this.state,
+      total: this.total,
+      transactionId: this.transactionId,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  RefundPatch withId(String value) {
+    return RefundPatch(
+      adjustment: this.adjustment,
+      createdAt: this.createdAt,
+      id: PatchValue.set(value),
+      items: this.items,
+      lines: this.lines,
+      metadata: this.metadata,
+      method: this.method,
+      paymentId: this.paymentId,
+      reason: this.reason,
+      shipping: this.shipping,
+      state: this.state,
+      total: this.total,
+      transactionId: this.transactionId,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  RefundPatch withItems(double value) {
+    return RefundPatch(
+      adjustment: this.adjustment,
+      createdAt: this.createdAt,
+      id: this.id,
+      items: PatchValue.set(value),
+      lines: this.lines,
+      metadata: this.metadata,
+      method: this.method,
+      paymentId: this.paymentId,
+      reason: this.reason,
+      shipping: this.shipping,
+      state: this.state,
+      total: this.total,
+      transactionId: this.transactionId,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  RefundPatch withLines(List<RefundLine> value) {
+    return RefundPatch(
+      adjustment: this.adjustment,
+      createdAt: this.createdAt,
+      id: this.id,
+      items: this.items,
+      lines: PatchValue.set(value),
+      metadata: this.metadata,
+      method: this.method,
+      paymentId: this.paymentId,
+      reason: this.reason,
+      shipping: this.shipping,
+      state: this.state,
+      total: this.total,
+      transactionId: this.transactionId,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  RefundPatch withMetadata(Map<String, dynamic>? value) {
+    return RefundPatch(
+      adjustment: this.adjustment,
+      createdAt: this.createdAt,
+      id: this.id,
+      items: this.items,
+      lines: this.lines,
+      metadata: PatchValue.set(value),
+      method: this.method,
+      paymentId: this.paymentId,
+      reason: this.reason,
+      shipping: this.shipping,
+      state: this.state,
+      total: this.total,
+      transactionId: this.transactionId,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  RefundPatch withMethod(String? value) {
+    return RefundPatch(
+      adjustment: this.adjustment,
+      createdAt: this.createdAt,
+      id: this.id,
+      items: this.items,
+      lines: this.lines,
+      metadata: this.metadata,
+      method: PatchValue.set(value),
+      paymentId: this.paymentId,
+      reason: this.reason,
+      shipping: this.shipping,
+      state: this.state,
+      total: this.total,
+      transactionId: this.transactionId,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  RefundPatch withPaymentId(String value) {
+    return RefundPatch(
+      adjustment: this.adjustment,
+      createdAt: this.createdAt,
+      id: this.id,
+      items: this.items,
+      lines: this.lines,
+      metadata: this.metadata,
+      method: this.method,
+      paymentId: PatchValue.set(value),
+      reason: this.reason,
+      shipping: this.shipping,
+      state: this.state,
+      total: this.total,
+      transactionId: this.transactionId,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  RefundPatch withReason(String? value) {
+    return RefundPatch(
+      adjustment: this.adjustment,
+      createdAt: this.createdAt,
+      id: this.id,
+      items: this.items,
+      lines: this.lines,
+      metadata: this.metadata,
+      method: this.method,
+      paymentId: this.paymentId,
+      reason: PatchValue.set(value),
+      shipping: this.shipping,
+      state: this.state,
+      total: this.total,
+      transactionId: this.transactionId,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  RefundPatch withShipping(double value) {
+    return RefundPatch(
+      adjustment: this.adjustment,
+      createdAt: this.createdAt,
+      id: this.id,
+      items: this.items,
+      lines: this.lines,
+      metadata: this.metadata,
+      method: this.method,
+      paymentId: this.paymentId,
+      reason: this.reason,
+      shipping: PatchValue.set(value),
+      state: this.state,
+      total: this.total,
+      transactionId: this.transactionId,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  RefundPatch withState(String value) {
+    return RefundPatch(
+      adjustment: this.adjustment,
+      createdAt: this.createdAt,
+      id: this.id,
+      items: this.items,
+      lines: this.lines,
+      metadata: this.metadata,
+      method: this.method,
+      paymentId: this.paymentId,
+      reason: this.reason,
+      shipping: this.shipping,
+      state: PatchValue.set(value),
+      total: this.total,
+      transactionId: this.transactionId,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  RefundPatch withTotal(double value) {
+    return RefundPatch(
+      adjustment: this.adjustment,
+      createdAt: this.createdAt,
+      id: this.id,
+      items: this.items,
+      lines: this.lines,
+      metadata: this.metadata,
+      method: this.method,
+      paymentId: this.paymentId,
+      reason: this.reason,
+      shipping: this.shipping,
+      state: this.state,
+      total: PatchValue.set(value),
+      transactionId: this.transactionId,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  RefundPatch withTransactionId(String? value) {
+    return RefundPatch(
+      adjustment: this.adjustment,
+      createdAt: this.createdAt,
+      id: this.id,
+      items: this.items,
+      lines: this.lines,
+      metadata: this.metadata,
+      method: this.method,
+      paymentId: this.paymentId,
+      reason: this.reason,
+      shipping: this.shipping,
+      state: this.state,
+      total: this.total,
+      transactionId: PatchValue.set(value),
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  RefundPatch withUpdatedAt(DateTime value) {
+    return RefundPatch(
+      adjustment: this.adjustment,
+      createdAt: this.createdAt,
+      id: this.id,
+      items: this.items,
+      lines: this.lines,
+      metadata: this.metadata,
+      method: this.method,
+      paymentId: this.paymentId,
+      reason: this.reason,
+      shipping: this.shipping,
+      state: this.state,
+      total: this.total,
+      transactionId: this.transactionId,
+      updatedAt: PatchValue.set(value),
     );
   }
 
   @override
-  String toString() {
-    return 'Refund(' +
-        'adjustment: ${adjustment}' +
-        ', ' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'items: ${items}' +
-        ', ' +
-        'lines: ${lines}' +
-        ', ' +
-        'metadata: ${metadata}' +
-        ', ' +
-        'method: ${method}' +
-        ', ' +
-        'paymentId: ${paymentId}' +
-        ', ' +
-        'reason: ${reason}' +
-        ', ' +
-        'shipping: ${shipping}' +
-        ', ' +
-        'state: ${state}' +
-        ', ' +
-        'total: ${total}' +
-        ', ' +
-        'transactionId: ${transactionId}' +
-        ', ' +
-        'updatedAt: ${updatedAt})';
+  bool get isEmpty {
+    return adjustment.isUnchanged &&
+        createdAt.isUnchanged &&
+        id.isUnchanged &&
+        items.isUnchanged &&
+        lines.isUnchanged &&
+        metadata.isUnchanged &&
+        method.isUnchanged &&
+        paymentId.isUnchanged &&
+        reason.isUnchanged &&
+        shipping.isUnchanged &&
+        state.isUnchanged &&
+        total.isUnchanged &&
+        transactionId.isUnchanged &&
+        updatedAt.isUnchanged;
   }
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$RefundToJson(this);
-    _sanitizeJson(data);
-    return data;
+  @override
+  bool get isNotEmpty {
+    return !isEmpty;
   }
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  @override
+  Set<String> get changedPaths {
+    final paths = <String>{};
+    for (final pointer in this.adjustment.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Refund.adjustmentPointer
+            : '${Refund.adjustmentPointer}$pointer',
+      );
     }
-    return json;
-  }
-}
-
-extension RefundPropertyHelpers on Refund {
-  bool get hasId {
-    return this.id.isNotEmpty;
-  }
-
-  bool get noId {
-    return this.id.isEmpty;
-  }
-
-  bool get hasLines {
-    return this.lines.isNotEmpty;
-  }
-
-  bool get noLines {
-    return this.lines.isEmpty;
-  }
-
-  Map<String, dynamic> get metadataRequired {
-    return this.metadata ??
-        (throw StateError('metadata is required but was null'));
-  }
-
-  bool get hasMetadata {
-    return this.metadata?.isNotEmpty ?? false;
-  }
-
-  bool get noMetadata {
-    return this.metadata?.isEmpty ?? true;
-  }
-
-  bool get hasMethod {
-    return this.method?.isNotEmpty == true;
-  }
-
-  bool get noMethod {
-    return this.method?.isEmpty ?? true;
-  }
-
-  String get methodRequired {
-    return this.method ?? (throw StateError('method is required but was null'));
-  }
-
-  bool get hasPaymentId {
-    return this.paymentId.isNotEmpty;
-  }
-
-  bool get noPaymentId {
-    return this.paymentId.isEmpty;
-  }
-
-  bool get hasReason {
-    return this.reason?.isNotEmpty == true;
-  }
-
-  bool get noReason {
-    return this.reason?.isEmpty ?? true;
-  }
-
-  String get reasonRequired {
-    return this.reason ?? (throw StateError('reason is required but was null'));
-  }
-
-  bool get hasState {
-    return this.state.isNotEmpty;
-  }
-
-  bool get noState {
-    return this.state.isEmpty;
-  }
-
-  bool get hasTransactionId {
-    return this.transactionId?.isNotEmpty == true;
-  }
-
-  bool get noTransactionId {
-    return this.transactionId?.isEmpty ?? true;
-  }
-
-  String get transactionIdRequired {
-    return this.transactionId ??
-        (throw StateError('transactionId is required but was null'));
-  }
-}
-
-extension RefundSerialization on Refund {
-  Map<String, dynamic> toJson() {
-    return _$RefundToJson(this);
-  }
-}
-
-enum Refund$ {
-  adjustment,
-  createdAt,
-  id,
-  items,
-  lines,
-  metadata,
-  method,
-  paymentId,
-  reason,
-  shipping,
-  state,
-  total,
-  transactionId,
-  updatedAt,
-}
-
-class RefundPatch extends PatchBase<Refund, Refund$> {
-  Refund applyTo(Refund entity) {
-    return entity.patchWithRefund(this);
+    for (final pointer in this.createdAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Refund.createdAtPointer
+            : '${Refund.createdAtPointer}$pointer',
+      );
+    }
+    for (final pointer in this.id.changedPaths) {
+      paths.add(
+        pointer.isEmpty ? Refund.idPointer : '${Refund.idPointer}$pointer',
+      );
+    }
+    for (final pointer in this.items.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Refund.itemsPointer
+            : '${Refund.itemsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.lines.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Refund.linesPointer
+            : '${Refund.linesPointer}$pointer',
+      );
+    }
+    for (final pointer in this.metadata.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Refund.metadataPointer
+            : '${Refund.metadataPointer}$pointer',
+      );
+    }
+    for (final pointer in this.method.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Refund.methodPointer
+            : '${Refund.methodPointer}$pointer',
+      );
+    }
+    for (final pointer in this.paymentId.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Refund.paymentIdPointer
+            : '${Refund.paymentIdPointer}$pointer',
+      );
+    }
+    for (final pointer in this.reason.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Refund.reasonPointer
+            : '${Refund.reasonPointer}$pointer',
+      );
+    }
+    for (final pointer in this.shipping.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Refund.shippingPointer
+            : '${Refund.shippingPointer}$pointer',
+      );
+    }
+    for (final pointer in this.state.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Refund.statePointer
+            : '${Refund.statePointer}$pointer',
+      );
+    }
+    for (final pointer in this.total.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Refund.totalPointer
+            : '${Refund.totalPointer}$pointer',
+      );
+    }
+    for (final pointer in this.transactionId.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Refund.transactionIdPointer
+            : '${Refund.transactionIdPointer}$pointer',
+      );
+    }
+    for (final pointer in this.updatedAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Refund.updatedAtPointer
+            : '${Refund.updatedAtPointer}$pointer',
+      );
+    }
+    return paths;
   }
 
-  RefundPatch withAdjustment(double? value) {
-    patchMap[Refund$.adjustment] = value;
-    return this;
+  @override
+  Refund apply(covariant Refund target) {
+    if (isEmpty) return target;
+    return target.copyWith(
+      adjustment: this.adjustment.isUnchanged
+          ? target.adjustment
+          : this.adjustment.valueOrNull,
+      createdAt: this.createdAt.isUnchanged
+          ? target.createdAt
+          : this.createdAt.valueOrNull,
+      id: this.id.isUnchanged ? target.id : this.id.valueOrNull,
+      items: this.items.isUnchanged ? target.items : this.items.valueOrNull,
+      lines: this.lines.isUnchanged ? target.lines : this.lines.valueOrNull,
+      metadata: this.metadata.isUnchanged
+          ? target.metadata
+          : this.metadata.valueOrNull,
+      method: this.method.isUnchanged ? target.method : this.method.valueOrNull,
+      paymentId: this.paymentId.isUnchanged
+          ? target.paymentId
+          : this.paymentId.valueOrNull,
+      reason: this.reason.isUnchanged ? target.reason : this.reason.valueOrNull,
+      shipping: this.shipping.isUnchanged
+          ? target.shipping
+          : this.shipping.valueOrNull,
+      state: this.state.isUnchanged ? target.state : this.state.valueOrNull,
+      total: this.total.isUnchanged ? target.total : this.total.valueOrNull,
+      transactionId: this.transactionId.isUnchanged
+          ? target.transactionId
+          : this.transactionId.valueOrNull,
+      updatedAt: this.updatedAt.isUnchanged
+          ? target.updatedAt
+          : this.updatedAt.valueOrNull,
+    );
   }
 
-  RefundPatch withCreatedAt(DateTime? value) {
-    patchMap[Refund$.createdAt] = value;
-    return this;
+  @override
+  RefundPatch compose(ZorphyPatch<Refund> next) {
+    if (next.isEmpty) return this;
+    if (next is! RefundPatch) {
+      throw ArgumentError.value(
+        next,
+        'next',
+        'RefundPatch cannot compose ${next.runtimeType}',
+      );
+    }
+    if (isEmpty) return next;
+    return RefundPatch(
+      adjustment: next.adjustment.isUnchanged
+          ? this.adjustment
+          : next.adjustment,
+      createdAt: next.createdAt.isUnchanged ? this.createdAt : next.createdAt,
+      id: next.id.isUnchanged ? this.id : next.id,
+      items: next.items.isUnchanged ? this.items : next.items,
+      lines: next.lines.isUnchanged ? this.lines : next.lines,
+      metadata: next.metadata.isUnchanged ? this.metadata : next.metadata,
+      method: next.method.isUnchanged ? this.method : next.method,
+      paymentId: next.paymentId.isUnchanged ? this.paymentId : next.paymentId,
+      reason: next.reason.isUnchanged ? this.reason : next.reason,
+      shipping: next.shipping.isUnchanged ? this.shipping : next.shipping,
+      state: next.state.isUnchanged ? this.state : next.state,
+      total: next.total.isUnchanged ? this.total : next.total,
+      transactionId: next.transactionId.isUnchanged
+          ? this.transactionId
+          : next.transactionId,
+      updatedAt: next.updatedAt.isUnchanged ? this.updatedAt : next.updatedAt,
+    );
   }
 
-  RefundPatch withId(String? value) {
-    patchMap[Refund$.id] = value;
-    return this;
+  @override
+  RefundPatch invert(Refund before) {
+    return RefundPatch(
+      adjustment: this.adjustment.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.adjustment),
+      createdAt: this.createdAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.createdAt),
+      id: this.id.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.id),
+      items: this.items.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.items),
+      lines: this.lines.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.lines),
+      metadata: this.metadata.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.metadata),
+      method: this.method.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.method),
+      paymentId: this.paymentId.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.paymentId),
+      reason: this.reason.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.reason),
+      shipping: this.shipping.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.shipping),
+      state: this.state.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.state),
+      total: this.total.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.total),
+      transactionId: this.transactionId.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.transactionId),
+      updatedAt: this.updatedAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.updatedAt),
+    );
   }
 
-  RefundPatch withItems(double? value) {
-    patchMap[Refund$.items] = value;
-    return this;
+  @override
+  Map<String, Object?> toWire() {
+    final wire = <String, Object?>{};
+    if (this.adjustment.isSet) wire['adjustment'] = this.adjustment.valueOrNull;
+    if (this.createdAt.isSet)
+      wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
+    if (this.id.isSet) wire['id'] = this.id.valueOrNull;
+    if (this.items.isSet) wire['items'] = this.items.valueOrNull;
+    if (this.lines.isSet)
+      wire['lines'] = this.lines.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.metadata.isSet)
+      wire['metadata'] = this.metadata.valueOrNull?.map(
+        (key, value) => MapEntry(key, value),
+      );
+    if (this.method.isSet) wire['method'] = this.method.valueOrNull;
+    if (this.paymentId.isSet) wire['paymentId'] = this.paymentId.valueOrNull;
+    if (this.reason.isSet) wire['reason'] = this.reason.valueOrNull;
+    if (this.shipping.isSet) wire['shipping'] = this.shipping.valueOrNull;
+    if (this.state.isSet) wire['state'] = this.state.valueOrNull;
+    if (this.total.isSet) wire['total'] = this.total.valueOrNull;
+    if (this.transactionId.isSet)
+      wire['transactionId'] = this.transactionId.valueOrNull;
+    if (this.updatedAt.isSet)
+      wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
+    return wire;
   }
 
-  RefundPatch withLines(List<RefundLine>? value) {
-    patchMap[Refund$.lines] = value;
-    return this;
-  }
-
-  RefundPatch updateLinesAt(
-    int index,
-    RefundLinePatch Function(RefundLinePatch) patch,
-  ) {
-    patchMap[Refund$.lines] = (List<dynamic> list) {
-      var updatedList = List<RefundLine>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(RefundLinePatch())
-            .applyTo(updatedList[index] as RefundLine);
-      }
-      return updatedList;
+  Map<String, Object?> toEnvelope({Object? principalKey}) {
+    return <String, Object?>{
+      'entityType': 'Refund',
+      'patchKind': 'Refund',
+      'principalKey': principalKey,
+      'ops': toWire(),
     };
-    return this;
   }
 
-  RefundPatch withMetadata(Map<String, dynamic>? value) {
-    patchMap[Refund$.metadata] = value;
-    return this;
+  static RefundPatch diff(Refund previous, Refund next) {
+    if (identical(previous, next)) return RefundPatch();
+    final patch_adjustment = previous.adjustment != next.adjustment
+        ? PatchValue<double>.set(next.adjustment)
+        : const PatchValue<double>.unchanged();
+    final patch_createdAt = previous.createdAt != next.createdAt
+        ? PatchValue<DateTime>.set(next.createdAt)
+        : const PatchValue<DateTime>.unchanged();
+    final patch_id = previous.id != next.id
+        ? PatchValue<String>.set(next.id)
+        : const PatchValue<String>.unchanged();
+    final patch_items = previous.items != next.items
+        ? PatchValue<double>.set(next.items)
+        : const PatchValue<double>.unchanged();
+    final patch_lines = !zorphyCollectionEquals(previous.lines, next.lines)
+        ? PatchValue<List<RefundLine>>.set(next.lines)
+        : const PatchValue<List<RefundLine>>.unchanged();
+    final patch_metadata =
+        !zorphyCollectionEquals(previous.metadata, next.metadata)
+        ? PatchValue<Map<String, dynamic>?>.set(next.metadata)
+        : const PatchValue<Map<String, dynamic>?>.unchanged();
+    final patch_method = previous.method != next.method
+        ? PatchValue<String?>.set(next.method)
+        : const PatchValue<String?>.unchanged();
+    final patch_paymentId = previous.paymentId != next.paymentId
+        ? PatchValue<String>.set(next.paymentId)
+        : const PatchValue<String>.unchanged();
+    final patch_reason = previous.reason != next.reason
+        ? PatchValue<String?>.set(next.reason)
+        : const PatchValue<String?>.unchanged();
+    final patch_shipping = previous.shipping != next.shipping
+        ? PatchValue<double>.set(next.shipping)
+        : const PatchValue<double>.unchanged();
+    final patch_state = previous.state != next.state
+        ? PatchValue<String>.set(next.state)
+        : const PatchValue<String>.unchanged();
+    final patch_total = previous.total != next.total
+        ? PatchValue<double>.set(next.total)
+        : const PatchValue<double>.unchanged();
+    final patch_transactionId = previous.transactionId != next.transactionId
+        ? PatchValue<String?>.set(next.transactionId)
+        : const PatchValue<String?>.unchanged();
+    final patch_updatedAt = previous.updatedAt != next.updatedAt
+        ? PatchValue<DateTime>.set(next.updatedAt)
+        : const PatchValue<DateTime>.unchanged();
+    return RefundPatch(
+      adjustment: patch_adjustment,
+      createdAt: patch_createdAt,
+      id: patch_id,
+      items: patch_items,
+      lines: patch_lines,
+      metadata: patch_metadata,
+      method: patch_method,
+      paymentId: patch_paymentId,
+      reason: patch_reason,
+      shipping: patch_shipping,
+      state: patch_state,
+      total: patch_total,
+      transactionId: patch_transactionId,
+      updatedAt: patch_updatedAt,
+    );
   }
 
-  RefundPatch withMethod(String? value) {
-    patchMap[Refund$.method] = value;
-    return this;
-  }
-
-  RefundPatch withPaymentId(String? value) {
-    patchMap[Refund$.paymentId] = value;
-    return this;
-  }
-
-  RefundPatch withReason(String? value) {
-    patchMap[Refund$.reason] = value;
-    return this;
-  }
-
-  RefundPatch withShipping(double? value) {
-    patchMap[Refund$.shipping] = value;
-    return this;
-  }
-
-  RefundPatch withState(String? value) {
-    patchMap[Refund$.state] = value;
-    return this;
-  }
-
-  RefundPatch withTotal(double? value) {
-    patchMap[Refund$.total] = value;
-    return this;
-  }
-
-  RefundPatch withTransactionId(String? value) {
-    patchMap[Refund$.transactionId] = value;
-    return this;
-  }
-
-  RefundPatch withUpdatedAt(DateTime? value) {
-    patchMap[Refund$.updatedAt] = value;
-    return this;
+  static ZorphyBoundaryResult<RefundPatch> fromWire(Map<String, Object?> raw) {
+    final violations = <FieldViolation>[];
+    final ops = ZorphyPatchWire.opsOf(raw, '', violations);
+    final prefix = ZorphyPatchWire.opsPathOf(raw);
+    PatchValue<double>? adjustmentValue;
+    if (ops != null && ops.containsKey('adjustment')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['adjustment'],
+        '$prefix/adjustment',
+        violations,
+      );
+      adjustmentValue = (() {
+        final adjustmentDecoded = ZorphyPatchWire.asDouble(
+          rawValue,
+          '$prefix/adjustment',
+          violations,
+        );
+        return adjustmentDecoded == null
+            ? null
+            : PatchValue<double>.set(adjustmentDecoded);
+      })();
+    }
+    PatchValue<DateTime>? createdAtValue;
+    if (ops != null && ops.containsKey('createdAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['createdAt'],
+        '$prefix/createdAt',
+        violations,
+      );
+      createdAtValue = (() {
+        final createdAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/createdAt',
+          violations,
+        );
+        return createdAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(createdAtDecoded);
+      })();
+    }
+    PatchValue<String>? idValue;
+    if (ops != null && ops.containsKey('id')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['id'],
+        '$prefix/id',
+        violations,
+      );
+      idValue = (() {
+        final idDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/id',
+          violations,
+        );
+        return idDecoded == null ? null : PatchValue<String>.set(idDecoded);
+      })();
+    }
+    PatchValue<double>? itemsValue;
+    if (ops != null && ops.containsKey('items')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['items'],
+        '$prefix/items',
+        violations,
+      );
+      itemsValue = (() {
+        final itemsDecoded = ZorphyPatchWire.asDouble(
+          rawValue,
+          '$prefix/items',
+          violations,
+        );
+        return itemsDecoded == null
+            ? null
+            : PatchValue<double>.set(itemsDecoded);
+      })();
+    }
+    PatchValue<List<RefundLine>>? linesValue;
+    if (ops != null && ops.containsKey('lines')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['lines'],
+        '$prefix/lines',
+        violations,
+      );
+      linesValue = (() {
+        final linesDecoded = ZorphyPatchWire.listValue<RefundLine>(
+          rawValue,
+          '$prefix/lines',
+          violations,
+          (element, elementPath, violations) =>
+              ZorphyPatchWire.as<RefundLine>(element, elementPath, violations),
+        );
+        return linesDecoded == null
+            ? null
+            : PatchValue<List<RefundLine>>.set(linesDecoded);
+      })();
+    }
+    PatchValue<Map<String, dynamic>?>? metadataValue;
+    if (ops != null && ops.containsKey('metadata')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['metadata'],
+        '$prefix/metadata',
+        violations,
+      );
+      metadataValue = (() {
+        if (rawValue == null)
+          return PatchValue<Map<String, dynamic>?>.set(null);
+        final metadataDecoded = ZorphyPatchWire.mapValue<String, dynamic>(
+          rawValue,
+          '$prefix/metadata',
+          violations,
+          decodeKey: (key, keyPath, violations) =>
+              ZorphyPatchWire.as<String>(key, keyPath, violations),
+          decodeValue: (entry, entryPath, violations) =>
+              ZorphyPatchWire.as<dynamic>(
+                entry,
+                entryPath,
+                violations,
+                nullable: true,
+              ),
+        );
+        return metadataDecoded == null
+            ? null
+            : PatchValue<Map<String, dynamic>?>.set(metadataDecoded);
+      })();
+    }
+    PatchValue<String?>? methodValue;
+    if (ops != null && ops.containsKey('method')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['method'],
+        '$prefix/method',
+        violations,
+      );
+      methodValue = (() {
+        if (rawValue == null) return PatchValue<String?>.set(null);
+        final methodDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/method',
+          violations,
+        );
+        return methodDecoded == null
+            ? null
+            : PatchValue<String?>.set(methodDecoded);
+      })();
+    }
+    PatchValue<String>? paymentIdValue;
+    if (ops != null && ops.containsKey('paymentId')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['paymentId'],
+        '$prefix/paymentId',
+        violations,
+      );
+      paymentIdValue = (() {
+        final paymentIdDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/paymentId',
+          violations,
+        );
+        return paymentIdDecoded == null
+            ? null
+            : PatchValue<String>.set(paymentIdDecoded);
+      })();
+    }
+    PatchValue<String?>? reasonValue;
+    if (ops != null && ops.containsKey('reason')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['reason'],
+        '$prefix/reason',
+        violations,
+      );
+      reasonValue = (() {
+        if (rawValue == null) return PatchValue<String?>.set(null);
+        final reasonDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/reason',
+          violations,
+        );
+        return reasonDecoded == null
+            ? null
+            : PatchValue<String?>.set(reasonDecoded);
+      })();
+    }
+    PatchValue<double>? shippingValue;
+    if (ops != null && ops.containsKey('shipping')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['shipping'],
+        '$prefix/shipping',
+        violations,
+      );
+      shippingValue = (() {
+        final shippingDecoded = ZorphyPatchWire.asDouble(
+          rawValue,
+          '$prefix/shipping',
+          violations,
+        );
+        return shippingDecoded == null
+            ? null
+            : PatchValue<double>.set(shippingDecoded);
+      })();
+    }
+    PatchValue<String>? stateValue;
+    if (ops != null && ops.containsKey('state')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['state'],
+        '$prefix/state',
+        violations,
+      );
+      stateValue = (() {
+        final stateDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/state',
+          violations,
+        );
+        return stateDecoded == null
+            ? null
+            : PatchValue<String>.set(stateDecoded);
+      })();
+    }
+    PatchValue<double>? totalValue;
+    if (ops != null && ops.containsKey('total')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['total'],
+        '$prefix/total',
+        violations,
+      );
+      totalValue = (() {
+        final totalDecoded = ZorphyPatchWire.asDouble(
+          rawValue,
+          '$prefix/total',
+          violations,
+        );
+        return totalDecoded == null
+            ? null
+            : PatchValue<double>.set(totalDecoded);
+      })();
+    }
+    PatchValue<String?>? transactionIdValue;
+    if (ops != null && ops.containsKey('transactionId')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['transactionId'],
+        '$prefix/transactionId',
+        violations,
+      );
+      transactionIdValue = (() {
+        if (rawValue == null) return PatchValue<String?>.set(null);
+        final transactionIdDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/transactionId',
+          violations,
+        );
+        return transactionIdDecoded == null
+            ? null
+            : PatchValue<String?>.set(transactionIdDecoded);
+      })();
+    }
+    PatchValue<DateTime>? updatedAtValue;
+    if (ops != null && ops.containsKey('updatedAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['updatedAt'],
+        '$prefix/updatedAt',
+        violations,
+      );
+      updatedAtValue = (() {
+        final updatedAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/updatedAt',
+          violations,
+        );
+        return updatedAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(updatedAtDecoded);
+      })();
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<RefundPatch>(
+        targetType: 'RefundPatch',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<RefundPatch>(
+      RefundPatch(
+        adjustment: adjustmentValue ?? const PatchValue<double>.unchanged(),
+        createdAt: createdAtValue ?? const PatchValue<DateTime>.unchanged(),
+        id: idValue ?? const PatchValue<String>.unchanged(),
+        items: itemsValue ?? const PatchValue<double>.unchanged(),
+        lines: linesValue ?? const PatchValue<List<RefundLine>>.unchanged(),
+        metadata:
+            metadataValue ??
+            const PatchValue<Map<String, dynamic>?>.unchanged(),
+        method: methodValue ?? const PatchValue<String?>.unchanged(),
+        paymentId: paymentIdValue ?? const PatchValue<String>.unchanged(),
+        reason: reasonValue ?? const PatchValue<String?>.unchanged(),
+        shipping: shippingValue ?? const PatchValue<double>.unchanged(),
+        state: stateValue ?? const PatchValue<String>.unchanged(),
+        total: totalValue ?? const PatchValue<double>.unchanged(),
+        transactionId:
+            transactionIdValue ?? const PatchValue<String?>.unchanged(),
+        updatedAt: updatedAtValue ?? const PatchValue<DateTime>.unchanged(),
+      ),
+    );
   }
 }
 
-/// Field descriptors for [Refund] query construction
+class RefundMockData {
+  RefundMockData._();
+
+  static Refund single({int seed = 0, int depth = 0}) {
+    return Refund.fromTrusted(
+      adjustment: (seed % 97 + 237).toDouble() + 0.5,
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      id: 'id-${seed}',
+      items: (seed % 97 + 16).toDouble() + 0.5,
+      lines: [],
+      metadata: {},
+      method: 'method-${seed}',
+      paymentId: 'paymentid-${seed}',
+      reason: 'reason-${seed}',
+      shipping: (seed % 97 + 806).toDouble() + 0.5,
+      state: 'state-${seed}',
+      total: (seed % 97 + 828).toDouble() + 0.5,
+      transactionId: 'transactionid-${seed}',
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
+    );
+  }
+
+  static Refund? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<Refund> list({int count = 10}) {
+    return List<Refund>.generate(count, (index) => single(seed: index));
+  }
+
+  static RefundPatch samplePatch() {
+    var patch = RefundPatch();
+    patch = patch.withAdjustment((0 % 97 + 237).toDouble() + 0.5);
+    patch = patch.withCreatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
+    );
+    patch = patch.withId('id-${0}');
+    patch = patch.withItems((0 % 97 + 16).toDouble() + 0.5);
+    patch = patch.withLines([]);
+    patch = patch.withMetadata({});
+    patch = patch.withMethod('method-${0}');
+    patch = patch.withPaymentId('paymentid-${0}');
+    patch = patch.withReason('reason-${0}');
+    patch = patch.withShipping((0 % 97 + 806).toDouble() + 0.5);
+    patch = patch.withState('state-${0}');
+    patch = patch.withTotal((0 % 97 + 828).toDouble() + 0.5);
+    patch = patch.withTransactionId('transactionid-${0}');
+    patch = patch.withUpdatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
+    );
+    return patch;
+  }
+}
+
+class RefundWireFixtures {
+  RefundWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return RefundMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..remove('adjustment'));
+    maps.add(Map<String, Object?>.of(base)..['adjustment'] = 'not-a-number');
+    maps.add(Map<String, Object?>.of(base)..remove('createdAt'));
+    maps.add(Map<String, Object?>.of(base)..['createdAt'] = 'not-a-datetime');
+    maps.add(Map<String, Object?>.of(base)..remove('id'));
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('items'));
+    maps.add(Map<String, Object?>.of(base)..['items'] = 'not-a-number');
+    maps.add(Map<String, Object?>.of(base)..remove('lines'));
+    maps.add(Map<String, Object?>.of(base)..['lines'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..['metadata'] = 'not-a-map');
+    maps.add(Map<String, Object?>.of(base)..['method'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('paymentId'));
+    maps.add(Map<String, Object?>.of(base)..['paymentId'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['reason'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('shipping'));
+    maps.add(Map<String, Object?>.of(base)..['shipping'] = 'not-a-number');
+    maps.add(Map<String, Object?>.of(base)..remove('state'));
+    maps.add(Map<String, Object?>.of(base)..['state'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('total'));
+    maps.add(Map<String, Object?>.of(base)..['total'] = 'not-a-number');
+    maps.add(Map<String, Object?>.of(base)..['transactionId'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('updatedAt'));
+    maps.add(Map<String, Object?>.of(base)..['updatedAt'] = 'not-a-datetime');
+    return maps;
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) return value;
+  if (value is num) return value.toDouble();
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+DateTime? _boundaryDateTime(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is DateTime) return value;
+  if (value is String) {
+    final parsed = DateTime.tryParse(value);
+    if (parsed != null) return parsed;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'DateTime (ISO-8601 String)',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [Refund] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `Refund.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class RefundLenses {
+  const RefundLenses();
+
+  ZorphyLens<Refund, double> get adjustment => const ZorphyLens<Refund, double>(
+    path: Refund.adjustmentPointer,
+    get: _getAdjustment,
+    set: _setAdjustment,
+  );
+
+  static double _getAdjustment(Refund root) => root.adjustment;
+
+  static Refund _setAdjustment(Refund root, double value) =>
+      root.copyWith(adjustment: value);
+
+  ZorphyLens<Refund, DateTime> get createdAt =>
+      const ZorphyLens<Refund, DateTime>(
+        path: Refund.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static DateTime _getCreatedAt(Refund root) => root.createdAt;
+
+  static Refund _setCreatedAt(Refund root, DateTime value) =>
+      root.copyWith(createdAt: value);
+
+  ZorphyLens<Refund, String> get id => const ZorphyLens<Refund, String>(
+    path: Refund.idPointer,
+    get: _getId,
+    set: _setId,
+  );
+
+  static String _getId(Refund root) => root.id;
+
+  static Refund _setId(Refund root, String value) => root.copyWith(id: value);
+
+  ZorphyLens<Refund, double> get items => const ZorphyLens<Refund, double>(
+    path: Refund.itemsPointer,
+    get: _getItems,
+    set: _setItems,
+  );
+
+  static double _getItems(Refund root) => root.items;
+
+  static Refund _setItems(Refund root, double value) =>
+      root.copyWith(items: value);
+
+  ZorphyLens<Refund, List<RefundLine>> get lines =>
+      const ZorphyLens<Refund, List<RefundLine>>(
+        path: Refund.linesPointer,
+        get: _getLines,
+        set: _setLines,
+      );
+
+  static List<RefundLine> _getLines(Refund root) => root.lines;
+
+  static Refund _setLines(Refund root, List<RefundLine> value) =>
+      root.copyWith(lines: value);
+
+  ZorphyLens<Refund, Map<String, dynamic>?> get metadata =>
+      const ZorphyLens<Refund, Map<String, dynamic>?>(
+        path: Refund.metadataPointer,
+        get: _getMetadata,
+        set: _setMetadata,
+      );
+
+  static Map<String, dynamic>? _getMetadata(Refund root) => root.metadata;
+
+  static Refund _setMetadata(Refund root, Map<String, dynamic>? value) =>
+      root.copyWith(metadata: value);
+
+  ZorphyLens<Refund, String?> get method => const ZorphyLens<Refund, String?>(
+    path: Refund.methodPointer,
+    get: _getMethod,
+    set: _setMethod,
+  );
+
+  static String? _getMethod(Refund root) => root.method;
+
+  static Refund _setMethod(Refund root, String? value) =>
+      root.copyWith(method: value);
+
+  ZorphyLens<Refund, String> get paymentId => const ZorphyLens<Refund, String>(
+    path: Refund.paymentIdPointer,
+    get: _getPaymentId,
+    set: _setPaymentId,
+  );
+
+  static String _getPaymentId(Refund root) => root.paymentId;
+
+  static Refund _setPaymentId(Refund root, String value) =>
+      root.copyWith(paymentId: value);
+
+  ZorphyLens<Refund, String?> get reason => const ZorphyLens<Refund, String?>(
+    path: Refund.reasonPointer,
+    get: _getReason,
+    set: _setReason,
+  );
+
+  static String? _getReason(Refund root) => root.reason;
+
+  static Refund _setReason(Refund root, String? value) =>
+      root.copyWith(reason: value);
+
+  ZorphyLens<Refund, double> get shipping => const ZorphyLens<Refund, double>(
+    path: Refund.shippingPointer,
+    get: _getShipping,
+    set: _setShipping,
+  );
+
+  static double _getShipping(Refund root) => root.shipping;
+
+  static Refund _setShipping(Refund root, double value) =>
+      root.copyWith(shipping: value);
+
+  ZorphyLens<Refund, String> get state => const ZorphyLens<Refund, String>(
+    path: Refund.statePointer,
+    get: _getState,
+    set: _setState,
+  );
+
+  static String _getState(Refund root) => root.state;
+
+  static Refund _setState(Refund root, String value) =>
+      root.copyWith(state: value);
+
+  ZorphyLens<Refund, double> get total => const ZorphyLens<Refund, double>(
+    path: Refund.totalPointer,
+    get: _getTotal,
+    set: _setTotal,
+  );
+
+  static double _getTotal(Refund root) => root.total;
+
+  static Refund _setTotal(Refund root, double value) =>
+      root.copyWith(total: value);
+
+  ZorphyLens<Refund, String?> get transactionId =>
+      const ZorphyLens<Refund, String?>(
+        path: Refund.transactionIdPointer,
+        get: _getTransactionId,
+        set: _setTransactionId,
+      );
+
+  static String? _getTransactionId(Refund root) => root.transactionId;
+
+  static Refund _setTransactionId(Refund root, String? value) =>
+      root.copyWith(transactionId: value);
+
+  ZorphyLens<Refund, DateTime> get updatedAt =>
+      const ZorphyLens<Refund, DateTime>(
+        path: Refund.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static DateTime _getUpdatedAt(Refund root) => root.updatedAt;
+
+  static Refund _setUpdatedAt(Refund root, DateTime value) =>
+      root.copyWith(updatedAt: value);
+}
+
+/// Typed field descriptors over [Refund] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `RefundFields.all`.
 abstract final class RefundFields {
-  static const adjustment = Field<Refund, double>('adjustment', _$adjustment);
+  static const ZorphyField<Refund, double> adjustment =
+      ZorphyField<Refund, double>(
+        name: 'adjustment',
+        jsonKey: 'adjustment',
+        pointer: Refund.adjustmentPointer,
+        get: _getAdjustment,
+        set: _setAdjustment,
+      );
 
-  static const createdAt = Field<Refund, DateTime>('createdAt', _$createdAt);
+  static const ZorphyField<Refund, DateTime> createdAt =
+      ZorphyField<Refund, DateTime>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: Refund.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
 
-  static const id = Field<Refund, String>('id', _$id);
-
-  static const items = Field<Refund, double>('items', _$items);
-
-  static const lines = Field<Refund, List<RefundLine>>('lines', _$lines);
-
-  static const metadata = Field<Refund, Map<String, dynamic>?>(
-    'metadata',
-    _$metadata,
+  static const ZorphyField<Refund, String> id = ZorphyField<Refund, String>(
+    name: 'id',
+    jsonKey: 'id',
+    pointer: Refund.idPointer,
+    get: _getId,
+    set: _setId,
   );
 
-  static const method = Field<Refund, String?>('method', _$method);
-
-  static const paymentId = Field<Refund, String>('paymentId', _$paymentId);
-
-  static const reason = Field<Refund, String?>('reason', _$reason);
-
-  static const shipping = Field<Refund, double>('shipping', _$shipping);
-
-  static const state = Field<Refund, String>('state', _$state);
-
-  static const total = Field<Refund, double>('total', _$total);
-
-  static const transactionId = Field<Refund, String?>(
-    'transactionId',
-    _$transactionId,
+  static const ZorphyField<Refund, double> items = ZorphyField<Refund, double>(
+    name: 'items',
+    jsonKey: 'items',
+    pointer: Refund.itemsPointer,
+    get: _getItems,
+    set: _setItems,
   );
 
-  static const updatedAt = Field<Refund, DateTime>('updatedAt', _$updatedAt);
+  static const ZorphyField<Refund, List<RefundLine>> lines =
+      ZorphyField<Refund, List<RefundLine>>(
+        name: 'lines',
+        jsonKey: 'lines',
+        pointer: Refund.linesPointer,
+        get: _getLines,
+        set: _setLines,
+      );
 
-  static double _$adjustment(Refund e) {
-    return e.adjustment;
-  }
+  static const ZorphyField<Refund, Map<String, dynamic>?> metadata =
+      ZorphyField<Refund, Map<String, dynamic>?>(
+        name: 'metadata',
+        jsonKey: 'metadata',
+        pointer: Refund.metadataPointer,
+        get: _getMetadata,
+        set: _setMetadata,
+      );
 
-  static DateTime _$createdAt(Refund e) {
-    return e.createdAt;
-  }
+  static const ZorphyField<Refund, String?> method =
+      ZorphyField<Refund, String?>(
+        name: 'method',
+        jsonKey: 'method',
+        pointer: Refund.methodPointer,
+        get: _getMethod,
+        set: _setMethod,
+      );
 
-  static String _$id(Refund e) {
-    return e.id;
-  }
+  static const ZorphyField<Refund, String> paymentId =
+      ZorphyField<Refund, String>(
+        name: 'paymentId',
+        jsonKey: 'paymentId',
+        pointer: Refund.paymentIdPointer,
+        get: _getPaymentId,
+        set: _setPaymentId,
+      );
 
-  static double _$items(Refund e) {
-    return e.items;
-  }
+  static const ZorphyField<Refund, String?> reason =
+      ZorphyField<Refund, String?>(
+        name: 'reason',
+        jsonKey: 'reason',
+        pointer: Refund.reasonPointer,
+        get: _getReason,
+        set: _setReason,
+      );
 
-  static List<RefundLine> _$lines(Refund e) {
-    return e.lines;
-  }
+  static const ZorphyField<Refund, double> shipping =
+      ZorphyField<Refund, double>(
+        name: 'shipping',
+        jsonKey: 'shipping',
+        pointer: Refund.shippingPointer,
+        get: _getShipping,
+        set: _setShipping,
+      );
 
-  static Map<String, dynamic>? _$metadata(Refund e) {
-    return e.metadata;
-  }
+  static const ZorphyField<Refund, String> state = ZorphyField<Refund, String>(
+    name: 'state',
+    jsonKey: 'state',
+    pointer: Refund.statePointer,
+    get: _getState,
+    set: _setState,
+  );
 
-  static String? _$method(Refund e) {
-    return e.method;
-  }
+  static const ZorphyField<Refund, double> total = ZorphyField<Refund, double>(
+    name: 'total',
+    jsonKey: 'total',
+    pointer: Refund.totalPointer,
+    get: _getTotal,
+    set: _setTotal,
+  );
 
-  static String _$paymentId(Refund e) {
-    return e.paymentId;
-  }
+  static const ZorphyField<Refund, String?> transactionId =
+      ZorphyField<Refund, String?>(
+        name: 'transactionId',
+        jsonKey: 'transactionId',
+        pointer: Refund.transactionIdPointer,
+        get: _getTransactionId,
+        set: _setTransactionId,
+      );
 
-  static String? _$reason(Refund e) {
-    return e.reason;
-  }
+  static const ZorphyField<Refund, DateTime> updatedAt =
+      ZorphyField<Refund, DateTime>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: Refund.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
 
-  static double _$shipping(Refund e) {
-    return e.shipping;
-  }
+  static final List<ZorphyField<Refund, Object?>> all = List.unmodifiable([
+    adjustment.asObject,
+    createdAt.asObject,
+    id.asObject,
+    items.asObject,
+    lines.asObject,
+    metadata.asObject,
+    method.asObject,
+    paymentId.asObject,
+    reason.asObject,
+    shipping.asObject,
+    state.asObject,
+    total.asObject,
+    transactionId.asObject,
+    updatedAt.asObject,
+  ]);
 
-  static String _$state(Refund e) {
-    return e.state;
-  }
+  static double _getAdjustment(Refund root) => root.adjustment;
 
-  static double _$total(Refund e) {
-    return e.total;
-  }
+  static Refund _setAdjustment(Refund root, double value) =>
+      root.copyWith(adjustment: value);
 
-  static String? _$transactionId(Refund e) {
-    return e.transactionId;
-  }
+  static DateTime _getCreatedAt(Refund root) => root.createdAt;
 
-  static DateTime _$updatedAt(Refund e) {
-    return e.updatedAt;
-  }
+  static Refund _setCreatedAt(Refund root, DateTime value) =>
+      root.copyWith(createdAt: value);
+
+  static String _getId(Refund root) => root.id;
+
+  static Refund _setId(Refund root, String value) => root.copyWith(id: value);
+
+  static double _getItems(Refund root) => root.items;
+
+  static Refund _setItems(Refund root, double value) =>
+      root.copyWith(items: value);
+
+  static List<RefundLine> _getLines(Refund root) => root.lines;
+
+  static Refund _setLines(Refund root, List<RefundLine> value) =>
+      root.copyWith(lines: value);
+
+  static Map<String, dynamic>? _getMetadata(Refund root) => root.metadata;
+
+  static Refund _setMetadata(Refund root, Map<String, dynamic>? value) =>
+      root.copyWith(metadata: value);
+
+  static String? _getMethod(Refund root) => root.method;
+
+  static Refund _setMethod(Refund root, String? value) =>
+      root.copyWith(method: value);
+
+  static String _getPaymentId(Refund root) => root.paymentId;
+
+  static Refund _setPaymentId(Refund root, String value) =>
+      root.copyWith(paymentId: value);
+
+  static String? _getReason(Refund root) => root.reason;
+
+  static Refund _setReason(Refund root, String? value) =>
+      root.copyWith(reason: value);
+
+  static double _getShipping(Refund root) => root.shipping;
+
+  static Refund _setShipping(Refund root, double value) =>
+      root.copyWith(shipping: value);
+
+  static String _getState(Refund root) => root.state;
+
+  static Refund _setState(Refund root, String value) =>
+      root.copyWith(state: value);
+
+  static double _getTotal(Refund root) => root.total;
+
+  static Refund _setTotal(Refund root, double value) =>
+      root.copyWith(total: value);
+
+  static String? _getTransactionId(Refund root) => root.transactionId;
+
+  static Refund _setTransactionId(Refund root, String? value) =>
+      root.copyWith(transactionId: value);
+
+  static DateTime _getUpdatedAt(Refund root) => root.updatedAt;
+
+  static Refund _setUpdatedAt(Refund root, DateTime value) =>
+      root.copyWith(updatedAt: value);
 }
 
-extension RefundCompareE on Refund {
-  Map<String, dynamic> compareToRefund(Refund other) {
-    final Map<String, dynamic> diff = {};
+/// The reflection-free descriptor for [Refund] (issue #251).
+final class _RefundDescriptor implements ZorphySingleKeyDescriptor<Refund> {
+  const _RefundDescriptor._();
 
-    if (adjustment != other.adjustment) {
-      diff['adjustment'] = () => other.adjustment;
-    }
+  String get typeName {
+    return 'Refund';
+  }
 
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
+  int get schemaVersion {
+    return 1;
+  }
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  Map<String, Object?> Function(Map<String, Object?> raw, int fromVersion)?
+  get migrateWire {
+    return null;
+  }
 
-    if (items != other.items) {
-      diff['items'] = () => other.items;
-    }
+  List<Field<Refund, Object?>> get principalKeyFields {
+    return [
+      Field<Refund, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+    ];
+  }
 
-    if (lines != other.lines) {
-      diff['lines'] = () => other.lines;
-    }
+  Field<Refund, Object?> get principalKeyField {
+    return principalKeyFields.single;
+  }
 
-    if (metadata != other.metadata) {
-      diff['metadata'] = () => other.metadata;
-    }
+  Map<String, Object?> encodeKey(Refund entity) {
+    return <String, Object?>{'id': entity.id};
+  }
 
-    if (method != other.method) {
-      diff['method'] = () => other.method;
-    }
+  ZorphyBoundaryResult<void> validateKey(Refund entity) {
+    final violations = <FieldViolation>[];
+    if (violations.isEmpty) return const BoundaryOk<void>(null);
+    return BoundaryErr<void>(
+      targetType: 'Refund',
+      violations: List<FieldViolation>.unmodifiable(violations),
+    );
+  }
 
-    if (paymentId != other.paymentId) {
-      diff['paymentId'] = () => other.paymentId;
-    }
+  String keyDigest(Refund entity) {
+    return _keySegment('id', entity.id);
+  }
 
-    if (reason != other.reason) {
-      diff['reason'] = () => other.reason;
-    }
+  static String _keySegment(String field, Object? value) {
+    final text = value == null ? '' : value.toString();
+    final tag = value == null ? '~' : '=';
+    return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
 
-    if (shipping != other.shipping) {
-      diff['shipping'] = () => other.shipping;
+  Object? keyComponent(Refund entity, String field) {
+    switch (field) {
+      case 'id':
+        return entity.id;
     }
+    return null;
+  }
 
-    if (state != other.state) {
-      diff['state'] = () => other.state;
+  ZorphyBoundaryResult<String> decodeKey(Map<String, Object?> key) {
+    final violations = <FieldViolation>[];
+    final c0 = key['id'];
+    if (c0 is! String) {
+      violations.add(
+        FieldViolation(
+          path: Refund.idPointer,
+          expected: 'String',
+          actual: c0 == null ? 'null' : c0.runtimeType.toString(),
+          code: c0 == null ? 'missing_principal_key' : 'invalid_principal_key',
+        ),
+      );
     }
+    if (violations.isNotEmpty) {
+      return BoundaryErr(
+        targetType: 'Refund',
+        violations: List<FieldViolation>.unmodifiable(violations),
+      );
+    }
+    return BoundaryOk(c0 as String);
+  }
 
-    if (total != other.total) {
-      diff['total'] = () => other.total;
-    }
+  List<Field<Refund, Object?>> get fields {
+    return [
+      Field<Refund, Object?>(
+        'adjustment',
+        (entity) => entity.adjustment,
+        (entity, value) => entity.copyWith(adjustment: value as double),
+      ),
+      Field<Refund, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as DateTime),
+      ),
+      Field<Refund, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+      Field<Refund, Object?>(
+        'items',
+        (entity) => entity.items,
+        (entity, value) => entity.copyWith(items: value as double),
+      ),
+      Field<Refund, Object?>(
+        'lines',
+        (entity) => entity.lines,
+        (entity, value) => entity.copyWith(lines: value as List<RefundLine>),
+      ),
+      Field<Refund, Object?>(
+        'metadata',
+        (entity) => entity.metadata,
+        (entity, value) =>
+            entity.copyWith(metadata: value as Map<String, dynamic>?),
+      ),
+      Field<Refund, Object?>(
+        'method',
+        (entity) => entity.method,
+        (entity, value) => entity.copyWith(method: value as String?),
+      ),
+      Field<Refund, Object?>(
+        'paymentId',
+        (entity) => entity.paymentId,
+        (entity, value) => entity.copyWith(paymentId: value as String),
+      ),
+      Field<Refund, Object?>(
+        'reason',
+        (entity) => entity.reason,
+        (entity, value) => entity.copyWith(reason: value as String?),
+      ),
+      Field<Refund, Object?>(
+        'shipping',
+        (entity) => entity.shipping,
+        (entity, value) => entity.copyWith(shipping: value as double),
+      ),
+      Field<Refund, Object?>(
+        'state',
+        (entity) => entity.state,
+        (entity, value) => entity.copyWith(state: value as String),
+      ),
+      Field<Refund, Object?>(
+        'total',
+        (entity) => entity.total,
+        (entity, value) => entity.copyWith(total: value as double),
+      ),
+      Field<Refund, Object?>(
+        'transactionId',
+        (entity) => entity.transactionId,
+        (entity, value) => entity.copyWith(transactionId: value as String?),
+      ),
+      Field<Refund, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as DateTime),
+      ),
+    ];
+  }
 
-    if (transactionId != other.transactionId) {
-      diff['transactionId'] = () => other.transactionId;
-    }
+  List<ZorphyIndex<Refund>> get indexes {
+    return const <ZorphyIndex<Refund>>[];
+  }
 
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
+  ZorphyPatch<Refund> diff(Refund previous, Refund next) {
+    return RefundPatch.diff(previous, next);
+  }
+
+  Refund applyPatch(Refund entity, ZorphyPatch<Refund> patch) {
+    return patch.apply(entity);
+  }
+
+  Map<String, Object?> toWire(Refund entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<Refund> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return Refund.fromWire(raw, mode: mode);
+  }
+
+  Object principalKeyOf(Refund entity) {
+    return entity.id;
+  }
+
+  Field<Refund, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
     }
-    return diff;
+    return null;
+  }
+
+  Set<String> conflictingPaths(ZorphyPatch<Refund> a, ZorphyPatch<Refund> b) {
+    final mine = a.toWire().keys.toSet();
+    final theirs = b.toWire().keys.toSet();
+    return <String>{for (final key in mine.intersection(theirs)) '/$key'};
+  }
+
+  ZorphyPatch<Refund> composePatches(
+    ZorphyPatch<Refund> base,
+    ZorphyPatch<Refund> next,
+  ) {
+    return base.compose(next);
   }
 }

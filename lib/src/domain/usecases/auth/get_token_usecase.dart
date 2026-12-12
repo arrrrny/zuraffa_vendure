@@ -1,7 +1,5 @@
 import '../../../domain/repositories/auth_repository.dart';
 
-import 'package:zuraffa/zuraffa.dart' hide Success, Failure;
-
 /// FLAG: Vendure-specific — extracts token from response header.
 class GetTokenParams {
   final String username;
@@ -15,13 +13,12 @@ class GetTokenParams {
   });
 }
 
-class GetTokenUseCase extends UseCase<String?, GetTokenParams> {
+class GetTokenUseCase {
   final AuthRepository _repository;
 
   GetTokenUseCase(this._repository);
 
-  @override
-  Future<String?> execute(GetTokenParams params, CancelToken? cancelToken) {
+  Future<String?> execute(GetTokenParams params) {
     return _repository.getToken(
       username: params.username,
       password: params.password,

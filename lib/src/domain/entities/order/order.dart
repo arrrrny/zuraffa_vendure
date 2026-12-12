@@ -15,11 +15,10 @@ import '../shipping_line/shipping_line.dart';
 import '../surcharge/surcharge.dart';
 
 part 'order.zorphy.dart';
-part 'order.g.dart';
 
 /// Vendure `Order` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $Order {
   bool get active;
   OrderAddress? get billingAddress;

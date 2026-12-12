@@ -4,11 +4,10 @@ import '../localized_string/localized_string.dart';
 import '../enums/permission.dart';
 
 part 'relation_custom_field_config.zorphy.dart';
-part 'relation_custom_field_config.g.dart';
 
 /// Vendure `RelationCustomFieldConfig` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyValue()
 abstract class $RelationCustomFieldConfig {
   List<LocalizedString>? get description;
   String get entity;

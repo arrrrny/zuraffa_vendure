@@ -6,11 +6,10 @@ import '../seller/seller.dart';
 import '../zone/zone.dart';
 
 part 'channel.zorphy.dart';
-part 'channel.g.dart';
 
 /// Vendure `Channel` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $Channel {
   List<CurrencyCode> get availableCurrencyCodes;
   List<LanguageCode>? get availableLanguageCodes;

@@ -1,49 +1,63 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'order.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class Order {
-  Order({
-    required bool this.active,
-    OrderAddress? this.billingAddress,
-    required String this.code,
-    required List<String> this.couponCodes,
-    required DateTime this.createdAt,
-    required CurrencyCode this.currencyCode,
-    Map<String, dynamic>? this.customFields,
-    Customer? this.customer,
-    required List<Discount> this.discounts,
-    List<Fulfillment>? this.fulfillments,
-    required HistoryEntryList this.history,
-    required String this.id,
-    required List<OrderLine> this.lines,
-    DateTime? this.orderPlacedAt,
-    List<Payment>? this.payments,
-    required List<Promotion> this.promotions,
-    required double this.shipping,
-    OrderAddress? this.shippingAddress,
-    required List<ShippingLine> this.shippingLines,
-    required double this.shippingWithTax,
-    required String this.state,
-    required double this.subTotal,
-    required double this.subTotalWithTax,
-    required List<Surcharge> this.surcharges,
-    required List<OrderTaxSummary> this.taxSummary,
-    required double this.total,
-    required int this.totalQuantity,
-    required double this.totalWithTax,
-    required OrderType this.type,
-    required DateTime this.updatedAt,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory Order.fromJson(Map<String, dynamic> json) => _$OrderFromJson(json);
+final class Order implements ZorphyEntityBase<String> {
+  Order.fromTrusted({
+    required this.active,
+    this.billingAddress,
+    required this.code,
+    required List<String> couponCodes,
+    required this.createdAt,
+    required this.currencyCode,
+    Map<String, dynamic>? customFields,
+    this.customer,
+    required List<Discount> discounts,
+    List<Fulfillment>? fulfillments,
+    required this.history,
+    required this.id,
+    required List<OrderLine> lines,
+    this.orderPlacedAt,
+    List<Payment>? payments,
+    required List<Promotion> promotions,
+    required this.shipping,
+    this.shippingAddress,
+    required List<ShippingLine> shippingLines,
+    required this.shippingWithTax,
+    required this.state,
+    required this.subTotal,
+    required this.subTotalWithTax,
+    required List<Surcharge> surcharges,
+    required List<OrderTaxSummary> taxSummary,
+    required this.total,
+    required this.totalQuantity,
+    required this.totalWithTax,
+    required this.type,
+    required this.updatedAt,
+  }) : couponCodes = List<String>.of(couponCodes),
+       customFields = customFields == null
+           ? null
+           : Map<String, dynamic>.of(customFields),
+       discounts = List<Discount>.of(discounts),
+       fulfillments = fulfillments == null
+           ? null
+           : List<Fulfillment>.of(fulfillments),
+       lines = List<OrderLine>.of(lines),
+       payments = payments == null ? null : List<Payment>.of(payments),
+       promotions = List<Promotion>.of(promotions),
+       shippingLines = List<ShippingLine>.of(shippingLines),
+       surcharges = List<Surcharge>.of(surcharges),
+       taxSummary = List<OrderTaxSummary>.of(taxSummary);
 
   final bool active;
 
@@ -105,2173 +119,5078 @@ class Order {
 
   final DateTime updatedAt;
 
-  Order copyWith({
-    bool? active,
-    OrderAddress? billingAddress,
-    String? code,
-    List<String>? couponCodes,
-    DateTime? createdAt,
-    CurrencyCode? currencyCode,
-    Map<String, dynamic>? customFields,
-    Customer? customer,
-    List<Discount>? discounts,
-    List<Fulfillment>? fulfillments,
-    HistoryEntryList? history,
-    String? id,
-    List<OrderLine>? lines,
-    DateTime? orderPlacedAt,
-    List<Payment>? payments,
-    List<Promotion>? promotions,
-    double? shipping,
-    OrderAddress? shippingAddress,
-    List<ShippingLine>? shippingLines,
-    double? shippingWithTax,
-    String? state,
-    double? subTotal,
-    double? subTotalWithTax,
-    List<Surcharge>? surcharges,
-    List<OrderTaxSummary>? taxSummary,
-    double? total,
-    int? totalQuantity,
-    double? totalWithTax,
-    OrderType? type,
-    DateTime? updatedAt,
-  }) {
-    return Order(
-      active: active ?? this.active,
-      billingAddress: billingAddress ?? this.billingAddress,
-      code: code ?? this.code,
-      couponCodes: couponCodes ?? this.couponCodes,
-      createdAt: createdAt ?? this.createdAt,
-      currencyCode: currencyCode ?? this.currencyCode,
-      customFields: customFields ?? this.customFields,
-      customer: customer ?? this.customer,
-      discounts: discounts ?? this.discounts,
-      fulfillments: fulfillments ?? this.fulfillments,
-      history: history ?? this.history,
-      id: id ?? this.id,
-      lines: lines ?? this.lines,
-      orderPlacedAt: orderPlacedAt ?? this.orderPlacedAt,
-      payments: payments ?? this.payments,
-      promotions: promotions ?? this.promotions,
-      shipping: shipping ?? this.shipping,
-      shippingAddress: shippingAddress ?? this.shippingAddress,
-      shippingLines: shippingLines ?? this.shippingLines,
-      shippingWithTax: shippingWithTax ?? this.shippingWithTax,
-      state: state ?? this.state,
-      subTotal: subTotal ?? this.subTotal,
-      subTotalWithTax: subTotalWithTax ?? this.subTotalWithTax,
-      surcharges: surcharges ?? this.surcharges,
-      taxSummary: taxSummary ?? this.taxSummary,
-      total: total ?? this.total,
-      totalQuantity: totalQuantity ?? this.totalQuantity,
-      totalWithTax: totalWithTax ?? this.totalWithTax,
-      type: type ?? this.type,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
+  static const OrderLenses lenses = OrderLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  Order copyWithField<T>(Field<Order, T> field, T value) {
-    switch (field.name) {
-      case 'active':
-        return copyWith(active: value as bool);
-      case 'billingAddress':
-        return copyWith(billingAddress: value as OrderAddress?);
-      case 'code':
-        return copyWith(code: value as String);
-      case 'couponCodes':
-        return copyWith(couponCodes: value as List<String>);
-      case 'createdAt':
-        return copyWith(createdAt: value as DateTime);
-      case 'currencyCode':
-        return copyWith(currencyCode: value as CurrencyCode);
-      case 'customFields':
-        return copyWith(customFields: value as Map<String, dynamic>?);
-      case 'customer':
-        return copyWith(customer: value as Customer?);
-      case 'discounts':
-        return copyWith(discounts: value as List<Discount>);
-      case 'fulfillments':
-        return copyWith(fulfillments: value as List<Fulfillment>?);
-      case 'history':
-        return copyWith(history: value as HistoryEntryList);
-      case 'id':
-        return copyWith(id: value as String);
-      case 'lines':
-        return copyWith(lines: value as List<OrderLine>);
-      case 'orderPlacedAt':
-        return copyWith(orderPlacedAt: value as DateTime?);
-      case 'payments':
-        return copyWith(payments: value as List<Payment>?);
-      case 'promotions':
-        return copyWith(promotions: value as List<Promotion>);
-      case 'shipping':
-        return copyWith(shipping: value as double);
-      case 'shippingAddress':
-        return copyWith(shippingAddress: value as OrderAddress?);
-      case 'shippingLines':
-        return copyWith(shippingLines: value as List<ShippingLine>);
-      case 'shippingWithTax':
-        return copyWith(shippingWithTax: value as double);
-      case 'state':
-        return copyWith(state: value as String);
-      case 'subTotal':
-        return copyWith(subTotal: value as double);
-      case 'subTotalWithTax':
-        return copyWith(subTotalWithTax: value as double);
-      case 'surcharges':
-        return copyWith(surcharges: value as List<Surcharge>);
-      case 'taxSummary':
-        return copyWith(taxSummary: value as List<OrderTaxSummary>);
-      case 'total':
-        return copyWith(total: value as double);
-      case 'totalQuantity':
-        return copyWith(totalQuantity: value as int);
-      case 'totalWithTax':
-        return copyWith(totalWithTax: value as double);
-      case 'type':
-        return copyWith(type: value as OrderType);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as DateTime);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'Order has no settable field with this name',
-        );
-    }
-  }
+  static const ZorphySingleKeyDescriptor<Order> descriptor =
+      _OrderDescriptor._();
 
-  Order copyWithOrder({
-    bool? active,
-    OrderAddress? billingAddress,
-    String? code,
-    List<String>? couponCodes,
-    DateTime? createdAt,
-    CurrencyCode? currencyCode,
-    Map<String, dynamic>? customFields,
-    Customer? customer,
-    List<Discount>? discounts,
-    List<Fulfillment>? fulfillments,
-    HistoryEntryList? history,
-    String? id,
-    List<OrderLine>? lines,
-    DateTime? orderPlacedAt,
-    List<Payment>? payments,
-    List<Promotion>? promotions,
-    double? shipping,
-    OrderAddress? shippingAddress,
-    List<ShippingLine>? shippingLines,
-    double? shippingWithTax,
-    String? state,
-    double? subTotal,
-    double? subTotalWithTax,
-    List<Surcharge>? surcharges,
-    List<OrderTaxSummary>? taxSummary,
-    double? total,
-    int? totalQuantity,
-    double? totalWithTax,
-    OrderType? type,
-    DateTime? updatedAt,
-  }) {
-    return copyWith(
-      active: active,
-      billingAddress: billingAddress,
-      code: code,
-      couponCodes: couponCodes,
-      createdAt: createdAt,
-      currencyCode: currencyCode,
-      customFields: customFields,
-      customer: customer,
-      discounts: discounts,
-      fulfillments: fulfillments,
-      history: history,
-      id: id,
-      lines: lines,
-      orderPlacedAt: orderPlacedAt,
-      payments: payments,
-      promotions: promotions,
-      shipping: shipping,
-      shippingAddress: shippingAddress,
-      shippingLines: shippingLines,
-      shippingWithTax: shippingWithTax,
-      state: state,
-      subTotal: subTotal,
-      subTotalWithTax: subTotalWithTax,
-      surcharges: surcharges,
-      taxSummary: taxSummary,
-      total: total,
-      totalQuantity: totalQuantity,
-      totalWithTax: totalWithTax,
-      type: type,
-      updatedAt: updatedAt,
-    );
-  }
+  static const String activePointer = '/active';
 
-  Order patchWithOrder([OrderPatch? patchInput]) {
-    final _patcher = patchInput ?? OrderPatch();
-    final _patchMap = _patcher.patchMap;
-    return Order(
-      active: _patchMap.containsKey(Order$.active)
-          ? ((_patchMap[Order$.active] is Function)
-                    ? _patchMap[Order$.active](this.active)
-                    : (_patchMap[Order$.active] is Patch)
-                    ? _patchMap[Order$.active].applyTo(this.active)
-                    : _patchMap[Order$.active])
-                as bool
-          : this.active,
-      billingAddress: _patchMap.containsKey(Order$.billingAddress)
-          ? ((_patchMap[Order$.billingAddress] is Function)
-                    ? _patchMap[Order$.billingAddress](this.billingAddress)
-                    : (_patchMap[Order$.billingAddress] is Patch)
-                    ? _patchMap[Order$.billingAddress].applyTo(
-                        this.billingAddress,
-                      )
-                    : _patchMap[Order$.billingAddress])
-                as OrderAddress?
-          : this.billingAddress,
-      code: _patchMap.containsKey(Order$.code)
-          ? ((_patchMap[Order$.code] is Function)
-                    ? _patchMap[Order$.code](this.code)
-                    : (_patchMap[Order$.code] is Patch)
-                    ? _patchMap[Order$.code].applyTo(this.code)
-                    : _patchMap[Order$.code])
-                as String
-          : this.code,
-      couponCodes: _patchMap.containsKey(Order$.couponCodes)
-          ? ((_patchMap[Order$.couponCodes] is Function)
-                    ? _patchMap[Order$.couponCodes](this.couponCodes)
-                    : (_patchMap[Order$.couponCodes] is Patch)
-                    ? _patchMap[Order$.couponCodes].applyTo(this.couponCodes)
-                    : _patchMap[Order$.couponCodes])
-                as List<String>
-          : this.couponCodes,
-      createdAt: _patchMap.containsKey(Order$.createdAt)
-          ? ((_patchMap[Order$.createdAt] is Function)
-                    ? _patchMap[Order$.createdAt](this.createdAt)
-                    : (_patchMap[Order$.createdAt] is Patch)
-                    ? _patchMap[Order$.createdAt].applyTo(this.createdAt)
-                    : _patchMap[Order$.createdAt])
-                as DateTime
-          : this.createdAt,
-      currencyCode: _patchMap.containsKey(Order$.currencyCode)
-          ? ((_patchMap[Order$.currencyCode] is Function)
-                    ? _patchMap[Order$.currencyCode](this.currencyCode)
-                    : (_patchMap[Order$.currencyCode] is Patch)
-                    ? _patchMap[Order$.currencyCode].applyTo(this.currencyCode)
-                    : _patchMap[Order$.currencyCode])
-                as CurrencyCode
-          : this.currencyCode,
-      customFields: _patchMap.containsKey(Order$.customFields)
-          ? ((_patchMap[Order$.customFields] is Function)
-                    ? _patchMap[Order$.customFields](this.customFields)
-                    : (_patchMap[Order$.customFields] is Patch)
-                    ? _patchMap[Order$.customFields].applyTo(this.customFields)
-                    : _patchMap[Order$.customFields])
-                as Map<String, dynamic>?
-          : this.customFields,
-      customer: _patchMap.containsKey(Order$.customer)
-          ? ((_patchMap[Order$.customer] is Function)
-                    ? _patchMap[Order$.customer](this.customer)
-                    : (_patchMap[Order$.customer] is Patch)
-                    ? _patchMap[Order$.customer].applyTo(this.customer)
-                    : _patchMap[Order$.customer])
-                as Customer?
-          : this.customer,
-      discounts: _patchMap.containsKey(Order$.discounts)
-          ? ((_patchMap[Order$.discounts] is Function)
-                    ? _patchMap[Order$.discounts](this.discounts)
-                    : (_patchMap[Order$.discounts] is Patch)
-                    ? _patchMap[Order$.discounts].applyTo(this.discounts)
-                    : _patchMap[Order$.discounts])
-                as List<Discount>
-          : this.discounts,
-      fulfillments: _patchMap.containsKey(Order$.fulfillments)
-          ? ((_patchMap[Order$.fulfillments] is Function)
-                    ? _patchMap[Order$.fulfillments](this.fulfillments)
-                    : (_patchMap[Order$.fulfillments] is Patch)
-                    ? _patchMap[Order$.fulfillments].applyTo(this.fulfillments)
-                    : _patchMap[Order$.fulfillments])
-                as List<Fulfillment>?
-          : this.fulfillments,
-      history: _patchMap.containsKey(Order$.history)
-          ? ((_patchMap[Order$.history] is Function)
-                    ? _patchMap[Order$.history](this.history)
-                    : (_patchMap[Order$.history] is Patch)
-                    ? _patchMap[Order$.history].applyTo(this.history)
-                    : _patchMap[Order$.history])
-                as HistoryEntryList
-          : this.history,
-      id: _patchMap.containsKey(Order$.id)
-          ? ((_patchMap[Order$.id] is Function)
-                    ? _patchMap[Order$.id](this.id)
-                    : (_patchMap[Order$.id] is Patch)
-                    ? _patchMap[Order$.id].applyTo(this.id)
-                    : _patchMap[Order$.id])
-                as String
-          : this.id,
-      lines: _patchMap.containsKey(Order$.lines)
-          ? ((_patchMap[Order$.lines] is Function)
-                    ? _patchMap[Order$.lines](this.lines)
-                    : (_patchMap[Order$.lines] is Patch)
-                    ? _patchMap[Order$.lines].applyTo(this.lines)
-                    : _patchMap[Order$.lines])
-                as List<OrderLine>
-          : this.lines,
-      orderPlacedAt: _patchMap.containsKey(Order$.orderPlacedAt)
-          ? ((_patchMap[Order$.orderPlacedAt] is Function)
-                    ? _patchMap[Order$.orderPlacedAt](this.orderPlacedAt)
-                    : (_patchMap[Order$.orderPlacedAt] is Patch)
-                    ? _patchMap[Order$.orderPlacedAt].applyTo(
-                        this.orderPlacedAt,
-                      )
-                    : _patchMap[Order$.orderPlacedAt])
-                as DateTime?
-          : this.orderPlacedAt,
-      payments: _patchMap.containsKey(Order$.payments)
-          ? ((_patchMap[Order$.payments] is Function)
-                    ? _patchMap[Order$.payments](this.payments)
-                    : (_patchMap[Order$.payments] is Patch)
-                    ? _patchMap[Order$.payments].applyTo(this.payments)
-                    : _patchMap[Order$.payments])
-                as List<Payment>?
-          : this.payments,
-      promotions: _patchMap.containsKey(Order$.promotions)
-          ? ((_patchMap[Order$.promotions] is Function)
-                    ? _patchMap[Order$.promotions](this.promotions)
-                    : (_patchMap[Order$.promotions] is Patch)
-                    ? _patchMap[Order$.promotions].applyTo(this.promotions)
-                    : _patchMap[Order$.promotions])
-                as List<Promotion>
-          : this.promotions,
-      shipping: _patchMap.containsKey(Order$.shipping)
-          ? ((_patchMap[Order$.shipping] is Function)
-                    ? _patchMap[Order$.shipping](this.shipping)
-                    : (_patchMap[Order$.shipping] is Patch)
-                    ? _patchMap[Order$.shipping].applyTo(this.shipping)
-                    : _patchMap[Order$.shipping])
-                as double
-          : this.shipping,
-      shippingAddress: _patchMap.containsKey(Order$.shippingAddress)
-          ? ((_patchMap[Order$.shippingAddress] is Function)
-                    ? _patchMap[Order$.shippingAddress](this.shippingAddress)
-                    : (_patchMap[Order$.shippingAddress] is Patch)
-                    ? _patchMap[Order$.shippingAddress].applyTo(
-                        this.shippingAddress,
-                      )
-                    : _patchMap[Order$.shippingAddress])
-                as OrderAddress?
-          : this.shippingAddress,
-      shippingLines: _patchMap.containsKey(Order$.shippingLines)
-          ? ((_patchMap[Order$.shippingLines] is Function)
-                    ? _patchMap[Order$.shippingLines](this.shippingLines)
-                    : (_patchMap[Order$.shippingLines] is Patch)
-                    ? _patchMap[Order$.shippingLines].applyTo(
-                        this.shippingLines,
-                      )
-                    : _patchMap[Order$.shippingLines])
-                as List<ShippingLine>
-          : this.shippingLines,
-      shippingWithTax: _patchMap.containsKey(Order$.shippingWithTax)
-          ? ((_patchMap[Order$.shippingWithTax] is Function)
-                    ? _patchMap[Order$.shippingWithTax](this.shippingWithTax)
-                    : (_patchMap[Order$.shippingWithTax] is Patch)
-                    ? _patchMap[Order$.shippingWithTax].applyTo(
-                        this.shippingWithTax,
-                      )
-                    : _patchMap[Order$.shippingWithTax])
-                as double
-          : this.shippingWithTax,
-      state: _patchMap.containsKey(Order$.state)
-          ? ((_patchMap[Order$.state] is Function)
-                    ? _patchMap[Order$.state](this.state)
-                    : (_patchMap[Order$.state] is Patch)
-                    ? _patchMap[Order$.state].applyTo(this.state)
-                    : _patchMap[Order$.state])
-                as String
-          : this.state,
-      subTotal: _patchMap.containsKey(Order$.subTotal)
-          ? ((_patchMap[Order$.subTotal] is Function)
-                    ? _patchMap[Order$.subTotal](this.subTotal)
-                    : (_patchMap[Order$.subTotal] is Patch)
-                    ? _patchMap[Order$.subTotal].applyTo(this.subTotal)
-                    : _patchMap[Order$.subTotal])
-                as double
-          : this.subTotal,
-      subTotalWithTax: _patchMap.containsKey(Order$.subTotalWithTax)
-          ? ((_patchMap[Order$.subTotalWithTax] is Function)
-                    ? _patchMap[Order$.subTotalWithTax](this.subTotalWithTax)
-                    : (_patchMap[Order$.subTotalWithTax] is Patch)
-                    ? _patchMap[Order$.subTotalWithTax].applyTo(
-                        this.subTotalWithTax,
-                      )
-                    : _patchMap[Order$.subTotalWithTax])
-                as double
-          : this.subTotalWithTax,
-      surcharges: _patchMap.containsKey(Order$.surcharges)
-          ? ((_patchMap[Order$.surcharges] is Function)
-                    ? _patchMap[Order$.surcharges](this.surcharges)
-                    : (_patchMap[Order$.surcharges] is Patch)
-                    ? _patchMap[Order$.surcharges].applyTo(this.surcharges)
-                    : _patchMap[Order$.surcharges])
-                as List<Surcharge>
-          : this.surcharges,
-      taxSummary: _patchMap.containsKey(Order$.taxSummary)
-          ? ((_patchMap[Order$.taxSummary] is Function)
-                    ? _patchMap[Order$.taxSummary](this.taxSummary)
-                    : (_patchMap[Order$.taxSummary] is Patch)
-                    ? _patchMap[Order$.taxSummary].applyTo(this.taxSummary)
-                    : _patchMap[Order$.taxSummary])
-                as List<OrderTaxSummary>
-          : this.taxSummary,
-      total: _patchMap.containsKey(Order$.total)
-          ? ((_patchMap[Order$.total] is Function)
-                    ? _patchMap[Order$.total](this.total)
-                    : (_patchMap[Order$.total] is Patch)
-                    ? _patchMap[Order$.total].applyTo(this.total)
-                    : _patchMap[Order$.total])
-                as double
-          : this.total,
-      totalQuantity: _patchMap.containsKey(Order$.totalQuantity)
-          ? ((_patchMap[Order$.totalQuantity] is Function)
-                    ? _patchMap[Order$.totalQuantity](this.totalQuantity)
-                    : (_patchMap[Order$.totalQuantity] is Patch)
-                    ? _patchMap[Order$.totalQuantity].applyTo(
-                        this.totalQuantity,
-                      )
-                    : _patchMap[Order$.totalQuantity])
-                as int
-          : this.totalQuantity,
-      totalWithTax: _patchMap.containsKey(Order$.totalWithTax)
-          ? ((_patchMap[Order$.totalWithTax] is Function)
-                    ? _patchMap[Order$.totalWithTax](this.totalWithTax)
-                    : (_patchMap[Order$.totalWithTax] is Patch)
-                    ? _patchMap[Order$.totalWithTax].applyTo(this.totalWithTax)
-                    : _patchMap[Order$.totalWithTax])
-                as double
-          : this.totalWithTax,
-      type: _patchMap.containsKey(Order$.type)
-          ? ((_patchMap[Order$.type] is Function)
-                    ? _patchMap[Order$.type](this.type)
-                    : (_patchMap[Order$.type] is Patch)
-                    ? _patchMap[Order$.type].applyTo(this.type)
-                    : _patchMap[Order$.type])
-                as OrderType
-          : this.type,
-      updatedAt: _patchMap.containsKey(Order$.updatedAt)
-          ? ((_patchMap[Order$.updatedAt] is Function)
-                    ? _patchMap[Order$.updatedAt](this.updatedAt)
-                    : (_patchMap[Order$.updatedAt] is Patch)
-                    ? _patchMap[Order$.updatedAt].applyTo(this.updatedAt)
-                    : _patchMap[Order$.updatedAt])
-                as DateTime
-          : this.updatedAt,
-    );
-  }
+  static const String billingAddressPointer = '/billingAddress';
+
+  static const String codePointer = '/code';
+
+  static const String couponCodesPointer = '/couponCodes';
+
+  static const String createdAtPointer = '/createdAt';
+
+  static const String currencyCodePointer = '/currencyCode';
+
+  static const String customFieldsPointer = '/customFields';
+
+  static const String customerPointer = '/customer';
+
+  static const String discountsPointer = '/discounts';
+
+  static const String fulfillmentsPointer = '/fulfillments';
+
+  static const String historyPointer = '/history';
+
+  static const String idPointer = '/id';
+
+  static const String linesPointer = '/lines';
+
+  static const String orderPlacedAtPointer = '/orderPlacedAt';
+
+  static const String paymentsPointer = '/payments';
+
+  static const String promotionsPointer = '/promotions';
+
+  static const String shippingPointer = '/shipping';
+
+  static const String shippingAddressPointer = '/shippingAddress';
+
+  static const String shippingLinesPointer = '/shippingLines';
+
+  static const String shippingWithTaxPointer = '/shippingWithTax';
+
+  static const String statePointer = '/state';
+
+  static const String subTotalPointer = '/subTotal';
+
+  static const String subTotalWithTaxPointer = '/subTotalWithTax';
+
+  static const String surchargesPointer = '/surcharges';
+
+  static const String taxSummaryPointer = '/taxSummary';
+
+  static const String totalPointer = '/total';
+
+  static const String totalQuantityPointer = '/totalQuantity';
+
+  static const String totalWithTaxPointer = '/totalWithTax';
+
+  static const String typePointer = '/type';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  OrderCopyWith get copyWith => _OrderCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is Order &&
-        active == other.active &&
-        billingAddress == other.billingAddress &&
-        code == other.code &&
-        couponCodes == other.couponCodes &&
-        createdAt == other.createdAt &&
-        currencyCode == other.currencyCode &&
-        customFields == other.customFields &&
-        customer == other.customer &&
-        discounts == other.discounts &&
-        fulfillments == other.fulfillments &&
-        history == other.history &&
-        id == other.id &&
-        lines == other.lines &&
-        orderPlacedAt == other.orderPlacedAt &&
-        payments == other.payments &&
-        promotions == other.promotions &&
-        shipping == other.shipping &&
-        shippingAddress == other.shippingAddress &&
-        shippingLines == other.shippingLines &&
-        shippingWithTax == other.shippingWithTax &&
-        state == other.state &&
-        subTotal == other.subTotal &&
-        subTotalWithTax == other.subTotalWithTax &&
-        surcharges == other.surcharges &&
-        taxSummary == other.taxSummary &&
-        total == other.total &&
-        totalQuantity == other.totalQuantity &&
-        totalWithTax == other.totalWithTax &&
-        type == other.type &&
-        updatedAt == other.updatedAt;
+        this.active == other.active &&
+        this.billingAddress == other.billingAddress &&
+        this.code == other.code &&
+        ZorphyCollections.equals(this.couponCodes, other.couponCodes) &&
+        this.createdAt == other.createdAt &&
+        this.currencyCode == other.currencyCode &&
+        ZorphyCollections.equals(this.customFields, other.customFields) &&
+        this.customer == other.customer &&
+        ZorphyCollections.equals(this.discounts, other.discounts) &&
+        ZorphyCollections.equals(this.fulfillments, other.fulfillments) &&
+        this.history == other.history &&
+        this.id == other.id &&
+        ZorphyCollections.equals(this.lines, other.lines) &&
+        this.orderPlacedAt == other.orderPlacedAt &&
+        ZorphyCollections.equals(this.payments, other.payments) &&
+        ZorphyCollections.equals(this.promotions, other.promotions) &&
+        this.shipping == other.shipping &&
+        this.shippingAddress == other.shippingAddress &&
+        ZorphyCollections.equals(this.shippingLines, other.shippingLines) &&
+        this.shippingWithTax == other.shippingWithTax &&
+        this.state == other.state &&
+        this.subTotal == other.subTotal &&
+        this.subTotalWithTax == other.subTotalWithTax &&
+        ZorphyCollections.equals(this.surcharges, other.surcharges) &&
+        ZorphyCollections.equals(this.taxSummary, other.taxSummary) &&
+        this.total == other.total &&
+        this.totalQuantity == other.totalQuantity &&
+        this.totalWithTax == other.totalWithTax &&
+        this.type == other.type &&
+        this.updatedAt == other.updatedAt;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-          this.active,
-          this.billingAddress,
-          this.code,
-          this.couponCodes,
-          this.createdAt,
-          this.currencyCode,
-          this.customFields,
-          this.customer,
-          this.discounts,
-          this.fulfillments,
-          this.history,
-          this.id,
-          this.lines,
-          this.orderPlacedAt,
-          this.payments,
-          this.promotions,
-          this.shipping,
-          this.shippingAddress,
-          this.shippingLines,
-          this.shippingWithTax,
-        ) ^
-        Object.hash(
-          this.state,
-          this.subTotal,
-          this.subTotalWithTax,
-          this.surcharges,
-          this.taxSummary,
-          this.total,
-          this.totalQuantity,
-          this.totalWithTax,
-          this.type,
-          this.updatedAt,
-        );
-  }
+  int get hashCode => Object.hashAll([
+    active,
+    billingAddress,
+    code,
+    ZorphyCollections.hash(couponCodes),
+    createdAt,
+    currencyCode,
+    ZorphyCollections.hash(customFields),
+    customer,
+    ZorphyCollections.hash(discounts),
+    ZorphyCollections.hash(fulfillments),
+    history,
+    id,
+    ZorphyCollections.hash(lines),
+    orderPlacedAt,
+    ZorphyCollections.hash(payments),
+    ZorphyCollections.hash(promotions),
+    shipping,
+    shippingAddress,
+    ZorphyCollections.hash(shippingLines),
+    shippingWithTax,
+    state,
+    subTotal,
+    subTotalWithTax,
+    ZorphyCollections.hash(surcharges),
+    ZorphyCollections.hash(taxSummary),
+    total,
+    totalQuantity,
+    totalWithTax,
+    type,
+    updatedAt,
+  ]);
 
   @override
-  String toString() {
-    return 'Order(' +
-        'active: ${active}' +
-        ', ' +
-        'billingAddress: ${billingAddress}' +
-        ', ' +
-        'code: ${code}' +
-        ', ' +
-        'couponCodes: ${couponCodes}' +
-        ', ' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'currencyCode: ${currencyCode}' +
-        ', ' +
-        'customFields: ${customFields}' +
-        ', ' +
-        'customer: ${customer}' +
-        ', ' +
-        'discounts: ${discounts}' +
-        ', ' +
-        'fulfillments: ${fulfillments}' +
-        ', ' +
-        'history: ${history}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'lines: ${lines}' +
-        ', ' +
-        'orderPlacedAt: ${orderPlacedAt}' +
-        ', ' +
-        'payments: ${payments}' +
-        ', ' +
-        'promotions: ${promotions}' +
-        ', ' +
-        'shipping: ${shipping}' +
-        ', ' +
-        'shippingAddress: ${shippingAddress}' +
-        ', ' +
-        'shippingLines: ${shippingLines}' +
-        ', ' +
-        'shippingWithTax: ${shippingWithTax}' +
-        ', ' +
-        'state: ${state}' +
-        ', ' +
-        'subTotal: ${subTotal}' +
-        ', ' +
-        'subTotalWithTax: ${subTotalWithTax}' +
-        ', ' +
-        'surcharges: ${surcharges}' +
-        ', ' +
-        'taxSummary: ${taxSummary}' +
-        ', ' +
-        'total: ${total}' +
-        ', ' +
-        'totalQuantity: ${totalQuantity}' +
-        ', ' +
-        'totalWithTax: ${totalWithTax}' +
-        ', ' +
-        'type: ${type}' +
-        ', ' +
-        'updatedAt: ${updatedAt})';
-  }
+  String toString() =>
+      'Order(active: ${active}, billingAddress: ${billingAddress}, code: ${code}, couponCodes: ${couponCodes}, createdAt: ${createdAt}, currencyCode: ${currencyCode}, customFields: ${customFields}, customer: ${customer}, discounts: ${discounts}, fulfillments: ${fulfillments}, history: ${history}, id: ${id}, lines: ${lines}, orderPlacedAt: ${orderPlacedAt}, payments: ${payments}, promotions: ${promotions}, shipping: ${shipping}, shippingAddress: ${shippingAddress}, shippingLines: ${shippingLines}, shippingWithTax: ${shippingWithTax}, state: ${state}, subTotal: ${subTotal}, subTotalWithTax: ${subTotalWithTax}, surcharges: ${surcharges}, taxSummary: ${taxSummary}, total: ${total}, totalQuantity: ${totalQuantity}, totalWithTax: ${totalWithTax}, type: ${type}, updatedAt: ${updatedAt})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$OrderToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  String get principalKey => id;
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<Order> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<Order>(
+        targetType: 'Order',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'active',
+          'billingAddress',
+          'code',
+          'couponCodes',
+          'createdAt',
+          'currencyCode',
+          'customFields',
+          'customer',
+          'discounts',
+          'fulfillments',
+          'history',
+          'id',
+          'lines',
+          'orderPlacedAt',
+          'payments',
+          'promotions',
+          'shipping',
+          'shippingAddress',
+          'shippingLines',
+          'shippingWithTax',
+          'state',
+          'subTotal',
+          'subTotalWithTax',
+          'surcharges',
+          'taxSummary',
+          'total',
+          'totalQuantity',
+          'totalWithTax',
+          'type',
+          'updatedAt',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_active = rawMap['active'];
+    final bool? _active = _boundaryAs<bool>(
+      raw_active,
+      activePointer,
+      violations,
+    );
+    final Object? raw_billingAddress = rawMap['billingAddress'];
+    OrderAddress? _billingAddress;
+    if (raw_billingAddress != null) {
+      final map_billingAddress = _boundaryObject(
+        raw_billingAddress,
+        billingAddressPointer,
+        violations,
+      );
+      if (map_billingAddress != null) {
+        OrderAddress.fromWire(
+          map_billingAddress,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _billingAddress = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, billingAddressPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_code = rawMap['code'];
+    final String? _code = _boundaryAs<String>(
+      raw_code,
+      codePointer,
+      violations,
+    );
+    final Object? raw_couponCodes = rawMap['couponCodes'];
+    List<String>? _couponCodes;
+    final list_couponCodes = _boundaryList(
+      raw_couponCodes,
+      couponCodesPointer,
+      violations,
+    );
+    if (list_couponCodes != null) {
+      final decoded_couponCodes = <String>[];
+      for (var i = 0; i < list_couponCodes.length; i++) {
+        final path_couponCodes = couponCodesPointer + '[$i]';
+        final element_couponCodes = _boundaryAs<String>(
+          list_couponCodes[i],
+          path_couponCodes,
+          violations,
+        );
+        if (element_couponCodes != null) {
+          decoded_couponCodes.add(element_couponCodes);
+        }
+      }
+      _couponCodes = decoded_couponCodes;
+    }
+    final Object? raw_createdAt = rawMap['createdAt'];
+    final DateTime? _createdAt = _boundaryDateTime(
+      raw_createdAt,
+      createdAtPointer,
+      violations,
+    );
+    final Object? raw_currencyCode = rawMap['currencyCode'];
+    final CurrencyCode? _currencyCode =
+        ZorphyPatchWire.enumByName<CurrencyCode>(
+          CurrencyCode.values,
+          raw_currencyCode,
+          currencyCodePointer,
+          violations,
+        );
+    final Object? raw_customFields = rawMap['customFields'];
+    Map<String, dynamic>? _customFields;
+    if (raw_customFields != null) {
+      final map_customFields = _boundaryObject(
+        raw_customFields,
+        customFieldsPointer,
+        violations,
+      );
+      if (map_customFields != null) {
+        final decoded_customFields = <String, dynamic>{};
+        for (final entry in map_customFields.entries) {
+          final path_customFields =
+              customFieldsPointer +
+              '/' +
+              ZorphyPatchWire.pointerToken(entry.key);
+          if (map_customFields[entry.key] == null) {
+            decoded_customFields[entry.key] = null;
+          } else {
+            final element_customFields = _boundaryAs<dynamic>(
+              map_customFields[entry.key],
+              path_customFields,
+              violations,
+            );
+            if (element_customFields != null) {
+              decoded_customFields[entry.key] = element_customFields;
+            }
+          }
+        }
+        _customFields = decoded_customFields;
+      }
+    }
+    final Object? raw_customer = rawMap['customer'];
+    Customer? _customer;
+    if (raw_customer != null) {
+      final map_customer = _boundaryObject(
+        raw_customer,
+        customerPointer,
+        violations,
+      );
+      if (map_customer != null) {
+        Customer.fromWire(
+          map_customer,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _customer = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, customerPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_discounts = rawMap['discounts'];
+    List<Discount>? _discounts;
+    final list_discounts = _boundaryList(
+      raw_discounts,
+      discountsPointer,
+      violations,
+    );
+    if (list_discounts != null) {
+      final decoded_discounts = <Discount>[];
+      for (var i = 0; i < list_discounts.length; i++) {
+        final path_discounts = discountsPointer + '[$i]';
+        final element_discounts = _boundaryObject(
+          list_discounts[i],
+          path_discounts,
+          violations,
+        );
+        if (element_discounts != null) {
+          Discount.fromWire(
+            element_discounts,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_discounts.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_discounts),
+            ),
+          );
+        }
+      }
+      _discounts = decoded_discounts;
+    }
+    final Object? raw_fulfillments = rawMap['fulfillments'];
+    List<Fulfillment>? _fulfillments;
+    if (raw_fulfillments != null) {
+      final list_fulfillments = _boundaryList(
+        raw_fulfillments,
+        fulfillmentsPointer,
+        violations,
+      );
+      if (list_fulfillments != null) {
+        final decoded_fulfillments = <Fulfillment>[];
+        for (var i = 0; i < list_fulfillments.length; i++) {
+          final path_fulfillments = fulfillmentsPointer + '[$i]';
+          final element_fulfillments = _boundaryObject(
+            list_fulfillments[i],
+            path_fulfillments,
+            violations,
+          );
+          if (element_fulfillments != null) {
+            Fulfillment.fromWire(
+              element_fulfillments,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_fulfillments.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_fulfillments),
+              ),
+            );
+          }
+        }
+        _fulfillments = decoded_fulfillments;
+      }
+    }
+    final Object? raw_history = rawMap['history'];
+    HistoryEntryList? _history;
+    final map_history = _boundaryObject(
+      raw_history,
+      historyPointer,
+      violations,
+    );
+    if (map_history != null) {
+      HistoryEntryList.fromWire(
+        map_history,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _history = value;
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, historyPointer),
+        ),
+      );
+    }
+    final Object? raw_id = rawMap['id'];
+    final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
+    final Object? raw_lines = rawMap['lines'];
+    List<OrderLine>? _lines;
+    final list_lines = _boundaryList(raw_lines, linesPointer, violations);
+    if (list_lines != null) {
+      final decoded_lines = <OrderLine>[];
+      for (var i = 0; i < list_lines.length; i++) {
+        final path_lines = linesPointer + '[$i]';
+        final element_lines = _boundaryObject(
+          list_lines[i],
+          path_lines,
+          violations,
+        );
+        if (element_lines != null) {
+          OrderLine.fromWire(
+            element_lines,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_lines.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_lines),
+            ),
+          );
+        }
+      }
+      _lines = decoded_lines;
+    }
+    final Object? raw_orderPlacedAt = rawMap['orderPlacedAt'];
+    DateTime? _orderPlacedAt;
+    if (raw_orderPlacedAt != null) {
+      _orderPlacedAt = _boundaryDateTime(
+        raw_orderPlacedAt,
+        orderPlacedAtPointer,
+        violations,
+      );
+    }
+    final Object? raw_payments = rawMap['payments'];
+    List<Payment>? _payments;
+    if (raw_payments != null) {
+      final list_payments = _boundaryList(
+        raw_payments,
+        paymentsPointer,
+        violations,
+      );
+      if (list_payments != null) {
+        final decoded_payments = <Payment>[];
+        for (var i = 0; i < list_payments.length; i++) {
+          final path_payments = paymentsPointer + '[$i]';
+          final element_payments = _boundaryObject(
+            list_payments[i],
+            path_payments,
+            violations,
+          );
+          if (element_payments != null) {
+            Payment.fromWire(
+              element_payments,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_payments.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_payments),
+              ),
+            );
+          }
+        }
+        _payments = decoded_payments;
+      }
+    }
+    final Object? raw_promotions = rawMap['promotions'];
+    List<Promotion>? _promotions;
+    final list_promotions = _boundaryList(
+      raw_promotions,
+      promotionsPointer,
+      violations,
+    );
+    if (list_promotions != null) {
+      final decoded_promotions = <Promotion>[];
+      for (var i = 0; i < list_promotions.length; i++) {
+        final path_promotions = promotionsPointer + '[$i]';
+        final element_promotions = _boundaryObject(
+          list_promotions[i],
+          path_promotions,
+          violations,
+        );
+        if (element_promotions != null) {
+          Promotion.fromWire(
+            element_promotions,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_promotions.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_promotions),
+            ),
+          );
+        }
+      }
+      _promotions = decoded_promotions;
+    }
+    final Object? raw_shipping = rawMap['shipping'];
+    final double? _shipping = _boundaryDouble(
+      raw_shipping,
+      shippingPointer,
+      violations,
+    );
+    final Object? raw_shippingAddress = rawMap['shippingAddress'];
+    OrderAddress? _shippingAddress;
+    if (raw_shippingAddress != null) {
+      final map_shippingAddress = _boundaryObject(
+        raw_shippingAddress,
+        shippingAddressPointer,
+        violations,
+      );
+      if (map_shippingAddress != null) {
+        OrderAddress.fromWire(
+          map_shippingAddress,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _shippingAddress = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, shippingAddressPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_shippingLines = rawMap['shippingLines'];
+    List<ShippingLine>? _shippingLines;
+    final list_shippingLines = _boundaryList(
+      raw_shippingLines,
+      shippingLinesPointer,
+      violations,
+    );
+    if (list_shippingLines != null) {
+      final decoded_shippingLines = <ShippingLine>[];
+      for (var i = 0; i < list_shippingLines.length; i++) {
+        final path_shippingLines = shippingLinesPointer + '[$i]';
+        final element_shippingLines = _boundaryObject(
+          list_shippingLines[i],
+          path_shippingLines,
+          violations,
+        );
+        if (element_shippingLines != null) {
+          ShippingLine.fromWire(
+            element_shippingLines,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_shippingLines.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_shippingLines),
+            ),
+          );
+        }
+      }
+      _shippingLines = decoded_shippingLines;
+    }
+    final Object? raw_shippingWithTax = rawMap['shippingWithTax'];
+    final double? _shippingWithTax = _boundaryDouble(
+      raw_shippingWithTax,
+      shippingWithTaxPointer,
+      violations,
+    );
+    final Object? raw_state = rawMap['state'];
+    final String? _state = _boundaryAs<String>(
+      raw_state,
+      statePointer,
+      violations,
+    );
+    final Object? raw_subTotal = rawMap['subTotal'];
+    final double? _subTotal = _boundaryDouble(
+      raw_subTotal,
+      subTotalPointer,
+      violations,
+    );
+    final Object? raw_subTotalWithTax = rawMap['subTotalWithTax'];
+    final double? _subTotalWithTax = _boundaryDouble(
+      raw_subTotalWithTax,
+      subTotalWithTaxPointer,
+      violations,
+    );
+    final Object? raw_surcharges = rawMap['surcharges'];
+    List<Surcharge>? _surcharges;
+    final list_surcharges = _boundaryList(
+      raw_surcharges,
+      surchargesPointer,
+      violations,
+    );
+    if (list_surcharges != null) {
+      final decoded_surcharges = <Surcharge>[];
+      for (var i = 0; i < list_surcharges.length; i++) {
+        final path_surcharges = surchargesPointer + '[$i]';
+        final element_surcharges = _boundaryObject(
+          list_surcharges[i],
+          path_surcharges,
+          violations,
+        );
+        if (element_surcharges != null) {
+          Surcharge.fromWire(
+            element_surcharges,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_surcharges.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_surcharges),
+            ),
+          );
+        }
+      }
+      _surcharges = decoded_surcharges;
+    }
+    final Object? raw_taxSummary = rawMap['taxSummary'];
+    List<OrderTaxSummary>? _taxSummary;
+    final list_taxSummary = _boundaryList(
+      raw_taxSummary,
+      taxSummaryPointer,
+      violations,
+    );
+    if (list_taxSummary != null) {
+      final decoded_taxSummary = <OrderTaxSummary>[];
+      for (var i = 0; i < list_taxSummary.length; i++) {
+        final path_taxSummary = taxSummaryPointer + '[$i]';
+        final element_taxSummary = _boundaryObject(
+          list_taxSummary[i],
+          path_taxSummary,
+          violations,
+        );
+        if (element_taxSummary != null) {
+          OrderTaxSummary.fromWire(
+            element_taxSummary,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_taxSummary.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_taxSummary),
+            ),
+          );
+        }
+      }
+      _taxSummary = decoded_taxSummary;
+    }
+    final Object? raw_total = rawMap['total'];
+    final double? _total = _boundaryDouble(raw_total, totalPointer, violations);
+    final Object? raw_totalQuantity = rawMap['totalQuantity'];
+    final int? _totalQuantity = _boundaryAs<int>(
+      raw_totalQuantity,
+      totalQuantityPointer,
+      violations,
+    );
+    final Object? raw_totalWithTax = rawMap['totalWithTax'];
+    final double? _totalWithTax = _boundaryDouble(
+      raw_totalWithTax,
+      totalWithTaxPointer,
+      violations,
+    );
+    final Object? raw_type = rawMap['type'];
+    final OrderType? _type = ZorphyPatchWire.enumByName<OrderType>(
+      OrderType.values,
+      raw_type,
+      typePointer,
+      violations,
+    );
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    final DateTime? _updatedAt = _boundaryDateTime(
+      raw_updatedAt,
+      updatedAtPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<Order>(targetType: 'Order', violations: violations);
+    }
+    return BoundaryOk<Order>(
+      Order.fromTrusted(
+        active: _active!,
+        billingAddress: _billingAddress,
+        code: _code!,
+        couponCodes: _couponCodes!,
+        createdAt: _createdAt!,
+        currencyCode: _currencyCode!,
+        customFields: _customFields,
+        customer: _customer,
+        discounts: _discounts!,
+        fulfillments: _fulfillments,
+        history: _history!,
+        id: _id!,
+        lines: _lines!,
+        orderPlacedAt: _orderPlacedAt,
+        payments: _payments,
+        promotions: _promotions!,
+        shipping: _shipping!,
+        shippingAddress: _shippingAddress,
+        shippingLines: _shippingLines!,
+        shippingWithTax: _shippingWithTax!,
+        state: _state!,
+        subTotal: _subTotal!,
+        subTotalWithTax: _subTotalWithTax!,
+        surcharges: _surcharges!,
+        taxSummary: _taxSummary!,
+        total: _total!,
+        totalQuantity: _totalQuantity!,
+        totalWithTax: _totalWithTax!,
+        type: _type!,
+        updatedAt: _updatedAt!,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding Order',
+      );
+    }
+    final map = <String, Object?>{};
+    map['active'] = this.active;
+    final _billingAddress = this.billingAddress;
+    if (_billingAddress != null) {
+      map['billingAddress'] = _billingAddress.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    map['code'] = this.code;
+    map['couponCodes'] = this.couponCodes;
+    map['createdAt'] = this.createdAt.toIso8601String();
+    map['currencyCode'] = this.currencyCode.name;
+    final _customFields = this.customFields;
+    if (_customFields != null) {
+      map['customFields'] = _customFields;
+    }
+    final _customer = this.customer;
+    if (_customer != null) {
+      map['customer'] = _customer.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    map['discounts'] = this.discounts
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    final _fulfillments = this.fulfillments;
+    if (_fulfillments != null) {
+      map['fulfillments'] = _fulfillments
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    map['history'] = this.history.toWire(depth: depth + 1, maxDepth: maxDepth);
+    map['id'] = this.id;
+    map['lines'] = this.lines
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    final _orderPlacedAt = this.orderPlacedAt;
+    if (_orderPlacedAt != null) {
+      map['orderPlacedAt'] = _orderPlacedAt.toIso8601String();
+    }
+    final _payments = this.payments;
+    if (_payments != null) {
+      map['payments'] = _payments
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    map['promotions'] = this.promotions
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['shipping'] = this.shipping;
+    final _shippingAddress = this.shippingAddress;
+    if (_shippingAddress != null) {
+      map['shippingAddress'] = _shippingAddress.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    map['shippingLines'] = this.shippingLines
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['shippingWithTax'] = this.shippingWithTax;
+    map['state'] = this.state;
+    map['subTotal'] = this.subTotal;
+    map['subTotalWithTax'] = this.subTotalWithTax;
+    map['surcharges'] = this.surcharges
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['taxSummary'] = this.taxSummary
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['total'] = this.total;
+    map['totalQuantity'] = this.totalQuantity;
+    map['totalWithTax'] = this.totalWithTax;
+    map['type'] = this.type.name;
+    map['updatedAt'] = this.updatedAt.toIso8601String();
+    return map;
+  }
+
+  static ZorphyBoundaryResult<Order> fromJson(Map<String, dynamic> json) {
+    return Order.fromWire(json);
   }
-}
 
-extension OrderPropertyHelpers on Order {
-  bool get hasBillingAddress {
-    return this.billingAddress != null;
-  }
-
-  bool get noBillingAddress {
-    return this.billingAddress == null;
-  }
-
-  OrderAddress get billingAddressRequired {
-    return this.billingAddress ??
-        (throw StateError('billingAddress is required but was null'));
-  }
-
-  bool get hasCode {
-    return this.code.isNotEmpty;
-  }
-
-  bool get noCode {
-    return this.code.isEmpty;
-  }
-
-  bool get hasCouponCodes {
-    return this.couponCodes.isNotEmpty;
-  }
-
-  bool get noCouponCodes {
-    return this.couponCodes.isEmpty;
-  }
-
-  bool get isCurrencyCodeAed {
-    return this.currencyCode == CurrencyCode.aed;
-  }
-
-  bool get isCurrencyCodeAfn {
-    return this.currencyCode == CurrencyCode.afn;
-  }
-
-  bool get isCurrencyCodeAll {
-    return this.currencyCode == CurrencyCode.all;
-  }
-
-  bool get isCurrencyCodeAmd {
-    return this.currencyCode == CurrencyCode.amd;
-  }
-
-  bool get isCurrencyCodeAng {
-    return this.currencyCode == CurrencyCode.ang;
-  }
-
-  bool get isCurrencyCodeAoa {
-    return this.currencyCode == CurrencyCode.aoa;
-  }
-
-  bool get isCurrencyCodeArs {
-    return this.currencyCode == CurrencyCode.ars;
-  }
-
-  bool get isCurrencyCodeAud {
-    return this.currencyCode == CurrencyCode.aud;
-  }
-
-  bool get isCurrencyCodeAwg {
-    return this.currencyCode == CurrencyCode.awg;
-  }
-
-  bool get isCurrencyCodeAzn {
-    return this.currencyCode == CurrencyCode.azn;
-  }
-
-  bool get isCurrencyCodeBam {
-    return this.currencyCode == CurrencyCode.bam;
-  }
-
-  bool get isCurrencyCodeBbd {
-    return this.currencyCode == CurrencyCode.bbd;
-  }
-
-  bool get isCurrencyCodeBdt {
-    return this.currencyCode == CurrencyCode.bdt;
-  }
-
-  bool get isCurrencyCodeBgn {
-    return this.currencyCode == CurrencyCode.bgn;
-  }
-
-  bool get isCurrencyCodeBhd {
-    return this.currencyCode == CurrencyCode.bhd;
-  }
-
-  bool get isCurrencyCodeBif {
-    return this.currencyCode == CurrencyCode.bif;
-  }
-
-  bool get isCurrencyCodeBmd {
-    return this.currencyCode == CurrencyCode.bmd;
-  }
-
-  bool get isCurrencyCodeBnd {
-    return this.currencyCode == CurrencyCode.bnd;
-  }
-
-  bool get isCurrencyCodeBob {
-    return this.currencyCode == CurrencyCode.bob;
-  }
-
-  bool get isCurrencyCodeBrl {
-    return this.currencyCode == CurrencyCode.brl;
-  }
-
-  bool get isCurrencyCodeBsd {
-    return this.currencyCode == CurrencyCode.bsd;
-  }
-
-  bool get isCurrencyCodeBtn {
-    return this.currencyCode == CurrencyCode.btn;
-  }
-
-  bool get isCurrencyCodeBwp {
-    return this.currencyCode == CurrencyCode.bwp;
-  }
-
-  bool get isCurrencyCodeByn {
-    return this.currencyCode == CurrencyCode.byn;
-  }
-
-  bool get isCurrencyCodeBzd {
-    return this.currencyCode == CurrencyCode.bzd;
-  }
-
-  bool get isCurrencyCodeCad {
-    return this.currencyCode == CurrencyCode.cad;
-  }
-
-  bool get isCurrencyCodeCdf {
-    return this.currencyCode == CurrencyCode.cdf;
-  }
-
-  bool get isCurrencyCodeChf {
-    return this.currencyCode == CurrencyCode.chf;
-  }
-
-  bool get isCurrencyCodeClp {
-    return this.currencyCode == CurrencyCode.clp;
-  }
-
-  bool get isCurrencyCodeCny {
-    return this.currencyCode == CurrencyCode.cny;
-  }
-
-  bool get isCurrencyCodeCop {
-    return this.currencyCode == CurrencyCode.cop;
-  }
-
-  bool get isCurrencyCodeCrc {
-    return this.currencyCode == CurrencyCode.crc;
-  }
-
-  bool get isCurrencyCodeCuc {
-    return this.currencyCode == CurrencyCode.cuc;
-  }
-
-  bool get isCurrencyCodeCup {
-    return this.currencyCode == CurrencyCode.cup;
-  }
-
-  bool get isCurrencyCodeCve {
-    return this.currencyCode == CurrencyCode.cve;
-  }
-
-  bool get isCurrencyCodeCzk {
-    return this.currencyCode == CurrencyCode.czk;
-  }
-
-  bool get isCurrencyCodeDjf {
-    return this.currencyCode == CurrencyCode.djf;
-  }
-
-  bool get isCurrencyCodeDkk {
-    return this.currencyCode == CurrencyCode.dkk;
-  }
-
-  bool get isCurrencyCodeDop {
-    return this.currencyCode == CurrencyCode.dop;
-  }
-
-  bool get isCurrencyCodeDzd {
-    return this.currencyCode == CurrencyCode.dzd;
-  }
-
-  bool get isCurrencyCodeEgp {
-    return this.currencyCode == CurrencyCode.egp;
-  }
-
-  bool get isCurrencyCodeErn {
-    return this.currencyCode == CurrencyCode.ern;
-  }
-
-  bool get isCurrencyCodeEtb {
-    return this.currencyCode == CurrencyCode.etb;
-  }
-
-  bool get isCurrencyCodeEur {
-    return this.currencyCode == CurrencyCode.eur;
-  }
-
-  bool get isCurrencyCodeFjd {
-    return this.currencyCode == CurrencyCode.fjd;
-  }
-
-  bool get isCurrencyCodeFkp {
-    return this.currencyCode == CurrencyCode.fkp;
-  }
-
-  bool get isCurrencyCodeGbp {
-    return this.currencyCode == CurrencyCode.gbp;
-  }
-
-  bool get isCurrencyCodeGel {
-    return this.currencyCode == CurrencyCode.gel;
-  }
-
-  bool get isCurrencyCodeGhs {
-    return this.currencyCode == CurrencyCode.ghs;
-  }
-
-  bool get isCurrencyCodeGip {
-    return this.currencyCode == CurrencyCode.gip;
-  }
-
-  bool get isCurrencyCodeGmd {
-    return this.currencyCode == CurrencyCode.gmd;
-  }
-
-  bool get isCurrencyCodeGnf {
-    return this.currencyCode == CurrencyCode.gnf;
-  }
-
-  bool get isCurrencyCodeGtq {
-    return this.currencyCode == CurrencyCode.gtq;
-  }
-
-  bool get isCurrencyCodeGyd {
-    return this.currencyCode == CurrencyCode.gyd;
-  }
-
-  bool get isCurrencyCodeHkd {
-    return this.currencyCode == CurrencyCode.hkd;
-  }
-
-  bool get isCurrencyCodeHnl {
-    return this.currencyCode == CurrencyCode.hnl;
-  }
-
-  bool get isCurrencyCodeHrk {
-    return this.currencyCode == CurrencyCode.hrk;
-  }
-
-  bool get isCurrencyCodeHtg {
-    return this.currencyCode == CurrencyCode.htg;
-  }
-
-  bool get isCurrencyCodeHuf {
-    return this.currencyCode == CurrencyCode.huf;
-  }
-
-  bool get isCurrencyCodeIdr {
-    return this.currencyCode == CurrencyCode.idr;
-  }
-
-  bool get isCurrencyCodeIls {
-    return this.currencyCode == CurrencyCode.ils;
-  }
-
-  bool get isCurrencyCodeInr {
-    return this.currencyCode == CurrencyCode.inr;
-  }
-
-  bool get isCurrencyCodeIqd {
-    return this.currencyCode == CurrencyCode.iqd;
-  }
-
-  bool get isCurrencyCodeIrr {
-    return this.currencyCode == CurrencyCode.irr;
-  }
-
-  bool get isCurrencyCodeIsk {
-    return this.currencyCode == CurrencyCode.isk;
-  }
-
-  bool get isCurrencyCodeJmd {
-    return this.currencyCode == CurrencyCode.jmd;
-  }
-
-  bool get isCurrencyCodeJod {
-    return this.currencyCode == CurrencyCode.jod;
-  }
-
-  bool get isCurrencyCodeJpy {
-    return this.currencyCode == CurrencyCode.jpy;
-  }
-
-  bool get isCurrencyCodeKes {
-    return this.currencyCode == CurrencyCode.kes;
-  }
-
-  bool get isCurrencyCodeKgs {
-    return this.currencyCode == CurrencyCode.kgs;
-  }
-
-  bool get isCurrencyCodeKhr {
-    return this.currencyCode == CurrencyCode.khr;
-  }
-
-  bool get isCurrencyCodeKmf {
-    return this.currencyCode == CurrencyCode.kmf;
-  }
-
-  bool get isCurrencyCodeKpw {
-    return this.currencyCode == CurrencyCode.kpw;
-  }
-
-  bool get isCurrencyCodeKrw {
-    return this.currencyCode == CurrencyCode.krw;
-  }
-
-  bool get isCurrencyCodeKwd {
-    return this.currencyCode == CurrencyCode.kwd;
-  }
-
-  bool get isCurrencyCodeKyd {
-    return this.currencyCode == CurrencyCode.kyd;
-  }
-
-  bool get isCurrencyCodeKzt {
-    return this.currencyCode == CurrencyCode.kzt;
-  }
-
-  bool get isCurrencyCodeLak {
-    return this.currencyCode == CurrencyCode.lak;
-  }
-
-  bool get isCurrencyCodeLbp {
-    return this.currencyCode == CurrencyCode.lbp;
-  }
-
-  bool get isCurrencyCodeLkr {
-    return this.currencyCode == CurrencyCode.lkr;
-  }
-
-  bool get isCurrencyCodeLrd {
-    return this.currencyCode == CurrencyCode.lrd;
-  }
-
-  bool get isCurrencyCodeLsl {
-    return this.currencyCode == CurrencyCode.lsl;
-  }
-
-  bool get isCurrencyCodeLyd {
-    return this.currencyCode == CurrencyCode.lyd;
-  }
-
-  bool get isCurrencyCodeMad {
-    return this.currencyCode == CurrencyCode.mad;
-  }
-
-  bool get isCurrencyCodeMdl {
-    return this.currencyCode == CurrencyCode.mdl;
-  }
-
-  bool get isCurrencyCodeMga {
-    return this.currencyCode == CurrencyCode.mga;
-  }
-
-  bool get isCurrencyCodeMkd {
-    return this.currencyCode == CurrencyCode.mkd;
-  }
-
-  bool get isCurrencyCodeMmk {
-    return this.currencyCode == CurrencyCode.mmk;
-  }
-
-  bool get isCurrencyCodeMnt {
-    return this.currencyCode == CurrencyCode.mnt;
-  }
-
-  bool get isCurrencyCodeMop {
-    return this.currencyCode == CurrencyCode.mop;
-  }
-
-  bool get isCurrencyCodeMru {
-    return this.currencyCode == CurrencyCode.mru;
-  }
-
-  bool get isCurrencyCodeMur {
-    return this.currencyCode == CurrencyCode.mur;
-  }
-
-  bool get isCurrencyCodeMvr {
-    return this.currencyCode == CurrencyCode.mvr;
-  }
-
-  bool get isCurrencyCodeMwk {
-    return this.currencyCode == CurrencyCode.mwk;
-  }
-
-  bool get isCurrencyCodeMxn {
-    return this.currencyCode == CurrencyCode.mxn;
-  }
-
-  bool get isCurrencyCodeMyr {
-    return this.currencyCode == CurrencyCode.myr;
-  }
-
-  bool get isCurrencyCodeMzn {
-    return this.currencyCode == CurrencyCode.mzn;
-  }
-
-  bool get isCurrencyCodeNad {
-    return this.currencyCode == CurrencyCode.nad;
-  }
-
-  bool get isCurrencyCodeNgn {
-    return this.currencyCode == CurrencyCode.ngn;
-  }
-
-  bool get isCurrencyCodeNio {
-    return this.currencyCode == CurrencyCode.nio;
-  }
-
-  bool get isCurrencyCodeNok {
-    return this.currencyCode == CurrencyCode.nok;
-  }
-
-  bool get isCurrencyCodeNpr {
-    return this.currencyCode == CurrencyCode.npr;
-  }
-
-  bool get isCurrencyCodeNzd {
-    return this.currencyCode == CurrencyCode.nzd;
-  }
-
-  bool get isCurrencyCodeOmr {
-    return this.currencyCode == CurrencyCode.omr;
-  }
-
-  bool get isCurrencyCodePab {
-    return this.currencyCode == CurrencyCode.pab;
-  }
-
-  bool get isCurrencyCodePen {
-    return this.currencyCode == CurrencyCode.pen;
-  }
-
-  bool get isCurrencyCodePgk {
-    return this.currencyCode == CurrencyCode.pgk;
-  }
-
-  bool get isCurrencyCodePhp {
-    return this.currencyCode == CurrencyCode.php;
-  }
-
-  bool get isCurrencyCodePkr {
-    return this.currencyCode == CurrencyCode.pkr;
-  }
-
-  bool get isCurrencyCodePln {
-    return this.currencyCode == CurrencyCode.pln;
-  }
-
-  bool get isCurrencyCodePyg {
-    return this.currencyCode == CurrencyCode.pyg;
-  }
-
-  bool get isCurrencyCodeQar {
-    return this.currencyCode == CurrencyCode.qar;
-  }
-
-  bool get isCurrencyCodeRon {
-    return this.currencyCode == CurrencyCode.ron;
-  }
-
-  bool get isCurrencyCodeRsd {
-    return this.currencyCode == CurrencyCode.rsd;
-  }
-
-  bool get isCurrencyCodeRub {
-    return this.currencyCode == CurrencyCode.rub;
-  }
-
-  bool get isCurrencyCodeRwf {
-    return this.currencyCode == CurrencyCode.rwf;
-  }
-
-  bool get isCurrencyCodeSar {
-    return this.currencyCode == CurrencyCode.sar;
-  }
-
-  bool get isCurrencyCodeSbd {
-    return this.currencyCode == CurrencyCode.sbd;
-  }
-
-  bool get isCurrencyCodeScr {
-    return this.currencyCode == CurrencyCode.scr;
-  }
-
-  bool get isCurrencyCodeSdg {
-    return this.currencyCode == CurrencyCode.sdg;
-  }
-
-  bool get isCurrencyCodeSek {
-    return this.currencyCode == CurrencyCode.sek;
-  }
-
-  bool get isCurrencyCodeSgd {
-    return this.currencyCode == CurrencyCode.sgd;
-  }
-
-  bool get isCurrencyCodeShp {
-    return this.currencyCode == CurrencyCode.shp;
-  }
-
-  bool get isCurrencyCodeSll {
-    return this.currencyCode == CurrencyCode.sll;
-  }
-
-  bool get isCurrencyCodeSos {
-    return this.currencyCode == CurrencyCode.sos;
-  }
-
-  bool get isCurrencyCodeSrd {
-    return this.currencyCode == CurrencyCode.srd;
-  }
-
-  bool get isCurrencyCodeSsp {
-    return this.currencyCode == CurrencyCode.ssp;
-  }
-
-  bool get isCurrencyCodeStn {
-    return this.currencyCode == CurrencyCode.stn;
-  }
-
-  bool get isCurrencyCodeSvc {
-    return this.currencyCode == CurrencyCode.svc;
-  }
-
-  bool get isCurrencyCodeSyp {
-    return this.currencyCode == CurrencyCode.syp;
-  }
-
-  bool get isCurrencyCodeSzl {
-    return this.currencyCode == CurrencyCode.szl;
-  }
-
-  bool get isCurrencyCodeThb {
-    return this.currencyCode == CurrencyCode.thb;
-  }
-
-  bool get isCurrencyCodeTjs {
-    return this.currencyCode == CurrencyCode.tjs;
-  }
-
-  bool get isCurrencyCodeTmt {
-    return this.currencyCode == CurrencyCode.tmt;
-  }
-
-  bool get isCurrencyCodeTnd {
-    return this.currencyCode == CurrencyCode.tnd;
-  }
-
-  bool get isCurrencyCodeTop {
-    return this.currencyCode == CurrencyCode.top;
-  }
-
-  bool get isCurrencyCodeTry_ {
-    return this.currencyCode == CurrencyCode.try_;
-  }
-
-  bool get isCurrencyCodeTtd {
-    return this.currencyCode == CurrencyCode.ttd;
-  }
-
-  bool get isCurrencyCodeTwd {
-    return this.currencyCode == CurrencyCode.twd;
-  }
-
-  bool get isCurrencyCodeTzs {
-    return this.currencyCode == CurrencyCode.tzs;
-  }
-
-  bool get isCurrencyCodeUah {
-    return this.currencyCode == CurrencyCode.uah;
-  }
-
-  bool get isCurrencyCodeUgx {
-    return this.currencyCode == CurrencyCode.ugx;
-  }
-
-  bool get isCurrencyCodeUsd {
-    return this.currencyCode == CurrencyCode.usd;
-  }
-
-  bool get isCurrencyCodeUyu {
-    return this.currencyCode == CurrencyCode.uyu;
-  }
-
-  bool get isCurrencyCodeUzs {
-    return this.currencyCode == CurrencyCode.uzs;
-  }
-
-  bool get isCurrencyCodeVes {
-    return this.currencyCode == CurrencyCode.ves;
-  }
-
-  bool get isCurrencyCodeVnd {
-    return this.currencyCode == CurrencyCode.vnd;
-  }
-
-  bool get isCurrencyCodeVuv {
-    return this.currencyCode == CurrencyCode.vuv;
-  }
-
-  bool get isCurrencyCodeWst {
-    return this.currencyCode == CurrencyCode.wst;
-  }
-
-  bool get isCurrencyCodeXaf {
-    return this.currencyCode == CurrencyCode.xaf;
-  }
-
-  bool get isCurrencyCodeXcd {
-    return this.currencyCode == CurrencyCode.xcd;
-  }
-
-  bool get isCurrencyCodeXof {
-    return this.currencyCode == CurrencyCode.xof;
-  }
-
-  bool get isCurrencyCodeXpf {
-    return this.currencyCode == CurrencyCode.xpf;
-  }
-
-  bool get isCurrencyCodeYer {
-    return this.currencyCode == CurrencyCode.yer;
-  }
-
-  bool get isCurrencyCodeZar {
-    return this.currencyCode == CurrencyCode.zar;
-  }
-
-  bool get isCurrencyCodeZmw {
-    return this.currencyCode == CurrencyCode.zmw;
-  }
-
-  bool get isCurrencyCodeZwl {
-    return this.currencyCode == CurrencyCode.zwl;
-  }
-
-  Map<String, dynamic> get customFieldsRequired {
-    return this.customFields ??
-        (throw StateError('customFields is required but was null'));
-  }
-
-  bool get hasCustomFields {
-    return this.customFields?.isNotEmpty ?? false;
-  }
-
-  bool get noCustomFields {
-    return this.customFields?.isEmpty ?? true;
-  }
-
-  bool get hasCustomer {
-    return this.customer != null;
-  }
-
-  bool get noCustomer {
-    return this.customer == null;
-  }
-
-  Customer get customerRequired {
-    return this.customer ??
-        (throw StateError('customer is required but was null'));
-  }
-
-  bool get hasDiscounts {
-    return this.discounts.isNotEmpty;
-  }
-
-  bool get noDiscounts {
-    return this.discounts.isEmpty;
-  }
-
-  List<Fulfillment> get fulfillmentsRequired {
-    return this.fulfillments ??
-        (throw StateError('fulfillments is required but was null'));
-  }
-
-  bool get hasFulfillments {
-    return this.fulfillments?.isNotEmpty ?? false;
-  }
-
-  bool get noFulfillments {
-    return this.fulfillments?.isEmpty ?? true;
-  }
-
-  bool get hasId {
-    return this.id.isNotEmpty;
-  }
-
-  bool get noId {
-    return this.id.isEmpty;
-  }
-
-  bool get hasLines {
-    return this.lines.isNotEmpty;
-  }
-
-  bool get noLines {
-    return this.lines.isEmpty;
-  }
-
-  bool get hasOrderPlacedAt {
-    return this.orderPlacedAt != null;
-  }
-
-  bool get noOrderPlacedAt {
-    return this.orderPlacedAt == null;
-  }
-
-  DateTime get orderPlacedAtRequired {
-    return this.orderPlacedAt ??
-        (throw StateError('orderPlacedAt is required but was null'));
-  }
-
-  List<Payment> get paymentsRequired {
-    return this.payments ??
-        (throw StateError('payments is required but was null'));
-  }
-
-  bool get hasPayments {
-    return this.payments?.isNotEmpty ?? false;
-  }
-
-  bool get noPayments {
-    return this.payments?.isEmpty ?? true;
-  }
-
-  bool get hasPromotions {
-    return this.promotions.isNotEmpty;
-  }
-
-  bool get noPromotions {
-    return this.promotions.isEmpty;
-  }
-
-  bool get hasShippingAddress {
-    return this.shippingAddress != null;
-  }
-
-  bool get noShippingAddress {
-    return this.shippingAddress == null;
-  }
-
-  OrderAddress get shippingAddressRequired {
-    return this.shippingAddress ??
-        (throw StateError('shippingAddress is required but was null'));
-  }
-
-  bool get hasShippingLines {
-    return this.shippingLines.isNotEmpty;
-  }
-
-  bool get noShippingLines {
-    return this.shippingLines.isEmpty;
-  }
-
-  bool get hasState {
-    return this.state.isNotEmpty;
-  }
-
-  bool get noState {
-    return this.state.isEmpty;
-  }
-
-  bool get hasSurcharges {
-    return this.surcharges.isNotEmpty;
-  }
-
-  bool get noSurcharges {
-    return this.surcharges.isEmpty;
-  }
-
-  bool get hasTaxSummary {
-    return this.taxSummary.isNotEmpty;
-  }
-
-  bool get noTaxSummary {
-    return this.taxSummary.isEmpty;
-  }
-
-  bool get isTypeAggregate {
-    return this.type == OrderType.aggregate;
-  }
-
-  bool get isTypeRegular {
-    return this.type == OrderType.regular;
-  }
-
-  bool get isTypeSeller {
-    return this.type == OrderType.seller;
-  }
-}
-
-extension OrderSerialization on Order {
   Map<String, dynamic> toJson() {
-    return _$OrderToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [Order].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<Order, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/history/')) {
+        final nested = HistoryEntryList.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<Order, HistoryEntryList>(
+          path: historyPointer,
+          get: (root) => root.history,
+          set: (root, value) =>
+              root.copyWith(history: value as HistoryEntryList),
+        ).then(nested);
+      }
+    }
+    return switch (pointer) {
+      activePointer => ZorphyLens<Order, Object?>(
+        path: activePointer,
+        get: (root) => root.active,
+        set: (root, value) => root.copyWith(active: value as bool),
+      ),
+      billingAddressPointer => ZorphyLens<Order, Object?>(
+        path: billingAddressPointer,
+        get: (root) => root.billingAddress,
+        set: (root, value) =>
+            root.copyWith(billingAddress: value as OrderAddress?),
+      ),
+      codePointer => ZorphyLens<Order, Object?>(
+        path: codePointer,
+        get: (root) => root.code,
+        set: (root, value) => root.copyWith(code: value as String),
+      ),
+      couponCodesPointer => ZorphyLens<Order, Object?>(
+        path: couponCodesPointer,
+        get: (root) => root.couponCodes,
+        set: (root, value) => root.copyWith(couponCodes: value as List<String>),
+      ),
+      createdAtPointer => ZorphyLens<Order, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as DateTime),
+      ),
+      currencyCodePointer => ZorphyLens<Order, Object?>(
+        path: currencyCodePointer,
+        get: (root) => root.currencyCode,
+        set: (root, value) =>
+            root.copyWith(currencyCode: value as CurrencyCode),
+      ),
+      customFieldsPointer => ZorphyLens<Order, Object?>(
+        path: customFieldsPointer,
+        get: (root) => root.customFields,
+        set: (root, value) =>
+            root.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      customerPointer => ZorphyLens<Order, Object?>(
+        path: customerPointer,
+        get: (root) => root.customer,
+        set: (root, value) => root.copyWith(customer: value as Customer?),
+      ),
+      discountsPointer => ZorphyLens<Order, Object?>(
+        path: discountsPointer,
+        get: (root) => root.discounts,
+        set: (root, value) => root.copyWith(discounts: value as List<Discount>),
+      ),
+      fulfillmentsPointer => ZorphyLens<Order, Object?>(
+        path: fulfillmentsPointer,
+        get: (root) => root.fulfillments,
+        set: (root, value) =>
+            root.copyWith(fulfillments: value as List<Fulfillment>?),
+      ),
+      historyPointer => ZorphyLens<Order, Object?>(
+        path: historyPointer,
+        get: (root) => root.history,
+        set: (root, value) => root.copyWith(history: value as HistoryEntryList),
+      ),
+      idPointer => ZorphyLens<Order, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String),
+      ),
+      linesPointer => ZorphyLens<Order, Object?>(
+        path: linesPointer,
+        get: (root) => root.lines,
+        set: (root, value) => root.copyWith(lines: value as List<OrderLine>),
+      ),
+      orderPlacedAtPointer => ZorphyLens<Order, Object?>(
+        path: orderPlacedAtPointer,
+        get: (root) => root.orderPlacedAt,
+        set: (root, value) => root.copyWith(orderPlacedAt: value as DateTime?),
+      ),
+      paymentsPointer => ZorphyLens<Order, Object?>(
+        path: paymentsPointer,
+        get: (root) => root.payments,
+        set: (root, value) => root.copyWith(payments: value as List<Payment>?),
+      ),
+      promotionsPointer => ZorphyLens<Order, Object?>(
+        path: promotionsPointer,
+        get: (root) => root.promotions,
+        set: (root, value) =>
+            root.copyWith(promotions: value as List<Promotion>),
+      ),
+      shippingPointer => ZorphyLens<Order, Object?>(
+        path: shippingPointer,
+        get: (root) => root.shipping,
+        set: (root, value) => root.copyWith(shipping: value as double),
+      ),
+      shippingAddressPointer => ZorphyLens<Order, Object?>(
+        path: shippingAddressPointer,
+        get: (root) => root.shippingAddress,
+        set: (root, value) =>
+            root.copyWith(shippingAddress: value as OrderAddress?),
+      ),
+      shippingLinesPointer => ZorphyLens<Order, Object?>(
+        path: shippingLinesPointer,
+        get: (root) => root.shippingLines,
+        set: (root, value) =>
+            root.copyWith(shippingLines: value as List<ShippingLine>),
+      ),
+      shippingWithTaxPointer => ZorphyLens<Order, Object?>(
+        path: shippingWithTaxPointer,
+        get: (root) => root.shippingWithTax,
+        set: (root, value) => root.copyWith(shippingWithTax: value as double),
+      ),
+      statePointer => ZorphyLens<Order, Object?>(
+        path: statePointer,
+        get: (root) => root.state,
+        set: (root, value) => root.copyWith(state: value as String),
+      ),
+      subTotalPointer => ZorphyLens<Order, Object?>(
+        path: subTotalPointer,
+        get: (root) => root.subTotal,
+        set: (root, value) => root.copyWith(subTotal: value as double),
+      ),
+      subTotalWithTaxPointer => ZorphyLens<Order, Object?>(
+        path: subTotalWithTaxPointer,
+        get: (root) => root.subTotalWithTax,
+        set: (root, value) => root.copyWith(subTotalWithTax: value as double),
+      ),
+      surchargesPointer => ZorphyLens<Order, Object?>(
+        path: surchargesPointer,
+        get: (root) => root.surcharges,
+        set: (root, value) =>
+            root.copyWith(surcharges: value as List<Surcharge>),
+      ),
+      taxSummaryPointer => ZorphyLens<Order, Object?>(
+        path: taxSummaryPointer,
+        get: (root) => root.taxSummary,
+        set: (root, value) =>
+            root.copyWith(taxSummary: value as List<OrderTaxSummary>),
+      ),
+      totalPointer => ZorphyLens<Order, Object?>(
+        path: totalPointer,
+        get: (root) => root.total,
+        set: (root, value) => root.copyWith(total: value as double),
+      ),
+      totalQuantityPointer => ZorphyLens<Order, Object?>(
+        path: totalQuantityPointer,
+        get: (root) => root.totalQuantity,
+        set: (root, value) => root.copyWith(totalQuantity: value as int),
+      ),
+      totalWithTaxPointer => ZorphyLens<Order, Object?>(
+        path: totalWithTaxPointer,
+        get: (root) => root.totalWithTax,
+        set: (root, value) => root.copyWith(totalWithTax: value as double),
+      ),
+      typePointer => ZorphyLens<Order, Object?>(
+        path: typePointer,
+        get: (root) => root.type,
+        set: (root, value) => root.copyWith(type: value as OrderType),
+      ),
+      updatedAtPointer => ZorphyLens<Order, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as DateTime),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum Order$ {
-  active,
-  billingAddress,
-  code,
-  couponCodes,
-  createdAt,
-  currencyCode,
-  customFields,
-  customer,
-  discounts,
-  fulfillments,
-  history,
-  id,
-  lines,
-  orderPlacedAt,
-  payments,
-  promotions,
-  shipping,
-  shippingAddress,
-  shippingLines,
-  shippingWithTax,
-  state,
-  subTotal,
-  subTotalWithTax,
-  surcharges,
-  taxSummary,
-  total,
-  totalQuantity,
-  totalWithTax,
-  type,
-  updatedAt,
+abstract interface class OrderCopyWith {
+  Order call({
+    bool? active,
+    OrderAddress? billingAddress,
+    String? code,
+    List<String>? couponCodes,
+    DateTime? createdAt,
+    CurrencyCode? currencyCode,
+    Map<String, dynamic>? customFields,
+    Customer? customer,
+    List<Discount>? discounts,
+    List<Fulfillment>? fulfillments,
+    HistoryEntryList? history,
+    String? id,
+    List<OrderLine>? lines,
+    DateTime? orderPlacedAt,
+    List<Payment>? payments,
+    List<Promotion>? promotions,
+    double? shipping,
+    OrderAddress? shippingAddress,
+    List<ShippingLine>? shippingLines,
+    double? shippingWithTax,
+    String? state,
+    double? subTotal,
+    double? subTotalWithTax,
+    List<Surcharge>? surcharges,
+    List<OrderTaxSummary>? taxSummary,
+    double? total,
+    int? totalQuantity,
+    double? totalWithTax,
+    OrderType? type,
+    DateTime? updatedAt,
+  });
 }
 
-class OrderPatch extends PatchBase<Order, Order$> {
-  Order applyTo(Order entity) {
-    return entity.patchWithOrder(this);
-  }
+final class _OrderCopyWith implements OrderCopyWith {
+  const _OrderCopyWith(this._value);
 
-  OrderPatch withActive(bool? value) {
-    patchMap[Order$.active] = value;
-    return this;
+  final Order _value;
+
+  @override
+  Order call({
+    Object? active,
+    Object? billingAddress = _sentinel,
+    Object? code,
+    Object? couponCodes,
+    Object? createdAt,
+    Object? currencyCode,
+    Object? customFields = _sentinel,
+    Object? customer = _sentinel,
+    Object? discounts,
+    Object? fulfillments = _sentinel,
+    Object? history,
+    Object? id,
+    Object? lines,
+    Object? orderPlacedAt = _sentinel,
+    Object? payments = _sentinel,
+    Object? promotions,
+    Object? shipping,
+    Object? shippingAddress = _sentinel,
+    Object? shippingLines,
+    Object? shippingWithTax,
+    Object? state,
+    Object? subTotal,
+    Object? subTotalWithTax,
+    Object? surcharges,
+    Object? taxSummary,
+    Object? total,
+    Object? totalQuantity,
+    Object? totalWithTax,
+    Object? type,
+    Object? updatedAt,
+  }) {
+    _value;
+    return Order.fromTrusted(
+      active: active == null ? _value.active : active as bool,
+      billingAddress: _zorphyCopyWithIdentical(billingAddress, _sentinel)
+          ? _value.billingAddress
+          : billingAddress as OrderAddress?,
+      code: code == null ? _value.code : code as String,
+      couponCodes: couponCodes == null
+          ? _value.couponCodes
+          : couponCodes as List<String>,
+      createdAt: createdAt == null ? _value.createdAt : createdAt as DateTime,
+      currencyCode: currencyCode == null
+          ? _value.currencyCode
+          : currencyCode as CurrencyCode,
+      customFields: _zorphyCopyWithIdentical(customFields, _sentinel)
+          ? _value.customFields
+          : customFields as Map<String, dynamic>?,
+      customer: _zorphyCopyWithIdentical(customer, _sentinel)
+          ? _value.customer
+          : customer as Customer?,
+      discounts: discounts == null
+          ? _value.discounts
+          : discounts as List<Discount>,
+      fulfillments: _zorphyCopyWithIdentical(fulfillments, _sentinel)
+          ? _value.fulfillments
+          : fulfillments as List<Fulfillment>?,
+      history: history == null ? _value.history : history as HistoryEntryList,
+      id: id == null ? _value.id : id as String,
+      lines: lines == null ? _value.lines : lines as List<OrderLine>,
+      orderPlacedAt: _zorphyCopyWithIdentical(orderPlacedAt, _sentinel)
+          ? _value.orderPlacedAt
+          : orderPlacedAt as DateTime?,
+      payments: _zorphyCopyWithIdentical(payments, _sentinel)
+          ? _value.payments
+          : payments as List<Payment>?,
+      promotions: promotions == null
+          ? _value.promotions
+          : promotions as List<Promotion>,
+      shipping: shipping == null ? _value.shipping : shipping as double,
+      shippingAddress: _zorphyCopyWithIdentical(shippingAddress, _sentinel)
+          ? _value.shippingAddress
+          : shippingAddress as OrderAddress?,
+      shippingLines: shippingLines == null
+          ? _value.shippingLines
+          : shippingLines as List<ShippingLine>,
+      shippingWithTax: shippingWithTax == null
+          ? _value.shippingWithTax
+          : shippingWithTax as double,
+      state: state == null ? _value.state : state as String,
+      subTotal: subTotal == null ? _value.subTotal : subTotal as double,
+      subTotalWithTax: subTotalWithTax == null
+          ? _value.subTotalWithTax
+          : subTotalWithTax as double,
+      surcharges: surcharges == null
+          ? _value.surcharges
+          : surcharges as List<Surcharge>,
+      taxSummary: taxSummary == null
+          ? _value.taxSummary
+          : taxSummary as List<OrderTaxSummary>,
+      total: total == null ? _value.total : total as double,
+      totalQuantity: totalQuantity == null
+          ? _value.totalQuantity
+          : totalQuantity as int,
+      totalWithTax: totalWithTax == null
+          ? _value.totalWithTax
+          : totalWithTax as double,
+      type: type == null ? _value.type : type as OrderType,
+      updatedAt: updatedAt == null ? _value.updatedAt : updatedAt as DateTime,
+    );
+  }
+}
+
+final class OrderPatch implements ZorphyPatch<Order> {
+  OrderPatch({
+    PatchValue<bool> active = const PatchValue.unchanged(),
+    PatchValue<OrderAddress?> billingAddress = const PatchValue.unchanged(),
+    PatchValue<String> code = const PatchValue.unchanged(),
+    PatchValue<List<String>> couponCodes = const PatchValue.unchanged(),
+    PatchValue<DateTime> createdAt = const PatchValue.unchanged(),
+    PatchValue<CurrencyCode> currencyCode = const PatchValue.unchanged(),
+    PatchValue<Map<String, dynamic>?> customFields =
+        const PatchValue.unchanged(),
+    PatchValue<Customer?> customer = const PatchValue.unchanged(),
+    PatchValue<List<Discount>> discounts = const PatchValue.unchanged(),
+    PatchValue<List<Fulfillment>?> fulfillments = const PatchValue.unchanged(),
+    PatchValue<HistoryEntryList> history = const PatchValue.unchanged(),
+    PatchValue<String> id = const PatchValue.unchanged(),
+    PatchValue<List<OrderLine>> lines = const PatchValue.unchanged(),
+    PatchValue<DateTime?> orderPlacedAt = const PatchValue.unchanged(),
+    PatchValue<List<Payment>?> payments = const PatchValue.unchanged(),
+    PatchValue<List<Promotion>> promotions = const PatchValue.unchanged(),
+    PatchValue<double> shipping = const PatchValue.unchanged(),
+    PatchValue<OrderAddress?> shippingAddress = const PatchValue.unchanged(),
+    PatchValue<List<ShippingLine>> shippingLines = const PatchValue.unchanged(),
+    PatchValue<double> shippingWithTax = const PatchValue.unchanged(),
+    PatchValue<String> state = const PatchValue.unchanged(),
+    PatchValue<double> subTotal = const PatchValue.unchanged(),
+    PatchValue<double> subTotalWithTax = const PatchValue.unchanged(),
+    PatchValue<List<Surcharge>> surcharges = const PatchValue.unchanged(),
+    PatchValue<List<OrderTaxSummary>> taxSummary = const PatchValue.unchanged(),
+    PatchValue<double> total = const PatchValue.unchanged(),
+    PatchValue<int> totalQuantity = const PatchValue.unchanged(),
+    PatchValue<double> totalWithTax = const PatchValue.unchanged(),
+    PatchValue<OrderType> type = const PatchValue.unchanged(),
+    PatchValue<DateTime> updatedAt = const PatchValue.unchanged(),
+  }) : active = active,
+       billingAddress = billingAddress,
+       code = code,
+       couponCodes = couponCodes,
+       createdAt = createdAt,
+       currencyCode = currencyCode,
+       customFields = customFields,
+       customer = customer,
+       discounts = discounts,
+       fulfillments = fulfillments,
+       history = history,
+       id = id,
+       lines = lines,
+       orderPlacedAt = orderPlacedAt,
+       payments = payments,
+       promotions = promotions,
+       shipping = shipping,
+       shippingAddress = shippingAddress,
+       shippingLines = shippingLines,
+       shippingWithTax = shippingWithTax,
+       state = state,
+       subTotal = subTotal,
+       subTotalWithTax = subTotalWithTax,
+       surcharges = surcharges,
+       taxSummary = taxSummary,
+       total = total,
+       totalQuantity = totalQuantity,
+       totalWithTax = totalWithTax,
+       type = type,
+       updatedAt = updatedAt;
+
+  final PatchValue<bool> active;
+
+  final PatchValue<OrderAddress?> billingAddress;
+
+  final PatchValue<String> code;
+
+  final PatchValue<List<String>> couponCodes;
+
+  final PatchValue<DateTime> createdAt;
+
+  final PatchValue<CurrencyCode> currencyCode;
+
+  final PatchValue<Map<String, dynamic>?> customFields;
+
+  final PatchValue<Customer?> customer;
+
+  final PatchValue<List<Discount>> discounts;
+
+  final PatchValue<List<Fulfillment>?> fulfillments;
+
+  final PatchValue<HistoryEntryList> history;
+
+  final PatchValue<String> id;
+
+  final PatchValue<List<OrderLine>> lines;
+
+  final PatchValue<DateTime?> orderPlacedAt;
+
+  final PatchValue<List<Payment>?> payments;
+
+  final PatchValue<List<Promotion>> promotions;
+
+  final PatchValue<double> shipping;
+
+  final PatchValue<OrderAddress?> shippingAddress;
+
+  final PatchValue<List<ShippingLine>> shippingLines;
+
+  final PatchValue<double> shippingWithTax;
+
+  final PatchValue<String> state;
+
+  final PatchValue<double> subTotal;
+
+  final PatchValue<double> subTotalWithTax;
+
+  final PatchValue<List<Surcharge>> surcharges;
+
+  final PatchValue<List<OrderTaxSummary>> taxSummary;
+
+  final PatchValue<double> total;
+
+  final PatchValue<int> totalQuantity;
+
+  final PatchValue<double> totalWithTax;
+
+  final PatchValue<OrderType> type;
+
+  final PatchValue<DateTime> updatedAt;
+
+  OrderPatch withActive(bool value) {
+    return OrderPatch(
+      active: PatchValue.set(value),
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
   }
 
   OrderPatch withBillingAddress(OrderAddress? value) {
-    patchMap[Order$.billingAddress] = value;
-    return this;
+    return OrderPatch(
+      active: this.active,
+      billingAddress: PatchValue.set(value),
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
   }
 
-  OrderPatch withBillingAddressPatch(OrderAddressPatch patch) {
-    patchMap[Order$.billingAddress] = patch;
-    return this;
+  OrderPatch withCode(String value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: PatchValue.set(value),
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
   }
 
-  OrderPatch withBillingAddressPatchFunc(
-    OrderAddressPatch Function(OrderAddressPatch) patch,
-  ) {
-    patchMap[Order$.billingAddress] = (dynamic current) {
-      var currentPatch = OrderAddressPatch();
-      return patch(currentPatch).applyTo(current as OrderAddress);
-    };
-    return this;
+  OrderPatch withCouponCodes(List<String> value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: PatchValue.set(value),
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
   }
 
-  OrderPatch withCode(String? value) {
-    patchMap[Order$.code] = value;
-    return this;
+  OrderPatch withCreatedAt(DateTime value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: PatchValue.set(value),
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
   }
 
-  OrderPatch withCouponCodes(List<String>? value) {
-    patchMap[Order$.couponCodes] = value;
-    return this;
-  }
-
-  OrderPatch withCreatedAt(DateTime? value) {
-    patchMap[Order$.createdAt] = value;
-    return this;
-  }
-
-  OrderPatch withCurrencyCode(CurrencyCode? value) {
-    patchMap[Order$.currencyCode] = value;
-    return this;
+  OrderPatch withCurrencyCode(CurrencyCode value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: PatchValue.set(value),
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
   }
 
   OrderPatch withCustomFields(Map<String, dynamic>? value) {
-    patchMap[Order$.customFields] = value;
-    return this;
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: PatchValue.set(value),
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
   }
 
   OrderPatch withCustomer(Customer? value) {
-    patchMap[Order$.customer] = value;
-    return this;
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: PatchValue.set(value),
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
   }
 
-  OrderPatch withCustomerPatch(CustomerPatch patch) {
-    patchMap[Order$.customer] = patch;
-    return this;
-  }
-
-  OrderPatch withCustomerPatchFunc(
-    CustomerPatch Function(CustomerPatch) patch,
-  ) {
-    patchMap[Order$.customer] = (dynamic current) {
-      var currentPatch = CustomerPatch();
-      return patch(currentPatch).applyTo(current as Customer);
-    };
-    return this;
-  }
-
-  OrderPatch withDiscounts(List<Discount>? value) {
-    patchMap[Order$.discounts] = value;
-    return this;
-  }
-
-  OrderPatch updateDiscountsAt(
-    int index,
-    DiscountPatch Function(DiscountPatch) patch,
-  ) {
-    patchMap[Order$.discounts] = (List<dynamic> list) {
-      var updatedList = List<Discount>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(DiscountPatch())
-            .applyTo(updatedList[index] as Discount);
-      }
-      return updatedList;
-    };
-    return this;
+  OrderPatch withDiscounts(List<Discount> value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: PatchValue.set(value),
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
   }
 
   OrderPatch withFulfillments(List<Fulfillment>? value) {
-    patchMap[Order$.fulfillments] = value;
-    return this;
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: PatchValue.set(value),
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
   }
 
-  OrderPatch updateFulfillmentsAt(
-    int index,
-    FulfillmentPatch Function(FulfillmentPatch) patch,
-  ) {
-    patchMap[Order$.fulfillments] = (List<dynamic> list) {
-      var updatedList = List<Fulfillment>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(FulfillmentPatch())
-            .applyTo(updatedList[index] as Fulfillment);
-      }
-      return updatedList;
-    };
-    return this;
+  OrderPatch withHistory(HistoryEntryList value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: PatchValue.set(value),
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
   }
 
-  OrderPatch withHistory(HistoryEntryList? value) {
-    patchMap[Order$.history] = value;
-    return this;
+  OrderPatch withId(String value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: PatchValue.set(value),
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
   }
 
-  OrderPatch withHistoryPatch(HistoryEntryListPatch patch) {
-    patchMap[Order$.history] = patch;
-    return this;
-  }
-
-  OrderPatch withHistoryPatchFunc(
-    HistoryEntryListPatch Function(HistoryEntryListPatch) patch,
-  ) {
-    patchMap[Order$.history] = (dynamic current) {
-      var currentPatch = HistoryEntryListPatch();
-      return patch(currentPatch).applyTo(current as HistoryEntryList);
-    };
-    return this;
-  }
-
-  OrderPatch withId(String? value) {
-    patchMap[Order$.id] = value;
-    return this;
-  }
-
-  OrderPatch withLines(List<OrderLine>? value) {
-    patchMap[Order$.lines] = value;
-    return this;
-  }
-
-  OrderPatch updateLinesAt(
-    int index,
-    OrderLinePatch Function(OrderLinePatch) patch,
-  ) {
-    patchMap[Order$.lines] = (List<dynamic> list) {
-      var updatedList = List<OrderLine>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(OrderLinePatch())
-            .applyTo(updatedList[index] as OrderLine);
-      }
-      return updatedList;
-    };
-    return this;
+  OrderPatch withLines(List<OrderLine> value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: PatchValue.set(value),
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
   }
 
   OrderPatch withOrderPlacedAt(DateTime? value) {
-    patchMap[Order$.orderPlacedAt] = value;
-    return this;
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: PatchValue.set(value),
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
   }
 
   OrderPatch withPayments(List<Payment>? value) {
-    patchMap[Order$.payments] = value;
-    return this;
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: PatchValue.set(value),
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
   }
 
-  OrderPatch updatePaymentsAt(
-    int index,
-    PaymentPatch Function(PaymentPatch) patch,
-  ) {
-    patchMap[Order$.payments] = (List<dynamic> list) {
-      var updatedList = List<Payment>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(PaymentPatch())
-            .applyTo(updatedList[index] as Payment);
-      }
-      return updatedList;
-    };
-    return this;
+  OrderPatch withPromotions(List<Promotion> value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: PatchValue.set(value),
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
   }
 
-  OrderPatch withPromotions(List<Promotion>? value) {
-    patchMap[Order$.promotions] = value;
-    return this;
-  }
-
-  OrderPatch updatePromotionsAt(
-    int index,
-    PromotionPatch Function(PromotionPatch) patch,
-  ) {
-    patchMap[Order$.promotions] = (List<dynamic> list) {
-      var updatedList = List<Promotion>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(PromotionPatch())
-            .applyTo(updatedList[index] as Promotion);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  OrderPatch withShipping(double? value) {
-    patchMap[Order$.shipping] = value;
-    return this;
+  OrderPatch withShipping(double value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: PatchValue.set(value),
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
   }
 
   OrderPatch withShippingAddress(OrderAddress? value) {
-    patchMap[Order$.shippingAddress] = value;
-    return this;
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: PatchValue.set(value),
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
   }
 
-  OrderPatch withShippingAddressPatch(OrderAddressPatch patch) {
-    patchMap[Order$.shippingAddress] = patch;
-    return this;
+  OrderPatch withShippingLines(List<ShippingLine> value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: PatchValue.set(value),
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
   }
 
-  OrderPatch withShippingAddressPatchFunc(
-    OrderAddressPatch Function(OrderAddressPatch) patch,
-  ) {
-    patchMap[Order$.shippingAddress] = (dynamic current) {
-      var currentPatch = OrderAddressPatch();
-      return patch(currentPatch).applyTo(current as OrderAddress);
+  OrderPatch withShippingWithTax(double value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: PatchValue.set(value),
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  OrderPatch withState(String value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: PatchValue.set(value),
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  OrderPatch withSubTotal(double value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: PatchValue.set(value),
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  OrderPatch withSubTotalWithTax(double value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: PatchValue.set(value),
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  OrderPatch withSurcharges(List<Surcharge> value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: PatchValue.set(value),
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  OrderPatch withTaxSummary(List<OrderTaxSummary> value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: PatchValue.set(value),
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  OrderPatch withTotal(double value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: PatchValue.set(value),
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  OrderPatch withTotalQuantity(int value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: PatchValue.set(value),
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  OrderPatch withTotalWithTax(double value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: PatchValue.set(value),
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  OrderPatch withType(OrderType value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: PatchValue.set(value),
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  OrderPatch withUpdatedAt(DateTime value) {
+    return OrderPatch(
+      active: this.active,
+      billingAddress: this.billingAddress,
+      code: this.code,
+      couponCodes: this.couponCodes,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      customer: this.customer,
+      discounts: this.discounts,
+      fulfillments: this.fulfillments,
+      history: this.history,
+      id: this.id,
+      lines: this.lines,
+      orderPlacedAt: this.orderPlacedAt,
+      payments: this.payments,
+      promotions: this.promotions,
+      shipping: this.shipping,
+      shippingAddress: this.shippingAddress,
+      shippingLines: this.shippingLines,
+      shippingWithTax: this.shippingWithTax,
+      state: this.state,
+      subTotal: this.subTotal,
+      subTotalWithTax: this.subTotalWithTax,
+      surcharges: this.surcharges,
+      taxSummary: this.taxSummary,
+      total: this.total,
+      totalQuantity: this.totalQuantity,
+      totalWithTax: this.totalWithTax,
+      type: this.type,
+      updatedAt: PatchValue.set(value),
+    );
+  }
+
+  @override
+  bool get isEmpty {
+    return active.isUnchanged &&
+        billingAddress.isUnchanged &&
+        code.isUnchanged &&
+        couponCodes.isUnchanged &&
+        createdAt.isUnchanged &&
+        currencyCode.isUnchanged &&
+        customFields.isUnchanged &&
+        customer.isUnchanged &&
+        discounts.isUnchanged &&
+        fulfillments.isUnchanged &&
+        history.isUnchanged &&
+        id.isUnchanged &&
+        lines.isUnchanged &&
+        orderPlacedAt.isUnchanged &&
+        payments.isUnchanged &&
+        promotions.isUnchanged &&
+        shipping.isUnchanged &&
+        shippingAddress.isUnchanged &&
+        shippingLines.isUnchanged &&
+        shippingWithTax.isUnchanged &&
+        state.isUnchanged &&
+        subTotal.isUnchanged &&
+        subTotalWithTax.isUnchanged &&
+        surcharges.isUnchanged &&
+        taxSummary.isUnchanged &&
+        total.isUnchanged &&
+        totalQuantity.isUnchanged &&
+        totalWithTax.isUnchanged &&
+        type.isUnchanged &&
+        updatedAt.isUnchanged;
+  }
+
+  @override
+  bool get isNotEmpty {
+    return !isEmpty;
+  }
+
+  @override
+  Set<String> get changedPaths {
+    final paths = <String>{};
+    for (final pointer in this.active.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.activePointer
+            : '${Order.activePointer}$pointer',
+      );
+    }
+    for (final pointer in this.billingAddress.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.billingAddressPointer
+            : '${Order.billingAddressPointer}$pointer',
+      );
+    }
+    for (final pointer in this.code.changedPaths) {
+      paths.add(
+        pointer.isEmpty ? Order.codePointer : '${Order.codePointer}$pointer',
+      );
+    }
+    for (final pointer in this.couponCodes.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.couponCodesPointer
+            : '${Order.couponCodesPointer}$pointer',
+      );
+    }
+    for (final pointer in this.createdAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.createdAtPointer
+            : '${Order.createdAtPointer}$pointer',
+      );
+    }
+    for (final pointer in this.currencyCode.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.currencyCodePointer
+            : '${Order.currencyCodePointer}$pointer',
+      );
+    }
+    for (final pointer in this.customFields.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.customFieldsPointer
+            : '${Order.customFieldsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.customer.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.customerPointer
+            : '${Order.customerPointer}$pointer',
+      );
+    }
+    for (final pointer in this.discounts.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.discountsPointer
+            : '${Order.discountsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.fulfillments.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.fulfillmentsPointer
+            : '${Order.fulfillmentsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.history.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.historyPointer
+            : '${Order.historyPointer}$pointer',
+      );
+    }
+    for (final pointer in this.id.changedPaths) {
+      paths.add(
+        pointer.isEmpty ? Order.idPointer : '${Order.idPointer}$pointer',
+      );
+    }
+    for (final pointer in this.lines.changedPaths) {
+      paths.add(
+        pointer.isEmpty ? Order.linesPointer : '${Order.linesPointer}$pointer',
+      );
+    }
+    for (final pointer in this.orderPlacedAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.orderPlacedAtPointer
+            : '${Order.orderPlacedAtPointer}$pointer',
+      );
+    }
+    for (final pointer in this.payments.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.paymentsPointer
+            : '${Order.paymentsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.promotions.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.promotionsPointer
+            : '${Order.promotionsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.shipping.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.shippingPointer
+            : '${Order.shippingPointer}$pointer',
+      );
+    }
+    for (final pointer in this.shippingAddress.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.shippingAddressPointer
+            : '${Order.shippingAddressPointer}$pointer',
+      );
+    }
+    for (final pointer in this.shippingLines.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.shippingLinesPointer
+            : '${Order.shippingLinesPointer}$pointer',
+      );
+    }
+    for (final pointer in this.shippingWithTax.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.shippingWithTaxPointer
+            : '${Order.shippingWithTaxPointer}$pointer',
+      );
+    }
+    for (final pointer in this.state.changedPaths) {
+      paths.add(
+        pointer.isEmpty ? Order.statePointer : '${Order.statePointer}$pointer',
+      );
+    }
+    for (final pointer in this.subTotal.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.subTotalPointer
+            : '${Order.subTotalPointer}$pointer',
+      );
+    }
+    for (final pointer in this.subTotalWithTax.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.subTotalWithTaxPointer
+            : '${Order.subTotalWithTaxPointer}$pointer',
+      );
+    }
+    for (final pointer in this.surcharges.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.surchargesPointer
+            : '${Order.surchargesPointer}$pointer',
+      );
+    }
+    for (final pointer in this.taxSummary.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.taxSummaryPointer
+            : '${Order.taxSummaryPointer}$pointer',
+      );
+    }
+    for (final pointer in this.total.changedPaths) {
+      paths.add(
+        pointer.isEmpty ? Order.totalPointer : '${Order.totalPointer}$pointer',
+      );
+    }
+    for (final pointer in this.totalQuantity.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.totalQuantityPointer
+            : '${Order.totalQuantityPointer}$pointer',
+      );
+    }
+    for (final pointer in this.totalWithTax.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.totalWithTaxPointer
+            : '${Order.totalWithTaxPointer}$pointer',
+      );
+    }
+    for (final pointer in this.type.changedPaths) {
+      paths.add(
+        pointer.isEmpty ? Order.typePointer : '${Order.typePointer}$pointer',
+      );
+    }
+    for (final pointer in this.updatedAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Order.updatedAtPointer
+            : '${Order.updatedAtPointer}$pointer',
+      );
+    }
+    return paths;
+  }
+
+  @override
+  Order apply(covariant Order target) {
+    if (isEmpty) return target;
+    return target.copyWith(
+      active: this.active.isUnchanged ? target.active : this.active.valueOrNull,
+      billingAddress: this.billingAddress.isUnchanged
+          ? target.billingAddress
+          : this.billingAddress.valueOrNull,
+      code: this.code.isUnchanged ? target.code : this.code.valueOrNull,
+      couponCodes: this.couponCodes.isUnchanged
+          ? target.couponCodes
+          : this.couponCodes.valueOrNull,
+      createdAt: this.createdAt.isUnchanged
+          ? target.createdAt
+          : this.createdAt.valueOrNull,
+      currencyCode: this.currencyCode.isUnchanged
+          ? target.currencyCode
+          : this.currencyCode.valueOrNull,
+      customFields: this.customFields.isUnchanged
+          ? target.customFields
+          : this.customFields.valueOrNull,
+      customer: this.customer.isUnchanged
+          ? target.customer
+          : this.customer.valueOrNull,
+      discounts: this.discounts.isUnchanged
+          ? target.discounts
+          : this.discounts.valueOrNull,
+      fulfillments: this.fulfillments.isUnchanged
+          ? target.fulfillments
+          : this.fulfillments.valueOrNull,
+      history: this.history.isUnchanged
+          ? target.history
+          : this.history.valueOrNull,
+      id: this.id.isUnchanged ? target.id : this.id.valueOrNull,
+      lines: this.lines.isUnchanged ? target.lines : this.lines.valueOrNull,
+      orderPlacedAt: this.orderPlacedAt.isUnchanged
+          ? target.orderPlacedAt
+          : this.orderPlacedAt.valueOrNull,
+      payments: this.payments.isUnchanged
+          ? target.payments
+          : this.payments.valueOrNull,
+      promotions: this.promotions.isUnchanged
+          ? target.promotions
+          : this.promotions.valueOrNull,
+      shipping: this.shipping.isUnchanged
+          ? target.shipping
+          : this.shipping.valueOrNull,
+      shippingAddress: this.shippingAddress.isUnchanged
+          ? target.shippingAddress
+          : this.shippingAddress.valueOrNull,
+      shippingLines: this.shippingLines.isUnchanged
+          ? target.shippingLines
+          : this.shippingLines.valueOrNull,
+      shippingWithTax: this.shippingWithTax.isUnchanged
+          ? target.shippingWithTax
+          : this.shippingWithTax.valueOrNull,
+      state: this.state.isUnchanged ? target.state : this.state.valueOrNull,
+      subTotal: this.subTotal.isUnchanged
+          ? target.subTotal
+          : this.subTotal.valueOrNull,
+      subTotalWithTax: this.subTotalWithTax.isUnchanged
+          ? target.subTotalWithTax
+          : this.subTotalWithTax.valueOrNull,
+      surcharges: this.surcharges.isUnchanged
+          ? target.surcharges
+          : this.surcharges.valueOrNull,
+      taxSummary: this.taxSummary.isUnchanged
+          ? target.taxSummary
+          : this.taxSummary.valueOrNull,
+      total: this.total.isUnchanged ? target.total : this.total.valueOrNull,
+      totalQuantity: this.totalQuantity.isUnchanged
+          ? target.totalQuantity
+          : this.totalQuantity.valueOrNull,
+      totalWithTax: this.totalWithTax.isUnchanged
+          ? target.totalWithTax
+          : this.totalWithTax.valueOrNull,
+      type: this.type.isUnchanged ? target.type : this.type.valueOrNull,
+      updatedAt: this.updatedAt.isUnchanged
+          ? target.updatedAt
+          : this.updatedAt.valueOrNull,
+    );
+  }
+
+  @override
+  OrderPatch compose(ZorphyPatch<Order> next) {
+    if (next.isEmpty) return this;
+    if (next is! OrderPatch) {
+      throw ArgumentError.value(
+        next,
+        'next',
+        'OrderPatch cannot compose ${next.runtimeType}',
+      );
+    }
+    if (isEmpty) return next;
+    return OrderPatch(
+      active: next.active.isUnchanged ? this.active : next.active,
+      billingAddress: next.billingAddress.isUnchanged
+          ? this.billingAddress
+          : next.billingAddress,
+      code: next.code.isUnchanged ? this.code : next.code,
+      couponCodes: next.couponCodes.isUnchanged
+          ? this.couponCodes
+          : next.couponCodes,
+      createdAt: next.createdAt.isUnchanged ? this.createdAt : next.createdAt,
+      currencyCode: next.currencyCode.isUnchanged
+          ? this.currencyCode
+          : next.currencyCode,
+      customFields: next.customFields.isUnchanged
+          ? this.customFields
+          : next.customFields,
+      customer: next.customer.isUnchanged ? this.customer : next.customer,
+      discounts: next.discounts.isUnchanged ? this.discounts : next.discounts,
+      fulfillments: next.fulfillments.isUnchanged
+          ? this.fulfillments
+          : next.fulfillments,
+      history: next.history.isUnchanged ? this.history : next.history,
+      id: next.id.isUnchanged ? this.id : next.id,
+      lines: next.lines.isUnchanged ? this.lines : next.lines,
+      orderPlacedAt: next.orderPlacedAt.isUnchanged
+          ? this.orderPlacedAt
+          : next.orderPlacedAt,
+      payments: next.payments.isUnchanged ? this.payments : next.payments,
+      promotions: next.promotions.isUnchanged
+          ? this.promotions
+          : next.promotions,
+      shipping: next.shipping.isUnchanged ? this.shipping : next.shipping,
+      shippingAddress: next.shippingAddress.isUnchanged
+          ? this.shippingAddress
+          : next.shippingAddress,
+      shippingLines: next.shippingLines.isUnchanged
+          ? this.shippingLines
+          : next.shippingLines,
+      shippingWithTax: next.shippingWithTax.isUnchanged
+          ? this.shippingWithTax
+          : next.shippingWithTax,
+      state: next.state.isUnchanged ? this.state : next.state,
+      subTotal: next.subTotal.isUnchanged ? this.subTotal : next.subTotal,
+      subTotalWithTax: next.subTotalWithTax.isUnchanged
+          ? this.subTotalWithTax
+          : next.subTotalWithTax,
+      surcharges: next.surcharges.isUnchanged
+          ? this.surcharges
+          : next.surcharges,
+      taxSummary: next.taxSummary.isUnchanged
+          ? this.taxSummary
+          : next.taxSummary,
+      total: next.total.isUnchanged ? this.total : next.total,
+      totalQuantity: next.totalQuantity.isUnchanged
+          ? this.totalQuantity
+          : next.totalQuantity,
+      totalWithTax: next.totalWithTax.isUnchanged
+          ? this.totalWithTax
+          : next.totalWithTax,
+      type: next.type.isUnchanged ? this.type : next.type,
+      updatedAt: next.updatedAt.isUnchanged ? this.updatedAt : next.updatedAt,
+    );
+  }
+
+  @override
+  OrderPatch invert(Order before) {
+    return OrderPatch(
+      active: this.active.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.active),
+      billingAddress: this.billingAddress.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.billingAddress),
+      code: this.code.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.code),
+      couponCodes: this.couponCodes.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.couponCodes),
+      createdAt: this.createdAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.createdAt),
+      currencyCode: this.currencyCode.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.currencyCode),
+      customFields: this.customFields.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.customFields),
+      customer: this.customer.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.customer),
+      discounts: this.discounts.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.discounts),
+      fulfillments: this.fulfillments.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.fulfillments),
+      history: this.history.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.history),
+      id: this.id.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.id),
+      lines: this.lines.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.lines),
+      orderPlacedAt: this.orderPlacedAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.orderPlacedAt),
+      payments: this.payments.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.payments),
+      promotions: this.promotions.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.promotions),
+      shipping: this.shipping.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.shipping),
+      shippingAddress: this.shippingAddress.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.shippingAddress),
+      shippingLines: this.shippingLines.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.shippingLines),
+      shippingWithTax: this.shippingWithTax.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.shippingWithTax),
+      state: this.state.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.state),
+      subTotal: this.subTotal.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.subTotal),
+      subTotalWithTax: this.subTotalWithTax.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.subTotalWithTax),
+      surcharges: this.surcharges.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.surcharges),
+      taxSummary: this.taxSummary.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.taxSummary),
+      total: this.total.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.total),
+      totalQuantity: this.totalQuantity.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.totalQuantity),
+      totalWithTax: this.totalWithTax.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.totalWithTax),
+      type: this.type.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.type),
+      updatedAt: this.updatedAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.updatedAt),
+    );
+  }
+
+  @override
+  Map<String, Object?> toWire() {
+    final wire = <String, Object?>{};
+    if (this.active.isSet) wire['active'] = this.active.valueOrNull;
+    if (this.billingAddress.isSet)
+      wire['billingAddress'] = this.billingAddress.valueOrNull;
+    if (this.code.isSet) wire['code'] = this.code.valueOrNull;
+    if (this.couponCodes.isSet)
+      wire['couponCodes'] = this.couponCodes.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.createdAt.isSet)
+      wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
+    if (this.currencyCode.isSet)
+      wire['currencyCode'] = this.currencyCode.valueOrNull == null
+          ? null
+          : EnumName(this.currencyCode.valueOrNull!).name;
+    if (this.customFields.isSet)
+      wire['customFields'] = this.customFields.valueOrNull?.map(
+        (key, value) => MapEntry(key, value),
+      );
+    if (this.customer.isSet) wire['customer'] = this.customer.valueOrNull;
+    if (this.discounts.isSet)
+      wire['discounts'] = this.discounts.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.fulfillments.isSet)
+      wire['fulfillments'] = this.fulfillments.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.history.isSet) wire['history'] = this.history.valueOrNull;
+    if (this.id.isSet) wire['id'] = this.id.valueOrNull;
+    if (this.lines.isSet)
+      wire['lines'] = this.lines.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.orderPlacedAt.isSet)
+      wire['orderPlacedAt'] = this.orderPlacedAt.valueOrNull?.toIso8601String();
+    if (this.payments.isSet)
+      wire['payments'] = this.payments.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.promotions.isSet)
+      wire['promotions'] = this.promotions.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.shipping.isSet) wire['shipping'] = this.shipping.valueOrNull;
+    if (this.shippingAddress.isSet)
+      wire['shippingAddress'] = this.shippingAddress.valueOrNull;
+    if (this.shippingLines.isSet)
+      wire['shippingLines'] = this.shippingLines.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.shippingWithTax.isSet)
+      wire['shippingWithTax'] = this.shippingWithTax.valueOrNull;
+    if (this.state.isSet) wire['state'] = this.state.valueOrNull;
+    if (this.subTotal.isSet) wire['subTotal'] = this.subTotal.valueOrNull;
+    if (this.subTotalWithTax.isSet)
+      wire['subTotalWithTax'] = this.subTotalWithTax.valueOrNull;
+    if (this.surcharges.isSet)
+      wire['surcharges'] = this.surcharges.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.taxSummary.isSet)
+      wire['taxSummary'] = this.taxSummary.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.total.isSet) wire['total'] = this.total.valueOrNull;
+    if (this.totalQuantity.isSet)
+      wire['totalQuantity'] = this.totalQuantity.valueOrNull;
+    if (this.totalWithTax.isSet)
+      wire['totalWithTax'] = this.totalWithTax.valueOrNull;
+    if (this.type.isSet)
+      wire['type'] = this.type.valueOrNull == null
+          ? null
+          : EnumName(this.type.valueOrNull!).name;
+    if (this.updatedAt.isSet)
+      wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
+    return wire;
+  }
+
+  Map<String, Object?> toEnvelope({Object? principalKey}) {
+    return <String, Object?>{
+      'entityType': 'Order',
+      'patchKind': 'Order',
+      'principalKey': principalKey,
+      'ops': toWire(),
     };
-    return this;
   }
 
-  OrderPatch withShippingLines(List<ShippingLine>? value) {
-    patchMap[Order$.shippingLines] = value;
-    return this;
+  static OrderPatch diff(Order previous, Order next) {
+    if (identical(previous, next)) return OrderPatch();
+    final patch_active = previous.active != next.active
+        ? PatchValue<bool>.set(next.active)
+        : const PatchValue<bool>.unchanged();
+    final patch_billingAddress = previous.billingAddress != next.billingAddress
+        ? PatchValue<OrderAddress?>.set(next.billingAddress)
+        : const PatchValue<OrderAddress?>.unchanged();
+    final patch_code = previous.code != next.code
+        ? PatchValue<String>.set(next.code)
+        : const PatchValue<String>.unchanged();
+    final patch_couponCodes =
+        !zorphyCollectionEquals(previous.couponCodes, next.couponCodes)
+        ? PatchValue<List<String>>.set(next.couponCodes)
+        : const PatchValue<List<String>>.unchanged();
+    final patch_createdAt = previous.createdAt != next.createdAt
+        ? PatchValue<DateTime>.set(next.createdAt)
+        : const PatchValue<DateTime>.unchanged();
+    final patch_currencyCode = previous.currencyCode != next.currencyCode
+        ? PatchValue<CurrencyCode>.set(next.currencyCode)
+        : const PatchValue<CurrencyCode>.unchanged();
+    final patch_customFields =
+        !zorphyCollectionEquals(previous.customFields, next.customFields)
+        ? PatchValue<Map<String, dynamic>?>.set(next.customFields)
+        : const PatchValue<Map<String, dynamic>?>.unchanged();
+    final patch_customer = previous.customer != next.customer
+        ? PatchValue<Customer?>.set(next.customer)
+        : const PatchValue<Customer?>.unchanged();
+    final patch_discounts =
+        !zorphyCollectionEquals(previous.discounts, next.discounts)
+        ? PatchValue<List<Discount>>.set(next.discounts)
+        : const PatchValue<List<Discount>>.unchanged();
+    final patch_fulfillments =
+        !zorphyCollectionEquals(previous.fulfillments, next.fulfillments)
+        ? PatchValue<List<Fulfillment>?>.set(next.fulfillments)
+        : const PatchValue<List<Fulfillment>?>.unchanged();
+    final patch_history = previous.history != next.history
+        ? PatchValue<HistoryEntryList>.set(next.history)
+        : const PatchValue<HistoryEntryList>.unchanged();
+    final patch_id = previous.id != next.id
+        ? PatchValue<String>.set(next.id)
+        : const PatchValue<String>.unchanged();
+    final patch_lines = !zorphyCollectionEquals(previous.lines, next.lines)
+        ? PatchValue<List<OrderLine>>.set(next.lines)
+        : const PatchValue<List<OrderLine>>.unchanged();
+    final patch_orderPlacedAt = previous.orderPlacedAt != next.orderPlacedAt
+        ? PatchValue<DateTime?>.set(next.orderPlacedAt)
+        : const PatchValue<DateTime?>.unchanged();
+    final patch_payments =
+        !zorphyCollectionEquals(previous.payments, next.payments)
+        ? PatchValue<List<Payment>?>.set(next.payments)
+        : const PatchValue<List<Payment>?>.unchanged();
+    final patch_promotions =
+        !zorphyCollectionEquals(previous.promotions, next.promotions)
+        ? PatchValue<List<Promotion>>.set(next.promotions)
+        : const PatchValue<List<Promotion>>.unchanged();
+    final patch_shipping = previous.shipping != next.shipping
+        ? PatchValue<double>.set(next.shipping)
+        : const PatchValue<double>.unchanged();
+    final patch_shippingAddress =
+        previous.shippingAddress != next.shippingAddress
+        ? PatchValue<OrderAddress?>.set(next.shippingAddress)
+        : const PatchValue<OrderAddress?>.unchanged();
+    final patch_shippingLines =
+        !zorphyCollectionEquals(previous.shippingLines, next.shippingLines)
+        ? PatchValue<List<ShippingLine>>.set(next.shippingLines)
+        : const PatchValue<List<ShippingLine>>.unchanged();
+    final patch_shippingWithTax =
+        previous.shippingWithTax != next.shippingWithTax
+        ? PatchValue<double>.set(next.shippingWithTax)
+        : const PatchValue<double>.unchanged();
+    final patch_state = previous.state != next.state
+        ? PatchValue<String>.set(next.state)
+        : const PatchValue<String>.unchanged();
+    final patch_subTotal = previous.subTotal != next.subTotal
+        ? PatchValue<double>.set(next.subTotal)
+        : const PatchValue<double>.unchanged();
+    final patch_subTotalWithTax =
+        previous.subTotalWithTax != next.subTotalWithTax
+        ? PatchValue<double>.set(next.subTotalWithTax)
+        : const PatchValue<double>.unchanged();
+    final patch_surcharges =
+        !zorphyCollectionEquals(previous.surcharges, next.surcharges)
+        ? PatchValue<List<Surcharge>>.set(next.surcharges)
+        : const PatchValue<List<Surcharge>>.unchanged();
+    final patch_taxSummary =
+        !zorphyCollectionEquals(previous.taxSummary, next.taxSummary)
+        ? PatchValue<List<OrderTaxSummary>>.set(next.taxSummary)
+        : const PatchValue<List<OrderTaxSummary>>.unchanged();
+    final patch_total = previous.total != next.total
+        ? PatchValue<double>.set(next.total)
+        : const PatchValue<double>.unchanged();
+    final patch_totalQuantity = previous.totalQuantity != next.totalQuantity
+        ? PatchValue<int>.set(next.totalQuantity)
+        : const PatchValue<int>.unchanged();
+    final patch_totalWithTax = previous.totalWithTax != next.totalWithTax
+        ? PatchValue<double>.set(next.totalWithTax)
+        : const PatchValue<double>.unchanged();
+    final patch_type = previous.type != next.type
+        ? PatchValue<OrderType>.set(next.type)
+        : const PatchValue<OrderType>.unchanged();
+    final patch_updatedAt = previous.updatedAt != next.updatedAt
+        ? PatchValue<DateTime>.set(next.updatedAt)
+        : const PatchValue<DateTime>.unchanged();
+    return OrderPatch(
+      active: patch_active,
+      billingAddress: patch_billingAddress,
+      code: patch_code,
+      couponCodes: patch_couponCodes,
+      createdAt: patch_createdAt,
+      currencyCode: patch_currencyCode,
+      customFields: patch_customFields,
+      customer: patch_customer,
+      discounts: patch_discounts,
+      fulfillments: patch_fulfillments,
+      history: patch_history,
+      id: patch_id,
+      lines: patch_lines,
+      orderPlacedAt: patch_orderPlacedAt,
+      payments: patch_payments,
+      promotions: patch_promotions,
+      shipping: patch_shipping,
+      shippingAddress: patch_shippingAddress,
+      shippingLines: patch_shippingLines,
+      shippingWithTax: patch_shippingWithTax,
+      state: patch_state,
+      subTotal: patch_subTotal,
+      subTotalWithTax: patch_subTotalWithTax,
+      surcharges: patch_surcharges,
+      taxSummary: patch_taxSummary,
+      total: patch_total,
+      totalQuantity: patch_totalQuantity,
+      totalWithTax: patch_totalWithTax,
+      type: patch_type,
+      updatedAt: patch_updatedAt,
+    );
   }
 
-  OrderPatch updateShippingLinesAt(
-    int index,
-    ShippingLinePatch Function(ShippingLinePatch) patch,
-  ) {
-    patchMap[Order$.shippingLines] = (List<dynamic> list) {
-      var updatedList = List<ShippingLine>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(ShippingLinePatch())
-            .applyTo(updatedList[index] as ShippingLine);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  OrderPatch withShippingWithTax(double? value) {
-    patchMap[Order$.shippingWithTax] = value;
-    return this;
-  }
-
-  OrderPatch withState(String? value) {
-    patchMap[Order$.state] = value;
-    return this;
-  }
-
-  OrderPatch withSubTotal(double? value) {
-    patchMap[Order$.subTotal] = value;
-    return this;
-  }
-
-  OrderPatch withSubTotalWithTax(double? value) {
-    patchMap[Order$.subTotalWithTax] = value;
-    return this;
-  }
-
-  OrderPatch withSurcharges(List<Surcharge>? value) {
-    patchMap[Order$.surcharges] = value;
-    return this;
-  }
-
-  OrderPatch updateSurchargesAt(
-    int index,
-    SurchargePatch Function(SurchargePatch) patch,
-  ) {
-    patchMap[Order$.surcharges] = (List<dynamic> list) {
-      var updatedList = List<Surcharge>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(SurchargePatch())
-            .applyTo(updatedList[index] as Surcharge);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  OrderPatch withTaxSummary(List<OrderTaxSummary>? value) {
-    patchMap[Order$.taxSummary] = value;
-    return this;
-  }
-
-  OrderPatch updateTaxSummaryAt(
-    int index,
-    OrderTaxSummaryPatch Function(OrderTaxSummaryPatch) patch,
-  ) {
-    patchMap[Order$.taxSummary] = (List<dynamic> list) {
-      var updatedList = List<OrderTaxSummary>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(OrderTaxSummaryPatch())
-            .applyTo(updatedList[index] as OrderTaxSummary);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  OrderPatch withTotal(double? value) {
-    patchMap[Order$.total] = value;
-    return this;
-  }
-
-  OrderPatch withTotalQuantity(int? value) {
-    patchMap[Order$.totalQuantity] = value;
-    return this;
-  }
-
-  OrderPatch withTotalWithTax(double? value) {
-    patchMap[Order$.totalWithTax] = value;
-    return this;
-  }
-
-  OrderPatch withType(OrderType? value) {
-    patchMap[Order$.type] = value;
-    return this;
-  }
-
-  OrderPatch withUpdatedAt(DateTime? value) {
-    patchMap[Order$.updatedAt] = value;
-    return this;
+  static ZorphyBoundaryResult<OrderPatch> fromWire(Map<String, Object?> raw) {
+    final violations = <FieldViolation>[];
+    final ops = ZorphyPatchWire.opsOf(raw, '', violations);
+    final prefix = ZorphyPatchWire.opsPathOf(raw);
+    PatchValue<bool>? activeValue;
+    if (ops != null && ops.containsKey('active')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['active'],
+        '$prefix/active',
+        violations,
+      );
+      activeValue = (() {
+        final activeDecoded = ZorphyPatchWire.as<bool>(
+          rawValue,
+          '$prefix/active',
+          violations,
+        );
+        return activeDecoded == null
+            ? null
+            : PatchValue<bool>.set(activeDecoded);
+      })();
+    }
+    PatchValue<OrderAddress?>? billingAddressValue;
+    if (ops != null && ops.containsKey('billingAddress')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['billingAddress'],
+        '$prefix/billingAddress',
+        violations,
+      );
+      billingAddressValue = (() {
+        if (rawValue == null) return PatchValue<OrderAddress?>.set(null);
+        final billingAddressDecoded = ZorphyPatchWire.as<OrderAddress>(
+          rawValue,
+          '$prefix/billingAddress',
+          violations,
+        );
+        return billingAddressDecoded == null
+            ? null
+            : PatchValue<OrderAddress?>.set(billingAddressDecoded);
+      })();
+    }
+    PatchValue<String>? codeValue;
+    if (ops != null && ops.containsKey('code')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['code'],
+        '$prefix/code',
+        violations,
+      );
+      codeValue = (() {
+        final codeDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/code',
+          violations,
+        );
+        return codeDecoded == null ? null : PatchValue<String>.set(codeDecoded);
+      })();
+    }
+    PatchValue<List<String>>? couponCodesValue;
+    if (ops != null && ops.containsKey('couponCodes')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['couponCodes'],
+        '$prefix/couponCodes',
+        violations,
+      );
+      couponCodesValue = (() {
+        final couponCodesDecoded = ZorphyPatchWire.listValue<String>(
+          rawValue,
+          '$prefix/couponCodes',
+          violations,
+          (element, elementPath, violations) =>
+              ZorphyPatchWire.as<String>(element, elementPath, violations),
+        );
+        return couponCodesDecoded == null
+            ? null
+            : PatchValue<List<String>>.set(couponCodesDecoded);
+      })();
+    }
+    PatchValue<DateTime>? createdAtValue;
+    if (ops != null && ops.containsKey('createdAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['createdAt'],
+        '$prefix/createdAt',
+        violations,
+      );
+      createdAtValue = (() {
+        final createdAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/createdAt',
+          violations,
+        );
+        return createdAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(createdAtDecoded);
+      })();
+    }
+    PatchValue<CurrencyCode>? currencyCodeValue;
+    if (ops != null && ops.containsKey('currencyCode')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['currencyCode'],
+        '$prefix/currencyCode',
+        violations,
+      );
+      currencyCodeValue = (() {
+        final currencyCodeDecoded = ZorphyPatchWire.enumByName<CurrencyCode>(
+          CurrencyCode.values,
+          rawValue,
+          '$prefix/currencyCode',
+          violations,
+        );
+        return currencyCodeDecoded == null
+            ? null
+            : PatchValue<CurrencyCode>.set(currencyCodeDecoded);
+      })();
+    }
+    PatchValue<Map<String, dynamic>?>? customFieldsValue;
+    if (ops != null && ops.containsKey('customFields')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['customFields'],
+        '$prefix/customFields',
+        violations,
+      );
+      customFieldsValue = (() {
+        if (rawValue == null)
+          return PatchValue<Map<String, dynamic>?>.set(null);
+        final customFieldsDecoded = ZorphyPatchWire.mapValue<String, dynamic>(
+          rawValue,
+          '$prefix/customFields',
+          violations,
+          decodeKey: (key, keyPath, violations) =>
+              ZorphyPatchWire.as<String>(key, keyPath, violations),
+          decodeValue: (entry, entryPath, violations) =>
+              ZorphyPatchWire.as<dynamic>(
+                entry,
+                entryPath,
+                violations,
+                nullable: true,
+              ),
+        );
+        return customFieldsDecoded == null
+            ? null
+            : PatchValue<Map<String, dynamic>?>.set(customFieldsDecoded);
+      })();
+    }
+    PatchValue<Customer?>? customerValue;
+    if (ops != null && ops.containsKey('customer')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['customer'],
+        '$prefix/customer',
+        violations,
+      );
+      customerValue = (() {
+        if (rawValue == null) return PatchValue<Customer?>.set(null);
+        final customerDecoded = ZorphyPatchWire.as<Customer>(
+          rawValue,
+          '$prefix/customer',
+          violations,
+        );
+        return customerDecoded == null
+            ? null
+            : PatchValue<Customer?>.set(customerDecoded);
+      })();
+    }
+    PatchValue<List<Discount>>? discountsValue;
+    if (ops != null && ops.containsKey('discounts')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['discounts'],
+        '$prefix/discounts',
+        violations,
+      );
+      discountsValue = (() {
+        final discountsDecoded = ZorphyPatchWire.listValue<Discount>(
+          rawValue,
+          '$prefix/discounts',
+          violations,
+          (element, elementPath, violations) =>
+              ZorphyPatchWire.as<Discount>(element, elementPath, violations),
+        );
+        return discountsDecoded == null
+            ? null
+            : PatchValue<List<Discount>>.set(discountsDecoded);
+      })();
+    }
+    PatchValue<List<Fulfillment>?>? fulfillmentsValue;
+    if (ops != null && ops.containsKey('fulfillments')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['fulfillments'],
+        '$prefix/fulfillments',
+        violations,
+      );
+      fulfillmentsValue = (() {
+        if (rawValue == null) return PatchValue<List<Fulfillment>?>.set(null);
+        final fulfillmentsDecoded = ZorphyPatchWire.listValue<Fulfillment>(
+          rawValue,
+          '$prefix/fulfillments',
+          violations,
+          (element, elementPath, violations) =>
+              ZorphyPatchWire.as<Fulfillment>(element, elementPath, violations),
+        );
+        return fulfillmentsDecoded == null
+            ? null
+            : PatchValue<List<Fulfillment>?>.set(fulfillmentsDecoded);
+      })();
+    }
+    PatchValue<HistoryEntryList>? historyValue;
+    if (ops != null && ops.containsKey('history')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['history'],
+        '$prefix/history',
+        violations,
+      );
+      historyValue = (() {
+        final historyDecoded = ZorphyPatchWire.as<HistoryEntryList>(
+          rawValue,
+          '$prefix/history',
+          violations,
+        );
+        return historyDecoded == null
+            ? null
+            : PatchValue<HistoryEntryList>.set(historyDecoded);
+      })();
+    }
+    PatchValue<String>? idValue;
+    if (ops != null && ops.containsKey('id')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['id'],
+        '$prefix/id',
+        violations,
+      );
+      idValue = (() {
+        final idDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/id',
+          violations,
+        );
+        return idDecoded == null ? null : PatchValue<String>.set(idDecoded);
+      })();
+    }
+    PatchValue<List<OrderLine>>? linesValue;
+    if (ops != null && ops.containsKey('lines')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['lines'],
+        '$prefix/lines',
+        violations,
+      );
+      linesValue = (() {
+        final linesDecoded = ZorphyPatchWire.listValue<OrderLine>(
+          rawValue,
+          '$prefix/lines',
+          violations,
+          (element, elementPath, violations) =>
+              ZorphyPatchWire.as<OrderLine>(element, elementPath, violations),
+        );
+        return linesDecoded == null
+            ? null
+            : PatchValue<List<OrderLine>>.set(linesDecoded);
+      })();
+    }
+    PatchValue<DateTime?>? orderPlacedAtValue;
+    if (ops != null && ops.containsKey('orderPlacedAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['orderPlacedAt'],
+        '$prefix/orderPlacedAt',
+        violations,
+      );
+      orderPlacedAtValue = (() {
+        if (rawValue == null) return PatchValue<DateTime?>.set(null);
+        final orderPlacedAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/orderPlacedAt',
+          violations,
+        );
+        return orderPlacedAtDecoded == null
+            ? null
+            : PatchValue<DateTime?>.set(orderPlacedAtDecoded);
+      })();
+    }
+    PatchValue<List<Payment>?>? paymentsValue;
+    if (ops != null && ops.containsKey('payments')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['payments'],
+        '$prefix/payments',
+        violations,
+      );
+      paymentsValue = (() {
+        if (rawValue == null) return PatchValue<List<Payment>?>.set(null);
+        final paymentsDecoded = ZorphyPatchWire.listValue<Payment>(
+          rawValue,
+          '$prefix/payments',
+          violations,
+          (element, elementPath, violations) =>
+              ZorphyPatchWire.as<Payment>(element, elementPath, violations),
+        );
+        return paymentsDecoded == null
+            ? null
+            : PatchValue<List<Payment>?>.set(paymentsDecoded);
+      })();
+    }
+    PatchValue<List<Promotion>>? promotionsValue;
+    if (ops != null && ops.containsKey('promotions')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['promotions'],
+        '$prefix/promotions',
+        violations,
+      );
+      promotionsValue = (() {
+        final promotionsDecoded = ZorphyPatchWire.listValue<Promotion>(
+          rawValue,
+          '$prefix/promotions',
+          violations,
+          (element, elementPath, violations) =>
+              ZorphyPatchWire.as<Promotion>(element, elementPath, violations),
+        );
+        return promotionsDecoded == null
+            ? null
+            : PatchValue<List<Promotion>>.set(promotionsDecoded);
+      })();
+    }
+    PatchValue<double>? shippingValue;
+    if (ops != null && ops.containsKey('shipping')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['shipping'],
+        '$prefix/shipping',
+        violations,
+      );
+      shippingValue = (() {
+        final shippingDecoded = ZorphyPatchWire.asDouble(
+          rawValue,
+          '$prefix/shipping',
+          violations,
+        );
+        return shippingDecoded == null
+            ? null
+            : PatchValue<double>.set(shippingDecoded);
+      })();
+    }
+    PatchValue<OrderAddress?>? shippingAddressValue;
+    if (ops != null && ops.containsKey('shippingAddress')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['shippingAddress'],
+        '$prefix/shippingAddress',
+        violations,
+      );
+      shippingAddressValue = (() {
+        if (rawValue == null) return PatchValue<OrderAddress?>.set(null);
+        final shippingAddressDecoded = ZorphyPatchWire.as<OrderAddress>(
+          rawValue,
+          '$prefix/shippingAddress',
+          violations,
+        );
+        return shippingAddressDecoded == null
+            ? null
+            : PatchValue<OrderAddress?>.set(shippingAddressDecoded);
+      })();
+    }
+    PatchValue<List<ShippingLine>>? shippingLinesValue;
+    if (ops != null && ops.containsKey('shippingLines')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['shippingLines'],
+        '$prefix/shippingLines',
+        violations,
+      );
+      shippingLinesValue = (() {
+        final shippingLinesDecoded = ZorphyPatchWire.listValue<ShippingLine>(
+          rawValue,
+          '$prefix/shippingLines',
+          violations,
+          (element, elementPath, violations) =>
+              ZorphyPatchWire.as<ShippingLine>(
+                element,
+                elementPath,
+                violations,
+              ),
+        );
+        return shippingLinesDecoded == null
+            ? null
+            : PatchValue<List<ShippingLine>>.set(shippingLinesDecoded);
+      })();
+    }
+    PatchValue<double>? shippingWithTaxValue;
+    if (ops != null && ops.containsKey('shippingWithTax')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['shippingWithTax'],
+        '$prefix/shippingWithTax',
+        violations,
+      );
+      shippingWithTaxValue = (() {
+        final shippingWithTaxDecoded = ZorphyPatchWire.asDouble(
+          rawValue,
+          '$prefix/shippingWithTax',
+          violations,
+        );
+        return shippingWithTaxDecoded == null
+            ? null
+            : PatchValue<double>.set(shippingWithTaxDecoded);
+      })();
+    }
+    PatchValue<String>? stateValue;
+    if (ops != null && ops.containsKey('state')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['state'],
+        '$prefix/state',
+        violations,
+      );
+      stateValue = (() {
+        final stateDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/state',
+          violations,
+        );
+        return stateDecoded == null
+            ? null
+            : PatchValue<String>.set(stateDecoded);
+      })();
+    }
+    PatchValue<double>? subTotalValue;
+    if (ops != null && ops.containsKey('subTotal')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['subTotal'],
+        '$prefix/subTotal',
+        violations,
+      );
+      subTotalValue = (() {
+        final subTotalDecoded = ZorphyPatchWire.asDouble(
+          rawValue,
+          '$prefix/subTotal',
+          violations,
+        );
+        return subTotalDecoded == null
+            ? null
+            : PatchValue<double>.set(subTotalDecoded);
+      })();
+    }
+    PatchValue<double>? subTotalWithTaxValue;
+    if (ops != null && ops.containsKey('subTotalWithTax')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['subTotalWithTax'],
+        '$prefix/subTotalWithTax',
+        violations,
+      );
+      subTotalWithTaxValue = (() {
+        final subTotalWithTaxDecoded = ZorphyPatchWire.asDouble(
+          rawValue,
+          '$prefix/subTotalWithTax',
+          violations,
+        );
+        return subTotalWithTaxDecoded == null
+            ? null
+            : PatchValue<double>.set(subTotalWithTaxDecoded);
+      })();
+    }
+    PatchValue<List<Surcharge>>? surchargesValue;
+    if (ops != null && ops.containsKey('surcharges')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['surcharges'],
+        '$prefix/surcharges',
+        violations,
+      );
+      surchargesValue = (() {
+        final surchargesDecoded = ZorphyPatchWire.listValue<Surcharge>(
+          rawValue,
+          '$prefix/surcharges',
+          violations,
+          (element, elementPath, violations) =>
+              ZorphyPatchWire.as<Surcharge>(element, elementPath, violations),
+        );
+        return surchargesDecoded == null
+            ? null
+            : PatchValue<List<Surcharge>>.set(surchargesDecoded);
+      })();
+    }
+    PatchValue<List<OrderTaxSummary>>? taxSummaryValue;
+    if (ops != null && ops.containsKey('taxSummary')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['taxSummary'],
+        '$prefix/taxSummary',
+        violations,
+      );
+      taxSummaryValue = (() {
+        final taxSummaryDecoded = ZorphyPatchWire.listValue<OrderTaxSummary>(
+          rawValue,
+          '$prefix/taxSummary',
+          violations,
+          (element, elementPath, violations) =>
+              ZorphyPatchWire.as<OrderTaxSummary>(
+                element,
+                elementPath,
+                violations,
+              ),
+        );
+        return taxSummaryDecoded == null
+            ? null
+            : PatchValue<List<OrderTaxSummary>>.set(taxSummaryDecoded);
+      })();
+    }
+    PatchValue<double>? totalValue;
+    if (ops != null && ops.containsKey('total')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['total'],
+        '$prefix/total',
+        violations,
+      );
+      totalValue = (() {
+        final totalDecoded = ZorphyPatchWire.asDouble(
+          rawValue,
+          '$prefix/total',
+          violations,
+        );
+        return totalDecoded == null
+            ? null
+            : PatchValue<double>.set(totalDecoded);
+      })();
+    }
+    PatchValue<int>? totalQuantityValue;
+    if (ops != null && ops.containsKey('totalQuantity')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['totalQuantity'],
+        '$prefix/totalQuantity',
+        violations,
+      );
+      totalQuantityValue = (() {
+        final totalQuantityDecoded = ZorphyPatchWire.as<int>(
+          rawValue,
+          '$prefix/totalQuantity',
+          violations,
+        );
+        return totalQuantityDecoded == null
+            ? null
+            : PatchValue<int>.set(totalQuantityDecoded);
+      })();
+    }
+    PatchValue<double>? totalWithTaxValue;
+    if (ops != null && ops.containsKey('totalWithTax')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['totalWithTax'],
+        '$prefix/totalWithTax',
+        violations,
+      );
+      totalWithTaxValue = (() {
+        final totalWithTaxDecoded = ZorphyPatchWire.asDouble(
+          rawValue,
+          '$prefix/totalWithTax',
+          violations,
+        );
+        return totalWithTaxDecoded == null
+            ? null
+            : PatchValue<double>.set(totalWithTaxDecoded);
+      })();
+    }
+    PatchValue<OrderType>? typeValue;
+    if (ops != null && ops.containsKey('type')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['type'],
+        '$prefix/type',
+        violations,
+      );
+      typeValue = (() {
+        final typeDecoded = ZorphyPatchWire.enumByName<OrderType>(
+          OrderType.values,
+          rawValue,
+          '$prefix/type',
+          violations,
+        );
+        return typeDecoded == null
+            ? null
+            : PatchValue<OrderType>.set(typeDecoded);
+      })();
+    }
+    PatchValue<DateTime>? updatedAtValue;
+    if (ops != null && ops.containsKey('updatedAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['updatedAt'],
+        '$prefix/updatedAt',
+        violations,
+      );
+      updatedAtValue = (() {
+        final updatedAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/updatedAt',
+          violations,
+        );
+        return updatedAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(updatedAtDecoded);
+      })();
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<OrderPatch>(
+        targetType: 'OrderPatch',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<OrderPatch>(
+      OrderPatch(
+        active: activeValue ?? const PatchValue<bool>.unchanged(),
+        billingAddress:
+            billingAddressValue ?? const PatchValue<OrderAddress?>.unchanged(),
+        code: codeValue ?? const PatchValue<String>.unchanged(),
+        couponCodes:
+            couponCodesValue ?? const PatchValue<List<String>>.unchanged(),
+        createdAt: createdAtValue ?? const PatchValue<DateTime>.unchanged(),
+        currencyCode:
+            currencyCodeValue ?? const PatchValue<CurrencyCode>.unchanged(),
+        customFields:
+            customFieldsValue ??
+            const PatchValue<Map<String, dynamic>?>.unchanged(),
+        customer: customerValue ?? const PatchValue<Customer?>.unchanged(),
+        discounts:
+            discountsValue ?? const PatchValue<List<Discount>>.unchanged(),
+        fulfillments:
+            fulfillmentsValue ??
+            const PatchValue<List<Fulfillment>?>.unchanged(),
+        history: historyValue ?? const PatchValue<HistoryEntryList>.unchanged(),
+        id: idValue ?? const PatchValue<String>.unchanged(),
+        lines: linesValue ?? const PatchValue<List<OrderLine>>.unchanged(),
+        orderPlacedAt:
+            orderPlacedAtValue ?? const PatchValue<DateTime?>.unchanged(),
+        payments: paymentsValue ?? const PatchValue<List<Payment>?>.unchanged(),
+        promotions:
+            promotionsValue ?? const PatchValue<List<Promotion>>.unchanged(),
+        shipping: shippingValue ?? const PatchValue<double>.unchanged(),
+        shippingAddress:
+            shippingAddressValue ?? const PatchValue<OrderAddress?>.unchanged(),
+        shippingLines:
+            shippingLinesValue ??
+            const PatchValue<List<ShippingLine>>.unchanged(),
+        shippingWithTax:
+            shippingWithTaxValue ?? const PatchValue<double>.unchanged(),
+        state: stateValue ?? const PatchValue<String>.unchanged(),
+        subTotal: subTotalValue ?? const PatchValue<double>.unchanged(),
+        subTotalWithTax:
+            subTotalWithTaxValue ?? const PatchValue<double>.unchanged(),
+        surcharges:
+            surchargesValue ?? const PatchValue<List<Surcharge>>.unchanged(),
+        taxSummary:
+            taxSummaryValue ??
+            const PatchValue<List<OrderTaxSummary>>.unchanged(),
+        total: totalValue ?? const PatchValue<double>.unchanged(),
+        totalQuantity: totalQuantityValue ?? const PatchValue<int>.unchanged(),
+        totalWithTax: totalWithTaxValue ?? const PatchValue<double>.unchanged(),
+        type: typeValue ?? const PatchValue<OrderType>.unchanged(),
+        updatedAt: updatedAtValue ?? const PatchValue<DateTime>.unchanged(),
+      ),
+    );
   }
 }
 
-/// Field descriptors for [Order] query construction
+class OrderMockData {
+  OrderMockData._();
+
+  static Order single({int seed = 0, int depth = 0}) {
+    throw UnsupportedError(
+      'OrderMockData has no seedable value: history is HistoryEntryList, which this emitter cannot seed',
+    );
+  }
+
+  static Order? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<Order> list({int count = 10}) {
+    return List<Order>.generate(count, (index) => single(seed: index));
+  }
+
+  static OrderPatch samplePatch() {
+    var patch = OrderPatch();
+    patch = patch.withActive(0.isEven);
+    patch = patch.withCode('code-${0}');
+    patch = patch.withCouponCodes(['couponcodes-${0}']);
+    patch = patch.withCreatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
+    );
+    patch = patch.withCurrencyCode(
+      CurrencyCode.values[0 % CurrencyCode.values.length],
+    );
+    patch = patch.withCustomFields({});
+    patch = patch.withDiscounts([]);
+    patch = patch.withFulfillments([]);
+    patch = patch.withId('id-${0}');
+    patch = patch.withLines([]);
+    patch = patch.withOrderPlacedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 126)),
+    );
+    patch = patch.withPayments([]);
+    patch = patch.withPromotions([]);
+    patch = patch.withShipping((0 % 97 + 806).toDouble() + 0.5);
+    patch = patch.withShippingLines([]);
+    patch = patch.withShippingWithTax((0 % 97 + 119).toDouble() + 0.5);
+    patch = patch.withState('state-${0}');
+    patch = patch.withSubTotal((0 % 97 + 396).toDouble() + 0.5);
+    patch = patch.withSubTotalWithTax((0 % 97 + 609).toDouble() + 0.5);
+    patch = patch.withSurcharges([]);
+    patch = patch.withTaxSummary([]);
+    patch = patch.withTotal((0 % 97 + 828).toDouble() + 0.5);
+    patch = patch.withTotalQuantity(0 % 97 + 151);
+    patch = patch.withTotalWithTax((0 % 97 + 561).toDouble() + 0.5);
+    patch = patch.withType(OrderType.values[0 % OrderType.values.length]);
+    patch = patch.withUpdatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
+    );
+    return patch;
+  }
+}
+
+class OrderWireFixtures {
+  OrderWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return OrderMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..remove('active'));
+    maps.add(Map<String, Object?>.of(base)..['active'] = 'not-a-bool');
+    maps.add(Map<String, Object?>.of(base)..remove('code'));
+    maps.add(Map<String, Object?>.of(base)..['code'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('couponCodes'));
+    maps.add(Map<String, Object?>.of(base)..['couponCodes'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('createdAt'));
+    maps.add(Map<String, Object?>.of(base)..['createdAt'] = 'not-a-datetime');
+    maps.add(Map<String, Object?>.of(base)..remove('currencyCode'));
+    maps.add(Map<String, Object?>.of(base)..['customFields'] = 'not-a-map');
+    maps.add(Map<String, Object?>.of(base)..remove('discounts'));
+    maps.add(Map<String, Object?>.of(base)..['discounts'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..['fulfillments'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('history'));
+    maps.add(Map<String, Object?>.of(base)..remove('id'));
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('lines'));
+    maps.add(Map<String, Object?>.of(base)..['lines'] = 'not-a-list');
+    maps.add(
+      Map<String, Object?>.of(base)..['orderPlacedAt'] = 'not-a-datetime',
+    );
+    maps.add(Map<String, Object?>.of(base)..['payments'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('promotions'));
+    maps.add(Map<String, Object?>.of(base)..['promotions'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('shipping'));
+    maps.add(Map<String, Object?>.of(base)..['shipping'] = 'not-a-number');
+    maps.add(Map<String, Object?>.of(base)..remove('shippingLines'));
+    maps.add(Map<String, Object?>.of(base)..['shippingLines'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('shippingWithTax'));
+    maps.add(
+      Map<String, Object?>.of(base)..['shippingWithTax'] = 'not-a-number',
+    );
+    maps.add(Map<String, Object?>.of(base)..remove('state'));
+    maps.add(Map<String, Object?>.of(base)..['state'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('subTotal'));
+    maps.add(Map<String, Object?>.of(base)..['subTotal'] = 'not-a-number');
+    maps.add(Map<String, Object?>.of(base)..remove('subTotalWithTax'));
+    maps.add(
+      Map<String, Object?>.of(base)..['subTotalWithTax'] = 'not-a-number',
+    );
+    maps.add(Map<String, Object?>.of(base)..remove('surcharges'));
+    maps.add(Map<String, Object?>.of(base)..['surcharges'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('taxSummary'));
+    maps.add(Map<String, Object?>.of(base)..['taxSummary'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('total'));
+    maps.add(Map<String, Object?>.of(base)..['total'] = 'not-a-number');
+    maps.add(Map<String, Object?>.of(base)..remove('totalQuantity'));
+    maps.add(Map<String, Object?>.of(base)..['totalQuantity'] = 'not-an-int');
+    maps.add(Map<String, Object?>.of(base)..remove('totalWithTax'));
+    maps.add(Map<String, Object?>.of(base)..['totalWithTax'] = 'not-a-number');
+    maps.add(Map<String, Object?>.of(base)..remove('type'));
+    maps.add(Map<String, Object?>.of(base)..remove('updatedAt'));
+    maps.add(Map<String, Object?>.of(base)..['updatedAt'] = 'not-a-datetime');
+    return maps;
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) return value;
+  if (value is num) return value.toDouble();
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+DateTime? _boundaryDateTime(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is DateTime) return value;
+  if (value is String) {
+    final parsed = DateTime.tryParse(value);
+    if (parsed != null) return parsed;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'DateTime (ISO-8601 String)',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [Order] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `Order.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class OrderLenses {
+  const OrderLenses();
+
+  ZorphyLens<Order, bool> get active => const ZorphyLens<Order, bool>(
+    path: Order.activePointer,
+    get: _getActive,
+    set: _setActive,
+  );
+
+  static bool _getActive(Order root) => root.active;
+
+  static Order _setActive(Order root, bool value) =>
+      root.copyWith(active: value);
+
+  ZorphyLens<Order, OrderAddress?> get billingAddress =>
+      const ZorphyLens<Order, OrderAddress?>(
+        path: Order.billingAddressPointer,
+        get: _getBillingAddress,
+        set: _setBillingAddress,
+      );
+
+  static OrderAddress? _getBillingAddress(Order root) => root.billingAddress;
+
+  static Order _setBillingAddress(Order root, OrderAddress? value) =>
+      root.copyWith(billingAddress: value);
+
+  ZorphyLens<Order, String> get code => const ZorphyLens<Order, String>(
+    path: Order.codePointer,
+    get: _getCode,
+    set: _setCode,
+  );
+
+  static String _getCode(Order root) => root.code;
+
+  static Order _setCode(Order root, String value) => root.copyWith(code: value);
+
+  ZorphyLens<Order, List<String>> get couponCodes =>
+      const ZorphyLens<Order, List<String>>(
+        path: Order.couponCodesPointer,
+        get: _getCouponCodes,
+        set: _setCouponCodes,
+      );
+
+  static List<String> _getCouponCodes(Order root) => root.couponCodes;
+
+  static Order _setCouponCodes(Order root, List<String> value) =>
+      root.copyWith(couponCodes: value);
+
+  ZorphyLens<Order, DateTime> get createdAt =>
+      const ZorphyLens<Order, DateTime>(
+        path: Order.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static DateTime _getCreatedAt(Order root) => root.createdAt;
+
+  static Order _setCreatedAt(Order root, DateTime value) =>
+      root.copyWith(createdAt: value);
+
+  ZorphyLens<Order, CurrencyCode> get currencyCode =>
+      const ZorphyLens<Order, CurrencyCode>(
+        path: Order.currencyCodePointer,
+        get: _getCurrencyCode,
+        set: _setCurrencyCode,
+      );
+
+  static CurrencyCode _getCurrencyCode(Order root) => root.currencyCode;
+
+  static Order _setCurrencyCode(Order root, CurrencyCode value) =>
+      root.copyWith(currencyCode: value);
+
+  ZorphyLens<Order, Map<String, dynamic>?> get customFields =>
+      const ZorphyLens<Order, Map<String, dynamic>?>(
+        path: Order.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
+
+  static Map<String, dynamic>? _getCustomFields(Order root) =>
+      root.customFields;
+
+  static Order _setCustomFields(Order root, Map<String, dynamic>? value) =>
+      root.copyWith(customFields: value);
+
+  ZorphyLens<Order, Customer?> get customer =>
+      const ZorphyLens<Order, Customer?>(
+        path: Order.customerPointer,
+        get: _getCustomer,
+        set: _setCustomer,
+      );
+
+  static Customer? _getCustomer(Order root) => root.customer;
+
+  static Order _setCustomer(Order root, Customer? value) =>
+      root.copyWith(customer: value);
+
+  ZorphyLens<Order, List<Discount>> get discounts =>
+      const ZorphyLens<Order, List<Discount>>(
+        path: Order.discountsPointer,
+        get: _getDiscounts,
+        set: _setDiscounts,
+      );
+
+  static List<Discount> _getDiscounts(Order root) => root.discounts;
+
+  static Order _setDiscounts(Order root, List<Discount> value) =>
+      root.copyWith(discounts: value);
+
+  ZorphyLens<Order, List<Fulfillment>?> get fulfillments =>
+      const ZorphyLens<Order, List<Fulfillment>?>(
+        path: Order.fulfillmentsPointer,
+        get: _getFulfillments,
+        set: _setFulfillments,
+      );
+
+  static List<Fulfillment>? _getFulfillments(Order root) => root.fulfillments;
+
+  static Order _setFulfillments(Order root, List<Fulfillment>? value) =>
+      root.copyWith(fulfillments: value);
+
+  ZorphyLens<Order, HistoryEntryList> get history =>
+      const ZorphyLens<Order, HistoryEntryList>(
+        path: Order.historyPointer,
+        get: _getHistory,
+        set: _setHistory,
+      );
+
+  static HistoryEntryList _getHistory(Order root) => root.history;
+
+  static Order _setHistory(Order root, HistoryEntryList value) =>
+      root.copyWith(history: value);
+
+  ZorphyLens<Order, String> get id => const ZorphyLens<Order, String>(
+    path: Order.idPointer,
+    get: _getId,
+    set: _setId,
+  );
+
+  static String _getId(Order root) => root.id;
+
+  static Order _setId(Order root, String value) => root.copyWith(id: value);
+
+  ZorphyLens<Order, List<OrderLine>> get lines =>
+      const ZorphyLens<Order, List<OrderLine>>(
+        path: Order.linesPointer,
+        get: _getLines,
+        set: _setLines,
+      );
+
+  static List<OrderLine> _getLines(Order root) => root.lines;
+
+  static Order _setLines(Order root, List<OrderLine> value) =>
+      root.copyWith(lines: value);
+
+  ZorphyLens<Order, DateTime?> get orderPlacedAt =>
+      const ZorphyLens<Order, DateTime?>(
+        path: Order.orderPlacedAtPointer,
+        get: _getOrderPlacedAt,
+        set: _setOrderPlacedAt,
+      );
+
+  static DateTime? _getOrderPlacedAt(Order root) => root.orderPlacedAt;
+
+  static Order _setOrderPlacedAt(Order root, DateTime? value) =>
+      root.copyWith(orderPlacedAt: value);
+
+  ZorphyLens<Order, List<Payment>?> get payments =>
+      const ZorphyLens<Order, List<Payment>?>(
+        path: Order.paymentsPointer,
+        get: _getPayments,
+        set: _setPayments,
+      );
+
+  static List<Payment>? _getPayments(Order root) => root.payments;
+
+  static Order _setPayments(Order root, List<Payment>? value) =>
+      root.copyWith(payments: value);
+
+  ZorphyLens<Order, List<Promotion>> get promotions =>
+      const ZorphyLens<Order, List<Promotion>>(
+        path: Order.promotionsPointer,
+        get: _getPromotions,
+        set: _setPromotions,
+      );
+
+  static List<Promotion> _getPromotions(Order root) => root.promotions;
+
+  static Order _setPromotions(Order root, List<Promotion> value) =>
+      root.copyWith(promotions: value);
+
+  ZorphyLens<Order, double> get shipping => const ZorphyLens<Order, double>(
+    path: Order.shippingPointer,
+    get: _getShipping,
+    set: _setShipping,
+  );
+
+  static double _getShipping(Order root) => root.shipping;
+
+  static Order _setShipping(Order root, double value) =>
+      root.copyWith(shipping: value);
+
+  ZorphyLens<Order, OrderAddress?> get shippingAddress =>
+      const ZorphyLens<Order, OrderAddress?>(
+        path: Order.shippingAddressPointer,
+        get: _getShippingAddress,
+        set: _setShippingAddress,
+      );
+
+  static OrderAddress? _getShippingAddress(Order root) => root.shippingAddress;
+
+  static Order _setShippingAddress(Order root, OrderAddress? value) =>
+      root.copyWith(shippingAddress: value);
+
+  ZorphyLens<Order, List<ShippingLine>> get shippingLines =>
+      const ZorphyLens<Order, List<ShippingLine>>(
+        path: Order.shippingLinesPointer,
+        get: _getShippingLines,
+        set: _setShippingLines,
+      );
+
+  static List<ShippingLine> _getShippingLines(Order root) => root.shippingLines;
+
+  static Order _setShippingLines(Order root, List<ShippingLine> value) =>
+      root.copyWith(shippingLines: value);
+
+  ZorphyLens<Order, double> get shippingWithTax =>
+      const ZorphyLens<Order, double>(
+        path: Order.shippingWithTaxPointer,
+        get: _getShippingWithTax,
+        set: _setShippingWithTax,
+      );
+
+  static double _getShippingWithTax(Order root) => root.shippingWithTax;
+
+  static Order _setShippingWithTax(Order root, double value) =>
+      root.copyWith(shippingWithTax: value);
+
+  ZorphyLens<Order, String> get state => const ZorphyLens<Order, String>(
+    path: Order.statePointer,
+    get: _getState,
+    set: _setState,
+  );
+
+  static String _getState(Order root) => root.state;
+
+  static Order _setState(Order root, String value) =>
+      root.copyWith(state: value);
+
+  ZorphyLens<Order, double> get subTotal => const ZorphyLens<Order, double>(
+    path: Order.subTotalPointer,
+    get: _getSubTotal,
+    set: _setSubTotal,
+  );
+
+  static double _getSubTotal(Order root) => root.subTotal;
+
+  static Order _setSubTotal(Order root, double value) =>
+      root.copyWith(subTotal: value);
+
+  ZorphyLens<Order, double> get subTotalWithTax =>
+      const ZorphyLens<Order, double>(
+        path: Order.subTotalWithTaxPointer,
+        get: _getSubTotalWithTax,
+        set: _setSubTotalWithTax,
+      );
+
+  static double _getSubTotalWithTax(Order root) => root.subTotalWithTax;
+
+  static Order _setSubTotalWithTax(Order root, double value) =>
+      root.copyWith(subTotalWithTax: value);
+
+  ZorphyLens<Order, List<Surcharge>> get surcharges =>
+      const ZorphyLens<Order, List<Surcharge>>(
+        path: Order.surchargesPointer,
+        get: _getSurcharges,
+        set: _setSurcharges,
+      );
+
+  static List<Surcharge> _getSurcharges(Order root) => root.surcharges;
+
+  static Order _setSurcharges(Order root, List<Surcharge> value) =>
+      root.copyWith(surcharges: value);
+
+  ZorphyLens<Order, List<OrderTaxSummary>> get taxSummary =>
+      const ZorphyLens<Order, List<OrderTaxSummary>>(
+        path: Order.taxSummaryPointer,
+        get: _getTaxSummary,
+        set: _setTaxSummary,
+      );
+
+  static List<OrderTaxSummary> _getTaxSummary(Order root) => root.taxSummary;
+
+  static Order _setTaxSummary(Order root, List<OrderTaxSummary> value) =>
+      root.copyWith(taxSummary: value);
+
+  ZorphyLens<Order, double> get total => const ZorphyLens<Order, double>(
+    path: Order.totalPointer,
+    get: _getTotal,
+    set: _setTotal,
+  );
+
+  static double _getTotal(Order root) => root.total;
+
+  static Order _setTotal(Order root, double value) =>
+      root.copyWith(total: value);
+
+  ZorphyLens<Order, int> get totalQuantity => const ZorphyLens<Order, int>(
+    path: Order.totalQuantityPointer,
+    get: _getTotalQuantity,
+    set: _setTotalQuantity,
+  );
+
+  static int _getTotalQuantity(Order root) => root.totalQuantity;
+
+  static Order _setTotalQuantity(Order root, int value) =>
+      root.copyWith(totalQuantity: value);
+
+  ZorphyLens<Order, double> get totalWithTax => const ZorphyLens<Order, double>(
+    path: Order.totalWithTaxPointer,
+    get: _getTotalWithTax,
+    set: _setTotalWithTax,
+  );
+
+  static double _getTotalWithTax(Order root) => root.totalWithTax;
+
+  static Order _setTotalWithTax(Order root, double value) =>
+      root.copyWith(totalWithTax: value);
+
+  ZorphyLens<Order, OrderType> get type => const ZorphyLens<Order, OrderType>(
+    path: Order.typePointer,
+    get: _getType,
+    set: _setType,
+  );
+
+  static OrderType _getType(Order root) => root.type;
+
+  static Order _setType(Order root, OrderType value) =>
+      root.copyWith(type: value);
+
+  ZorphyLens<Order, DateTime> get updatedAt =>
+      const ZorphyLens<Order, DateTime>(
+        path: Order.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static DateTime _getUpdatedAt(Order root) => root.updatedAt;
+
+  static Order _setUpdatedAt(Order root, DateTime value) =>
+      root.copyWith(updatedAt: value);
+}
+
+/// Typed field descriptors over [Order] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `OrderFields.all`.
 abstract final class OrderFields {
-  static const active = Field<Order, bool>('active', _$active);
-
-  static const billingAddress = Field<Order, OrderAddress?>(
-    'billingAddress',
-    _$billingAddress,
+  static const ZorphyField<Order, bool> active = ZorphyField<Order, bool>(
+    name: 'active',
+    jsonKey: 'active',
+    pointer: Order.activePointer,
+    get: _getActive,
+    set: _setActive,
   );
 
-  static const code = Field<Order, String>('code', _$code);
+  static const ZorphyField<Order, OrderAddress?> billingAddress =
+      ZorphyField<Order, OrderAddress?>(
+        name: 'billingAddress',
+        jsonKey: 'billingAddress',
+        pointer: Order.billingAddressPointer,
+        get: _getBillingAddress,
+        set: _setBillingAddress,
+      );
 
-  static const couponCodes = Field<Order, List<String>>(
-    'couponCodes',
-    _$couponCodes,
+  static const ZorphyField<Order, String> code = ZorphyField<Order, String>(
+    name: 'code',
+    jsonKey: 'code',
+    pointer: Order.codePointer,
+    get: _getCode,
+    set: _setCode,
   );
 
-  static const createdAt = Field<Order, DateTime>('createdAt', _$createdAt);
+  static const ZorphyField<Order, List<String>> couponCodes =
+      ZorphyField<Order, List<String>>(
+        name: 'couponCodes',
+        jsonKey: 'couponCodes',
+        pointer: Order.couponCodesPointer,
+        get: _getCouponCodes,
+        set: _setCouponCodes,
+      );
 
-  static const currencyCode = Field<Order, CurrencyCode>(
-    'currencyCode',
-    _$currencyCode,
+  static const ZorphyField<Order, DateTime> createdAt =
+      ZorphyField<Order, DateTime>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: Order.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static const ZorphyField<Order, CurrencyCode> currencyCode =
+      ZorphyField<Order, CurrencyCode>(
+        name: 'currencyCode',
+        jsonKey: 'currencyCode',
+        pointer: Order.currencyCodePointer,
+        get: _getCurrencyCode,
+        set: _setCurrencyCode,
+      );
+
+  static const ZorphyField<Order, Map<String, dynamic>?> customFields =
+      ZorphyField<Order, Map<String, dynamic>?>(
+        name: 'customFields',
+        jsonKey: 'customFields',
+        pointer: Order.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
+
+  static const ZorphyField<Order, Customer?> customer =
+      ZorphyField<Order, Customer?>(
+        name: 'customer',
+        jsonKey: 'customer',
+        pointer: Order.customerPointer,
+        get: _getCustomer,
+        set: _setCustomer,
+      );
+
+  static const ZorphyField<Order, List<Discount>> discounts =
+      ZorphyField<Order, List<Discount>>(
+        name: 'discounts',
+        jsonKey: 'discounts',
+        pointer: Order.discountsPointer,
+        get: _getDiscounts,
+        set: _setDiscounts,
+      );
+
+  static const ZorphyField<Order, List<Fulfillment>?> fulfillments =
+      ZorphyField<Order, List<Fulfillment>?>(
+        name: 'fulfillments',
+        jsonKey: 'fulfillments',
+        pointer: Order.fulfillmentsPointer,
+        get: _getFulfillments,
+        set: _setFulfillments,
+      );
+
+  static const ZorphyField<Order, HistoryEntryList> history =
+      ZorphyField<Order, HistoryEntryList>(
+        name: 'history',
+        jsonKey: 'history',
+        pointer: Order.historyPointer,
+        get: _getHistory,
+        set: _setHistory,
+      );
+
+  static const ZorphyField<Order, String> id = ZorphyField<Order, String>(
+    name: 'id',
+    jsonKey: 'id',
+    pointer: Order.idPointer,
+    get: _getId,
+    set: _setId,
   );
 
-  static const customFields = Field<Order, Map<String, dynamic>?>(
-    'customFields',
-    _$customFields,
+  static const ZorphyField<Order, List<OrderLine>> lines =
+      ZorphyField<Order, List<OrderLine>>(
+        name: 'lines',
+        jsonKey: 'lines',
+        pointer: Order.linesPointer,
+        get: _getLines,
+        set: _setLines,
+      );
+
+  static const ZorphyField<Order, DateTime?> orderPlacedAt =
+      ZorphyField<Order, DateTime?>(
+        name: 'orderPlacedAt',
+        jsonKey: 'orderPlacedAt',
+        pointer: Order.orderPlacedAtPointer,
+        get: _getOrderPlacedAt,
+        set: _setOrderPlacedAt,
+      );
+
+  static const ZorphyField<Order, List<Payment>?> payments =
+      ZorphyField<Order, List<Payment>?>(
+        name: 'payments',
+        jsonKey: 'payments',
+        pointer: Order.paymentsPointer,
+        get: _getPayments,
+        set: _setPayments,
+      );
+
+  static const ZorphyField<Order, List<Promotion>> promotions =
+      ZorphyField<Order, List<Promotion>>(
+        name: 'promotions',
+        jsonKey: 'promotions',
+        pointer: Order.promotionsPointer,
+        get: _getPromotions,
+        set: _setPromotions,
+      );
+
+  static const ZorphyField<Order, double> shipping = ZorphyField<Order, double>(
+    name: 'shipping',
+    jsonKey: 'shipping',
+    pointer: Order.shippingPointer,
+    get: _getShipping,
+    set: _setShipping,
   );
 
-  static const customer = Field<Order, Customer?>('customer', _$customer);
+  static const ZorphyField<Order, OrderAddress?> shippingAddress =
+      ZorphyField<Order, OrderAddress?>(
+        name: 'shippingAddress',
+        jsonKey: 'shippingAddress',
+        pointer: Order.shippingAddressPointer,
+        get: _getShippingAddress,
+        set: _setShippingAddress,
+      );
 
-  static const discounts = Field<Order, List<Discount>>(
-    'discounts',
-    _$discounts,
+  static const ZorphyField<Order, List<ShippingLine>> shippingLines =
+      ZorphyField<Order, List<ShippingLine>>(
+        name: 'shippingLines',
+        jsonKey: 'shippingLines',
+        pointer: Order.shippingLinesPointer,
+        get: _getShippingLines,
+        set: _setShippingLines,
+      );
+
+  static const ZorphyField<Order, double> shippingWithTax =
+      ZorphyField<Order, double>(
+        name: 'shippingWithTax',
+        jsonKey: 'shippingWithTax',
+        pointer: Order.shippingWithTaxPointer,
+        get: _getShippingWithTax,
+        set: _setShippingWithTax,
+      );
+
+  static const ZorphyField<Order, String> state = ZorphyField<Order, String>(
+    name: 'state',
+    jsonKey: 'state',
+    pointer: Order.statePointer,
+    get: _getState,
+    set: _setState,
   );
 
-  static const fulfillments = Field<Order, List<Fulfillment>?>(
-    'fulfillments',
-    _$fulfillments,
+  static const ZorphyField<Order, double> subTotal = ZorphyField<Order, double>(
+    name: 'subTotal',
+    jsonKey: 'subTotal',
+    pointer: Order.subTotalPointer,
+    get: _getSubTotal,
+    set: _setSubTotal,
   );
 
-  static const history = Field<Order, HistoryEntryList>('history', _$history);
+  static const ZorphyField<Order, double> subTotalWithTax =
+      ZorphyField<Order, double>(
+        name: 'subTotalWithTax',
+        jsonKey: 'subTotalWithTax',
+        pointer: Order.subTotalWithTaxPointer,
+        get: _getSubTotalWithTax,
+        set: _setSubTotalWithTax,
+      );
 
-  static const id = Field<Order, String>('id', _$id);
+  static const ZorphyField<Order, List<Surcharge>> surcharges =
+      ZorphyField<Order, List<Surcharge>>(
+        name: 'surcharges',
+        jsonKey: 'surcharges',
+        pointer: Order.surchargesPointer,
+        get: _getSurcharges,
+        set: _setSurcharges,
+      );
 
-  static const lines = Field<Order, List<OrderLine>>('lines', _$lines);
+  static const ZorphyField<Order, List<OrderTaxSummary>> taxSummary =
+      ZorphyField<Order, List<OrderTaxSummary>>(
+        name: 'taxSummary',
+        jsonKey: 'taxSummary',
+        pointer: Order.taxSummaryPointer,
+        get: _getTaxSummary,
+        set: _setTaxSummary,
+      );
 
-  static const orderPlacedAt = Field<Order, DateTime?>(
-    'orderPlacedAt',
-    _$orderPlacedAt,
+  static const ZorphyField<Order, double> total = ZorphyField<Order, double>(
+    name: 'total',
+    jsonKey: 'total',
+    pointer: Order.totalPointer,
+    get: _getTotal,
+    set: _setTotal,
   );
 
-  static const payments = Field<Order, List<Payment>?>('payments', _$payments);
-
-  static const promotions = Field<Order, List<Promotion>>(
-    'promotions',
-    _$promotions,
+  static const ZorphyField<Order, int> totalQuantity = ZorphyField<Order, int>(
+    name: 'totalQuantity',
+    jsonKey: 'totalQuantity',
+    pointer: Order.totalQuantityPointer,
+    get: _getTotalQuantity,
+    set: _setTotalQuantity,
   );
 
-  static const shipping = Field<Order, double>('shipping', _$shipping);
+  static const ZorphyField<Order, double> totalWithTax =
+      ZorphyField<Order, double>(
+        name: 'totalWithTax',
+        jsonKey: 'totalWithTax',
+        pointer: Order.totalWithTaxPointer,
+        get: _getTotalWithTax,
+        set: _setTotalWithTax,
+      );
 
-  static const shippingAddress = Field<Order, OrderAddress?>(
-    'shippingAddress',
-    _$shippingAddress,
-  );
+  static const ZorphyField<Order, OrderType> type =
+      ZorphyField<Order, OrderType>(
+        name: 'type',
+        jsonKey: 'type',
+        pointer: Order.typePointer,
+        get: _getType,
+        set: _setType,
+      );
 
-  static const shippingLines = Field<Order, List<ShippingLine>>(
-    'shippingLines',
-    _$shippingLines,
-  );
+  static const ZorphyField<Order, DateTime> updatedAt =
+      ZorphyField<Order, DateTime>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: Order.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
 
-  static const shippingWithTax = Field<Order, double>(
-    'shippingWithTax',
-    _$shippingWithTax,
-  );
+  static final List<ZorphyField<Order, Object?>> all = List.unmodifiable([
+    active.asObject,
+    billingAddress.asObject,
+    code.asObject,
+    couponCodes.asObject,
+    createdAt.asObject,
+    currencyCode.asObject,
+    customFields.asObject,
+    customer.asObject,
+    discounts.asObject,
+    fulfillments.asObject,
+    history.asObject,
+    id.asObject,
+    lines.asObject,
+    orderPlacedAt.asObject,
+    payments.asObject,
+    promotions.asObject,
+    shipping.asObject,
+    shippingAddress.asObject,
+    shippingLines.asObject,
+    shippingWithTax.asObject,
+    state.asObject,
+    subTotal.asObject,
+    subTotalWithTax.asObject,
+    surcharges.asObject,
+    taxSummary.asObject,
+    total.asObject,
+    totalQuantity.asObject,
+    totalWithTax.asObject,
+    type.asObject,
+    updatedAt.asObject,
+  ]);
 
-  static const state = Field<Order, String>('state', _$state);
+  static bool _getActive(Order root) => root.active;
 
-  static const subTotal = Field<Order, double>('subTotal', _$subTotal);
+  static Order _setActive(Order root, bool value) =>
+      root.copyWith(active: value);
 
-  static const subTotalWithTax = Field<Order, double>(
-    'subTotalWithTax',
-    _$subTotalWithTax,
-  );
+  static OrderAddress? _getBillingAddress(Order root) => root.billingAddress;
 
-  static const surcharges = Field<Order, List<Surcharge>>(
-    'surcharges',
-    _$surcharges,
-  );
+  static Order _setBillingAddress(Order root, OrderAddress? value) =>
+      root.copyWith(billingAddress: value);
 
-  static const taxSummary = Field<Order, List<OrderTaxSummary>>(
-    'taxSummary',
-    _$taxSummary,
-  );
+  static String _getCode(Order root) => root.code;
 
-  static const total = Field<Order, double>('total', _$total);
+  static Order _setCode(Order root, String value) => root.copyWith(code: value);
 
-  static const totalQuantity = Field<Order, int>(
-    'totalQuantity',
-    _$totalQuantity,
-  );
+  static List<String> _getCouponCodes(Order root) => root.couponCodes;
 
-  static const totalWithTax = Field<Order, double>(
-    'totalWithTax',
-    _$totalWithTax,
-  );
+  static Order _setCouponCodes(Order root, List<String> value) =>
+      root.copyWith(couponCodes: value);
 
-  static const type = Field<Order, OrderType>('type', _$type);
+  static DateTime _getCreatedAt(Order root) => root.createdAt;
 
-  static const updatedAt = Field<Order, DateTime>('updatedAt', _$updatedAt);
+  static Order _setCreatedAt(Order root, DateTime value) =>
+      root.copyWith(createdAt: value);
 
-  static bool _$active(Order e) {
-    return e.active;
-  }
+  static CurrencyCode _getCurrencyCode(Order root) => root.currencyCode;
 
-  static OrderAddress? _$billingAddress(Order e) {
-    return e.billingAddress;
-  }
+  static Order _setCurrencyCode(Order root, CurrencyCode value) =>
+      root.copyWith(currencyCode: value);
 
-  static String _$code(Order e) {
-    return e.code;
-  }
+  static Map<String, dynamic>? _getCustomFields(Order root) =>
+      root.customFields;
 
-  static List<String> _$couponCodes(Order e) {
-    return e.couponCodes;
-  }
+  static Order _setCustomFields(Order root, Map<String, dynamic>? value) =>
+      root.copyWith(customFields: value);
 
-  static DateTime _$createdAt(Order e) {
-    return e.createdAt;
-  }
+  static Customer? _getCustomer(Order root) => root.customer;
 
-  static CurrencyCode _$currencyCode(Order e) {
-    return e.currencyCode;
-  }
+  static Order _setCustomer(Order root, Customer? value) =>
+      root.copyWith(customer: value);
 
-  static Map<String, dynamic>? _$customFields(Order e) {
-    return e.customFields;
-  }
+  static List<Discount> _getDiscounts(Order root) => root.discounts;
 
-  static Customer? _$customer(Order e) {
-    return e.customer;
-  }
+  static Order _setDiscounts(Order root, List<Discount> value) =>
+      root.copyWith(discounts: value);
 
-  static List<Discount> _$discounts(Order e) {
-    return e.discounts;
-  }
+  static List<Fulfillment>? _getFulfillments(Order root) => root.fulfillments;
 
-  static List<Fulfillment>? _$fulfillments(Order e) {
-    return e.fulfillments;
-  }
+  static Order _setFulfillments(Order root, List<Fulfillment>? value) =>
+      root.copyWith(fulfillments: value);
 
-  static HistoryEntryList _$history(Order e) {
-    return e.history;
-  }
+  static HistoryEntryList _getHistory(Order root) => root.history;
 
-  static String _$id(Order e) {
-    return e.id;
-  }
+  static Order _setHistory(Order root, HistoryEntryList value) =>
+      root.copyWith(history: value);
 
-  static List<OrderLine> _$lines(Order e) {
-    return e.lines;
-  }
+  static String _getId(Order root) => root.id;
 
-  static DateTime? _$orderPlacedAt(Order e) {
-    return e.orderPlacedAt;
-  }
+  static Order _setId(Order root, String value) => root.copyWith(id: value);
 
-  static List<Payment>? _$payments(Order e) {
-    return e.payments;
-  }
+  static List<OrderLine> _getLines(Order root) => root.lines;
 
-  static List<Promotion> _$promotions(Order e) {
-    return e.promotions;
-  }
+  static Order _setLines(Order root, List<OrderLine> value) =>
+      root.copyWith(lines: value);
 
-  static double _$shipping(Order e) {
-    return e.shipping;
-  }
+  static DateTime? _getOrderPlacedAt(Order root) => root.orderPlacedAt;
 
-  static OrderAddress? _$shippingAddress(Order e) {
-    return e.shippingAddress;
-  }
+  static Order _setOrderPlacedAt(Order root, DateTime? value) =>
+      root.copyWith(orderPlacedAt: value);
 
-  static List<ShippingLine> _$shippingLines(Order e) {
-    return e.shippingLines;
-  }
+  static List<Payment>? _getPayments(Order root) => root.payments;
 
-  static double _$shippingWithTax(Order e) {
-    return e.shippingWithTax;
-  }
+  static Order _setPayments(Order root, List<Payment>? value) =>
+      root.copyWith(payments: value);
 
-  static String _$state(Order e) {
-    return e.state;
-  }
+  static List<Promotion> _getPromotions(Order root) => root.promotions;
 
-  static double _$subTotal(Order e) {
-    return e.subTotal;
-  }
+  static Order _setPromotions(Order root, List<Promotion> value) =>
+      root.copyWith(promotions: value);
 
-  static double _$subTotalWithTax(Order e) {
-    return e.subTotalWithTax;
-  }
+  static double _getShipping(Order root) => root.shipping;
 
-  static List<Surcharge> _$surcharges(Order e) {
-    return e.surcharges;
-  }
+  static Order _setShipping(Order root, double value) =>
+      root.copyWith(shipping: value);
 
-  static List<OrderTaxSummary> _$taxSummary(Order e) {
-    return e.taxSummary;
-  }
+  static OrderAddress? _getShippingAddress(Order root) => root.shippingAddress;
 
-  static double _$total(Order e) {
-    return e.total;
-  }
+  static Order _setShippingAddress(Order root, OrderAddress? value) =>
+      root.copyWith(shippingAddress: value);
 
-  static int _$totalQuantity(Order e) {
-    return e.totalQuantity;
-  }
+  static List<ShippingLine> _getShippingLines(Order root) => root.shippingLines;
 
-  static double _$totalWithTax(Order e) {
-    return e.totalWithTax;
-  }
+  static Order _setShippingLines(Order root, List<ShippingLine> value) =>
+      root.copyWith(shippingLines: value);
 
-  static OrderType _$type(Order e) {
-    return e.type;
-  }
+  static double _getShippingWithTax(Order root) => root.shippingWithTax;
 
-  static DateTime _$updatedAt(Order e) {
-    return e.updatedAt;
-  }
+  static Order _setShippingWithTax(Order root, double value) =>
+      root.copyWith(shippingWithTax: value);
+
+  static String _getState(Order root) => root.state;
+
+  static Order _setState(Order root, String value) =>
+      root.copyWith(state: value);
+
+  static double _getSubTotal(Order root) => root.subTotal;
+
+  static Order _setSubTotal(Order root, double value) =>
+      root.copyWith(subTotal: value);
+
+  static double _getSubTotalWithTax(Order root) => root.subTotalWithTax;
+
+  static Order _setSubTotalWithTax(Order root, double value) =>
+      root.copyWith(subTotalWithTax: value);
+
+  static List<Surcharge> _getSurcharges(Order root) => root.surcharges;
+
+  static Order _setSurcharges(Order root, List<Surcharge> value) =>
+      root.copyWith(surcharges: value);
+
+  static List<OrderTaxSummary> _getTaxSummary(Order root) => root.taxSummary;
+
+  static Order _setTaxSummary(Order root, List<OrderTaxSummary> value) =>
+      root.copyWith(taxSummary: value);
+
+  static double _getTotal(Order root) => root.total;
+
+  static Order _setTotal(Order root, double value) =>
+      root.copyWith(total: value);
+
+  static int _getTotalQuantity(Order root) => root.totalQuantity;
+
+  static Order _setTotalQuantity(Order root, int value) =>
+      root.copyWith(totalQuantity: value);
+
+  static double _getTotalWithTax(Order root) => root.totalWithTax;
+
+  static Order _setTotalWithTax(Order root, double value) =>
+      root.copyWith(totalWithTax: value);
+
+  static OrderType _getType(Order root) => root.type;
+
+  static Order _setType(Order root, OrderType value) =>
+      root.copyWith(type: value);
+
+  static DateTime _getUpdatedAt(Order root) => root.updatedAt;
+
+  static Order _setUpdatedAt(Order root, DateTime value) =>
+      root.copyWith(updatedAt: value);
 }
 
-extension OrderCompareE on Order {
-  Map<String, dynamic> compareToOrder(Order other) {
-    final Map<String, dynamic> diff = {};
+/// The reflection-free descriptor for [Order] (issue #251).
+final class _OrderDescriptor implements ZorphySingleKeyDescriptor<Order> {
+  const _OrderDescriptor._();
 
-    if (active != other.active) {
-      diff['active'] = () => other.active;
-    }
+  String get typeName {
+    return 'Order';
+  }
 
-    if (billingAddress != other.billingAddress) {
-      diff['billingAddress'] = () => other.billingAddress;
-    }
+  int get schemaVersion {
+    return 1;
+  }
 
-    if (code != other.code) {
-      diff['code'] = () => other.code;
-    }
+  Map<String, Object?> Function(Map<String, Object?> raw, int fromVersion)?
+  get migrateWire {
+    return null;
+  }
 
-    if (couponCodes != other.couponCodes) {
-      diff['couponCodes'] = () => other.couponCodes;
-    }
+  List<Field<Order, Object?>> get principalKeyFields {
+    return [
+      Field<Order, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+    ];
+  }
 
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
+  Field<Order, Object?> get principalKeyField {
+    return principalKeyFields.single;
+  }
 
-    if (currencyCode != other.currencyCode) {
-      diff['currencyCode'] = () => other.currencyCode;
-    }
+  Map<String, Object?> encodeKey(Order entity) {
+    return <String, Object?>{'id': entity.id};
+  }
 
-    if (customFields != other.customFields) {
-      diff['customFields'] = () => other.customFields;
-    }
+  ZorphyBoundaryResult<void> validateKey(Order entity) {
+    final violations = <FieldViolation>[];
+    if (violations.isEmpty) return const BoundaryOk<void>(null);
+    return BoundaryErr<void>(
+      targetType: 'Order',
+      violations: List<FieldViolation>.unmodifiable(violations),
+    );
+  }
 
-    if (customer != other.customer) {
-      diff['customer'] = () => other.customer;
-    }
+  String keyDigest(Order entity) {
+    return _keySegment('id', entity.id);
+  }
 
-    if (discounts != other.discounts) {
-      diff['discounts'] = () => other.discounts;
-    }
+  static String _keySegment(String field, Object? value) {
+    final text = value == null ? '' : value.toString();
+    final tag = value == null ? '~' : '=';
+    return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
 
-    if (fulfillments != other.fulfillments) {
-      diff['fulfillments'] = () => other.fulfillments;
+  Object? keyComponent(Order entity, String field) {
+    switch (field) {
+      case 'id':
+        return entity.id;
     }
+    return null;
+  }
 
-    if (history != other.history) {
-      diff['history'] = () => other.history;
+  ZorphyBoundaryResult<String> decodeKey(Map<String, Object?> key) {
+    final violations = <FieldViolation>[];
+    final c0 = key['id'];
+    if (c0 is! String) {
+      violations.add(
+        FieldViolation(
+          path: Order.idPointer,
+          expected: 'String',
+          actual: c0 == null ? 'null' : c0.runtimeType.toString(),
+          code: c0 == null ? 'missing_principal_key' : 'invalid_principal_key',
+        ),
+      );
     }
+    if (violations.isNotEmpty) {
+      return BoundaryErr(
+        targetType: 'Order',
+        violations: List<FieldViolation>.unmodifiable(violations),
+      );
+    }
+    return BoundaryOk(c0 as String);
+  }
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  List<Field<Order, Object?>> get fields {
+    return [
+      Field<Order, Object?>(
+        'active',
+        (entity) => entity.active,
+        (entity, value) => entity.copyWith(active: value as bool),
+      ),
+      Field<Order, Object?>(
+        'billingAddress',
+        (entity) => entity.billingAddress,
+        (entity, value) =>
+            entity.copyWith(billingAddress: value as OrderAddress?),
+      ),
+      Field<Order, Object?>(
+        'code',
+        (entity) => entity.code,
+        (entity, value) => entity.copyWith(code: value as String),
+      ),
+      Field<Order, Object?>(
+        'couponCodes',
+        (entity) => entity.couponCodes,
+        (entity, value) => entity.copyWith(couponCodes: value as List<String>),
+      ),
+      Field<Order, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as DateTime),
+      ),
+      Field<Order, Object?>(
+        'currencyCode',
+        (entity) => entity.currencyCode,
+        (entity, value) => entity.copyWith(currencyCode: value as CurrencyCode),
+      ),
+      Field<Order, Object?>(
+        'customFields',
+        (entity) => entity.customFields,
+        (entity, value) =>
+            entity.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      Field<Order, Object?>(
+        'customer',
+        (entity) => entity.customer,
+        (entity, value) => entity.copyWith(customer: value as Customer?),
+      ),
+      Field<Order, Object?>(
+        'discounts',
+        (entity) => entity.discounts,
+        (entity, value) => entity.copyWith(discounts: value as List<Discount>),
+      ),
+      Field<Order, Object?>(
+        'fulfillments',
+        (entity) => entity.fulfillments,
+        (entity, value) =>
+            entity.copyWith(fulfillments: value as List<Fulfillment>?),
+      ),
+      Field<Order, Object?>(
+        'history',
+        (entity) => entity.history,
+        (entity, value) => entity.copyWith(history: value as HistoryEntryList),
+      ),
+      Field<Order, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+      Field<Order, Object?>(
+        'lines',
+        (entity) => entity.lines,
+        (entity, value) => entity.copyWith(lines: value as List<OrderLine>),
+      ),
+      Field<Order, Object?>(
+        'orderPlacedAt',
+        (entity) => entity.orderPlacedAt,
+        (entity, value) => entity.copyWith(orderPlacedAt: value as DateTime?),
+      ),
+      Field<Order, Object?>(
+        'payments',
+        (entity) => entity.payments,
+        (entity, value) => entity.copyWith(payments: value as List<Payment>?),
+      ),
+      Field<Order, Object?>(
+        'promotions',
+        (entity) => entity.promotions,
+        (entity, value) =>
+            entity.copyWith(promotions: value as List<Promotion>),
+      ),
+      Field<Order, Object?>(
+        'shipping',
+        (entity) => entity.shipping,
+        (entity, value) => entity.copyWith(shipping: value as double),
+      ),
+      Field<Order, Object?>(
+        'shippingAddress',
+        (entity) => entity.shippingAddress,
+        (entity, value) =>
+            entity.copyWith(shippingAddress: value as OrderAddress?),
+      ),
+      Field<Order, Object?>(
+        'shippingLines',
+        (entity) => entity.shippingLines,
+        (entity, value) =>
+            entity.copyWith(shippingLines: value as List<ShippingLine>),
+      ),
+      Field<Order, Object?>(
+        'shippingWithTax',
+        (entity) => entity.shippingWithTax,
+        (entity, value) => entity.copyWith(shippingWithTax: value as double),
+      ),
+      Field<Order, Object?>(
+        'state',
+        (entity) => entity.state,
+        (entity, value) => entity.copyWith(state: value as String),
+      ),
+      Field<Order, Object?>(
+        'subTotal',
+        (entity) => entity.subTotal,
+        (entity, value) => entity.copyWith(subTotal: value as double),
+      ),
+      Field<Order, Object?>(
+        'subTotalWithTax',
+        (entity) => entity.subTotalWithTax,
+        (entity, value) => entity.copyWith(subTotalWithTax: value as double),
+      ),
+      Field<Order, Object?>(
+        'surcharges',
+        (entity) => entity.surcharges,
+        (entity, value) =>
+            entity.copyWith(surcharges: value as List<Surcharge>),
+      ),
+      Field<Order, Object?>(
+        'taxSummary',
+        (entity) => entity.taxSummary,
+        (entity, value) =>
+            entity.copyWith(taxSummary: value as List<OrderTaxSummary>),
+      ),
+      Field<Order, Object?>(
+        'total',
+        (entity) => entity.total,
+        (entity, value) => entity.copyWith(total: value as double),
+      ),
+      Field<Order, Object?>(
+        'totalQuantity',
+        (entity) => entity.totalQuantity,
+        (entity, value) => entity.copyWith(totalQuantity: value as int),
+      ),
+      Field<Order, Object?>(
+        'totalWithTax',
+        (entity) => entity.totalWithTax,
+        (entity, value) => entity.copyWith(totalWithTax: value as double),
+      ),
+      Field<Order, Object?>(
+        'type',
+        (entity) => entity.type,
+        (entity, value) => entity.copyWith(type: value as OrderType),
+      ),
+      Field<Order, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as DateTime),
+      ),
+    ];
+  }
 
-    if (lines != other.lines) {
-      diff['lines'] = () => other.lines;
-    }
+  List<ZorphyIndex<Order>> get indexes {
+    return const <ZorphyIndex<Order>>[];
+  }
 
-    if (orderPlacedAt != other.orderPlacedAt) {
-      diff['orderPlacedAt'] = () => other.orderPlacedAt;
-    }
+  ZorphyPatch<Order> diff(Order previous, Order next) {
+    return OrderPatch.diff(previous, next);
+  }
 
-    if (payments != other.payments) {
-      diff['payments'] = () => other.payments;
-    }
+  Order applyPatch(Order entity, ZorphyPatch<Order> patch) {
+    return patch.apply(entity);
+  }
 
-    if (promotions != other.promotions) {
-      diff['promotions'] = () => other.promotions;
-    }
+  Map<String, Object?> toWire(Order entity) {
+    return entity.toWire();
+  }
 
-    if (shipping != other.shipping) {
-      diff['shipping'] = () => other.shipping;
-    }
+  ZorphyBoundaryResult<Order> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return Order.fromWire(raw, mode: mode);
+  }
 
-    if (shippingAddress != other.shippingAddress) {
-      diff['shippingAddress'] = () => other.shippingAddress;
-    }
+  Object principalKeyOf(Order entity) {
+    return entity.id;
+  }
 
-    if (shippingLines != other.shippingLines) {
-      diff['shippingLines'] = () => other.shippingLines;
+  Field<Order, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
     }
+    return null;
+  }
 
-    if (shippingWithTax != other.shippingWithTax) {
-      diff['shippingWithTax'] = () => other.shippingWithTax;
-    }
+  Set<String> conflictingPaths(ZorphyPatch<Order> a, ZorphyPatch<Order> b) {
+    final mine = a.toWire().keys.toSet();
+    final theirs = b.toWire().keys.toSet();
+    return <String>{for (final key in mine.intersection(theirs)) '/$key'};
+  }
 
-    if (state != other.state) {
-      diff['state'] = () => other.state;
-    }
-
-    if (subTotal != other.subTotal) {
-      diff['subTotal'] = () => other.subTotal;
-    }
-
-    if (subTotalWithTax != other.subTotalWithTax) {
-      diff['subTotalWithTax'] = () => other.subTotalWithTax;
-    }
-
-    if (surcharges != other.surcharges) {
-      diff['surcharges'] = () => other.surcharges;
-    }
-
-    if (taxSummary != other.taxSummary) {
-      diff['taxSummary'] = () => other.taxSummary;
-    }
-
-    if (total != other.total) {
-      diff['total'] = () => other.total;
-    }
-
-    if (totalQuantity != other.totalQuantity) {
-      diff['totalQuantity'] = () => other.totalQuantity;
-    }
-
-    if (totalWithTax != other.totalWithTax) {
-      diff['totalWithTax'] = () => other.totalWithTax;
-    }
-
-    if (type != other.type) {
-      diff['type'] = () => other.type;
-    }
-
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
-    }
-    return diff;
+  ZorphyPatch<Order> composePatches(
+    ZorphyPatch<Order> base,
+    ZorphyPatch<Order> next,
+  ) {
+    return base.compose(next);
   }
 }

@@ -1,311 +1,304 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'not_verified_error.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class NotVerifiedError {
-  NotVerifiedError({
-    required ErrorCode this.errorCode,
-    required String this.message,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class NotVerifiedError implements ZorphyValueBase {
+  const NotVerifiedError.fromTrusted({
+    required this.errorCode,
+    required this.message,
   });
-
-  factory NotVerifiedError.fromJson(Map<String, dynamic> json) =>
-      _$NotVerifiedErrorFromJson(json);
 
   final ErrorCode errorCode;
 
   final String message;
 
-  NotVerifiedError copyWith({ErrorCode? errorCode, String? message}) {
-    return NotVerifiedError(
-      errorCode: errorCode ?? this.errorCode,
-      message: message ?? this.message,
-    );
-  }
+  static const NotVerifiedErrorLenses lenses = NotVerifiedErrorLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  NotVerifiedError copyWithField<T>(Field<NotVerifiedError, T> field, T value) {
-    switch (field.name) {
-      case 'errorCode':
-        return copyWith(errorCode: value as ErrorCode);
-      case 'message':
-        return copyWith(message: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'NotVerifiedError has no settable field with this name',
-        );
-    }
-  }
+  static const String errorCodePointer = '/errorCode';
 
-  NotVerifiedError copyWithNotVerifiedError({
-    ErrorCode? errorCode,
-    String? message,
-  }) {
-    return copyWith(errorCode: errorCode, message: message);
-  }
+  static const String messagePointer = '/message';
 
-  NotVerifiedError patchWithNotVerifiedError([
-    NotVerifiedErrorPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? NotVerifiedErrorPatch();
-    final _patchMap = _patcher.patchMap;
-    return NotVerifiedError(
-      errorCode: _patchMap.containsKey(NotVerifiedError$.errorCode)
-          ? ((_patchMap[NotVerifiedError$.errorCode] is Function)
-                    ? _patchMap[NotVerifiedError$.errorCode](this.errorCode)
-                    : (_patchMap[NotVerifiedError$.errorCode] is Patch)
-                    ? _patchMap[NotVerifiedError$.errorCode].applyTo(
-                        this.errorCode,
-                      )
-                    : _patchMap[NotVerifiedError$.errorCode])
-                as ErrorCode
-          : this.errorCode,
-      message: _patchMap.containsKey(NotVerifiedError$.message)
-          ? ((_patchMap[NotVerifiedError$.message] is Function)
-                    ? _patchMap[NotVerifiedError$.message](this.message)
-                    : (_patchMap[NotVerifiedError$.message] is Patch)
-                    ? _patchMap[NotVerifiedError$.message].applyTo(this.message)
-                    : _patchMap[NotVerifiedError$.message])
-                as String
-          : this.message,
-    );
-  }
+  NotVerifiedErrorCopyWith get copyWith => _NotVerifiedErrorCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is NotVerifiedError &&
-        errorCode == other.errorCode &&
-        message == other.message;
+        this.errorCode == other.errorCode &&
+        this.message == other.message;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.errorCode, this.message);
-  }
+  int get hashCode => Object.hashAll([errorCode, message]);
 
   @override
-  String toString() {
-    return 'NotVerifiedError(' +
-        'errorCode: ${errorCode}' +
-        ', ' +
-        'message: ${message})';
-  }
+  String toString() =>
+      'NotVerifiedError(errorCode: ${errorCode}, message: ${message})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$NotVerifiedErrorToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<NotVerifiedError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension NotVerifiedErrorPropertyHelpers on NotVerifiedError {
-  bool get isErrorCodeAlreadyLoggedInError {
-    return this.errorCode == ErrorCode.alreadyLoggedInError;
-  }
-
-  bool get isErrorCodeCouponCodeExpiredError {
-    return this.errorCode == ErrorCode.couponCodeExpiredError;
-  }
-
-  bool get isErrorCodeCouponCodeInvalidError {
-    return this.errorCode == ErrorCode.couponCodeInvalidError;
-  }
-
-  bool get isErrorCodeCouponCodeLimitError {
-    return this.errorCode == ErrorCode.couponCodeLimitError;
-  }
-
-  bool get isErrorCodeEmailAddressConflictError {
-    return this.errorCode == ErrorCode.emailAddressConflictError;
-  }
-
-  bool get isErrorCodeGuestCheckoutError {
-    return this.errorCode == ErrorCode.guestCheckoutError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenExpiredError {
-    return this.errorCode == ErrorCode.identifierChangeTokenExpiredError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenInvalidError {
-    return this.errorCode == ErrorCode.identifierChangeTokenInvalidError;
-  }
-
-  bool get isErrorCodeIneligiblePaymentMethodError {
-    return this.errorCode == ErrorCode.ineligiblePaymentMethodError;
-  }
-
-  bool get isErrorCodeIneligibleShippingMethodError {
-    return this.errorCode == ErrorCode.ineligibleShippingMethodError;
-  }
-
-  bool get isErrorCodeInsufficientStockError {
-    return this.errorCode == ErrorCode.insufficientStockError;
-  }
-
-  bool get isErrorCodeInvalidCredentialsError {
-    return this.errorCode == ErrorCode.invalidCredentialsError;
-  }
-
-  bool get isErrorCodeMissingPasswordError {
-    return this.errorCode == ErrorCode.missingPasswordError;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<NotVerifiedError>(
+        targetType: 'NotVerifiedError',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'errorCode', 'message'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_errorCode = rawMap['errorCode'];
+    final ErrorCode? _errorCode = ZorphyPatchWire.enumByName<ErrorCode>(
+      ErrorCode.values,
+      raw_errorCode,
+      errorCodePointer,
+      violations,
+    );
+    final Object? raw_message = rawMap['message'];
+    final String? _message = _boundaryAs<String>(
+      raw_message,
+      messagePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<NotVerifiedError>(
+        targetType: 'NotVerifiedError',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<NotVerifiedError>(
+      NotVerifiedError.fromTrusted(errorCode: _errorCode!, message: _message!),
+    );
   }
 
-  bool get isErrorCodeNativeAuthStrategyError {
-    return this.errorCode == ErrorCode.nativeAuthStrategyError;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding NotVerifiedError',
+      );
+    }
+    final map = <String, Object?>{};
+    map['errorCode'] = this.errorCode.name;
+    map['message'] = this.message;
+    return map;
   }
 
-  bool get isErrorCodeNegativeQuantityError {
-    return this.errorCode == ErrorCode.negativeQuantityError;
+  static ZorphyBoundaryResult<NotVerifiedError> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return NotVerifiedError.fromWire(json);
   }
 
-  bool get isErrorCodeNotVerifiedError {
-    return this.errorCode == ErrorCode.notVerifiedError;
-  }
-
-  bool get isErrorCodeNoActiveOrderError {
-    return this.errorCode == ErrorCode.noActiveOrderError;
-  }
-
-  bool get isErrorCodeOrderLimitError {
-    return this.errorCode == ErrorCode.orderLimitError;
-  }
-
-  bool get isErrorCodeOrderModificationError {
-    return this.errorCode == ErrorCode.orderModificationError;
-  }
-
-  bool get isErrorCodeOrderPaymentStateError {
-    return this.errorCode == ErrorCode.orderPaymentStateError;
-  }
-
-  bool get isErrorCodeOrderStateTransitionError {
-    return this.errorCode == ErrorCode.orderStateTransitionError;
-  }
-
-  bool get isErrorCodePasswordAlreadySetError {
-    return this.errorCode == ErrorCode.passwordAlreadySetError;
-  }
-
-  bool get isErrorCodePasswordResetTokenExpiredError {
-    return this.errorCode == ErrorCode.passwordResetTokenExpiredError;
-  }
-
-  bool get isErrorCodePasswordResetTokenInvalidError {
-    return this.errorCode == ErrorCode.passwordResetTokenInvalidError;
-  }
-
-  bool get isErrorCodePasswordValidationError {
-    return this.errorCode == ErrorCode.passwordValidationError;
-  }
-
-  bool get isErrorCodePaymentDeclinedError {
-    return this.errorCode == ErrorCode.paymentDeclinedError;
-  }
-
-  bool get isErrorCodePaymentFailedError {
-    return this.errorCode == ErrorCode.paymentFailedError;
-  }
-
-  bool get isErrorCodeUnknownError {
-    return this.errorCode == ErrorCode.unknownError;
-  }
-
-  bool get isErrorCodeVerificationTokenExpiredError {
-    return this.errorCode == ErrorCode.verificationTokenExpiredError;
-  }
-
-  bool get isErrorCodeVerificationTokenInvalidError {
-    return this.errorCode == ErrorCode.verificationTokenInvalidError;
-  }
-
-  bool get hasMessage {
-    return this.message.isNotEmpty;
-  }
-
-  bool get noMessage {
-    return this.message.isEmpty;
-  }
-}
-
-extension NotVerifiedErrorSerialization on NotVerifiedError {
   Map<String, dynamic> toJson() {
-    return _$NotVerifiedErrorToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [NotVerifiedError].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<NotVerifiedError, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      errorCodePointer => ZorphyLens<NotVerifiedError, Object?>(
+        path: errorCodePointer,
+        get: (root) => root.errorCode,
+        set: (root, value) => root.copyWith(errorCode: value as ErrorCode),
+      ),
+      messagePointer => ZorphyLens<NotVerifiedError, Object?>(
+        path: messagePointer,
+        get: (root) => root.message,
+        set: (root, value) => root.copyWith(message: value as String),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum NotVerifiedError$ { errorCode, message }
+abstract interface class NotVerifiedErrorCopyWith {
+  NotVerifiedError call({ErrorCode? errorCode, String? message});
+}
 
-class NotVerifiedErrorPatch
-    extends PatchBase<NotVerifiedError, NotVerifiedError$> {
-  NotVerifiedError applyTo(NotVerifiedError entity) {
-    return entity.patchWithNotVerifiedError(this);
-  }
+final class _NotVerifiedErrorCopyWith implements NotVerifiedErrorCopyWith {
+  const _NotVerifiedErrorCopyWith(this._value);
 
-  NotVerifiedErrorPatch withErrorCode(ErrorCode? value) {
-    patchMap[NotVerifiedError$.errorCode] = value;
-    return this;
-  }
+  final NotVerifiedError _value;
 
-  NotVerifiedErrorPatch withMessage(String? value) {
-    patchMap[NotVerifiedError$.message] = value;
-    return this;
+  @override
+  NotVerifiedError call({Object? errorCode, Object? message}) {
+    _value;
+    return NotVerifiedError.fromTrusted(
+      errorCode: errorCode == null ? _value.errorCode : errorCode as ErrorCode,
+      message: message == null ? _value.message : message as String,
+    );
   }
 }
 
-/// Field descriptors for [NotVerifiedError] query construction
-abstract final class NotVerifiedErrorFields {
-  static const errorCode = Field<NotVerifiedError, ErrorCode>(
-    'errorCode',
-    _$errorCode,
+class NotVerifiedErrorMockData {
+  NotVerifiedErrorMockData._();
+
+  static NotVerifiedError single({int seed = 0, int depth = 0}) {
+    return NotVerifiedError.fromTrusted(
+      errorCode: ErrorCode.values[seed % ErrorCode.values.length],
+      message: 'message-${seed}',
+    );
+  }
+
+  static NotVerifiedError? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<NotVerifiedError> list({int count = 10}) {
+    return List<NotVerifiedError>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
-
-  static const message = Field<NotVerifiedError, String>('message', _$message);
-
-  static ErrorCode _$errorCode(NotVerifiedError e) {
-    return e.errorCode;
-  }
-
-  static String _$message(NotVerifiedError e) {
-    return e.message;
-  }
+  return null;
 }
 
-extension NotVerifiedErrorCompareE on NotVerifiedError {
-  Map<String, dynamic> compareToNotVerifiedError(NotVerifiedError other) {
-    final Map<String, dynamic> diff = {};
+/// Typed lenses over [NotVerifiedError] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `NotVerifiedError.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class NotVerifiedErrorLenses {
+  const NotVerifiedErrorLenses();
 
-    if (errorCode != other.errorCode) {
-      diff['errorCode'] = () => other.errorCode;
-    }
+  ZorphyLens<NotVerifiedError, ErrorCode> get errorCode =>
+      const ZorphyLens<NotVerifiedError, ErrorCode>(
+        path: NotVerifiedError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
 
-    if (message != other.message) {
-      diff['message'] = () => other.message;
-    }
-    return diff;
-  }
+  static ErrorCode _getErrorCode(NotVerifiedError root) => root.errorCode;
+
+  static NotVerifiedError _setErrorCode(
+    NotVerifiedError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
+
+  ZorphyLens<NotVerifiedError, String> get message =>
+      const ZorphyLens<NotVerifiedError, String>(
+        path: NotVerifiedError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static String _getMessage(NotVerifiedError root) => root.message;
+
+  static NotVerifiedError _setMessage(NotVerifiedError root, String value) =>
+      root.copyWith(message: value);
+}
+
+/// Typed field descriptors over [NotVerifiedError] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `NotVerifiedErrorFields.all`.
+abstract final class NotVerifiedErrorFields {
+  static const ZorphyField<NotVerifiedError, ErrorCode> errorCode =
+      ZorphyField<NotVerifiedError, ErrorCode>(
+        name: 'errorCode',
+        jsonKey: 'errorCode',
+        pointer: NotVerifiedError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
+
+  static const ZorphyField<NotVerifiedError, String> message =
+      ZorphyField<NotVerifiedError, String>(
+        name: 'message',
+        jsonKey: 'message',
+        pointer: NotVerifiedError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static final List<ZorphyField<NotVerifiedError, Object?>> all =
+      List.unmodifiable([errorCode.asObject, message.asObject]);
+
+  static ErrorCode _getErrorCode(NotVerifiedError root) => root.errorCode;
+
+  static NotVerifiedError _setErrorCode(
+    NotVerifiedError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
+
+  static String _getMessage(NotVerifiedError root) => root.message;
+
+  static NotVerifiedError _setMessage(NotVerifiedError root, String value) =>
+      root.copyWith(message: value);
 }

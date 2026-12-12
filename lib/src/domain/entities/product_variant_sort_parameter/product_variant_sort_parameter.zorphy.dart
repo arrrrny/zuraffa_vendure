@@ -1,29 +1,29 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'product_variant_sort_parameter.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class ProductVariantSortParameter {
-  ProductVariantSortParameter({
-    SortOrder? this.createdAt,
-    SortOrder? this.id,
-    SortOrder? this.name,
-    SortOrder? this.price,
-    SortOrder? this.priceWithTax,
-    SortOrder? this.productId,
-    SortOrder? this.sku,
-    SortOrder? this.stockLevel,
-    SortOrder? this.updatedAt,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class ProductVariantSortParameter implements ZorphyValueBase {
+  const ProductVariantSortParameter.fromTrusted({
+    this.createdAt,
+    this.id,
+    this.name,
+    this.price,
+    this.priceWithTax,
+    this.productId,
+    this.sku,
+    this.stockLevel,
+    this.updatedAt,
   });
-
-  factory ProductVariantSortParameter.fromJson(Map<String, dynamic> json) =>
-      _$ProductVariantSortParameterFromJson(json);
 
   final SortOrder? createdAt;
 
@@ -43,656 +43,771 @@ class ProductVariantSortParameter {
 
   final SortOrder? updatedAt;
 
-  ProductVariantSortParameter copyWith({
-    SortOrder? createdAt,
-    SortOrder? id,
-    SortOrder? name,
-    SortOrder? price,
-    SortOrder? priceWithTax,
-    SortOrder? productId,
-    SortOrder? sku,
-    SortOrder? stockLevel,
-    SortOrder? updatedAt,
-  }) {
-    return ProductVariantSortParameter(
-      createdAt: createdAt ?? this.createdAt,
-      id: id ?? this.id,
-      name: name ?? this.name,
-      price: price ?? this.price,
-      priceWithTax: priceWithTax ?? this.priceWithTax,
-      productId: productId ?? this.productId,
-      sku: sku ?? this.sku,
-      stockLevel: stockLevel ?? this.stockLevel,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
+  static const ProductVariantSortParameterLenses lenses =
+      ProductVariantSortParameterLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  ProductVariantSortParameter copyWithField<T>(
-    Field<ProductVariantSortParameter, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'createdAt':
-        return copyWith(createdAt: value as SortOrder?);
-      case 'id':
-        return copyWith(id: value as SortOrder?);
-      case 'name':
-        return copyWith(name: value as SortOrder?);
-      case 'price':
-        return copyWith(price: value as SortOrder?);
-      case 'priceWithTax':
-        return copyWith(priceWithTax: value as SortOrder?);
-      case 'productId':
-        return copyWith(productId: value as SortOrder?);
-      case 'sku':
-        return copyWith(sku: value as SortOrder?);
-      case 'stockLevel':
-        return copyWith(stockLevel: value as SortOrder?);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as SortOrder?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'ProductVariantSortParameter has no settable field with this name',
-        );
-    }
-  }
+  static const String createdAtPointer = '/createdAt';
 
-  ProductVariantSortParameter copyWithProductVariantSortParameter({
-    SortOrder? createdAt,
-    SortOrder? id,
-    SortOrder? name,
-    SortOrder? price,
-    SortOrder? priceWithTax,
-    SortOrder? productId,
-    SortOrder? sku,
-    SortOrder? stockLevel,
-    SortOrder? updatedAt,
-  }) {
-    return copyWith(
-      createdAt: createdAt,
-      id: id,
-      name: name,
-      price: price,
-      priceWithTax: priceWithTax,
-      productId: productId,
-      sku: sku,
-      stockLevel: stockLevel,
-      updatedAt: updatedAt,
-    );
-  }
+  static const String idPointer = '/id';
 
-  ProductVariantSortParameter patchWithProductVariantSortParameter([
-    ProductVariantSortParameterPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? ProductVariantSortParameterPatch();
-    final _patchMap = _patcher.patchMap;
-    return ProductVariantSortParameter(
-      createdAt: _patchMap.containsKey(ProductVariantSortParameter$.createdAt)
-          ? ((_patchMap[ProductVariantSortParameter$.createdAt] is Function)
-                    ? _patchMap[ProductVariantSortParameter$.createdAt](
-                        this.createdAt,
-                      )
-                    : (_patchMap[ProductVariantSortParameter$.createdAt]
-                          is Patch)
-                    ? _patchMap[ProductVariantSortParameter$.createdAt].applyTo(
-                        this.createdAt,
-                      )
-                    : _patchMap[ProductVariantSortParameter$.createdAt])
-                as SortOrder?
-          : this.createdAt,
-      id: _patchMap.containsKey(ProductVariantSortParameter$.id)
-          ? ((_patchMap[ProductVariantSortParameter$.id] is Function)
-                    ? _patchMap[ProductVariantSortParameter$.id](this.id)
-                    : (_patchMap[ProductVariantSortParameter$.id] is Patch)
-                    ? _patchMap[ProductVariantSortParameter$.id].applyTo(
-                        this.id,
-                      )
-                    : _patchMap[ProductVariantSortParameter$.id])
-                as SortOrder?
-          : this.id,
-      name: _patchMap.containsKey(ProductVariantSortParameter$.name_)
-          ? ((_patchMap[ProductVariantSortParameter$.name_] is Function)
-                    ? _patchMap[ProductVariantSortParameter$.name_](this.name)
-                    : (_patchMap[ProductVariantSortParameter$.name_] is Patch)
-                    ? _patchMap[ProductVariantSortParameter$.name_].applyTo(
-                        this.name,
-                      )
-                    : _patchMap[ProductVariantSortParameter$.name_])
-                as SortOrder?
-          : this.name,
-      price: _patchMap.containsKey(ProductVariantSortParameter$.price)
-          ? ((_patchMap[ProductVariantSortParameter$.price] is Function)
-                    ? _patchMap[ProductVariantSortParameter$.price](this.price)
-                    : (_patchMap[ProductVariantSortParameter$.price] is Patch)
-                    ? _patchMap[ProductVariantSortParameter$.price].applyTo(
-                        this.price,
-                      )
-                    : _patchMap[ProductVariantSortParameter$.price])
-                as SortOrder?
-          : this.price,
-      priceWithTax:
-          _patchMap.containsKey(ProductVariantSortParameter$.priceWithTax)
-          ? ((_patchMap[ProductVariantSortParameter$.priceWithTax] is Function)
-                    ? _patchMap[ProductVariantSortParameter$.priceWithTax](
-                        this.priceWithTax,
-                      )
-                    : (_patchMap[ProductVariantSortParameter$.priceWithTax]
-                          is Patch)
-                    ? _patchMap[ProductVariantSortParameter$.priceWithTax]
-                          .applyTo(this.priceWithTax)
-                    : _patchMap[ProductVariantSortParameter$.priceWithTax])
-                as SortOrder?
-          : this.priceWithTax,
-      productId: _patchMap.containsKey(ProductVariantSortParameter$.productId)
-          ? ((_patchMap[ProductVariantSortParameter$.productId] is Function)
-                    ? _patchMap[ProductVariantSortParameter$.productId](
-                        this.productId,
-                      )
-                    : (_patchMap[ProductVariantSortParameter$.productId]
-                          is Patch)
-                    ? _patchMap[ProductVariantSortParameter$.productId].applyTo(
-                        this.productId,
-                      )
-                    : _patchMap[ProductVariantSortParameter$.productId])
-                as SortOrder?
-          : this.productId,
-      sku: _patchMap.containsKey(ProductVariantSortParameter$.sku)
-          ? ((_patchMap[ProductVariantSortParameter$.sku] is Function)
-                    ? _patchMap[ProductVariantSortParameter$.sku](this.sku)
-                    : (_patchMap[ProductVariantSortParameter$.sku] is Patch)
-                    ? _patchMap[ProductVariantSortParameter$.sku].applyTo(
-                        this.sku,
-                      )
-                    : _patchMap[ProductVariantSortParameter$.sku])
-                as SortOrder?
-          : this.sku,
-      stockLevel: _patchMap.containsKey(ProductVariantSortParameter$.stockLevel)
-          ? ((_patchMap[ProductVariantSortParameter$.stockLevel] is Function)
-                    ? _patchMap[ProductVariantSortParameter$.stockLevel](
-                        this.stockLevel,
-                      )
-                    : (_patchMap[ProductVariantSortParameter$.stockLevel]
-                          is Patch)
-                    ? _patchMap[ProductVariantSortParameter$.stockLevel]
-                          .applyTo(this.stockLevel)
-                    : _patchMap[ProductVariantSortParameter$.stockLevel])
-                as SortOrder?
-          : this.stockLevel,
-      updatedAt: _patchMap.containsKey(ProductVariantSortParameter$.updatedAt)
-          ? ((_patchMap[ProductVariantSortParameter$.updatedAt] is Function)
-                    ? _patchMap[ProductVariantSortParameter$.updatedAt](
-                        this.updatedAt,
-                      )
-                    : (_patchMap[ProductVariantSortParameter$.updatedAt]
-                          is Patch)
-                    ? _patchMap[ProductVariantSortParameter$.updatedAt].applyTo(
-                        this.updatedAt,
-                      )
-                    : _patchMap[ProductVariantSortParameter$.updatedAt])
-                as SortOrder?
-          : this.updatedAt,
-    );
-  }
+  static const String namePointer = '/name';
+
+  static const String pricePointer = '/price';
+
+  static const String priceWithTaxPointer = '/priceWithTax';
+
+  static const String productIdPointer = '/productId';
+
+  static const String skuPointer = '/sku';
+
+  static const String stockLevelPointer = '/stockLevel';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  ProductVariantSortParameterCopyWith get copyWith =>
+      _ProductVariantSortParameterCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ProductVariantSortParameter &&
-        createdAt == other.createdAt &&
-        id == other.id &&
-        name == other.name &&
-        price == other.price &&
-        priceWithTax == other.priceWithTax &&
-        productId == other.productId &&
-        sku == other.sku &&
-        stockLevel == other.stockLevel &&
-        updatedAt == other.updatedAt;
+        this.createdAt == other.createdAt &&
+        this.id == other.id &&
+        this.name == other.name &&
+        this.price == other.price &&
+        this.priceWithTax == other.priceWithTax &&
+        this.productId == other.productId &&
+        this.sku == other.sku &&
+        this.stockLevel == other.stockLevel &&
+        this.updatedAt == other.updatedAt;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.createdAt,
-      this.id,
-      this.name,
-      this.price,
-      this.priceWithTax,
-      this.productId,
-      this.sku,
-      this.stockLevel,
-      this.updatedAt,
+  int get hashCode => Object.hashAll([
+    createdAt,
+    id,
+    name,
+    price,
+    priceWithTax,
+    productId,
+    sku,
+    stockLevel,
+    updatedAt,
+  ]);
+
+  @override
+  String toString() =>
+      'ProductVariantSortParameter(createdAt: ${createdAt}, id: ${id}, name: ${name}, price: ${price}, priceWithTax: ${priceWithTax}, productId: ${productId}, sku: ${sku}, stockLevel: ${stockLevel}, updatedAt: ${updatedAt})';
+
+  static ZorphyBoundaryResult<ProductVariantSortParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<ProductVariantSortParameter>(
+        targetType: 'ProductVariantSortParameter',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'createdAt',
+          'id',
+          'name',
+          'price',
+          'priceWithTax',
+          'productId',
+          'sku',
+          'stockLevel',
+          'updatedAt',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_createdAt = rawMap['createdAt'];
+    SortOrder? _createdAt;
+    if (raw_createdAt != null) {
+      _createdAt = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_createdAt,
+        createdAtPointer,
+        violations,
+      );
+    }
+    final Object? raw_id = rawMap['id'];
+    SortOrder? _id;
+    if (raw_id != null) {
+      _id = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_id,
+        idPointer,
+        violations,
+      );
+    }
+    final Object? raw_name = rawMap['name'];
+    SortOrder? _name;
+    if (raw_name != null) {
+      _name = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_name,
+        namePointer,
+        violations,
+      );
+    }
+    final Object? raw_price = rawMap['price'];
+    SortOrder? _price;
+    if (raw_price != null) {
+      _price = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_price,
+        pricePointer,
+        violations,
+      );
+    }
+    final Object? raw_priceWithTax = rawMap['priceWithTax'];
+    SortOrder? _priceWithTax;
+    if (raw_priceWithTax != null) {
+      _priceWithTax = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_priceWithTax,
+        priceWithTaxPointer,
+        violations,
+      );
+    }
+    final Object? raw_productId = rawMap['productId'];
+    SortOrder? _productId;
+    if (raw_productId != null) {
+      _productId = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_productId,
+        productIdPointer,
+        violations,
+      );
+    }
+    final Object? raw_sku = rawMap['sku'];
+    SortOrder? _sku;
+    if (raw_sku != null) {
+      _sku = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_sku,
+        skuPointer,
+        violations,
+      );
+    }
+    final Object? raw_stockLevel = rawMap['stockLevel'];
+    SortOrder? _stockLevel;
+    if (raw_stockLevel != null) {
+      _stockLevel = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_stockLevel,
+        stockLevelPointer,
+        violations,
+      );
+    }
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    SortOrder? _updatedAt;
+    if (raw_updatedAt != null) {
+      _updatedAt = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_updatedAt,
+        updatedAtPointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ProductVariantSortParameter>(
+        targetType: 'ProductVariantSortParameter',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ProductVariantSortParameter>(
+      ProductVariantSortParameter.fromTrusted(
+        createdAt: _createdAt,
+        id: _id,
+        name: _name,
+        price: _price,
+        priceWithTax: _priceWithTax,
+        productId: _productId,
+        sku: _sku,
+        stockLevel: _stockLevel,
+        updatedAt: _updatedAt,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'ProductVariantSortParameter(' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'name: ${name}' +
-        ', ' +
-        'price: ${price}' +
-        ', ' +
-        'priceWithTax: ${priceWithTax}' +
-        ', ' +
-        'productId: ${productId}' +
-        ', ' +
-        'sku: ${sku}' +
-        ', ' +
-        'stockLevel: ${stockLevel}' +
-        ', ' +
-        'updatedAt: ${updatedAt})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$ProductVariantSortParameterToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding ProductVariantSortParameter',
+      );
     }
-    return json;
-  }
-}
-
-extension ProductVariantSortParameterPropertyHelpers
-    on ProductVariantSortParameter {
-  bool get hasCreatedAt {
-    return this.createdAt != null;
-  }
-
-  bool get noCreatedAt {
-    return this.createdAt == null;
-  }
-
-  SortOrder get createdAtRequired {
-    return this.createdAt ??
-        (throw StateError('createdAt is required but was null'));
-  }
-
-  bool get isCreatedAtAsc {
-    return this.createdAt == SortOrder.asc;
-  }
-
-  bool get isCreatedAtDesc {
-    return this.createdAt == SortOrder.desc;
-  }
-
-  bool get hasId {
-    return this.id != null;
-  }
-
-  bool get noId {
-    return this.id == null;
-  }
-
-  SortOrder get idRequired {
-    return this.id ?? (throw StateError('id is required but was null'));
-  }
-
-  bool get isIdAsc {
-    return this.id == SortOrder.asc;
-  }
-
-  bool get isIdDesc {
-    return this.id == SortOrder.desc;
-  }
-
-  bool get hasName {
-    return this.name != null;
-  }
-
-  bool get noName {
-    return this.name == null;
-  }
-
-  SortOrder get nameRequired {
-    return this.name ?? (throw StateError('name is required but was null'));
-  }
-
-  bool get isNameAsc {
-    return this.name == SortOrder.asc;
-  }
-
-  bool get isNameDesc {
-    return this.name == SortOrder.desc;
-  }
-
-  bool get hasPrice {
-    return this.price != null;
-  }
-
-  bool get noPrice {
-    return this.price == null;
-  }
-
-  SortOrder get priceRequired {
-    return this.price ?? (throw StateError('price is required but was null'));
-  }
-
-  bool get isPriceAsc {
-    return this.price == SortOrder.asc;
-  }
-
-  bool get isPriceDesc {
-    return this.price == SortOrder.desc;
-  }
-
-  bool get hasPriceWithTax {
-    return this.priceWithTax != null;
-  }
-
-  bool get noPriceWithTax {
-    return this.priceWithTax == null;
-  }
-
-  SortOrder get priceWithTaxRequired {
-    return this.priceWithTax ??
-        (throw StateError('priceWithTax is required but was null'));
-  }
-
-  bool get isPriceWithTaxAsc {
-    return this.priceWithTax == SortOrder.asc;
-  }
-
-  bool get isPriceWithTaxDesc {
-    return this.priceWithTax == SortOrder.desc;
-  }
-
-  bool get hasProductId {
-    return this.productId != null;
-  }
-
-  bool get noProductId {
-    return this.productId == null;
-  }
-
-  SortOrder get productIdRequired {
-    return this.productId ??
-        (throw StateError('productId is required but was null'));
-  }
-
-  bool get isProductIdAsc {
-    return this.productId == SortOrder.asc;
-  }
-
-  bool get isProductIdDesc {
-    return this.productId == SortOrder.desc;
-  }
-
-  bool get hasSku {
-    return this.sku != null;
-  }
-
-  bool get noSku {
-    return this.sku == null;
-  }
-
-  SortOrder get skuRequired {
-    return this.sku ?? (throw StateError('sku is required but was null'));
-  }
-
-  bool get isSkuAsc {
-    return this.sku == SortOrder.asc;
-  }
-
-  bool get isSkuDesc {
-    return this.sku == SortOrder.desc;
-  }
-
-  bool get hasStockLevel {
-    return this.stockLevel != null;
-  }
-
-  bool get noStockLevel {
-    return this.stockLevel == null;
-  }
-
-  SortOrder get stockLevelRequired {
-    return this.stockLevel ??
-        (throw StateError('stockLevel is required but was null'));
-  }
-
-  bool get isStockLevelAsc {
-    return this.stockLevel == SortOrder.asc;
-  }
-
-  bool get isStockLevelDesc {
-    return this.stockLevel == SortOrder.desc;
-  }
-
-  bool get hasUpdatedAt {
-    return this.updatedAt != null;
-  }
-
-  bool get noUpdatedAt {
-    return this.updatedAt == null;
-  }
-
-  SortOrder get updatedAtRequired {
-    return this.updatedAt ??
-        (throw StateError('updatedAt is required but was null'));
-  }
-
-  bool get isUpdatedAtAsc {
-    return this.updatedAt == SortOrder.asc;
-  }
-
-  bool get isUpdatedAtDesc {
-    return this.updatedAt == SortOrder.desc;
-  }
-}
-
-extension ProductVariantSortParameterSerialization
-    on ProductVariantSortParameter {
-  Map<String, dynamic> toJson() {
-    return _$ProductVariantSortParameterToJson(this);
-  }
-}
-
-enum ProductVariantSortParameter$ {
-  createdAt,
-  id,
-  name_,
-  price,
-  priceWithTax,
-  productId,
-  sku,
-  stockLevel,
-  updatedAt,
-}
-
-class ProductVariantSortParameterPatch
-    extends
-        PatchBase<ProductVariantSortParameter, ProductVariantSortParameter$> {
-  ProductVariantSortParameter applyTo(ProductVariantSortParameter entity) {
-    return entity.patchWithProductVariantSortParameter(this);
-  }
-
-  ProductVariantSortParameterPatch withCreatedAt(SortOrder? value) {
-    patchMap[ProductVariantSortParameter$.createdAt] = value;
-    return this;
-  }
-
-  ProductVariantSortParameterPatch withId(SortOrder? value) {
-    patchMap[ProductVariantSortParameter$.id] = value;
-    return this;
-  }
-
-  ProductVariantSortParameterPatch withName(SortOrder? value) {
-    patchMap[ProductVariantSortParameter$.name_] = value;
-    return this;
-  }
-
-  ProductVariantSortParameterPatch withPrice(SortOrder? value) {
-    patchMap[ProductVariantSortParameter$.price] = value;
-    return this;
-  }
-
-  ProductVariantSortParameterPatch withPriceWithTax(SortOrder? value) {
-    patchMap[ProductVariantSortParameter$.priceWithTax] = value;
-    return this;
-  }
-
-  ProductVariantSortParameterPatch withProductId(SortOrder? value) {
-    patchMap[ProductVariantSortParameter$.productId] = value;
-    return this;
-  }
-
-  ProductVariantSortParameterPatch withSku(SortOrder? value) {
-    patchMap[ProductVariantSortParameter$.sku] = value;
-    return this;
-  }
-
-  ProductVariantSortParameterPatch withStockLevel(SortOrder? value) {
-    patchMap[ProductVariantSortParameter$.stockLevel] = value;
-    return this;
-  }
-
-  ProductVariantSortParameterPatch withUpdatedAt(SortOrder? value) {
-    patchMap[ProductVariantSortParameter$.updatedAt] = value;
-    return this;
-  }
-}
-
-/// Field descriptors for [ProductVariantSortParameter] query construction
-abstract final class ProductVariantSortParameterFields {
-  static const createdAt = Field<ProductVariantSortParameter, SortOrder?>(
-    'createdAt',
-    _$createdAt,
-  );
-
-  static const id = Field<ProductVariantSortParameter, SortOrder?>('id', _$id);
-
-  static const name = Field<ProductVariantSortParameter, SortOrder?>(
-    'name',
-    _$name,
-  );
-
-  static const price = Field<ProductVariantSortParameter, SortOrder?>(
-    'price',
-    _$price,
-  );
-
-  static const priceWithTax = Field<ProductVariantSortParameter, SortOrder?>(
-    'priceWithTax',
-    _$priceWithTax,
-  );
-
-  static const productId = Field<ProductVariantSortParameter, SortOrder?>(
-    'productId',
-    _$productId,
-  );
-
-  static const sku = Field<ProductVariantSortParameter, SortOrder?>(
-    'sku',
-    _$sku,
-  );
-
-  static const stockLevel = Field<ProductVariantSortParameter, SortOrder?>(
-    'stockLevel',
-    _$stockLevel,
-  );
-
-  static const updatedAt = Field<ProductVariantSortParameter, SortOrder?>(
-    'updatedAt',
-    _$updatedAt,
-  );
-
-  static SortOrder? _$createdAt(ProductVariantSortParameter e) {
-    return e.createdAt;
-  }
-
-  static SortOrder? _$id(ProductVariantSortParameter e) {
-    return e.id;
-  }
-
-  static SortOrder? _$name(ProductVariantSortParameter e) {
-    return e.name;
-  }
-
-  static SortOrder? _$price(ProductVariantSortParameter e) {
-    return e.price;
-  }
-
-  static SortOrder? _$priceWithTax(ProductVariantSortParameter e) {
-    return e.priceWithTax;
-  }
-
-  static SortOrder? _$productId(ProductVariantSortParameter e) {
-    return e.productId;
-  }
-
-  static SortOrder? _$sku(ProductVariantSortParameter e) {
-    return e.sku;
-  }
-
-  static SortOrder? _$stockLevel(ProductVariantSortParameter e) {
-    return e.stockLevel;
-  }
-
-  static SortOrder? _$updatedAt(ProductVariantSortParameter e) {
-    return e.updatedAt;
-  }
-}
-
-extension ProductVariantSortParameterCompareE on ProductVariantSortParameter {
-  Map<String, dynamic> compareToProductVariantSortParameter(
-    ProductVariantSortParameter other,
+    final map = <String, Object?>{};
+    final _createdAt = this.createdAt;
+    if (_createdAt != null) {
+      map['createdAt'] = _createdAt.name;
+    }
+    final _id = this.id;
+    if (_id != null) {
+      map['id'] = _id.name;
+    }
+    final _name = this.name;
+    if (_name != null) {
+      map['name'] = _name.name;
+    }
+    final _price = this.price;
+    if (_price != null) {
+      map['price'] = _price.name;
+    }
+    final _priceWithTax = this.priceWithTax;
+    if (_priceWithTax != null) {
+      map['priceWithTax'] = _priceWithTax.name;
+    }
+    final _productId = this.productId;
+    if (_productId != null) {
+      map['productId'] = _productId.name;
+    }
+    final _sku = this.sku;
+    if (_sku != null) {
+      map['sku'] = _sku.name;
+    }
+    final _stockLevel = this.stockLevel;
+    if (_stockLevel != null) {
+      map['stockLevel'] = _stockLevel.name;
+    }
+    final _updatedAt = this.updatedAt;
+    if (_updatedAt != null) {
+      map['updatedAt'] = _updatedAt.name;
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<ProductVariantSortParameter> fromJson(
+    Map<String, dynamic> json,
   ) {
-    final Map<String, dynamic> diff = {};
-
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
-
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
-
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
-
-    if (price != other.price) {
-      diff['price'] = () => other.price;
-    }
-
-    if (priceWithTax != other.priceWithTax) {
-      diff['priceWithTax'] = () => other.priceWithTax;
-    }
-
-    if (productId != other.productId) {
-      diff['productId'] = () => other.productId;
-    }
-
-    if (sku != other.sku) {
-      diff['sku'] = () => other.sku;
-    }
-
-    if (stockLevel != other.stockLevel) {
-      diff['stockLevel'] = () => other.stockLevel;
-    }
-
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
-    }
-    return diff;
+    return ProductVariantSortParameter.fromWire(json);
   }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [ProductVariantSortParameter].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<ProductVariantSortParameter, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      createdAtPointer => ZorphyLens<ProductVariantSortParameter, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as SortOrder?),
+      ),
+      idPointer => ZorphyLens<ProductVariantSortParameter, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as SortOrder?),
+      ),
+      namePointer => ZorphyLens<ProductVariantSortParameter, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as SortOrder?),
+      ),
+      pricePointer => ZorphyLens<ProductVariantSortParameter, Object?>(
+        path: pricePointer,
+        get: (root) => root.price,
+        set: (root, value) => root.copyWith(price: value as SortOrder?),
+      ),
+      priceWithTaxPointer => ZorphyLens<ProductVariantSortParameter, Object?>(
+        path: priceWithTaxPointer,
+        get: (root) => root.priceWithTax,
+        set: (root, value) => root.copyWith(priceWithTax: value as SortOrder?),
+      ),
+      productIdPointer => ZorphyLens<ProductVariantSortParameter, Object?>(
+        path: productIdPointer,
+        get: (root) => root.productId,
+        set: (root, value) => root.copyWith(productId: value as SortOrder?),
+      ),
+      skuPointer => ZorphyLens<ProductVariantSortParameter, Object?>(
+        path: skuPointer,
+        get: (root) => root.sku,
+        set: (root, value) => root.copyWith(sku: value as SortOrder?),
+      ),
+      stockLevelPointer => ZorphyLens<ProductVariantSortParameter, Object?>(
+        path: stockLevelPointer,
+        get: (root) => root.stockLevel,
+        set: (root, value) => root.copyWith(stockLevel: value as SortOrder?),
+      ),
+      updatedAtPointer => ZorphyLens<ProductVariantSortParameter, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as SortOrder?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class ProductVariantSortParameterCopyWith {
+  ProductVariantSortParameter call({
+    SortOrder? createdAt,
+    SortOrder? id,
+    SortOrder? name,
+    SortOrder? price,
+    SortOrder? priceWithTax,
+    SortOrder? productId,
+    SortOrder? sku,
+    SortOrder? stockLevel,
+    SortOrder? updatedAt,
+  });
+}
+
+final class _ProductVariantSortParameterCopyWith
+    implements ProductVariantSortParameterCopyWith {
+  const _ProductVariantSortParameterCopyWith(this._value);
+
+  final ProductVariantSortParameter _value;
+
+  @override
+  ProductVariantSortParameter call({
+    Object? createdAt = _sentinel,
+    Object? id = _sentinel,
+    Object? name = _sentinel,
+    Object? price = _sentinel,
+    Object? priceWithTax = _sentinel,
+    Object? productId = _sentinel,
+    Object? sku = _sentinel,
+    Object? stockLevel = _sentinel,
+    Object? updatedAt = _sentinel,
+  }) {
+    _value;
+    return ProductVariantSortParameter.fromTrusted(
+      createdAt: _zorphyCopyWithIdentical(createdAt, _sentinel)
+          ? _value.createdAt
+          : createdAt as SortOrder?,
+      id: _zorphyCopyWithIdentical(id, _sentinel)
+          ? _value.id
+          : id as SortOrder?,
+      name: _zorphyCopyWithIdentical(name, _sentinel)
+          ? _value.name
+          : name as SortOrder?,
+      price: _zorphyCopyWithIdentical(price, _sentinel)
+          ? _value.price
+          : price as SortOrder?,
+      priceWithTax: _zorphyCopyWithIdentical(priceWithTax, _sentinel)
+          ? _value.priceWithTax
+          : priceWithTax as SortOrder?,
+      productId: _zorphyCopyWithIdentical(productId, _sentinel)
+          ? _value.productId
+          : productId as SortOrder?,
+      sku: _zorphyCopyWithIdentical(sku, _sentinel)
+          ? _value.sku
+          : sku as SortOrder?,
+      stockLevel: _zorphyCopyWithIdentical(stockLevel, _sentinel)
+          ? _value.stockLevel
+          : stockLevel as SortOrder?,
+      updatedAt: _zorphyCopyWithIdentical(updatedAt, _sentinel)
+          ? _value.updatedAt
+          : updatedAt as SortOrder?,
+    );
+  }
+}
+
+class ProductVariantSortParameterMockData {
+  ProductVariantSortParameterMockData._();
+
+  static ProductVariantSortParameter single({int seed = 0, int depth = 0}) {
+    return ProductVariantSortParameter.fromTrusted(
+      createdAt: SortOrder.values[seed % SortOrder.values.length],
+      id: SortOrder.values[seed % SortOrder.values.length],
+      name: SortOrder.values[seed % SortOrder.values.length],
+      price: SortOrder.values[seed % SortOrder.values.length],
+      priceWithTax: SortOrder.values[seed % SortOrder.values.length],
+      productId: SortOrder.values[seed % SortOrder.values.length],
+      sku: SortOrder.values[seed % SortOrder.values.length],
+      stockLevel: SortOrder.values[seed % SortOrder.values.length],
+      updatedAt: SortOrder.values[seed % SortOrder.values.length],
+    );
+  }
+
+  static ProductVariantSortParameter? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<ProductVariantSortParameter> list({int count = 10}) {
+    return List<ProductVariantSortParameter>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+/// Typed lenses over [ProductVariantSortParameter] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `ProductVariantSortParameter.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ProductVariantSortParameterLenses {
+  const ProductVariantSortParameterLenses();
+
+  ZorphyLens<ProductVariantSortParameter, SortOrder?> get createdAt =>
+      const ZorphyLens<ProductVariantSortParameter, SortOrder?>(
+        path: ProductVariantSortParameter.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static SortOrder? _getCreatedAt(ProductVariantSortParameter root) =>
+      root.createdAt;
+
+  static ProductVariantSortParameter _setCreatedAt(
+    ProductVariantSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(createdAt: value);
+
+  ZorphyLens<ProductVariantSortParameter, SortOrder?> get id =>
+      const ZorphyLens<ProductVariantSortParameter, SortOrder?>(
+        path: ProductVariantSortParameter.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static SortOrder? _getId(ProductVariantSortParameter root) => root.id;
+
+  static ProductVariantSortParameter _setId(
+    ProductVariantSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(id: value);
+
+  ZorphyLens<ProductVariantSortParameter, SortOrder?> get name =>
+      const ZorphyLens<ProductVariantSortParameter, SortOrder?>(
+        path: ProductVariantSortParameter.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static SortOrder? _getName(ProductVariantSortParameter root) => root.name;
+
+  static ProductVariantSortParameter _setName(
+    ProductVariantSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(name: value);
+
+  ZorphyLens<ProductVariantSortParameter, SortOrder?> get price =>
+      const ZorphyLens<ProductVariantSortParameter, SortOrder?>(
+        path: ProductVariantSortParameter.pricePointer,
+        get: _getPrice,
+        set: _setPrice,
+      );
+
+  static SortOrder? _getPrice(ProductVariantSortParameter root) => root.price;
+
+  static ProductVariantSortParameter _setPrice(
+    ProductVariantSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(price: value);
+
+  ZorphyLens<ProductVariantSortParameter, SortOrder?> get priceWithTax =>
+      const ZorphyLens<ProductVariantSortParameter, SortOrder?>(
+        path: ProductVariantSortParameter.priceWithTaxPointer,
+        get: _getPriceWithTax,
+        set: _setPriceWithTax,
+      );
+
+  static SortOrder? _getPriceWithTax(ProductVariantSortParameter root) =>
+      root.priceWithTax;
+
+  static ProductVariantSortParameter _setPriceWithTax(
+    ProductVariantSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(priceWithTax: value);
+
+  ZorphyLens<ProductVariantSortParameter, SortOrder?> get productId =>
+      const ZorphyLens<ProductVariantSortParameter, SortOrder?>(
+        path: ProductVariantSortParameter.productIdPointer,
+        get: _getProductId,
+        set: _setProductId,
+      );
+
+  static SortOrder? _getProductId(ProductVariantSortParameter root) =>
+      root.productId;
+
+  static ProductVariantSortParameter _setProductId(
+    ProductVariantSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(productId: value);
+
+  ZorphyLens<ProductVariantSortParameter, SortOrder?> get sku =>
+      const ZorphyLens<ProductVariantSortParameter, SortOrder?>(
+        path: ProductVariantSortParameter.skuPointer,
+        get: _getSku,
+        set: _setSku,
+      );
+
+  static SortOrder? _getSku(ProductVariantSortParameter root) => root.sku;
+
+  static ProductVariantSortParameter _setSku(
+    ProductVariantSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(sku: value);
+
+  ZorphyLens<ProductVariantSortParameter, SortOrder?> get stockLevel =>
+      const ZorphyLens<ProductVariantSortParameter, SortOrder?>(
+        path: ProductVariantSortParameter.stockLevelPointer,
+        get: _getStockLevel,
+        set: _setStockLevel,
+      );
+
+  static SortOrder? _getStockLevel(ProductVariantSortParameter root) =>
+      root.stockLevel;
+
+  static ProductVariantSortParameter _setStockLevel(
+    ProductVariantSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(stockLevel: value);
+
+  ZorphyLens<ProductVariantSortParameter, SortOrder?> get updatedAt =>
+      const ZorphyLens<ProductVariantSortParameter, SortOrder?>(
+        path: ProductVariantSortParameter.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static SortOrder? _getUpdatedAt(ProductVariantSortParameter root) =>
+      root.updatedAt;
+
+  static ProductVariantSortParameter _setUpdatedAt(
+    ProductVariantSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(updatedAt: value);
+}
+
+/// Typed field descriptors over [ProductVariantSortParameter] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `ProductVariantSortParameterFields.all`.
+abstract final class ProductVariantSortParameterFields {
+  static const ZorphyField<ProductVariantSortParameter, SortOrder?> createdAt =
+      ZorphyField<ProductVariantSortParameter, SortOrder?>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: ProductVariantSortParameter.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static const ZorphyField<ProductVariantSortParameter, SortOrder?> id =
+      ZorphyField<ProductVariantSortParameter, SortOrder?>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: ProductVariantSortParameter.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static const ZorphyField<ProductVariantSortParameter, SortOrder?> name =
+      ZorphyField<ProductVariantSortParameter, SortOrder?>(
+        name: 'name',
+        jsonKey: 'name',
+        pointer: ProductVariantSortParameter.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static const ZorphyField<ProductVariantSortParameter, SortOrder?> price =
+      ZorphyField<ProductVariantSortParameter, SortOrder?>(
+        name: 'price',
+        jsonKey: 'price',
+        pointer: ProductVariantSortParameter.pricePointer,
+        get: _getPrice,
+        set: _setPrice,
+      );
+
+  static const ZorphyField<ProductVariantSortParameter, SortOrder?>
+  priceWithTax = ZorphyField<ProductVariantSortParameter, SortOrder?>(
+    name: 'priceWithTax',
+    jsonKey: 'priceWithTax',
+    pointer: ProductVariantSortParameter.priceWithTaxPointer,
+    get: _getPriceWithTax,
+    set: _setPriceWithTax,
+  );
+
+  static const ZorphyField<ProductVariantSortParameter, SortOrder?> productId =
+      ZorphyField<ProductVariantSortParameter, SortOrder?>(
+        name: 'productId',
+        jsonKey: 'productId',
+        pointer: ProductVariantSortParameter.productIdPointer,
+        get: _getProductId,
+        set: _setProductId,
+      );
+
+  static const ZorphyField<ProductVariantSortParameter, SortOrder?> sku =
+      ZorphyField<ProductVariantSortParameter, SortOrder?>(
+        name: 'sku',
+        jsonKey: 'sku',
+        pointer: ProductVariantSortParameter.skuPointer,
+        get: _getSku,
+        set: _setSku,
+      );
+
+  static const ZorphyField<ProductVariantSortParameter, SortOrder?> stockLevel =
+      ZorphyField<ProductVariantSortParameter, SortOrder?>(
+        name: 'stockLevel',
+        jsonKey: 'stockLevel',
+        pointer: ProductVariantSortParameter.stockLevelPointer,
+        get: _getStockLevel,
+        set: _setStockLevel,
+      );
+
+  static const ZorphyField<ProductVariantSortParameter, SortOrder?> updatedAt =
+      ZorphyField<ProductVariantSortParameter, SortOrder?>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: ProductVariantSortParameter.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static final List<ZorphyField<ProductVariantSortParameter, Object?>> all =
+      List.unmodifiable([
+        createdAt.asObject,
+        id.asObject,
+        name.asObject,
+        price.asObject,
+        priceWithTax.asObject,
+        productId.asObject,
+        sku.asObject,
+        stockLevel.asObject,
+        updatedAt.asObject,
+      ]);
+
+  static SortOrder? _getCreatedAt(ProductVariantSortParameter root) =>
+      root.createdAt;
+
+  static ProductVariantSortParameter _setCreatedAt(
+    ProductVariantSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(createdAt: value);
+
+  static SortOrder? _getId(ProductVariantSortParameter root) => root.id;
+
+  static ProductVariantSortParameter _setId(
+    ProductVariantSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(id: value);
+
+  static SortOrder? _getName(ProductVariantSortParameter root) => root.name;
+
+  static ProductVariantSortParameter _setName(
+    ProductVariantSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(name: value);
+
+  static SortOrder? _getPrice(ProductVariantSortParameter root) => root.price;
+
+  static ProductVariantSortParameter _setPrice(
+    ProductVariantSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(price: value);
+
+  static SortOrder? _getPriceWithTax(ProductVariantSortParameter root) =>
+      root.priceWithTax;
+
+  static ProductVariantSortParameter _setPriceWithTax(
+    ProductVariantSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(priceWithTax: value);
+
+  static SortOrder? _getProductId(ProductVariantSortParameter root) =>
+      root.productId;
+
+  static ProductVariantSortParameter _setProductId(
+    ProductVariantSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(productId: value);
+
+  static SortOrder? _getSku(ProductVariantSortParameter root) => root.sku;
+
+  static ProductVariantSortParameter _setSku(
+    ProductVariantSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(sku: value);
+
+  static SortOrder? _getStockLevel(ProductVariantSortParameter root) =>
+      root.stockLevel;
+
+  static ProductVariantSortParameter _setStockLevel(
+    ProductVariantSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(stockLevel: value);
+
+  static SortOrder? _getUpdatedAt(ProductVariantSortParameter root) =>
+      root.updatedAt;
+
+  static ProductVariantSortParameter _setUpdatedAt(
+    ProductVariantSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(updatedAt: value);
 }

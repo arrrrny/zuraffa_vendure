@@ -1,192 +1,363 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'facet_list.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class FacetList {
-  FacetList({required List<Facet> this.items, required int this.totalItems});
-
-  factory FacetList.fromJson(Map<String, dynamic> json) =>
-      _$FacetListFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class FacetList implements ZorphyValueBase {
+  FacetList.fromTrusted({required List<Facet> items, required this.totalItems})
+    : items = List<Facet>.of(items);
 
   final List<Facet> items;
 
   final int totalItems;
 
-  FacetList copyWith({List<Facet>? items, int? totalItems}) {
-    return FacetList(
-      items: items ?? this.items,
-      totalItems: totalItems ?? this.totalItems,
-    );
-  }
+  static const FacetListLenses lenses = FacetListLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  FacetList copyWithField<T>(Field<FacetList, T> field, T value) {
-    switch (field.name) {
-      case 'items':
-        return copyWith(items: value as List<Facet>);
-      case 'totalItems':
-        return copyWith(totalItems: value as int);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'FacetList has no settable field with this name',
-        );
-    }
-  }
+  static const String itemsPointer = '/items';
 
-  FacetList copyWithFacetList({List<Facet>? items, int? totalItems}) {
-    return copyWith(items: items, totalItems: totalItems);
-  }
+  static const String totalItemsPointer = '/totalItems';
 
-  FacetList patchWithFacetList([FacetListPatch? patchInput]) {
-    final _patcher = patchInput ?? FacetListPatch();
-    final _patchMap = _patcher.patchMap;
-    return FacetList(
-      items: _patchMap.containsKey(FacetList$.items)
-          ? ((_patchMap[FacetList$.items] is Function)
-                    ? _patchMap[FacetList$.items](this.items)
-                    : (_patchMap[FacetList$.items] is Patch)
-                    ? _patchMap[FacetList$.items].applyTo(this.items)
-                    : _patchMap[FacetList$.items])
-                as List<Facet>
-          : this.items,
-      totalItems: _patchMap.containsKey(FacetList$.totalItems)
-          ? ((_patchMap[FacetList$.totalItems] is Function)
-                    ? _patchMap[FacetList$.totalItems](this.totalItems)
-                    : (_patchMap[FacetList$.totalItems] is Patch)
-                    ? _patchMap[FacetList$.totalItems].applyTo(this.totalItems)
-                    : _patchMap[FacetList$.totalItems])
-                as int
-          : this.totalItems,
-    );
-  }
+  FacetListCopyWith get copyWith => _FacetListCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is FacetList &&
-        items == other.items &&
-        totalItems == other.totalItems;
+        ZorphyCollections.equals(this.items, other.items) &&
+        this.totalItems == other.totalItems;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.items, this.totalItems);
-  }
+  int get hashCode =>
+      Object.hashAll([ZorphyCollections.hash(items), totalItems]);
 
   @override
-  String toString() {
-    return 'FacetList(' +
-        'items: ${items}' +
-        ', ' +
-        'totalItems: ${totalItems})';
-  }
+  String toString() => 'FacetList(items: ${items}, totalItems: ${totalItems})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$FacetListToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<FacetList> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension FacetListPropertyHelpers on FacetList {
-  bool get hasItems {
-    return this.items.isNotEmpty;
-  }
-
-  bool get noItems {
-    return this.items.isEmpty;
-  }
-}
-
-extension FacetListSerialization on FacetList {
-  Map<String, dynamic> toJson() {
-    return _$FacetListToJson(this);
-  }
-}
-
-enum FacetList$ { items, totalItems }
-
-class FacetListPatch extends PatchBase<FacetList, FacetList$> {
-  FacetList applyTo(FacetList entity) {
-    return entity.patchWithFacetList(this);
-  }
-
-  FacetListPatch withItems(List<Facet>? value) {
-    patchMap[FacetList$.items] = value;
-    return this;
-  }
-
-  FacetListPatch updateItemsAt(
-    int index,
-    FacetPatch Function(FacetPatch) patch,
-  ) {
-    patchMap[FacetList$.items] = (List<dynamic> list) {
-      var updatedList = List<Facet>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(FacetPatch())
-            .applyTo(updatedList[index] as Facet);
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<FacetList>(
+        targetType: 'FacetList',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'items', 'totalItems'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
       }
-      return updatedList;
+    }
+    final Object? raw_items = rawMap['items'];
+    List<Facet>? _items;
+    final list_items = _boundaryList(raw_items, itemsPointer, violations);
+    if (list_items != null) {
+      final decoded_items = <Facet>[];
+      for (var i = 0; i < list_items.length; i++) {
+        final path_items = itemsPointer + '[$i]';
+        final element_items = _boundaryObject(
+          list_items[i],
+          path_items,
+          violations,
+        );
+        if (element_items != null) {
+          Facet.fromWire(
+            element_items,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_items.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_items),
+            ),
+          );
+        }
+      }
+      _items = decoded_items;
+    }
+    final Object? raw_totalItems = rawMap['totalItems'];
+    final int? _totalItems = _boundaryAs<int>(
+      raw_totalItems,
+      totalItemsPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<FacetList>(
+        targetType: 'FacetList',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<FacetList>(
+      FacetList.fromTrusted(items: _items!, totalItems: _totalItems!),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding FacetList',
+      );
+    }
+    final map = <String, Object?>{};
+    map['items'] = this.items
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['totalItems'] = this.totalItems;
+    return map;
+  }
+
+  static ZorphyBoundaryResult<FacetList> fromJson(Map<String, dynamic> json) {
+    return FacetList.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [FacetList].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<FacetList, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      itemsPointer => ZorphyLens<FacetList, Object?>(
+        path: itemsPointer,
+        get: (root) => root.items,
+        set: (root, value) => root.copyWith(items: value as List<Facet>),
+      ),
+      totalItemsPointer => ZorphyLens<FacetList, Object?>(
+        path: totalItemsPointer,
+        get: (root) => root.totalItems,
+        set: (root, value) => root.copyWith(totalItems: value as int),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  FacetListPatch withTotalItems(int? value) {
-    patchMap[FacetList$.totalItems] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [FacetList] query construction
+abstract interface class FacetListCopyWith {
+  FacetList call({List<Facet>? items, int? totalItems});
+}
+
+final class _FacetListCopyWith implements FacetListCopyWith {
+  const _FacetListCopyWith(this._value);
+
+  final FacetList _value;
+
+  @override
+  FacetList call({Object? items, Object? totalItems}) {
+    _value;
+    return FacetList.fromTrusted(
+      items: items == null ? _value.items : items as List<Facet>,
+      totalItems: totalItems == null ? _value.totalItems : totalItems as int,
+    );
+  }
+}
+
+class FacetListMockData {
+  FacetListMockData._();
+
+  static FacetList single({int seed = 0, int depth = 0}) {
+    return FacetList.fromTrusted(items: [], totalItems: seed % 97 + 372);
+  }
+
+  static FacetList? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<FacetList> list({int count = 10}) {
+    return List<FacetList>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [FacetList] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `FacetList.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class FacetListLenses {
+  const FacetListLenses();
+
+  ZorphyLens<FacetList, List<Facet>> get items =>
+      const ZorphyLens<FacetList, List<Facet>>(
+        path: FacetList.itemsPointer,
+        get: _getItems,
+        set: _setItems,
+      );
+
+  static List<Facet> _getItems(FacetList root) => root.items;
+
+  static FacetList _setItems(FacetList root, List<Facet> value) =>
+      root.copyWith(items: value);
+
+  ZorphyLens<FacetList, int> get totalItems => const ZorphyLens<FacetList, int>(
+    path: FacetList.totalItemsPointer,
+    get: _getTotalItems,
+    set: _setTotalItems,
+  );
+
+  static int _getTotalItems(FacetList root) => root.totalItems;
+
+  static FacetList _setTotalItems(FacetList root, int value) =>
+      root.copyWith(totalItems: value);
+}
+
+/// Typed field descriptors over [FacetList] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `FacetListFields.all`.
 abstract final class FacetListFields {
-  static const items = Field<FacetList, List<Facet>>('items', _$items);
+  static const ZorphyField<FacetList, List<Facet>> items =
+      ZorphyField<FacetList, List<Facet>>(
+        name: 'items',
+        jsonKey: 'items',
+        pointer: FacetList.itemsPointer,
+        get: _getItems,
+        set: _setItems,
+      );
 
-  static const totalItems = Field<FacetList, int>('totalItems', _$totalItems);
+  static const ZorphyField<FacetList, int> totalItems =
+      ZorphyField<FacetList, int>(
+        name: 'totalItems',
+        jsonKey: 'totalItems',
+        pointer: FacetList.totalItemsPointer,
+        get: _getTotalItems,
+        set: _setTotalItems,
+      );
 
-  static List<Facet> _$items(FacetList e) {
-    return e.items;
-  }
+  static final List<ZorphyField<FacetList, Object?>> all = List.unmodifiable([
+    items.asObject,
+    totalItems.asObject,
+  ]);
 
-  static int _$totalItems(FacetList e) {
-    return e.totalItems;
-  }
-}
+  static List<Facet> _getItems(FacetList root) => root.items;
 
-extension FacetListCompareE on FacetList {
-  Map<String, dynamic> compareToFacetList(FacetList other) {
-    final Map<String, dynamic> diff = {};
+  static FacetList _setItems(FacetList root, List<Facet> value) =>
+      root.copyWith(items: value);
 
-    if (items != other.items) {
-      diff['items'] = () => other.items;
-    }
+  static int _getTotalItems(FacetList root) => root.totalItems;
 
-    if (totalItems != other.totalItems) {
-      diff['totalItems'] = () => other.totalItems;
-    }
-    return diff;
-  }
+  static FacetList _setTotalItems(FacetList root, int value) =>
+      root.copyWith(totalItems: value);
 }

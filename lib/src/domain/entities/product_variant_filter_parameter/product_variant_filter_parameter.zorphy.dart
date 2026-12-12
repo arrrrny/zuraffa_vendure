@@ -1,33 +1,34 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'product_variant_filter_parameter.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class ProductVariantFilterParameter {
-  ProductVariantFilterParameter({
-    List<ProductVariantFilterParameter>? this.and,
-    List<ProductVariantFilterParameter>? this.or,
-    DateOperators? this.createdAt,
-    StringOperators? this.currencyCode,
-    IdOperators? this.id,
-    StringOperators? this.languageCode,
-    StringOperators? this.name,
-    NumberOperators? this.price,
-    NumberOperators? this.priceWithTax,
-    IdOperators? this.productId,
-    StringOperators? this.sku,
-    StringOperators? this.stockLevel,
-    DateOperators? this.updatedAt,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory ProductVariantFilterParameter.fromJson(Map<String, dynamic> json) =>
-      _$ProductVariantFilterParameterFromJson(json);
+final class ProductVariantFilterParameter implements ZorphyValueBase {
+  ProductVariantFilterParameter.fromTrusted({
+    List<ProductVariantFilterParameter>? and,
+    List<ProductVariantFilterParameter>? or,
+    this.createdAt,
+    this.currencyCode,
+    this.id,
+    this.languageCode,
+    this.name,
+    this.price,
+    this.priceWithTax,
+    this.productId,
+    this.sku,
+    this.stockLevel,
+    this.updatedAt,
+  }) : and = and == null ? null : List<ProductVariantFilterParameter>.of(and),
+       or = or == null ? null : List<ProductVariantFilterParameter>.of(or);
 
   final List<ProductVariantFilterParameter>? and;
 
@@ -55,1039 +56,1310 @@ class ProductVariantFilterParameter {
 
   final DateOperators? updatedAt;
 
-  ProductVariantFilterParameter copyWith({
-    List<ProductVariantFilterParameter>? and,
-    List<ProductVariantFilterParameter>? or,
-    DateOperators? createdAt,
-    StringOperators? currencyCode,
-    IdOperators? id,
-    StringOperators? languageCode,
-    StringOperators? name,
-    NumberOperators? price,
-    NumberOperators? priceWithTax,
-    IdOperators? productId,
-    StringOperators? sku,
-    StringOperators? stockLevel,
-    DateOperators? updatedAt,
-  }) {
-    return ProductVariantFilterParameter(
-      and: and ?? this.and,
-      or: or ?? this.or,
-      createdAt: createdAt ?? this.createdAt,
-      currencyCode: currencyCode ?? this.currencyCode,
-      id: id ?? this.id,
-      languageCode: languageCode ?? this.languageCode,
-      name: name ?? this.name,
-      price: price ?? this.price,
-      priceWithTax: priceWithTax ?? this.priceWithTax,
-      productId: productId ?? this.productId,
-      sku: sku ?? this.sku,
-      stockLevel: stockLevel ?? this.stockLevel,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
+  static const ProductVariantFilterParameterLenses lenses =
+      ProductVariantFilterParameterLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  ProductVariantFilterParameter copyWithField<T>(
-    Field<ProductVariantFilterParameter, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'and':
-        return copyWith(and: value as List<ProductVariantFilterParameter>?);
-      case 'or':
-        return copyWith(or: value as List<ProductVariantFilterParameter>?);
-      case 'createdAt':
-        return copyWith(createdAt: value as DateOperators?);
-      case 'currencyCode':
-        return copyWith(currencyCode: value as StringOperators?);
-      case 'id':
-        return copyWith(id: value as IdOperators?);
-      case 'languageCode':
-        return copyWith(languageCode: value as StringOperators?);
-      case 'name':
-        return copyWith(name: value as StringOperators?);
-      case 'price':
-        return copyWith(price: value as NumberOperators?);
-      case 'priceWithTax':
-        return copyWith(priceWithTax: value as NumberOperators?);
-      case 'productId':
-        return copyWith(productId: value as IdOperators?);
-      case 'sku':
-        return copyWith(sku: value as StringOperators?);
-      case 'stockLevel':
-        return copyWith(stockLevel: value as StringOperators?);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as DateOperators?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'ProductVariantFilterParameter has no settable field with this name',
-        );
-    }
-  }
+  static const String andPointer = '/and';
 
-  ProductVariantFilterParameter copyWithProductVariantFilterParameter({
-    List<ProductVariantFilterParameter>? and,
-    List<ProductVariantFilterParameter>? or,
-    DateOperators? createdAt,
-    StringOperators? currencyCode,
-    IdOperators? id,
-    StringOperators? languageCode,
-    StringOperators? name,
-    NumberOperators? price,
-    NumberOperators? priceWithTax,
-    IdOperators? productId,
-    StringOperators? sku,
-    StringOperators? stockLevel,
-    DateOperators? updatedAt,
-  }) {
-    return copyWith(
-      and: and,
-      or: or,
-      createdAt: createdAt,
-      currencyCode: currencyCode,
-      id: id,
-      languageCode: languageCode,
-      name: name,
-      price: price,
-      priceWithTax: priceWithTax,
-      productId: productId,
-      sku: sku,
-      stockLevel: stockLevel,
-      updatedAt: updatedAt,
-    );
-  }
+  static const String orPointer = '/or';
 
-  ProductVariantFilterParameter patchWithProductVariantFilterParameter([
-    ProductVariantFilterParameterPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? ProductVariantFilterParameterPatch();
-    final _patchMap = _patcher.patchMap;
-    return ProductVariantFilterParameter(
-      and: _patchMap.containsKey(ProductVariantFilterParameter$.and)
-          ? ((_patchMap[ProductVariantFilterParameter$.and] is Function)
-                    ? _patchMap[ProductVariantFilterParameter$.and](this.and)
-                    : (_patchMap[ProductVariantFilterParameter$.and] is Patch)
-                    ? _patchMap[ProductVariantFilterParameter$.and].applyTo(
-                        this.and,
-                      )
-                    : _patchMap[ProductVariantFilterParameter$.and])
-                as List<ProductVariantFilterParameter>?
-          : this.and,
-      or: _patchMap.containsKey(ProductVariantFilterParameter$.or)
-          ? ((_patchMap[ProductVariantFilterParameter$.or] is Function)
-                    ? _patchMap[ProductVariantFilterParameter$.or](this.or)
-                    : (_patchMap[ProductVariantFilterParameter$.or] is Patch)
-                    ? _patchMap[ProductVariantFilterParameter$.or].applyTo(
-                        this.or,
-                      )
-                    : _patchMap[ProductVariantFilterParameter$.or])
-                as List<ProductVariantFilterParameter>?
-          : this.or,
-      createdAt: _patchMap.containsKey(ProductVariantFilterParameter$.createdAt)
-          ? ((_patchMap[ProductVariantFilterParameter$.createdAt] is Function)
-                    ? _patchMap[ProductVariantFilterParameter$.createdAt](
-                        this.createdAt,
-                      )
-                    : (_patchMap[ProductVariantFilterParameter$.createdAt]
-                          is Patch)
-                    ? _patchMap[ProductVariantFilterParameter$.createdAt]
-                          .applyTo(this.createdAt)
-                    : _patchMap[ProductVariantFilterParameter$.createdAt])
-                as DateOperators?
-          : this.createdAt,
-      currencyCode:
-          _patchMap.containsKey(ProductVariantFilterParameter$.currencyCode)
-          ? ((_patchMap[ProductVariantFilterParameter$.currencyCode]
-                        is Function)
-                    ? _patchMap[ProductVariantFilterParameter$.currencyCode](
-                        this.currencyCode,
-                      )
-                    : (_patchMap[ProductVariantFilterParameter$.currencyCode]
-                          is Patch)
-                    ? _patchMap[ProductVariantFilterParameter$.currencyCode]
-                          .applyTo(this.currencyCode)
-                    : _patchMap[ProductVariantFilterParameter$.currencyCode])
-                as StringOperators?
-          : this.currencyCode,
-      id: _patchMap.containsKey(ProductVariantFilterParameter$.id)
-          ? ((_patchMap[ProductVariantFilterParameter$.id] is Function)
-                    ? _patchMap[ProductVariantFilterParameter$.id](this.id)
-                    : (_patchMap[ProductVariantFilterParameter$.id] is Patch)
-                    ? _patchMap[ProductVariantFilterParameter$.id].applyTo(
-                        this.id,
-                      )
-                    : _patchMap[ProductVariantFilterParameter$.id])
-                as IdOperators?
-          : this.id,
-      languageCode:
-          _patchMap.containsKey(ProductVariantFilterParameter$.languageCode)
-          ? ((_patchMap[ProductVariantFilterParameter$.languageCode]
-                        is Function)
-                    ? _patchMap[ProductVariantFilterParameter$.languageCode](
-                        this.languageCode,
-                      )
-                    : (_patchMap[ProductVariantFilterParameter$.languageCode]
-                          is Patch)
-                    ? _patchMap[ProductVariantFilterParameter$.languageCode]
-                          .applyTo(this.languageCode)
-                    : _patchMap[ProductVariantFilterParameter$.languageCode])
-                as StringOperators?
-          : this.languageCode,
-      name: _patchMap.containsKey(ProductVariantFilterParameter$.name_)
-          ? ((_patchMap[ProductVariantFilterParameter$.name_] is Function)
-                    ? _patchMap[ProductVariantFilterParameter$.name_](this.name)
-                    : (_patchMap[ProductVariantFilterParameter$.name_] is Patch)
-                    ? _patchMap[ProductVariantFilterParameter$.name_].applyTo(
-                        this.name,
-                      )
-                    : _patchMap[ProductVariantFilterParameter$.name_])
-                as StringOperators?
-          : this.name,
-      price: _patchMap.containsKey(ProductVariantFilterParameter$.price)
-          ? ((_patchMap[ProductVariantFilterParameter$.price] is Function)
-                    ? _patchMap[ProductVariantFilterParameter$.price](
-                        this.price,
-                      )
-                    : (_patchMap[ProductVariantFilterParameter$.price] is Patch)
-                    ? _patchMap[ProductVariantFilterParameter$.price].applyTo(
-                        this.price,
-                      )
-                    : _patchMap[ProductVariantFilterParameter$.price])
-                as NumberOperators?
-          : this.price,
-      priceWithTax:
-          _patchMap.containsKey(ProductVariantFilterParameter$.priceWithTax)
-          ? ((_patchMap[ProductVariantFilterParameter$.priceWithTax]
-                        is Function)
-                    ? _patchMap[ProductVariantFilterParameter$.priceWithTax](
-                        this.priceWithTax,
-                      )
-                    : (_patchMap[ProductVariantFilterParameter$.priceWithTax]
-                          is Patch)
-                    ? _patchMap[ProductVariantFilterParameter$.priceWithTax]
-                          .applyTo(this.priceWithTax)
-                    : _patchMap[ProductVariantFilterParameter$.priceWithTax])
-                as NumberOperators?
-          : this.priceWithTax,
-      productId: _patchMap.containsKey(ProductVariantFilterParameter$.productId)
-          ? ((_patchMap[ProductVariantFilterParameter$.productId] is Function)
-                    ? _patchMap[ProductVariantFilterParameter$.productId](
-                        this.productId,
-                      )
-                    : (_patchMap[ProductVariantFilterParameter$.productId]
-                          is Patch)
-                    ? _patchMap[ProductVariantFilterParameter$.productId]
-                          .applyTo(this.productId)
-                    : _patchMap[ProductVariantFilterParameter$.productId])
-                as IdOperators?
-          : this.productId,
-      sku: _patchMap.containsKey(ProductVariantFilterParameter$.sku)
-          ? ((_patchMap[ProductVariantFilterParameter$.sku] is Function)
-                    ? _patchMap[ProductVariantFilterParameter$.sku](this.sku)
-                    : (_patchMap[ProductVariantFilterParameter$.sku] is Patch)
-                    ? _patchMap[ProductVariantFilterParameter$.sku].applyTo(
-                        this.sku,
-                      )
-                    : _patchMap[ProductVariantFilterParameter$.sku])
-                as StringOperators?
-          : this.sku,
-      stockLevel:
-          _patchMap.containsKey(ProductVariantFilterParameter$.stockLevel)
-          ? ((_patchMap[ProductVariantFilterParameter$.stockLevel] is Function)
-                    ? _patchMap[ProductVariantFilterParameter$.stockLevel](
-                        this.stockLevel,
-                      )
-                    : (_patchMap[ProductVariantFilterParameter$.stockLevel]
-                          is Patch)
-                    ? _patchMap[ProductVariantFilterParameter$.stockLevel]
-                          .applyTo(this.stockLevel)
-                    : _patchMap[ProductVariantFilterParameter$.stockLevel])
-                as StringOperators?
-          : this.stockLevel,
-      updatedAt: _patchMap.containsKey(ProductVariantFilterParameter$.updatedAt)
-          ? ((_patchMap[ProductVariantFilterParameter$.updatedAt] is Function)
-                    ? _patchMap[ProductVariantFilterParameter$.updatedAt](
-                        this.updatedAt,
-                      )
-                    : (_patchMap[ProductVariantFilterParameter$.updatedAt]
-                          is Patch)
-                    ? _patchMap[ProductVariantFilterParameter$.updatedAt]
-                          .applyTo(this.updatedAt)
-                    : _patchMap[ProductVariantFilterParameter$.updatedAt])
-                as DateOperators?
-          : this.updatedAt,
-    );
-  }
+  static const String createdAtPointer = '/createdAt';
+
+  static const String currencyCodePointer = '/currencyCode';
+
+  static const String idPointer = '/id';
+
+  static const String languageCodePointer = '/languageCode';
+
+  static const String namePointer = '/name';
+
+  static const String pricePointer = '/price';
+
+  static const String priceWithTaxPointer = '/priceWithTax';
+
+  static const String productIdPointer = '/productId';
+
+  static const String skuPointer = '/sku';
+
+  static const String stockLevelPointer = '/stockLevel';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  ProductVariantFilterParameterCopyWith get copyWith =>
+      _ProductVariantFilterParameterCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ProductVariantFilterParameter &&
-        and == other.and &&
-        or == other.or &&
-        createdAt == other.createdAt &&
-        currencyCode == other.currencyCode &&
-        id == other.id &&
-        languageCode == other.languageCode &&
-        name == other.name &&
-        price == other.price &&
-        priceWithTax == other.priceWithTax &&
-        productId == other.productId &&
-        sku == other.sku &&
-        stockLevel == other.stockLevel &&
-        updatedAt == other.updatedAt;
+        ZorphyCollections.equals(this.and, other.and) &&
+        ZorphyCollections.equals(this.or, other.or) &&
+        this.createdAt == other.createdAt &&
+        this.currencyCode == other.currencyCode &&
+        this.id == other.id &&
+        this.languageCode == other.languageCode &&
+        this.name == other.name &&
+        this.price == other.price &&
+        this.priceWithTax == other.priceWithTax &&
+        this.productId == other.productId &&
+        this.sku == other.sku &&
+        this.stockLevel == other.stockLevel &&
+        this.updatedAt == other.updatedAt;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.and,
-      this.or,
-      this.createdAt,
-      this.currencyCode,
-      this.id,
-      this.languageCode,
-      this.name,
-      this.price,
-      this.priceWithTax,
-      this.productId,
-      this.sku,
-      this.stockLevel,
-      this.updatedAt,
-    );
-  }
+  int get hashCode => Object.hashAll([
+    ZorphyCollections.hash(and),
+    ZorphyCollections.hash(or),
+    createdAt,
+    currencyCode,
+    id,
+    languageCode,
+    name,
+    price,
+    priceWithTax,
+    productId,
+    sku,
+    stockLevel,
+    updatedAt,
+  ]);
 
   @override
-  String toString() {
-    return 'ProductVariantFilterParameter(' +
-        'and: ${and}' +
-        ', ' +
-        'or: ${or}' +
-        ', ' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'currencyCode: ${currencyCode}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'languageCode: ${languageCode}' +
-        ', ' +
-        'name: ${name}' +
-        ', ' +
-        'price: ${price}' +
-        ', ' +
-        'priceWithTax: ${priceWithTax}' +
-        ', ' +
-        'productId: ${productId}' +
-        ', ' +
-        'sku: ${sku}' +
-        ', ' +
-        'stockLevel: ${stockLevel}' +
-        ', ' +
-        'updatedAt: ${updatedAt})';
-  }
+  String toString() =>
+      'ProductVariantFilterParameter(and: ${and}, or: ${or}, createdAt: ${createdAt}, currencyCode: ${currencyCode}, id: ${id}, languageCode: ${languageCode}, name: ${name}, price: ${price}, priceWithTax: ${priceWithTax}, productId: ${productId}, sku: ${sku}, stockLevel: ${stockLevel}, updatedAt: ${updatedAt})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$ProductVariantFilterParameterToJson(
-      this,
-    );
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<ProductVariantFilterParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<ProductVariantFilterParameter>(
+        targetType: 'ProductVariantFilterParameter',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'and',
+          'or',
+          'createdAt',
+          'currencyCode',
+          'id',
+          'languageCode',
+          'name',
+          'price',
+          'priceWithTax',
+          'productId',
+          'sku',
+          'stockLevel',
+          'updatedAt',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_and = rawMap['and'];
+    List<ProductVariantFilterParameter>? _and;
+    if (raw_and != null) {
+      final list_and = _boundaryList(raw_and, andPointer, violations);
+      if (list_and != null) {
+        final decoded_and = <ProductVariantFilterParameter>[];
+        for (var i = 0; i < list_and.length; i++) {
+          final path_and = andPointer + '[$i]';
+          final element_and = _boundaryObject(
+            list_and[i],
+            path_and,
+            violations,
+          );
+          if (element_and != null) {
+            ProductVariantFilterParameter.fromWire(
+              element_and,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_and.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_and),
+              ),
+            );
+          }
+        }
+        _and = decoded_and;
+      }
+    }
+    final Object? raw_or = rawMap['or'];
+    List<ProductVariantFilterParameter>? _or;
+    if (raw_or != null) {
+      final list_or = _boundaryList(raw_or, orPointer, violations);
+      if (list_or != null) {
+        final decoded_or = <ProductVariantFilterParameter>[];
+        for (var i = 0; i < list_or.length; i++) {
+          final path_or = orPointer + '[$i]';
+          final element_or = _boundaryObject(list_or[i], path_or, violations);
+          if (element_or != null) {
+            ProductVariantFilterParameter.fromWire(
+              element_or,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_or.add(value),
+              (error) =>
+                  violations.addAll(_boundaryPrefix(error.violations, path_or)),
+            );
+          }
+        }
+        _or = decoded_or;
+      }
+    }
+    final Object? raw_createdAt = rawMap['createdAt'];
+    DateOperators? _createdAt;
+    if (raw_createdAt != null) {
+      final map_createdAt = _boundaryObject(
+        raw_createdAt,
+        createdAtPointer,
+        violations,
+      );
+      if (map_createdAt != null) {
+        DateOperators.fromWire(
+          map_createdAt,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _createdAt = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, createdAtPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_currencyCode = rawMap['currencyCode'];
+    StringOperators? _currencyCode;
+    if (raw_currencyCode != null) {
+      final map_currencyCode = _boundaryObject(
+        raw_currencyCode,
+        currencyCodePointer,
+        violations,
+      );
+      if (map_currencyCode != null) {
+        StringOperators.fromWire(
+          map_currencyCode,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _currencyCode = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, currencyCodePointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_id = rawMap['id'];
+    IdOperators? _id;
+    if (raw_id != null) {
+      final map_id = _boundaryObject(raw_id, idPointer, violations);
+      if (map_id != null) {
+        IdOperators.fromWire(
+          map_id,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _id = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, idPointer)),
+        );
+      }
+    }
+    final Object? raw_languageCode = rawMap['languageCode'];
+    StringOperators? _languageCode;
+    if (raw_languageCode != null) {
+      final map_languageCode = _boundaryObject(
+        raw_languageCode,
+        languageCodePointer,
+        violations,
+      );
+      if (map_languageCode != null) {
+        StringOperators.fromWire(
+          map_languageCode,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _languageCode = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, languageCodePointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_name = rawMap['name'];
+    StringOperators? _name;
+    if (raw_name != null) {
+      final map_name = _boundaryObject(raw_name, namePointer, violations);
+      if (map_name != null) {
+        StringOperators.fromWire(
+          map_name,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _name = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, namePointer)),
+        );
+      }
+    }
+    final Object? raw_price = rawMap['price'];
+    NumberOperators? _price;
+    if (raw_price != null) {
+      final map_price = _boundaryObject(raw_price, pricePointer, violations);
+      if (map_price != null) {
+        NumberOperators.fromWire(
+          map_price,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _price = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, pricePointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_priceWithTax = rawMap['priceWithTax'];
+    NumberOperators? _priceWithTax;
+    if (raw_priceWithTax != null) {
+      final map_priceWithTax = _boundaryObject(
+        raw_priceWithTax,
+        priceWithTaxPointer,
+        violations,
+      );
+      if (map_priceWithTax != null) {
+        NumberOperators.fromWire(
+          map_priceWithTax,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _priceWithTax = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, priceWithTaxPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_productId = rawMap['productId'];
+    IdOperators? _productId;
+    if (raw_productId != null) {
+      final map_productId = _boundaryObject(
+        raw_productId,
+        productIdPointer,
+        violations,
+      );
+      if (map_productId != null) {
+        IdOperators.fromWire(
+          map_productId,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _productId = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, productIdPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_sku = rawMap['sku'];
+    StringOperators? _sku;
+    if (raw_sku != null) {
+      final map_sku = _boundaryObject(raw_sku, skuPointer, violations);
+      if (map_sku != null) {
+        StringOperators.fromWire(
+          map_sku,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _sku = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, skuPointer)),
+        );
+      }
+    }
+    final Object? raw_stockLevel = rawMap['stockLevel'];
+    StringOperators? _stockLevel;
+    if (raw_stockLevel != null) {
+      final map_stockLevel = _boundaryObject(
+        raw_stockLevel,
+        stockLevelPointer,
+        violations,
+      );
+      if (map_stockLevel != null) {
+        StringOperators.fromWire(
+          map_stockLevel,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _stockLevel = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, stockLevelPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    DateOperators? _updatedAt;
+    if (raw_updatedAt != null) {
+      final map_updatedAt = _boundaryObject(
+        raw_updatedAt,
+        updatedAtPointer,
+        violations,
+      );
+      if (map_updatedAt != null) {
+        DateOperators.fromWire(
+          map_updatedAt,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _updatedAt = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, updatedAtPointer),
+          ),
+        );
+      }
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ProductVariantFilterParameter>(
+        targetType: 'ProductVariantFilterParameter',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ProductVariantFilterParameter>(
+      ProductVariantFilterParameter.fromTrusted(
+        and: _and,
+        or: _or,
+        createdAt: _createdAt,
+        currencyCode: _currencyCode,
+        id: _id,
+        languageCode: _languageCode,
+        name: _name,
+        price: _price,
+        priceWithTax: _priceWithTax,
+        productId: _productId,
+        sku: _sku,
+        stockLevel: _stockLevel,
+        updatedAt: _updatedAt,
+      ),
+    );
   }
-}
 
-extension ProductVariantFilterParameterPropertyHelpers
-    on ProductVariantFilterParameter {
-  List<ProductVariantFilterParameter> get andRequired {
-    return this.and ?? (throw StateError('and is required but was null'));
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding ProductVariantFilterParameter',
+      );
+    }
+    final map = <String, Object?>{};
+    final _and = this.and;
+    if (_and != null) {
+      map['and'] = _and
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    final _or = this.or;
+    if (_or != null) {
+      map['or'] = _or
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    final _createdAt = this.createdAt;
+    if (_createdAt != null) {
+      map['createdAt'] = _createdAt.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _currencyCode = this.currencyCode;
+    if (_currencyCode != null) {
+      map['currencyCode'] = _currencyCode.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _id = this.id;
+    if (_id != null) {
+      map['id'] = _id.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _languageCode = this.languageCode;
+    if (_languageCode != null) {
+      map['languageCode'] = _languageCode.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _name = this.name;
+    if (_name != null) {
+      map['name'] = _name.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _price = this.price;
+    if (_price != null) {
+      map['price'] = _price.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _priceWithTax = this.priceWithTax;
+    if (_priceWithTax != null) {
+      map['priceWithTax'] = _priceWithTax.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _productId = this.productId;
+    if (_productId != null) {
+      map['productId'] = _productId.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _sku = this.sku;
+    if (_sku != null) {
+      map['sku'] = _sku.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _stockLevel = this.stockLevel;
+    if (_stockLevel != null) {
+      map['stockLevel'] = _stockLevel.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _updatedAt = this.updatedAt;
+    if (_updatedAt != null) {
+      map['updatedAt'] = _updatedAt.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    return map;
   }
 
-  bool get hasAnd {
-    return this.and?.isNotEmpty ?? false;
+  static ZorphyBoundaryResult<ProductVariantFilterParameter> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return ProductVariantFilterParameter.fromWire(json);
   }
 
-  bool get noAnd {
-    return this.and?.isEmpty ?? true;
-  }
-
-  List<ProductVariantFilterParameter> get orRequired {
-    return this.or ?? (throw StateError('or is required but was null'));
-  }
-
-  bool get hasOr {
-    return this.or?.isNotEmpty ?? false;
-  }
-
-  bool get noOr {
-    return this.or?.isEmpty ?? true;
-  }
-
-  bool get hasCreatedAt {
-    return this.createdAt != null;
-  }
-
-  bool get noCreatedAt {
-    return this.createdAt == null;
-  }
-
-  DateOperators get createdAtRequired {
-    return this.createdAt ??
-        (throw StateError('createdAt is required but was null'));
-  }
-
-  bool get hasCurrencyCode {
-    return this.currencyCode != null;
-  }
-
-  bool get noCurrencyCode {
-    return this.currencyCode == null;
-  }
-
-  StringOperators get currencyCodeRequired {
-    return this.currencyCode ??
-        (throw StateError('currencyCode is required but was null'));
-  }
-
-  bool get hasId {
-    return this.id != null;
-  }
-
-  bool get noId {
-    return this.id == null;
-  }
-
-  IdOperators get idRequired {
-    return this.id ?? (throw StateError('id is required but was null'));
-  }
-
-  bool get hasLanguageCode {
-    return this.languageCode != null;
-  }
-
-  bool get noLanguageCode {
-    return this.languageCode == null;
-  }
-
-  StringOperators get languageCodeRequired {
-    return this.languageCode ??
-        (throw StateError('languageCode is required but was null'));
-  }
-
-  bool get hasName {
-    return this.name != null;
-  }
-
-  bool get noName {
-    return this.name == null;
-  }
-
-  StringOperators get nameRequired {
-    return this.name ?? (throw StateError('name is required but was null'));
-  }
-
-  bool get hasPrice {
-    return this.price != null;
-  }
-
-  bool get noPrice {
-    return this.price == null;
-  }
-
-  NumberOperators get priceRequired {
-    return this.price ?? (throw StateError('price is required but was null'));
-  }
-
-  bool get hasPriceWithTax {
-    return this.priceWithTax != null;
-  }
-
-  bool get noPriceWithTax {
-    return this.priceWithTax == null;
-  }
-
-  NumberOperators get priceWithTaxRequired {
-    return this.priceWithTax ??
-        (throw StateError('priceWithTax is required but was null'));
-  }
-
-  bool get hasProductId {
-    return this.productId != null;
-  }
-
-  bool get noProductId {
-    return this.productId == null;
-  }
-
-  IdOperators get productIdRequired {
-    return this.productId ??
-        (throw StateError('productId is required but was null'));
-  }
-
-  bool get hasSku {
-    return this.sku != null;
-  }
-
-  bool get noSku {
-    return this.sku == null;
-  }
-
-  StringOperators get skuRequired {
-    return this.sku ?? (throw StateError('sku is required but was null'));
-  }
-
-  bool get hasStockLevel {
-    return this.stockLevel != null;
-  }
-
-  bool get noStockLevel {
-    return this.stockLevel == null;
-  }
-
-  StringOperators get stockLevelRequired {
-    return this.stockLevel ??
-        (throw StateError('stockLevel is required but was null'));
-  }
-
-  bool get hasUpdatedAt {
-    return this.updatedAt != null;
-  }
-
-  bool get noUpdatedAt {
-    return this.updatedAt == null;
-  }
-
-  DateOperators get updatedAtRequired {
-    return this.updatedAt ??
-        (throw StateError('updatedAt is required but was null'));
-  }
-}
-
-extension ProductVariantFilterParameterSerialization
-    on ProductVariantFilterParameter {
   Map<String, dynamic> toJson() {
-    return _$ProductVariantFilterParameterToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [ProductVariantFilterParameter].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<ProductVariantFilterParameter, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      andPointer => ZorphyLens<ProductVariantFilterParameter, Object?>(
+        path: andPointer,
+        get: (root) => root.and,
+        set: (root, value) =>
+            root.copyWith(and: value as List<ProductVariantFilterParameter>?),
+      ),
+      orPointer => ZorphyLens<ProductVariantFilterParameter, Object?>(
+        path: orPointer,
+        get: (root) => root.or,
+        set: (root, value) =>
+            root.copyWith(or: value as List<ProductVariantFilterParameter>?),
+      ),
+      createdAtPointer => ZorphyLens<ProductVariantFilterParameter, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as DateOperators?),
+      ),
+      currencyCodePointer => ZorphyLens<ProductVariantFilterParameter, Object?>(
+        path: currencyCodePointer,
+        get: (root) => root.currencyCode,
+        set: (root, value) =>
+            root.copyWith(currencyCode: value as StringOperators?),
+      ),
+      idPointer => ZorphyLens<ProductVariantFilterParameter, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as IdOperators?),
+      ),
+      languageCodePointer => ZorphyLens<ProductVariantFilterParameter, Object?>(
+        path: languageCodePointer,
+        get: (root) => root.languageCode,
+        set: (root, value) =>
+            root.copyWith(languageCode: value as StringOperators?),
+      ),
+      namePointer => ZorphyLens<ProductVariantFilterParameter, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as StringOperators?),
+      ),
+      pricePointer => ZorphyLens<ProductVariantFilterParameter, Object?>(
+        path: pricePointer,
+        get: (root) => root.price,
+        set: (root, value) => root.copyWith(price: value as NumberOperators?),
+      ),
+      priceWithTaxPointer => ZorphyLens<ProductVariantFilterParameter, Object?>(
+        path: priceWithTaxPointer,
+        get: (root) => root.priceWithTax,
+        set: (root, value) =>
+            root.copyWith(priceWithTax: value as NumberOperators?),
+      ),
+      productIdPointer => ZorphyLens<ProductVariantFilterParameter, Object?>(
+        path: productIdPointer,
+        get: (root) => root.productId,
+        set: (root, value) => root.copyWith(productId: value as IdOperators?),
+      ),
+      skuPointer => ZorphyLens<ProductVariantFilterParameter, Object?>(
+        path: skuPointer,
+        get: (root) => root.sku,
+        set: (root, value) => root.copyWith(sku: value as StringOperators?),
+      ),
+      stockLevelPointer => ZorphyLens<ProductVariantFilterParameter, Object?>(
+        path: stockLevelPointer,
+        get: (root) => root.stockLevel,
+        set: (root, value) =>
+            root.copyWith(stockLevel: value as StringOperators?),
+      ),
+      updatedAtPointer => ZorphyLens<ProductVariantFilterParameter, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as DateOperators?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum ProductVariantFilterParameter$ {
-  and,
-  or,
-  createdAt,
-  currencyCode,
-  id,
-  languageCode,
-  name_,
-  price,
-  priceWithTax,
-  productId,
-  sku,
-  stockLevel,
-  updatedAt,
+abstract interface class ProductVariantFilterParameterCopyWith {
+  ProductVariantFilterParameter call({
+    List<ProductVariantFilterParameter>? and,
+    List<ProductVariantFilterParameter>? or,
+    DateOperators? createdAt,
+    StringOperators? currencyCode,
+    IdOperators? id,
+    StringOperators? languageCode,
+    StringOperators? name,
+    NumberOperators? price,
+    NumberOperators? priceWithTax,
+    IdOperators? productId,
+    StringOperators? sku,
+    StringOperators? stockLevel,
+    DateOperators? updatedAt,
+  });
 }
 
-class ProductVariantFilterParameterPatch
-    extends
-        PatchBase<
-          ProductVariantFilterParameter,
-          ProductVariantFilterParameter$
-        > {
-  ProductVariantFilterParameter applyTo(ProductVariantFilterParameter entity) {
-    return entity.patchWithProductVariantFilterParameter(this);
+final class _ProductVariantFilterParameterCopyWith
+    implements ProductVariantFilterParameterCopyWith {
+  const _ProductVariantFilterParameterCopyWith(this._value);
+
+  final ProductVariantFilterParameter _value;
+
+  @override
+  ProductVariantFilterParameter call({
+    Object? and = _sentinel,
+    Object? or = _sentinel,
+    Object? createdAt = _sentinel,
+    Object? currencyCode = _sentinel,
+    Object? id = _sentinel,
+    Object? languageCode = _sentinel,
+    Object? name = _sentinel,
+    Object? price = _sentinel,
+    Object? priceWithTax = _sentinel,
+    Object? productId = _sentinel,
+    Object? sku = _sentinel,
+    Object? stockLevel = _sentinel,
+    Object? updatedAt = _sentinel,
+  }) {
+    _value;
+    return ProductVariantFilterParameter.fromTrusted(
+      and: _zorphyCopyWithIdentical(and, _sentinel)
+          ? _value.and
+          : and as List<ProductVariantFilterParameter>?,
+      or: _zorphyCopyWithIdentical(or, _sentinel)
+          ? _value.or
+          : or as List<ProductVariantFilterParameter>?,
+      createdAt: _zorphyCopyWithIdentical(createdAt, _sentinel)
+          ? _value.createdAt
+          : createdAt as DateOperators?,
+      currencyCode: _zorphyCopyWithIdentical(currencyCode, _sentinel)
+          ? _value.currencyCode
+          : currencyCode as StringOperators?,
+      id: _zorphyCopyWithIdentical(id, _sentinel)
+          ? _value.id
+          : id as IdOperators?,
+      languageCode: _zorphyCopyWithIdentical(languageCode, _sentinel)
+          ? _value.languageCode
+          : languageCode as StringOperators?,
+      name: _zorphyCopyWithIdentical(name, _sentinel)
+          ? _value.name
+          : name as StringOperators?,
+      price: _zorphyCopyWithIdentical(price, _sentinel)
+          ? _value.price
+          : price as NumberOperators?,
+      priceWithTax: _zorphyCopyWithIdentical(priceWithTax, _sentinel)
+          ? _value.priceWithTax
+          : priceWithTax as NumberOperators?,
+      productId: _zorphyCopyWithIdentical(productId, _sentinel)
+          ? _value.productId
+          : productId as IdOperators?,
+      sku: _zorphyCopyWithIdentical(sku, _sentinel)
+          ? _value.sku
+          : sku as StringOperators?,
+      stockLevel: _zorphyCopyWithIdentical(stockLevel, _sentinel)
+          ? _value.stockLevel
+          : stockLevel as StringOperators?,
+      updatedAt: _zorphyCopyWithIdentical(updatedAt, _sentinel)
+          ? _value.updatedAt
+          : updatedAt as DateOperators?,
+    );
+  }
+}
+
+class ProductVariantFilterParameterMockData {
+  ProductVariantFilterParameterMockData._();
+
+  static ProductVariantFilterParameter single({int seed = 0, int depth = 0}) {
+    return ProductVariantFilterParameter.fromTrusted(and: [], or: []);
   }
 
-  ProductVariantFilterParameterPatch withAnd(
+  static ProductVariantFilterParameter? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<ProductVariantFilterParameter> list({int count = 10}) {
+    return List<ProductVariantFilterParameter>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [ProductVariantFilterParameter] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `ProductVariantFilterParameter.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ProductVariantFilterParameterLenses {
+  const ProductVariantFilterParameterLenses();
+
+  ZorphyLens<
+    ProductVariantFilterParameter,
+    List<ProductVariantFilterParameter>?
+  >
+  get and =>
+      const ZorphyLens<
+        ProductVariantFilterParameter,
+        List<ProductVariantFilterParameter>?
+      >(
+        path: ProductVariantFilterParameter.andPointer,
+        get: _getAnd,
+        set: _setAnd,
+      );
+
+  static List<ProductVariantFilterParameter>? _getAnd(
+    ProductVariantFilterParameter root,
+  ) => root.and;
+
+  static ProductVariantFilterParameter _setAnd(
+    ProductVariantFilterParameter root,
     List<ProductVariantFilterParameter>? value,
-  ) {
-    patchMap[ProductVariantFilterParameter$.and] = value;
-    return this;
-  }
+  ) => root.copyWith(and: value);
 
-  ProductVariantFilterParameterPatch updateAndAt(
-    int index,
-    ProductVariantFilterParameterPatch Function(
-      ProductVariantFilterParameterPatch,
-    )
-    patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.and] = (List<dynamic> list) {
-      var updatedList = List<ProductVariantFilterParameter>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(ProductVariantFilterParameterPatch())
-            .applyTo(updatedList[index] as ProductVariantFilterParameter);
-      }
-      return updatedList;
-    };
-    return this;
-  }
+  ZorphyLens<
+    ProductVariantFilterParameter,
+    List<ProductVariantFilterParameter>?
+  >
+  get or =>
+      const ZorphyLens<
+        ProductVariantFilterParameter,
+        List<ProductVariantFilterParameter>?
+      >(
+        path: ProductVariantFilterParameter.orPointer,
+        get: _getOr,
+        set: _setOr,
+      );
 
-  ProductVariantFilterParameterPatch withOr(
+  static List<ProductVariantFilterParameter>? _getOr(
+    ProductVariantFilterParameter root,
+  ) => root.or;
+
+  static ProductVariantFilterParameter _setOr(
+    ProductVariantFilterParameter root,
     List<ProductVariantFilterParameter>? value,
-  ) {
-    patchMap[ProductVariantFilterParameter$.or] = value;
-    return this;
-  }
+  ) => root.copyWith(or: value);
 
-  ProductVariantFilterParameterPatch updateOrAt(
-    int index,
-    ProductVariantFilterParameterPatch Function(
-      ProductVariantFilterParameterPatch,
-    )
-    patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.or] = (List<dynamic> list) {
-      var updatedList = List<ProductVariantFilterParameter>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(ProductVariantFilterParameterPatch())
-            .applyTo(updatedList[index] as ProductVariantFilterParameter);
-      }
-      return updatedList;
-    };
-    return this;
-  }
+  ZorphyLens<ProductVariantFilterParameter, DateOperators?> get createdAt =>
+      const ZorphyLens<ProductVariantFilterParameter, DateOperators?>(
+        path: ProductVariantFilterParameter.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
 
-  ProductVariantFilterParameterPatch withCreatedAt(DateOperators? value) {
-    patchMap[ProductVariantFilterParameter$.createdAt] = value;
-    return this;
-  }
+  static DateOperators? _getCreatedAt(ProductVariantFilterParameter root) =>
+      root.createdAt;
 
-  ProductVariantFilterParameterPatch withCreatedAtPatch(
-    DateOperatorsPatch patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.createdAt] = patch;
-    return this;
-  }
+  static ProductVariantFilterParameter _setCreatedAt(
+    ProductVariantFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(createdAt: value);
 
-  ProductVariantFilterParameterPatch withCreatedAtPatchFunc(
-    DateOperatorsPatch Function(DateOperatorsPatch) patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.createdAt] = (dynamic current) {
-      var currentPatch = DateOperatorsPatch();
-      return patch(currentPatch).applyTo(current as DateOperators);
-    };
-    return this;
-  }
+  ZorphyLens<ProductVariantFilterParameter, StringOperators?>
+  get currencyCode =>
+      const ZorphyLens<ProductVariantFilterParameter, StringOperators?>(
+        path: ProductVariantFilterParameter.currencyCodePointer,
+        get: _getCurrencyCode,
+        set: _setCurrencyCode,
+      );
 
-  ProductVariantFilterParameterPatch withCurrencyCode(StringOperators? value) {
-    patchMap[ProductVariantFilterParameter$.currencyCode] = value;
-    return this;
-  }
+  static StringOperators? _getCurrencyCode(
+    ProductVariantFilterParameter root,
+  ) => root.currencyCode;
 
-  ProductVariantFilterParameterPatch withCurrencyCodePatch(
-    StringOperatorsPatch patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.currencyCode] = patch;
-    return this;
-  }
+  static ProductVariantFilterParameter _setCurrencyCode(
+    ProductVariantFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(currencyCode: value);
 
-  ProductVariantFilterParameterPatch withCurrencyCodePatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.currencyCode] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
+  ZorphyLens<ProductVariantFilterParameter, IdOperators?> get id =>
+      const ZorphyLens<ProductVariantFilterParameter, IdOperators?>(
+        path: ProductVariantFilterParameter.idPointer,
+        get: _getId,
+        set: _setId,
+      );
 
-  ProductVariantFilterParameterPatch withId(IdOperators? value) {
-    patchMap[ProductVariantFilterParameter$.id] = value;
-    return this;
-  }
+  static IdOperators? _getId(ProductVariantFilterParameter root) => root.id;
 
-  ProductVariantFilterParameterPatch withIdPatch(IdOperatorsPatch patch) {
-    patchMap[ProductVariantFilterParameter$.id] = patch;
-    return this;
-  }
+  static ProductVariantFilterParameter _setId(
+    ProductVariantFilterParameter root,
+    IdOperators? value,
+  ) => root.copyWith(id: value);
 
-  ProductVariantFilterParameterPatch withIdPatchFunc(
-    IdOperatorsPatch Function(IdOperatorsPatch) patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.id] = (dynamic current) {
-      var currentPatch = IdOperatorsPatch();
-      return patch(currentPatch).applyTo(current as IdOperators);
-    };
-    return this;
-  }
+  ZorphyLens<ProductVariantFilterParameter, StringOperators?>
+  get languageCode =>
+      const ZorphyLens<ProductVariantFilterParameter, StringOperators?>(
+        path: ProductVariantFilterParameter.languageCodePointer,
+        get: _getLanguageCode,
+        set: _setLanguageCode,
+      );
 
-  ProductVariantFilterParameterPatch withLanguageCode(StringOperators? value) {
-    patchMap[ProductVariantFilterParameter$.languageCode] = value;
-    return this;
-  }
+  static StringOperators? _getLanguageCode(
+    ProductVariantFilterParameter root,
+  ) => root.languageCode;
 
-  ProductVariantFilterParameterPatch withLanguageCodePatch(
-    StringOperatorsPatch patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.languageCode] = patch;
-    return this;
-  }
+  static ProductVariantFilterParameter _setLanguageCode(
+    ProductVariantFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(languageCode: value);
 
-  ProductVariantFilterParameterPatch withLanguageCodePatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.languageCode] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
+  ZorphyLens<ProductVariantFilterParameter, StringOperators?> get name =>
+      const ZorphyLens<ProductVariantFilterParameter, StringOperators?>(
+        path: ProductVariantFilterParameter.namePointer,
+        get: _getName,
+        set: _setName,
+      );
 
-  ProductVariantFilterParameterPatch withName(StringOperators? value) {
-    patchMap[ProductVariantFilterParameter$.name_] = value;
-    return this;
-  }
+  static StringOperators? _getName(ProductVariantFilterParameter root) =>
+      root.name;
 
-  ProductVariantFilterParameterPatch withNamePatch(StringOperatorsPatch patch) {
-    patchMap[ProductVariantFilterParameter$.name_] = patch;
-    return this;
-  }
+  static ProductVariantFilterParameter _setName(
+    ProductVariantFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(name: value);
 
-  ProductVariantFilterParameterPatch withNamePatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.name_] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
+  ZorphyLens<ProductVariantFilterParameter, NumberOperators?> get price =>
+      const ZorphyLens<ProductVariantFilterParameter, NumberOperators?>(
+        path: ProductVariantFilterParameter.pricePointer,
+        get: _getPrice,
+        set: _setPrice,
+      );
 
-  ProductVariantFilterParameterPatch withPrice(NumberOperators? value) {
-    patchMap[ProductVariantFilterParameter$.price] = value;
-    return this;
-  }
+  static NumberOperators? _getPrice(ProductVariantFilterParameter root) =>
+      root.price;
 
-  ProductVariantFilterParameterPatch withPricePatch(
-    NumberOperatorsPatch patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.price] = patch;
-    return this;
-  }
+  static ProductVariantFilterParameter _setPrice(
+    ProductVariantFilterParameter root,
+    NumberOperators? value,
+  ) => root.copyWith(price: value);
 
-  ProductVariantFilterParameterPatch withPricePatchFunc(
-    NumberOperatorsPatch Function(NumberOperatorsPatch) patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.price] = (dynamic current) {
-      var currentPatch = NumberOperatorsPatch();
-      return patch(currentPatch).applyTo(current as NumberOperators);
-    };
-    return this;
-  }
+  ZorphyLens<ProductVariantFilterParameter, NumberOperators?>
+  get priceWithTax =>
+      const ZorphyLens<ProductVariantFilterParameter, NumberOperators?>(
+        path: ProductVariantFilterParameter.priceWithTaxPointer,
+        get: _getPriceWithTax,
+        set: _setPriceWithTax,
+      );
 
-  ProductVariantFilterParameterPatch withPriceWithTax(NumberOperators? value) {
-    patchMap[ProductVariantFilterParameter$.priceWithTax] = value;
-    return this;
-  }
+  static NumberOperators? _getPriceWithTax(
+    ProductVariantFilterParameter root,
+  ) => root.priceWithTax;
 
-  ProductVariantFilterParameterPatch withPriceWithTaxPatch(
-    NumberOperatorsPatch patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.priceWithTax] = patch;
-    return this;
-  }
+  static ProductVariantFilterParameter _setPriceWithTax(
+    ProductVariantFilterParameter root,
+    NumberOperators? value,
+  ) => root.copyWith(priceWithTax: value);
 
-  ProductVariantFilterParameterPatch withPriceWithTaxPatchFunc(
-    NumberOperatorsPatch Function(NumberOperatorsPatch) patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.priceWithTax] = (dynamic current) {
-      var currentPatch = NumberOperatorsPatch();
-      return patch(currentPatch).applyTo(current as NumberOperators);
-    };
-    return this;
-  }
+  ZorphyLens<ProductVariantFilterParameter, IdOperators?> get productId =>
+      const ZorphyLens<ProductVariantFilterParameter, IdOperators?>(
+        path: ProductVariantFilterParameter.productIdPointer,
+        get: _getProductId,
+        set: _setProductId,
+      );
 
-  ProductVariantFilterParameterPatch withProductId(IdOperators? value) {
-    patchMap[ProductVariantFilterParameter$.productId] = value;
-    return this;
-  }
+  static IdOperators? _getProductId(ProductVariantFilterParameter root) =>
+      root.productId;
 
-  ProductVariantFilterParameterPatch withProductIdPatch(
-    IdOperatorsPatch patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.productId] = patch;
-    return this;
-  }
+  static ProductVariantFilterParameter _setProductId(
+    ProductVariantFilterParameter root,
+    IdOperators? value,
+  ) => root.copyWith(productId: value);
 
-  ProductVariantFilterParameterPatch withProductIdPatchFunc(
-    IdOperatorsPatch Function(IdOperatorsPatch) patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.productId] = (dynamic current) {
-      var currentPatch = IdOperatorsPatch();
-      return patch(currentPatch).applyTo(current as IdOperators);
-    };
-    return this;
-  }
+  ZorphyLens<ProductVariantFilterParameter, StringOperators?> get sku =>
+      const ZorphyLens<ProductVariantFilterParameter, StringOperators?>(
+        path: ProductVariantFilterParameter.skuPointer,
+        get: _getSku,
+        set: _setSku,
+      );
 
-  ProductVariantFilterParameterPatch withSku(StringOperators? value) {
-    patchMap[ProductVariantFilterParameter$.sku] = value;
-    return this;
-  }
+  static StringOperators? _getSku(ProductVariantFilterParameter root) =>
+      root.sku;
 
-  ProductVariantFilterParameterPatch withSkuPatch(StringOperatorsPatch patch) {
-    patchMap[ProductVariantFilterParameter$.sku] = patch;
-    return this;
-  }
+  static ProductVariantFilterParameter _setSku(
+    ProductVariantFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(sku: value);
 
-  ProductVariantFilterParameterPatch withSkuPatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.sku] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
+  ZorphyLens<ProductVariantFilterParameter, StringOperators?> get stockLevel =>
+      const ZorphyLens<ProductVariantFilterParameter, StringOperators?>(
+        path: ProductVariantFilterParameter.stockLevelPointer,
+        get: _getStockLevel,
+        set: _setStockLevel,
+      );
 
-  ProductVariantFilterParameterPatch withStockLevel(StringOperators? value) {
-    patchMap[ProductVariantFilterParameter$.stockLevel] = value;
-    return this;
-  }
+  static StringOperators? _getStockLevel(ProductVariantFilterParameter root) =>
+      root.stockLevel;
 
-  ProductVariantFilterParameterPatch withStockLevelPatch(
-    StringOperatorsPatch patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.stockLevel] = patch;
-    return this;
-  }
+  static ProductVariantFilterParameter _setStockLevel(
+    ProductVariantFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(stockLevel: value);
 
-  ProductVariantFilterParameterPatch withStockLevelPatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.stockLevel] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
+  ZorphyLens<ProductVariantFilterParameter, DateOperators?> get updatedAt =>
+      const ZorphyLens<ProductVariantFilterParameter, DateOperators?>(
+        path: ProductVariantFilterParameter.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
 
-  ProductVariantFilterParameterPatch withUpdatedAt(DateOperators? value) {
-    patchMap[ProductVariantFilterParameter$.updatedAt] = value;
-    return this;
-  }
+  static DateOperators? _getUpdatedAt(ProductVariantFilterParameter root) =>
+      root.updatedAt;
 
-  ProductVariantFilterParameterPatch withUpdatedAtPatch(
-    DateOperatorsPatch patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.updatedAt] = patch;
-    return this;
-  }
-
-  ProductVariantFilterParameterPatch withUpdatedAtPatchFunc(
-    DateOperatorsPatch Function(DateOperatorsPatch) patch,
-  ) {
-    patchMap[ProductVariantFilterParameter$.updatedAt] = (dynamic current) {
-      var currentPatch = DateOperatorsPatch();
-      return patch(currentPatch).applyTo(current as DateOperators);
-    };
-    return this;
-  }
+  static ProductVariantFilterParameter _setUpdatedAt(
+    ProductVariantFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(updatedAt: value);
 }
 
-/// Field descriptors for [ProductVariantFilterParameter] query construction
+/// Typed field descriptors over [ProductVariantFilterParameter] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `ProductVariantFilterParameterFields.all`.
 abstract final class ProductVariantFilterParameterFields {
-  static const and =
-      Field<
+  static const ZorphyField<
+    ProductVariantFilterParameter,
+    List<ProductVariantFilterParameter>?
+  >
+  and =
+      ZorphyField<
         ProductVariantFilterParameter,
         List<ProductVariantFilterParameter>?
-      >('and', _$and);
+      >(
+        name: 'and',
+        jsonKey: 'and',
+        pointer: ProductVariantFilterParameter.andPointer,
+        get: _getAnd,
+        set: _setAnd,
+      );
 
-  static const or =
-      Field<
+  static const ZorphyField<
+    ProductVariantFilterParameter,
+    List<ProductVariantFilterParameter>?
+  >
+  or =
+      ZorphyField<
         ProductVariantFilterParameter,
         List<ProductVariantFilterParameter>?
-      >('or', _$or);
-
-  static const createdAt = Field<ProductVariantFilterParameter, DateOperators?>(
-    'createdAt',
-    _$createdAt,
-  );
-
-  static const currencyCode =
-      Field<ProductVariantFilterParameter, StringOperators?>(
-        'currencyCode',
-        _$currencyCode,
+      >(
+        name: 'or',
+        jsonKey: 'or',
+        pointer: ProductVariantFilterParameter.orPointer,
+        get: _getOr,
+        set: _setOr,
       );
 
-  static const id = Field<ProductVariantFilterParameter, IdOperators?>(
-    'id',
-    _$id,
+  static const ZorphyField<ProductVariantFilterParameter, DateOperators?>
+  createdAt = ZorphyField<ProductVariantFilterParameter, DateOperators?>(
+    name: 'createdAt',
+    jsonKey: 'createdAt',
+    pointer: ProductVariantFilterParameter.createdAtPointer,
+    get: _getCreatedAt,
+    set: _setCreatedAt,
   );
 
-  static const languageCode =
-      Field<ProductVariantFilterParameter, StringOperators?>(
-        'languageCode',
-        _$languageCode,
+  static const ZorphyField<ProductVariantFilterParameter, StringOperators?>
+  currencyCode = ZorphyField<ProductVariantFilterParameter, StringOperators?>(
+    name: 'currencyCode',
+    jsonKey: 'currencyCode',
+    pointer: ProductVariantFilterParameter.currencyCodePointer,
+    get: _getCurrencyCode,
+    set: _setCurrencyCode,
+  );
+
+  static const ZorphyField<ProductVariantFilterParameter, IdOperators?> id =
+      ZorphyField<ProductVariantFilterParameter, IdOperators?>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: ProductVariantFilterParameter.idPointer,
+        get: _getId,
+        set: _setId,
       );
 
-  static const name = Field<ProductVariantFilterParameter, StringOperators?>(
-    'name',
-    _$name,
+  static const ZorphyField<ProductVariantFilterParameter, StringOperators?>
+  languageCode = ZorphyField<ProductVariantFilterParameter, StringOperators?>(
+    name: 'languageCode',
+    jsonKey: 'languageCode',
+    pointer: ProductVariantFilterParameter.languageCodePointer,
+    get: _getLanguageCode,
+    set: _setLanguageCode,
   );
 
-  static const price = Field<ProductVariantFilterParameter, NumberOperators?>(
-    'price',
-    _$price,
+  static const ZorphyField<ProductVariantFilterParameter, StringOperators?>
+  name = ZorphyField<ProductVariantFilterParameter, StringOperators?>(
+    name: 'name',
+    jsonKey: 'name',
+    pointer: ProductVariantFilterParameter.namePointer,
+    get: _getName,
+    set: _setName,
   );
 
-  static const priceWithTax =
-      Field<ProductVariantFilterParameter, NumberOperators?>(
-        'priceWithTax',
-        _$priceWithTax,
-      );
-
-  static const productId = Field<ProductVariantFilterParameter, IdOperators?>(
-    'productId',
-    _$productId,
+  static const ZorphyField<ProductVariantFilterParameter, NumberOperators?>
+  price = ZorphyField<ProductVariantFilterParameter, NumberOperators?>(
+    name: 'price',
+    jsonKey: 'price',
+    pointer: ProductVariantFilterParameter.pricePointer,
+    get: _getPrice,
+    set: _setPrice,
   );
 
-  static const sku = Field<ProductVariantFilterParameter, StringOperators?>(
-    'sku',
-    _$sku,
+  static const ZorphyField<ProductVariantFilterParameter, NumberOperators?>
+  priceWithTax = ZorphyField<ProductVariantFilterParameter, NumberOperators?>(
+    name: 'priceWithTax',
+    jsonKey: 'priceWithTax',
+    pointer: ProductVariantFilterParameter.priceWithTaxPointer,
+    get: _getPriceWithTax,
+    set: _setPriceWithTax,
   );
 
-  static const stockLevel =
-      Field<ProductVariantFilterParameter, StringOperators?>(
-        'stockLevel',
-        _$stockLevel,
-      );
-
-  static const updatedAt = Field<ProductVariantFilterParameter, DateOperators?>(
-    'updatedAt',
-    _$updatedAt,
+  static const ZorphyField<ProductVariantFilterParameter, IdOperators?>
+  productId = ZorphyField<ProductVariantFilterParameter, IdOperators?>(
+    name: 'productId',
+    jsonKey: 'productId',
+    pointer: ProductVariantFilterParameter.productIdPointer,
+    get: _getProductId,
+    set: _setProductId,
   );
 
-  static List<ProductVariantFilterParameter>? _$and(
-    ProductVariantFilterParameter e,
-  ) {
-    return e.and;
-  }
+  static const ZorphyField<ProductVariantFilterParameter, StringOperators?>
+  sku = ZorphyField<ProductVariantFilterParameter, StringOperators?>(
+    name: 'sku',
+    jsonKey: 'sku',
+    pointer: ProductVariantFilterParameter.skuPointer,
+    get: _getSku,
+    set: _setSku,
+  );
 
-  static List<ProductVariantFilterParameter>? _$or(
-    ProductVariantFilterParameter e,
-  ) {
-    return e.or;
-  }
+  static const ZorphyField<ProductVariantFilterParameter, StringOperators?>
+  stockLevel = ZorphyField<ProductVariantFilterParameter, StringOperators?>(
+    name: 'stockLevel',
+    jsonKey: 'stockLevel',
+    pointer: ProductVariantFilterParameter.stockLevelPointer,
+    get: _getStockLevel,
+    set: _setStockLevel,
+  );
 
-  static DateOperators? _$createdAt(ProductVariantFilterParameter e) {
-    return e.createdAt;
-  }
+  static const ZorphyField<ProductVariantFilterParameter, DateOperators?>
+  updatedAt = ZorphyField<ProductVariantFilterParameter, DateOperators?>(
+    name: 'updatedAt',
+    jsonKey: 'updatedAt',
+    pointer: ProductVariantFilterParameter.updatedAtPointer,
+    get: _getUpdatedAt,
+    set: _setUpdatedAt,
+  );
 
-  static StringOperators? _$currencyCode(ProductVariantFilterParameter e) {
-    return e.currencyCode;
-  }
+  static final List<ZorphyField<ProductVariantFilterParameter, Object?>> all =
+      List.unmodifiable([
+        and.asObject,
+        or.asObject,
+        createdAt.asObject,
+        currencyCode.asObject,
+        id.asObject,
+        languageCode.asObject,
+        name.asObject,
+        price.asObject,
+        priceWithTax.asObject,
+        productId.asObject,
+        sku.asObject,
+        stockLevel.asObject,
+        updatedAt.asObject,
+      ]);
 
-  static IdOperators? _$id(ProductVariantFilterParameter e) {
-    return e.id;
-  }
+  static List<ProductVariantFilterParameter>? _getAnd(
+    ProductVariantFilterParameter root,
+  ) => root.and;
 
-  static StringOperators? _$languageCode(ProductVariantFilterParameter e) {
-    return e.languageCode;
-  }
+  static ProductVariantFilterParameter _setAnd(
+    ProductVariantFilterParameter root,
+    List<ProductVariantFilterParameter>? value,
+  ) => root.copyWith(and: value);
 
-  static StringOperators? _$name(ProductVariantFilterParameter e) {
-    return e.name;
-  }
+  static List<ProductVariantFilterParameter>? _getOr(
+    ProductVariantFilterParameter root,
+  ) => root.or;
 
-  static NumberOperators? _$price(ProductVariantFilterParameter e) {
-    return e.price;
-  }
+  static ProductVariantFilterParameter _setOr(
+    ProductVariantFilterParameter root,
+    List<ProductVariantFilterParameter>? value,
+  ) => root.copyWith(or: value);
 
-  static NumberOperators? _$priceWithTax(ProductVariantFilterParameter e) {
-    return e.priceWithTax;
-  }
+  static DateOperators? _getCreatedAt(ProductVariantFilterParameter root) =>
+      root.createdAt;
 
-  static IdOperators? _$productId(ProductVariantFilterParameter e) {
-    return e.productId;
-  }
+  static ProductVariantFilterParameter _setCreatedAt(
+    ProductVariantFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(createdAt: value);
 
-  static StringOperators? _$sku(ProductVariantFilterParameter e) {
-    return e.sku;
-  }
+  static StringOperators? _getCurrencyCode(
+    ProductVariantFilterParameter root,
+  ) => root.currencyCode;
 
-  static StringOperators? _$stockLevel(ProductVariantFilterParameter e) {
-    return e.stockLevel;
-  }
+  static ProductVariantFilterParameter _setCurrencyCode(
+    ProductVariantFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(currencyCode: value);
 
-  static DateOperators? _$updatedAt(ProductVariantFilterParameter e) {
-    return e.updatedAt;
-  }
-}
+  static IdOperators? _getId(ProductVariantFilterParameter root) => root.id;
 
-extension ProductVariantFilterParameterCompareE
-    on ProductVariantFilterParameter {
-  Map<String, dynamic> compareToProductVariantFilterParameter(
-    ProductVariantFilterParameter other,
-  ) {
-    final Map<String, dynamic> diff = {};
+  static ProductVariantFilterParameter _setId(
+    ProductVariantFilterParameter root,
+    IdOperators? value,
+  ) => root.copyWith(id: value);
 
-    if (and != other.and) {
-      diff['and'] = () => other.and;
-    }
+  static StringOperators? _getLanguageCode(
+    ProductVariantFilterParameter root,
+  ) => root.languageCode;
 
-    if (or != other.or) {
-      diff['or'] = () => other.or;
-    }
+  static ProductVariantFilterParameter _setLanguageCode(
+    ProductVariantFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(languageCode: value);
 
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
+  static StringOperators? _getName(ProductVariantFilterParameter root) =>
+      root.name;
 
-    if (currencyCode != other.currencyCode) {
-      diff['currencyCode'] = () => other.currencyCode;
-    }
+  static ProductVariantFilterParameter _setName(
+    ProductVariantFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(name: value);
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  static NumberOperators? _getPrice(ProductVariantFilterParameter root) =>
+      root.price;
 
-    if (languageCode != other.languageCode) {
-      diff['languageCode'] = () => other.languageCode;
-    }
+  static ProductVariantFilterParameter _setPrice(
+    ProductVariantFilterParameter root,
+    NumberOperators? value,
+  ) => root.copyWith(price: value);
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
+  static NumberOperators? _getPriceWithTax(
+    ProductVariantFilterParameter root,
+  ) => root.priceWithTax;
 
-    if (price != other.price) {
-      diff['price'] = () => other.price;
-    }
+  static ProductVariantFilterParameter _setPriceWithTax(
+    ProductVariantFilterParameter root,
+    NumberOperators? value,
+  ) => root.copyWith(priceWithTax: value);
 
-    if (priceWithTax != other.priceWithTax) {
-      diff['priceWithTax'] = () => other.priceWithTax;
-    }
+  static IdOperators? _getProductId(ProductVariantFilterParameter root) =>
+      root.productId;
 
-    if (productId != other.productId) {
-      diff['productId'] = () => other.productId;
-    }
+  static ProductVariantFilterParameter _setProductId(
+    ProductVariantFilterParameter root,
+    IdOperators? value,
+  ) => root.copyWith(productId: value);
 
-    if (sku != other.sku) {
-      diff['sku'] = () => other.sku;
-    }
+  static StringOperators? _getSku(ProductVariantFilterParameter root) =>
+      root.sku;
 
-    if (stockLevel != other.stockLevel) {
-      diff['stockLevel'] = () => other.stockLevel;
-    }
+  static ProductVariantFilterParameter _setSku(
+    ProductVariantFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(sku: value);
 
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
-    }
-    return diff;
-  }
+  static StringOperators? _getStockLevel(ProductVariantFilterParameter root) =>
+      root.stockLevel;
+
+  static ProductVariantFilterParameter _setStockLevel(
+    ProductVariantFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(stockLevel: value);
+
+  static DateOperators? _getUpdatedAt(ProductVariantFilterParameter root) =>
+      root.updatedAt;
+
+  static ProductVariantFilterParameter _setUpdatedAt(
+    ProductVariantFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(updatedAt: value);
 }

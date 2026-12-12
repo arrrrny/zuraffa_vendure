@@ -101,7 +101,7 @@ class DataAuthRepository implements AuthRepository {
       logoutMutation,
       variables: const {},
       headers: const {},
-      fromJson: Success.fromJson,
+      fromJson: (json) => Success.fromWire(json).getOrThrow(),
       expectedDataType: 'logout',
     );
   }
@@ -112,7 +112,7 @@ class DataAuthRepository implements AuthRepository {
   }) {
     return dataSource.mutate<RegisterCustomerAccountResult>(
       registerCustomerAccountMutation,
-      variables: {'input': input.toJson()},
+      variables: {'input': input.toWire()},
       headers: const {},
       fromJson: RegisterCustomerAccountResult.fromJson,
       expectedDataType: 'registerCustomerAccount',

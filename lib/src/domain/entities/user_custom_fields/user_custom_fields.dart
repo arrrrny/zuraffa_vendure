@@ -1,11 +1,10 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 
 part 'user_custom_fields.zorphy.dart';
-part 'user_custom_fields.g.dart';
 
 /// Vendure `UserCustomFields` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyValue()
 abstract class $UserCustomFields {
   String? get city;
   String? get deviceToken;

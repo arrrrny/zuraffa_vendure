@@ -1,199 +1,314 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'deletion_response.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class DeletionResponse {
-  DeletionResponse({String? this.message, required DeletionResult this.result});
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory DeletionResponse.fromJson(Map<String, dynamic> json) =>
-      _$DeletionResponseFromJson(json);
+final class DeletionResponse implements ZorphyValueBase {
+  const DeletionResponse.fromTrusted({this.message, required this.result});
 
   final String? message;
 
   final DeletionResult result;
 
-  DeletionResponse copyWith({String? message, DeletionResult? result}) {
-    return DeletionResponse(
-      message: message ?? this.message,
-      result: result ?? this.result,
-    );
-  }
+  static const DeletionResponseLenses lenses = DeletionResponseLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  DeletionResponse copyWithField<T>(Field<DeletionResponse, T> field, T value) {
-    switch (field.name) {
-      case 'message':
-        return copyWith(message: value as String?);
-      case 'result':
-        return copyWith(result: value as DeletionResult);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'DeletionResponse has no settable field with this name',
-        );
-    }
-  }
+  static const String messagePointer = '/message';
 
-  DeletionResponse copyWithDeletionResponse({
-    String? message,
-    DeletionResult? result,
-  }) {
-    return copyWith(message: message, result: result);
-  }
+  static const String resultPointer = '/result';
 
-  DeletionResponse patchWithDeletionResponse([
-    DeletionResponsePatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? DeletionResponsePatch();
-    final _patchMap = _patcher.patchMap;
-    return DeletionResponse(
-      message: _patchMap.containsKey(DeletionResponse$.message)
-          ? ((_patchMap[DeletionResponse$.message] is Function)
-                    ? _patchMap[DeletionResponse$.message](this.message)
-                    : (_patchMap[DeletionResponse$.message] is Patch)
-                    ? _patchMap[DeletionResponse$.message].applyTo(this.message)
-                    : _patchMap[DeletionResponse$.message])
-                as String?
-          : this.message,
-      result: _patchMap.containsKey(DeletionResponse$.result)
-          ? ((_patchMap[DeletionResponse$.result] is Function)
-                    ? _patchMap[DeletionResponse$.result](this.result)
-                    : (_patchMap[DeletionResponse$.result] is Patch)
-                    ? _patchMap[DeletionResponse$.result].applyTo(this.result)
-                    : _patchMap[DeletionResponse$.result])
-                as DeletionResult
-          : this.result,
-    );
-  }
+  DeletionResponseCopyWith get copyWith => _DeletionResponseCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is DeletionResponse &&
-        message == other.message &&
-        result == other.result;
+        this.message == other.message &&
+        this.result == other.result;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.message, this.result);
-  }
+  int get hashCode => Object.hashAll([message, result]);
 
   @override
-  String toString() {
-    return 'DeletionResponse(' +
-        'message: ${message}' +
-        ', ' +
-        'result: ${result})';
-  }
+  String toString() =>
+      'DeletionResponse(message: ${message}, result: ${result})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$DeletionResponseToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<DeletionResponse> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<DeletionResponse>(
+        targetType: 'DeletionResponse',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'message', 'result'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_message = rawMap['message'];
+    String? _message;
+    if (raw_message != null) {
+      _message = _boundaryAs<String>(raw_message, messagePointer, violations);
+    }
+    final Object? raw_result = rawMap['result'];
+    final DeletionResult? _result = ZorphyPatchWire.enumByName<DeletionResult>(
+      DeletionResult.values,
+      raw_result,
+      resultPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<DeletionResponse>(
+        targetType: 'DeletionResponse',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<DeletionResponse>(
+      DeletionResponse.fromTrusted(message: _message, result: _result!),
+    );
   }
-}
 
-extension DeletionResponsePropertyHelpers on DeletionResponse {
-  bool get hasMessage {
-    return this.message?.isNotEmpty == true;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding DeletionResponse',
+      );
+    }
+    final map = <String, Object?>{};
+    final _message = this.message;
+    if (_message != null) {
+      map['message'] = _message;
+    }
+    map['result'] = this.result.name;
+    return map;
   }
 
-  bool get noMessage {
-    return this.message?.isEmpty ?? true;
+  static ZorphyBoundaryResult<DeletionResponse> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return DeletionResponse.fromWire(json);
   }
 
-  String get messageRequired {
-    return this.message ??
-        (throw StateError('message is required but was null'));
-  }
-
-  bool get isResultDeleted {
-    return this.result == DeletionResult.deleted;
-  }
-
-  bool get isResultNotDeleted {
-    return this.result == DeletionResult.notDeleted;
-  }
-}
-
-extension DeletionResponseSerialization on DeletionResponse {
   Map<String, dynamic> toJson() {
-    return _$DeletionResponseToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [DeletionResponse].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<DeletionResponse, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      messagePointer => ZorphyLens<DeletionResponse, Object?>(
+        path: messagePointer,
+        get: (root) => root.message,
+        set: (root, value) => root.copyWith(message: value as String?),
+      ),
+      resultPointer => ZorphyLens<DeletionResponse, Object?>(
+        path: resultPointer,
+        get: (root) => root.result,
+        set: (root, value) => root.copyWith(result: value as DeletionResult),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum DeletionResponse$ { message, result }
+abstract interface class DeletionResponseCopyWith {
+  DeletionResponse call({String? message, DeletionResult? result});
+}
 
-class DeletionResponsePatch
-    extends PatchBase<DeletionResponse, DeletionResponse$> {
-  DeletionResponse applyTo(DeletionResponse entity) {
-    return entity.patchWithDeletionResponse(this);
-  }
+final class _DeletionResponseCopyWith implements DeletionResponseCopyWith {
+  const _DeletionResponseCopyWith(this._value);
 
-  DeletionResponsePatch withMessage(String? value) {
-    patchMap[DeletionResponse$.message] = value;
-    return this;
-  }
+  final DeletionResponse _value;
 
-  DeletionResponsePatch withResult(DeletionResult? value) {
-    patchMap[DeletionResponse$.result] = value;
-    return this;
+  @override
+  DeletionResponse call({Object? message = _sentinel, Object? result}) {
+    _value;
+    return DeletionResponse.fromTrusted(
+      message: _zorphyCopyWithIdentical(message, _sentinel)
+          ? _value.message
+          : message as String?,
+      result: result == null ? _value.result : result as DeletionResult,
+    );
   }
 }
 
-/// Field descriptors for [DeletionResponse] query construction
-abstract final class DeletionResponseFields {
-  static const message = Field<DeletionResponse, String?>('message', _$message);
+class DeletionResponseMockData {
+  DeletionResponseMockData._();
 
-  static const result = Field<DeletionResponse, DeletionResult>(
-    'result',
-    _$result,
+  static DeletionResponse single({int seed = 0, int depth = 0}) {
+    return DeletionResponse.fromTrusted(
+      message: 'message-${seed}',
+      result: DeletionResult.values[seed % DeletionResult.values.length],
+    );
+  }
+
+  static DeletionResponse? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<DeletionResponse> list({int count = 10}) {
+    return List<DeletionResponse>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
-
-  static String? _$message(DeletionResponse e) {
-    return e.message;
-  }
-
-  static DeletionResult _$result(DeletionResponse e) {
-    return e.result;
-  }
+  return null;
 }
 
-extension DeletionResponseCompareE on DeletionResponse {
-  Map<String, dynamic> compareToDeletionResponse(DeletionResponse other) {
-    final Map<String, dynamic> diff = {};
+/// Typed lenses over [DeletionResponse] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `DeletionResponse.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class DeletionResponseLenses {
+  const DeletionResponseLenses();
 
-    if (message != other.message) {
-      diff['message'] = () => other.message;
-    }
+  ZorphyLens<DeletionResponse, String?> get message =>
+      const ZorphyLens<DeletionResponse, String?>(
+        path: DeletionResponse.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
 
-    if (result != other.result) {
-      diff['result'] = () => other.result;
-    }
-    return diff;
-  }
+  static String? _getMessage(DeletionResponse root) => root.message;
+
+  static DeletionResponse _setMessage(DeletionResponse root, String? value) =>
+      root.copyWith(message: value);
+
+  ZorphyLens<DeletionResponse, DeletionResult> get result =>
+      const ZorphyLens<DeletionResponse, DeletionResult>(
+        path: DeletionResponse.resultPointer,
+        get: _getResult,
+        set: _setResult,
+      );
+
+  static DeletionResult _getResult(DeletionResponse root) => root.result;
+
+  static DeletionResponse _setResult(
+    DeletionResponse root,
+    DeletionResult value,
+  ) => root.copyWith(result: value);
+}
+
+/// Typed field descriptors over [DeletionResponse] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `DeletionResponseFields.all`.
+abstract final class DeletionResponseFields {
+  static const ZorphyField<DeletionResponse, String?> message =
+      ZorphyField<DeletionResponse, String?>(
+        name: 'message',
+        jsonKey: 'message',
+        pointer: DeletionResponse.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static const ZorphyField<DeletionResponse, DeletionResult> result =
+      ZorphyField<DeletionResponse, DeletionResult>(
+        name: 'result',
+        jsonKey: 'result',
+        pointer: DeletionResponse.resultPointer,
+        get: _getResult,
+        set: _setResult,
+      );
+
+  static final List<ZorphyField<DeletionResponse, Object?>> all =
+      List.unmodifiable([message.asObject, result.asObject]);
+
+  static String? _getMessage(DeletionResponse root) => root.message;
+
+  static DeletionResponse _setMessage(DeletionResponse root, String? value) =>
+      root.copyWith(message: value);
+
+  static DeletionResult _getResult(DeletionResponse root) => root.result;
+
+  static DeletionResponse _setResult(
+    DeletionResponse root,
+    DeletionResult value,
+  ) => root.copyWith(result: value);
 }

@@ -4,11 +4,10 @@ import '../facet_value_filter_input/facet_value_filter_input.dart';
 import '../search_result_sort_parameter/search_result_sort_parameter.dart';
 
 part 'search_input.zorphy.dart';
-part 'search_input.g.dart';
 
 /// Vendure `SearchInput` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyValue()
 abstract class $SearchInput {
   String? get collectionId;
   String? get collectionSlug;

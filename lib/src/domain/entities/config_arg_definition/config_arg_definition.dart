@@ -1,11 +1,10 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 
 part 'config_arg_definition.zorphy.dart';
-part 'config_arg_definition.g.dart';
 
 /// Vendure `ConfigArgDefinition` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyValue()
 abstract class $ConfigArgDefinition {
   Map<String, dynamic>? get defaultValue;
   String? get description;

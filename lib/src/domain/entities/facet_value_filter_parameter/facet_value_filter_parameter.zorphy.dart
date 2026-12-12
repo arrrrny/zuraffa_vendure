@@ -1,29 +1,30 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'facet_value_filter_parameter.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class FacetValueFilterParameter {
-  FacetValueFilterParameter({
-    List<FacetValueFilterParameter>? this.and,
-    List<FacetValueFilterParameter>? this.or,
-    StringOperators? this.code,
-    DateOperators? this.createdAt,
-    IdOperators? this.facetId,
-    IdOperators? this.id,
-    StringOperators? this.languageCode,
-    StringOperators? this.name,
-    DateOperators? this.updatedAt,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory FacetValueFilterParameter.fromJson(Map<String, dynamic> json) =>
-      _$FacetValueFilterParameterFromJson(json);
+final class FacetValueFilterParameter implements ZorphyValueBase {
+  FacetValueFilterParameter.fromTrusted({
+    List<FacetValueFilterParameter>? and,
+    List<FacetValueFilterParameter>? or,
+    this.code,
+    this.createdAt,
+    this.facetId,
+    this.id,
+    this.languageCode,
+    this.name,
+    this.updatedAt,
+  }) : and = and == null ? null : List<FacetValueFilterParameter>.of(and),
+       or = or == null ? null : List<FacetValueFilterParameter>.of(or);
 
   final List<FacetValueFilterParameter>? and;
 
@@ -43,718 +44,954 @@ class FacetValueFilterParameter {
 
   final DateOperators? updatedAt;
 
-  FacetValueFilterParameter copyWith({
-    List<FacetValueFilterParameter>? and,
-    List<FacetValueFilterParameter>? or,
-    StringOperators? code,
-    DateOperators? createdAt,
-    IdOperators? facetId,
-    IdOperators? id,
-    StringOperators? languageCode,
-    StringOperators? name,
-    DateOperators? updatedAt,
-  }) {
-    return FacetValueFilterParameter(
-      and: and ?? this.and,
-      or: or ?? this.or,
-      code: code ?? this.code,
-      createdAt: createdAt ?? this.createdAt,
-      facetId: facetId ?? this.facetId,
-      id: id ?? this.id,
-      languageCode: languageCode ?? this.languageCode,
-      name: name ?? this.name,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
+  static const FacetValueFilterParameterLenses lenses =
+      FacetValueFilterParameterLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  FacetValueFilterParameter copyWithField<T>(
-    Field<FacetValueFilterParameter, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'and':
-        return copyWith(and: value as List<FacetValueFilterParameter>?);
-      case 'or':
-        return copyWith(or: value as List<FacetValueFilterParameter>?);
-      case 'code':
-        return copyWith(code: value as StringOperators?);
-      case 'createdAt':
-        return copyWith(createdAt: value as DateOperators?);
-      case 'facetId':
-        return copyWith(facetId: value as IdOperators?);
-      case 'id':
-        return copyWith(id: value as IdOperators?);
-      case 'languageCode':
-        return copyWith(languageCode: value as StringOperators?);
-      case 'name':
-        return copyWith(name: value as StringOperators?);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as DateOperators?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'FacetValueFilterParameter has no settable field with this name',
-        );
-    }
-  }
+  static const String andPointer = '/and';
 
-  FacetValueFilterParameter copyWithFacetValueFilterParameter({
-    List<FacetValueFilterParameter>? and,
-    List<FacetValueFilterParameter>? or,
-    StringOperators? code,
-    DateOperators? createdAt,
-    IdOperators? facetId,
-    IdOperators? id,
-    StringOperators? languageCode,
-    StringOperators? name,
-    DateOperators? updatedAt,
-  }) {
-    return copyWith(
-      and: and,
-      or: or,
-      code: code,
-      createdAt: createdAt,
-      facetId: facetId,
-      id: id,
-      languageCode: languageCode,
-      name: name,
-      updatedAt: updatedAt,
-    );
-  }
+  static const String orPointer = '/or';
 
-  FacetValueFilterParameter patchWithFacetValueFilterParameter([
-    FacetValueFilterParameterPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? FacetValueFilterParameterPatch();
-    final _patchMap = _patcher.patchMap;
-    return FacetValueFilterParameter(
-      and: _patchMap.containsKey(FacetValueFilterParameter$.and)
-          ? ((_patchMap[FacetValueFilterParameter$.and] is Function)
-                    ? _patchMap[FacetValueFilterParameter$.and](this.and)
-                    : (_patchMap[FacetValueFilterParameter$.and] is Patch)
-                    ? _patchMap[FacetValueFilterParameter$.and].applyTo(
-                        this.and,
-                      )
-                    : _patchMap[FacetValueFilterParameter$.and])
-                as List<FacetValueFilterParameter>?
-          : this.and,
-      or: _patchMap.containsKey(FacetValueFilterParameter$.or)
-          ? ((_patchMap[FacetValueFilterParameter$.or] is Function)
-                    ? _patchMap[FacetValueFilterParameter$.or](this.or)
-                    : (_patchMap[FacetValueFilterParameter$.or] is Patch)
-                    ? _patchMap[FacetValueFilterParameter$.or].applyTo(this.or)
-                    : _patchMap[FacetValueFilterParameter$.or])
-                as List<FacetValueFilterParameter>?
-          : this.or,
-      code: _patchMap.containsKey(FacetValueFilterParameter$.code)
-          ? ((_patchMap[FacetValueFilterParameter$.code] is Function)
-                    ? _patchMap[FacetValueFilterParameter$.code](this.code)
-                    : (_patchMap[FacetValueFilterParameter$.code] is Patch)
-                    ? _patchMap[FacetValueFilterParameter$.code].applyTo(
-                        this.code,
-                      )
-                    : _patchMap[FacetValueFilterParameter$.code])
-                as StringOperators?
-          : this.code,
-      createdAt: _patchMap.containsKey(FacetValueFilterParameter$.createdAt)
-          ? ((_patchMap[FacetValueFilterParameter$.createdAt] is Function)
-                    ? _patchMap[FacetValueFilterParameter$.createdAt](
-                        this.createdAt,
-                      )
-                    : (_patchMap[FacetValueFilterParameter$.createdAt] is Patch)
-                    ? _patchMap[FacetValueFilterParameter$.createdAt].applyTo(
-                        this.createdAt,
-                      )
-                    : _patchMap[FacetValueFilterParameter$.createdAt])
-                as DateOperators?
-          : this.createdAt,
-      facetId: _patchMap.containsKey(FacetValueFilterParameter$.facetId)
-          ? ((_patchMap[FacetValueFilterParameter$.facetId] is Function)
-                    ? _patchMap[FacetValueFilterParameter$.facetId](
-                        this.facetId,
-                      )
-                    : (_patchMap[FacetValueFilterParameter$.facetId] is Patch)
-                    ? _patchMap[FacetValueFilterParameter$.facetId].applyTo(
-                        this.facetId,
-                      )
-                    : _patchMap[FacetValueFilterParameter$.facetId])
-                as IdOperators?
-          : this.facetId,
-      id: _patchMap.containsKey(FacetValueFilterParameter$.id)
-          ? ((_patchMap[FacetValueFilterParameter$.id] is Function)
-                    ? _patchMap[FacetValueFilterParameter$.id](this.id)
-                    : (_patchMap[FacetValueFilterParameter$.id] is Patch)
-                    ? _patchMap[FacetValueFilterParameter$.id].applyTo(this.id)
-                    : _patchMap[FacetValueFilterParameter$.id])
-                as IdOperators?
-          : this.id,
-      languageCode:
-          _patchMap.containsKey(FacetValueFilterParameter$.languageCode)
-          ? ((_patchMap[FacetValueFilterParameter$.languageCode] is Function)
-                    ? _patchMap[FacetValueFilterParameter$.languageCode](
-                        this.languageCode,
-                      )
-                    : (_patchMap[FacetValueFilterParameter$.languageCode]
-                          is Patch)
-                    ? _patchMap[FacetValueFilterParameter$.languageCode]
-                          .applyTo(this.languageCode)
-                    : _patchMap[FacetValueFilterParameter$.languageCode])
-                as StringOperators?
-          : this.languageCode,
-      name: _patchMap.containsKey(FacetValueFilterParameter$.name_)
-          ? ((_patchMap[FacetValueFilterParameter$.name_] is Function)
-                    ? _patchMap[FacetValueFilterParameter$.name_](this.name)
-                    : (_patchMap[FacetValueFilterParameter$.name_] is Patch)
-                    ? _patchMap[FacetValueFilterParameter$.name_].applyTo(
-                        this.name,
-                      )
-                    : _patchMap[FacetValueFilterParameter$.name_])
-                as StringOperators?
-          : this.name,
-      updatedAt: _patchMap.containsKey(FacetValueFilterParameter$.updatedAt)
-          ? ((_patchMap[FacetValueFilterParameter$.updatedAt] is Function)
-                    ? _patchMap[FacetValueFilterParameter$.updatedAt](
-                        this.updatedAt,
-                      )
-                    : (_patchMap[FacetValueFilterParameter$.updatedAt] is Patch)
-                    ? _patchMap[FacetValueFilterParameter$.updatedAt].applyTo(
-                        this.updatedAt,
-                      )
-                    : _patchMap[FacetValueFilterParameter$.updatedAt])
-                as DateOperators?
-          : this.updatedAt,
-    );
-  }
+  static const String codePointer = '/code';
+
+  static const String createdAtPointer = '/createdAt';
+
+  static const String facetIdPointer = '/facetId';
+
+  static const String idPointer = '/id';
+
+  static const String languageCodePointer = '/languageCode';
+
+  static const String namePointer = '/name';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  FacetValueFilterParameterCopyWith get copyWith =>
+      _FacetValueFilterParameterCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is FacetValueFilterParameter &&
-        and == other.and &&
-        or == other.or &&
-        code == other.code &&
-        createdAt == other.createdAt &&
-        facetId == other.facetId &&
-        id == other.id &&
-        languageCode == other.languageCode &&
-        name == other.name &&
-        updatedAt == other.updatedAt;
+        ZorphyCollections.equals(this.and, other.and) &&
+        ZorphyCollections.equals(this.or, other.or) &&
+        this.code == other.code &&
+        this.createdAt == other.createdAt &&
+        this.facetId == other.facetId &&
+        this.id == other.id &&
+        this.languageCode == other.languageCode &&
+        this.name == other.name &&
+        this.updatedAt == other.updatedAt;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.and,
-      this.or,
-      this.code,
-      this.createdAt,
-      this.facetId,
-      this.id,
-      this.languageCode,
-      this.name,
-      this.updatedAt,
+  int get hashCode => Object.hashAll([
+    ZorphyCollections.hash(and),
+    ZorphyCollections.hash(or),
+    code,
+    createdAt,
+    facetId,
+    id,
+    languageCode,
+    name,
+    updatedAt,
+  ]);
+
+  @override
+  String toString() =>
+      'FacetValueFilterParameter(and: ${and}, or: ${or}, code: ${code}, createdAt: ${createdAt}, facetId: ${facetId}, id: ${id}, languageCode: ${languageCode}, name: ${name}, updatedAt: ${updatedAt})';
+
+  static ZorphyBoundaryResult<FacetValueFilterParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<FacetValueFilterParameter>(
+        targetType: 'FacetValueFilterParameter',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'and',
+          'or',
+          'code',
+          'createdAt',
+          'facetId',
+          'id',
+          'languageCode',
+          'name',
+          'updatedAt',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_and = rawMap['and'];
+    List<FacetValueFilterParameter>? _and;
+    if (raw_and != null) {
+      final list_and = _boundaryList(raw_and, andPointer, violations);
+      if (list_and != null) {
+        final decoded_and = <FacetValueFilterParameter>[];
+        for (var i = 0; i < list_and.length; i++) {
+          final path_and = andPointer + '[$i]';
+          final element_and = _boundaryObject(
+            list_and[i],
+            path_and,
+            violations,
+          );
+          if (element_and != null) {
+            FacetValueFilterParameter.fromWire(
+              element_and,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_and.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_and),
+              ),
+            );
+          }
+        }
+        _and = decoded_and;
+      }
+    }
+    final Object? raw_or = rawMap['or'];
+    List<FacetValueFilterParameter>? _or;
+    if (raw_or != null) {
+      final list_or = _boundaryList(raw_or, orPointer, violations);
+      if (list_or != null) {
+        final decoded_or = <FacetValueFilterParameter>[];
+        for (var i = 0; i < list_or.length; i++) {
+          final path_or = orPointer + '[$i]';
+          final element_or = _boundaryObject(list_or[i], path_or, violations);
+          if (element_or != null) {
+            FacetValueFilterParameter.fromWire(
+              element_or,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_or.add(value),
+              (error) =>
+                  violations.addAll(_boundaryPrefix(error.violations, path_or)),
+            );
+          }
+        }
+        _or = decoded_or;
+      }
+    }
+    final Object? raw_code = rawMap['code'];
+    StringOperators? _code;
+    if (raw_code != null) {
+      final map_code = _boundaryObject(raw_code, codePointer, violations);
+      if (map_code != null) {
+        StringOperators.fromWire(
+          map_code,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _code = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, codePointer)),
+        );
+      }
+    }
+    final Object? raw_createdAt = rawMap['createdAt'];
+    DateOperators? _createdAt;
+    if (raw_createdAt != null) {
+      final map_createdAt = _boundaryObject(
+        raw_createdAt,
+        createdAtPointer,
+        violations,
+      );
+      if (map_createdAt != null) {
+        DateOperators.fromWire(
+          map_createdAt,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _createdAt = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, createdAtPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_facetId = rawMap['facetId'];
+    IdOperators? _facetId;
+    if (raw_facetId != null) {
+      final map_facetId = _boundaryObject(
+        raw_facetId,
+        facetIdPointer,
+        violations,
+      );
+      if (map_facetId != null) {
+        IdOperators.fromWire(
+          map_facetId,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _facetId = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, facetIdPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_id = rawMap['id'];
+    IdOperators? _id;
+    if (raw_id != null) {
+      final map_id = _boundaryObject(raw_id, idPointer, violations);
+      if (map_id != null) {
+        IdOperators.fromWire(
+          map_id,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _id = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, idPointer)),
+        );
+      }
+    }
+    final Object? raw_languageCode = rawMap['languageCode'];
+    StringOperators? _languageCode;
+    if (raw_languageCode != null) {
+      final map_languageCode = _boundaryObject(
+        raw_languageCode,
+        languageCodePointer,
+        violations,
+      );
+      if (map_languageCode != null) {
+        StringOperators.fromWire(
+          map_languageCode,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _languageCode = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, languageCodePointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_name = rawMap['name'];
+    StringOperators? _name;
+    if (raw_name != null) {
+      final map_name = _boundaryObject(raw_name, namePointer, violations);
+      if (map_name != null) {
+        StringOperators.fromWire(
+          map_name,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _name = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, namePointer)),
+        );
+      }
+    }
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    DateOperators? _updatedAt;
+    if (raw_updatedAt != null) {
+      final map_updatedAt = _boundaryObject(
+        raw_updatedAt,
+        updatedAtPointer,
+        violations,
+      );
+      if (map_updatedAt != null) {
+        DateOperators.fromWire(
+          map_updatedAt,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _updatedAt = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, updatedAtPointer),
+          ),
+        );
+      }
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<FacetValueFilterParameter>(
+        targetType: 'FacetValueFilterParameter',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<FacetValueFilterParameter>(
+      FacetValueFilterParameter.fromTrusted(
+        and: _and,
+        or: _or,
+        code: _code,
+        createdAt: _createdAt,
+        facetId: _facetId,
+        id: _id,
+        languageCode: _languageCode,
+        name: _name,
+        updatedAt: _updatedAt,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'FacetValueFilterParameter(' +
-        'and: ${and}' +
-        ', ' +
-        'or: ${or}' +
-        ', ' +
-        'code: ${code}' +
-        ', ' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'facetId: ${facetId}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'languageCode: ${languageCode}' +
-        ', ' +
-        'name: ${name}' +
-        ', ' +
-        'updatedAt: ${updatedAt})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$FacetValueFilterParameterToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding FacetValueFilterParameter',
+      );
     }
-    return json;
-  }
-}
-
-extension FacetValueFilterParameterPropertyHelpers
-    on FacetValueFilterParameter {
-  List<FacetValueFilterParameter> get andRequired {
-    return this.and ?? (throw StateError('and is required but was null'));
-  }
-
-  bool get hasAnd {
-    return this.and?.isNotEmpty ?? false;
-  }
-
-  bool get noAnd {
-    return this.and?.isEmpty ?? true;
-  }
-
-  List<FacetValueFilterParameter> get orRequired {
-    return this.or ?? (throw StateError('or is required but was null'));
-  }
-
-  bool get hasOr {
-    return this.or?.isNotEmpty ?? false;
-  }
-
-  bool get noOr {
-    return this.or?.isEmpty ?? true;
-  }
-
-  bool get hasCode {
-    return this.code != null;
-  }
-
-  bool get noCode {
-    return this.code == null;
-  }
-
-  StringOperators get codeRequired {
-    return this.code ?? (throw StateError('code is required but was null'));
-  }
-
-  bool get hasCreatedAt {
-    return this.createdAt != null;
-  }
-
-  bool get noCreatedAt {
-    return this.createdAt == null;
-  }
-
-  DateOperators get createdAtRequired {
-    return this.createdAt ??
-        (throw StateError('createdAt is required but was null'));
+    final map = <String, Object?>{};
+    final _and = this.and;
+    if (_and != null) {
+      map['and'] = _and
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    final _or = this.or;
+    if (_or != null) {
+      map['or'] = _or
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    final _code = this.code;
+    if (_code != null) {
+      map['code'] = _code.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _createdAt = this.createdAt;
+    if (_createdAt != null) {
+      map['createdAt'] = _createdAt.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _facetId = this.facetId;
+    if (_facetId != null) {
+      map['facetId'] = _facetId.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _id = this.id;
+    if (_id != null) {
+      map['id'] = _id.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _languageCode = this.languageCode;
+    if (_languageCode != null) {
+      map['languageCode'] = _languageCode.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _name = this.name;
+    if (_name != null) {
+      map['name'] = _name.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _updatedAt = this.updatedAt;
+    if (_updatedAt != null) {
+      map['updatedAt'] = _updatedAt.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    return map;
   }
 
-  bool get hasFacetId {
-    return this.facetId != null;
+  static ZorphyBoundaryResult<FacetValueFilterParameter> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return FacetValueFilterParameter.fromWire(json);
   }
 
-  bool get noFacetId {
-    return this.facetId == null;
-  }
-
-  IdOperators get facetIdRequired {
-    return this.facetId ??
-        (throw StateError('facetId is required but was null'));
-  }
-
-  bool get hasId {
-    return this.id != null;
-  }
-
-  bool get noId {
-    return this.id == null;
-  }
-
-  IdOperators get idRequired {
-    return this.id ?? (throw StateError('id is required but was null'));
-  }
-
-  bool get hasLanguageCode {
-    return this.languageCode != null;
-  }
-
-  bool get noLanguageCode {
-    return this.languageCode == null;
-  }
-
-  StringOperators get languageCodeRequired {
-    return this.languageCode ??
-        (throw StateError('languageCode is required but was null'));
-  }
-
-  bool get hasName {
-    return this.name != null;
-  }
-
-  bool get noName {
-    return this.name == null;
-  }
-
-  StringOperators get nameRequired {
-    return this.name ?? (throw StateError('name is required but was null'));
-  }
-
-  bool get hasUpdatedAt {
-    return this.updatedAt != null;
-  }
-
-  bool get noUpdatedAt {
-    return this.updatedAt == null;
-  }
-
-  DateOperators get updatedAtRequired {
-    return this.updatedAt ??
-        (throw StateError('updatedAt is required but was null'));
-  }
-}
-
-extension FacetValueFilterParameterSerialization on FacetValueFilterParameter {
   Map<String, dynamic> toJson() {
-    return _$FacetValueFilterParameterToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [FacetValueFilterParameter].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<FacetValueFilterParameter, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      andPointer => ZorphyLens<FacetValueFilterParameter, Object?>(
+        path: andPointer,
+        get: (root) => root.and,
+        set: (root, value) =>
+            root.copyWith(and: value as List<FacetValueFilterParameter>?),
+      ),
+      orPointer => ZorphyLens<FacetValueFilterParameter, Object?>(
+        path: orPointer,
+        get: (root) => root.or,
+        set: (root, value) =>
+            root.copyWith(or: value as List<FacetValueFilterParameter>?),
+      ),
+      codePointer => ZorphyLens<FacetValueFilterParameter, Object?>(
+        path: codePointer,
+        get: (root) => root.code,
+        set: (root, value) => root.copyWith(code: value as StringOperators?),
+      ),
+      createdAtPointer => ZorphyLens<FacetValueFilterParameter, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as DateOperators?),
+      ),
+      facetIdPointer => ZorphyLens<FacetValueFilterParameter, Object?>(
+        path: facetIdPointer,
+        get: (root) => root.facetId,
+        set: (root, value) => root.copyWith(facetId: value as IdOperators?),
+      ),
+      idPointer => ZorphyLens<FacetValueFilterParameter, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as IdOperators?),
+      ),
+      languageCodePointer => ZorphyLens<FacetValueFilterParameter, Object?>(
+        path: languageCodePointer,
+        get: (root) => root.languageCode,
+        set: (root, value) =>
+            root.copyWith(languageCode: value as StringOperators?),
+      ),
+      namePointer => ZorphyLens<FacetValueFilterParameter, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as StringOperators?),
+      ),
+      updatedAtPointer => ZorphyLens<FacetValueFilterParameter, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as DateOperators?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum FacetValueFilterParameter$ {
-  and,
-  or,
-  code,
-  createdAt,
-  facetId,
-  id,
-  languageCode,
-  name_,
-  updatedAt,
+abstract interface class FacetValueFilterParameterCopyWith {
+  FacetValueFilterParameter call({
+    List<FacetValueFilterParameter>? and,
+    List<FacetValueFilterParameter>? or,
+    StringOperators? code,
+    DateOperators? createdAt,
+    IdOperators? facetId,
+    IdOperators? id,
+    StringOperators? languageCode,
+    StringOperators? name,
+    DateOperators? updatedAt,
+  });
 }
 
-class FacetValueFilterParameterPatch
-    extends PatchBase<FacetValueFilterParameter, FacetValueFilterParameter$> {
-  FacetValueFilterParameter applyTo(FacetValueFilterParameter entity) {
-    return entity.patchWithFacetValueFilterParameter(this);
+final class _FacetValueFilterParameterCopyWith
+    implements FacetValueFilterParameterCopyWith {
+  const _FacetValueFilterParameterCopyWith(this._value);
+
+  final FacetValueFilterParameter _value;
+
+  @override
+  FacetValueFilterParameter call({
+    Object? and = _sentinel,
+    Object? or = _sentinel,
+    Object? code = _sentinel,
+    Object? createdAt = _sentinel,
+    Object? facetId = _sentinel,
+    Object? id = _sentinel,
+    Object? languageCode = _sentinel,
+    Object? name = _sentinel,
+    Object? updatedAt = _sentinel,
+  }) {
+    _value;
+    return FacetValueFilterParameter.fromTrusted(
+      and: _zorphyCopyWithIdentical(and, _sentinel)
+          ? _value.and
+          : and as List<FacetValueFilterParameter>?,
+      or: _zorphyCopyWithIdentical(or, _sentinel)
+          ? _value.or
+          : or as List<FacetValueFilterParameter>?,
+      code: _zorphyCopyWithIdentical(code, _sentinel)
+          ? _value.code
+          : code as StringOperators?,
+      createdAt: _zorphyCopyWithIdentical(createdAt, _sentinel)
+          ? _value.createdAt
+          : createdAt as DateOperators?,
+      facetId: _zorphyCopyWithIdentical(facetId, _sentinel)
+          ? _value.facetId
+          : facetId as IdOperators?,
+      id: _zorphyCopyWithIdentical(id, _sentinel)
+          ? _value.id
+          : id as IdOperators?,
+      languageCode: _zorphyCopyWithIdentical(languageCode, _sentinel)
+          ? _value.languageCode
+          : languageCode as StringOperators?,
+      name: _zorphyCopyWithIdentical(name, _sentinel)
+          ? _value.name
+          : name as StringOperators?,
+      updatedAt: _zorphyCopyWithIdentical(updatedAt, _sentinel)
+          ? _value.updatedAt
+          : updatedAt as DateOperators?,
+    );
+  }
+}
+
+class FacetValueFilterParameterMockData {
+  FacetValueFilterParameterMockData._();
+
+  static FacetValueFilterParameter single({int seed = 0, int depth = 0}) {
+    return FacetValueFilterParameter.fromTrusted(and: [], or: []);
   }
 
-  FacetValueFilterParameterPatch withAnd(
+  static FacetValueFilterParameter? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<FacetValueFilterParameter> list({int count = 10}) {
+    return List<FacetValueFilterParameter>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [FacetValueFilterParameter] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `FacetValueFilterParameter.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class FacetValueFilterParameterLenses {
+  const FacetValueFilterParameterLenses();
+
+  ZorphyLens<FacetValueFilterParameter, List<FacetValueFilterParameter>?>
+  get and =>
+      const ZorphyLens<
+        FacetValueFilterParameter,
+        List<FacetValueFilterParameter>?
+      >(path: FacetValueFilterParameter.andPointer, get: _getAnd, set: _setAnd);
+
+  static List<FacetValueFilterParameter>? _getAnd(
+    FacetValueFilterParameter root,
+  ) => root.and;
+
+  static FacetValueFilterParameter _setAnd(
+    FacetValueFilterParameter root,
     List<FacetValueFilterParameter>? value,
-  ) {
-    patchMap[FacetValueFilterParameter$.and] = value;
-    return this;
-  }
+  ) => root.copyWith(and: value);
 
-  FacetValueFilterParameterPatch updateAndAt(
-    int index,
-    FacetValueFilterParameterPatch Function(FacetValueFilterParameterPatch)
-    patch,
-  ) {
-    patchMap[FacetValueFilterParameter$.and] = (List<dynamic> list) {
-      var updatedList = List<FacetValueFilterParameter>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(FacetValueFilterParameterPatch())
-            .applyTo(updatedList[index] as FacetValueFilterParameter);
-      }
-      return updatedList;
-    };
-    return this;
-  }
+  ZorphyLens<FacetValueFilterParameter, List<FacetValueFilterParameter>?>
+  get or =>
+      const ZorphyLens<
+        FacetValueFilterParameter,
+        List<FacetValueFilterParameter>?
+      >(path: FacetValueFilterParameter.orPointer, get: _getOr, set: _setOr);
 
-  FacetValueFilterParameterPatch withOr(
+  static List<FacetValueFilterParameter>? _getOr(
+    FacetValueFilterParameter root,
+  ) => root.or;
+
+  static FacetValueFilterParameter _setOr(
+    FacetValueFilterParameter root,
     List<FacetValueFilterParameter>? value,
-  ) {
-    patchMap[FacetValueFilterParameter$.or] = value;
-    return this;
-  }
+  ) => root.copyWith(or: value);
 
-  FacetValueFilterParameterPatch updateOrAt(
-    int index,
-    FacetValueFilterParameterPatch Function(FacetValueFilterParameterPatch)
-    patch,
-  ) {
-    patchMap[FacetValueFilterParameter$.or] = (List<dynamic> list) {
-      var updatedList = List<FacetValueFilterParameter>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(FacetValueFilterParameterPatch())
-            .applyTo(updatedList[index] as FacetValueFilterParameter);
-      }
-      return updatedList;
-    };
-    return this;
-  }
+  ZorphyLens<FacetValueFilterParameter, StringOperators?> get code =>
+      const ZorphyLens<FacetValueFilterParameter, StringOperators?>(
+        path: FacetValueFilterParameter.codePointer,
+        get: _getCode,
+        set: _setCode,
+      );
 
-  FacetValueFilterParameterPatch withCode(StringOperators? value) {
-    patchMap[FacetValueFilterParameter$.code] = value;
-    return this;
-  }
+  static StringOperators? _getCode(FacetValueFilterParameter root) => root.code;
 
-  FacetValueFilterParameterPatch withCodePatch(StringOperatorsPatch patch) {
-    patchMap[FacetValueFilterParameter$.code] = patch;
-    return this;
-  }
+  static FacetValueFilterParameter _setCode(
+    FacetValueFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(code: value);
 
-  FacetValueFilterParameterPatch withCodePatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[FacetValueFilterParameter$.code] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
+  ZorphyLens<FacetValueFilterParameter, DateOperators?> get createdAt =>
+      const ZorphyLens<FacetValueFilterParameter, DateOperators?>(
+        path: FacetValueFilterParameter.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
 
-  FacetValueFilterParameterPatch withCreatedAt(DateOperators? value) {
-    patchMap[FacetValueFilterParameter$.createdAt] = value;
-    return this;
-  }
+  static DateOperators? _getCreatedAt(FacetValueFilterParameter root) =>
+      root.createdAt;
 
-  FacetValueFilterParameterPatch withCreatedAtPatch(DateOperatorsPatch patch) {
-    patchMap[FacetValueFilterParameter$.createdAt] = patch;
-    return this;
-  }
+  static FacetValueFilterParameter _setCreatedAt(
+    FacetValueFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(createdAt: value);
 
-  FacetValueFilterParameterPatch withCreatedAtPatchFunc(
-    DateOperatorsPatch Function(DateOperatorsPatch) patch,
-  ) {
-    patchMap[FacetValueFilterParameter$.createdAt] = (dynamic current) {
-      var currentPatch = DateOperatorsPatch();
-      return patch(currentPatch).applyTo(current as DateOperators);
-    };
-    return this;
-  }
+  ZorphyLens<FacetValueFilterParameter, IdOperators?> get facetId =>
+      const ZorphyLens<FacetValueFilterParameter, IdOperators?>(
+        path: FacetValueFilterParameter.facetIdPointer,
+        get: _getFacetId,
+        set: _setFacetId,
+      );
 
-  FacetValueFilterParameterPatch withFacetId(IdOperators? value) {
-    patchMap[FacetValueFilterParameter$.facetId] = value;
-    return this;
-  }
+  static IdOperators? _getFacetId(FacetValueFilterParameter root) =>
+      root.facetId;
 
-  FacetValueFilterParameterPatch withFacetIdPatch(IdOperatorsPatch patch) {
-    patchMap[FacetValueFilterParameter$.facetId] = patch;
-    return this;
-  }
+  static FacetValueFilterParameter _setFacetId(
+    FacetValueFilterParameter root,
+    IdOperators? value,
+  ) => root.copyWith(facetId: value);
 
-  FacetValueFilterParameterPatch withFacetIdPatchFunc(
-    IdOperatorsPatch Function(IdOperatorsPatch) patch,
-  ) {
-    patchMap[FacetValueFilterParameter$.facetId] = (dynamic current) {
-      var currentPatch = IdOperatorsPatch();
-      return patch(currentPatch).applyTo(current as IdOperators);
-    };
-    return this;
-  }
+  ZorphyLens<FacetValueFilterParameter, IdOperators?> get id =>
+      const ZorphyLens<FacetValueFilterParameter, IdOperators?>(
+        path: FacetValueFilterParameter.idPointer,
+        get: _getId,
+        set: _setId,
+      );
 
-  FacetValueFilterParameterPatch withId(IdOperators? value) {
-    patchMap[FacetValueFilterParameter$.id] = value;
-    return this;
-  }
+  static IdOperators? _getId(FacetValueFilterParameter root) => root.id;
 
-  FacetValueFilterParameterPatch withIdPatch(IdOperatorsPatch patch) {
-    patchMap[FacetValueFilterParameter$.id] = patch;
-    return this;
-  }
+  static FacetValueFilterParameter _setId(
+    FacetValueFilterParameter root,
+    IdOperators? value,
+  ) => root.copyWith(id: value);
 
-  FacetValueFilterParameterPatch withIdPatchFunc(
-    IdOperatorsPatch Function(IdOperatorsPatch) patch,
-  ) {
-    patchMap[FacetValueFilterParameter$.id] = (dynamic current) {
-      var currentPatch = IdOperatorsPatch();
-      return patch(currentPatch).applyTo(current as IdOperators);
-    };
-    return this;
-  }
+  ZorphyLens<FacetValueFilterParameter, StringOperators?> get languageCode =>
+      const ZorphyLens<FacetValueFilterParameter, StringOperators?>(
+        path: FacetValueFilterParameter.languageCodePointer,
+        get: _getLanguageCode,
+        set: _setLanguageCode,
+      );
 
-  FacetValueFilterParameterPatch withLanguageCode(StringOperators? value) {
-    patchMap[FacetValueFilterParameter$.languageCode] = value;
-    return this;
-  }
+  static StringOperators? _getLanguageCode(FacetValueFilterParameter root) =>
+      root.languageCode;
 
-  FacetValueFilterParameterPatch withLanguageCodePatch(
-    StringOperatorsPatch patch,
-  ) {
-    patchMap[FacetValueFilterParameter$.languageCode] = patch;
-    return this;
-  }
+  static FacetValueFilterParameter _setLanguageCode(
+    FacetValueFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(languageCode: value);
 
-  FacetValueFilterParameterPatch withLanguageCodePatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[FacetValueFilterParameter$.languageCode] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
+  ZorphyLens<FacetValueFilterParameter, StringOperators?> get name =>
+      const ZorphyLens<FacetValueFilterParameter, StringOperators?>(
+        path: FacetValueFilterParameter.namePointer,
+        get: _getName,
+        set: _setName,
+      );
 
-  FacetValueFilterParameterPatch withName(StringOperators? value) {
-    patchMap[FacetValueFilterParameter$.name_] = value;
-    return this;
-  }
+  static StringOperators? _getName(FacetValueFilterParameter root) => root.name;
 
-  FacetValueFilterParameterPatch withNamePatch(StringOperatorsPatch patch) {
-    patchMap[FacetValueFilterParameter$.name_] = patch;
-    return this;
-  }
+  static FacetValueFilterParameter _setName(
+    FacetValueFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(name: value);
 
-  FacetValueFilterParameterPatch withNamePatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[FacetValueFilterParameter$.name_] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
+  ZorphyLens<FacetValueFilterParameter, DateOperators?> get updatedAt =>
+      const ZorphyLens<FacetValueFilterParameter, DateOperators?>(
+        path: FacetValueFilterParameter.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
 
-  FacetValueFilterParameterPatch withUpdatedAt(DateOperators? value) {
-    patchMap[FacetValueFilterParameter$.updatedAt] = value;
-    return this;
-  }
+  static DateOperators? _getUpdatedAt(FacetValueFilterParameter root) =>
+      root.updatedAt;
 
-  FacetValueFilterParameterPatch withUpdatedAtPatch(DateOperatorsPatch patch) {
-    patchMap[FacetValueFilterParameter$.updatedAt] = patch;
-    return this;
-  }
-
-  FacetValueFilterParameterPatch withUpdatedAtPatchFunc(
-    DateOperatorsPatch Function(DateOperatorsPatch) patch,
-  ) {
-    patchMap[FacetValueFilterParameter$.updatedAt] = (dynamic current) {
-      var currentPatch = DateOperatorsPatch();
-      return patch(currentPatch).applyTo(current as DateOperators);
-    };
-    return this;
-  }
+  static FacetValueFilterParameter _setUpdatedAt(
+    FacetValueFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(updatedAt: value);
 }
 
-/// Field descriptors for [FacetValueFilterParameter] query construction
+/// Typed field descriptors over [FacetValueFilterParameter] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `FacetValueFilterParameterFields.all`.
 abstract final class FacetValueFilterParameterFields {
-  static const and =
-      Field<FacetValueFilterParameter, List<FacetValueFilterParameter>?>(
-        'and',
-        _$and,
+  static const ZorphyField<
+    FacetValueFilterParameter,
+    List<FacetValueFilterParameter>?
+  >
+  and =
+      ZorphyField<FacetValueFilterParameter, List<FacetValueFilterParameter>?>(
+        name: 'and',
+        jsonKey: 'and',
+        pointer: FacetValueFilterParameter.andPointer,
+        get: _getAnd,
+        set: _setAnd,
       );
 
-  static const or =
-      Field<FacetValueFilterParameter, List<FacetValueFilterParameter>?>(
-        'or',
-        _$or,
+  static const ZorphyField<
+    FacetValueFilterParameter,
+    List<FacetValueFilterParameter>?
+  >
+  or = ZorphyField<FacetValueFilterParameter, List<FacetValueFilterParameter>?>(
+    name: 'or',
+    jsonKey: 'or',
+    pointer: FacetValueFilterParameter.orPointer,
+    get: _getOr,
+    set: _setOr,
+  );
+
+  static const ZorphyField<FacetValueFilterParameter, StringOperators?> code =
+      ZorphyField<FacetValueFilterParameter, StringOperators?>(
+        name: 'code',
+        jsonKey: 'code',
+        pointer: FacetValueFilterParameter.codePointer,
+        get: _getCode,
+        set: _setCode,
       );
 
-  static const code = Field<FacetValueFilterParameter, StringOperators?>(
-    'code',
-    _$code,
+  static const ZorphyField<FacetValueFilterParameter, DateOperators?>
+  createdAt = ZorphyField<FacetValueFilterParameter, DateOperators?>(
+    name: 'createdAt',
+    jsonKey: 'createdAt',
+    pointer: FacetValueFilterParameter.createdAtPointer,
+    get: _getCreatedAt,
+    set: _setCreatedAt,
   );
 
-  static const createdAt = Field<FacetValueFilterParameter, DateOperators?>(
-    'createdAt',
-    _$createdAt,
-  );
-
-  static const facetId = Field<FacetValueFilterParameter, IdOperators?>(
-    'facetId',
-    _$facetId,
-  );
-
-  static const id = Field<FacetValueFilterParameter, IdOperators?>('id', _$id);
-
-  static const languageCode =
-      Field<FacetValueFilterParameter, StringOperators?>(
-        'languageCode',
-        _$languageCode,
+  static const ZorphyField<FacetValueFilterParameter, IdOperators?> facetId =
+      ZorphyField<FacetValueFilterParameter, IdOperators?>(
+        name: 'facetId',
+        jsonKey: 'facetId',
+        pointer: FacetValueFilterParameter.facetIdPointer,
+        get: _getFacetId,
+        set: _setFacetId,
       );
 
-  static const name = Field<FacetValueFilterParameter, StringOperators?>(
-    'name',
-    _$name,
+  static const ZorphyField<FacetValueFilterParameter, IdOperators?> id =
+      ZorphyField<FacetValueFilterParameter, IdOperators?>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: FacetValueFilterParameter.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static const ZorphyField<FacetValueFilterParameter, StringOperators?>
+  languageCode = ZorphyField<FacetValueFilterParameter, StringOperators?>(
+    name: 'languageCode',
+    jsonKey: 'languageCode',
+    pointer: FacetValueFilterParameter.languageCodePointer,
+    get: _getLanguageCode,
+    set: _setLanguageCode,
   );
 
-  static const updatedAt = Field<FacetValueFilterParameter, DateOperators?>(
-    'updatedAt',
-    _$updatedAt,
+  static const ZorphyField<FacetValueFilterParameter, StringOperators?> name =
+      ZorphyField<FacetValueFilterParameter, StringOperators?>(
+        name: 'name',
+        jsonKey: 'name',
+        pointer: FacetValueFilterParameter.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static const ZorphyField<FacetValueFilterParameter, DateOperators?>
+  updatedAt = ZorphyField<FacetValueFilterParameter, DateOperators?>(
+    name: 'updatedAt',
+    jsonKey: 'updatedAt',
+    pointer: FacetValueFilterParameter.updatedAtPointer,
+    get: _getUpdatedAt,
+    set: _setUpdatedAt,
   );
 
-  static List<FacetValueFilterParameter>? _$and(FacetValueFilterParameter e) {
-    return e.and;
-  }
+  static final List<ZorphyField<FacetValueFilterParameter, Object?>> all =
+      List.unmodifiable([
+        and.asObject,
+        or.asObject,
+        code.asObject,
+        createdAt.asObject,
+        facetId.asObject,
+        id.asObject,
+        languageCode.asObject,
+        name.asObject,
+        updatedAt.asObject,
+      ]);
 
-  static List<FacetValueFilterParameter>? _$or(FacetValueFilterParameter e) {
-    return e.or;
-  }
+  static List<FacetValueFilterParameter>? _getAnd(
+    FacetValueFilterParameter root,
+  ) => root.and;
 
-  static StringOperators? _$code(FacetValueFilterParameter e) {
-    return e.code;
-  }
+  static FacetValueFilterParameter _setAnd(
+    FacetValueFilterParameter root,
+    List<FacetValueFilterParameter>? value,
+  ) => root.copyWith(and: value);
 
-  static DateOperators? _$createdAt(FacetValueFilterParameter e) {
-    return e.createdAt;
-  }
+  static List<FacetValueFilterParameter>? _getOr(
+    FacetValueFilterParameter root,
+  ) => root.or;
 
-  static IdOperators? _$facetId(FacetValueFilterParameter e) {
-    return e.facetId;
-  }
+  static FacetValueFilterParameter _setOr(
+    FacetValueFilterParameter root,
+    List<FacetValueFilterParameter>? value,
+  ) => root.copyWith(or: value);
 
-  static IdOperators? _$id(FacetValueFilterParameter e) {
-    return e.id;
-  }
+  static StringOperators? _getCode(FacetValueFilterParameter root) => root.code;
 
-  static StringOperators? _$languageCode(FacetValueFilterParameter e) {
-    return e.languageCode;
-  }
+  static FacetValueFilterParameter _setCode(
+    FacetValueFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(code: value);
 
-  static StringOperators? _$name(FacetValueFilterParameter e) {
-    return e.name;
-  }
+  static DateOperators? _getCreatedAt(FacetValueFilterParameter root) =>
+      root.createdAt;
 
-  static DateOperators? _$updatedAt(FacetValueFilterParameter e) {
-    return e.updatedAt;
-  }
-}
+  static FacetValueFilterParameter _setCreatedAt(
+    FacetValueFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(createdAt: value);
 
-extension FacetValueFilterParameterCompareE on FacetValueFilterParameter {
-  Map<String, dynamic> compareToFacetValueFilterParameter(
-    FacetValueFilterParameter other,
-  ) {
-    final Map<String, dynamic> diff = {};
+  static IdOperators? _getFacetId(FacetValueFilterParameter root) =>
+      root.facetId;
 
-    if (and != other.and) {
-      diff['and'] = () => other.and;
-    }
+  static FacetValueFilterParameter _setFacetId(
+    FacetValueFilterParameter root,
+    IdOperators? value,
+  ) => root.copyWith(facetId: value);
 
-    if (or != other.or) {
-      diff['or'] = () => other.or;
-    }
+  static IdOperators? _getId(FacetValueFilterParameter root) => root.id;
 
-    if (code != other.code) {
-      diff['code'] = () => other.code;
-    }
+  static FacetValueFilterParameter _setId(
+    FacetValueFilterParameter root,
+    IdOperators? value,
+  ) => root.copyWith(id: value);
 
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
+  static StringOperators? _getLanguageCode(FacetValueFilterParameter root) =>
+      root.languageCode;
 
-    if (facetId != other.facetId) {
-      diff['facetId'] = () => other.facetId;
-    }
+  static FacetValueFilterParameter _setLanguageCode(
+    FacetValueFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(languageCode: value);
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  static StringOperators? _getName(FacetValueFilterParameter root) => root.name;
 
-    if (languageCode != other.languageCode) {
-      diff['languageCode'] = () => other.languageCode;
-    }
+  static FacetValueFilterParameter _setName(
+    FacetValueFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(name: value);
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
+  static DateOperators? _getUpdatedAt(FacetValueFilterParameter root) =>
+      root.updatedAt;
 
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
-    }
-    return diff;
-  }
+  static FacetValueFilterParameter _setUpdatedAt(
+    FacetValueFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(updatedAt: value);
 }

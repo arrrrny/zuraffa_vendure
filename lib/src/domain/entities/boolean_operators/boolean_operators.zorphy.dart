@@ -1,190 +1,310 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'boolean_operators.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class BooleanOperators {
-  BooleanOperators({bool? this.eq, bool? this.isNull});
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory BooleanOperators.fromJson(Map<String, dynamic> json) =>
-      _$BooleanOperatorsFromJson(json);
+final class BooleanOperators implements ZorphyValueBase {
+  const BooleanOperators.fromTrusted({this.eq, this.isNull});
 
   final bool? eq;
 
   final bool? isNull;
 
-  BooleanOperators copyWith({bool? eq, bool? isNull}) {
-    return BooleanOperators(eq: eq ?? this.eq, isNull: isNull ?? this.isNull);
-  }
+  static const BooleanOperatorsLenses lenses = BooleanOperatorsLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  BooleanOperators copyWithField<T>(Field<BooleanOperators, T> field, T value) {
-    switch (field.name) {
-      case 'eq':
-        return copyWith(eq: value as bool?);
-      case 'isNull':
-        return copyWith(isNull: value as bool?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'BooleanOperators has no settable field with this name',
-        );
-    }
-  }
+  static const String eqPointer = '/eq';
 
-  BooleanOperators copyWithBooleanOperators({bool? eq, bool? isNull}) {
-    return copyWith(eq: eq, isNull: isNull);
-  }
+  static const String isNullPointer = '/isNull';
 
-  BooleanOperators patchWithBooleanOperators([
-    BooleanOperatorsPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? BooleanOperatorsPatch();
-    final _patchMap = _patcher.patchMap;
-    return BooleanOperators(
-      eq: _patchMap.containsKey(BooleanOperators$.eq)
-          ? ((_patchMap[BooleanOperators$.eq] is Function)
-                    ? _patchMap[BooleanOperators$.eq](this.eq)
-                    : (_patchMap[BooleanOperators$.eq] is Patch)
-                    ? _patchMap[BooleanOperators$.eq].applyTo(this.eq)
-                    : _patchMap[BooleanOperators$.eq])
-                as bool?
-          : this.eq,
-      isNull: _patchMap.containsKey(BooleanOperators$.isNull)
-          ? ((_patchMap[BooleanOperators$.isNull] is Function)
-                    ? _patchMap[BooleanOperators$.isNull](this.isNull)
-                    : (_patchMap[BooleanOperators$.isNull] is Patch)
-                    ? _patchMap[BooleanOperators$.isNull].applyTo(this.isNull)
-                    : _patchMap[BooleanOperators$.isNull])
-                as bool?
-          : this.isNull,
-    );
-  }
+  BooleanOperatorsCopyWith get copyWith => _BooleanOperatorsCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is BooleanOperators &&
-        eq == other.eq &&
-        isNull == other.isNull;
+        this.eq == other.eq &&
+        this.isNull == other.isNull;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.eq, this.isNull);
-  }
+  int get hashCode => Object.hashAll([eq, isNull]);
 
   @override
-  String toString() {
-    return 'BooleanOperators(' + 'eq: ${eq}' + ', ' + 'isNull: ${isNull})';
-  }
+  String toString() => 'BooleanOperators(eq: ${eq}, isNull: ${isNull})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$BooleanOperatorsToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<BooleanOperators> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<BooleanOperators>(
+        targetType: 'BooleanOperators',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'eq', 'isNull'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_eq = rawMap['eq'];
+    bool? _eq;
+    if (raw_eq != null) {
+      _eq = _boundaryAs<bool>(raw_eq, eqPointer, violations);
+    }
+    final Object? raw_isNull = rawMap['isNull'];
+    bool? _isNull;
+    if (raw_isNull != null) {
+      _isNull = _boundaryAs<bool>(raw_isNull, isNullPointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<BooleanOperators>(
+        targetType: 'BooleanOperators',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<BooleanOperators>(
+      BooleanOperators.fromTrusted(eq: _eq, isNull: _isNull),
+    );
   }
-}
 
-extension BooleanOperatorsPropertyHelpers on BooleanOperators {
-  bool get hasEq {
-    return this.eq != null;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding BooleanOperators',
+      );
+    }
+    final map = <String, Object?>{};
+    final _eq = this.eq;
+    if (_eq != null) {
+      map['eq'] = _eq;
+    }
+    final _isNull = this.isNull;
+    if (_isNull != null) {
+      map['isNull'] = _isNull;
+    }
+    return map;
   }
 
-  bool get noEq {
-    return this.eq == null;
+  static ZorphyBoundaryResult<BooleanOperators> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return BooleanOperators.fromWire(json);
   }
 
-  bool get eqRequired {
-    return this.eq ?? (throw StateError('eq is required but was null'));
-  }
-
-  bool get hasIsNull {
-    return this.isNull != null;
-  }
-
-  bool get noIsNull {
-    return this.isNull == null;
-  }
-
-  bool get isNullRequired {
-    return this.isNull ?? (throw StateError('isNull is required but was null'));
-  }
-}
-
-extension BooleanOperatorsSerialization on BooleanOperators {
   Map<String, dynamic> toJson() {
-    return _$BooleanOperatorsToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [BooleanOperators].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<BooleanOperators, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      eqPointer => ZorphyLens<BooleanOperators, Object?>(
+        path: eqPointer,
+        get: (root) => root.eq,
+        set: (root, value) => root.copyWith(eq: value as bool?),
+      ),
+      isNullPointer => ZorphyLens<BooleanOperators, Object?>(
+        path: isNullPointer,
+        get: (root) => root.isNull,
+        set: (root, value) => root.copyWith(isNull: value as bool?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum BooleanOperators$ { eq, isNull }
+abstract interface class BooleanOperatorsCopyWith {
+  BooleanOperators call({bool? eq, bool? isNull});
+}
 
-class BooleanOperatorsPatch
-    extends PatchBase<BooleanOperators, BooleanOperators$> {
-  BooleanOperators applyTo(BooleanOperators entity) {
-    return entity.patchWithBooleanOperators(this);
-  }
+final class _BooleanOperatorsCopyWith implements BooleanOperatorsCopyWith {
+  const _BooleanOperatorsCopyWith(this._value);
 
-  BooleanOperatorsPatch withEq(bool? value) {
-    patchMap[BooleanOperators$.eq] = value;
-    return this;
-  }
+  final BooleanOperators _value;
 
-  BooleanOperatorsPatch withIsNull(bool? value) {
-    patchMap[BooleanOperators$.isNull] = value;
-    return this;
+  @override
+  BooleanOperators call({Object? eq = _sentinel, Object? isNull = _sentinel}) {
+    _value;
+    return BooleanOperators.fromTrusted(
+      eq: _zorphyCopyWithIdentical(eq, _sentinel) ? _value.eq : eq as bool?,
+      isNull: _zorphyCopyWithIdentical(isNull, _sentinel)
+          ? _value.isNull
+          : isNull as bool?,
+    );
   }
 }
 
-/// Field descriptors for [BooleanOperators] query construction
+class BooleanOperatorsMockData {
+  BooleanOperatorsMockData._();
+
+  static BooleanOperators single({int seed = 0, int depth = 0}) {
+    return BooleanOperators.fromTrusted(
+      eq: seed.isEven,
+      isNull: (seed + 361) % 2 == 0,
+    );
+  }
+
+  static BooleanOperators? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<BooleanOperators> list({int count = 10}) {
+    return List<BooleanOperators>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [BooleanOperators] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `BooleanOperators.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class BooleanOperatorsLenses {
+  const BooleanOperatorsLenses();
+
+  ZorphyLens<BooleanOperators, bool?> get eq =>
+      const ZorphyLens<BooleanOperators, bool?>(
+        path: BooleanOperators.eqPointer,
+        get: _getEq,
+        set: _setEq,
+      );
+
+  static bool? _getEq(BooleanOperators root) => root.eq;
+
+  static BooleanOperators _setEq(BooleanOperators root, bool? value) =>
+      root.copyWith(eq: value);
+
+  ZorphyLens<BooleanOperators, bool?> get isNull =>
+      const ZorphyLens<BooleanOperators, bool?>(
+        path: BooleanOperators.isNullPointer,
+        get: _getIsNull,
+        set: _setIsNull,
+      );
+
+  static bool? _getIsNull(BooleanOperators root) => root.isNull;
+
+  static BooleanOperators _setIsNull(BooleanOperators root, bool? value) =>
+      root.copyWith(isNull: value);
+}
+
+/// Typed field descriptors over [BooleanOperators] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `BooleanOperatorsFields.all`.
 abstract final class BooleanOperatorsFields {
-  static const eq = Field<BooleanOperators, bool?>('eq', _$eq);
+  static const ZorphyField<BooleanOperators, bool?> eq =
+      ZorphyField<BooleanOperators, bool?>(
+        name: 'eq',
+        jsonKey: 'eq',
+        pointer: BooleanOperators.eqPointer,
+        get: _getEq,
+        set: _setEq,
+      );
 
-  static const isNull = Field<BooleanOperators, bool?>('isNull', _$isNull);
+  static const ZorphyField<BooleanOperators, bool?> isNull =
+      ZorphyField<BooleanOperators, bool?>(
+        name: 'isNull',
+        jsonKey: 'isNull',
+        pointer: BooleanOperators.isNullPointer,
+        get: _getIsNull,
+        set: _setIsNull,
+      );
 
-  static bool? _$eq(BooleanOperators e) {
-    return e.eq;
-  }
+  static final List<ZorphyField<BooleanOperators, Object?>> all =
+      List.unmodifiable([eq.asObject, isNull.asObject]);
 
-  static bool? _$isNull(BooleanOperators e) {
-    return e.isNull;
-  }
-}
+  static bool? _getEq(BooleanOperators root) => root.eq;
 
-extension BooleanOperatorsCompareE on BooleanOperators {
-  Map<String, dynamic> compareToBooleanOperators(BooleanOperators other) {
-    final Map<String, dynamic> diff = {};
+  static BooleanOperators _setEq(BooleanOperators root, bool? value) =>
+      root.copyWith(eq: value);
 
-    if (eq != other.eq) {
-      diff['eq'] = () => other.eq;
-    }
+  static bool? _getIsNull(BooleanOperators root) => root.isNull;
 
-    if (isNull != other.isNull) {
-      diff['isNull'] = () => other.isNull;
-    }
-    return diff;
-  }
+  static BooleanOperators _setIsNull(BooleanOperators root, bool? value) =>
+      root.copyWith(isNull: value);
 }

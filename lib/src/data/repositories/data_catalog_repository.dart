@@ -22,9 +22,9 @@ class DataCatalogRepository implements CatalogRepository {
   Future<CollectionList> getCollections({CollectionListOptions? options}) {
     return _dataSource.query<CollectionList>(
       getCollectionsQuery,
-      variables: {"options": options?.toJson()},
+      variables: {"options": options?.toWire()},
       headers: const {},
-      fromJson: CollectionList.fromJson,
+      fromJson: (json) => CollectionList.fromWire(json).getOrThrow(),
       expectedDataType: 'collections',
     );
   }
@@ -35,7 +35,7 @@ class DataCatalogRepository implements CatalogRepository {
       getCollectionByIdQuery,
       variables: {'id': id},
       headers: const {},
-      fromJson: Collection.fromJson,
+      fromJson: (json) => Collection.fromWire(json).getOrThrow(),
       expectedDataType: 'collection',
     );
   }
@@ -46,7 +46,7 @@ class DataCatalogRepository implements CatalogRepository {
       getCollectionBySlugQuery,
       variables: {'slug': slug},
       headers: const {},
-      fromJson: Collection.fromJson,
+      fromJson: (json) => Collection.fromWire(json).getOrThrow(),
       expectedDataType: 'collection',
     );
   }
@@ -55,9 +55,9 @@ class DataCatalogRepository implements CatalogRepository {
   Future<ProductList> getProducts({ProductListOptions? options}) {
     return _dataSource.query<ProductList>(
       getProductsQuery,
-      variables: {"options": options?.toJson()},
+      variables: {"options": options?.toWire()},
       headers: const {},
-      fromJson: ProductList.fromJson,
+      fromJson: (json) => ProductList.fromWire(json).getOrThrow(),
       expectedDataType: 'products',
     );
   }
@@ -68,7 +68,7 @@ class DataCatalogRepository implements CatalogRepository {
       getProductByIdQuery,
       variables: {'id': id},
       headers: const {},
-      fromJson: Product.fromJson,
+      fromJson: (json) => Product.fromWire(json).getOrThrow(),
       expectedDataType: 'product',
     );
   }
@@ -79,7 +79,7 @@ class DataCatalogRepository implements CatalogRepository {
       getProductBySlugQuery,
       variables: {'slug': slug},
       headers: const {},
-      fromJson: Product.fromJson,
+      fromJson: (json) => Product.fromWire(json).getOrThrow(),
       expectedDataType: 'product',
     );
   }
@@ -88,9 +88,9 @@ class DataCatalogRepository implements CatalogRepository {
   Future<SearchResponse> searchCatalog({required SearchInput input}) {
     return _dataSource.query<SearchResponse>(
       searchCatalogQuery,
-      variables: {'input': input.toJson()},
+      variables: {'input': input.toWire()},
       headers: const {},
-      fromJson: SearchResponse.fromJson,
+      fromJson: (json) => SearchResponse.fromWire(json).getOrThrow(),
       expectedDataType: 'search',
     );
   }
@@ -101,7 +101,7 @@ class DataCatalogRepository implements CatalogRepository {
       getCollectionWithParentChildrenQuery,
       variables: {'id': id},
       headers: const {},
-      fromJson: Collection.fromJson,
+      fromJson: (json) => Collection.fromWire(json).getOrThrow(),
       expectedDataType: 'collection',
     );
   }
@@ -112,7 +112,7 @@ class DataCatalogRepository implements CatalogRepository {
       getCollectionWithParentQuery,
       variables: {'id': id},
       headers: const {},
-      fromJson: Collection.fromJson,
+      fromJson: (json) => Collection.fromWire(json).getOrThrow(),
       expectedDataType: 'collection',
     );
   }
@@ -123,7 +123,7 @@ class DataCatalogRepository implements CatalogRepository {
       getCollectionWithChildrenQuery,
       variables: {'id': id},
       headers: const {},
-      fromJson: Collection.fromJson,
+      fromJson: (json) => Collection.fromWire(json).getOrThrow(),
       expectedDataType: 'collection',
     );
   }
@@ -134,9 +134,9 @@ class DataCatalogRepository implements CatalogRepository {
   }) {
     return _dataSource.query<CollectionList>(
       getCollectionListWithParentChildrenQuery,
-      variables: {"options": options?.toJson()},
+      variables: {"options": options?.toWire()},
       headers: const {},
-      fromJson: CollectionList.fromJson,
+      fromJson: (json) => CollectionList.fromWire(json).getOrThrow(),
       expectedDataType: 'collections',
     );
   }
