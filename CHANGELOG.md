@@ -1,3 +1,10 @@
+## Unreleased
+
+- Regenerated zorphy entities (zorphy 3.8.2): several collection fields
+  (e.g. `Adjustment.data`) are now exposed as `Map.unmodifiable` instead of a
+  mutable `Map.of` copy. Mutating one in place (`entity.data['x'] = …`)
+  throws `UnsupportedError`; copy it first.
+
 ## 8.0.0-dev.1 - 2026-12-08
 
 The v8 SDK surface (issue #19): typed intents/results, `fromWire` boundary
