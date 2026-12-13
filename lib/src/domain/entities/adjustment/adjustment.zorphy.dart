@@ -12,14 +12,14 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class Adjustment implements ZorphyValueBase {
+final class Adjustment implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   Adjustment.fromTrusted({
     required this.adjustmentSource,
     required this.amount,
     Map<String, dynamic>? data,
     required this.description,
     required this.type,
-  }) : data = data == null ? null : Map<String, dynamic>.of(data);
+  }) : data = data == null ? null : Map<String, dynamic>.unmodifiable(data);
 
   final String adjustmentSource;
 

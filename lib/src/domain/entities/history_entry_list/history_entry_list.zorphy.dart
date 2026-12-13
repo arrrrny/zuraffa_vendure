@@ -3,11 +3,12 @@ part of 'history_entry_list.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class HistoryEntryList implements ZorphyValueBase {
+final class HistoryEntryList
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   HistoryEntryList.fromTrusted({
     required List<HistoryEntry> items,
     required this.totalItems,
-  }) : items = List<HistoryEntry>.of(items);
+  }) : items = List<HistoryEntry>.unmodifiable(items);
 
   final List<HistoryEntry> items;
 

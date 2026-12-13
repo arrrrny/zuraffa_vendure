@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class HistoryEntrySortParameter implements ZorphyValueBase {
+final class HistoryEntrySortParameter
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const HistoryEntrySortParameter.fromTrusted({
     this.createdAt,
     this.id,

@@ -3,7 +3,8 @@ part of 'not_verified_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class NotVerifiedError implements ZorphyValueBase {
+final class NotVerifiedError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const NotVerifiedError.fromTrusted({
     required this.errorCode,
     required this.message,

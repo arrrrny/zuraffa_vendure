@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class ShippingMethod implements ZorphyEntityBase<String> {
+final class ShippingMethod
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   ShippingMethod.fromTrusted({
     required this.calculator,
     required this.checker,
@@ -1076,8 +1077,10 @@ final class ShippingMethodPatch implements ZorphyPatch<ShippingMethod> {
   @override
   Map<String, Object?> toWire() {
     final wire = <String, Object?>{};
-    if (this.calculator.isSet) wire['calculator'] = this.calculator.valueOrNull;
-    if (this.checker.isSet) wire['checker'] = this.checker.valueOrNull;
+    if (this.calculator.isSet)
+      wire['calculator'] = this.calculator.valueOrNull?.toWire();
+    if (this.checker.isSet)
+      wire['checker'] = this.checker.valueOrNull?.toWire();
     if (this.code.isSet) wire['code'] = this.code.valueOrNull;
     if (this.createdAt.isSet)
       wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
@@ -1097,7 +1100,7 @@ final class ShippingMethodPatch implements ZorphyPatch<ShippingMethod> {
     if (this.name.isSet) wire['name'] = this.name.valueOrNull;
     if (this.translations.isSet)
       wire['translations'] = this.translations.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.updatedAt.isSet)
       wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
@@ -1187,11 +1190,26 @@ final class ShippingMethodPatch implements ZorphyPatch<ShippingMethod> {
         violations,
       );
       calculatorValue = (() {
-        final calculatorDecoded = ZorphyPatchWire.as<ConfigurableOperation>(
-          rawValue,
-          '$prefix/calculator',
-          violations,
-        );
+        final calculatorDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/calculator',
+            violations,
+          );
+          return map == null
+              ? null
+              : ConfigurableOperation.fromWire(
+                  map,
+                ).fold<ConfigurableOperation?>((decoded) => decoded, (error) {
+                  violations.addAll(
+                    ZorphyPatchWire.prefix(
+                      error.violations,
+                      '$prefix/calculator',
+                    ),
+                  );
+                  return null;
+                });
+        })();
         return calculatorDecoded == null
             ? null
             : PatchValue<ConfigurableOperation>.set(calculatorDecoded);
@@ -1205,11 +1223,23 @@ final class ShippingMethodPatch implements ZorphyPatch<ShippingMethod> {
         violations,
       );
       checkerValue = (() {
-        final checkerDecoded = ZorphyPatchWire.as<ConfigurableOperation>(
-          rawValue,
-          '$prefix/checker',
-          violations,
-        );
+        final checkerDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/checker',
+            violations,
+          );
+          return map == null
+              ? null
+              : ConfigurableOperation.fromWire(
+                  map,
+                ).fold<ConfigurableOperation?>((decoded) => decoded, (error) {
+                  violations.addAll(
+                    ZorphyPatchWire.prefix(error.violations, '$prefix/checker'),
+                  );
+                  return null;
+                });
+        })();
         return checkerDecoded == null
             ? null
             : PatchValue<ConfigurableOperation>.set(checkerDecoded);
@@ -1378,12 +1408,25 @@ final class ShippingMethodPatch implements ZorphyPatch<ShippingMethod> {
               rawValue,
               '$prefix/translations',
               violations,
-              (element, elementPath, violations) =>
-                  ZorphyPatchWire.as<ShippingMethodTranslation>(
-                    element,
-                    elementPath,
-                    violations,
-                  ),
+              (element, elementPath, violations) => (() {
+                final map = ZorphyPatchWire.asObject(
+                  element,
+                  elementPath,
+                  violations,
+                );
+                return map == null
+                    ? null
+                    : ShippingMethodTranslation.fromWire(
+                        map,
+                      ).fold<ShippingMethodTranslation?>((decoded) => decoded, (
+                        error,
+                      ) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+              })(),
             );
         return translationsDecoded == null
             ? null

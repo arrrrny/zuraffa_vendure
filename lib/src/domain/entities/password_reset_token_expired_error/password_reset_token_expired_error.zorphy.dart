@@ -3,7 +3,8 @@ part of 'password_reset_token_expired_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class PasswordResetTokenExpiredError implements ZorphyValueBase {
+final class PasswordResetTokenExpiredError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const PasswordResetTokenExpiredError.fromTrusted({
     required this.errorCode,
     required this.message,

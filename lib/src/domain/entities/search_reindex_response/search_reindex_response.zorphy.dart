@@ -3,7 +3,8 @@ part of 'search_reindex_response.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class SearchReindexResponse implements ZorphyValueBase {
+final class SearchReindexResponse
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const SearchReindexResponse.fromTrusted({required this.success});
 
   final bool success;

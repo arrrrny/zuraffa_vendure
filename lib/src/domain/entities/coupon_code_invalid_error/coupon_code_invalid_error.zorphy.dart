@@ -3,7 +3,8 @@ part of 'coupon_code_invalid_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class CouponCodeInvalidError implements ZorphyValueBase {
+final class CouponCodeInvalidError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const CouponCodeInvalidError.fromTrusted({
     required this.couponCode,
     required this.errorCode,

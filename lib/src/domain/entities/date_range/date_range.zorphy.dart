@@ -3,7 +3,7 @@ part of 'date_range.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class DateRange implements ZorphyValueBase {
+final class DateRange implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const DateRange.fromTrusted({required this.end, required this.start});
 
   final DateTime end;

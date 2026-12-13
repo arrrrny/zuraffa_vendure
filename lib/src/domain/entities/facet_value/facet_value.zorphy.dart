@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class FacetValue implements ZorphyEntityBase<String> {
+final class FacetValue
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   FacetValue.fromTrusted({
     required this.code,
     required this.createdAt,
@@ -890,11 +891,11 @@ final class FacetValuePatch implements ZorphyPatch<FacetValue> {
     if (this.name.isSet) wire['name'] = this.name.valueOrNull;
     if (this.translations.isSet)
       wire['translations'] = this.translations.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.updatedAt.isSet)
       wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
-    if (this.facet.isSet) wire['facet'] = this.facet.valueOrNull;
+    if (this.facet.isSet) wire['facet'] = this.facet.valueOrNull?.toWire();
     return wire;
   }
 
@@ -1106,12 +1107,25 @@ final class FacetValuePatch implements ZorphyPatch<FacetValue> {
               rawValue,
               '$prefix/translations',
               violations,
-              (element, elementPath, violations) =>
-                  ZorphyPatchWire.as<FacetValueTranslation>(
-                    element,
-                    elementPath,
-                    violations,
-                  ),
+              (element, elementPath, violations) => (() {
+                final map = ZorphyPatchWire.asObject(
+                  element,
+                  elementPath,
+                  violations,
+                );
+                return map == null
+                    ? null
+                    : FacetValueTranslation.fromWire(
+                        map,
+                      ).fold<FacetValueTranslation?>((decoded) => decoded, (
+                        error,
+                      ) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+              })(),
             );
         return translationsDecoded == null
             ? null
@@ -1145,11 +1159,21 @@ final class FacetValuePatch implements ZorphyPatch<FacetValue> {
       );
       facetValue = (() {
         if (rawValue == null) return PatchValue<Facet?>.set(null);
-        final facetDecoded = ZorphyPatchWire.as<Facet>(
-          rawValue,
-          '$prefix/facet',
-          violations,
-        );
+        final facetDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/facet',
+            violations,
+          );
+          return map == null
+              ? null
+              : Facet.fromWire(map).fold<Facet?>((decoded) => decoded, (error) {
+                  violations.addAll(
+                    ZorphyPatchWire.prefix(error.violations, '$prefix/facet'),
+                  );
+                  return null;
+                });
+        })();
         return facetDecoded == null
             ? null
             : PatchValue<Facet?>.set(facetDecoded);

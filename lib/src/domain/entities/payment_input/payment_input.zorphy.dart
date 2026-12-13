@@ -3,11 +3,12 @@ part of 'payment_input.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class PaymentInput implements ZorphyValueBase {
+final class PaymentInput
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   PaymentInput.fromTrusted({
     required Map<String, dynamic> metadata,
     required this.method,
-  }) : metadata = Map<String, dynamic>.of(metadata);
+  }) : metadata = Map<String, dynamic>.unmodifiable(metadata);
 
   final Map<String, dynamic> metadata;
 

@@ -3,7 +3,8 @@ part of 'region_translation.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class RegionTranslation implements ZorphyEntityBase<String> {
+final class RegionTranslation
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   const RegionTranslation.fromTrusted({
     required this.createdAt,
     required this.id,

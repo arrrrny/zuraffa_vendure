@@ -3,7 +3,8 @@ part of 'role.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class Role implements ZorphyEntityBase<String> {
+final class Role
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   Role.fromTrusted({
     required List<Channel> channels,
     required this.code,
@@ -624,7 +625,7 @@ final class RolePatch implements ZorphyPatch<Role> {
     final wire = <String, Object?>{};
     if (this.channels.isSet)
       wire['channels'] = this.channels.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.code.isSet) wire['code'] = this.code.valueOrNull;
     if (this.createdAt.isSet)
@@ -702,8 +703,22 @@ final class RolePatch implements ZorphyPatch<Role> {
           rawValue,
           '$prefix/channels',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<Channel>(element, elementPath, violations),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : Channel.fromWire(map)
+                      .fold<Channel?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+          })(),
         );
         return channelsDecoded == null
             ? null
@@ -852,7 +867,7 @@ class RoleMockData {
       createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
       description: 'description-${seed}',
       id: 'id-${seed}',
-      permissions: [],
+      permissions: [Permission.values[seed % Permission.values.length]],
       updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
     );
   }
@@ -878,7 +893,9 @@ class RoleMockData {
     );
     patch = patch.withDescription('description-${0}');
     patch = patch.withId('id-${0}');
-    patch = patch.withPermissions([]);
+    patch = patch.withPermissions([
+      Permission.values[0 % Permission.values.length],
+    ]);
     patch = patch.withUpdatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
     );

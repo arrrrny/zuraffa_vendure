@@ -3,7 +3,8 @@ part of 'payment_declined_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class PaymentDeclinedError implements ZorphyValueBase {
+final class PaymentDeclinedError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const PaymentDeclinedError.fromTrusted({
     required this.errorCode,
     required this.message,

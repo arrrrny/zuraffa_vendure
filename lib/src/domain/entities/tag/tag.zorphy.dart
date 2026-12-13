@@ -3,7 +3,8 @@ part of 'tag.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class Tag implements ZorphyEntityBase<String> {
+final class Tag
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   const Tag.fromTrusted({
     required this.createdAt,
     required this.id,

@@ -3,15 +3,16 @@ part of 'search_response.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class SearchResponse implements ZorphyValueBase {
+final class SearchResponse
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   SearchResponse.fromTrusted({
     required List<CollectionResult> collections,
     required List<FacetValueResult> facetValues,
     required List<SearchResult> items,
     required this.totalItems,
-  }) : collections = List<CollectionResult>.of(collections),
-       facetValues = List<FacetValueResult>.of(facetValues),
-       items = List<SearchResult>.of(items);
+  }) : collections = List<CollectionResult>.unmodifiable(collections),
+       facetValues = List<FacetValueResult>.unmodifiable(facetValues),
+       items = List<SearchResult>.unmodifiable(items);
 
   final List<CollectionResult> collections;
 

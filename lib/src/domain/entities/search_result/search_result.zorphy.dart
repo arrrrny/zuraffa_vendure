@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class SearchResult implements ZorphyValueBase {
+final class SearchResult
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   SearchResult.fromTrusted({
     required List<String> collectionIds,
     required this.currencyCode,
@@ -31,9 +32,9 @@ final class SearchResult implements ZorphyValueBase {
     required this.score,
     required this.sku,
     required this.slug,
-  }) : collectionIds = List<String>.of(collectionIds),
-       facetIds = List<String>.of(facetIds),
-       facetValueIds = List<String>.of(facetValueIds);
+  }) : collectionIds = List<String>.unmodifiable(collectionIds),
+       facetIds = List<String>.unmodifiable(facetIds),
+       facetValueIds = List<String>.unmodifiable(facetValueIds);
 
   final List<String> collectionIds;
 

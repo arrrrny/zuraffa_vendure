@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class ProductOption implements ZorphyEntityBase<String> {
+final class ProductOption
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   ProductOption.fromTrusted({
     required this.code,
     required this.createdAt,
@@ -809,7 +810,7 @@ final class ProductOptionPatch implements ZorphyPatch<ProductOption> {
     if (this.name.isSet) wire['name'] = this.name.valueOrNull;
     if (this.translations.isSet)
       wire['translations'] = this.translations.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.updatedAt.isSet)
       wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
@@ -1020,12 +1021,25 @@ final class ProductOptionPatch implements ZorphyPatch<ProductOption> {
               rawValue,
               '$prefix/translations',
               violations,
-              (element, elementPath, violations) =>
-                  ZorphyPatchWire.as<ProductOptionTranslation>(
-                    element,
-                    elementPath,
-                    violations,
-                  ),
+              (element, elementPath, violations) => (() {
+                final map = ZorphyPatchWire.asObject(
+                  element,
+                  elementPath,
+                  violations,
+                );
+                return map == null
+                    ? null
+                    : ProductOptionTranslation.fromWire(
+                        map,
+                      ).fold<ProductOptionTranslation?>((decoded) => decoded, (
+                        error,
+                      ) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+              })(),
             );
         return translationsDecoded == null
             ? null

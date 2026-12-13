@@ -3,9 +3,9 @@ part of 'asset_list.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class AssetList implements ZorphyValueBase {
+final class AssetList implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   AssetList.fromTrusted({required List<Asset> items, required this.totalItems})
-    : items = List<Asset>.of(items);
+    : items = List<Asset>.unmodifiable(items);
 
   final List<Asset> items;
 

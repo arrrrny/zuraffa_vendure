@@ -3,7 +3,8 @@ part of 'shipping_method_translation.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class ShippingMethodTranslation implements ZorphyEntityBase<String> {
+final class ShippingMethodTranslation
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   const ShippingMethodTranslation.fromTrusted({
     required this.createdAt,
     required this.description,

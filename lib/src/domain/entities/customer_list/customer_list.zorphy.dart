@@ -3,11 +3,12 @@ part of 'customer_list.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class CustomerList implements ZorphyValueBase {
+final class CustomerList
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   CustomerList.fromTrusted({
     required List<Customer> items,
     required this.totalItems,
-  }) : items = List<Customer>.of(items);
+  }) : items = List<Customer>.unmodifiable(items);
 
   final List<Customer> items;
 

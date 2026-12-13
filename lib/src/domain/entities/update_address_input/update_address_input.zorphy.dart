@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class UpdateAddressInput implements ZorphyEntityBase<String> {
+final class UpdateAddressInput
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   UpdateAddressInput.fromTrusted({
     this.city,
     this.company,

@@ -3,7 +3,7 @@ part of 'success.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class Success implements ZorphyValueBase {
+final class Success implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const Success.fromTrusted({required this.success});
 
   final bool success;

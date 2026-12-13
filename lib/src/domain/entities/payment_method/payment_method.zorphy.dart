@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class PaymentMethod implements ZorphyEntityBase<String> {
+final class PaymentMethod
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   PaymentMethod.fromTrusted({
     this.checker,
     required this.code,
@@ -983,7 +984,8 @@ final class PaymentMethodPatch implements ZorphyPatch<PaymentMethod> {
   @override
   Map<String, Object?> toWire() {
     final wire = <String, Object?>{};
-    if (this.checker.isSet) wire['checker'] = this.checker.valueOrNull;
+    if (this.checker.isSet)
+      wire['checker'] = this.checker.valueOrNull?.toWire();
     if (this.code.isSet) wire['code'] = this.code.valueOrNull;
     if (this.createdAt.isSet)
       wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
@@ -994,12 +996,13 @@ final class PaymentMethodPatch implements ZorphyPatch<PaymentMethod> {
     if (this.description.isSet)
       wire['description'] = this.description.valueOrNull;
     if (this.enabled.isSet) wire['enabled'] = this.enabled.valueOrNull;
-    if (this.handler.isSet) wire['handler'] = this.handler.valueOrNull;
+    if (this.handler.isSet)
+      wire['handler'] = this.handler.valueOrNull?.toWire();
     if (this.id.isSet) wire['id'] = this.id.valueOrNull;
     if (this.name.isSet) wire['name'] = this.name.valueOrNull;
     if (this.translations.isSet)
       wire['translations'] = this.translations.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.updatedAt.isSet)
       wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
@@ -1083,11 +1086,23 @@ final class PaymentMethodPatch implements ZorphyPatch<PaymentMethod> {
       checkerValue = (() {
         if (rawValue == null)
           return PatchValue<ConfigurableOperation?>.set(null);
-        final checkerDecoded = ZorphyPatchWire.as<ConfigurableOperation>(
-          rawValue,
-          '$prefix/checker',
-          violations,
-        );
+        final checkerDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/checker',
+            violations,
+          );
+          return map == null
+              ? null
+              : ConfigurableOperation.fromWire(
+                  map,
+                ).fold<ConfigurableOperation?>((decoded) => decoded, (error) {
+                  violations.addAll(
+                    ZorphyPatchWire.prefix(error.violations, '$prefix/checker'),
+                  );
+                  return null;
+                });
+        })();
         return checkerDecoded == null
             ? null
             : PatchValue<ConfigurableOperation?>.set(checkerDecoded);
@@ -1200,11 +1215,23 @@ final class PaymentMethodPatch implements ZorphyPatch<PaymentMethod> {
         violations,
       );
       handlerValue = (() {
-        final handlerDecoded = ZorphyPatchWire.as<ConfigurableOperation>(
-          rawValue,
-          '$prefix/handler',
-          violations,
-        );
+        final handlerDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/handler',
+            violations,
+          );
+          return map == null
+              ? null
+              : ConfigurableOperation.fromWire(
+                  map,
+                ).fold<ConfigurableOperation?>((decoded) => decoded, (error) {
+                  violations.addAll(
+                    ZorphyPatchWire.prefix(error.violations, '$prefix/handler'),
+                  );
+                  return null;
+                });
+        })();
         return handlerDecoded == null
             ? null
             : PatchValue<ConfigurableOperation>.set(handlerDecoded);
@@ -1255,12 +1282,25 @@ final class PaymentMethodPatch implements ZorphyPatch<PaymentMethod> {
               rawValue,
               '$prefix/translations',
               violations,
-              (element, elementPath, violations) =>
-                  ZorphyPatchWire.as<PaymentMethodTranslation>(
-                    element,
-                    elementPath,
-                    violations,
-                  ),
+              (element, elementPath, violations) => (() {
+                final map = ZorphyPatchWire.asObject(
+                  element,
+                  elementPath,
+                  violations,
+                );
+                return map == null
+                    ? null
+                    : PaymentMethodTranslation.fromWire(
+                        map,
+                      ).fold<PaymentMethodTranslation?>((decoded) => decoded, (
+                        error,
+                      ) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+              })(),
             );
         return translationsDecoded == null
             ? null

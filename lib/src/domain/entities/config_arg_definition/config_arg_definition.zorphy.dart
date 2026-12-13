@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class ConfigArgDefinition implements ZorphyValueBase {
+final class ConfigArgDefinition
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   ConfigArgDefinition.fromTrusted({
     Map<String, dynamic>? defaultValue,
     this.description,
@@ -24,8 +25,8 @@ final class ConfigArgDefinition implements ZorphyValueBase {
     Map<String, dynamic>? ui,
   }) : defaultValue = defaultValue == null
            ? null
-           : Map<String, dynamic>.of(defaultValue),
-       ui = ui == null ? null : Map<String, dynamic>.of(ui);
+           : Map<String, dynamic>.unmodifiable(defaultValue),
+       ui = ui == null ? null : Map<String, dynamic>.unmodifiable(ui);
 
   final Map<String, dynamic>? defaultValue;
 

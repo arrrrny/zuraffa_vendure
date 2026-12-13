@@ -12,7 +12,7 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class SearchInput implements ZorphyValueBase {
+final class SearchInput implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   SearchInput.fromTrusted({
     this.collectionId,
     this.collectionSlug,
@@ -25,7 +25,7 @@ final class SearchInput implements ZorphyValueBase {
     this.term,
   }) : facetValueFilters = facetValueFilters == null
            ? null
-           : List<FacetValueFilterInput>.of(facetValueFilters);
+           : List<FacetValueFilterInput>.unmodifiable(facetValueFilters);
 
   final String? collectionId;
 

@@ -3,7 +3,8 @@ part of 'fulfillment_line.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class FulfillmentLine implements ZorphyValueBase {
+final class FulfillmentLine
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const FulfillmentLine.fromTrusted({
     required this.fulfillment,
     required this.fulfillmentId,

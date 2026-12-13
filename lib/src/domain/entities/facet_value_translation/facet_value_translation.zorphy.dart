@@ -3,7 +3,8 @@ part of 'facet_value_translation.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class FacetValueTranslation implements ZorphyEntityBase<String> {
+final class FacetValueTranslation
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   const FacetValueTranslation.fromTrusted({
     required this.createdAt,
     required this.id,

@@ -3,11 +3,12 @@ part of 'province_list.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class ProvinceList implements ZorphyValueBase {
+final class ProvinceList
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   ProvinceList.fromTrusted({
     required List<Province> items,
     required this.totalItems,
-  }) : items = List<Province>.of(items);
+  }) : items = List<Province>.unmodifiable(items);
 
   final List<Province> items;
 

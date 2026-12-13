@@ -3,7 +3,7 @@ part of 'price_range.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class PriceRange implements ZorphyValueBase {
+final class PriceRange implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const PriceRange.fromTrusted({required this.max, required this.min});
 
   final double max;

@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class Asset implements ZorphyEntityBase<String> {
+final class Asset
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   Asset.fromTrusted({
     required this.createdAt,
     Map<String, dynamic>? customFields,
@@ -1138,7 +1139,8 @@ final class AssetPatch implements ZorphyPatch<Asset> {
         (key, value) => MapEntry(key, value),
       );
     if (this.fileSize.isSet) wire['fileSize'] = this.fileSize.valueOrNull;
-    if (this.focalPoint.isSet) wire['focalPoint'] = this.focalPoint.valueOrNull;
+    if (this.focalPoint.isSet)
+      wire['focalPoint'] = this.focalPoint.valueOrNull?.toWire();
     if (this.height.isSet) wire['height'] = this.height.valueOrNull;
     if (this.id.isSet) wire['id'] = this.id.valueOrNull;
     if (this.mimeType.isSet) wire['mimeType'] = this.mimeType.valueOrNull;
@@ -1146,7 +1148,9 @@ final class AssetPatch implements ZorphyPatch<Asset> {
     if (this.preview.isSet) wire['preview'] = this.preview.valueOrNull;
     if (this.source.isSet) wire['source'] = this.source.valueOrNull;
     if (this.tags.isSet)
-      wire['tags'] = this.tags.valueOrNull?.map((element) => element).toList();
+      wire['tags'] = this.tags.valueOrNull
+          ?.map((element) => element.toWire())
+          .toList();
     if (this.type.isSet)
       wire['type'] = this.type.valueOrNull == null
           ? null
@@ -1307,11 +1311,25 @@ final class AssetPatch implements ZorphyPatch<Asset> {
       );
       focalPointValue = (() {
         if (rawValue == null) return PatchValue<Coordinate?>.set(null);
-        final focalPointDecoded = ZorphyPatchWire.as<Coordinate>(
-          rawValue,
-          '$prefix/focalPoint',
-          violations,
-        );
+        final focalPointDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/focalPoint',
+            violations,
+          );
+          return map == null
+              ? null
+              : Coordinate.fromWire(map)
+                    .fold<Coordinate?>((decoded) => decoded, (error) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(
+                          error.violations,
+                          '$prefix/focalPoint',
+                        ),
+                      );
+                      return null;
+                    });
+        })();
         return focalPointDecoded == null
             ? null
             : PatchValue<Coordinate?>.set(focalPointDecoded);
@@ -1433,8 +1451,21 @@ final class AssetPatch implements ZorphyPatch<Asset> {
           rawValue,
           '$prefix/tags',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<Tag>(element, elementPath, violations),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : Tag.fromWire(map).fold<Tag?>((decoded) => decoded, (error) {
+                    violations.addAll(
+                      ZorphyPatchWire.prefix(error.violations, elementPath),
+                    );
+                    return null;
+                  });
+          })(),
         );
         return tagsDecoded == null
             ? null

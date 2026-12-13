@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class Fulfillment implements ZorphyEntityBase<String> {
+final class Fulfillment
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   Fulfillment.fromTrusted({
     required this.createdAt,
     Map<String, dynamic>? customFields,
@@ -819,13 +820,13 @@ final class FulfillmentPatch implements ZorphyPatch<Fulfillment> {
     if (this.id.isSet) wire['id'] = this.id.valueOrNull;
     if (this.lines.isSet)
       wire['lines'] = this.lines.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.method.isSet) wire['method'] = this.method.valueOrNull;
     if (this.state.isSet) wire['state'] = this.state.valueOrNull;
     if (this.summary.isSet)
       wire['summary'] = this.summary.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.trackingCode.isSet)
       wire['trackingCode'] = this.trackingCode.valueOrNull;
@@ -968,12 +969,22 @@ final class FulfillmentPatch implements ZorphyPatch<Fulfillment> {
           rawValue,
           '$prefix/lines',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<FulfillmentLine>(
-                element,
-                elementPath,
-                violations,
-              ),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : FulfillmentLine.fromWire(map)
+                      .fold<FulfillmentLine?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+          })(),
         );
         return linesDecoded == null
             ? null
@@ -1028,12 +1039,22 @@ final class FulfillmentPatch implements ZorphyPatch<Fulfillment> {
           rawValue,
           '$prefix/summary',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<FulfillmentLine>(
-                element,
-                elementPath,
-                violations,
-              ),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : FulfillmentLine.fromWire(map)
+                      .fold<FulfillmentLine?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+          })(),
         );
         return summaryDecoded == null
             ? null

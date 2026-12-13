@@ -3,7 +3,8 @@ part of 'order_limit_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class OrderLimitError implements ZorphyValueBase {
+final class OrderLimitError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const OrderLimitError.fromTrusted({
     required this.errorCode,
     required this.maxItems,

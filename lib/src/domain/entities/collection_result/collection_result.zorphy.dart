@@ -3,7 +3,8 @@ part of 'collection_result.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class CollectionResult implements ZorphyValueBase {
+final class CollectionResult
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const CollectionResult.fromTrusted({
     required this.collection,
     required this.count,

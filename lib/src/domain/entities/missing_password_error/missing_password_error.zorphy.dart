@@ -3,7 +3,8 @@ part of 'missing_password_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class MissingPasswordError implements ZorphyValueBase {
+final class MissingPasswordError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const MissingPasswordError.fromTrusted({
     required this.errorCode,
     required this.message,

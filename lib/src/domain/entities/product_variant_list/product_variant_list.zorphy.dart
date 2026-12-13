@@ -3,11 +3,12 @@ part of 'product_variant_list.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class ProductVariantList implements ZorphyValueBase {
+final class ProductVariantList
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   ProductVariantList.fromTrusted({
     required List<ProductVariant> items,
     required this.totalItems,
-  }) : items = List<ProductVariant>.of(items);
+  }) : items = List<ProductVariant>.unmodifiable(items);
 
   final List<ProductVariant> items;
 

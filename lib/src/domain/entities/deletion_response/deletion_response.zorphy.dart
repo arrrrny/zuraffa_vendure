@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class DeletionResponse implements ZorphyValueBase {
+final class DeletionResponse
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const DeletionResponse.fromTrusted({this.message, required this.result});
 
   final String? message;

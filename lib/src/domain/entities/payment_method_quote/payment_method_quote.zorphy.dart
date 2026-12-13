@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class PaymentMethodQuote implements ZorphyEntityBase<String> {
+final class PaymentMethodQuote
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   PaymentMethodQuote.fromTrusted({
     required this.code,
     Map<String, dynamic>? customFields,

@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class ProductOptionGroup implements ZorphyEntityBase<String> {
+final class ProductOptionGroup
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   ProductOptionGroup.fromTrusted({
     required this.code,
     required this.createdAt,
@@ -838,11 +839,11 @@ final class ProductOptionGroupPatch implements ZorphyPatch<ProductOptionGroup> {
     if (this.name.isSet) wire['name'] = this.name.valueOrNull;
     if (this.options.isSet)
       wire['options'] = this.options.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.translations.isSet)
       wire['translations'] = this.translations.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.updatedAt.isSet)
       wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
@@ -1038,12 +1039,22 @@ final class ProductOptionGroupPatch implements ZorphyPatch<ProductOptionGroup> {
           rawValue,
           '$prefix/options',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<ProductOption>(
-                element,
-                elementPath,
-                violations,
-              ),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : ProductOption.fromWire(map)
+                      .fold<ProductOption?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+          })(),
         );
         return optionsDecoded == null
             ? null
@@ -1063,12 +1074,28 @@ final class ProductOptionGroupPatch implements ZorphyPatch<ProductOptionGroup> {
               rawValue,
               '$prefix/translations',
               violations,
-              (element, elementPath, violations) =>
-                  ZorphyPatchWire.as<ProductOptionGroupTranslation>(
-                    element,
-                    elementPath,
-                    violations,
-                  ),
+              (element, elementPath, violations) => (() {
+                final map = ZorphyPatchWire.asObject(
+                  element,
+                  elementPath,
+                  violations,
+                );
+                return map == null
+                    ? null
+                    : ProductOptionGroupTranslation.fromWire(map)
+                          .fold<ProductOptionGroupTranslation?>(
+                            (decoded) => decoded,
+                            (error) {
+                              violations.addAll(
+                                ZorphyPatchWire.prefix(
+                                  error.violations,
+                                  elementPath,
+                                ),
+                              );
+                              return null;
+                            },
+                          );
+              })(),
             );
         return translationsDecoded == null
             ? null

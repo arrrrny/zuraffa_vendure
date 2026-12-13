@@ -3,7 +3,8 @@ part of 'invalid_credentials_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class InvalidCredentialsError implements ZorphyValueBase {
+final class InvalidCredentialsError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const InvalidCredentialsError.fromTrusted({
     required this.authenticationError,
     required this.errorCode,

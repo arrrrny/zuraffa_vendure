@@ -3,9 +3,9 @@ part of 'tag_list.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class TagList implements ZorphyValueBase {
+final class TagList implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   TagList.fromTrusted({required List<Tag> items, required this.totalItems})
-    : items = List<Tag>.of(items);
+    : items = List<Tag>.unmodifiable(items);
 
   final List<Tag> items;
 

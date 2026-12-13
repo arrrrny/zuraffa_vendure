@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class ProductVariantSortParameter implements ZorphyValueBase {
+final class ProductVariantSortParameter
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const ProductVariantSortParameter.fromTrusted({
     this.createdAt,
     this.id,

@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class Order implements ZorphyEntityBase<String> {
+final class Order
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   Order.fromTrusted({
     required this.active,
     this.billingAddress,
@@ -2985,7 +2986,7 @@ final class OrderPatch implements ZorphyPatch<Order> {
     final wire = <String, Object?>{};
     if (this.active.isSet) wire['active'] = this.active.valueOrNull;
     if (this.billingAddress.isSet)
-      wire['billingAddress'] = this.billingAddress.valueOrNull;
+      wire['billingAddress'] = this.billingAddress.valueOrNull?.toWire();
     if (this.code.isSet) wire['code'] = this.code.valueOrNull;
     if (this.couponCodes.isSet)
       wire['couponCodes'] = this.couponCodes.valueOrNull
@@ -3001,37 +3002,39 @@ final class OrderPatch implements ZorphyPatch<Order> {
       wire['customFields'] = this.customFields.valueOrNull?.map(
         (key, value) => MapEntry(key, value),
       );
-    if (this.customer.isSet) wire['customer'] = this.customer.valueOrNull;
+    if (this.customer.isSet)
+      wire['customer'] = this.customer.valueOrNull?.toWire();
     if (this.discounts.isSet)
       wire['discounts'] = this.discounts.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.fulfillments.isSet)
       wire['fulfillments'] = this.fulfillments.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
-    if (this.history.isSet) wire['history'] = this.history.valueOrNull;
+    if (this.history.isSet)
+      wire['history'] = this.history.valueOrNull?.toWire();
     if (this.id.isSet) wire['id'] = this.id.valueOrNull;
     if (this.lines.isSet)
       wire['lines'] = this.lines.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.orderPlacedAt.isSet)
       wire['orderPlacedAt'] = this.orderPlacedAt.valueOrNull?.toIso8601String();
     if (this.payments.isSet)
       wire['payments'] = this.payments.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.promotions.isSet)
       wire['promotions'] = this.promotions.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.shipping.isSet) wire['shipping'] = this.shipping.valueOrNull;
     if (this.shippingAddress.isSet)
-      wire['shippingAddress'] = this.shippingAddress.valueOrNull;
+      wire['shippingAddress'] = this.shippingAddress.valueOrNull?.toWire();
     if (this.shippingLines.isSet)
       wire['shippingLines'] = this.shippingLines.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.shippingWithTax.isSet)
       wire['shippingWithTax'] = this.shippingWithTax.valueOrNull;
@@ -3041,11 +3044,11 @@ final class OrderPatch implements ZorphyPatch<Order> {
       wire['subTotalWithTax'] = this.subTotalWithTax.valueOrNull;
     if (this.surcharges.isSet)
       wire['surcharges'] = this.surcharges.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.taxSummary.isSet)
       wire['taxSummary'] = this.taxSummary.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.total.isSet) wire['total'] = this.total.valueOrNull;
     if (this.totalQuantity.isSet)
@@ -3239,11 +3242,25 @@ final class OrderPatch implements ZorphyPatch<Order> {
       );
       billingAddressValue = (() {
         if (rawValue == null) return PatchValue<OrderAddress?>.set(null);
-        final billingAddressDecoded = ZorphyPatchWire.as<OrderAddress>(
-          rawValue,
-          '$prefix/billingAddress',
-          violations,
-        );
+        final billingAddressDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/billingAddress',
+            violations,
+          );
+          return map == null
+              ? null
+              : OrderAddress.fromWire(map)
+                    .fold<OrderAddress?>((decoded) => decoded, (error) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(
+                          error.violations,
+                          '$prefix/billingAddress',
+                        ),
+                      );
+                      return null;
+                    });
+        })();
         return billingAddressDecoded == null
             ? null
             : PatchValue<OrderAddress?>.set(billingAddressDecoded);
@@ -3360,11 +3377,25 @@ final class OrderPatch implements ZorphyPatch<Order> {
       );
       customerValue = (() {
         if (rawValue == null) return PatchValue<Customer?>.set(null);
-        final customerDecoded = ZorphyPatchWire.as<Customer>(
-          rawValue,
-          '$prefix/customer',
-          violations,
-        );
+        final customerDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/customer',
+            violations,
+          );
+          return map == null
+              ? null
+              : Customer.fromWire(map)
+                    .fold<Customer?>((decoded) => decoded, (error) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(
+                          error.violations,
+                          '$prefix/customer',
+                        ),
+                      );
+                      return null;
+                    });
+        })();
         return customerDecoded == null
             ? null
             : PatchValue<Customer?>.set(customerDecoded);
@@ -3382,8 +3413,22 @@ final class OrderPatch implements ZorphyPatch<Order> {
           rawValue,
           '$prefix/discounts',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<Discount>(element, elementPath, violations),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : Discount.fromWire(map)
+                      .fold<Discount?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+          })(),
         );
         return discountsDecoded == null
             ? null
@@ -3403,8 +3448,22 @@ final class OrderPatch implements ZorphyPatch<Order> {
           rawValue,
           '$prefix/fulfillments',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<Fulfillment>(element, elementPath, violations),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : Fulfillment.fromWire(map)
+                      .fold<Fulfillment?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+          })(),
         );
         return fulfillmentsDecoded == null
             ? null
@@ -3419,11 +3478,23 @@ final class OrderPatch implements ZorphyPatch<Order> {
         violations,
       );
       historyValue = (() {
-        final historyDecoded = ZorphyPatchWire.as<HistoryEntryList>(
-          rawValue,
-          '$prefix/history',
-          violations,
-        );
+        final historyDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/history',
+            violations,
+          );
+          return map == null
+              ? null
+              : HistoryEntryList.fromWire(
+                  map,
+                ).fold<HistoryEntryList?>((decoded) => decoded, (error) {
+                  violations.addAll(
+                    ZorphyPatchWire.prefix(error.violations, '$prefix/history'),
+                  );
+                  return null;
+                });
+        })();
         return historyDecoded == null
             ? null
             : PatchValue<HistoryEntryList>.set(historyDecoded);
@@ -3457,8 +3528,22 @@ final class OrderPatch implements ZorphyPatch<Order> {
           rawValue,
           '$prefix/lines',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<OrderLine>(element, elementPath, violations),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : OrderLine.fromWire(map)
+                      .fold<OrderLine?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+          })(),
         );
         return linesDecoded == null
             ? null
@@ -3497,8 +3582,22 @@ final class OrderPatch implements ZorphyPatch<Order> {
           rawValue,
           '$prefix/payments',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<Payment>(element, elementPath, violations),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : Payment.fromWire(map)
+                      .fold<Payment?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+          })(),
         );
         return paymentsDecoded == null
             ? null
@@ -3517,8 +3616,22 @@ final class OrderPatch implements ZorphyPatch<Order> {
           rawValue,
           '$prefix/promotions',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<Promotion>(element, elementPath, violations),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : Promotion.fromWire(map)
+                      .fold<Promotion?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+          })(),
         );
         return promotionsDecoded == null
             ? null
@@ -3552,11 +3665,25 @@ final class OrderPatch implements ZorphyPatch<Order> {
       );
       shippingAddressValue = (() {
         if (rawValue == null) return PatchValue<OrderAddress?>.set(null);
-        final shippingAddressDecoded = ZorphyPatchWire.as<OrderAddress>(
-          rawValue,
-          '$prefix/shippingAddress',
-          violations,
-        );
+        final shippingAddressDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/shippingAddress',
+            violations,
+          );
+          return map == null
+              ? null
+              : OrderAddress.fromWire(map)
+                    .fold<OrderAddress?>((decoded) => decoded, (error) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(
+                          error.violations,
+                          '$prefix/shippingAddress',
+                        ),
+                      );
+                      return null;
+                    });
+        })();
         return shippingAddressDecoded == null
             ? null
             : PatchValue<OrderAddress?>.set(shippingAddressDecoded);
@@ -3574,12 +3701,22 @@ final class OrderPatch implements ZorphyPatch<Order> {
           rawValue,
           '$prefix/shippingLines',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<ShippingLine>(
-                element,
-                elementPath,
-                violations,
-              ),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : ShippingLine.fromWire(map)
+                      .fold<ShippingLine?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+          })(),
         );
         return shippingLinesDecoded == null
             ? null
@@ -3670,8 +3807,22 @@ final class OrderPatch implements ZorphyPatch<Order> {
           rawValue,
           '$prefix/surcharges',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<Surcharge>(element, elementPath, violations),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : Surcharge.fromWire(map)
+                      .fold<Surcharge?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+          })(),
         );
         return surchargesDecoded == null
             ? null
@@ -3690,12 +3841,22 @@ final class OrderPatch implements ZorphyPatch<Order> {
           rawValue,
           '$prefix/taxSummary',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<OrderTaxSummary>(
-                element,
-                elementPath,
-                violations,
-              ),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : OrderTaxSummary.fromWire(map)
+                      .fold<OrderTaxSummary?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+          })(),
         );
         return taxSummaryDecoded == null
             ? null

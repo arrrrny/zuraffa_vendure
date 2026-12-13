@@ -3,11 +3,12 @@ part of 'promotion_list.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class PromotionList implements ZorphyValueBase {
+final class PromotionList
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   PromotionList.fromTrusted({
     required List<Promotion> items,
     required this.totalItems,
-  }) : items = List<Promotion>.of(items);
+  }) : items = List<Promotion>.unmodifiable(items);
 
   final List<Promotion> items;
 

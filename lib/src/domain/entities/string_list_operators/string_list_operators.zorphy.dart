@@ -3,7 +3,8 @@ part of 'string_list_operators.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class StringListOperators implements ZorphyValueBase {
+final class StringListOperators
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const StringListOperators.fromTrusted({required this.inList});
 
   final String inList;

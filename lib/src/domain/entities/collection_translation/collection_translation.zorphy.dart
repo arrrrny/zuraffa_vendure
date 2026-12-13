@@ -3,7 +3,8 @@ part of 'collection_translation.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class CollectionTranslation implements ZorphyEntityBase<String> {
+final class CollectionTranslation
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   const CollectionTranslation.fromTrusted({
     required this.createdAt,
     required this.description,

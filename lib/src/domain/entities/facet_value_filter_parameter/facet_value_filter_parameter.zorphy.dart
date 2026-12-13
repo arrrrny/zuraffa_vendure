@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class FacetValueFilterParameter implements ZorphyValueBase {
+final class FacetValueFilterParameter
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   FacetValueFilterParameter.fromTrusted({
     List<FacetValueFilterParameter>? and,
     List<FacetValueFilterParameter>? or,
@@ -23,8 +24,12 @@ final class FacetValueFilterParameter implements ZorphyValueBase {
     this.languageCode,
     this.name,
     this.updatedAt,
-  }) : and = and == null ? null : List<FacetValueFilterParameter>.of(and),
-       or = or == null ? null : List<FacetValueFilterParameter>.of(or);
+  }) : and = and == null
+           ? null
+           : List<FacetValueFilterParameter>.unmodifiable(and),
+       or = or == null
+           ? null
+           : List<FacetValueFilterParameter>.unmodifiable(or);
 
   final List<FacetValueFilterParameter>? and;
 

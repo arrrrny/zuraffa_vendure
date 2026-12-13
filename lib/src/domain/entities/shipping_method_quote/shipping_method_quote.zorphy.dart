@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class ShippingMethodQuote implements ZorphyEntityBase<String> {
+final class ShippingMethodQuote
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   ShippingMethodQuote.fromTrusted({
     required this.code,
     Map<String, dynamic>? customFields,

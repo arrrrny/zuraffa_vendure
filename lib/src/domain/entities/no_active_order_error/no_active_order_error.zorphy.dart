@@ -3,7 +3,8 @@ part of 'no_active_order_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class NoActiveOrderError implements ZorphyValueBase {
+final class NoActiveOrderError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const NoActiveOrderError.fromTrusted({
     required this.errorCode,
     required this.message,

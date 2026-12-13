@@ -3,7 +3,8 @@ part of 'order_modification_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class OrderModificationError implements ZorphyValueBase {
+final class OrderModificationError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const OrderModificationError.fromTrusted({
     required this.errorCode,
     required this.message,

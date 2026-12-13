@@ -3,11 +3,11 @@ part of 'country_list.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class CountryList implements ZorphyValueBase {
+final class CountryList implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   CountryList.fromTrusted({
     required List<Country> items,
     required this.totalItems,
-  }) : items = List<Country>.of(items);
+  }) : items = List<Country>.unmodifiable(items);
 
   final List<Country> items;
 

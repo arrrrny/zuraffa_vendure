@@ -3,11 +3,11 @@ part of 'tax_rate_list.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class TaxRateList implements ZorphyValueBase {
+final class TaxRateList implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   TaxRateList.fromTrusted({
     required List<TaxRate> items,
     required this.totalItems,
-  }) : items = List<TaxRate>.of(items);
+  }) : items = List<TaxRate>.unmodifiable(items);
 
   final List<TaxRate> items;
 

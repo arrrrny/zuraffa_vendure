@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class Surcharge implements ZorphyEntityBase<String> {
+final class Surcharge
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   Surcharge.fromTrusted({
     required this.createdAt,
     required this.description,
@@ -759,7 +760,7 @@ final class SurchargePatch implements ZorphyPatch<Surcharge> {
     if (this.sku.isSet) wire['sku'] = this.sku.valueOrNull;
     if (this.taxLines.isSet)
       wire['taxLines'] = this.taxLines.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.taxRate.isSet) wire['taxRate'] = this.taxRate.valueOrNull;
     if (this.updatedAt.isSet)
@@ -942,8 +943,22 @@ final class SurchargePatch implements ZorphyPatch<Surcharge> {
           rawValue,
           '$prefix/taxLines',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<TaxLine>(element, elementPath, violations),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : TaxLine.fromWire(map)
+                      .fold<TaxLine?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+          })(),
         );
         return taxLinesDecoded == null
             ? null

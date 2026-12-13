@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class User implements ZorphyEntityBase<String> {
+final class User
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   User.fromTrusted({
     required List<AuthenticationMethod> authenticationMethods,
     required this.createdAt,
@@ -818,19 +819,19 @@ final class UserPatch implements ZorphyPatch<User> {
     final wire = <String, Object?>{};
     if (this.authenticationMethods.isSet)
       wire['authenticationMethods'] = this.authenticationMethods.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.createdAt.isSet)
       wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
     if (this.customFields.isSet)
-      wire['customFields'] = this.customFields.valueOrNull;
+      wire['customFields'] = this.customFields.valueOrNull?.toWire();
     if (this.id.isSet) wire['id'] = this.id.valueOrNull;
     if (this.identifier.isSet) wire['identifier'] = this.identifier.valueOrNull;
     if (this.lastLogin.isSet)
       wire['lastLogin'] = this.lastLogin.valueOrNull?.toIso8601String();
     if (this.roles.isSet)
       wire['roles'] = this.roles.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.updatedAt.isSet)
       wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
@@ -910,12 +911,25 @@ final class UserPatch implements ZorphyPatch<User> {
               rawValue,
               '$prefix/authenticationMethods',
               violations,
-              (element, elementPath, violations) =>
-                  ZorphyPatchWire.as<AuthenticationMethod>(
-                    element,
-                    elementPath,
-                    violations,
-                  ),
+              (element, elementPath, violations) => (() {
+                final map = ZorphyPatchWire.asObject(
+                  element,
+                  elementPath,
+                  violations,
+                );
+                return map == null
+                    ? null
+                    : AuthenticationMethod.fromWire(
+                        map,
+                      ).fold<AuthenticationMethod?>((decoded) => decoded, (
+                        error,
+                      ) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+              })(),
             );
         return authenticationMethodsDecoded == null
             ? null
@@ -951,11 +965,25 @@ final class UserPatch implements ZorphyPatch<User> {
       );
       customFieldsValue = (() {
         if (rawValue == null) return PatchValue<UserCustomFields?>.set(null);
-        final customFieldsDecoded = ZorphyPatchWire.as<UserCustomFields>(
-          rawValue,
-          '$prefix/customFields',
-          violations,
-        );
+        final customFieldsDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/customFields',
+            violations,
+          );
+          return map == null
+              ? null
+              : UserCustomFields.fromWire(map)
+                    .fold<UserCustomFields?>((decoded) => decoded, (error) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(
+                          error.violations,
+                          '$prefix/customFields',
+                        ),
+                      );
+                      return null;
+                    });
+        })();
         return customFieldsDecoded == null
             ? null
             : PatchValue<UserCustomFields?>.set(customFieldsDecoded);
@@ -1027,8 +1055,21 @@ final class UserPatch implements ZorphyPatch<User> {
           rawValue,
           '$prefix/roles',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<Role>(element, elementPath, violations),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : Role.fromWire(map).fold<Role?>((decoded) => decoded, (error) {
+                    violations.addAll(
+                      ZorphyPatchWire.prefix(error.violations, elementPath),
+                    );
+                    return null;
+                  });
+          })(),
         );
         return rolesDecoded == null
             ? null

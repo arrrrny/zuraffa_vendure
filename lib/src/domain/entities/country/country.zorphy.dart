@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class Country implements ZorphyEntityBase<String> {
+final class Country
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   Country.fromTrusted({
     required this.code,
     required this.createdAt,
@@ -947,7 +948,7 @@ final class CountryPatch implements ZorphyPatch<Country> {
     if (this.parentId.isSet) wire['parentId'] = this.parentId.valueOrNull;
     if (this.translations.isSet)
       wire['translations'] = this.translations.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.type.isSet) wire['type'] = this.type.valueOrNull;
     if (this.updatedAt.isSet)
@@ -1184,12 +1185,23 @@ final class CountryPatch implements ZorphyPatch<Country> {
               rawValue,
               '$prefix/translations',
               violations,
-              (element, elementPath, violations) =>
-                  ZorphyPatchWire.as<RegionTranslation>(
-                    element,
-                    elementPath,
-                    violations,
-                  ),
+              (element, elementPath, violations) => (() {
+                final map = ZorphyPatchWire.asObject(
+                  element,
+                  elementPath,
+                  violations,
+                );
+                return map == null
+                    ? null
+                    : RegionTranslation.fromWire(
+                        map,
+                      ).fold<RegionTranslation?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+              })(),
             );
         return translationsDecoded == null
             ? null

@@ -3,9 +3,9 @@ part of 'role_list.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class RoleList implements ZorphyValueBase {
+final class RoleList implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   RoleList.fromTrusted({required List<Role> items, required this.totalItems})
-    : items = List<Role>.of(items);
+    : items = List<Role>.unmodifiable(items);
 
   final List<Role> items;
 

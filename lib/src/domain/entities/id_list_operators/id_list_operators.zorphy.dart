@@ -3,7 +3,8 @@ part of 'id_list_operators.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class IdListOperators implements ZorphyValueBase {
+final class IdListOperators
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const IdListOperators.fromTrusted({required this.inList});
 
   final String inList;

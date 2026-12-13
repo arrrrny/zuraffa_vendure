@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class DateOperators implements ZorphyValueBase {
+final class DateOperators
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const DateOperators.fromTrusted({
     this.after,
     this.before,

@@ -3,7 +3,8 @@ part of 'native_auth_input.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class NativeAuthInput implements ZorphyValueBase {
+final class NativeAuthInput
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const NativeAuthInput.fromTrusted({
     required this.password,
     required this.username,

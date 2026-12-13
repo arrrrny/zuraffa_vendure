@@ -3,7 +3,8 @@ part of 'shipping_line.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class ShippingLine implements ZorphyEntityBase<String> {
+final class ShippingLine
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   ShippingLine.fromTrusted({
     required this.discountedPrice,
     required this.discountedPriceWithTax,
@@ -662,14 +663,14 @@ final class ShippingLinePatch implements ZorphyPatch<ShippingLine> {
       wire['discountedPriceWithTax'] = this.discountedPriceWithTax.valueOrNull;
     if (this.discounts.isSet)
       wire['discounts'] = this.discounts.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.id.isSet) wire['id'] = this.id.valueOrNull;
     if (this.price.isSet) wire['price'] = this.price.valueOrNull;
     if (this.priceWithTax.isSet)
       wire['priceWithTax'] = this.priceWithTax.valueOrNull;
     if (this.shippingMethod.isSet)
-      wire['shippingMethod'] = this.shippingMethod.valueOrNull;
+      wire['shippingMethod'] = this.shippingMethod.valueOrNull?.toWire();
     return wire;
   }
 
@@ -773,8 +774,22 @@ final class ShippingLinePatch implements ZorphyPatch<ShippingLine> {
           rawValue,
           '$prefix/discounts',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<Discount>(element, elementPath, violations),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : Discount.fromWire(map)
+                      .fold<Discount?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+          })(),
         );
         return discountsDecoded == null
             ? null
@@ -841,11 +856,25 @@ final class ShippingLinePatch implements ZorphyPatch<ShippingLine> {
         violations,
       );
       shippingMethodValue = (() {
-        final shippingMethodDecoded = ZorphyPatchWire.as<ShippingMethod>(
-          rawValue,
-          '$prefix/shippingMethod',
-          violations,
-        );
+        final shippingMethodDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/shippingMethod',
+            violations,
+          );
+          return map == null
+              ? null
+              : ShippingMethod.fromWire(map)
+                    .fold<ShippingMethod?>((decoded) => decoded, (error) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(
+                          error.violations,
+                          '$prefix/shippingMethod',
+                        ),
+                      );
+                      return null;
+                    });
+        })();
         return shippingMethodDecoded == null
             ? null
             : PatchValue<ShippingMethod>.set(shippingMethodDecoded);

@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class StringOperators implements ZorphyValueBase {
+final class StringOperators
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   StringOperators.fromTrusted({
     this.contains,
     this.eq,
@@ -22,8 +23,8 @@ final class StringOperators implements ZorphyValueBase {
     this.notEq,
     List<String>? notIn,
     this.regex,
-  }) : in_ = in_ == null ? null : List<String>.of(in_),
-       notIn = notIn == null ? null : List<String>.of(notIn);
+  }) : in_ = in_ == null ? null : List<String>.unmodifiable(in_),
+       notIn = notIn == null ? null : List<String>.unmodifiable(notIn);
 
   final String? contains;
 

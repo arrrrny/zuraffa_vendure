@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class Address implements ZorphyEntityBase<String> {
+final class Address
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   Address.fromTrusted({
     this.city,
     this.company,
@@ -1293,7 +1294,8 @@ final class AddressPatch implements ZorphyPatch<Address> {
     final wire = <String, Object?>{};
     if (this.city.isSet) wire['city'] = this.city.valueOrNull;
     if (this.company.isSet) wire['company'] = this.company.valueOrNull;
-    if (this.country.isSet) wire['country'] = this.country.valueOrNull;
+    if (this.country.isSet)
+      wire['country'] = this.country.valueOrNull?.toWire();
     if (this.createdAt.isSet)
       wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
     if (this.customFields.isSet)
@@ -1447,11 +1449,23 @@ final class AddressPatch implements ZorphyPatch<Address> {
         violations,
       );
       countryValue = (() {
-        final countryDecoded = ZorphyPatchWire.as<Country>(
-          rawValue,
-          '$prefix/country',
-          violations,
-        );
+        final countryDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/country',
+            violations,
+          );
+          return map == null
+              ? null
+              : Country.fromWire(map).fold<Country?>((decoded) => decoded, (
+                  error,
+                ) {
+                  violations.addAll(
+                    ZorphyPatchWire.prefix(error.violations, '$prefix/country'),
+                  );
+                  return null;
+                });
+        })();
         return countryDecoded == null
             ? null
             : PatchValue<Country>.set(countryDecoded);

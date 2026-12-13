@@ -3,7 +3,8 @@ part of 'current_user.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class CurrentUser implements ZorphyEntityBase<String> {
+final class CurrentUser
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   CurrentUser.fromTrusted({
     required List<CurrentUserChannel> channels,
     required this.id,
@@ -370,7 +371,7 @@ final class CurrentUserPatch implements ZorphyPatch<CurrentUser> {
     final wire = <String, Object?>{};
     if (this.channels.isSet)
       wire['channels'] = this.channels.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.id.isSet) wire['id'] = this.id.valueOrNull;
     if (this.identifier.isSet) wire['identifier'] = this.identifier.valueOrNull;
@@ -423,12 +424,22 @@ final class CurrentUserPatch implements ZorphyPatch<CurrentUser> {
           rawValue,
           '$prefix/channels',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<CurrentUserChannel>(
-                element,
-                elementPath,
-                violations,
-              ),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : CurrentUserChannel.fromWire(map)
+                      .fold<CurrentUserChannel?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+          })(),
         );
         return channelsDecoded == null
             ? null

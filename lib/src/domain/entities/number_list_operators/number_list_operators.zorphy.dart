@@ -3,7 +3,8 @@ part of 'number_list_operators.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class NumberListOperators implements ZorphyValueBase {
+final class NumberListOperators
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const NumberListOperators.fromTrusted({required this.inList});
 
   final double inList;

@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class RelationCustomFieldConfig implements ZorphyValueBase {
+final class RelationCustomFieldConfig
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   RelationCustomFieldConfig.fromTrusted({
     List<LocalizedString>? description,
     required this.entity,
@@ -28,13 +29,13 @@ final class RelationCustomFieldConfig implements ZorphyValueBase {
     Map<String, dynamic>? ui,
   }) : description = description == null
            ? null
-           : List<LocalizedString>.of(description),
-       label = label == null ? null : List<LocalizedString>.of(label),
+           : List<LocalizedString>.unmodifiable(description),
+       label = label == null ? null : List<LocalizedString>.unmodifiable(label),
        requiresPermission = requiresPermission == null
            ? null
-           : List<Permission>.of(requiresPermission),
-       scalarFields = List<String>.of(scalarFields),
-       ui = ui == null ? null : Map<String, dynamic>.of(ui);
+           : List<Permission>.unmodifiable(requiresPermission),
+       scalarFields = List<String>.unmodifiable(scalarFields),
+       ui = ui == null ? null : Map<String, dynamic>.unmodifiable(ui);
 
   final List<LocalizedString>? description;
 
@@ -623,7 +624,7 @@ class RelationCustomFieldConfigMockData {
       name: 'name-${seed}',
       nullable: (seed + 817) % 2 == 0,
       readonly: seed.isEven,
-      requiresPermission: [],
+      requiresPermission: [Permission.values[seed % Permission.values.length]],
       scalarFields: ['scalarfields-${seed}'],
       type: 'type-${seed}',
       ui: {},

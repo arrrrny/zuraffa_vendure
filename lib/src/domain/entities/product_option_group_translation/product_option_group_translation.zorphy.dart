@@ -3,7 +3,8 @@ part of 'product_option_group_translation.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class ProductOptionGroupTranslation implements ZorphyEntityBase<String> {
+final class ProductOptionGroupTranslation
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   const ProductOptionGroupTranslation.fromTrusted({
     required this.createdAt,
     required this.id,

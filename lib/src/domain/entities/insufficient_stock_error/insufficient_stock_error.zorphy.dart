@@ -3,7 +3,8 @@ part of 'insufficient_stock_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class InsufficientStockError implements ZorphyValueBase {
+final class InsufficientStockError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const InsufficientStockError.fromTrusted({
     required this.errorCode,
     required this.message,
