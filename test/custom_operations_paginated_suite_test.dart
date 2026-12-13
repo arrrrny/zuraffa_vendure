@@ -69,68 +69,81 @@ const _dealListEnumEnvelope = {
 
 void main() {
   group('CustomOperations paginated envelope normalization (zuraffa_vendure#2)', () {
-    test('P1: queryListPaginated converts __typename before fromJson', () async {
-      final ops = CustomOperations(
-        InMemoryVendureDataSource(script: {'getDealList': _dealListEnvelope}),
-      );
+    test(
+      'P1: queryListPaginated converts __typename before fromJson',
+      () async {
+        final ops = CustomOperations(
+          InMemoryVendureDataSource(script: {'getDealList': _dealListEnvelope}),
+        );
 
-      final page = await ops.queryListPaginated<Map<String, dynamic>>(
-        _dealListQuery,
-        fromJson: _strictListingDecoder,
-        expectedDataType: 'getDealList',
-      );
+        final page = await ops.queryListPaginated<Map<String, dynamic>>(
+          _dealListQuery,
+          fromJson: _strictListingDecoder,
+          expectedDataType: 'getDealList',
+        );
 
-      expect(page.totalItems, 1);
-      final deal = page.items.single;
-      // The row's own __typename is normalized away into runtimeType —
-      // an unknown key json_serializable entities ignore.
-      expect(deal['__typename'], isNull);
-      expect(deal['runtimeType'], 'deal');
-      // The nested listing's __typename must be gone too: a polymorphic
-      // dispatcher then sees no __typename and decodes the base type,
-      // exactly the pre-7.x behavior.
-      final listing = deal['listing'] as Map<String, dynamic>;
-      expect(listing['__typename'], isNull);
-      expect(listing['runtimeType'], 'channelListing');
-      expect(listing['title'], 'Air Max 90');
-      expect(listing['price'], 12999);
-    });
+        expect(page.totalItems, 1);
+        final deal = page.items.single;
+        // The row's own __typename is normalized away into runtimeType —
+        // an unknown key json_serializable entities ignore.
+        expect(deal['__typename'], isNull);
+        expect(deal['runtimeType'], 'deal');
+        // The nested listing's __typename must be gone too: a polymorphic
+        // dispatcher then sees no __typename and decodes the base type,
+        // exactly the pre-7.x behavior.
+        final listing = deal['listing'] as Map<String, dynamic>;
+        expect(listing['__typename'], isNull);
+        expect(listing['runtimeType'], 'channelListing');
+        expect(listing['title'], 'Air Max 90');
+        expect(listing['price'], 12999);
+      },
+    );
 
-    test('P2: mutateListPaginated converts __typename before fromJson', () async {
-      final ops = CustomOperations(
-        InMemoryVendureDataSource(script: {'postDealList': _dealListEnvelope}),
-      );
+    test(
+      'P2: mutateListPaginated converts __typename before fromJson',
+      () async {
+        final ops = CustomOperations(
+          InMemoryVendureDataSource(
+            script: {'postDealList': _dealListEnvelope},
+          ),
+        );
 
-      final page = await ops.mutateListPaginated<Map<String, dynamic>>(
-        'mutation PostDealList { postDealList { items { id } totalItems } }',
-        const {},
-        fromJson: _strictListingDecoder,
-        expectedDataType: 'postDealList',
-      );
+        final page = await ops.mutateListPaginated<Map<String, dynamic>>(
+          'mutation PostDealList { postDealList { items { id } totalItems } }',
+          const {},
+          fromJson: _strictListingDecoder,
+          expectedDataType: 'postDealList',
+        );
 
-      expect(page.totalItems, 1);
-      final listing = page.items.single['listing'] as Map<String, dynamic>;
-      expect(listing['__typename'], isNull);
-      expect(listing['title'], 'Air Max 90');
-    });
+        expect(page.totalItems, 1);
+        final listing = page.items.single['listing'] as Map<String, dynamic>;
+        expect(listing['__typename'], isNull);
+        expect(listing['title'], 'Air Max 90');
+      },
+    );
 
-    test('P3: convertEnums converts known enum fields on the paginated path', () async {
-      final ops = CustomOperations(
-        InMemoryVendureDataSource(script: {'getDealList': _dealListEnumEnvelope}),
-      );
+    test(
+      'P3: convertEnums converts known enum fields on the paginated path',
+      () async {
+        final ops = CustomOperations(
+          InMemoryVendureDataSource(
+            script: {'getDealList': _dealListEnumEnvelope},
+          ),
+        );
 
-      final page = await ops.queryListPaginated<Map<String, dynamic>>(
-        _dealListQuery,
-        fromJson: _strictListingDecoder,
-        expectedDataType: 'getDealList',
-        convertEnums: true,
-      );
+        final page = await ops.queryListPaginated<Map<String, dynamic>>(
+          _dealListQuery,
+          fromJson: _strictListingDecoder,
+          expectedDataType: 'getDealList',
+          convertEnums: true,
+        );
 
-      final listing = page.items.single['listing'] as Map<String, dynamic>;
-      // currencyCode is a known enum field (VendureUtils._fieldToEnumType),
-      // so convertEnums: true converts it to its Dart enum format —
-      // pinning the passthrough this fix activated (was dead pre-7.3.6).
-      expect(listing['currencyCode'], 'usd');
-    });
+        final listing = page.items.single['listing'] as Map<String, dynamic>;
+        // currencyCode is a known enum field (VendureUtils._fieldToEnumType),
+        // so convertEnums: true converts it to its Dart enum format —
+        // pinning the passthrough this fix activated (was dead pre-7.3.6).
+        expect(listing['currencyCode'], 'usd');
+      },
+    );
   });
 }

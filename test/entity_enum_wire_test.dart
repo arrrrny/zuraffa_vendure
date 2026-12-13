@@ -7,17 +7,15 @@ import 'package:vendure/src/domain/entities/enum_wire.dart';
 void main() {
   group('normalizeEnumWireValues', () {
     test('converts Vendure wire values to the Dart enum names', () {
-      final normalized =
-          normalizeEnumWireValues(<String, dynamic>{
-                'currencyCode': 'USD',
-                'type': 'Aggregate',
-                'errorCode': 'NO_ACTIVE_ORDER_ERROR',
-                'languageCode': 'de_AT',
-                'defaultLanguageCode': 'as',
-                'result': 'NOT_DELETED',
-                'filterOperator': 'AND',
-              })
-              as Map<String, dynamic>;
+      final normalized = normalizeEnumWireValues(<String, dynamic>{
+        'currencyCode': 'USD',
+        'type': 'Aggregate',
+        'errorCode': 'NO_ACTIVE_ORDER_ERROR',
+        'languageCode': 'de_AT',
+        'defaultLanguageCode': 'as',
+        'result': 'NOT_DELETED',
+        'filterOperator': 'AND',
+      }) as Map<String, dynamic>;
 
       expect(normalized['currencyCode'], 'usd');
       expect(normalized['type'], 'aggregate');
@@ -38,12 +36,10 @@ void main() {
     });
 
     test('normalizes enum elements inside a list field', () {
-      final normalized =
-          normalizeEnumWireValues(<String, dynamic>{
-                'permissions': ['ReadCatalog', 'readCatalog', 'CreateProduct'],
-                'availableCurrencyCodes': ['USD', 'EUR'],
-              })
-              as Map<String, dynamic>;
+      final normalized = normalizeEnumWireValues(<String, dynamic>{
+        'permissions': ['ReadCatalog', 'readCatalog', 'CreateProduct'],
+        'availableCurrencyCodes': ['USD', 'EUR'],
+      }) as Map<String, dynamic>;
 
       expect(normalized['permissions'], [
         'readCatalog',
@@ -63,26 +59,21 @@ void main() {
 
     test('never rewrites inside free-form maps', () {
       final data = <String, dynamic>{
-        'customFields': {
-          'type': 'IMAGE',
-          'currencyCode': 'USD',
-        },
+        'customFields': {'type': 'IMAGE', 'currencyCode': 'USD'},
         'metadata': {'result': 'DELETED'},
       };
       expect(normalizeEnumWireValues(data), data);
     });
 
     test('recurses into nested entities and lists of entities', () {
-      final normalized =
-          normalizeEnumWireValues(<String, dynamic>{
-                'activeOrder': {
-                  'currencyCode': 'EUR',
-                  'lines': [
-                    {'type': 'PROMOTION', 'currencyCode': 'EUR'},
-                  ],
-                },
-              })
-              as Map<String, dynamic>;
+      final normalized = normalizeEnumWireValues(<String, dynamic>{
+        'activeOrder': {
+          'currencyCode': 'EUR',
+          'lines': [
+            {'type': 'PROMOTION', 'currencyCode': 'EUR'},
+          ],
+        },
+      }) as Map<String, dynamic>;
 
       expect(normalized['activeOrder'], {
         'currencyCode': 'eur',
@@ -93,12 +84,10 @@ void main() {
     });
 
     test('a normalized payload decodes through the zorphy entity codec', () {
-      final normalized =
-          normalizeEnumWireValues(<String, dynamic>{
-                'errorCode': 'ALREADY_LOGGED_IN_ERROR',
-                'message': 'already logged in',
-              })
-              as Map<String, dynamic>;
+      final normalized = normalizeEnumWireValues(<String, dynamic>{
+        'errorCode': 'ALREADY_LOGGED_IN_ERROR',
+        'message': 'already logged in',
+      }) as Map<String, dynamic>;
 
       final decoded = AlreadyLoggedInError.fromWire(normalized).getOrThrow();
       expect(decoded.errorCode, ErrorCode.alreadyLoggedInError);
@@ -119,10 +108,13 @@ void main() {
         r'ZorphyField<\w+,\s*(?:List<)?(\w+)>?\??>\s+(\w+)\s*=',
       );
       final generated = <String, Set<String>>{};
-      for (final entity
-          in Directory('lib/src/domain/entities').listSync(recursive: true)) {
+      for (final entity in Directory(
+        'lib/src/domain/entities',
+      ).listSync(recursive: true)) {
         if (entity is! File || !entity.path.endsWith('.zorphy.dart')) continue;
-        for (final match in fieldPattern.allMatches(entity.readAsStringSync())) {
+        for (final match in fieldPattern.allMatches(
+          entity.readAsStringSync(),
+        )) {
           final type = match.group(1)!;
           if (!knownEnums.contains(type)) continue;
           generated.putIfAbsent(match.group(2)!, () => <String>{}).add(type);
