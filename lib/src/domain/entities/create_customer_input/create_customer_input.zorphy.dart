@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class CreateCustomerInput implements ZorphyValueBase {
+final class CreateCustomerInput
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   CreateCustomerInput.fromTrusted({
     Map<String, dynamic>? customFields,
     required this.emailAddress,
@@ -22,7 +23,7 @@ final class CreateCustomerInput implements ZorphyValueBase {
     this.title,
   }) : customFields = customFields == null
            ? null
-           : Map<String, dynamic>.of(customFields);
+           : Map<String, dynamic>.unmodifiable(customFields);
 
   final Map<String, dynamic>? customFields;
 

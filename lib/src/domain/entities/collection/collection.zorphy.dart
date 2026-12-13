@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class Collection implements ZorphyEntityBase<String> {
+final class Collection
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   Collection.fromTrusted({
     required List<Asset> assets,
     required List<CollectionBreadcrumb> breadcrumbs,
@@ -1683,15 +1684,15 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
     final wire = <String, Object?>{};
     if (this.assets.isSet)
       wire['assets'] = this.assets.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.breadcrumbs.isSet)
       wire['breadcrumbs'] = this.breadcrumbs.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.children.isSet)
       wire['children'] = this.children.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.createdAt.isSet)
       wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
@@ -1702,10 +1703,10 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
     if (this.description.isSet)
       wire['description'] = this.description.valueOrNull;
     if (this.featuredAsset.isSet)
-      wire['featuredAsset'] = this.featuredAsset.valueOrNull;
+      wire['featuredAsset'] = this.featuredAsset.valueOrNull?.toWire();
     if (this.filters.isSet)
       wire['filters'] = this.filters.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.id.isSet) wire['id'] = this.id.valueOrNull;
     if (this.languageCode.isSet)
@@ -1713,15 +1714,15 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
           ? null
           : EnumName(this.languageCode.valueOrNull!).name;
     if (this.name.isSet) wire['name'] = this.name.valueOrNull;
-    if (this.parent.isSet) wire['parent'] = this.parent.valueOrNull;
+    if (this.parent.isSet) wire['parent'] = this.parent.valueOrNull?.toWire();
     if (this.parentId.isSet) wire['parentId'] = this.parentId.valueOrNull;
     if (this.position.isSet) wire['position'] = this.position.valueOrNull;
     if (this.productVariants.isSet)
-      wire['productVariants'] = this.productVariants.valueOrNull;
+      wire['productVariants'] = this.productVariants.valueOrNull?.toWire();
     if (this.slug.isSet) wire['slug'] = this.slug.valueOrNull;
     if (this.translations.isSet)
       wire['translations'] = this.translations.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.updatedAt.isSet)
       wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
@@ -1839,8 +1840,22 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
           rawValue,
           '$prefix/assets',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<Asset>(element, elementPath, violations),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : Asset.fromWire(map)
+                      .fold<Asset?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+          })(),
         );
         return assetsDecoded == null
             ? null
@@ -1860,12 +1875,25 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
               rawValue,
               '$prefix/breadcrumbs',
               violations,
-              (element, elementPath, violations) =>
-                  ZorphyPatchWire.as<CollectionBreadcrumb>(
-                    element,
-                    elementPath,
-                    violations,
-                  ),
+              (element, elementPath, violations) => (() {
+                final map = ZorphyPatchWire.asObject(
+                  element,
+                  elementPath,
+                  violations,
+                );
+                return map == null
+                    ? null
+                    : CollectionBreadcrumb.fromWire(
+                        map,
+                      ).fold<CollectionBreadcrumb?>((decoded) => decoded, (
+                        error,
+                      ) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+              })(),
             );
         return breadcrumbsDecoded == null
             ? null
@@ -1885,8 +1913,22 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
           rawValue,
           '$prefix/children',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<Collection>(element, elementPath, violations),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : Collection.fromWire(map)
+                      .fold<Collection?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+          })(),
         );
         return childrenDecoded == null
             ? null
@@ -1967,11 +2009,24 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
       );
       featuredAssetValue = (() {
         if (rawValue == null) return PatchValue<Asset?>.set(null);
-        final featuredAssetDecoded = ZorphyPatchWire.as<Asset>(
-          rawValue,
-          '$prefix/featuredAsset',
-          violations,
-        );
+        final featuredAssetDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/featuredAsset',
+            violations,
+          );
+          return map == null
+              ? null
+              : Asset.fromWire(map).fold<Asset?>((decoded) => decoded, (error) {
+                  violations.addAll(
+                    ZorphyPatchWire.prefix(
+                      error.violations,
+                      '$prefix/featuredAsset',
+                    ),
+                  );
+                  return null;
+                });
+        })();
         return featuredAssetDecoded == null
             ? null
             : PatchValue<Asset?>.set(featuredAssetDecoded);
@@ -1989,12 +2044,23 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
           rawValue,
           '$prefix/filters',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<ConfigurableOperation>(
-                element,
-                elementPath,
-                violations,
-              ),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : ConfigurableOperation.fromWire(
+                    map,
+                  ).fold<ConfigurableOperation?>((decoded) => decoded, (error) {
+                    violations.addAll(
+                      ZorphyPatchWire.prefix(error.violations, elementPath),
+                    );
+                    return null;
+                  });
+          })(),
         );
         return filtersDecoded == null
             ? null
@@ -2062,11 +2128,23 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
       );
       parentValue = (() {
         if (rawValue == null) return PatchValue<Collection?>.set(null);
-        final parentDecoded = ZorphyPatchWire.as<Collection>(
-          rawValue,
-          '$prefix/parent',
-          violations,
-        );
+        final parentDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/parent',
+            violations,
+          );
+          return map == null
+              ? null
+              : Collection.fromWire(
+                  map,
+                ).fold<Collection?>((decoded) => decoded, (error) {
+                  violations.addAll(
+                    ZorphyPatchWire.prefix(error.violations, '$prefix/parent'),
+                  );
+                  return null;
+                });
+        })();
         return parentDecoded == null
             ? null
             : PatchValue<Collection?>.set(parentDecoded);
@@ -2118,11 +2196,25 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
       );
       productVariantsValue = (() {
         if (rawValue == null) return PatchValue<ProductVariantList?>.set(null);
-        final productVariantsDecoded = ZorphyPatchWire.as<ProductVariantList>(
-          rawValue,
-          '$prefix/productVariants',
-          violations,
-        );
+        final productVariantsDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/productVariants',
+            violations,
+          );
+          return map == null
+              ? null
+              : ProductVariantList.fromWire(map)
+                    .fold<ProductVariantList?>((decoded) => decoded, (error) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(
+                          error.violations,
+                          '$prefix/productVariants',
+                        ),
+                      );
+                      return null;
+                    });
+        })();
         return productVariantsDecoded == null
             ? null
             : PatchValue<ProductVariantList?>.set(productVariantsDecoded);
@@ -2157,12 +2249,25 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
               rawValue,
               '$prefix/translations',
               violations,
-              (element, elementPath, violations) =>
-                  ZorphyPatchWire.as<CollectionTranslation>(
-                    element,
-                    elementPath,
-                    violations,
-                  ),
+              (element, elementPath, violations) => (() {
+                final map = ZorphyPatchWire.asObject(
+                  element,
+                  elementPath,
+                  violations,
+                );
+                return map == null
+                    ? null
+                    : CollectionTranslation.fromWire(
+                        map,
+                      ).fold<CollectionTranslation?>((decoded) => decoded, (
+                        error,
+                      ) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+              })(),
             );
         return translationsDecoded == null
             ? null

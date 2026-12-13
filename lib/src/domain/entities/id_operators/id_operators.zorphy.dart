@@ -12,15 +12,15 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class IdOperators implements ZorphyValueBase {
+final class IdOperators implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   IdOperators.fromTrusted({
     this.eq,
     List<String>? in_,
     this.isNull,
     this.notEq,
     List<String>? notIn,
-  }) : in_ = in_ == null ? null : List<String>.of(in_),
-       notIn = notIn == null ? null : List<String>.of(notIn);
+  }) : in_ = in_ == null ? null : List<String>.unmodifiable(in_),
+       notIn = notIn == null ? null : List<String>.unmodifiable(notIn);
 
   final String? eq;
 

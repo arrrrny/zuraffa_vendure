@@ -3,11 +3,12 @@ part of 'configurable_operation_input.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class ConfigurableOperationInput implements ZorphyValueBase {
+final class ConfigurableOperationInput
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   ConfigurableOperationInput.fromTrusted({
     required List<ConfigArgInput> arguments,
     required this.code,
-  }) : arguments = List<ConfigArgInput>.of(arguments);
+  }) : arguments = List<ConfigArgInput>.unmodifiable(arguments);
 
   final List<ConfigArgInput> arguments;
 

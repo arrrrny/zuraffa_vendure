@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class CurrentUserChannel implements ZorphyEntityBase<String> {
+final class CurrentUserChannel
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   const CurrentUserChannel.fromTrusted({
     this.code,
     required this.id,

@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class RegisterCustomerInput implements ZorphyValueBase {
+final class RegisterCustomerInput
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const RegisterCustomerInput.fromTrusted({
     required this.emailAddress,
     this.firstName,

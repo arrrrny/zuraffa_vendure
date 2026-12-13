@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class CreateAddressInput implements ZorphyValueBase {
+final class CreateAddressInput
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   CreateAddressInput.fromTrusted({
     this.city,
     this.company,
@@ -28,7 +29,7 @@ final class CreateAddressInput implements ZorphyValueBase {
     this.streetLine2,
   }) : customFields = customFields == null
            ? null
-           : Map<String, dynamic>.of(customFields);
+           : Map<String, dynamic>.unmodifiable(customFields);
 
   final String? city;
 

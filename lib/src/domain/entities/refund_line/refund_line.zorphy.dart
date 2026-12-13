@@ -3,7 +3,7 @@ part of 'refund_line.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class RefundLine implements ZorphyValueBase {
+final class RefundLine implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const RefundLine.fromTrusted({
     required this.orderLineId,
     required this.quantity,

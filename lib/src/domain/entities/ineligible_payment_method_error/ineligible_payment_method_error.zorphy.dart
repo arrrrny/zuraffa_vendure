@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class IneligiblePaymentMethodError implements ZorphyValueBase {
+final class IneligiblePaymentMethodError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const IneligiblePaymentMethodError.fromTrusted({
     this.eligibilityCheckerMessage,
     required this.errorCode,

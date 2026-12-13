@@ -3,7 +3,7 @@ part of 'coordinate.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class Coordinate implements ZorphyValueBase {
+final class Coordinate implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const Coordinate.fromTrusted({required this.x, required this.y});
 
   final double x;

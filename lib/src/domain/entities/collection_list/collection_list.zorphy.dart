@@ -3,11 +3,12 @@ part of 'collection_list.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class CollectionList implements ZorphyValueBase {
+final class CollectionList
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   CollectionList.fromTrusted({
     required List<Collection> items,
     required this.totalItems,
-  }) : items = List<Collection>.of(items);
+  }) : items = List<Collection>.unmodifiable(items);
 
   final List<Collection> items;
 

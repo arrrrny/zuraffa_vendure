@@ -3,7 +3,8 @@ part of 'identifier_change_token_expired_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class IdentifierChangeTokenExpiredError implements ZorphyValueBase {
+final class IdentifierChangeTokenExpiredError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const IdentifierChangeTokenExpiredError.fromTrusted({
     required this.errorCode,
     required this.message,

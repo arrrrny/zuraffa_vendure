@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class Seller implements ZorphyEntityBase<String> {
+final class Seller
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   Seller.fromTrusted({
     required this.createdAt,
     Map<String, dynamic>? customFields,

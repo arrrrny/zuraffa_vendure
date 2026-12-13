@@ -3,7 +3,8 @@ part of 'order_payment_state_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class OrderPaymentStateError implements ZorphyValueBase {
+final class OrderPaymentStateError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const OrderPaymentStateError.fromTrusted({
     required this.errorCode,
     required this.message,

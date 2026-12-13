@@ -3,7 +3,8 @@ part of 'password_already_set_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class PasswordAlreadySetError implements ZorphyValueBase {
+final class PasswordAlreadySetError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const PasswordAlreadySetError.fromTrusted({
     required this.errorCode,
     required this.message,

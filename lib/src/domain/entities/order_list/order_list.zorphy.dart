@@ -3,9 +3,9 @@ part of 'order_list.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class OrderList implements ZorphyValueBase {
+final class OrderList implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   OrderList.fromTrusted({required List<Order> items, required this.totalItems})
-    : items = List<Order>.of(items);
+    : items = List<Order>.unmodifiable(items);
 
   final List<Order> items;
 

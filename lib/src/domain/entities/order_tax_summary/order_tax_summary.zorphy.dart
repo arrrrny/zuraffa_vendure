@@ -3,7 +3,8 @@ part of 'order_tax_summary.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class OrderTaxSummary implements ZorphyValueBase {
+final class OrderTaxSummary
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const OrderTaxSummary.fromTrusted({
     required this.description,
     required this.taxBase,

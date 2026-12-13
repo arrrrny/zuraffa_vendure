@@ -12,9 +12,10 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class FacetValueFilterInput implements ZorphyValueBase {
+final class FacetValueFilterInput
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   FacetValueFilterInput.fromTrusted({this.and, List<String>? or})
-    : or = or == null ? null : List<String>.of(or);
+    : or = or == null ? null : List<String>.unmodifiable(or);
 
   final String? and;
 

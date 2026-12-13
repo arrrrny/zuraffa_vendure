@@ -3,11 +3,12 @@ part of 'shipping_method_list.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class ShippingMethodList implements ZorphyValueBase {
+final class ShippingMethodList
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   ShippingMethodList.fromTrusted({
     required List<ShippingMethod> items,
     required this.totalItems,
-  }) : items = List<ShippingMethod>.of(items);
+  }) : items = List<ShippingMethod>.unmodifiable(items);
 
   final List<ShippingMethod> items;
 

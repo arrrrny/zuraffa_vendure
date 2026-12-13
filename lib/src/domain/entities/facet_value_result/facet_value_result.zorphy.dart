@@ -3,7 +3,8 @@ part of 'facet_value_result.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class FacetValueResult implements ZorphyValueBase {
+final class FacetValueResult
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const FacetValueResult.fromTrusted({
     required this.count,
     required this.facetValue,

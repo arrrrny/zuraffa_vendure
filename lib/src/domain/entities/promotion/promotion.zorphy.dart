@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class Promotion implements ZorphyEntityBase<String> {
+final class Promotion
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   Promotion.fromTrusted({
     required List<ConfigurableOperation> actions,
     required List<ConfigurableOperation> conditions,
@@ -1325,11 +1326,11 @@ final class PromotionPatch implements ZorphyPatch<Promotion> {
     final wire = <String, Object?>{};
     if (this.actions.isSet)
       wire['actions'] = this.actions.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.conditions.isSet)
       wire['conditions'] = this.conditions.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.couponCode.isSet) wire['couponCode'] = this.couponCode.valueOrNull;
     if (this.createdAt.isSet)
@@ -1351,7 +1352,7 @@ final class PromotionPatch implements ZorphyPatch<Promotion> {
       wire['startsAt'] = this.startsAt.valueOrNull?.toIso8601String();
     if (this.translations.isSet)
       wire['translations'] = this.translations.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.updatedAt.isSet)
       wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
@@ -1457,12 +1458,23 @@ final class PromotionPatch implements ZorphyPatch<Promotion> {
           rawValue,
           '$prefix/actions',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<ConfigurableOperation>(
-                element,
-                elementPath,
-                violations,
-              ),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : ConfigurableOperation.fromWire(
+                    map,
+                  ).fold<ConfigurableOperation?>((decoded) => decoded, (error) {
+                    violations.addAll(
+                      ZorphyPatchWire.prefix(error.violations, elementPath),
+                    );
+                    return null;
+                  });
+          })(),
         );
         return actionsDecoded == null
             ? null
@@ -1482,12 +1494,25 @@ final class PromotionPatch implements ZorphyPatch<Promotion> {
               rawValue,
               '$prefix/conditions',
               violations,
-              (element, elementPath, violations) =>
-                  ZorphyPatchWire.as<ConfigurableOperation>(
-                    element,
-                    elementPath,
-                    violations,
-                  ),
+              (element, elementPath, violations) => (() {
+                final map = ZorphyPatchWire.asObject(
+                  element,
+                  elementPath,
+                  violations,
+                );
+                return map == null
+                    ? null
+                    : ConfigurableOperation.fromWire(
+                        map,
+                      ).fold<ConfigurableOperation?>((decoded) => decoded, (
+                        error,
+                      ) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+              })(),
             );
         return conditionsDecoded == null
             ? null
@@ -1698,12 +1723,25 @@ final class PromotionPatch implements ZorphyPatch<Promotion> {
               rawValue,
               '$prefix/translations',
               violations,
-              (element, elementPath, violations) =>
-                  ZorphyPatchWire.as<PromotionTranslation>(
-                    element,
-                    elementPath,
-                    violations,
-                  ),
+              (element, elementPath, violations) => (() {
+                final map = ZorphyPatchWire.asObject(
+                  element,
+                  elementPath,
+                  violations,
+                );
+                return map == null
+                    ? null
+                    : PromotionTranslation.fromWire(
+                        map,
+                      ).fold<PromotionTranslation?>((decoded) => decoded, (
+                        error,
+                      ) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+              })(),
             );
         return translationsDecoded == null
             ? null

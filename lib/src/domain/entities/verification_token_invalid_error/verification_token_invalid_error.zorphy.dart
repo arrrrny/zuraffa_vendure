@@ -3,7 +3,8 @@ part of 'verification_token_invalid_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class VerificationTokenInvalidError implements ZorphyValueBase {
+final class VerificationTokenInvalidError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const VerificationTokenInvalidError.fromTrusted({
     required this.errorCode,
     required this.message,

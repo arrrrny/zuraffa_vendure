@@ -3,7 +3,8 @@ part of 'order_state_transition_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class OrderStateTransitionError implements ZorphyValueBase {
+final class OrderStateTransitionError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const OrderStateTransitionError.fromTrusted({
     required this.errorCode,
     required this.fromState,

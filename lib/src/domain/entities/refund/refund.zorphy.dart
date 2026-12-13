@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class Refund implements ZorphyEntityBase<String> {
+final class Refund
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   Refund.fromTrusted({
     required this.adjustment,
     required this.createdAt,
@@ -1127,7 +1128,7 @@ final class RefundPatch implements ZorphyPatch<Refund> {
     if (this.items.isSet) wire['items'] = this.items.valueOrNull;
     if (this.lines.isSet)
       wire['lines'] = this.lines.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.metadata.isSet)
       wire['metadata'] = this.metadata.valueOrNull?.map(
@@ -1304,8 +1305,22 @@ final class RefundPatch implements ZorphyPatch<Refund> {
           rawValue,
           '$prefix/lines',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<RefundLine>(element, elementPath, violations),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : RefundLine.fromWire(map)
+                      .fold<RefundLine?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+          })(),
         );
         return linesDecoded == null
             ? null

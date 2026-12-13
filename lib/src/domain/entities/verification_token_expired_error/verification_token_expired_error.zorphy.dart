@@ -3,7 +3,8 @@ part of 'verification_token_expired_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class VerificationTokenExpiredError implements ZorphyValueBase {
+final class VerificationTokenExpiredError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const VerificationTokenExpiredError.fromTrusted({
     required this.errorCode,
     required this.message,

@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class CollectionFilterParameter implements ZorphyValueBase {
+final class CollectionFilterParameter
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   CollectionFilterParameter.fromTrusted({
     List<CollectionFilterParameter>? and,
     List<CollectionFilterParameter>? or,
@@ -25,8 +26,12 @@ final class CollectionFilterParameter implements ZorphyValueBase {
     this.position,
     this.slug,
     this.updatedAt,
-  }) : and = and == null ? null : List<CollectionFilterParameter>.of(and),
-       or = or == null ? null : List<CollectionFilterParameter>.of(or);
+  }) : and = and == null
+           ? null
+           : List<CollectionFilterParameter>.unmodifiable(and),
+       or = or == null
+           ? null
+           : List<CollectionFilterParameter>.unmodifiable(or);
 
   final List<CollectionFilterParameter>? and;
 

@@ -3,7 +3,8 @@ part of 'localized_string.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class LocalizedString implements ZorphyValueBase {
+final class LocalizedString
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const LocalizedString.fromTrusted({
     required this.languageCode,
     required this.value,

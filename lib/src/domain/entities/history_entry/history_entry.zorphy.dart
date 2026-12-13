@@ -3,7 +3,8 @@ part of 'history_entry.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class HistoryEntry implements ZorphyEntityBase<String> {
+final class HistoryEntry
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   HistoryEntry.fromTrusted({
     required this.createdAt,
     required Map<String, dynamic> data,

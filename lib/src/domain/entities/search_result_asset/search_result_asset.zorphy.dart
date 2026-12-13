@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class SearchResultAsset implements ZorphyEntityBase<String> {
+final class SearchResultAsset
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   const SearchResultAsset.fromTrusted({
     this.focalPoint,
     required this.id,
@@ -372,7 +373,8 @@ final class SearchResultAssetPatch implements ZorphyPatch<SearchResultAsset> {
   @override
   Map<String, Object?> toWire() {
     final wire = <String, Object?>{};
-    if (this.focalPoint.isSet) wire['focalPoint'] = this.focalPoint.valueOrNull;
+    if (this.focalPoint.isSet)
+      wire['focalPoint'] = this.focalPoint.valueOrNull?.toWire();
     if (this.id.isSet) wire['id'] = this.id.valueOrNull;
     if (this.preview.isSet) wire['preview'] = this.preview.valueOrNull;
     return wire;
@@ -423,11 +425,25 @@ final class SearchResultAssetPatch implements ZorphyPatch<SearchResultAsset> {
       );
       focalPointValue = (() {
         if (rawValue == null) return PatchValue<Coordinate?>.set(null);
-        final focalPointDecoded = ZorphyPatchWire.as<Coordinate>(
-          rawValue,
-          '$prefix/focalPoint',
-          violations,
-        );
+        final focalPointDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/focalPoint',
+            violations,
+          );
+          return map == null
+              ? null
+              : Coordinate.fromWire(map)
+                    .fold<Coordinate?>((decoded) => decoded, (error) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(
+                          error.violations,
+                          '$prefix/focalPoint',
+                        ),
+                      );
+                      return null;
+                    });
+        })();
         return focalPointDecoded == null
             ? null
             : PatchValue<Coordinate?>.set(focalPointDecoded);

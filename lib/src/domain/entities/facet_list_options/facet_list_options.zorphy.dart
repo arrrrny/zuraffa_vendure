@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class FacetListOptions implements ZorphyValueBase {
+final class FacetListOptions
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const FacetListOptions.fromTrusted({
     this.filter,
     this.filterOperator,

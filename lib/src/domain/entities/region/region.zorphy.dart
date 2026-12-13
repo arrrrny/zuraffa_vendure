@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class Region implements ZorphyEntityBase<String> {
+final class Region
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   Region.fromTrusted({
     required this.id,
     required this.createdAt,
@@ -909,11 +910,11 @@ final class RegionPatch implements ZorphyPatch<Region> {
     if (this.type.isSet) wire['type'] = this.type.valueOrNull;
     if (this.name.isSet) wire['name'] = this.name.valueOrNull;
     if (this.enabled.isSet) wire['enabled'] = this.enabled.valueOrNull;
-    if (this.parent.isSet) wire['parent'] = this.parent.valueOrNull;
+    if (this.parent.isSet) wire['parent'] = this.parent.valueOrNull?.toWire();
     if (this.parentId.isSet) wire['parentId'] = this.parentId.valueOrNull;
     if (this.translations.isSet)
       wire['translations'] = this.translations.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     return wire;
   }
@@ -1127,11 +1128,23 @@ final class RegionPatch implements ZorphyPatch<Region> {
       );
       parentValue = (() {
         if (rawValue == null) return PatchValue<Region?>.set(null);
-        final parentDecoded = ZorphyPatchWire.as<Region>(
-          rawValue,
-          '$prefix/parent',
-          violations,
-        );
+        final parentDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/parent',
+            violations,
+          );
+          return map == null
+              ? null
+              : Region.fromWire(map).fold<Region?>((decoded) => decoded, (
+                  error,
+                ) {
+                  violations.addAll(
+                    ZorphyPatchWire.prefix(error.violations, '$prefix/parent'),
+                  );
+                  return null;
+                });
+        })();
         return parentDecoded == null
             ? null
             : PatchValue<Region?>.set(parentDecoded);
@@ -1169,12 +1182,23 @@ final class RegionPatch implements ZorphyPatch<Region> {
               rawValue,
               '$prefix/translations',
               violations,
-              (element, elementPath, violations) =>
-                  ZorphyPatchWire.as<RegionTranslation>(
-                    element,
-                    elementPath,
-                    violations,
-                  ),
+              (element, elementPath, violations) => (() {
+                final map = ZorphyPatchWire.asObject(
+                  element,
+                  elementPath,
+                  violations,
+                );
+                return map == null
+                    ? null
+                    : RegionTranslation.fromWire(
+                        map,
+                      ).fold<RegionTranslation?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+              })(),
             );
         return translationsDecoded == null
             ? null

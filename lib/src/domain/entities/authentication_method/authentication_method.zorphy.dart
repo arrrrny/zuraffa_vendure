@@ -3,7 +3,8 @@ part of 'authentication_method.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class AuthenticationMethod implements ZorphyEntityBase<String> {
+final class AuthenticationMethod
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   const AuthenticationMethod.fromTrusted({
     required this.createdAt,
     required this.id,

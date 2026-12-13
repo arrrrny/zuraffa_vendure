@@ -3,7 +3,7 @@ part of 'number_range.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class NumberRange implements ZorphyValueBase {
+final class NumberRange implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const NumberRange.fromTrusted({required this.end, required this.start});
 
   final double end;

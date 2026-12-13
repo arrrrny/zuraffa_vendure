@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class ProductVariantListOptions implements ZorphyValueBase {
+final class ProductVariantListOptions
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const ProductVariantListOptions.fromTrusted({
     this.filter,
     this.filterOperator,

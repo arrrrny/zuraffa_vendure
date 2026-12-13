@@ -3,7 +3,8 @@ part of 'guest_checkout_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class GuestCheckoutError implements ZorphyValueBase {
+final class GuestCheckoutError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const GuestCheckoutError.fromTrusted({
     required this.errorCode,
     required this.errorDetail,

@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class IntCustomFieldConfig implements ZorphyValueBase {
+final class IntCustomFieldConfig
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   IntCustomFieldConfig.fromTrusted({
     List<LocalizedString>? description,
     this.internal,
@@ -29,12 +30,12 @@ final class IntCustomFieldConfig implements ZorphyValueBase {
     Map<String, dynamic>? ui,
   }) : description = description == null
            ? null
-           : List<LocalizedString>.of(description),
-       label = label == null ? null : List<LocalizedString>.of(label),
+           : List<LocalizedString>.unmodifiable(description),
+       label = label == null ? null : List<LocalizedString>.unmodifiable(label),
        requiresPermission = requiresPermission == null
            ? null
-           : List<Permission>.of(requiresPermission),
-       ui = ui == null ? null : Map<String, dynamic>.of(ui);
+           : List<Permission>.unmodifiable(requiresPermission),
+       ui = ui == null ? null : Map<String, dynamic>.unmodifiable(ui);
 
   final List<LocalizedString>? description;
 
@@ -634,7 +635,7 @@ class IntCustomFieldConfigMockData {
       name: 'name-${seed}',
       nullable: (seed + 817) % 2 == 0,
       readonly: seed.isEven,
-      requiresPermission: [],
+      requiresPermission: [Permission.values[seed % Permission.values.length]],
       step: seed % 97 + 684,
       type: 'type-${seed}',
       ui: {},

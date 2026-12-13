@@ -3,7 +3,7 @@ part of 'tax_line.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class TaxLine implements ZorphyValueBase {
+final class TaxLine implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const TaxLine.fromTrusted({required this.description, required this.taxRate});
 
   final String description;

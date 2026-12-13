@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class BooleanOperators implements ZorphyValueBase {
+final class BooleanOperators
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const BooleanOperators.fromTrusted({this.eq, this.isNull});
 
   final bool? eq;

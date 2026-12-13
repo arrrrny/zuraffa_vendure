@@ -3,7 +3,8 @@ part of 'ineligible_shipping_method_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class IneligibleShippingMethodError implements ZorphyValueBase {
+final class IneligibleShippingMethodError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const IneligibleShippingMethodError.fromTrusted({
     required this.errorCode,
     required this.message,

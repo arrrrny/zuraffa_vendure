@@ -3,12 +3,13 @@ part of 'configurable_operation_definition.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class ConfigurableOperationDefinition implements ZorphyValueBase {
+final class ConfigurableOperationDefinition
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   ConfigurableOperationDefinition.fromTrusted({
     required List<ConfigArgDefinition> args,
     required this.code,
     required this.description,
-  }) : args = List<ConfigArgDefinition>.of(args);
+  }) : args = List<ConfigArgDefinition>.unmodifiable(args);
 
   final List<ConfigArgDefinition> args;
 

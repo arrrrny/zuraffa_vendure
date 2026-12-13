@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class Customer implements ZorphyEntityBase<String> {
+final class Customer
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   Customer.fromTrusted({
     List<Address>? addresses,
     required this.createdAt,
@@ -1044,7 +1045,7 @@ final class CustomerPatch implements ZorphyPatch<Customer> {
     final wire = <String, Object?>{};
     if (this.addresses.isSet)
       wire['addresses'] = this.addresses.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.createdAt.isSet)
       wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
@@ -1057,13 +1058,13 @@ final class CustomerPatch implements ZorphyPatch<Customer> {
     if (this.firstName.isSet) wire['firstName'] = this.firstName.valueOrNull;
     if (this.id.isSet) wire['id'] = this.id.valueOrNull;
     if (this.lastName.isSet) wire['lastName'] = this.lastName.valueOrNull;
-    if (this.orders.isSet) wire['orders'] = this.orders.valueOrNull;
+    if (this.orders.isSet) wire['orders'] = this.orders.valueOrNull?.toWire();
     if (this.phoneNumber.isSet)
       wire['phoneNumber'] = this.phoneNumber.valueOrNull;
     if (this.title.isSet) wire['title'] = this.title.valueOrNull;
     if (this.updatedAt.isSet)
       wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
-    if (this.user.isSet) wire['user'] = this.user.valueOrNull;
+    if (this.user.isSet) wire['user'] = this.user.valueOrNull?.toWire();
     return wire;
   }
 
@@ -1151,8 +1152,22 @@ final class CustomerPatch implements ZorphyPatch<Customer> {
           rawValue,
           '$prefix/addresses',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<Address>(element, elementPath, violations),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : Address.fromWire(map)
+                      .fold<Address?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+          })(),
         );
         return addressesDecoded == null
             ? null
@@ -1285,11 +1300,23 @@ final class CustomerPatch implements ZorphyPatch<Customer> {
       );
       ordersValue = (() {
         if (rawValue == null) return PatchValue<OrderList?>.set(null);
-        final ordersDecoded = ZorphyPatchWire.as<OrderList>(
-          rawValue,
-          '$prefix/orders',
-          violations,
-        );
+        final ordersDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/orders',
+            violations,
+          );
+          return map == null
+              ? null
+              : OrderList.fromWire(map).fold<OrderList?>((decoded) => decoded, (
+                  error,
+                ) {
+                  violations.addAll(
+                    ZorphyPatchWire.prefix(error.violations, '$prefix/orders'),
+                  );
+                  return null;
+                });
+        })();
         return ordersDecoded == null
             ? null
             : PatchValue<OrderList?>.set(ordersDecoded);
@@ -1360,11 +1387,21 @@ final class CustomerPatch implements ZorphyPatch<Customer> {
       );
       userValue = (() {
         if (rawValue == null) return PatchValue<User?>.set(null);
-        final userDecoded = ZorphyPatchWire.as<User>(
-          rawValue,
-          '$prefix/user',
-          violations,
-        );
+        final userDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/user',
+            violations,
+          );
+          return map == null
+              ? null
+              : User.fromWire(map).fold<User?>((decoded) => decoded, (error) {
+                  violations.addAll(
+                    ZorphyPatchWire.prefix(error.violations, '$prefix/user'),
+                  );
+                  return null;
+                });
+        })();
         return userDecoded == null ? null : PatchValue<User?>.set(userDecoded);
       })();
     }

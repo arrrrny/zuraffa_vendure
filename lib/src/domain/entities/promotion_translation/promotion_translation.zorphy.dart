@@ -3,7 +3,8 @@ part of 'promotion_translation.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class PromotionTranslation implements ZorphyEntityBase<String> {
+final class PromotionTranslation
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   const PromotionTranslation.fromTrusted({
     required this.createdAt,
     required this.description,

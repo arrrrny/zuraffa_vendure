@@ -3,7 +3,8 @@ part of 'coupon_code_expired_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class CouponCodeExpiredError implements ZorphyValueBase {
+final class CouponCodeExpiredError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const CouponCodeExpiredError.fromTrusted({
     required this.couponCode,
     required this.errorCode,

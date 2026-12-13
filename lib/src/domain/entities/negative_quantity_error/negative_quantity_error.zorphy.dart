@@ -3,7 +3,8 @@ part of 'negative_quantity_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class NegativeQuantityError implements ZorphyValueBase {
+final class NegativeQuantityError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const NegativeQuantityError.fromTrusted({
     required this.errorCode,
     required this.message,

@@ -3,7 +3,8 @@ part of 'coupon_code_limit_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class CouponCodeLimitError implements ZorphyValueBase {
+final class CouponCodeLimitError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const CouponCodeLimitError.fromTrusted({
     required this.couponCode,
     required this.errorCode,

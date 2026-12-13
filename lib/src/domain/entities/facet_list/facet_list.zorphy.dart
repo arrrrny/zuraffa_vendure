@@ -3,9 +3,9 @@ part of 'facet_list.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class FacetList implements ZorphyValueBase {
+final class FacetList implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   FacetList.fromTrusted({required List<Facet> items, required this.totalItems})
-    : items = List<Facet>.of(items);
+    : items = List<Facet>.unmodifiable(items);
 
   final List<Facet> items;
 

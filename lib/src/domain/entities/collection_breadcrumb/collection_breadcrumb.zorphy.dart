@@ -3,7 +3,8 @@ part of 'collection_breadcrumb.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class CollectionBreadcrumb implements ZorphyEntityBase<String> {
+final class CollectionBreadcrumb
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   const CollectionBreadcrumb.fromTrusted({
     required this.id,
     required this.name,

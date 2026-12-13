@@ -3,7 +3,8 @@ part of 'native_auth_strategy_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class NativeAuthStrategyError implements ZorphyValueBase {
+final class NativeAuthStrategyError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const NativeAuthStrategyError.fromTrusted({
     required this.errorCode,
     required this.message,

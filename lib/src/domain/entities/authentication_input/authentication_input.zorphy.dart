@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class AuthenticationInput implements ZorphyValueBase {
+final class AuthenticationInput
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const AuthenticationInput.fromTrusted({this.native});
 
   final NativeAuthInput? native;

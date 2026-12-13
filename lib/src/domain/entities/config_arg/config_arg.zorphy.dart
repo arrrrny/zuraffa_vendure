@@ -3,7 +3,7 @@ part of 'config_arg.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class ConfigArg implements ZorphyValueBase {
+final class ConfigArg implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const ConfigArg.fromTrusted({required this.name, required this.value});
 
   final String name;

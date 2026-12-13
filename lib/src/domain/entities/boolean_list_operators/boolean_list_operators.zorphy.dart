@@ -3,7 +3,8 @@ part of 'boolean_list_operators.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class BooleanListOperators implements ZorphyValueBase {
+final class BooleanListOperators
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const BooleanListOperators.fromTrusted({required this.inList});
 
   final bool inList;

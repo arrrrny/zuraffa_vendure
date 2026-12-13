@@ -3,7 +3,7 @@ part of 'discount.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class Discount implements ZorphyValueBase {
+final class Discount implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const Discount.fromTrusted({
     required this.adjustmentSource,
     required this.amount,

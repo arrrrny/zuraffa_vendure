@@ -12,11 +12,12 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class StringFieldOption implements ZorphyValueBase {
+final class StringFieldOption
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   StringFieldOption.fromTrusted({
     List<LocalizedString>? label,
     required this.value,
-  }) : label = label == null ? null : List<LocalizedString>.of(label);
+  }) : label = label == null ? null : List<LocalizedString>.unmodifiable(label);
 
   final List<LocalizedString>? label;
 

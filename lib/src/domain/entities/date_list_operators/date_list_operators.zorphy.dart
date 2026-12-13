@@ -3,7 +3,8 @@ part of 'date_list_operators.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class DateListOperators implements ZorphyValueBase {
+final class DateListOperators
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const DateListOperators.fromTrusted({required this.inList});
 
   final DateTime inList;

@@ -3,7 +3,8 @@ part of 'payment_method_translation.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class PaymentMethodTranslation implements ZorphyEntityBase<String> {
+final class PaymentMethodTranslation
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   const PaymentMethodTranslation.fromTrusted({
     required this.createdAt,
     required this.description,

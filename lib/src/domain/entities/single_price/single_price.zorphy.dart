@@ -3,7 +3,7 @@ part of 'single_price.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class SinglePrice implements ZorphyValueBase {
+final class SinglePrice implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const SinglePrice.fromTrusted({required this.value});
 
   final double value;

@@ -3,7 +3,8 @@ part of 'identifier_change_token_invalid_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class IdentifierChangeTokenInvalidError implements ZorphyValueBase {
+final class IdentifierChangeTokenInvalidError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const IdentifierChangeTokenInvalidError.fromTrusted({
     required this.errorCode,
     required this.message,

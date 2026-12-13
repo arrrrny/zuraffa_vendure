@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class CustomerGroup implements ZorphyEntityBase<String> {
+final class CustomerGroup
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   CustomerGroup.fromTrusted({
     required this.createdAt,
     Map<String, dynamic>? customFields,
@@ -603,7 +604,8 @@ final class CustomerGroupPatch implements ZorphyPatch<CustomerGroup> {
       wire['customFields'] = this.customFields.valueOrNull?.map(
         (key, value) => MapEntry(key, value),
       );
-    if (this.customers.isSet) wire['customers'] = this.customers.valueOrNull;
+    if (this.customers.isSet)
+      wire['customers'] = this.customers.valueOrNull?.toWire();
     if (this.id.isSet) wire['id'] = this.id.valueOrNull;
     if (this.name.isSet) wire['name'] = this.name.valueOrNull;
     if (this.updatedAt.isSet)
@@ -712,11 +714,25 @@ final class CustomerGroupPatch implements ZorphyPatch<CustomerGroup> {
         violations,
       );
       customersValue = (() {
-        final customersDecoded = ZorphyPatchWire.as<CustomerList>(
-          rawValue,
-          '$prefix/customers',
-          violations,
-        );
+        final customersDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/customers',
+            violations,
+          );
+          return map == null
+              ? null
+              : CustomerList.fromWire(map)
+                    .fold<CustomerList?>((decoded) => decoded, (error) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(
+                          error.violations,
+                          '$prefix/customers',
+                        ),
+                      );
+                      return null;
+                    });
+        })();
         return customersDecoded == null
             ? null
             : PatchValue<CustomerList>.set(customersDecoded);

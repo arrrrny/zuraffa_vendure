@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class HistoryEntryFilterParameter implements ZorphyValueBase {
+final class HistoryEntryFilterParameter
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   HistoryEntryFilterParameter.fromTrusted({
     List<HistoryEntryFilterParameter>? and,
     List<HistoryEntryFilterParameter>? or,
@@ -20,8 +21,12 @@ final class HistoryEntryFilterParameter implements ZorphyValueBase {
     this.id,
     this.type,
     this.updatedAt,
-  }) : and = and == null ? null : List<HistoryEntryFilterParameter>.of(and),
-       or = or == null ? null : List<HistoryEntryFilterParameter>.of(or);
+  }) : and = and == null
+           ? null
+           : List<HistoryEntryFilterParameter>.unmodifiable(and),
+       or = or == null
+           ? null
+           : List<HistoryEntryFilterParameter>.unmodifiable(or);
 
   final List<HistoryEntryFilterParameter>? and;
 

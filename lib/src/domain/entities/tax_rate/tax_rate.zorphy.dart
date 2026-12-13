@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class TaxRate implements ZorphyEntityBase<String> {
+final class TaxRate
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   TaxRate.fromTrusted({
     required this.category,
     required this.createdAt,
@@ -888,7 +889,8 @@ final class TaxRatePatch implements ZorphyPatch<TaxRate> {
   @override
   Map<String, Object?> toWire() {
     final wire = <String, Object?>{};
-    if (this.category.isSet) wire['category'] = this.category.valueOrNull;
+    if (this.category.isSet)
+      wire['category'] = this.category.valueOrNull?.toWire();
     if (this.createdAt.isSet)
       wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
     if (this.customFields.isSet)
@@ -896,14 +898,14 @@ final class TaxRatePatch implements ZorphyPatch<TaxRate> {
         (key, value) => MapEntry(key, value),
       );
     if (this.customerGroup.isSet)
-      wire['customerGroup'] = this.customerGroup.valueOrNull;
+      wire['customerGroup'] = this.customerGroup.valueOrNull?.toWire();
     if (this.enabled.isSet) wire['enabled'] = this.enabled.valueOrNull;
     if (this.id.isSet) wire['id'] = this.id.valueOrNull;
     if (this.name.isSet) wire['name'] = this.name.valueOrNull;
     if (this.updatedAt.isSet)
       wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
     if (this.value.isSet) wire['value'] = this.value.valueOrNull;
-    if (this.zone.isSet) wire['zone'] = this.zone.valueOrNull;
+    if (this.zone.isSet) wire['zone'] = this.zone.valueOrNull?.toWire();
     return wire;
   }
 
@@ -975,11 +977,25 @@ final class TaxRatePatch implements ZorphyPatch<TaxRate> {
         violations,
       );
       categoryValue = (() {
-        final categoryDecoded = ZorphyPatchWire.as<TaxCategory>(
-          rawValue,
-          '$prefix/category',
-          violations,
-        );
+        final categoryDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/category',
+            violations,
+          );
+          return map == null
+              ? null
+              : TaxCategory.fromWire(map)
+                    .fold<TaxCategory?>((decoded) => decoded, (error) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(
+                          error.violations,
+                          '$prefix/category',
+                        ),
+                      );
+                      return null;
+                    });
+        })();
         return categoryDecoded == null
             ? null
             : PatchValue<TaxCategory>.set(categoryDecoded);
@@ -1041,11 +1057,25 @@ final class TaxRatePatch implements ZorphyPatch<TaxRate> {
       );
       customerGroupValue = (() {
         if (rawValue == null) return PatchValue<CustomerGroup?>.set(null);
-        final customerGroupDecoded = ZorphyPatchWire.as<CustomerGroup>(
-          rawValue,
-          '$prefix/customerGroup',
-          violations,
-        );
+        final customerGroupDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/customerGroup',
+            violations,
+          );
+          return map == null
+              ? null
+              : CustomerGroup.fromWire(map)
+                    .fold<CustomerGroup?>((decoded) => decoded, (error) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(
+                          error.violations,
+                          '$prefix/customerGroup',
+                        ),
+                      );
+                      return null;
+                    });
+        })();
         return customerGroupDecoded == null
             ? null
             : PatchValue<CustomerGroup?>.set(customerGroupDecoded);
@@ -1145,11 +1175,21 @@ final class TaxRatePatch implements ZorphyPatch<TaxRate> {
         violations,
       );
       zoneValue = (() {
-        final zoneDecoded = ZorphyPatchWire.as<Zone>(
-          rawValue,
-          '$prefix/zone',
-          violations,
-        );
+        final zoneDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/zone',
+            violations,
+          );
+          return map == null
+              ? null
+              : Zone.fromWire(map).fold<Zone?>((decoded) => decoded, (error) {
+                  violations.addAll(
+                    ZorphyPatchWire.prefix(error.violations, '$prefix/zone'),
+                  );
+                  return null;
+                });
+        })();
         return zoneDecoded == null ? null : PatchValue<Zone>.set(zoneDecoded);
       })();
     }

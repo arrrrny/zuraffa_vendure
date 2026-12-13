@@ -3,7 +3,8 @@ part of 'password_validation_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class PasswordValidationError implements ZorphyValueBase {
+final class PasswordValidationError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const PasswordValidationError.fromTrusted({
     required this.errorCode,
     required this.message,

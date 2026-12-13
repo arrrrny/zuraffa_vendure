@@ -3,7 +3,8 @@ part of 'email_address_conflict_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class EmailAddressConflictError implements ZorphyValueBase {
+final class EmailAddressConflictError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const EmailAddressConflictError.fromTrusted({
     required this.errorCode,
     required this.message,

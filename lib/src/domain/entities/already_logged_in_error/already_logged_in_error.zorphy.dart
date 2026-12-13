@@ -3,7 +3,8 @@ part of 'already_logged_in_error.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class AlreadyLoggedInError implements ZorphyValueBase {
+final class AlreadyLoggedInError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const AlreadyLoggedInError.fromTrusted({
     required this.errorCode,
     required this.message,

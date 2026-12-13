@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class Channel implements ZorphyEntityBase<String> {
+final class Channel
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   Channel.fromTrusted({
     required List<CurrencyCode> availableCurrencyCodes,
     List<LanguageCode>? availableLanguageCodes,
@@ -1557,15 +1558,16 @@ final class ChannelPatch implements ZorphyPatch<Channel> {
           ? null
           : EnumName(this.defaultLanguageCode.valueOrNull!).name;
     if (this.defaultShippingZone.isSet)
-      wire['defaultShippingZone'] = this.defaultShippingZone.valueOrNull;
+      wire['defaultShippingZone'] = this.defaultShippingZone.valueOrNull
+          ?.toWire();
     if (this.defaultTaxZone.isSet)
-      wire['defaultTaxZone'] = this.defaultTaxZone.valueOrNull;
+      wire['defaultTaxZone'] = this.defaultTaxZone.valueOrNull?.toWire();
     if (this.id.isSet) wire['id'] = this.id.valueOrNull;
     if (this.outOfStockThreshold.isSet)
       wire['outOfStockThreshold'] = this.outOfStockThreshold.valueOrNull;
     if (this.pricesIncludeTax.isSet)
       wire['pricesIncludeTax'] = this.pricesIncludeTax.valueOrNull;
-    if (this.seller.isSet) wire['seller'] = this.seller.valueOrNull;
+    if (this.seller.isSet) wire['seller'] = this.seller.valueOrNull?.toWire();
     if (this.token.isSet) wire['token'] = this.token.valueOrNull;
     if (this.trackInventory.isSet)
       wire['trackInventory'] = this.trackInventory.valueOrNull;
@@ -1861,11 +1863,24 @@ final class ChannelPatch implements ZorphyPatch<Channel> {
       );
       defaultShippingZoneValue = (() {
         if (rawValue == null) return PatchValue<Zone?>.set(null);
-        final defaultShippingZoneDecoded = ZorphyPatchWire.as<Zone>(
-          rawValue,
-          '$prefix/defaultShippingZone',
-          violations,
-        );
+        final defaultShippingZoneDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/defaultShippingZone',
+            violations,
+          );
+          return map == null
+              ? null
+              : Zone.fromWire(map).fold<Zone?>((decoded) => decoded, (error) {
+                  violations.addAll(
+                    ZorphyPatchWire.prefix(
+                      error.violations,
+                      '$prefix/defaultShippingZone',
+                    ),
+                  );
+                  return null;
+                });
+        })();
         return defaultShippingZoneDecoded == null
             ? null
             : PatchValue<Zone?>.set(defaultShippingZoneDecoded);
@@ -1880,11 +1895,24 @@ final class ChannelPatch implements ZorphyPatch<Channel> {
       );
       defaultTaxZoneValue = (() {
         if (rawValue == null) return PatchValue<Zone?>.set(null);
-        final defaultTaxZoneDecoded = ZorphyPatchWire.as<Zone>(
-          rawValue,
-          '$prefix/defaultTaxZone',
-          violations,
-        );
+        final defaultTaxZoneDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/defaultTaxZone',
+            violations,
+          );
+          return map == null
+              ? null
+              : Zone.fromWire(map).fold<Zone?>((decoded) => decoded, (error) {
+                  violations.addAll(
+                    ZorphyPatchWire.prefix(
+                      error.violations,
+                      '$prefix/defaultTaxZone',
+                    ),
+                  );
+                  return null;
+                });
+        })();
         return defaultTaxZoneDecoded == null
             ? null
             : PatchValue<Zone?>.set(defaultTaxZoneDecoded);
@@ -1952,11 +1980,23 @@ final class ChannelPatch implements ZorphyPatch<Channel> {
       );
       sellerValue = (() {
         if (rawValue == null) return PatchValue<Seller?>.set(null);
-        final sellerDecoded = ZorphyPatchWire.as<Seller>(
-          rawValue,
-          '$prefix/seller',
-          violations,
-        );
+        final sellerDecoded = (() {
+          final map = ZorphyPatchWire.asObject(
+            rawValue,
+            '$prefix/seller',
+            violations,
+          );
+          return map == null
+              ? null
+              : Seller.fromWire(map).fold<Seller?>((decoded) => decoded, (
+                  error,
+                ) {
+                  violations.addAll(
+                    ZorphyPatchWire.prefix(error.violations, '$prefix/seller'),
+                  );
+                  return null;
+                });
+        })();
         return sellerDecoded == null
             ? null
             : PatchValue<Seller?>.set(sellerDecoded);
@@ -2068,8 +2108,12 @@ class ChannelMockData {
 
   static Channel single({int seed = 0, int depth = 0}) {
     return Channel.fromTrusted(
-      availableCurrencyCodes: [],
-      availableLanguageCodes: [],
+      availableCurrencyCodes: [
+        CurrencyCode.values[seed % CurrencyCode.values.length],
+      ],
+      availableLanguageCodes: [
+        LanguageCode.values[seed % LanguageCode.values.length],
+      ],
       code: 'code-${seed}',
       createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
       currencyCode: CurrencyCode.values[seed % CurrencyCode.values.length],
@@ -2101,8 +2145,12 @@ class ChannelMockData {
 
   static ChannelPatch samplePatch() {
     var patch = ChannelPatch();
-    patch = patch.withAvailableCurrencyCodes([]);
-    patch = patch.withAvailableLanguageCodes([]);
+    patch = patch.withAvailableCurrencyCodes([
+      CurrencyCode.values[0 % CurrencyCode.values.length],
+    ]);
+    patch = patch.withAvailableLanguageCodes([
+      LanguageCode.values[0 % LanguageCode.values.length],
+    ]);
     patch = patch.withCode('code-${0}');
     patch = patch.withCreatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
