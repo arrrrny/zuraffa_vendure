@@ -479,7 +479,9 @@ class GraphQLVendureDataSource implements VendureDataSource {
       Map<String, dynamic>.from(data),
       convertEnums: false,
     );
-    return fromJson(normalizeEnumWireValues(normalized) as Map<String, dynamic>);
+    return fromJson(
+      normalizeEnumWireValues(normalized) as Map<String, dynamic>,
+    );
   }
 
   /// The raw transport step the source SDK's [_executeGraphQLOperation]
