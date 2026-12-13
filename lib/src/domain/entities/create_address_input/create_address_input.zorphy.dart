@@ -1,32 +1,34 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'create_address_input.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class CreateAddressInput {
-  CreateAddressInput({
-    String? this.city,
-    String? this.company,
-    required String this.countryCode,
-    Map<String, dynamic>? this.customFields,
-    bool? this.defaultBillingAddress,
-    bool? this.defaultShippingAddress,
-    String? this.fullName,
-    String? this.phoneNumber,
-    String? this.postalCode,
-    String? this.province,
-    required String this.streetLine1,
-    String? this.streetLine2,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory CreateAddressInput.fromJson(Map<String, dynamic> json) =>
-      _$CreateAddressInputFromJson(json);
+final class CreateAddressInput implements ZorphyValueBase {
+  CreateAddressInput.fromTrusted({
+    this.city,
+    this.company,
+    required this.countryCode,
+    Map<String, dynamic>? customFields,
+    this.defaultBillingAddress,
+    this.defaultShippingAddress,
+    this.fullName,
+    this.phoneNumber,
+    this.postalCode,
+    this.province,
+    required this.streetLine1,
+    this.streetLine2,
+  }) : customFields = customFields == null
+           ? null
+           : Map<String, dynamic>.of(customFields);
 
   final String? city;
 
@@ -52,730 +54,964 @@ class CreateAddressInput {
 
   final String? streetLine2;
 
-  CreateAddressInput copyWith({
-    String? city,
-    String? company,
-    String? countryCode,
-    Map<String, dynamic>? customFields,
-    bool? defaultBillingAddress,
-    bool? defaultShippingAddress,
-    String? fullName,
-    String? phoneNumber,
-    String? postalCode,
-    String? province,
-    String? streetLine1,
-    String? streetLine2,
-  }) {
-    return CreateAddressInput(
-      city: city ?? this.city,
-      company: company ?? this.company,
-      countryCode: countryCode ?? this.countryCode,
-      customFields: customFields ?? this.customFields,
-      defaultBillingAddress:
-          defaultBillingAddress ?? this.defaultBillingAddress,
-      defaultShippingAddress:
-          defaultShippingAddress ?? this.defaultShippingAddress,
-      fullName: fullName ?? this.fullName,
-      phoneNumber: phoneNumber ?? this.phoneNumber,
-      postalCode: postalCode ?? this.postalCode,
-      province: province ?? this.province,
-      streetLine1: streetLine1 ?? this.streetLine1,
-      streetLine2: streetLine2 ?? this.streetLine2,
-    );
-  }
+  static const CreateAddressInputLenses lenses = CreateAddressInputLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  CreateAddressInput copyWithField<T>(
-    Field<CreateAddressInput, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'city':
-        return copyWith(city: value as String?);
-      case 'company':
-        return copyWith(company: value as String?);
-      case 'countryCode':
-        return copyWith(countryCode: value as String);
-      case 'customFields':
-        return copyWith(customFields: value as Map<String, dynamic>?);
-      case 'defaultBillingAddress':
-        return copyWith(defaultBillingAddress: value as bool?);
-      case 'defaultShippingAddress':
-        return copyWith(defaultShippingAddress: value as bool?);
-      case 'fullName':
-        return copyWith(fullName: value as String?);
-      case 'phoneNumber':
-        return copyWith(phoneNumber: value as String?);
-      case 'postalCode':
-        return copyWith(postalCode: value as String?);
-      case 'province':
-        return copyWith(province: value as String?);
-      case 'streetLine1':
-        return copyWith(streetLine1: value as String);
-      case 'streetLine2':
-        return copyWith(streetLine2: value as String?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'CreateAddressInput has no settable field with this name',
-        );
-    }
-  }
+  static const String cityPointer = '/city';
 
-  CreateAddressInput copyWithCreateAddressInput({
-    String? city,
-    String? company,
-    String? countryCode,
-    Map<String, dynamic>? customFields,
-    bool? defaultBillingAddress,
-    bool? defaultShippingAddress,
-    String? fullName,
-    String? phoneNumber,
-    String? postalCode,
-    String? province,
-    String? streetLine1,
-    String? streetLine2,
-  }) {
-    return copyWith(
-      city: city,
-      company: company,
-      countryCode: countryCode,
-      customFields: customFields,
-      defaultBillingAddress: defaultBillingAddress,
-      defaultShippingAddress: defaultShippingAddress,
-      fullName: fullName,
-      phoneNumber: phoneNumber,
-      postalCode: postalCode,
-      province: province,
-      streetLine1: streetLine1,
-      streetLine2: streetLine2,
-    );
-  }
+  static const String companyPointer = '/company';
 
-  CreateAddressInput patchWithCreateAddressInput([
-    CreateAddressInputPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? CreateAddressInputPatch();
-    final _patchMap = _patcher.patchMap;
-    return CreateAddressInput(
-      city: _patchMap.containsKey(CreateAddressInput$.city)
-          ? ((_patchMap[CreateAddressInput$.city] is Function)
-                    ? _patchMap[CreateAddressInput$.city](this.city)
-                    : (_patchMap[CreateAddressInput$.city] is Patch)
-                    ? _patchMap[CreateAddressInput$.city].applyTo(this.city)
-                    : _patchMap[CreateAddressInput$.city])
-                as String?
-          : this.city,
-      company: _patchMap.containsKey(CreateAddressInput$.company)
-          ? ((_patchMap[CreateAddressInput$.company] is Function)
-                    ? _patchMap[CreateAddressInput$.company](this.company)
-                    : (_patchMap[CreateAddressInput$.company] is Patch)
-                    ? _patchMap[CreateAddressInput$.company].applyTo(
-                        this.company,
-                      )
-                    : _patchMap[CreateAddressInput$.company])
-                as String?
-          : this.company,
-      countryCode: _patchMap.containsKey(CreateAddressInput$.countryCode)
-          ? ((_patchMap[CreateAddressInput$.countryCode] is Function)
-                    ? _patchMap[CreateAddressInput$.countryCode](
-                        this.countryCode,
-                      )
-                    : (_patchMap[CreateAddressInput$.countryCode] is Patch)
-                    ? _patchMap[CreateAddressInput$.countryCode].applyTo(
-                        this.countryCode,
-                      )
-                    : _patchMap[CreateAddressInput$.countryCode])
-                as String
-          : this.countryCode,
-      customFields: _patchMap.containsKey(CreateAddressInput$.customFields)
-          ? ((_patchMap[CreateAddressInput$.customFields] is Function)
-                    ? _patchMap[CreateAddressInput$.customFields](
-                        this.customFields,
-                      )
-                    : (_patchMap[CreateAddressInput$.customFields] is Patch)
-                    ? _patchMap[CreateAddressInput$.customFields].applyTo(
-                        this.customFields,
-                      )
-                    : _patchMap[CreateAddressInput$.customFields])
-                as Map<String, dynamic>?
-          : this.customFields,
-      defaultBillingAddress:
-          _patchMap.containsKey(CreateAddressInput$.defaultBillingAddress)
-          ? ((_patchMap[CreateAddressInput$.defaultBillingAddress] is Function)
-                    ? _patchMap[CreateAddressInput$.defaultBillingAddress](
-                        this.defaultBillingAddress,
-                      )
-                    : (_patchMap[CreateAddressInput$.defaultBillingAddress]
-                          is Patch)
-                    ? _patchMap[CreateAddressInput$.defaultBillingAddress]
-                          .applyTo(this.defaultBillingAddress)
-                    : _patchMap[CreateAddressInput$.defaultBillingAddress])
-                as bool?
-          : this.defaultBillingAddress,
-      defaultShippingAddress:
-          _patchMap.containsKey(CreateAddressInput$.defaultShippingAddress)
-          ? ((_patchMap[CreateAddressInput$.defaultShippingAddress] is Function)
-                    ? _patchMap[CreateAddressInput$.defaultShippingAddress](
-                        this.defaultShippingAddress,
-                      )
-                    : (_patchMap[CreateAddressInput$.defaultShippingAddress]
-                          is Patch)
-                    ? _patchMap[CreateAddressInput$.defaultShippingAddress]
-                          .applyTo(this.defaultShippingAddress)
-                    : _patchMap[CreateAddressInput$.defaultShippingAddress])
-                as bool?
-          : this.defaultShippingAddress,
-      fullName: _patchMap.containsKey(CreateAddressInput$.fullName)
-          ? ((_patchMap[CreateAddressInput$.fullName] is Function)
-                    ? _patchMap[CreateAddressInput$.fullName](this.fullName)
-                    : (_patchMap[CreateAddressInput$.fullName] is Patch)
-                    ? _patchMap[CreateAddressInput$.fullName].applyTo(
-                        this.fullName,
-                      )
-                    : _patchMap[CreateAddressInput$.fullName])
-                as String?
-          : this.fullName,
-      phoneNumber: _patchMap.containsKey(CreateAddressInput$.phoneNumber)
-          ? ((_patchMap[CreateAddressInput$.phoneNumber] is Function)
-                    ? _patchMap[CreateAddressInput$.phoneNumber](
-                        this.phoneNumber,
-                      )
-                    : (_patchMap[CreateAddressInput$.phoneNumber] is Patch)
-                    ? _patchMap[CreateAddressInput$.phoneNumber].applyTo(
-                        this.phoneNumber,
-                      )
-                    : _patchMap[CreateAddressInput$.phoneNumber])
-                as String?
-          : this.phoneNumber,
-      postalCode: _patchMap.containsKey(CreateAddressInput$.postalCode)
-          ? ((_patchMap[CreateAddressInput$.postalCode] is Function)
-                    ? _patchMap[CreateAddressInput$.postalCode](this.postalCode)
-                    : (_patchMap[CreateAddressInput$.postalCode] is Patch)
-                    ? _patchMap[CreateAddressInput$.postalCode].applyTo(
-                        this.postalCode,
-                      )
-                    : _patchMap[CreateAddressInput$.postalCode])
-                as String?
-          : this.postalCode,
-      province: _patchMap.containsKey(CreateAddressInput$.province)
-          ? ((_patchMap[CreateAddressInput$.province] is Function)
-                    ? _patchMap[CreateAddressInput$.province](this.province)
-                    : (_patchMap[CreateAddressInput$.province] is Patch)
-                    ? _patchMap[CreateAddressInput$.province].applyTo(
-                        this.province,
-                      )
-                    : _patchMap[CreateAddressInput$.province])
-                as String?
-          : this.province,
-      streetLine1: _patchMap.containsKey(CreateAddressInput$.streetLine1)
-          ? ((_patchMap[CreateAddressInput$.streetLine1] is Function)
-                    ? _patchMap[CreateAddressInput$.streetLine1](
-                        this.streetLine1,
-                      )
-                    : (_patchMap[CreateAddressInput$.streetLine1] is Patch)
-                    ? _patchMap[CreateAddressInput$.streetLine1].applyTo(
-                        this.streetLine1,
-                      )
-                    : _patchMap[CreateAddressInput$.streetLine1])
-                as String
-          : this.streetLine1,
-      streetLine2: _patchMap.containsKey(CreateAddressInput$.streetLine2)
-          ? ((_patchMap[CreateAddressInput$.streetLine2] is Function)
-                    ? _patchMap[CreateAddressInput$.streetLine2](
-                        this.streetLine2,
-                      )
-                    : (_patchMap[CreateAddressInput$.streetLine2] is Patch)
-                    ? _patchMap[CreateAddressInput$.streetLine2].applyTo(
-                        this.streetLine2,
-                      )
-                    : _patchMap[CreateAddressInput$.streetLine2])
-                as String?
-          : this.streetLine2,
-    );
-  }
+  static const String countryCodePointer = '/countryCode';
+
+  static const String customFieldsPointer = '/customFields';
+
+  static const String defaultBillingAddressPointer = '/defaultBillingAddress';
+
+  static const String defaultShippingAddressPointer = '/defaultShippingAddress';
+
+  static const String fullNamePointer = '/fullName';
+
+  static const String phoneNumberPointer = '/phoneNumber';
+
+  static const String postalCodePointer = '/postalCode';
+
+  static const String provincePointer = '/province';
+
+  static const String streetLine1Pointer = '/streetLine1';
+
+  static const String streetLine2Pointer = '/streetLine2';
+
+  CreateAddressInputCopyWith get copyWith => _CreateAddressInputCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is CreateAddressInput &&
-        city == other.city &&
-        company == other.company &&
-        countryCode == other.countryCode &&
-        customFields == other.customFields &&
-        defaultBillingAddress == other.defaultBillingAddress &&
-        defaultShippingAddress == other.defaultShippingAddress &&
-        fullName == other.fullName &&
-        phoneNumber == other.phoneNumber &&
-        postalCode == other.postalCode &&
-        province == other.province &&
-        streetLine1 == other.streetLine1 &&
-        streetLine2 == other.streetLine2;
+        this.city == other.city &&
+        this.company == other.company &&
+        this.countryCode == other.countryCode &&
+        ZorphyCollections.equals(this.customFields, other.customFields) &&
+        this.defaultBillingAddress == other.defaultBillingAddress &&
+        this.defaultShippingAddress == other.defaultShippingAddress &&
+        this.fullName == other.fullName &&
+        this.phoneNumber == other.phoneNumber &&
+        this.postalCode == other.postalCode &&
+        this.province == other.province &&
+        this.streetLine1 == other.streetLine1 &&
+        this.streetLine2 == other.streetLine2;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.city,
-      this.company,
-      this.countryCode,
-      this.customFields,
-      this.defaultBillingAddress,
-      this.defaultShippingAddress,
-      this.fullName,
-      this.phoneNumber,
-      this.postalCode,
-      this.province,
-      this.streetLine1,
-      this.streetLine2,
+  int get hashCode => Object.hashAll([
+    city,
+    company,
+    countryCode,
+    ZorphyCollections.hash(customFields),
+    defaultBillingAddress,
+    defaultShippingAddress,
+    fullName,
+    phoneNumber,
+    postalCode,
+    province,
+    streetLine1,
+    streetLine2,
+  ]);
+
+  @override
+  String toString() =>
+      'CreateAddressInput(city: ${city}, company: ${company}, countryCode: ${countryCode}, customFields: ${customFields}, defaultBillingAddress: ${defaultBillingAddress}, defaultShippingAddress: ${defaultShippingAddress}, fullName: ${fullName}, phoneNumber: ${phoneNumber}, postalCode: ${postalCode}, province: ${province}, streetLine1: ${streetLine1}, streetLine2: ${streetLine2})';
+
+  static ZorphyBoundaryResult<CreateAddressInput> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<CreateAddressInput>(
+        targetType: 'CreateAddressInput',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'city',
+          'company',
+          'countryCode',
+          'customFields',
+          'defaultBillingAddress',
+          'defaultShippingAddress',
+          'fullName',
+          'phoneNumber',
+          'postalCode',
+          'province',
+          'streetLine1',
+          'streetLine2',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_city = rawMap['city'];
+    String? _city;
+    if (raw_city != null) {
+      _city = _boundaryAs<String>(raw_city, cityPointer, violations);
+    }
+    final Object? raw_company = rawMap['company'];
+    String? _company;
+    if (raw_company != null) {
+      _company = _boundaryAs<String>(raw_company, companyPointer, violations);
+    }
+    final Object? raw_countryCode = rawMap['countryCode'];
+    final String? _countryCode = _boundaryAs<String>(
+      raw_countryCode,
+      countryCodePointer,
+      violations,
+    );
+    final Object? raw_customFields = rawMap['customFields'];
+    Map<String, dynamic>? _customFields;
+    if (raw_customFields != null) {
+      final map_customFields = _boundaryObject(
+        raw_customFields,
+        customFieldsPointer,
+        violations,
+      );
+      if (map_customFields != null) {
+        final decoded_customFields = <String, dynamic>{};
+        for (final entry in map_customFields.entries) {
+          final path_customFields =
+              customFieldsPointer +
+              '/' +
+              ZorphyPatchWire.pointerToken(entry.key);
+          if (map_customFields[entry.key] == null) {
+            decoded_customFields[entry.key] = null;
+          } else {
+            final element_customFields = _boundaryAs<dynamic>(
+              map_customFields[entry.key],
+              path_customFields,
+              violations,
+            );
+            if (element_customFields != null) {
+              decoded_customFields[entry.key] = element_customFields;
+            }
+          }
+        }
+        _customFields = decoded_customFields;
+      }
+    }
+    final Object? raw_defaultBillingAddress = rawMap['defaultBillingAddress'];
+    bool? _defaultBillingAddress;
+    if (raw_defaultBillingAddress != null) {
+      _defaultBillingAddress = _boundaryAs<bool>(
+        raw_defaultBillingAddress,
+        defaultBillingAddressPointer,
+        violations,
+      );
+    }
+    final Object? raw_defaultShippingAddress = rawMap['defaultShippingAddress'];
+    bool? _defaultShippingAddress;
+    if (raw_defaultShippingAddress != null) {
+      _defaultShippingAddress = _boundaryAs<bool>(
+        raw_defaultShippingAddress,
+        defaultShippingAddressPointer,
+        violations,
+      );
+    }
+    final Object? raw_fullName = rawMap['fullName'];
+    String? _fullName;
+    if (raw_fullName != null) {
+      _fullName = _boundaryAs<String>(
+        raw_fullName,
+        fullNamePointer,
+        violations,
+      );
+    }
+    final Object? raw_phoneNumber = rawMap['phoneNumber'];
+    String? _phoneNumber;
+    if (raw_phoneNumber != null) {
+      _phoneNumber = _boundaryAs<String>(
+        raw_phoneNumber,
+        phoneNumberPointer,
+        violations,
+      );
+    }
+    final Object? raw_postalCode = rawMap['postalCode'];
+    String? _postalCode;
+    if (raw_postalCode != null) {
+      _postalCode = _boundaryAs<String>(
+        raw_postalCode,
+        postalCodePointer,
+        violations,
+      );
+    }
+    final Object? raw_province = rawMap['province'];
+    String? _province;
+    if (raw_province != null) {
+      _province = _boundaryAs<String>(
+        raw_province,
+        provincePointer,
+        violations,
+      );
+    }
+    final Object? raw_streetLine1 = rawMap['streetLine1'];
+    final String? _streetLine1 = _boundaryAs<String>(
+      raw_streetLine1,
+      streetLine1Pointer,
+      violations,
+    );
+    final Object? raw_streetLine2 = rawMap['streetLine2'];
+    String? _streetLine2;
+    if (raw_streetLine2 != null) {
+      _streetLine2 = _boundaryAs<String>(
+        raw_streetLine2,
+        streetLine2Pointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<CreateAddressInput>(
+        targetType: 'CreateAddressInput',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<CreateAddressInput>(
+      CreateAddressInput.fromTrusted(
+        city: _city,
+        company: _company,
+        countryCode: _countryCode!,
+        customFields: _customFields,
+        defaultBillingAddress: _defaultBillingAddress,
+        defaultShippingAddress: _defaultShippingAddress,
+        fullName: _fullName,
+        phoneNumber: _phoneNumber,
+        postalCode: _postalCode,
+        province: _province,
+        streetLine1: _streetLine1!,
+        streetLine2: _streetLine2,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'CreateAddressInput(' +
-        'city: ${city}' +
-        ', ' +
-        'company: ${company}' +
-        ', ' +
-        'countryCode: ${countryCode}' +
-        ', ' +
-        'customFields: ${customFields}' +
-        ', ' +
-        'defaultBillingAddress: ${defaultBillingAddress}' +
-        ', ' +
-        'defaultShippingAddress: ${defaultShippingAddress}' +
-        ', ' +
-        'fullName: ${fullName}' +
-        ', ' +
-        'phoneNumber: ${phoneNumber}' +
-        ', ' +
-        'postalCode: ${postalCode}' +
-        ', ' +
-        'province: ${province}' +
-        ', ' +
-        'streetLine1: ${streetLine1}' +
-        ', ' +
-        'streetLine2: ${streetLine2})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$CreateAddressInputToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding CreateAddressInput',
+      );
     }
-    return json;
-  }
-}
-
-extension CreateAddressInputPropertyHelpers on CreateAddressInput {
-  bool get hasCity {
-    return this.city?.isNotEmpty == true;
-  }
-
-  bool get noCity {
-    return this.city?.isEmpty ?? true;
-  }
-
-  String get cityRequired {
-    return this.city ?? (throw StateError('city is required but was null'));
-  }
-
-  bool get hasCompany {
-    return this.company?.isNotEmpty == true;
-  }
-
-  bool get noCompany {
-    return this.company?.isEmpty ?? true;
-  }
-
-  String get companyRequired {
-    return this.company ??
-        (throw StateError('company is required but was null'));
-  }
-
-  bool get hasCountryCode {
-    return this.countryCode.isNotEmpty;
-  }
-
-  bool get noCountryCode {
-    return this.countryCode.isEmpty;
-  }
-
-  Map<String, dynamic> get customFieldsRequired {
-    return this.customFields ??
-        (throw StateError('customFields is required but was null'));
-  }
-
-  bool get hasCustomFields {
-    return this.customFields?.isNotEmpty ?? false;
-  }
-
-  bool get noCustomFields {
-    return this.customFields?.isEmpty ?? true;
+    final map = <String, Object?>{};
+    final _city = this.city;
+    if (_city != null) {
+      map['city'] = _city;
+    }
+    final _company = this.company;
+    if (_company != null) {
+      map['company'] = _company;
+    }
+    map['countryCode'] = this.countryCode;
+    final _customFields = this.customFields;
+    if (_customFields != null) {
+      map['customFields'] = _customFields;
+    }
+    final _defaultBillingAddress = this.defaultBillingAddress;
+    if (_defaultBillingAddress != null) {
+      map['defaultBillingAddress'] = _defaultBillingAddress;
+    }
+    final _defaultShippingAddress = this.defaultShippingAddress;
+    if (_defaultShippingAddress != null) {
+      map['defaultShippingAddress'] = _defaultShippingAddress;
+    }
+    final _fullName = this.fullName;
+    if (_fullName != null) {
+      map['fullName'] = _fullName;
+    }
+    final _phoneNumber = this.phoneNumber;
+    if (_phoneNumber != null) {
+      map['phoneNumber'] = _phoneNumber;
+    }
+    final _postalCode = this.postalCode;
+    if (_postalCode != null) {
+      map['postalCode'] = _postalCode;
+    }
+    final _province = this.province;
+    if (_province != null) {
+      map['province'] = _province;
+    }
+    map['streetLine1'] = this.streetLine1;
+    final _streetLine2 = this.streetLine2;
+    if (_streetLine2 != null) {
+      map['streetLine2'] = _streetLine2;
+    }
+    return map;
   }
 
-  bool get hasDefaultBillingAddress {
-    return this.defaultBillingAddress != null;
+  static ZorphyBoundaryResult<CreateAddressInput> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return CreateAddressInput.fromWire(json);
   }
 
-  bool get noDefaultBillingAddress {
-    return this.defaultBillingAddress == null;
-  }
-
-  bool get defaultBillingAddressRequired {
-    return this.defaultBillingAddress ??
-        (throw StateError('defaultBillingAddress is required but was null'));
-  }
-
-  bool get hasDefaultShippingAddress {
-    return this.defaultShippingAddress != null;
-  }
-
-  bool get noDefaultShippingAddress {
-    return this.defaultShippingAddress == null;
-  }
-
-  bool get defaultShippingAddressRequired {
-    return this.defaultShippingAddress ??
-        (throw StateError('defaultShippingAddress is required but was null'));
-  }
-
-  bool get hasFullName {
-    return this.fullName?.isNotEmpty == true;
-  }
-
-  bool get noFullName {
-    return this.fullName?.isEmpty ?? true;
-  }
-
-  String get fullNameRequired {
-    return this.fullName ??
-        (throw StateError('fullName is required but was null'));
-  }
-
-  bool get hasPhoneNumber {
-    return this.phoneNumber?.isNotEmpty == true;
-  }
-
-  bool get noPhoneNumber {
-    return this.phoneNumber?.isEmpty ?? true;
-  }
-
-  String get phoneNumberRequired {
-    return this.phoneNumber ??
-        (throw StateError('phoneNumber is required but was null'));
-  }
-
-  bool get hasPostalCode {
-    return this.postalCode?.isNotEmpty == true;
-  }
-
-  bool get noPostalCode {
-    return this.postalCode?.isEmpty ?? true;
-  }
-
-  String get postalCodeRequired {
-    return this.postalCode ??
-        (throw StateError('postalCode is required but was null'));
-  }
-
-  bool get hasProvince {
-    return this.province?.isNotEmpty == true;
-  }
-
-  bool get noProvince {
-    return this.province?.isEmpty ?? true;
-  }
-
-  String get provinceRequired {
-    return this.province ??
-        (throw StateError('province is required but was null'));
-  }
-
-  bool get hasStreetLine1 {
-    return this.streetLine1.isNotEmpty;
-  }
-
-  bool get noStreetLine1 {
-    return this.streetLine1.isEmpty;
-  }
-
-  bool get hasStreetLine2 {
-    return this.streetLine2?.isNotEmpty == true;
-  }
-
-  bool get noStreetLine2 {
-    return this.streetLine2?.isEmpty ?? true;
-  }
-
-  String get streetLine2Required {
-    return this.streetLine2 ??
-        (throw StateError('streetLine2 is required but was null'));
-  }
-}
-
-extension CreateAddressInputSerialization on CreateAddressInput {
   Map<String, dynamic> toJson() {
-    return _$CreateAddressInputToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [CreateAddressInput].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<CreateAddressInput, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      cityPointer => ZorphyLens<CreateAddressInput, Object?>(
+        path: cityPointer,
+        get: (root) => root.city,
+        set: (root, value) => root.copyWith(city: value as String?),
+      ),
+      companyPointer => ZorphyLens<CreateAddressInput, Object?>(
+        path: companyPointer,
+        get: (root) => root.company,
+        set: (root, value) => root.copyWith(company: value as String?),
+      ),
+      countryCodePointer => ZorphyLens<CreateAddressInput, Object?>(
+        path: countryCodePointer,
+        get: (root) => root.countryCode,
+        set: (root, value) => root.copyWith(countryCode: value as String),
+      ),
+      customFieldsPointer => ZorphyLens<CreateAddressInput, Object?>(
+        path: customFieldsPointer,
+        get: (root) => root.customFields,
+        set: (root, value) =>
+            root.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      defaultBillingAddressPointer => ZorphyLens<CreateAddressInput, Object?>(
+        path: defaultBillingAddressPointer,
+        get: (root) => root.defaultBillingAddress,
+        set: (root, value) =>
+            root.copyWith(defaultBillingAddress: value as bool?),
+      ),
+      defaultShippingAddressPointer => ZorphyLens<CreateAddressInput, Object?>(
+        path: defaultShippingAddressPointer,
+        get: (root) => root.defaultShippingAddress,
+        set: (root, value) =>
+            root.copyWith(defaultShippingAddress: value as bool?),
+      ),
+      fullNamePointer => ZorphyLens<CreateAddressInput, Object?>(
+        path: fullNamePointer,
+        get: (root) => root.fullName,
+        set: (root, value) => root.copyWith(fullName: value as String?),
+      ),
+      phoneNumberPointer => ZorphyLens<CreateAddressInput, Object?>(
+        path: phoneNumberPointer,
+        get: (root) => root.phoneNumber,
+        set: (root, value) => root.copyWith(phoneNumber: value as String?),
+      ),
+      postalCodePointer => ZorphyLens<CreateAddressInput, Object?>(
+        path: postalCodePointer,
+        get: (root) => root.postalCode,
+        set: (root, value) => root.copyWith(postalCode: value as String?),
+      ),
+      provincePointer => ZorphyLens<CreateAddressInput, Object?>(
+        path: provincePointer,
+        get: (root) => root.province,
+        set: (root, value) => root.copyWith(province: value as String?),
+      ),
+      streetLine1Pointer => ZorphyLens<CreateAddressInput, Object?>(
+        path: streetLine1Pointer,
+        get: (root) => root.streetLine1,
+        set: (root, value) => root.copyWith(streetLine1: value as String),
+      ),
+      streetLine2Pointer => ZorphyLens<CreateAddressInput, Object?>(
+        path: streetLine2Pointer,
+        get: (root) => root.streetLine2,
+        set: (root, value) => root.copyWith(streetLine2: value as String?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum CreateAddressInput$ {
-  city,
-  company,
-  countryCode,
-  customFields,
-  defaultBillingAddress,
-  defaultShippingAddress,
-  fullName,
-  phoneNumber,
-  postalCode,
-  province,
-  streetLine1,
-  streetLine2,
+abstract interface class CreateAddressInputCopyWith {
+  CreateAddressInput call({
+    String? city,
+    String? company,
+    String? countryCode,
+    Map<String, dynamic>? customFields,
+    bool? defaultBillingAddress,
+    bool? defaultShippingAddress,
+    String? fullName,
+    String? phoneNumber,
+    String? postalCode,
+    String? province,
+    String? streetLine1,
+    String? streetLine2,
+  });
 }
 
-class CreateAddressInputPatch
-    extends PatchBase<CreateAddressInput, CreateAddressInput$> {
-  CreateAddressInput applyTo(CreateAddressInput entity) {
-    return entity.patchWithCreateAddressInput(this);
-  }
+final class _CreateAddressInputCopyWith implements CreateAddressInputCopyWith {
+  const _CreateAddressInputCopyWith(this._value);
 
-  CreateAddressInputPatch withCity(String? value) {
-    patchMap[CreateAddressInput$.city] = value;
-    return this;
-  }
+  final CreateAddressInput _value;
 
-  CreateAddressInputPatch withCompany(String? value) {
-    patchMap[CreateAddressInput$.company] = value;
-    return this;
-  }
-
-  CreateAddressInputPatch withCountryCode(String? value) {
-    patchMap[CreateAddressInput$.countryCode] = value;
-    return this;
-  }
-
-  CreateAddressInputPatch withCustomFields(Map<String, dynamic>? value) {
-    patchMap[CreateAddressInput$.customFields] = value;
-    return this;
-  }
-
-  CreateAddressInputPatch withDefaultBillingAddress(bool? value) {
-    patchMap[CreateAddressInput$.defaultBillingAddress] = value;
-    return this;
-  }
-
-  CreateAddressInputPatch withDefaultShippingAddress(bool? value) {
-    patchMap[CreateAddressInput$.defaultShippingAddress] = value;
-    return this;
-  }
-
-  CreateAddressInputPatch withFullName(String? value) {
-    patchMap[CreateAddressInput$.fullName] = value;
-    return this;
-  }
-
-  CreateAddressInputPatch withPhoneNumber(String? value) {
-    patchMap[CreateAddressInput$.phoneNumber] = value;
-    return this;
-  }
-
-  CreateAddressInputPatch withPostalCode(String? value) {
-    patchMap[CreateAddressInput$.postalCode] = value;
-    return this;
-  }
-
-  CreateAddressInputPatch withProvince(String? value) {
-    patchMap[CreateAddressInput$.province] = value;
-    return this;
-  }
-
-  CreateAddressInputPatch withStreetLine1(String? value) {
-    patchMap[CreateAddressInput$.streetLine1] = value;
-    return this;
-  }
-
-  CreateAddressInputPatch withStreetLine2(String? value) {
-    patchMap[CreateAddressInput$.streetLine2] = value;
-    return this;
+  @override
+  CreateAddressInput call({
+    Object? city = _sentinel,
+    Object? company = _sentinel,
+    Object? countryCode,
+    Object? customFields = _sentinel,
+    Object? defaultBillingAddress = _sentinel,
+    Object? defaultShippingAddress = _sentinel,
+    Object? fullName = _sentinel,
+    Object? phoneNumber = _sentinel,
+    Object? postalCode = _sentinel,
+    Object? province = _sentinel,
+    Object? streetLine1,
+    Object? streetLine2 = _sentinel,
+  }) {
+    _value;
+    return CreateAddressInput.fromTrusted(
+      city: _zorphyCopyWithIdentical(city, _sentinel)
+          ? _value.city
+          : city as String?,
+      company: _zorphyCopyWithIdentical(company, _sentinel)
+          ? _value.company
+          : company as String?,
+      countryCode: countryCode == null
+          ? _value.countryCode
+          : countryCode as String,
+      customFields: _zorphyCopyWithIdentical(customFields, _sentinel)
+          ? _value.customFields
+          : customFields as Map<String, dynamic>?,
+      defaultBillingAddress:
+          _zorphyCopyWithIdentical(defaultBillingAddress, _sentinel)
+          ? _value.defaultBillingAddress
+          : defaultBillingAddress as bool?,
+      defaultShippingAddress:
+          _zorphyCopyWithIdentical(defaultShippingAddress, _sentinel)
+          ? _value.defaultShippingAddress
+          : defaultShippingAddress as bool?,
+      fullName: _zorphyCopyWithIdentical(fullName, _sentinel)
+          ? _value.fullName
+          : fullName as String?,
+      phoneNumber: _zorphyCopyWithIdentical(phoneNumber, _sentinel)
+          ? _value.phoneNumber
+          : phoneNumber as String?,
+      postalCode: _zorphyCopyWithIdentical(postalCode, _sentinel)
+          ? _value.postalCode
+          : postalCode as String?,
+      province: _zorphyCopyWithIdentical(province, _sentinel)
+          ? _value.province
+          : province as String?,
+      streetLine1: streetLine1 == null
+          ? _value.streetLine1
+          : streetLine1 as String,
+      streetLine2: _zorphyCopyWithIdentical(streetLine2, _sentinel)
+          ? _value.streetLine2
+          : streetLine2 as String?,
+    );
   }
 }
 
-/// Field descriptors for [CreateAddressInput] query construction
+class CreateAddressInputMockData {
+  CreateAddressInputMockData._();
+
+  static CreateAddressInput single({int seed = 0, int depth = 0}) {
+    return CreateAddressInput.fromTrusted(
+      city: 'city-${seed}',
+      company: 'company-${seed}',
+      countryCode: 'countrycode-${seed}',
+      customFields: {},
+      defaultBillingAddress: seed.isEven,
+      defaultShippingAddress: (seed + 645) % 2 == 0,
+      fullName: 'fullname-${seed}',
+      phoneNumber: 'phonenumber-${seed}',
+      postalCode: 'postalcode-${seed}',
+      province: 'province-${seed}',
+      streetLine1: 'streetline1-${seed}',
+      streetLine2: 'streetline2-${seed}',
+    );
+  }
+
+  static CreateAddressInput? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<CreateAddressInput> list({int count = 10}) {
+    return List<CreateAddressInput>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [CreateAddressInput] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `CreateAddressInput.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class CreateAddressInputLenses {
+  const CreateAddressInputLenses();
+
+  ZorphyLens<CreateAddressInput, String?> get city =>
+      const ZorphyLens<CreateAddressInput, String?>(
+        path: CreateAddressInput.cityPointer,
+        get: _getCity,
+        set: _setCity,
+      );
+
+  static String? _getCity(CreateAddressInput root) => root.city;
+
+  static CreateAddressInput _setCity(CreateAddressInput root, String? value) =>
+      root.copyWith(city: value);
+
+  ZorphyLens<CreateAddressInput, String?> get company =>
+      const ZorphyLens<CreateAddressInput, String?>(
+        path: CreateAddressInput.companyPointer,
+        get: _getCompany,
+        set: _setCompany,
+      );
+
+  static String? _getCompany(CreateAddressInput root) => root.company;
+
+  static CreateAddressInput _setCompany(
+    CreateAddressInput root,
+    String? value,
+  ) => root.copyWith(company: value);
+
+  ZorphyLens<CreateAddressInput, String> get countryCode =>
+      const ZorphyLens<CreateAddressInput, String>(
+        path: CreateAddressInput.countryCodePointer,
+        get: _getCountryCode,
+        set: _setCountryCode,
+      );
+
+  static String _getCountryCode(CreateAddressInput root) => root.countryCode;
+
+  static CreateAddressInput _setCountryCode(
+    CreateAddressInput root,
+    String value,
+  ) => root.copyWith(countryCode: value);
+
+  ZorphyLens<CreateAddressInput, Map<String, dynamic>?> get customFields =>
+      const ZorphyLens<CreateAddressInput, Map<String, dynamic>?>(
+        path: CreateAddressInput.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
+
+  static Map<String, dynamic>? _getCustomFields(CreateAddressInput root) =>
+      root.customFields;
+
+  static CreateAddressInput _setCustomFields(
+    CreateAddressInput root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(customFields: value);
+
+  ZorphyLens<CreateAddressInput, bool?> get defaultBillingAddress =>
+      const ZorphyLens<CreateAddressInput, bool?>(
+        path: CreateAddressInput.defaultBillingAddressPointer,
+        get: _getDefaultBillingAddress,
+        set: _setDefaultBillingAddress,
+      );
+
+  static bool? _getDefaultBillingAddress(CreateAddressInput root) =>
+      root.defaultBillingAddress;
+
+  static CreateAddressInput _setDefaultBillingAddress(
+    CreateAddressInput root,
+    bool? value,
+  ) => root.copyWith(defaultBillingAddress: value);
+
+  ZorphyLens<CreateAddressInput, bool?> get defaultShippingAddress =>
+      const ZorphyLens<CreateAddressInput, bool?>(
+        path: CreateAddressInput.defaultShippingAddressPointer,
+        get: _getDefaultShippingAddress,
+        set: _setDefaultShippingAddress,
+      );
+
+  static bool? _getDefaultShippingAddress(CreateAddressInput root) =>
+      root.defaultShippingAddress;
+
+  static CreateAddressInput _setDefaultShippingAddress(
+    CreateAddressInput root,
+    bool? value,
+  ) => root.copyWith(defaultShippingAddress: value);
+
+  ZorphyLens<CreateAddressInput, String?> get fullName =>
+      const ZorphyLens<CreateAddressInput, String?>(
+        path: CreateAddressInput.fullNamePointer,
+        get: _getFullName,
+        set: _setFullName,
+      );
+
+  static String? _getFullName(CreateAddressInput root) => root.fullName;
+
+  static CreateAddressInput _setFullName(
+    CreateAddressInput root,
+    String? value,
+  ) => root.copyWith(fullName: value);
+
+  ZorphyLens<CreateAddressInput, String?> get phoneNumber =>
+      const ZorphyLens<CreateAddressInput, String?>(
+        path: CreateAddressInput.phoneNumberPointer,
+        get: _getPhoneNumber,
+        set: _setPhoneNumber,
+      );
+
+  static String? _getPhoneNumber(CreateAddressInput root) => root.phoneNumber;
+
+  static CreateAddressInput _setPhoneNumber(
+    CreateAddressInput root,
+    String? value,
+  ) => root.copyWith(phoneNumber: value);
+
+  ZorphyLens<CreateAddressInput, String?> get postalCode =>
+      const ZorphyLens<CreateAddressInput, String?>(
+        path: CreateAddressInput.postalCodePointer,
+        get: _getPostalCode,
+        set: _setPostalCode,
+      );
+
+  static String? _getPostalCode(CreateAddressInput root) => root.postalCode;
+
+  static CreateAddressInput _setPostalCode(
+    CreateAddressInput root,
+    String? value,
+  ) => root.copyWith(postalCode: value);
+
+  ZorphyLens<CreateAddressInput, String?> get province =>
+      const ZorphyLens<CreateAddressInput, String?>(
+        path: CreateAddressInput.provincePointer,
+        get: _getProvince,
+        set: _setProvince,
+      );
+
+  static String? _getProvince(CreateAddressInput root) => root.province;
+
+  static CreateAddressInput _setProvince(
+    CreateAddressInput root,
+    String? value,
+  ) => root.copyWith(province: value);
+
+  ZorphyLens<CreateAddressInput, String> get streetLine1 =>
+      const ZorphyLens<CreateAddressInput, String>(
+        path: CreateAddressInput.streetLine1Pointer,
+        get: _getStreetLine1,
+        set: _setStreetLine1,
+      );
+
+  static String _getStreetLine1(CreateAddressInput root) => root.streetLine1;
+
+  static CreateAddressInput _setStreetLine1(
+    CreateAddressInput root,
+    String value,
+  ) => root.copyWith(streetLine1: value);
+
+  ZorphyLens<CreateAddressInput, String?> get streetLine2 =>
+      const ZorphyLens<CreateAddressInput, String?>(
+        path: CreateAddressInput.streetLine2Pointer,
+        get: _getStreetLine2,
+        set: _setStreetLine2,
+      );
+
+  static String? _getStreetLine2(CreateAddressInput root) => root.streetLine2;
+
+  static CreateAddressInput _setStreetLine2(
+    CreateAddressInput root,
+    String? value,
+  ) => root.copyWith(streetLine2: value);
+}
+
+/// Typed field descriptors over [CreateAddressInput] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `CreateAddressInputFields.all`.
 abstract final class CreateAddressInputFields {
-  static const city = Field<CreateAddressInput, String?>('city', _$city);
+  static const ZorphyField<CreateAddressInput, String?> city =
+      ZorphyField<CreateAddressInput, String?>(
+        name: 'city',
+        jsonKey: 'city',
+        pointer: CreateAddressInput.cityPointer,
+        get: _getCity,
+        set: _setCity,
+      );
 
-  static const company = Field<CreateAddressInput, String?>(
-    'company',
-    _$company,
+  static const ZorphyField<CreateAddressInput, String?> company =
+      ZorphyField<CreateAddressInput, String?>(
+        name: 'company',
+        jsonKey: 'company',
+        pointer: CreateAddressInput.companyPointer,
+        get: _getCompany,
+        set: _setCompany,
+      );
+
+  static const ZorphyField<CreateAddressInput, String> countryCode =
+      ZorphyField<CreateAddressInput, String>(
+        name: 'countryCode',
+        jsonKey: 'countryCode',
+        pointer: CreateAddressInput.countryCodePointer,
+        get: _getCountryCode,
+        set: _setCountryCode,
+      );
+
+  static const ZorphyField<CreateAddressInput, Map<String, dynamic>?>
+  customFields = ZorphyField<CreateAddressInput, Map<String, dynamic>?>(
+    name: 'customFields',
+    jsonKey: 'customFields',
+    pointer: CreateAddressInput.customFieldsPointer,
+    get: _getCustomFields,
+    set: _setCustomFields,
   );
 
-  static const countryCode = Field<CreateAddressInput, String>(
-    'countryCode',
-    _$countryCode,
-  );
+  static const ZorphyField<CreateAddressInput, bool?> defaultBillingAddress =
+      ZorphyField<CreateAddressInput, bool?>(
+        name: 'defaultBillingAddress',
+        jsonKey: 'defaultBillingAddress',
+        pointer: CreateAddressInput.defaultBillingAddressPointer,
+        get: _getDefaultBillingAddress,
+        set: _setDefaultBillingAddress,
+      );
 
-  static const customFields = Field<CreateAddressInput, Map<String, dynamic>?>(
-    'customFields',
-    _$customFields,
-  );
+  static const ZorphyField<CreateAddressInput, bool?> defaultShippingAddress =
+      ZorphyField<CreateAddressInput, bool?>(
+        name: 'defaultShippingAddress',
+        jsonKey: 'defaultShippingAddress',
+        pointer: CreateAddressInput.defaultShippingAddressPointer,
+        get: _getDefaultShippingAddress,
+        set: _setDefaultShippingAddress,
+      );
 
-  static const defaultBillingAddress = Field<CreateAddressInput, bool?>(
-    'defaultBillingAddress',
-    _$defaultBillingAddress,
-  );
+  static const ZorphyField<CreateAddressInput, String?> fullName =
+      ZorphyField<CreateAddressInput, String?>(
+        name: 'fullName',
+        jsonKey: 'fullName',
+        pointer: CreateAddressInput.fullNamePointer,
+        get: _getFullName,
+        set: _setFullName,
+      );
 
-  static const defaultShippingAddress = Field<CreateAddressInput, bool?>(
-    'defaultShippingAddress',
-    _$defaultShippingAddress,
-  );
+  static const ZorphyField<CreateAddressInput, String?> phoneNumber =
+      ZorphyField<CreateAddressInput, String?>(
+        name: 'phoneNumber',
+        jsonKey: 'phoneNumber',
+        pointer: CreateAddressInput.phoneNumberPointer,
+        get: _getPhoneNumber,
+        set: _setPhoneNumber,
+      );
 
-  static const fullName = Field<CreateAddressInput, String?>(
-    'fullName',
-    _$fullName,
-  );
+  static const ZorphyField<CreateAddressInput, String?> postalCode =
+      ZorphyField<CreateAddressInput, String?>(
+        name: 'postalCode',
+        jsonKey: 'postalCode',
+        pointer: CreateAddressInput.postalCodePointer,
+        get: _getPostalCode,
+        set: _setPostalCode,
+      );
 
-  static const phoneNumber = Field<CreateAddressInput, String?>(
-    'phoneNumber',
-    _$phoneNumber,
-  );
+  static const ZorphyField<CreateAddressInput, String?> province =
+      ZorphyField<CreateAddressInput, String?>(
+        name: 'province',
+        jsonKey: 'province',
+        pointer: CreateAddressInput.provincePointer,
+        get: _getProvince,
+        set: _setProvince,
+      );
 
-  static const postalCode = Field<CreateAddressInput, String?>(
-    'postalCode',
-    _$postalCode,
-  );
+  static const ZorphyField<CreateAddressInput, String> streetLine1 =
+      ZorphyField<CreateAddressInput, String>(
+        name: 'streetLine1',
+        jsonKey: 'streetLine1',
+        pointer: CreateAddressInput.streetLine1Pointer,
+        get: _getStreetLine1,
+        set: _setStreetLine1,
+      );
 
-  static const province = Field<CreateAddressInput, String?>(
-    'province',
-    _$province,
-  );
+  static const ZorphyField<CreateAddressInput, String?> streetLine2 =
+      ZorphyField<CreateAddressInput, String?>(
+        name: 'streetLine2',
+        jsonKey: 'streetLine2',
+        pointer: CreateAddressInput.streetLine2Pointer,
+        get: _getStreetLine2,
+        set: _setStreetLine2,
+      );
 
-  static const streetLine1 = Field<CreateAddressInput, String>(
-    'streetLine1',
-    _$streetLine1,
-  );
+  static final List<ZorphyField<CreateAddressInput, Object?>> all =
+      List.unmodifiable([
+        city.asObject,
+        company.asObject,
+        countryCode.asObject,
+        customFields.asObject,
+        defaultBillingAddress.asObject,
+        defaultShippingAddress.asObject,
+        fullName.asObject,
+        phoneNumber.asObject,
+        postalCode.asObject,
+        province.asObject,
+        streetLine1.asObject,
+        streetLine2.asObject,
+      ]);
 
-  static const streetLine2 = Field<CreateAddressInput, String?>(
-    'streetLine2',
-    _$streetLine2,
-  );
+  static String? _getCity(CreateAddressInput root) => root.city;
 
-  static String? _$city(CreateAddressInput e) {
-    return e.city;
-  }
+  static CreateAddressInput _setCity(CreateAddressInput root, String? value) =>
+      root.copyWith(city: value);
 
-  static String? _$company(CreateAddressInput e) {
-    return e.company;
-  }
+  static String? _getCompany(CreateAddressInput root) => root.company;
 
-  static String _$countryCode(CreateAddressInput e) {
-    return e.countryCode;
-  }
+  static CreateAddressInput _setCompany(
+    CreateAddressInput root,
+    String? value,
+  ) => root.copyWith(company: value);
 
-  static Map<String, dynamic>? _$customFields(CreateAddressInput e) {
-    return e.customFields;
-  }
+  static String _getCountryCode(CreateAddressInput root) => root.countryCode;
 
-  static bool? _$defaultBillingAddress(CreateAddressInput e) {
-    return e.defaultBillingAddress;
-  }
+  static CreateAddressInput _setCountryCode(
+    CreateAddressInput root,
+    String value,
+  ) => root.copyWith(countryCode: value);
 
-  static bool? _$defaultShippingAddress(CreateAddressInput e) {
-    return e.defaultShippingAddress;
-  }
+  static Map<String, dynamic>? _getCustomFields(CreateAddressInput root) =>
+      root.customFields;
 
-  static String? _$fullName(CreateAddressInput e) {
-    return e.fullName;
-  }
+  static CreateAddressInput _setCustomFields(
+    CreateAddressInput root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(customFields: value);
 
-  static String? _$phoneNumber(CreateAddressInput e) {
-    return e.phoneNumber;
-  }
+  static bool? _getDefaultBillingAddress(CreateAddressInput root) =>
+      root.defaultBillingAddress;
 
-  static String? _$postalCode(CreateAddressInput e) {
-    return e.postalCode;
-  }
+  static CreateAddressInput _setDefaultBillingAddress(
+    CreateAddressInput root,
+    bool? value,
+  ) => root.copyWith(defaultBillingAddress: value);
 
-  static String? _$province(CreateAddressInput e) {
-    return e.province;
-  }
+  static bool? _getDefaultShippingAddress(CreateAddressInput root) =>
+      root.defaultShippingAddress;
 
-  static String _$streetLine1(CreateAddressInput e) {
-    return e.streetLine1;
-  }
+  static CreateAddressInput _setDefaultShippingAddress(
+    CreateAddressInput root,
+    bool? value,
+  ) => root.copyWith(defaultShippingAddress: value);
 
-  static String? _$streetLine2(CreateAddressInput e) {
-    return e.streetLine2;
-  }
-}
+  static String? _getFullName(CreateAddressInput root) => root.fullName;
 
-extension CreateAddressInputCompareE on CreateAddressInput {
-  Map<String, dynamic> compareToCreateAddressInput(CreateAddressInput other) {
-    final Map<String, dynamic> diff = {};
+  static CreateAddressInput _setFullName(
+    CreateAddressInput root,
+    String? value,
+  ) => root.copyWith(fullName: value);
 
-    if (city != other.city) {
-      diff['city'] = () => other.city;
-    }
+  static String? _getPhoneNumber(CreateAddressInput root) => root.phoneNumber;
 
-    if (company != other.company) {
-      diff['company'] = () => other.company;
-    }
+  static CreateAddressInput _setPhoneNumber(
+    CreateAddressInput root,
+    String? value,
+  ) => root.copyWith(phoneNumber: value);
 
-    if (countryCode != other.countryCode) {
-      diff['countryCode'] = () => other.countryCode;
-    }
+  static String? _getPostalCode(CreateAddressInput root) => root.postalCode;
 
-    if (customFields != other.customFields) {
-      diff['customFields'] = () => other.customFields;
-    }
+  static CreateAddressInput _setPostalCode(
+    CreateAddressInput root,
+    String? value,
+  ) => root.copyWith(postalCode: value);
 
-    if (defaultBillingAddress != other.defaultBillingAddress) {
-      diff['defaultBillingAddress'] = () => other.defaultBillingAddress;
-    }
+  static String? _getProvince(CreateAddressInput root) => root.province;
 
-    if (defaultShippingAddress != other.defaultShippingAddress) {
-      diff['defaultShippingAddress'] = () => other.defaultShippingAddress;
-    }
+  static CreateAddressInput _setProvince(
+    CreateAddressInput root,
+    String? value,
+  ) => root.copyWith(province: value);
 
-    if (fullName != other.fullName) {
-      diff['fullName'] = () => other.fullName;
-    }
+  static String _getStreetLine1(CreateAddressInput root) => root.streetLine1;
 
-    if (phoneNumber != other.phoneNumber) {
-      diff['phoneNumber'] = () => other.phoneNumber;
-    }
+  static CreateAddressInput _setStreetLine1(
+    CreateAddressInput root,
+    String value,
+  ) => root.copyWith(streetLine1: value);
 
-    if (postalCode != other.postalCode) {
-      diff['postalCode'] = () => other.postalCode;
-    }
+  static String? _getStreetLine2(CreateAddressInput root) => root.streetLine2;
 
-    if (province != other.province) {
-      diff['province'] = () => other.province;
-    }
-
-    if (streetLine1 != other.streetLine1) {
-      diff['streetLine1'] = () => other.streetLine1;
-    }
-
-    if (streetLine2 != other.streetLine2) {
-      diff['streetLine2'] = () => other.streetLine2;
-    }
-    return diff;
-  }
+  static CreateAddressInput _setStreetLine2(
+    CreateAddressInput root,
+    String? value,
+  ) => root.copyWith(streetLine2: value);
 }

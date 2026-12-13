@@ -1,29 +1,36 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'facet.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class Facet {
-  Facet({
-    required String this.code,
-    required DateTime this.createdAt,
-    Map<String, dynamic>? this.customFields,
-    required String this.id,
-    required LanguageCode this.languageCode,
-    required String this.name,
-    List<FacetTranslation>? this.translations,
-    required DateTime this.updatedAt,
-    FacetValueList? this.valueList,
-    List<FacetValue>? this.values,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory Facet.fromJson(Map<String, dynamic> json) => _$FacetFromJson(json);
+final class Facet implements ZorphyEntityBase<String> {
+  Facet.fromTrusted({
+    required this.code,
+    required this.createdAt,
+    Map<String, dynamic>? customFields,
+    required this.id,
+    required this.languageCode,
+    required this.name,
+    List<FacetTranslation>? translations,
+    required this.updatedAt,
+    this.valueList,
+    List<FacetValue>? values,
+  }) : customFields = customFields == null
+           ? null
+           : Map<String, dynamic>.of(customFields),
+       translations = translations == null
+           ? null
+           : List<FacetTranslation>.of(translations),
+       values = values == null ? null : List<FacetValue>.of(values);
 
   final String code;
 
@@ -45,1198 +52,1817 @@ class Facet {
 
   final List<FacetValue>? values;
 
-  Facet copyWith({
-    String? code,
-    DateTime? createdAt,
-    Map<String, dynamic>? customFields,
-    String? id,
-    LanguageCode? languageCode,
-    String? name,
-    List<FacetTranslation>? translations,
-    DateTime? updatedAt,
-    FacetValueList? valueList,
-    List<FacetValue>? values,
-  }) {
-    return Facet(
-      code: code ?? this.code,
-      createdAt: createdAt ?? this.createdAt,
-      customFields: customFields ?? this.customFields,
-      id: id ?? this.id,
-      languageCode: languageCode ?? this.languageCode,
-      name: name ?? this.name,
-      translations: translations ?? this.translations,
-      updatedAt: updatedAt ?? this.updatedAt,
-      valueList: valueList ?? this.valueList,
-      values: values ?? this.values,
-    );
-  }
+  static const FacetLenses lenses = FacetLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  Facet copyWithField<T>(Field<Facet, T> field, T value) {
-    switch (field.name) {
-      case 'code':
-        return copyWith(code: value as String);
-      case 'createdAt':
-        return copyWith(createdAt: value as DateTime);
-      case 'customFields':
-        return copyWith(customFields: value as Map<String, dynamic>?);
-      case 'id':
-        return copyWith(id: value as String);
-      case 'languageCode':
-        return copyWith(languageCode: value as LanguageCode);
-      case 'name':
-        return copyWith(name: value as String);
-      case 'translations':
-        return copyWith(translations: value as List<FacetTranslation>?);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as DateTime);
-      case 'valueList':
-        return copyWith(valueList: value as FacetValueList?);
-      case 'values':
-        return copyWith(values: value as List<FacetValue>?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'Facet has no settable field with this name',
-        );
-    }
-  }
+  static const ZorphySingleKeyDescriptor<Facet> descriptor =
+      _FacetDescriptor._();
 
-  Facet copyWithFacet({
-    String? code,
-    DateTime? createdAt,
-    Map<String, dynamic>? customFields,
-    String? id,
-    LanguageCode? languageCode,
-    String? name,
-    List<FacetTranslation>? translations,
-    DateTime? updatedAt,
-    FacetValueList? valueList,
-    List<FacetValue>? values,
-  }) {
-    return copyWith(
-      code: code,
-      createdAt: createdAt,
-      customFields: customFields,
-      id: id,
-      languageCode: languageCode,
-      name: name,
-      translations: translations,
-      updatedAt: updatedAt,
-      valueList: valueList,
-      values: values,
-    );
-  }
+  static const String codePointer = '/code';
 
-  Facet patchWithFacet([FacetPatch? patchInput]) {
-    final _patcher = patchInput ?? FacetPatch();
-    final _patchMap = _patcher.patchMap;
-    return Facet(
-      code: _patchMap.containsKey(Facet$.code)
-          ? ((_patchMap[Facet$.code] is Function)
-                    ? _patchMap[Facet$.code](this.code)
-                    : (_patchMap[Facet$.code] is Patch)
-                    ? _patchMap[Facet$.code].applyTo(this.code)
-                    : _patchMap[Facet$.code])
-                as String
-          : this.code,
-      createdAt: _patchMap.containsKey(Facet$.createdAt)
-          ? ((_patchMap[Facet$.createdAt] is Function)
-                    ? _patchMap[Facet$.createdAt](this.createdAt)
-                    : (_patchMap[Facet$.createdAt] is Patch)
-                    ? _patchMap[Facet$.createdAt].applyTo(this.createdAt)
-                    : _patchMap[Facet$.createdAt])
-                as DateTime
-          : this.createdAt,
-      customFields: _patchMap.containsKey(Facet$.customFields)
-          ? ((_patchMap[Facet$.customFields] is Function)
-                    ? _patchMap[Facet$.customFields](this.customFields)
-                    : (_patchMap[Facet$.customFields] is Patch)
-                    ? _patchMap[Facet$.customFields].applyTo(this.customFields)
-                    : _patchMap[Facet$.customFields])
-                as Map<String, dynamic>?
-          : this.customFields,
-      id: _patchMap.containsKey(Facet$.id)
-          ? ((_patchMap[Facet$.id] is Function)
-                    ? _patchMap[Facet$.id](this.id)
-                    : (_patchMap[Facet$.id] is Patch)
-                    ? _patchMap[Facet$.id].applyTo(this.id)
-                    : _patchMap[Facet$.id])
-                as String
-          : this.id,
-      languageCode: _patchMap.containsKey(Facet$.languageCode)
-          ? ((_patchMap[Facet$.languageCode] is Function)
-                    ? _patchMap[Facet$.languageCode](this.languageCode)
-                    : (_patchMap[Facet$.languageCode] is Patch)
-                    ? _patchMap[Facet$.languageCode].applyTo(this.languageCode)
-                    : _patchMap[Facet$.languageCode])
-                as LanguageCode
-          : this.languageCode,
-      name: _patchMap.containsKey(Facet$.name_)
-          ? ((_patchMap[Facet$.name_] is Function)
-                    ? _patchMap[Facet$.name_](this.name)
-                    : (_patchMap[Facet$.name_] is Patch)
-                    ? _patchMap[Facet$.name_].applyTo(this.name)
-                    : _patchMap[Facet$.name_])
-                as String
-          : this.name,
-      translations: _patchMap.containsKey(Facet$.translations)
-          ? ((_patchMap[Facet$.translations] is Function)
-                    ? _patchMap[Facet$.translations](this.translations)
-                    : (_patchMap[Facet$.translations] is Patch)
-                    ? _patchMap[Facet$.translations].applyTo(this.translations)
-                    : _patchMap[Facet$.translations])
-                as List<FacetTranslation>?
-          : this.translations,
-      updatedAt: _patchMap.containsKey(Facet$.updatedAt)
-          ? ((_patchMap[Facet$.updatedAt] is Function)
-                    ? _patchMap[Facet$.updatedAt](this.updatedAt)
-                    : (_patchMap[Facet$.updatedAt] is Patch)
-                    ? _patchMap[Facet$.updatedAt].applyTo(this.updatedAt)
-                    : _patchMap[Facet$.updatedAt])
-                as DateTime
-          : this.updatedAt,
-      valueList: _patchMap.containsKey(Facet$.valueList)
-          ? ((_patchMap[Facet$.valueList] is Function)
-                    ? _patchMap[Facet$.valueList](this.valueList)
-                    : (_patchMap[Facet$.valueList] is Patch)
-                    ? _patchMap[Facet$.valueList].applyTo(this.valueList)
-                    : _patchMap[Facet$.valueList])
-                as FacetValueList?
-          : this.valueList,
-      values: _patchMap.containsKey(Facet$.values_)
-          ? ((_patchMap[Facet$.values_] is Function)
-                    ? _patchMap[Facet$.values_](this.values)
-                    : (_patchMap[Facet$.values_] is Patch)
-                    ? _patchMap[Facet$.values_].applyTo(this.values)
-                    : _patchMap[Facet$.values_])
-                as List<FacetValue>?
-          : this.values,
-    );
-  }
+  static const String createdAtPointer = '/createdAt';
+
+  static const String customFieldsPointer = '/customFields';
+
+  static const String idPointer = '/id';
+
+  static const String languageCodePointer = '/languageCode';
+
+  static const String namePointer = '/name';
+
+  static const String translationsPointer = '/translations';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  static const String valueListPointer = '/valueList';
+
+  static const String valuesPointer = '/values';
+
+  FacetCopyWith get copyWith => _FacetCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is Facet &&
-        code == other.code &&
-        createdAt == other.createdAt &&
-        customFields == other.customFields &&
-        id == other.id &&
-        languageCode == other.languageCode &&
-        name == other.name &&
-        translations == other.translations &&
-        updatedAt == other.updatedAt &&
-        valueList == other.valueList &&
-        values == other.values;
+        this.code == other.code &&
+        this.createdAt == other.createdAt &&
+        ZorphyCollections.equals(this.customFields, other.customFields) &&
+        this.id == other.id &&
+        this.languageCode == other.languageCode &&
+        this.name == other.name &&
+        ZorphyCollections.equals(this.translations, other.translations) &&
+        this.updatedAt == other.updatedAt &&
+        this.valueList == other.valueList &&
+        ZorphyCollections.equals(this.values, other.values);
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.code,
-      this.createdAt,
-      this.customFields,
-      this.id,
-      this.languageCode,
-      this.name,
-      this.translations,
-      this.updatedAt,
-      this.valueList,
-      this.values,
+  int get hashCode => Object.hashAll([
+    code,
+    createdAt,
+    ZorphyCollections.hash(customFields),
+    id,
+    languageCode,
+    name,
+    ZorphyCollections.hash(translations),
+    updatedAt,
+    valueList,
+    ZorphyCollections.hash(values),
+  ]);
+
+  @override
+  String toString() =>
+      'Facet(code: ${code}, createdAt: ${createdAt}, customFields: ${customFields}, id: ${id}, languageCode: ${languageCode}, name: ${name}, translations: ${translations}, updatedAt: ${updatedAt}, valueList: ${valueList}, values: ${values})';
+
+  String get principalKey => id;
+
+  static ZorphyBoundaryResult<Facet> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<Facet>(
+        targetType: 'Facet',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'code',
+          'createdAt',
+          'customFields',
+          'id',
+          'languageCode',
+          'name',
+          'translations',
+          'updatedAt',
+          'valueList',
+          'values',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_code = rawMap['code'];
+    final String? _code = _boundaryAs<String>(
+      raw_code,
+      codePointer,
+      violations,
+    );
+    final Object? raw_createdAt = rawMap['createdAt'];
+    final DateTime? _createdAt = _boundaryDateTime(
+      raw_createdAt,
+      createdAtPointer,
+      violations,
+    );
+    final Object? raw_customFields = rawMap['customFields'];
+    Map<String, dynamic>? _customFields;
+    if (raw_customFields != null) {
+      final map_customFields = _boundaryObject(
+        raw_customFields,
+        customFieldsPointer,
+        violations,
+      );
+      if (map_customFields != null) {
+        final decoded_customFields = <String, dynamic>{};
+        for (final entry in map_customFields.entries) {
+          final path_customFields =
+              customFieldsPointer +
+              '/' +
+              ZorphyPatchWire.pointerToken(entry.key);
+          if (map_customFields[entry.key] == null) {
+            decoded_customFields[entry.key] = null;
+          } else {
+            final element_customFields = _boundaryAs<dynamic>(
+              map_customFields[entry.key],
+              path_customFields,
+              violations,
+            );
+            if (element_customFields != null) {
+              decoded_customFields[entry.key] = element_customFields;
+            }
+          }
+        }
+        _customFields = decoded_customFields;
+      }
+    }
+    final Object? raw_id = rawMap['id'];
+    final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
+    final Object? raw_languageCode = rawMap['languageCode'];
+    final LanguageCode? _languageCode =
+        ZorphyPatchWire.enumByName<LanguageCode>(
+          LanguageCode.values,
+          raw_languageCode,
+          languageCodePointer,
+          violations,
+        );
+    final Object? raw_name = rawMap['name'];
+    final String? _name = _boundaryAs<String>(
+      raw_name,
+      namePointer,
+      violations,
+    );
+    final Object? raw_translations = rawMap['translations'];
+    List<FacetTranslation>? _translations;
+    if (raw_translations != null) {
+      final list_translations = _boundaryList(
+        raw_translations,
+        translationsPointer,
+        violations,
+      );
+      if (list_translations != null) {
+        final decoded_translations = <FacetTranslation>[];
+        for (var i = 0; i < list_translations.length; i++) {
+          final path_translations = translationsPointer + '[$i]';
+          final element_translations = _boundaryObject(
+            list_translations[i],
+            path_translations,
+            violations,
+          );
+          if (element_translations != null) {
+            FacetTranslation.fromWire(
+              element_translations,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_translations.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_translations),
+              ),
+            );
+          }
+        }
+        _translations = decoded_translations;
+      }
+    }
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    final DateTime? _updatedAt = _boundaryDateTime(
+      raw_updatedAt,
+      updatedAtPointer,
+      violations,
+    );
+    final Object? raw_valueList = rawMap['valueList'];
+    FacetValueList? _valueList;
+    if (raw_valueList != null) {
+      final map_valueList = _boundaryObject(
+        raw_valueList,
+        valueListPointer,
+        violations,
+      );
+      if (map_valueList != null) {
+        FacetValueList.fromWire(
+          map_valueList,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _valueList = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, valueListPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_values = rawMap['values'];
+    List<FacetValue>? _values;
+    if (raw_values != null) {
+      final list_values = _boundaryList(raw_values, valuesPointer, violations);
+      if (list_values != null) {
+        final decoded_values = <FacetValue>[];
+        for (var i = 0; i < list_values.length; i++) {
+          final path_values = valuesPointer + '[$i]';
+          final element_values = _boundaryObject(
+            list_values[i],
+            path_values,
+            violations,
+          );
+          if (element_values != null) {
+            FacetValue.fromWire(
+              element_values,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_values.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_values),
+              ),
+            );
+          }
+        }
+        _values = decoded_values;
+      }
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<Facet>(targetType: 'Facet', violations: violations);
+    }
+    return BoundaryOk<Facet>(
+      Facet.fromTrusted(
+        code: _code!,
+        createdAt: _createdAt!,
+        customFields: _customFields,
+        id: _id!,
+        languageCode: _languageCode!,
+        name: _name!,
+        translations: _translations,
+        updatedAt: _updatedAt!,
+        valueList: _valueList,
+        values: _values,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding Facet',
+      );
+    }
+    final map = <String, Object?>{};
+    map['code'] = this.code;
+    map['createdAt'] = this.createdAt.toIso8601String();
+    final _customFields = this.customFields;
+    if (_customFields != null) {
+      map['customFields'] = _customFields;
+    }
+    map['id'] = this.id;
+    map['languageCode'] = this.languageCode.name;
+    map['name'] = this.name;
+    final _translations = this.translations;
+    if (_translations != null) {
+      map['translations'] = _translations
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    map['updatedAt'] = this.updatedAt.toIso8601String();
+    final _valueList = this.valueList;
+    if (_valueList != null) {
+      map['valueList'] = _valueList.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _values = this.values;
+    if (_values != null) {
+      map['values'] = _values
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<Facet> fromJson(Map<String, dynamic> json) {
+    return Facet.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [Facet].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<Facet, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      codePointer => ZorphyLens<Facet, Object?>(
+        path: codePointer,
+        get: (root) => root.code,
+        set: (root, value) => root.copyWith(code: value as String),
+      ),
+      createdAtPointer => ZorphyLens<Facet, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as DateTime),
+      ),
+      customFieldsPointer => ZorphyLens<Facet, Object?>(
+        path: customFieldsPointer,
+        get: (root) => root.customFields,
+        set: (root, value) =>
+            root.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      idPointer => ZorphyLens<Facet, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String),
+      ),
+      languageCodePointer => ZorphyLens<Facet, Object?>(
+        path: languageCodePointer,
+        get: (root) => root.languageCode,
+        set: (root, value) =>
+            root.copyWith(languageCode: value as LanguageCode),
+      ),
+      namePointer => ZorphyLens<Facet, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as String),
+      ),
+      translationsPointer => ZorphyLens<Facet, Object?>(
+        path: translationsPointer,
+        get: (root) => root.translations,
+        set: (root, value) =>
+            root.copyWith(translations: value as List<FacetTranslation>?),
+      ),
+      updatedAtPointer => ZorphyLens<Facet, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as DateTime),
+      ),
+      valueListPointer => ZorphyLens<Facet, Object?>(
+        path: valueListPointer,
+        get: (root) => root.valueList,
+        set: (root, value) =>
+            root.copyWith(valueList: value as FacetValueList?),
+      ),
+      valuesPointer => ZorphyLens<Facet, Object?>(
+        path: valuesPointer,
+        get: (root) => root.values,
+        set: (root, value) => root.copyWith(values: value as List<FacetValue>?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class FacetCopyWith {
+  Facet call({
+    String? code,
+    DateTime? createdAt,
+    Map<String, dynamic>? customFields,
+    String? id,
+    LanguageCode? languageCode,
+    String? name,
+    List<FacetTranslation>? translations,
+    DateTime? updatedAt,
+    FacetValueList? valueList,
+    List<FacetValue>? values,
+  });
+}
+
+final class _FacetCopyWith implements FacetCopyWith {
+  const _FacetCopyWith(this._value);
+
+  final Facet _value;
+
+  @override
+  Facet call({
+    Object? code,
+    Object? createdAt,
+    Object? customFields = _sentinel,
+    Object? id,
+    Object? languageCode,
+    Object? name,
+    Object? translations = _sentinel,
+    Object? updatedAt,
+    Object? valueList = _sentinel,
+    Object? values = _sentinel,
+  }) {
+    _value;
+    return Facet.fromTrusted(
+      code: code == null ? _value.code : code as String,
+      createdAt: createdAt == null ? _value.createdAt : createdAt as DateTime,
+      customFields: _zorphyCopyWithIdentical(customFields, _sentinel)
+          ? _value.customFields
+          : customFields as Map<String, dynamic>?,
+      id: id == null ? _value.id : id as String,
+      languageCode: languageCode == null
+          ? _value.languageCode
+          : languageCode as LanguageCode,
+      name: name == null ? _value.name : name as String,
+      translations: _zorphyCopyWithIdentical(translations, _sentinel)
+          ? _value.translations
+          : translations as List<FacetTranslation>?,
+      updatedAt: updatedAt == null ? _value.updatedAt : updatedAt as DateTime,
+      valueList: _zorphyCopyWithIdentical(valueList, _sentinel)
+          ? _value.valueList
+          : valueList as FacetValueList?,
+      values: _zorphyCopyWithIdentical(values, _sentinel)
+          ? _value.values
+          : values as List<FacetValue>?,
+    );
+  }
+}
+
+final class FacetPatch implements ZorphyPatch<Facet> {
+  FacetPatch({
+    PatchValue<String> code = const PatchValue.unchanged(),
+    PatchValue<DateTime> createdAt = const PatchValue.unchanged(),
+    PatchValue<Map<String, dynamic>?> customFields =
+        const PatchValue.unchanged(),
+    PatchValue<String> id = const PatchValue.unchanged(),
+    PatchValue<LanguageCode> languageCode = const PatchValue.unchanged(),
+    PatchValue<String> name = const PatchValue.unchanged(),
+    PatchValue<List<FacetTranslation>?> translations =
+        const PatchValue.unchanged(),
+    PatchValue<DateTime> updatedAt = const PatchValue.unchanged(),
+    PatchValue<FacetValueList?> valueList = const PatchValue.unchanged(),
+    PatchValue<List<FacetValue>?> values = const PatchValue.unchanged(),
+  }) : code = code,
+       createdAt = createdAt,
+       customFields = customFields,
+       id = id,
+       languageCode = languageCode,
+       name = name,
+       translations = translations,
+       updatedAt = updatedAt,
+       valueList = valueList,
+       values = values;
+
+  final PatchValue<String> code;
+
+  final PatchValue<DateTime> createdAt;
+
+  final PatchValue<Map<String, dynamic>?> customFields;
+
+  final PatchValue<String> id;
+
+  final PatchValue<LanguageCode> languageCode;
+
+  final PatchValue<String> name;
+
+  final PatchValue<List<FacetTranslation>?> translations;
+
+  final PatchValue<DateTime> updatedAt;
+
+  final PatchValue<FacetValueList?> valueList;
+
+  final PatchValue<List<FacetValue>?> values;
+
+  FacetPatch withCode(String value) {
+    return FacetPatch(
+      code: PatchValue.set(value),
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+      valueList: this.valueList,
+      values: this.values,
+    );
+  }
+
+  FacetPatch withCreatedAt(DateTime value) {
+    return FacetPatch(
+      code: this.code,
+      createdAt: PatchValue.set(value),
+      customFields: this.customFields,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+      valueList: this.valueList,
+      values: this.values,
+    );
+  }
+
+  FacetPatch withCustomFields(Map<String, dynamic>? value) {
+    return FacetPatch(
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: PatchValue.set(value),
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+      valueList: this.valueList,
+      values: this.values,
+    );
+  }
+
+  FacetPatch withId(String value) {
+    return FacetPatch(
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      id: PatchValue.set(value),
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+      valueList: this.valueList,
+      values: this.values,
+    );
+  }
+
+  FacetPatch withLanguageCode(LanguageCode value) {
+    return FacetPatch(
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      id: this.id,
+      languageCode: PatchValue.set(value),
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+      valueList: this.valueList,
+      values: this.values,
+    );
+  }
+
+  FacetPatch withName(String value) {
+    return FacetPatch(
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: PatchValue.set(value),
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+      valueList: this.valueList,
+      values: this.values,
+    );
+  }
+
+  FacetPatch withTranslations(List<FacetTranslation>? value) {
+    return FacetPatch(
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: PatchValue.set(value),
+      updatedAt: this.updatedAt,
+      valueList: this.valueList,
+      values: this.values,
+    );
+  }
+
+  FacetPatch withUpdatedAt(DateTime value) {
+    return FacetPatch(
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: PatchValue.set(value),
+      valueList: this.valueList,
+      values: this.values,
+    );
+  }
+
+  FacetPatch withValueList(FacetValueList? value) {
+    return FacetPatch(
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+      valueList: PatchValue.set(value),
+      values: this.values,
+    );
+  }
+
+  FacetPatch withValues(List<FacetValue>? value) {
+    return FacetPatch(
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+      valueList: this.valueList,
+      values: PatchValue.set(value),
     );
   }
 
   @override
-  String toString() {
-    return 'Facet(' +
-        'code: ${code}' +
-        ', ' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'customFields: ${customFields}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'languageCode: ${languageCode}' +
-        ', ' +
-        'name: ${name}' +
-        ', ' +
-        'translations: ${translations}' +
-        ', ' +
-        'updatedAt: ${updatedAt}' +
-        ', ' +
-        'valueList: ${valueList}' +
-        ', ' +
-        'values: ${values})';
+  bool get isEmpty {
+    return code.isUnchanged &&
+        createdAt.isUnchanged &&
+        customFields.isUnchanged &&
+        id.isUnchanged &&
+        languageCode.isUnchanged &&
+        name.isUnchanged &&
+        translations.isUnchanged &&
+        updatedAt.isUnchanged &&
+        valueList.isUnchanged &&
+        values.isUnchanged;
   }
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$FacetToJson(this);
-    _sanitizeJson(data);
-    return data;
+  @override
+  bool get isNotEmpty {
+    return !isEmpty;
   }
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  @override
+  Set<String> get changedPaths {
+    final paths = <String>{};
+    for (final pointer in this.code.changedPaths) {
+      paths.add(
+        pointer.isEmpty ? Facet.codePointer : '${Facet.codePointer}$pointer',
+      );
     }
-    return json;
-  }
-}
-
-extension FacetPropertyHelpers on Facet {
-  bool get hasCode {
-    return this.code.isNotEmpty;
-  }
-
-  bool get noCode {
-    return this.code.isEmpty;
-  }
-
-  Map<String, dynamic> get customFieldsRequired {
-    return this.customFields ??
-        (throw StateError('customFields is required but was null'));
-  }
-
-  bool get hasCustomFields {
-    return this.customFields?.isNotEmpty ?? false;
-  }
-
-  bool get noCustomFields {
-    return this.customFields?.isEmpty ?? true;
-  }
-
-  bool get hasId {
-    return this.id.isNotEmpty;
-  }
-
-  bool get noId {
-    return this.id.isEmpty;
-  }
-
-  bool get isLanguageCodeAf {
-    return this.languageCode == LanguageCode.af;
-  }
-
-  bool get isLanguageCodeAk {
-    return this.languageCode == LanguageCode.ak;
-  }
-
-  bool get isLanguageCodeAm {
-    return this.languageCode == LanguageCode.am;
-  }
-
-  bool get isLanguageCodeAr {
-    return this.languageCode == LanguageCode.ar;
-  }
-
-  bool get isLanguageCodeAs_ {
-    return this.languageCode == LanguageCode.as_;
-  }
-
-  bool get isLanguageCodeAz {
-    return this.languageCode == LanguageCode.az;
-  }
-
-  bool get isLanguageCodeBe {
-    return this.languageCode == LanguageCode.be;
-  }
-
-  bool get isLanguageCodeBg {
-    return this.languageCode == LanguageCode.bg;
-  }
-
-  bool get isLanguageCodeBm {
-    return this.languageCode == LanguageCode.bm;
-  }
-
-  bool get isLanguageCodeBn {
-    return this.languageCode == LanguageCode.bn;
-  }
-
-  bool get isLanguageCodeBo {
-    return this.languageCode == LanguageCode.bo;
-  }
-
-  bool get isLanguageCodeBr {
-    return this.languageCode == LanguageCode.br;
-  }
-
-  bool get isLanguageCodeBs {
-    return this.languageCode == LanguageCode.bs;
-  }
-
-  bool get isLanguageCodeCa {
-    return this.languageCode == LanguageCode.ca;
-  }
-
-  bool get isLanguageCodeCe {
-    return this.languageCode == LanguageCode.ce;
-  }
-
-  bool get isLanguageCodeCo {
-    return this.languageCode == LanguageCode.co;
-  }
-
-  bool get isLanguageCodeCs {
-    return this.languageCode == LanguageCode.cs;
-  }
-
-  bool get isLanguageCodeCu {
-    return this.languageCode == LanguageCode.cu;
-  }
-
-  bool get isLanguageCodeCy {
-    return this.languageCode == LanguageCode.cy;
-  }
-
-  bool get isLanguageCodeDa {
-    return this.languageCode == LanguageCode.da;
-  }
-
-  bool get isLanguageCodeDe {
-    return this.languageCode == LanguageCode.de;
-  }
-
-  bool get isLanguageCodeDeAt {
-    return this.languageCode == LanguageCode.deAt;
-  }
-
-  bool get isLanguageCodeDeCh {
-    return this.languageCode == LanguageCode.deCh;
-  }
-
-  bool get isLanguageCodeDz {
-    return this.languageCode == LanguageCode.dz;
-  }
-
-  bool get isLanguageCodeEe {
-    return this.languageCode == LanguageCode.ee;
-  }
-
-  bool get isLanguageCodeEl {
-    return this.languageCode == LanguageCode.el;
-  }
-
-  bool get isLanguageCodeEn {
-    return this.languageCode == LanguageCode.en;
-  }
-
-  bool get isLanguageCodeEnAu {
-    return this.languageCode == LanguageCode.enAu;
-  }
-
-  bool get isLanguageCodeEnCa {
-    return this.languageCode == LanguageCode.enCa;
-  }
-
-  bool get isLanguageCodeEnGb {
-    return this.languageCode == LanguageCode.enGb;
-  }
-
-  bool get isLanguageCodeEnUs {
-    return this.languageCode == LanguageCode.enUs;
-  }
-
-  bool get isLanguageCodeEo {
-    return this.languageCode == LanguageCode.eo;
-  }
-
-  bool get isLanguageCodeEs {
-    return this.languageCode == LanguageCode.es;
-  }
-
-  bool get isLanguageCodeEsEs {
-    return this.languageCode == LanguageCode.esEs;
-  }
-
-  bool get isLanguageCodeEsMx {
-    return this.languageCode == LanguageCode.esMx;
-  }
-
-  bool get isLanguageCodeEt {
-    return this.languageCode == LanguageCode.et;
-  }
-
-  bool get isLanguageCodeEu {
-    return this.languageCode == LanguageCode.eu;
-  }
-
-  bool get isLanguageCodeFa {
-    return this.languageCode == LanguageCode.fa;
-  }
-
-  bool get isLanguageCodeFaAf {
-    return this.languageCode == LanguageCode.faAf;
-  }
-
-  bool get isLanguageCodeFf {
-    return this.languageCode == LanguageCode.ff;
-  }
-
-  bool get isLanguageCodeFi {
-    return this.languageCode == LanguageCode.fi;
-  }
-
-  bool get isLanguageCodeFo {
-    return this.languageCode == LanguageCode.fo;
-  }
-
-  bool get isLanguageCodeFr {
-    return this.languageCode == LanguageCode.fr;
-  }
-
-  bool get isLanguageCodeFrCa {
-    return this.languageCode == LanguageCode.frCa;
-  }
-
-  bool get isLanguageCodeFrCh {
-    return this.languageCode == LanguageCode.frCh;
-  }
-
-  bool get isLanguageCodeFy {
-    return this.languageCode == LanguageCode.fy;
-  }
-
-  bool get isLanguageCodeGa {
-    return this.languageCode == LanguageCode.ga;
-  }
-
-  bool get isLanguageCodeGd {
-    return this.languageCode == LanguageCode.gd;
-  }
-
-  bool get isLanguageCodeGl {
-    return this.languageCode == LanguageCode.gl;
-  }
-
-  bool get isLanguageCodeGu {
-    return this.languageCode == LanguageCode.gu;
-  }
-
-  bool get isLanguageCodeGv {
-    return this.languageCode == LanguageCode.gv;
-  }
-
-  bool get isLanguageCodeHa {
-    return this.languageCode == LanguageCode.ha;
-  }
-
-  bool get isLanguageCodeHe {
-    return this.languageCode == LanguageCode.he;
-  }
-
-  bool get isLanguageCodeHi {
-    return this.languageCode == LanguageCode.hi;
-  }
-
-  bool get isLanguageCodeHr {
-    return this.languageCode == LanguageCode.hr;
-  }
-
-  bool get isLanguageCodeHt {
-    return this.languageCode == LanguageCode.ht;
-  }
-
-  bool get isLanguageCodeHu {
-    return this.languageCode == LanguageCode.hu;
-  }
-
-  bool get isLanguageCodeHy {
-    return this.languageCode == LanguageCode.hy;
-  }
-
-  bool get isLanguageCodeIa {
-    return this.languageCode == LanguageCode.ia;
-  }
-
-  bool get isLanguageCodeId {
-    return this.languageCode == LanguageCode.id;
-  }
-
-  bool get isLanguageCodeIg {
-    return this.languageCode == LanguageCode.ig;
-  }
-
-  bool get isLanguageCodeIi {
-    return this.languageCode == LanguageCode.ii;
-  }
-
-  bool get isLanguageCodeIs_ {
-    return this.languageCode == LanguageCode.is_;
-  }
-
-  bool get isLanguageCodeIt {
-    return this.languageCode == LanguageCode.it;
-  }
-
-  bool get isLanguageCodeJa {
-    return this.languageCode == LanguageCode.ja;
-  }
-
-  bool get isLanguageCodeJv {
-    return this.languageCode == LanguageCode.jv;
-  }
-
-  bool get isLanguageCodeKa {
-    return this.languageCode == LanguageCode.ka;
-  }
-
-  bool get isLanguageCodeKi {
-    return this.languageCode == LanguageCode.ki;
-  }
-
-  bool get isLanguageCodeKk {
-    return this.languageCode == LanguageCode.kk;
-  }
-
-  bool get isLanguageCodeKl {
-    return this.languageCode == LanguageCode.kl;
-  }
-
-  bool get isLanguageCodeKm {
-    return this.languageCode == LanguageCode.km;
-  }
-
-  bool get isLanguageCodeKn {
-    return this.languageCode == LanguageCode.kn;
-  }
-
-  bool get isLanguageCodeKo {
-    return this.languageCode == LanguageCode.ko;
-  }
-
-  bool get isLanguageCodeKs {
-    return this.languageCode == LanguageCode.ks;
-  }
-
-  bool get isLanguageCodeKu {
-    return this.languageCode == LanguageCode.ku;
-  }
-
-  bool get isLanguageCodeKw {
-    return this.languageCode == LanguageCode.kw;
-  }
-
-  bool get isLanguageCodeKy {
-    return this.languageCode == LanguageCode.ky;
-  }
-
-  bool get isLanguageCodeLa {
-    return this.languageCode == LanguageCode.la;
-  }
-
-  bool get isLanguageCodeLb {
-    return this.languageCode == LanguageCode.lb;
-  }
-
-  bool get isLanguageCodeLg {
-    return this.languageCode == LanguageCode.lg;
-  }
-
-  bool get isLanguageCodeLn {
-    return this.languageCode == LanguageCode.ln;
-  }
-
-  bool get isLanguageCodeLo {
-    return this.languageCode == LanguageCode.lo;
-  }
-
-  bool get isLanguageCodeLt {
-    return this.languageCode == LanguageCode.lt;
-  }
-
-  bool get isLanguageCodeLu {
-    return this.languageCode == LanguageCode.lu;
-  }
-
-  bool get isLanguageCodeLv {
-    return this.languageCode == LanguageCode.lv;
-  }
-
-  bool get isLanguageCodeMg {
-    return this.languageCode == LanguageCode.mg;
-  }
-
-  bool get isLanguageCodeMi {
-    return this.languageCode == LanguageCode.mi;
-  }
-
-  bool get isLanguageCodeMk {
-    return this.languageCode == LanguageCode.mk;
-  }
-
-  bool get isLanguageCodeMl {
-    return this.languageCode == LanguageCode.ml;
-  }
-
-  bool get isLanguageCodeMn {
-    return this.languageCode == LanguageCode.mn;
-  }
-
-  bool get isLanguageCodeMr {
-    return this.languageCode == LanguageCode.mr;
-  }
-
-  bool get isLanguageCodeMs {
-    return this.languageCode == LanguageCode.ms;
-  }
-
-  bool get isLanguageCodeMt {
-    return this.languageCode == LanguageCode.mt;
-  }
-
-  bool get isLanguageCodeMy {
-    return this.languageCode == LanguageCode.my;
-  }
-
-  bool get isLanguageCodeNb {
-    return this.languageCode == LanguageCode.nb;
-  }
-
-  bool get isLanguageCodeNd {
-    return this.languageCode == LanguageCode.nd;
-  }
-
-  bool get isLanguageCodeNe {
-    return this.languageCode == LanguageCode.ne;
-  }
-
-  bool get isLanguageCodeNl {
-    return this.languageCode == LanguageCode.nl;
-  }
-
-  bool get isLanguageCodeNlBe {
-    return this.languageCode == LanguageCode.nlBe;
-  }
-
-  bool get isLanguageCodeNn {
-    return this.languageCode == LanguageCode.nn;
-  }
-
-  bool get isLanguageCodeNy {
-    return this.languageCode == LanguageCode.ny;
-  }
-
-  bool get isLanguageCodeOm {
-    return this.languageCode == LanguageCode.om;
-  }
-
-  bool get isLanguageCodeOr {
-    return this.languageCode == LanguageCode.or;
-  }
-
-  bool get isLanguageCodeOs {
-    return this.languageCode == LanguageCode.os;
-  }
-
-  bool get isLanguageCodePa {
-    return this.languageCode == LanguageCode.pa;
-  }
-
-  bool get isLanguageCodePl {
-    return this.languageCode == LanguageCode.pl;
-  }
-
-  bool get isLanguageCodePs {
-    return this.languageCode == LanguageCode.ps;
-  }
-
-  bool get isLanguageCodePt {
-    return this.languageCode == LanguageCode.pt;
-  }
-
-  bool get isLanguageCodePtBr {
-    return this.languageCode == LanguageCode.ptBr;
-  }
-
-  bool get isLanguageCodePtPt {
-    return this.languageCode == LanguageCode.ptPt;
-  }
-
-  bool get isLanguageCodeQu {
-    return this.languageCode == LanguageCode.qu;
-  }
-
-  bool get isLanguageCodeRm {
-    return this.languageCode == LanguageCode.rm;
-  }
-
-  bool get isLanguageCodeRn {
-    return this.languageCode == LanguageCode.rn;
-  }
-
-  bool get isLanguageCodeRo {
-    return this.languageCode == LanguageCode.ro;
-  }
-
-  bool get isLanguageCodeRoMd {
-    return this.languageCode == LanguageCode.roMd;
-  }
-
-  bool get isLanguageCodeRu {
-    return this.languageCode == LanguageCode.ru;
-  }
-
-  bool get isLanguageCodeRw {
-    return this.languageCode == LanguageCode.rw;
-  }
-
-  bool get isLanguageCodeSa {
-    return this.languageCode == LanguageCode.sa;
-  }
-
-  bool get isLanguageCodeSd {
-    return this.languageCode == LanguageCode.sd;
-  }
-
-  bool get isLanguageCodeSe {
-    return this.languageCode == LanguageCode.se;
-  }
-
-  bool get isLanguageCodeSg {
-    return this.languageCode == LanguageCode.sg;
-  }
-
-  bool get isLanguageCodeSi {
-    return this.languageCode == LanguageCode.si;
-  }
-
-  bool get isLanguageCodeSk {
-    return this.languageCode == LanguageCode.sk;
-  }
-
-  bool get isLanguageCodeSl {
-    return this.languageCode == LanguageCode.sl;
-  }
-
-  bool get isLanguageCodeSm {
-    return this.languageCode == LanguageCode.sm;
-  }
-
-  bool get isLanguageCodeSn {
-    return this.languageCode == LanguageCode.sn;
-  }
-
-  bool get isLanguageCodeSo {
-    return this.languageCode == LanguageCode.so;
-  }
-
-  bool get isLanguageCodeSq {
-    return this.languageCode == LanguageCode.sq;
-  }
-
-  bool get isLanguageCodeSr {
-    return this.languageCode == LanguageCode.sr;
-  }
-
-  bool get isLanguageCodeSt {
-    return this.languageCode == LanguageCode.st;
-  }
-
-  bool get isLanguageCodeSu {
-    return this.languageCode == LanguageCode.su;
-  }
-
-  bool get isLanguageCodeSv {
-    return this.languageCode == LanguageCode.sv;
-  }
-
-  bool get isLanguageCodeSw {
-    return this.languageCode == LanguageCode.sw;
-  }
-
-  bool get isLanguageCodeSwCd {
-    return this.languageCode == LanguageCode.swCd;
-  }
-
-  bool get isLanguageCodeTa {
-    return this.languageCode == LanguageCode.ta;
-  }
-
-  bool get isLanguageCodeTe {
-    return this.languageCode == LanguageCode.te;
-  }
-
-  bool get isLanguageCodeTg {
-    return this.languageCode == LanguageCode.tg;
-  }
-
-  bool get isLanguageCodeTh {
-    return this.languageCode == LanguageCode.th;
-  }
-
-  bool get isLanguageCodeTi {
-    return this.languageCode == LanguageCode.ti;
-  }
-
-  bool get isLanguageCodeTk {
-    return this.languageCode == LanguageCode.tk;
-  }
-
-  bool get isLanguageCodeTo {
-    return this.languageCode == LanguageCode.to;
-  }
-
-  bool get isLanguageCodeTr {
-    return this.languageCode == LanguageCode.tr;
-  }
-
-  bool get isLanguageCodeTt {
-    return this.languageCode == LanguageCode.tt;
-  }
-
-  bool get isLanguageCodeUg {
-    return this.languageCode == LanguageCode.ug;
-  }
-
-  bool get isLanguageCodeUk {
-    return this.languageCode == LanguageCode.uk;
-  }
-
-  bool get isLanguageCodeUr {
-    return this.languageCode == LanguageCode.ur;
-  }
-
-  bool get isLanguageCodeUz {
-    return this.languageCode == LanguageCode.uz;
-  }
-
-  bool get isLanguageCodeVi {
-    return this.languageCode == LanguageCode.vi;
-  }
-
-  bool get isLanguageCodeVo {
-    return this.languageCode == LanguageCode.vo;
-  }
-
-  bool get isLanguageCodeWo {
-    return this.languageCode == LanguageCode.wo;
-  }
-
-  bool get isLanguageCodeXh {
-    return this.languageCode == LanguageCode.xh;
-  }
-
-  bool get isLanguageCodeYi {
-    return this.languageCode == LanguageCode.yi;
-  }
-
-  bool get isLanguageCodeYo {
-    return this.languageCode == LanguageCode.yo;
-  }
-
-  bool get isLanguageCodeZh {
-    return this.languageCode == LanguageCode.zh;
-  }
-
-  bool get isLanguageCodeZhHans {
-    return this.languageCode == LanguageCode.zhHans;
-  }
-
-  bool get isLanguageCodeZhHant {
-    return this.languageCode == LanguageCode.zhHant;
-  }
-
-  bool get isLanguageCodeZu {
-    return this.languageCode == LanguageCode.zu;
-  }
-
-  bool get hasName {
-    return this.name.isNotEmpty;
-  }
-
-  bool get noName {
-    return this.name.isEmpty;
-  }
-
-  List<FacetTranslation> get translationsRequired {
-    return this.translations ??
-        (throw StateError('translations is required but was null'));
-  }
-
-  bool get hasTranslations {
-    return this.translations?.isNotEmpty ?? false;
-  }
-
-  bool get noTranslations {
-    return this.translations?.isEmpty ?? true;
-  }
-
-  bool get hasValueList {
-    return this.valueList != null;
-  }
-
-  bool get noValueList {
-    return this.valueList == null;
-  }
-
-  FacetValueList get valueListRequired {
-    return this.valueList ??
-        (throw StateError('valueList is required but was null'));
-  }
-
-  List<FacetValue> get valuesRequired {
-    return this.values ?? (throw StateError('values is required but was null'));
-  }
-
-  bool get hasValues {
-    return this.values?.isNotEmpty ?? false;
-  }
-
-  bool get noValues {
-    return this.values?.isEmpty ?? true;
-  }
-}
-
-extension FacetSerialization on Facet {
-  Map<String, dynamic> toJson() {
-    return _$FacetToJson(this);
-  }
-}
-
-enum Facet$ {
-  code,
-  createdAt,
-  customFields,
-  id,
-  languageCode,
-  name_,
-  translations,
-  updatedAt,
-  valueList,
-  values_,
-}
-
-class FacetPatch extends PatchBase<Facet, Facet$> {
-  Facet applyTo(Facet entity) {
-    return entity.patchWithFacet(this);
-  }
-
-  FacetPatch withCode(String? value) {
-    patchMap[Facet$.code] = value;
-    return this;
-  }
-
-  FacetPatch withCreatedAt(DateTime? value) {
-    patchMap[Facet$.createdAt] = value;
-    return this;
-  }
-
-  FacetPatch withCustomFields(Map<String, dynamic>? value) {
-    patchMap[Facet$.customFields] = value;
-    return this;
-  }
-
-  FacetPatch withId(String? value) {
-    patchMap[Facet$.id] = value;
-    return this;
-  }
-
-  FacetPatch withLanguageCode(LanguageCode? value) {
-    patchMap[Facet$.languageCode] = value;
-    return this;
-  }
-
-  FacetPatch withName(String? value) {
-    patchMap[Facet$.name_] = value;
-    return this;
-  }
-
-  FacetPatch withTranslations(List<FacetTranslation>? value) {
-    patchMap[Facet$.translations] = value;
-    return this;
-  }
-
-  FacetPatch updateTranslationsAt(
-    int index,
-    FacetTranslationPatch Function(FacetTranslationPatch) patch,
-  ) {
-    patchMap[Facet$.translations] = (List<dynamic> list) {
-      var updatedList = List<FacetTranslation>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(FacetTranslationPatch())
-            .applyTo(updatedList[index] as FacetTranslation);
-      }
-      return updatedList;
+    for (final pointer in this.createdAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Facet.createdAtPointer
+            : '${Facet.createdAtPointer}$pointer',
+      );
+    }
+    for (final pointer in this.customFields.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Facet.customFieldsPointer
+            : '${Facet.customFieldsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.id.changedPaths) {
+      paths.add(
+        pointer.isEmpty ? Facet.idPointer : '${Facet.idPointer}$pointer',
+      );
+    }
+    for (final pointer in this.languageCode.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Facet.languageCodePointer
+            : '${Facet.languageCodePointer}$pointer',
+      );
+    }
+    for (final pointer in this.name.changedPaths) {
+      paths.add(
+        pointer.isEmpty ? Facet.namePointer : '${Facet.namePointer}$pointer',
+      );
+    }
+    for (final pointer in this.translations.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Facet.translationsPointer
+            : '${Facet.translationsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.updatedAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Facet.updatedAtPointer
+            : '${Facet.updatedAtPointer}$pointer',
+      );
+    }
+    for (final pointer in this.valueList.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Facet.valueListPointer
+            : '${Facet.valueListPointer}$pointer',
+      );
+    }
+    for (final pointer in this.values.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Facet.valuesPointer
+            : '${Facet.valuesPointer}$pointer',
+      );
+    }
+    return paths;
+  }
+
+  @override
+  Facet apply(covariant Facet target) {
+    if (isEmpty) return target;
+    return target.copyWith(
+      code: this.code.isUnchanged ? target.code : this.code.valueOrNull,
+      createdAt: this.createdAt.isUnchanged
+          ? target.createdAt
+          : this.createdAt.valueOrNull,
+      customFields: this.customFields.isUnchanged
+          ? target.customFields
+          : this.customFields.valueOrNull,
+      id: this.id.isUnchanged ? target.id : this.id.valueOrNull,
+      languageCode: this.languageCode.isUnchanged
+          ? target.languageCode
+          : this.languageCode.valueOrNull,
+      name: this.name.isUnchanged ? target.name : this.name.valueOrNull,
+      translations: this.translations.isUnchanged
+          ? target.translations
+          : this.translations.valueOrNull,
+      updatedAt: this.updatedAt.isUnchanged
+          ? target.updatedAt
+          : this.updatedAt.valueOrNull,
+      valueList: this.valueList.isUnchanged
+          ? target.valueList
+          : this.valueList.valueOrNull,
+      values: this.values.isUnchanged ? target.values : this.values.valueOrNull,
+    );
+  }
+
+  @override
+  FacetPatch compose(ZorphyPatch<Facet> next) {
+    if (next.isEmpty) return this;
+    if (next is! FacetPatch) {
+      throw ArgumentError.value(
+        next,
+        'next',
+        'FacetPatch cannot compose ${next.runtimeType}',
+      );
+    }
+    if (isEmpty) return next;
+    return FacetPatch(
+      code: next.code.isUnchanged ? this.code : next.code,
+      createdAt: next.createdAt.isUnchanged ? this.createdAt : next.createdAt,
+      customFields: next.customFields.isUnchanged
+          ? this.customFields
+          : next.customFields,
+      id: next.id.isUnchanged ? this.id : next.id,
+      languageCode: next.languageCode.isUnchanged
+          ? this.languageCode
+          : next.languageCode,
+      name: next.name.isUnchanged ? this.name : next.name,
+      translations: next.translations.isUnchanged
+          ? this.translations
+          : next.translations,
+      updatedAt: next.updatedAt.isUnchanged ? this.updatedAt : next.updatedAt,
+      valueList: next.valueList.isUnchanged ? this.valueList : next.valueList,
+      values: next.values.isUnchanged ? this.values : next.values,
+    );
+  }
+
+  @override
+  FacetPatch invert(Facet before) {
+    return FacetPatch(
+      code: this.code.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.code),
+      createdAt: this.createdAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.createdAt),
+      customFields: this.customFields.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.customFields),
+      id: this.id.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.id),
+      languageCode: this.languageCode.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.languageCode),
+      name: this.name.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.name),
+      translations: this.translations.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.translations),
+      updatedAt: this.updatedAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.updatedAt),
+      valueList: this.valueList.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.valueList),
+      values: this.values.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.values),
+    );
+  }
+
+  @override
+  Map<String, Object?> toWire() {
+    final wire = <String, Object?>{};
+    if (this.code.isSet) wire['code'] = this.code.valueOrNull;
+    if (this.createdAt.isSet)
+      wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
+    if (this.customFields.isSet)
+      wire['customFields'] = this.customFields.valueOrNull?.map(
+        (key, value) => MapEntry(key, value),
+      );
+    if (this.id.isSet) wire['id'] = this.id.valueOrNull;
+    if (this.languageCode.isSet)
+      wire['languageCode'] = this.languageCode.valueOrNull == null
+          ? null
+          : EnumName(this.languageCode.valueOrNull!).name;
+    if (this.name.isSet) wire['name'] = this.name.valueOrNull;
+    if (this.translations.isSet)
+      wire['translations'] = this.translations.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.updatedAt.isSet)
+      wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
+    if (this.valueList.isSet) wire['valueList'] = this.valueList.valueOrNull;
+    if (this.values.isSet)
+      wire['values'] = this.values.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    return wire;
+  }
+
+  Map<String, Object?> toEnvelope({Object? principalKey}) {
+    return <String, Object?>{
+      'entityType': 'Facet',
+      'patchKind': 'Facet',
+      'principalKey': principalKey,
+      'ops': toWire(),
     };
-    return this;
   }
 
-  FacetPatch withUpdatedAt(DateTime? value) {
-    patchMap[Facet$.updatedAt] = value;
-    return this;
+  static FacetPatch diff(Facet previous, Facet next) {
+    if (identical(previous, next)) return FacetPatch();
+    final patch_code = previous.code != next.code
+        ? PatchValue<String>.set(next.code)
+        : const PatchValue<String>.unchanged();
+    final patch_createdAt = previous.createdAt != next.createdAt
+        ? PatchValue<DateTime>.set(next.createdAt)
+        : const PatchValue<DateTime>.unchanged();
+    final patch_customFields =
+        !zorphyCollectionEquals(previous.customFields, next.customFields)
+        ? PatchValue<Map<String, dynamic>?>.set(next.customFields)
+        : const PatchValue<Map<String, dynamic>?>.unchanged();
+    final patch_id = previous.id != next.id
+        ? PatchValue<String>.set(next.id)
+        : const PatchValue<String>.unchanged();
+    final patch_languageCode = previous.languageCode != next.languageCode
+        ? PatchValue<LanguageCode>.set(next.languageCode)
+        : const PatchValue<LanguageCode>.unchanged();
+    final patch_name = previous.name != next.name
+        ? PatchValue<String>.set(next.name)
+        : const PatchValue<String>.unchanged();
+    final patch_translations =
+        !zorphyCollectionEquals(previous.translations, next.translations)
+        ? PatchValue<List<FacetTranslation>?>.set(next.translations)
+        : const PatchValue<List<FacetTranslation>?>.unchanged();
+    final patch_updatedAt = previous.updatedAt != next.updatedAt
+        ? PatchValue<DateTime>.set(next.updatedAt)
+        : const PatchValue<DateTime>.unchanged();
+    final patch_valueList = previous.valueList != next.valueList
+        ? PatchValue<FacetValueList?>.set(next.valueList)
+        : const PatchValue<FacetValueList?>.unchanged();
+    final patch_values = !zorphyCollectionEquals(previous.values, next.values)
+        ? PatchValue<List<FacetValue>?>.set(next.values)
+        : const PatchValue<List<FacetValue>?>.unchanged();
+    return FacetPatch(
+      code: patch_code,
+      createdAt: patch_createdAt,
+      customFields: patch_customFields,
+      id: patch_id,
+      languageCode: patch_languageCode,
+      name: patch_name,
+      translations: patch_translations,
+      updatedAt: patch_updatedAt,
+      valueList: patch_valueList,
+      values: patch_values,
+    );
   }
 
-  FacetPatch withValueList(FacetValueList? value) {
-    patchMap[Facet$.valueList] = value;
-    return this;
-  }
-
-  FacetPatch withValueListPatch(FacetValueListPatch patch) {
-    patchMap[Facet$.valueList] = patch;
-    return this;
-  }
-
-  FacetPatch withValueListPatchFunc(
-    FacetValueListPatch Function(FacetValueListPatch) patch,
-  ) {
-    patchMap[Facet$.valueList] = (dynamic current) {
-      var currentPatch = FacetValueListPatch();
-      return patch(currentPatch).applyTo(current as FacetValueList);
-    };
-    return this;
-  }
-
-  FacetPatch withValues(List<FacetValue>? value) {
-    patchMap[Facet$.values_] = value;
-    return this;
-  }
-
-  FacetPatch updateValuesAt(
-    int index,
-    FacetValuePatch Function(FacetValuePatch) patch,
-  ) {
-    patchMap[Facet$.values_] = (List<dynamic> list) {
-      var updatedList = List<FacetValue>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(FacetValuePatch())
-            .applyTo(updatedList[index] as FacetValue);
-      }
-      return updatedList;
-    };
-    return this;
+  static ZorphyBoundaryResult<FacetPatch> fromWire(Map<String, Object?> raw) {
+    final violations = <FieldViolation>[];
+    final ops = ZorphyPatchWire.opsOf(raw, '', violations);
+    final prefix = ZorphyPatchWire.opsPathOf(raw);
+    PatchValue<String>? codeValue;
+    if (ops != null && ops.containsKey('code')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['code'],
+        '$prefix/code',
+        violations,
+      );
+      codeValue = (() {
+        final codeDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/code',
+          violations,
+        );
+        return codeDecoded == null ? null : PatchValue<String>.set(codeDecoded);
+      })();
+    }
+    PatchValue<DateTime>? createdAtValue;
+    if (ops != null && ops.containsKey('createdAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['createdAt'],
+        '$prefix/createdAt',
+        violations,
+      );
+      createdAtValue = (() {
+        final createdAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/createdAt',
+          violations,
+        );
+        return createdAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(createdAtDecoded);
+      })();
+    }
+    PatchValue<Map<String, dynamic>?>? customFieldsValue;
+    if (ops != null && ops.containsKey('customFields')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['customFields'],
+        '$prefix/customFields',
+        violations,
+      );
+      customFieldsValue = (() {
+        if (rawValue == null)
+          return PatchValue<Map<String, dynamic>?>.set(null);
+        final customFieldsDecoded = ZorphyPatchWire.mapValue<String, dynamic>(
+          rawValue,
+          '$prefix/customFields',
+          violations,
+          decodeKey: (key, keyPath, violations) =>
+              ZorphyPatchWire.as<String>(key, keyPath, violations),
+          decodeValue: (entry, entryPath, violations) =>
+              ZorphyPatchWire.as<dynamic>(
+                entry,
+                entryPath,
+                violations,
+                nullable: true,
+              ),
+        );
+        return customFieldsDecoded == null
+            ? null
+            : PatchValue<Map<String, dynamic>?>.set(customFieldsDecoded);
+      })();
+    }
+    PatchValue<String>? idValue;
+    if (ops != null && ops.containsKey('id')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['id'],
+        '$prefix/id',
+        violations,
+      );
+      idValue = (() {
+        final idDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/id',
+          violations,
+        );
+        return idDecoded == null ? null : PatchValue<String>.set(idDecoded);
+      })();
+    }
+    PatchValue<LanguageCode>? languageCodeValue;
+    if (ops != null && ops.containsKey('languageCode')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['languageCode'],
+        '$prefix/languageCode',
+        violations,
+      );
+      languageCodeValue = (() {
+        final languageCodeDecoded = ZorphyPatchWire.enumByName<LanguageCode>(
+          LanguageCode.values,
+          rawValue,
+          '$prefix/languageCode',
+          violations,
+        );
+        return languageCodeDecoded == null
+            ? null
+            : PatchValue<LanguageCode>.set(languageCodeDecoded);
+      })();
+    }
+    PatchValue<String>? nameValue;
+    if (ops != null && ops.containsKey('name')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['name'],
+        '$prefix/name',
+        violations,
+      );
+      nameValue = (() {
+        final nameDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/name',
+          violations,
+        );
+        return nameDecoded == null ? null : PatchValue<String>.set(nameDecoded);
+      })();
+    }
+    PatchValue<List<FacetTranslation>?>? translationsValue;
+    if (ops != null && ops.containsKey('translations')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['translations'],
+        '$prefix/translations',
+        violations,
+      );
+      translationsValue = (() {
+        if (rawValue == null)
+          return PatchValue<List<FacetTranslation>?>.set(null);
+        final translationsDecoded = ZorphyPatchWire.listValue<FacetTranslation>(
+          rawValue,
+          '$prefix/translations',
+          violations,
+          (element, elementPath, violations) =>
+              ZorphyPatchWire.as<FacetTranslation>(
+                element,
+                elementPath,
+                violations,
+              ),
+        );
+        return translationsDecoded == null
+            ? null
+            : PatchValue<List<FacetTranslation>?>.set(translationsDecoded);
+      })();
+    }
+    PatchValue<DateTime>? updatedAtValue;
+    if (ops != null && ops.containsKey('updatedAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['updatedAt'],
+        '$prefix/updatedAt',
+        violations,
+      );
+      updatedAtValue = (() {
+        final updatedAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/updatedAt',
+          violations,
+        );
+        return updatedAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(updatedAtDecoded);
+      })();
+    }
+    PatchValue<FacetValueList?>? valueListValue;
+    if (ops != null && ops.containsKey('valueList')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['valueList'],
+        '$prefix/valueList',
+        violations,
+      );
+      valueListValue = (() {
+        if (rawValue == null) return PatchValue<FacetValueList?>.set(null);
+        final valueListDecoded = ZorphyPatchWire.as<FacetValueList>(
+          rawValue,
+          '$prefix/valueList',
+          violations,
+        );
+        return valueListDecoded == null
+            ? null
+            : PatchValue<FacetValueList?>.set(valueListDecoded);
+      })();
+    }
+    PatchValue<List<FacetValue>?>? valuesValue;
+    if (ops != null && ops.containsKey('values')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['values'],
+        '$prefix/values',
+        violations,
+      );
+      valuesValue = (() {
+        if (rawValue == null) return PatchValue<List<FacetValue>?>.set(null);
+        final valuesDecoded = ZorphyPatchWire.listValue<FacetValue>(
+          rawValue,
+          '$prefix/values',
+          violations,
+          (element, elementPath, violations) =>
+              ZorphyPatchWire.as<FacetValue>(element, elementPath, violations),
+        );
+        return valuesDecoded == null
+            ? null
+            : PatchValue<List<FacetValue>?>.set(valuesDecoded);
+      })();
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<FacetPatch>(
+        targetType: 'FacetPatch',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<FacetPatch>(
+      FacetPatch(
+        code: codeValue ?? const PatchValue<String>.unchanged(),
+        createdAt: createdAtValue ?? const PatchValue<DateTime>.unchanged(),
+        customFields:
+            customFieldsValue ??
+            const PatchValue<Map<String, dynamic>?>.unchanged(),
+        id: idValue ?? const PatchValue<String>.unchanged(),
+        languageCode:
+            languageCodeValue ?? const PatchValue<LanguageCode>.unchanged(),
+        name: nameValue ?? const PatchValue<String>.unchanged(),
+        translations:
+            translationsValue ??
+            const PatchValue<List<FacetTranslation>?>.unchanged(),
+        updatedAt: updatedAtValue ?? const PatchValue<DateTime>.unchanged(),
+        valueList:
+            valueListValue ?? const PatchValue<FacetValueList?>.unchanged(),
+        values: valuesValue ?? const PatchValue<List<FacetValue>?>.unchanged(),
+      ),
+    );
   }
 }
 
-/// Field descriptors for [Facet] query construction
+class FacetMockData {
+  FacetMockData._();
+
+  static Facet single({int seed = 0, int depth = 0}) {
+    return Facet.fromTrusted(
+      code: 'code-${seed}',
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      customFields: {},
+      id: 'id-${seed}',
+      languageCode: LanguageCode.values[seed % LanguageCode.values.length],
+      name: 'name-${seed}',
+      translations: [],
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
+      values: [],
+    );
+  }
+
+  static Facet? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<Facet> list({int count = 10}) {
+    return List<Facet>.generate(count, (index) => single(seed: index));
+  }
+
+  static FacetPatch samplePatch() {
+    var patch = FacetPatch();
+    patch = patch.withCode('code-${0}');
+    patch = patch.withCreatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
+    );
+    patch = patch.withCustomFields({});
+    patch = patch.withId('id-${0}');
+    patch = patch.withLanguageCode(
+      LanguageCode.values[0 % LanguageCode.values.length],
+    );
+    patch = patch.withName('name-${0}');
+    patch = patch.withTranslations([]);
+    patch = patch.withUpdatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
+    );
+    patch = patch.withValues([]);
+    return patch;
+  }
+}
+
+class FacetWireFixtures {
+  FacetWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return FacetMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..remove('code'));
+    maps.add(Map<String, Object?>.of(base)..['code'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('createdAt'));
+    maps.add(Map<String, Object?>.of(base)..['createdAt'] = 'not-a-datetime');
+    maps.add(Map<String, Object?>.of(base)..['customFields'] = 'not-a-map');
+    maps.add(Map<String, Object?>.of(base)..remove('id'));
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('languageCode'));
+    maps.add(Map<String, Object?>.of(base)..remove('name'));
+    maps.add(Map<String, Object?>.of(base)..['name'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['translations'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('updatedAt'));
+    maps.add(Map<String, Object?>.of(base)..['updatedAt'] = 'not-a-datetime');
+    maps.add(Map<String, Object?>.of(base)..['values'] = 'not-a-list');
+    return maps;
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+DateTime? _boundaryDateTime(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is DateTime) return value;
+  if (value is String) {
+    final parsed = DateTime.tryParse(value);
+    if (parsed != null) return parsed;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'DateTime (ISO-8601 String)',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [Facet] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `Facet.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class FacetLenses {
+  const FacetLenses();
+
+  ZorphyLens<Facet, String> get code => const ZorphyLens<Facet, String>(
+    path: Facet.codePointer,
+    get: _getCode,
+    set: _setCode,
+  );
+
+  static String _getCode(Facet root) => root.code;
+
+  static Facet _setCode(Facet root, String value) => root.copyWith(code: value);
+
+  ZorphyLens<Facet, DateTime> get createdAt =>
+      const ZorphyLens<Facet, DateTime>(
+        path: Facet.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static DateTime _getCreatedAt(Facet root) => root.createdAt;
+
+  static Facet _setCreatedAt(Facet root, DateTime value) =>
+      root.copyWith(createdAt: value);
+
+  ZorphyLens<Facet, Map<String, dynamic>?> get customFields =>
+      const ZorphyLens<Facet, Map<String, dynamic>?>(
+        path: Facet.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
+
+  static Map<String, dynamic>? _getCustomFields(Facet root) =>
+      root.customFields;
+
+  static Facet _setCustomFields(Facet root, Map<String, dynamic>? value) =>
+      root.copyWith(customFields: value);
+
+  ZorphyLens<Facet, String> get id => const ZorphyLens<Facet, String>(
+    path: Facet.idPointer,
+    get: _getId,
+    set: _setId,
+  );
+
+  static String _getId(Facet root) => root.id;
+
+  static Facet _setId(Facet root, String value) => root.copyWith(id: value);
+
+  ZorphyLens<Facet, LanguageCode> get languageCode =>
+      const ZorphyLens<Facet, LanguageCode>(
+        path: Facet.languageCodePointer,
+        get: _getLanguageCode,
+        set: _setLanguageCode,
+      );
+
+  static LanguageCode _getLanguageCode(Facet root) => root.languageCode;
+
+  static Facet _setLanguageCode(Facet root, LanguageCode value) =>
+      root.copyWith(languageCode: value);
+
+  ZorphyLens<Facet, String> get name => const ZorphyLens<Facet, String>(
+    path: Facet.namePointer,
+    get: _getName,
+    set: _setName,
+  );
+
+  static String _getName(Facet root) => root.name;
+
+  static Facet _setName(Facet root, String value) => root.copyWith(name: value);
+
+  ZorphyLens<Facet, List<FacetTranslation>?> get translations =>
+      const ZorphyLens<Facet, List<FacetTranslation>?>(
+        path: Facet.translationsPointer,
+        get: _getTranslations,
+        set: _setTranslations,
+      );
+
+  static List<FacetTranslation>? _getTranslations(Facet root) =>
+      root.translations;
+
+  static Facet _setTranslations(Facet root, List<FacetTranslation>? value) =>
+      root.copyWith(translations: value);
+
+  ZorphyLens<Facet, DateTime> get updatedAt =>
+      const ZorphyLens<Facet, DateTime>(
+        path: Facet.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static DateTime _getUpdatedAt(Facet root) => root.updatedAt;
+
+  static Facet _setUpdatedAt(Facet root, DateTime value) =>
+      root.copyWith(updatedAt: value);
+
+  ZorphyLens<Facet, FacetValueList?> get valueList =>
+      const ZorphyLens<Facet, FacetValueList?>(
+        path: Facet.valueListPointer,
+        get: _getValueList,
+        set: _setValueList,
+      );
+
+  static FacetValueList? _getValueList(Facet root) => root.valueList;
+
+  static Facet _setValueList(Facet root, FacetValueList? value) =>
+      root.copyWith(valueList: value);
+
+  ZorphyLens<Facet, List<FacetValue>?> get values =>
+      const ZorphyLens<Facet, List<FacetValue>?>(
+        path: Facet.valuesPointer,
+        get: _getValues,
+        set: _setValues,
+      );
+
+  static List<FacetValue>? _getValues(Facet root) => root.values;
+
+  static Facet _setValues(Facet root, List<FacetValue>? value) =>
+      root.copyWith(values: value);
+}
+
+/// Typed field descriptors over [Facet] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `FacetFields.all`.
 abstract final class FacetFields {
-  static const code = Field<Facet, String>('code', _$code);
-
-  static const createdAt = Field<Facet, DateTime>('createdAt', _$createdAt);
-
-  static const customFields = Field<Facet, Map<String, dynamic>?>(
-    'customFields',
-    _$customFields,
+  static const ZorphyField<Facet, String> code = ZorphyField<Facet, String>(
+    name: 'code',
+    jsonKey: 'code',
+    pointer: Facet.codePointer,
+    get: _getCode,
+    set: _setCode,
   );
 
-  static const id = Field<Facet, String>('id', _$id);
+  static const ZorphyField<Facet, DateTime> createdAt =
+      ZorphyField<Facet, DateTime>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: Facet.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
 
-  static const languageCode = Field<Facet, LanguageCode>(
-    'languageCode',
-    _$languageCode,
+  static const ZorphyField<Facet, Map<String, dynamic>?> customFields =
+      ZorphyField<Facet, Map<String, dynamic>?>(
+        name: 'customFields',
+        jsonKey: 'customFields',
+        pointer: Facet.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
+
+  static const ZorphyField<Facet, String> id = ZorphyField<Facet, String>(
+    name: 'id',
+    jsonKey: 'id',
+    pointer: Facet.idPointer,
+    get: _getId,
+    set: _setId,
   );
 
-  static const name = Field<Facet, String>('name', _$name);
+  static const ZorphyField<Facet, LanguageCode> languageCode =
+      ZorphyField<Facet, LanguageCode>(
+        name: 'languageCode',
+        jsonKey: 'languageCode',
+        pointer: Facet.languageCodePointer,
+        get: _getLanguageCode,
+        set: _setLanguageCode,
+      );
 
-  static const translations = Field<Facet, List<FacetTranslation>?>(
-    'translations',
-    _$translations,
+  static const ZorphyField<Facet, String> name = ZorphyField<Facet, String>(
+    name: 'name',
+    jsonKey: 'name',
+    pointer: Facet.namePointer,
+    get: _getName,
+    set: _setName,
   );
 
-  static const updatedAt = Field<Facet, DateTime>('updatedAt', _$updatedAt);
+  static const ZorphyField<Facet, List<FacetTranslation>?> translations =
+      ZorphyField<Facet, List<FacetTranslation>?>(
+        name: 'translations',
+        jsonKey: 'translations',
+        pointer: Facet.translationsPointer,
+        get: _getTranslations,
+        set: _setTranslations,
+      );
 
-  static const valueList = Field<Facet, FacetValueList?>(
-    'valueList',
-    _$valueList,
-  );
+  static const ZorphyField<Facet, DateTime> updatedAt =
+      ZorphyField<Facet, DateTime>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: Facet.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
 
-  static const values = Field<Facet, List<FacetValue>?>('values', _$values);
+  static const ZorphyField<Facet, FacetValueList?> valueList =
+      ZorphyField<Facet, FacetValueList?>(
+        name: 'valueList',
+        jsonKey: 'valueList',
+        pointer: Facet.valueListPointer,
+        get: _getValueList,
+        set: _setValueList,
+      );
 
-  static String _$code(Facet e) {
-    return e.code;
-  }
+  static const ZorphyField<Facet, List<FacetValue>?> values =
+      ZorphyField<Facet, List<FacetValue>?>(
+        name: 'values',
+        jsonKey: 'values',
+        pointer: Facet.valuesPointer,
+        get: _getValues,
+        set: _setValues,
+      );
 
-  static DateTime _$createdAt(Facet e) {
-    return e.createdAt;
-  }
+  static final List<ZorphyField<Facet, Object?>> all = List.unmodifiable([
+    code.asObject,
+    createdAt.asObject,
+    customFields.asObject,
+    id.asObject,
+    languageCode.asObject,
+    name.asObject,
+    translations.asObject,
+    updatedAt.asObject,
+    valueList.asObject,
+    values.asObject,
+  ]);
 
-  static Map<String, dynamic>? _$customFields(Facet e) {
-    return e.customFields;
-  }
+  static String _getCode(Facet root) => root.code;
 
-  static String _$id(Facet e) {
-    return e.id;
-  }
+  static Facet _setCode(Facet root, String value) => root.copyWith(code: value);
 
-  static LanguageCode _$languageCode(Facet e) {
-    return e.languageCode;
-  }
+  static DateTime _getCreatedAt(Facet root) => root.createdAt;
 
-  static String _$name(Facet e) {
-    return e.name;
-  }
+  static Facet _setCreatedAt(Facet root, DateTime value) =>
+      root.copyWith(createdAt: value);
 
-  static List<FacetTranslation>? _$translations(Facet e) {
-    return e.translations;
-  }
+  static Map<String, dynamic>? _getCustomFields(Facet root) =>
+      root.customFields;
 
-  static DateTime _$updatedAt(Facet e) {
-    return e.updatedAt;
-  }
+  static Facet _setCustomFields(Facet root, Map<String, dynamic>? value) =>
+      root.copyWith(customFields: value);
 
-  static FacetValueList? _$valueList(Facet e) {
-    return e.valueList;
-  }
+  static String _getId(Facet root) => root.id;
 
-  static List<FacetValue>? _$values(Facet e) {
-    return e.values;
-  }
+  static Facet _setId(Facet root, String value) => root.copyWith(id: value);
+
+  static LanguageCode _getLanguageCode(Facet root) => root.languageCode;
+
+  static Facet _setLanguageCode(Facet root, LanguageCode value) =>
+      root.copyWith(languageCode: value);
+
+  static String _getName(Facet root) => root.name;
+
+  static Facet _setName(Facet root, String value) => root.copyWith(name: value);
+
+  static List<FacetTranslation>? _getTranslations(Facet root) =>
+      root.translations;
+
+  static Facet _setTranslations(Facet root, List<FacetTranslation>? value) =>
+      root.copyWith(translations: value);
+
+  static DateTime _getUpdatedAt(Facet root) => root.updatedAt;
+
+  static Facet _setUpdatedAt(Facet root, DateTime value) =>
+      root.copyWith(updatedAt: value);
+
+  static FacetValueList? _getValueList(Facet root) => root.valueList;
+
+  static Facet _setValueList(Facet root, FacetValueList? value) =>
+      root.copyWith(valueList: value);
+
+  static List<FacetValue>? _getValues(Facet root) => root.values;
+
+  static Facet _setValues(Facet root, List<FacetValue>? value) =>
+      root.copyWith(values: value);
 }
 
-extension FacetCompareE on Facet {
-  Map<String, dynamic> compareToFacet(Facet other) {
-    final Map<String, dynamic> diff = {};
+/// The reflection-free descriptor for [Facet] (issue #251).
+final class _FacetDescriptor implements ZorphySingleKeyDescriptor<Facet> {
+  const _FacetDescriptor._();
 
-    if (code != other.code) {
-      diff['code'] = () => other.code;
-    }
+  String get typeName {
+    return 'Facet';
+  }
 
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
+  int get schemaVersion {
+    return 1;
+  }
 
-    if (customFields != other.customFields) {
-      diff['customFields'] = () => other.customFields;
-    }
+  Map<String, Object?> Function(Map<String, Object?> raw, int fromVersion)?
+  get migrateWire {
+    return null;
+  }
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  List<Field<Facet, Object?>> get principalKeyFields {
+    return [
+      Field<Facet, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+    ];
+  }
 
-    if (languageCode != other.languageCode) {
-      diff['languageCode'] = () => other.languageCode;
-    }
+  Field<Facet, Object?> get principalKeyField {
+    return principalKeyFields.single;
+  }
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
+  Map<String, Object?> encodeKey(Facet entity) {
+    return <String, Object?>{'id': entity.id};
+  }
 
-    if (translations != other.translations) {
-      diff['translations'] = () => other.translations;
-    }
+  ZorphyBoundaryResult<void> validateKey(Facet entity) {
+    final violations = <FieldViolation>[];
+    if (violations.isEmpty) return const BoundaryOk<void>(null);
+    return BoundaryErr<void>(
+      targetType: 'Facet',
+      violations: List<FieldViolation>.unmodifiable(violations),
+    );
+  }
 
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
-    }
+  String keyDigest(Facet entity) {
+    return _keySegment('id', entity.id);
+  }
 
-    if (valueList != other.valueList) {
-      diff['valueList'] = () => other.valueList;
-    }
+  static String _keySegment(String field, Object? value) {
+    final text = value == null ? '' : value.toString();
+    final tag = value == null ? '~' : '=';
+    return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
 
-    if (values != other.values) {
-      diff['values'] = () => other.values;
+  Object? keyComponent(Facet entity, String field) {
+    switch (field) {
+      case 'id':
+        return entity.id;
     }
-    return diff;
+    return null;
+  }
+
+  ZorphyBoundaryResult<String> decodeKey(Map<String, Object?> key) {
+    final violations = <FieldViolation>[];
+    final c0 = key['id'];
+    if (c0 is! String) {
+      violations.add(
+        FieldViolation(
+          path: Facet.idPointer,
+          expected: 'String',
+          actual: c0 == null ? 'null' : c0.runtimeType.toString(),
+          code: c0 == null ? 'missing_principal_key' : 'invalid_principal_key',
+        ),
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr(
+        targetType: 'Facet',
+        violations: List<FieldViolation>.unmodifiable(violations),
+      );
+    }
+    return BoundaryOk(c0 as String);
+  }
+
+  List<Field<Facet, Object?>> get fields {
+    return [
+      Field<Facet, Object?>(
+        'code',
+        (entity) => entity.code,
+        (entity, value) => entity.copyWith(code: value as String),
+      ),
+      Field<Facet, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as DateTime),
+      ),
+      Field<Facet, Object?>(
+        'customFields',
+        (entity) => entity.customFields,
+        (entity, value) =>
+            entity.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      Field<Facet, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+      Field<Facet, Object?>(
+        'languageCode',
+        (entity) => entity.languageCode,
+        (entity, value) => entity.copyWith(languageCode: value as LanguageCode),
+      ),
+      Field<Facet, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as String),
+      ),
+      Field<Facet, Object?>(
+        'translations',
+        (entity) => entity.translations,
+        (entity, value) =>
+            entity.copyWith(translations: value as List<FacetTranslation>?),
+      ),
+      Field<Facet, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as DateTime),
+      ),
+      Field<Facet, Object?>(
+        'valueList',
+        (entity) => entity.valueList,
+        (entity, value) => entity.copyWith(valueList: value as FacetValueList?),
+      ),
+      Field<Facet, Object?>(
+        'values',
+        (entity) => entity.values,
+        (entity, value) => entity.copyWith(values: value as List<FacetValue>?),
+      ),
+    ];
+  }
+
+  List<ZorphyIndex<Facet>> get indexes {
+    return const <ZorphyIndex<Facet>>[];
+  }
+
+  ZorphyPatch<Facet> diff(Facet previous, Facet next) {
+    return FacetPatch.diff(previous, next);
+  }
+
+  Facet applyPatch(Facet entity, ZorphyPatch<Facet> patch) {
+    return patch.apply(entity);
+  }
+
+  Map<String, Object?> toWire(Facet entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<Facet> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return Facet.fromWire(raw, mode: mode);
+  }
+
+  Object principalKeyOf(Facet entity) {
+    return entity.id;
+  }
+
+  Field<Facet, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+
+  Set<String> conflictingPaths(ZorphyPatch<Facet> a, ZorphyPatch<Facet> b) {
+    final mine = a.toWire().keys.toSet();
+    final theirs = b.toWire().keys.toSet();
+    return <String>{for (final key in mine.intersection(theirs)) '/$key'};
+  }
+
+  ZorphyPatch<Facet> composePatches(
+    ZorphyPatch<Facet> base,
+    ZorphyPatch<Facet> next,
+  ) {
+    return base.compose(next);
   }
 }

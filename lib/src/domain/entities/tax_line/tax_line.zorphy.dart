@@ -1,180 +1,311 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'tax_line.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class TaxLine {
-  TaxLine({required String this.description, required double this.taxRate});
-
-  factory TaxLine.fromJson(Map<String, dynamic> json) =>
-      _$TaxLineFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class TaxLine implements ZorphyValueBase {
+  const TaxLine.fromTrusted({required this.description, required this.taxRate});
 
   final String description;
 
   final double taxRate;
 
-  TaxLine copyWith({String? description, double? taxRate}) {
-    return TaxLine(
-      description: description ?? this.description,
-      taxRate: taxRate ?? this.taxRate,
-    );
-  }
+  static const TaxLineLenses lenses = TaxLineLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  TaxLine copyWithField<T>(Field<TaxLine, T> field, T value) {
-    switch (field.name) {
-      case 'description':
-        return copyWith(description: value as String);
-      case 'taxRate':
-        return copyWith(taxRate: value as double);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'TaxLine has no settable field with this name',
-        );
-    }
-  }
+  static const String descriptionPointer = '/description';
 
-  TaxLine copyWithTaxLine({String? description, double? taxRate}) {
-    return copyWith(description: description, taxRate: taxRate);
-  }
+  static const String taxRatePointer = '/taxRate';
 
-  TaxLine patchWithTaxLine([TaxLinePatch? patchInput]) {
-    final _patcher = patchInput ?? TaxLinePatch();
-    final _patchMap = _patcher.patchMap;
-    return TaxLine(
-      description: _patchMap.containsKey(TaxLine$.description)
-          ? ((_patchMap[TaxLine$.description] is Function)
-                    ? _patchMap[TaxLine$.description](this.description)
-                    : (_patchMap[TaxLine$.description] is Patch)
-                    ? _patchMap[TaxLine$.description].applyTo(this.description)
-                    : _patchMap[TaxLine$.description])
-                as String
-          : this.description,
-      taxRate: _patchMap.containsKey(TaxLine$.taxRate)
-          ? ((_patchMap[TaxLine$.taxRate] is Function)
-                    ? _patchMap[TaxLine$.taxRate](this.taxRate)
-                    : (_patchMap[TaxLine$.taxRate] is Patch)
-                    ? _patchMap[TaxLine$.taxRate].applyTo(this.taxRate)
-                    : _patchMap[TaxLine$.taxRate])
-                as double
-          : this.taxRate,
-    );
-  }
+  TaxLineCopyWith get copyWith => _TaxLineCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is TaxLine &&
-        description == other.description &&
-        taxRate == other.taxRate;
+        this.description == other.description &&
+        this.taxRate == other.taxRate;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.description, this.taxRate);
-  }
+  int get hashCode => Object.hashAll([description, taxRate]);
 
   @override
-  String toString() {
-    return 'TaxLine(' +
-        'description: ${description}' +
-        ', ' +
-        'taxRate: ${taxRate})';
-  }
+  String toString() =>
+      'TaxLine(description: ${description}, taxRate: ${taxRate})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$TaxLineToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<TaxLine> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<TaxLine>(
+        targetType: 'TaxLine',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'description', 'taxRate'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_description = rawMap['description'];
+    final String? _description = _boundaryAs<String>(
+      raw_description,
+      descriptionPointer,
+      violations,
+    );
+    final Object? raw_taxRate = rawMap['taxRate'];
+    final double? _taxRate = _boundaryDouble(
+      raw_taxRate,
+      taxRatePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<TaxLine>(
+        targetType: 'TaxLine',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<TaxLine>(
+      TaxLine.fromTrusted(description: _description!, taxRate: _taxRate!),
+    );
   }
-}
 
-extension TaxLinePropertyHelpers on TaxLine {
-  bool get hasDescription {
-    return this.description.isNotEmpty;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding TaxLine',
+      );
+    }
+    final map = <String, Object?>{};
+    map['description'] = this.description;
+    map['taxRate'] = this.taxRate;
+    return map;
   }
 
-  bool get noDescription {
-    return this.description.isEmpty;
+  static ZorphyBoundaryResult<TaxLine> fromJson(Map<String, dynamic> json) {
+    return TaxLine.fromWire(json);
   }
-}
 
-extension TaxLineSerialization on TaxLine {
   Map<String, dynamic> toJson() {
-    return _$TaxLineToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [TaxLine].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<TaxLine, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      descriptionPointer => ZorphyLens<TaxLine, Object?>(
+        path: descriptionPointer,
+        get: (root) => root.description,
+        set: (root, value) => root.copyWith(description: value as String),
+      ),
+      taxRatePointer => ZorphyLens<TaxLine, Object?>(
+        path: taxRatePointer,
+        get: (root) => root.taxRate,
+        set: (root, value) => root.copyWith(taxRate: value as double),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum TaxLine$ { description, taxRate }
+abstract interface class TaxLineCopyWith {
+  TaxLine call({String? description, double? taxRate});
+}
 
-class TaxLinePatch extends PatchBase<TaxLine, TaxLine$> {
-  TaxLine applyTo(TaxLine entity) {
-    return entity.patchWithTaxLine(this);
-  }
+final class _TaxLineCopyWith implements TaxLineCopyWith {
+  const _TaxLineCopyWith(this._value);
 
-  TaxLinePatch withDescription(String? value) {
-    patchMap[TaxLine$.description] = value;
-    return this;
-  }
+  final TaxLine _value;
 
-  TaxLinePatch withTaxRate(double? value) {
-    patchMap[TaxLine$.taxRate] = value;
-    return this;
+  @override
+  TaxLine call({Object? description, Object? taxRate}) {
+    _value;
+    return TaxLine.fromTrusted(
+      description: description == null
+          ? _value.description
+          : description as String,
+      taxRate: taxRate == null ? _value.taxRate : taxRate as double,
+    );
   }
 }
 
-/// Field descriptors for [TaxLine] query construction
-abstract final class TaxLineFields {
-  static const description = Field<TaxLine, String>(
-    'description',
-    _$description,
+class TaxLineMockData {
+  TaxLineMockData._();
+
+  static TaxLine single({int seed = 0, int depth = 0}) {
+    return TaxLine.fromTrusted(
+      description: 'description-${seed}',
+      taxRate: (seed % 97 + 939).toDouble() + 0.5,
+    );
+  }
+
+  static TaxLine? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<TaxLine> list({int count = 10}) {
+    return List<TaxLine>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) return value;
+  if (value is num) return value.toDouble();
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [TaxLine] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `TaxLine.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class TaxLineLenses {
+  const TaxLineLenses();
+
+  ZorphyLens<TaxLine, String> get description =>
+      const ZorphyLens<TaxLine, String>(
+        path: TaxLine.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
+      );
+
+  static String _getDescription(TaxLine root) => root.description;
+
+  static TaxLine _setDescription(TaxLine root, String value) =>
+      root.copyWith(description: value);
+
+  ZorphyLens<TaxLine, double> get taxRate => const ZorphyLens<TaxLine, double>(
+    path: TaxLine.taxRatePointer,
+    get: _getTaxRate,
+    set: _setTaxRate,
   );
 
-  static const taxRate = Field<TaxLine, double>('taxRate', _$taxRate);
+  static double _getTaxRate(TaxLine root) => root.taxRate;
 
-  static String _$description(TaxLine e) {
-    return e.description;
-  }
-
-  static double _$taxRate(TaxLine e) {
-    return e.taxRate;
-  }
+  static TaxLine _setTaxRate(TaxLine root, double value) =>
+      root.copyWith(taxRate: value);
 }
 
-extension TaxLineCompareE on TaxLine {
-  Map<String, dynamic> compareToTaxLine(TaxLine other) {
-    final Map<String, dynamic> diff = {};
+/// Typed field descriptors over [TaxLine] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `TaxLineFields.all`.
+abstract final class TaxLineFields {
+  static const ZorphyField<TaxLine, String> description =
+      ZorphyField<TaxLine, String>(
+        name: 'description',
+        jsonKey: 'description',
+        pointer: TaxLine.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
+      );
 
-    if (description != other.description) {
-      diff['description'] = () => other.description;
-    }
+  static const ZorphyField<TaxLine, double> taxRate =
+      ZorphyField<TaxLine, double>(
+        name: 'taxRate',
+        jsonKey: 'taxRate',
+        pointer: TaxLine.taxRatePointer,
+        get: _getTaxRate,
+        set: _setTaxRate,
+      );
 
-    if (taxRate != other.taxRate) {
-      diff['taxRate'] = () => other.taxRate;
-    }
-    return diff;
-  }
+  static final List<ZorphyField<TaxLine, Object?>> all = List.unmodifiable([
+    description.asObject,
+    taxRate.asObject,
+  ]);
+
+  static String _getDescription(TaxLine root) => root.description;
+
+  static TaxLine _setDescription(TaxLine root, String value) =>
+      root.copyWith(description: value);
+
+  static double _getTaxRate(TaxLine root) => root.taxRate;
+
+  static TaxLine _setTaxRate(TaxLine root, double value) =>
+      root.copyWith(taxRate: value);
 }

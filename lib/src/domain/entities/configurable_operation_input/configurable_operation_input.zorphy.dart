@@ -1,230 +1,403 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'configurable_operation_input.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class ConfigurableOperationInput {
-  ConfigurableOperationInput({
-    required List<ConfigArgInput> this.arguments,
-    required String this.code,
-  });
-
-  factory ConfigurableOperationInput.fromJson(Map<String, dynamic> json) =>
-      _$ConfigurableOperationInputFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class ConfigurableOperationInput implements ZorphyValueBase {
+  ConfigurableOperationInput.fromTrusted({
+    required List<ConfigArgInput> arguments,
+    required this.code,
+  }) : arguments = List<ConfigArgInput>.of(arguments);
 
   final List<ConfigArgInput> arguments;
 
   final String code;
 
-  ConfigurableOperationInput copyWith({
-    List<ConfigArgInput>? arguments,
-    String? code,
-  }) {
-    return ConfigurableOperationInput(
-      arguments: arguments ?? this.arguments,
-      code: code ?? this.code,
-    );
-  }
+  static const ConfigurableOperationInputLenses lenses =
+      ConfigurableOperationInputLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  ConfigurableOperationInput copyWithField<T>(
-    Field<ConfigurableOperationInput, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'arguments':
-        return copyWith(arguments: value as List<ConfigArgInput>);
-      case 'code':
-        return copyWith(code: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'ConfigurableOperationInput has no settable field with this name',
-        );
-    }
-  }
+  static const String argumentsPointer = '/arguments';
 
-  ConfigurableOperationInput copyWithConfigurableOperationInput({
-    List<ConfigArgInput>? arguments,
-    String? code,
-  }) {
-    return copyWith(arguments: arguments, code: code);
-  }
+  static const String codePointer = '/code';
 
-  ConfigurableOperationInput patchWithConfigurableOperationInput([
-    ConfigurableOperationInputPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? ConfigurableOperationInputPatch();
-    final _patchMap = _patcher.patchMap;
-    return ConfigurableOperationInput(
-      arguments: _patchMap.containsKey(ConfigurableOperationInput$.arguments)
-          ? ((_patchMap[ConfigurableOperationInput$.arguments] is Function)
-                    ? _patchMap[ConfigurableOperationInput$.arguments](
-                        this.arguments,
-                      )
-                    : (_patchMap[ConfigurableOperationInput$.arguments]
-                          is Patch)
-                    ? _patchMap[ConfigurableOperationInput$.arguments].applyTo(
-                        this.arguments,
-                      )
-                    : _patchMap[ConfigurableOperationInput$.arguments])
-                as List<ConfigArgInput>
-          : this.arguments,
-      code: _patchMap.containsKey(ConfigurableOperationInput$.code)
-          ? ((_patchMap[ConfigurableOperationInput$.code] is Function)
-                    ? _patchMap[ConfigurableOperationInput$.code](this.code)
-                    : (_patchMap[ConfigurableOperationInput$.code] is Patch)
-                    ? _patchMap[ConfigurableOperationInput$.code].applyTo(
-                        this.code,
-                      )
-                    : _patchMap[ConfigurableOperationInput$.code])
-                as String
-          : this.code,
-    );
-  }
+  ConfigurableOperationInputCopyWith get copyWith =>
+      _ConfigurableOperationInputCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ConfigurableOperationInput &&
-        arguments == other.arguments &&
-        code == other.code;
+        ZorphyCollections.equals(this.arguments, other.arguments) &&
+        this.code == other.code;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.arguments, this.code);
-  }
+  int get hashCode => Object.hashAll([ZorphyCollections.hash(arguments), code]);
 
   @override
-  String toString() {
-    return 'ConfigurableOperationInput(' +
-        'arguments: ${arguments}' +
-        ', ' +
-        'code: ${code})';
-  }
+  String toString() =>
+      'ConfigurableOperationInput(arguments: ${arguments}, code: ${code})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$ConfigurableOperationInputToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<ConfigurableOperationInput> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension ConfigurableOperationInputPropertyHelpers
-    on ConfigurableOperationInput {
-  bool get hasArguments {
-    return this.arguments.isNotEmpty;
-  }
-
-  bool get noArguments {
-    return this.arguments.isEmpty;
-  }
-
-  bool get hasCode {
-    return this.code.isNotEmpty;
-  }
-
-  bool get noCode {
-    return this.code.isEmpty;
-  }
-}
-
-extension ConfigurableOperationInputSerialization
-    on ConfigurableOperationInput {
-  Map<String, dynamic> toJson() {
-    return _$ConfigurableOperationInputToJson(this);
-  }
-}
-
-enum ConfigurableOperationInput$ { arguments, code }
-
-class ConfigurableOperationInputPatch
-    extends PatchBase<ConfigurableOperationInput, ConfigurableOperationInput$> {
-  ConfigurableOperationInput applyTo(ConfigurableOperationInput entity) {
-    return entity.patchWithConfigurableOperationInput(this);
-  }
-
-  ConfigurableOperationInputPatch withArguments(List<ConfigArgInput>? value) {
-    patchMap[ConfigurableOperationInput$.arguments] = value;
-    return this;
-  }
-
-  ConfigurableOperationInputPatch updateArgumentsAt(
-    int index,
-    ConfigArgInputPatch Function(ConfigArgInputPatch) patch,
-  ) {
-    patchMap[ConfigurableOperationInput$.arguments] = (List<dynamic> list) {
-      var updatedList = List<ConfigArgInput>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(ConfigArgInputPatch())
-            .applyTo(updatedList[index] as ConfigArgInput);
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<ConfigurableOperationInput>(
+        targetType: 'ConfigurableOperationInput',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'arguments', 'code'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
       }
-      return updatedList;
-    };
-    return this;
+    }
+    final Object? raw_arguments = rawMap['arguments'];
+    List<ConfigArgInput>? _arguments;
+    final list_arguments = _boundaryList(
+      raw_arguments,
+      argumentsPointer,
+      violations,
+    );
+    if (list_arguments != null) {
+      final decoded_arguments = <ConfigArgInput>[];
+      for (var i = 0; i < list_arguments.length; i++) {
+        final path_arguments = argumentsPointer + '[$i]';
+        final element_arguments = _boundaryObject(
+          list_arguments[i],
+          path_arguments,
+          violations,
+        );
+        if (element_arguments != null) {
+          ConfigArgInput.fromWire(
+            element_arguments,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_arguments.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_arguments),
+            ),
+          );
+        }
+      }
+      _arguments = decoded_arguments;
+    }
+    final Object? raw_code = rawMap['code'];
+    final String? _code = _boundaryAs<String>(
+      raw_code,
+      codePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ConfigurableOperationInput>(
+        targetType: 'ConfigurableOperationInput',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ConfigurableOperationInput>(
+      ConfigurableOperationInput.fromTrusted(
+        arguments: _arguments!,
+        code: _code!,
+      ),
+    );
   }
 
-  ConfigurableOperationInputPatch withCode(String? value) {
-    patchMap[ConfigurableOperationInput$.code] = value;
-    return this;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding ConfigurableOperationInput',
+      );
+    }
+    final map = <String, Object?>{};
+    map['arguments'] = this.arguments
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['code'] = this.code;
+    return map;
+  }
+
+  static ZorphyBoundaryResult<ConfigurableOperationInput> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return ConfigurableOperationInput.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [ConfigurableOperationInput].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<ConfigurableOperationInput, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      argumentsPointer => ZorphyLens<ConfigurableOperationInput, Object?>(
+        path: argumentsPointer,
+        get: (root) => root.arguments,
+        set: (root, value) =>
+            root.copyWith(arguments: value as List<ConfigArgInput>),
+      ),
+      codePointer => ZorphyLens<ConfigurableOperationInput, Object?>(
+        path: codePointer,
+        get: (root) => root.code,
+        set: (root, value) => root.copyWith(code: value as String),
+      ),
+      _ => null,
+    };
   }
 }
 
-/// Field descriptors for [ConfigurableOperationInput] query construction
-abstract final class ConfigurableOperationInputFields {
-  static const arguments =
-      Field<ConfigurableOperationInput, List<ConfigArgInput>>(
-        'arguments',
-        _$arguments,
+abstract interface class ConfigurableOperationInputCopyWith {
+  ConfigurableOperationInput call({
+    List<ConfigArgInput>? arguments,
+    String? code,
+  });
+}
+
+final class _ConfigurableOperationInputCopyWith
+    implements ConfigurableOperationInputCopyWith {
+  const _ConfigurableOperationInputCopyWith(this._value);
+
+  final ConfigurableOperationInput _value;
+
+  @override
+  ConfigurableOperationInput call({Object? arguments, Object? code}) {
+    _value;
+    return ConfigurableOperationInput.fromTrusted(
+      arguments: arguments == null
+          ? _value.arguments
+          : arguments as List<ConfigArgInput>,
+      code: code == null ? _value.code : code as String,
+    );
+  }
+}
+
+class ConfigurableOperationInputMockData {
+  ConfigurableOperationInputMockData._();
+
+  static ConfigurableOperationInput single({int seed = 0, int depth = 0}) {
+    return ConfigurableOperationInput.fromTrusted(
+      arguments: [],
+      code: 'code-${seed}',
+    );
+  }
+
+  static ConfigurableOperationInput? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<ConfigurableOperationInput> list({int count = 10}) {
+    return List<ConfigurableOperationInput>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [ConfigurableOperationInput] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `ConfigurableOperationInput.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ConfigurableOperationInputLenses {
+  const ConfigurableOperationInputLenses();
+
+  ZorphyLens<ConfigurableOperationInput, List<ConfigArgInput>> get arguments =>
+      const ZorphyLens<ConfigurableOperationInput, List<ConfigArgInput>>(
+        path: ConfigurableOperationInput.argumentsPointer,
+        get: _getArguments,
+        set: _setArguments,
       );
 
-  static const code = Field<ConfigurableOperationInput, String>('code', _$code);
+  static List<ConfigArgInput> _getArguments(ConfigurableOperationInput root) =>
+      root.arguments;
 
-  static List<ConfigArgInput> _$arguments(ConfigurableOperationInput e) {
-    return e.arguments;
-  }
+  static ConfigurableOperationInput _setArguments(
+    ConfigurableOperationInput root,
+    List<ConfigArgInput> value,
+  ) => root.copyWith(arguments: value);
 
-  static String _$code(ConfigurableOperationInput e) {
-    return e.code;
-  }
+  ZorphyLens<ConfigurableOperationInput, String> get code =>
+      const ZorphyLens<ConfigurableOperationInput, String>(
+        path: ConfigurableOperationInput.codePointer,
+        get: _getCode,
+        set: _setCode,
+      );
+
+  static String _getCode(ConfigurableOperationInput root) => root.code;
+
+  static ConfigurableOperationInput _setCode(
+    ConfigurableOperationInput root,
+    String value,
+  ) => root.copyWith(code: value);
 }
 
-extension ConfigurableOperationInputCompareE on ConfigurableOperationInput {
-  Map<String, dynamic> compareToConfigurableOperationInput(
-    ConfigurableOperationInput other,
-  ) {
-    final Map<String, dynamic> diff = {};
+/// Typed field descriptors over [ConfigurableOperationInput] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `ConfigurableOperationInputFields.all`.
+abstract final class ConfigurableOperationInputFields {
+  static const ZorphyField<ConfigurableOperationInput, List<ConfigArgInput>>
+  arguments = ZorphyField<ConfigurableOperationInput, List<ConfigArgInput>>(
+    name: 'arguments',
+    jsonKey: 'arguments',
+    pointer: ConfigurableOperationInput.argumentsPointer,
+    get: _getArguments,
+    set: _setArguments,
+  );
 
-    if (arguments != other.arguments) {
-      diff['arguments'] = () => other.arguments;
-    }
+  static const ZorphyField<ConfigurableOperationInput, String> code =
+      ZorphyField<ConfigurableOperationInput, String>(
+        name: 'code',
+        jsonKey: 'code',
+        pointer: ConfigurableOperationInput.codePointer,
+        get: _getCode,
+        set: _setCode,
+      );
 
-    if (code != other.code) {
-      diff['code'] = () => other.code;
-    }
-    return diff;
-  }
+  static final List<ZorphyField<ConfigurableOperationInput, Object?>> all =
+      List.unmodifiable([arguments.asObject, code.asObject]);
+
+  static List<ConfigArgInput> _getArguments(ConfigurableOperationInput root) =>
+      root.arguments;
+
+  static ConfigurableOperationInput _setArguments(
+    ConfigurableOperationInput root,
+    List<ConfigArgInput> value,
+  ) => root.copyWith(arguments: value);
+
+  static String _getCode(ConfigurableOperationInput root) => root.code;
+
+  static ConfigurableOperationInput _setCode(
+    ConfigurableOperationInput root,
+    String value,
+  ) => root.copyWith(code: value);
 }

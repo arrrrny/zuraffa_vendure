@@ -36,4 +36,5 @@ export 'src/vendure/app_check_provider.dart';
 export 'src/vendure/operation_type_enum.dart';
 export 'src/vendure/token_manager.dart';
 export 'src/vendure/vendure.dart';
+export 'src/vendure/vendure_module.dart';
 export 'src/vendure/vendure_utils.dart';

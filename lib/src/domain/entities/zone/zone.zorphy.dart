@@ -1,24 +1,27 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'zone.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class Zone {
-  Zone({
-    required DateTime this.createdAt,
-    Map<String, dynamic>? this.customFields,
-    required String this.id,
-    required String this.name,
-    required DateTime this.updatedAt,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory Zone.fromJson(Map<String, dynamic> json) => _$ZoneFromJson(json);
+final class Zone implements ZorphyEntityBase<String> {
+  Zone.fromTrusted({
+    required this.createdAt,
+    Map<String, dynamic>? customFields,
+    required this.id,
+    required this.name,
+    required this.updatedAt,
+  }) : customFields = customFields == null
+           ? null
+           : Map<String, dynamic>.of(customFields);
 
   final DateTime createdAt;
 
@@ -30,294 +33,1060 @@ class Zone {
 
   final DateTime updatedAt;
 
-  Zone copyWith({
-    DateTime? createdAt,
-    Map<String, dynamic>? customFields,
-    String? id,
-    String? name,
-    DateTime? updatedAt,
-  }) {
-    return Zone(
-      createdAt: createdAt ?? this.createdAt,
-      customFields: customFields ?? this.customFields,
-      id: id ?? this.id,
-      name: name ?? this.name,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
+  static const ZoneLenses lenses = ZoneLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  Zone copyWithField<T>(Field<Zone, T> field, T value) {
-    switch (field.name) {
-      case 'createdAt':
-        return copyWith(createdAt: value as DateTime);
-      case 'customFields':
-        return copyWith(customFields: value as Map<String, dynamic>?);
-      case 'id':
-        return copyWith(id: value as String);
-      case 'name':
-        return copyWith(name: value as String);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as DateTime);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'Zone has no settable field with this name',
-        );
-    }
-  }
+  static const ZorphySingleKeyDescriptor<Zone> descriptor = _ZoneDescriptor._();
 
-  Zone copyWithZone({
-    DateTime? createdAt,
-    Map<String, dynamic>? customFields,
-    String? id,
-    String? name,
-    DateTime? updatedAt,
-  }) {
-    return copyWith(
-      createdAt: createdAt,
-      customFields: customFields,
-      id: id,
-      name: name,
-      updatedAt: updatedAt,
-    );
-  }
+  static const String createdAtPointer = '/createdAt';
 
-  Zone patchWithZone([ZonePatch? patchInput]) {
-    final _patcher = patchInput ?? ZonePatch();
-    final _patchMap = _patcher.patchMap;
-    return Zone(
-      createdAt: _patchMap.containsKey(Zone$.createdAt)
-          ? ((_patchMap[Zone$.createdAt] is Function)
-                    ? _patchMap[Zone$.createdAt](this.createdAt)
-                    : (_patchMap[Zone$.createdAt] is Patch)
-                    ? _patchMap[Zone$.createdAt].applyTo(this.createdAt)
-                    : _patchMap[Zone$.createdAt])
-                as DateTime
-          : this.createdAt,
-      customFields: _patchMap.containsKey(Zone$.customFields)
-          ? ((_patchMap[Zone$.customFields] is Function)
-                    ? _patchMap[Zone$.customFields](this.customFields)
-                    : (_patchMap[Zone$.customFields] is Patch)
-                    ? _patchMap[Zone$.customFields].applyTo(this.customFields)
-                    : _patchMap[Zone$.customFields])
-                as Map<String, dynamic>?
-          : this.customFields,
-      id: _patchMap.containsKey(Zone$.id)
-          ? ((_patchMap[Zone$.id] is Function)
-                    ? _patchMap[Zone$.id](this.id)
-                    : (_patchMap[Zone$.id] is Patch)
-                    ? _patchMap[Zone$.id].applyTo(this.id)
-                    : _patchMap[Zone$.id])
-                as String
-          : this.id,
-      name: _patchMap.containsKey(Zone$.name_)
-          ? ((_patchMap[Zone$.name_] is Function)
-                    ? _patchMap[Zone$.name_](this.name)
-                    : (_patchMap[Zone$.name_] is Patch)
-                    ? _patchMap[Zone$.name_].applyTo(this.name)
-                    : _patchMap[Zone$.name_])
-                as String
-          : this.name,
-      updatedAt: _patchMap.containsKey(Zone$.updatedAt)
-          ? ((_patchMap[Zone$.updatedAt] is Function)
-                    ? _patchMap[Zone$.updatedAt](this.updatedAt)
-                    : (_patchMap[Zone$.updatedAt] is Patch)
-                    ? _patchMap[Zone$.updatedAt].applyTo(this.updatedAt)
-                    : _patchMap[Zone$.updatedAt])
-                as DateTime
-          : this.updatedAt,
-    );
-  }
+  static const String customFieldsPointer = '/customFields';
+
+  static const String idPointer = '/id';
+
+  static const String namePointer = '/name';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  ZoneCopyWith get copyWith => _ZoneCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is Zone &&
-        createdAt == other.createdAt &&
-        customFields == other.customFields &&
-        id == other.id &&
-        name == other.name &&
-        updatedAt == other.updatedAt;
+        this.createdAt == other.createdAt &&
+        ZorphyCollections.equals(this.customFields, other.customFields) &&
+        this.id == other.id &&
+        this.name == other.name &&
+        this.updatedAt == other.updatedAt;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.createdAt,
-      this.customFields,
-      this.id,
-      this.name,
-      this.updatedAt,
+  int get hashCode => Object.hashAll([
+    createdAt,
+    ZorphyCollections.hash(customFields),
+    id,
+    name,
+    updatedAt,
+  ]);
+
+  @override
+  String toString() =>
+      'Zone(createdAt: ${createdAt}, customFields: ${customFields}, id: ${id}, name: ${name}, updatedAt: ${updatedAt})';
+
+  String get principalKey => id;
+
+  static ZorphyBoundaryResult<Zone> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<Zone>(
+        targetType: 'Zone',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'createdAt',
+          'customFields',
+          'id',
+          'name',
+          'updatedAt',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_createdAt = rawMap['createdAt'];
+    final DateTime? _createdAt = _boundaryDateTime(
+      raw_createdAt,
+      createdAtPointer,
+      violations,
+    );
+    final Object? raw_customFields = rawMap['customFields'];
+    Map<String, dynamic>? _customFields;
+    if (raw_customFields != null) {
+      final map_customFields = _boundaryObject(
+        raw_customFields,
+        customFieldsPointer,
+        violations,
+      );
+      if (map_customFields != null) {
+        final decoded_customFields = <String, dynamic>{};
+        for (final entry in map_customFields.entries) {
+          final path_customFields =
+              customFieldsPointer +
+              '/' +
+              ZorphyPatchWire.pointerToken(entry.key);
+          if (map_customFields[entry.key] == null) {
+            decoded_customFields[entry.key] = null;
+          } else {
+            final element_customFields = _boundaryAs<dynamic>(
+              map_customFields[entry.key],
+              path_customFields,
+              violations,
+            );
+            if (element_customFields != null) {
+              decoded_customFields[entry.key] = element_customFields;
+            }
+          }
+        }
+        _customFields = decoded_customFields;
+      }
+    }
+    final Object? raw_id = rawMap['id'];
+    final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
+    final Object? raw_name = rawMap['name'];
+    final String? _name = _boundaryAs<String>(
+      raw_name,
+      namePointer,
+      violations,
+    );
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    final DateTime? _updatedAt = _boundaryDateTime(
+      raw_updatedAt,
+      updatedAtPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<Zone>(targetType: 'Zone', violations: violations);
+    }
+    return BoundaryOk<Zone>(
+      Zone.fromTrusted(
+        createdAt: _createdAt!,
+        customFields: _customFields,
+        id: _id!,
+        name: _name!,
+        updatedAt: _updatedAt!,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding Zone',
+      );
+    }
+    final map = <String, Object?>{};
+    map['createdAt'] = this.createdAt.toIso8601String();
+    final _customFields = this.customFields;
+    if (_customFields != null) {
+      map['customFields'] = _customFields;
+    }
+    map['id'] = this.id;
+    map['name'] = this.name;
+    map['updatedAt'] = this.updatedAt.toIso8601String();
+    return map;
+  }
+
+  static ZorphyBoundaryResult<Zone> fromJson(Map<String, dynamic> json) {
+    return Zone.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [Zone].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<Zone, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      createdAtPointer => ZorphyLens<Zone, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as DateTime),
+      ),
+      customFieldsPointer => ZorphyLens<Zone, Object?>(
+        path: customFieldsPointer,
+        get: (root) => root.customFields,
+        set: (root, value) =>
+            root.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      idPointer => ZorphyLens<Zone, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String),
+      ),
+      namePointer => ZorphyLens<Zone, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as String),
+      ),
+      updatedAtPointer => ZorphyLens<Zone, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as DateTime),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class ZoneCopyWith {
+  Zone call({
+    DateTime? createdAt,
+    Map<String, dynamic>? customFields,
+    String? id,
+    String? name,
+    DateTime? updatedAt,
+  });
+}
+
+final class _ZoneCopyWith implements ZoneCopyWith {
+  const _ZoneCopyWith(this._value);
+
+  final Zone _value;
+
+  @override
+  Zone call({
+    Object? createdAt,
+    Object? customFields = _sentinel,
+    Object? id,
+    Object? name,
+    Object? updatedAt,
+  }) {
+    _value;
+    return Zone.fromTrusted(
+      createdAt: createdAt == null ? _value.createdAt : createdAt as DateTime,
+      customFields: _zorphyCopyWithIdentical(customFields, _sentinel)
+          ? _value.customFields
+          : customFields as Map<String, dynamic>?,
+      id: id == null ? _value.id : id as String,
+      name: name == null ? _value.name : name as String,
+      updatedAt: updatedAt == null ? _value.updatedAt : updatedAt as DateTime,
+    );
+  }
+}
+
+final class ZonePatch implements ZorphyPatch<Zone> {
+  ZonePatch({
+    PatchValue<DateTime> createdAt = const PatchValue.unchanged(),
+    PatchValue<Map<String, dynamic>?> customFields =
+        const PatchValue.unchanged(),
+    PatchValue<String> id = const PatchValue.unchanged(),
+    PatchValue<String> name = const PatchValue.unchanged(),
+    PatchValue<DateTime> updatedAt = const PatchValue.unchanged(),
+  }) : createdAt = createdAt,
+       customFields = customFields,
+       id = id,
+       name = name,
+       updatedAt = updatedAt;
+
+  final PatchValue<DateTime> createdAt;
+
+  final PatchValue<Map<String, dynamic>?> customFields;
+
+  final PatchValue<String> id;
+
+  final PatchValue<String> name;
+
+  final PatchValue<DateTime> updatedAt;
+
+  ZonePatch withCreatedAt(DateTime value) {
+    return ZonePatch(
+      createdAt: PatchValue.set(value),
+      customFields: this.customFields,
+      id: this.id,
+      name: this.name,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ZonePatch withCustomFields(Map<String, dynamic>? value) {
+    return ZonePatch(
+      createdAt: this.createdAt,
+      customFields: PatchValue.set(value),
+      id: this.id,
+      name: this.name,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ZonePatch withId(String value) {
+    return ZonePatch(
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      id: PatchValue.set(value),
+      name: this.name,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ZonePatch withName(String value) {
+    return ZonePatch(
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      id: this.id,
+      name: PatchValue.set(value),
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ZonePatch withUpdatedAt(DateTime value) {
+    return ZonePatch(
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      id: this.id,
+      name: this.name,
+      updatedAt: PatchValue.set(value),
     );
   }
 
   @override
-  String toString() {
-    return 'Zone(' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'customFields: ${customFields}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'name: ${name}' +
-        ', ' +
-        'updatedAt: ${updatedAt})';
+  bool get isEmpty {
+    return createdAt.isUnchanged &&
+        customFields.isUnchanged &&
+        id.isUnchanged &&
+        name.isUnchanged &&
+        updatedAt.isUnchanged;
   }
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$ZoneToJson(this);
-    _sanitizeJson(data);
-    return data;
+  @override
+  bool get isNotEmpty {
+    return !isEmpty;
   }
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  @override
+  Set<String> get changedPaths {
+    final paths = <String>{};
+    for (final pointer in this.createdAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Zone.createdAtPointer
+            : '${Zone.createdAtPointer}$pointer',
+      );
     }
-    return json;
+    for (final pointer in this.customFields.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Zone.customFieldsPointer
+            : '${Zone.customFieldsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.id.changedPaths) {
+      paths.add(pointer.isEmpty ? Zone.idPointer : '${Zone.idPointer}$pointer');
+    }
+    for (final pointer in this.name.changedPaths) {
+      paths.add(
+        pointer.isEmpty ? Zone.namePointer : '${Zone.namePointer}$pointer',
+      );
+    }
+    for (final pointer in this.updatedAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Zone.updatedAtPointer
+            : '${Zone.updatedAtPointer}$pointer',
+      );
+    }
+    return paths;
+  }
+
+  @override
+  Zone apply(covariant Zone target) {
+    if (isEmpty) return target;
+    return target.copyWith(
+      createdAt: this.createdAt.isUnchanged
+          ? target.createdAt
+          : this.createdAt.valueOrNull,
+      customFields: this.customFields.isUnchanged
+          ? target.customFields
+          : this.customFields.valueOrNull,
+      id: this.id.isUnchanged ? target.id : this.id.valueOrNull,
+      name: this.name.isUnchanged ? target.name : this.name.valueOrNull,
+      updatedAt: this.updatedAt.isUnchanged
+          ? target.updatedAt
+          : this.updatedAt.valueOrNull,
+    );
+  }
+
+  @override
+  ZonePatch compose(ZorphyPatch<Zone> next) {
+    if (next.isEmpty) return this;
+    if (next is! ZonePatch) {
+      throw ArgumentError.value(
+        next,
+        'next',
+        'ZonePatch cannot compose ${next.runtimeType}',
+      );
+    }
+    if (isEmpty) return next;
+    return ZonePatch(
+      createdAt: next.createdAt.isUnchanged ? this.createdAt : next.createdAt,
+      customFields: next.customFields.isUnchanged
+          ? this.customFields
+          : next.customFields,
+      id: next.id.isUnchanged ? this.id : next.id,
+      name: next.name.isUnchanged ? this.name : next.name,
+      updatedAt: next.updatedAt.isUnchanged ? this.updatedAt : next.updatedAt,
+    );
+  }
+
+  @override
+  ZonePatch invert(Zone before) {
+    return ZonePatch(
+      createdAt: this.createdAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.createdAt),
+      customFields: this.customFields.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.customFields),
+      id: this.id.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.id),
+      name: this.name.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.name),
+      updatedAt: this.updatedAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.updatedAt),
+    );
+  }
+
+  @override
+  Map<String, Object?> toWire() {
+    final wire = <String, Object?>{};
+    if (this.createdAt.isSet)
+      wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
+    if (this.customFields.isSet)
+      wire['customFields'] = this.customFields.valueOrNull?.map(
+        (key, value) => MapEntry(key, value),
+      );
+    if (this.id.isSet) wire['id'] = this.id.valueOrNull;
+    if (this.name.isSet) wire['name'] = this.name.valueOrNull;
+    if (this.updatedAt.isSet)
+      wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
+    return wire;
+  }
+
+  Map<String, Object?> toEnvelope({Object? principalKey}) {
+    return <String, Object?>{
+      'entityType': 'Zone',
+      'patchKind': 'Zone',
+      'principalKey': principalKey,
+      'ops': toWire(),
+    };
+  }
+
+  static ZonePatch diff(Zone previous, Zone next) {
+    if (identical(previous, next)) return ZonePatch();
+    final patch_createdAt = previous.createdAt != next.createdAt
+        ? PatchValue<DateTime>.set(next.createdAt)
+        : const PatchValue<DateTime>.unchanged();
+    final patch_customFields =
+        !zorphyCollectionEquals(previous.customFields, next.customFields)
+        ? PatchValue<Map<String, dynamic>?>.set(next.customFields)
+        : const PatchValue<Map<String, dynamic>?>.unchanged();
+    final patch_id = previous.id != next.id
+        ? PatchValue<String>.set(next.id)
+        : const PatchValue<String>.unchanged();
+    final patch_name = previous.name != next.name
+        ? PatchValue<String>.set(next.name)
+        : const PatchValue<String>.unchanged();
+    final patch_updatedAt = previous.updatedAt != next.updatedAt
+        ? PatchValue<DateTime>.set(next.updatedAt)
+        : const PatchValue<DateTime>.unchanged();
+    return ZonePatch(
+      createdAt: patch_createdAt,
+      customFields: patch_customFields,
+      id: patch_id,
+      name: patch_name,
+      updatedAt: patch_updatedAt,
+    );
+  }
+
+  static ZorphyBoundaryResult<ZonePatch> fromWire(Map<String, Object?> raw) {
+    final violations = <FieldViolation>[];
+    final ops = ZorphyPatchWire.opsOf(raw, '', violations);
+    final prefix = ZorphyPatchWire.opsPathOf(raw);
+    PatchValue<DateTime>? createdAtValue;
+    if (ops != null && ops.containsKey('createdAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['createdAt'],
+        '$prefix/createdAt',
+        violations,
+      );
+      createdAtValue = (() {
+        final createdAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/createdAt',
+          violations,
+        );
+        return createdAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(createdAtDecoded);
+      })();
+    }
+    PatchValue<Map<String, dynamic>?>? customFieldsValue;
+    if (ops != null && ops.containsKey('customFields')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['customFields'],
+        '$prefix/customFields',
+        violations,
+      );
+      customFieldsValue = (() {
+        if (rawValue == null)
+          return PatchValue<Map<String, dynamic>?>.set(null);
+        final customFieldsDecoded = ZorphyPatchWire.mapValue<String, dynamic>(
+          rawValue,
+          '$prefix/customFields',
+          violations,
+          decodeKey: (key, keyPath, violations) =>
+              ZorphyPatchWire.as<String>(key, keyPath, violations),
+          decodeValue: (entry, entryPath, violations) =>
+              ZorphyPatchWire.as<dynamic>(
+                entry,
+                entryPath,
+                violations,
+                nullable: true,
+              ),
+        );
+        return customFieldsDecoded == null
+            ? null
+            : PatchValue<Map<String, dynamic>?>.set(customFieldsDecoded);
+      })();
+    }
+    PatchValue<String>? idValue;
+    if (ops != null && ops.containsKey('id')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['id'],
+        '$prefix/id',
+        violations,
+      );
+      idValue = (() {
+        final idDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/id',
+          violations,
+        );
+        return idDecoded == null ? null : PatchValue<String>.set(idDecoded);
+      })();
+    }
+    PatchValue<String>? nameValue;
+    if (ops != null && ops.containsKey('name')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['name'],
+        '$prefix/name',
+        violations,
+      );
+      nameValue = (() {
+        final nameDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/name',
+          violations,
+        );
+        return nameDecoded == null ? null : PatchValue<String>.set(nameDecoded);
+      })();
+    }
+    PatchValue<DateTime>? updatedAtValue;
+    if (ops != null && ops.containsKey('updatedAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['updatedAt'],
+        '$prefix/updatedAt',
+        violations,
+      );
+      updatedAtValue = (() {
+        final updatedAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/updatedAt',
+          violations,
+        );
+        return updatedAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(updatedAtDecoded);
+      })();
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ZonePatch>(
+        targetType: 'ZonePatch',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ZonePatch>(
+      ZonePatch(
+        createdAt: createdAtValue ?? const PatchValue<DateTime>.unchanged(),
+        customFields:
+            customFieldsValue ??
+            const PatchValue<Map<String, dynamic>?>.unchanged(),
+        id: idValue ?? const PatchValue<String>.unchanged(),
+        name: nameValue ?? const PatchValue<String>.unchanged(),
+        updatedAt: updatedAtValue ?? const PatchValue<DateTime>.unchanged(),
+      ),
+    );
   }
 }
 
-extension ZonePropertyHelpers on Zone {
-  Map<String, dynamic> get customFieldsRequired {
-    return this.customFields ??
-        (throw StateError('customFields is required but was null'));
+class ZoneMockData {
+  ZoneMockData._();
+
+  static Zone single({int seed = 0, int depth = 0}) {
+    return Zone.fromTrusted(
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      customFields: {},
+      id: 'id-${seed}',
+      name: 'name-${seed}',
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
+    );
   }
 
-  bool get hasCustomFields {
-    return this.customFields?.isNotEmpty ?? false;
+  static Zone? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
   }
 
-  bool get noCustomFields {
-    return this.customFields?.isEmpty ?? true;
+  static List<Zone> list({int count = 10}) {
+    return List<Zone>.generate(count, (index) => single(seed: index));
   }
 
-  bool get hasId {
-    return this.id.isNotEmpty;
-  }
-
-  bool get noId {
-    return this.id.isEmpty;
-  }
-
-  bool get hasName {
-    return this.name.isNotEmpty;
-  }
-
-  bool get noName {
-    return this.name.isEmpty;
-  }
-}
-
-extension ZoneSerialization on Zone {
-  Map<String, dynamic> toJson() {
-    return _$ZoneToJson(this);
-  }
-}
-
-enum Zone$ { createdAt, customFields, id, name_, updatedAt }
-
-class ZonePatch extends PatchBase<Zone, Zone$> {
-  Zone applyTo(Zone entity) {
-    return entity.patchWithZone(this);
-  }
-
-  ZonePatch withCreatedAt(DateTime? value) {
-    patchMap[Zone$.createdAt] = value;
-    return this;
-  }
-
-  ZonePatch withCustomFields(Map<String, dynamic>? value) {
-    patchMap[Zone$.customFields] = value;
-    return this;
-  }
-
-  ZonePatch withId(String? value) {
-    patchMap[Zone$.id] = value;
-    return this;
-  }
-
-  ZonePatch withName(String? value) {
-    patchMap[Zone$.name_] = value;
-    return this;
-  }
-
-  ZonePatch withUpdatedAt(DateTime? value) {
-    patchMap[Zone$.updatedAt] = value;
-    return this;
+  static ZonePatch samplePatch() {
+    var patch = ZonePatch();
+    patch = patch.withCreatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
+    );
+    patch = patch.withCustomFields({});
+    patch = patch.withId('id-${0}');
+    patch = patch.withName('name-${0}');
+    patch = patch.withUpdatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
+    );
+    return patch;
   }
 }
 
-/// Field descriptors for [Zone] query construction
-abstract final class ZoneFields {
-  static const createdAt = Field<Zone, DateTime>('createdAt', _$createdAt);
+class ZoneWireFixtures {
+  ZoneWireFixtures._();
 
-  static const customFields = Field<Zone, Map<String, dynamic>?>(
-    'customFields',
-    _$customFields,
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ZoneMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..remove('createdAt'));
+    maps.add(Map<String, Object?>.of(base)..['createdAt'] = 'not-a-datetime');
+    maps.add(Map<String, Object?>.of(base)..['customFields'] = 'not-a-map');
+    maps.add(Map<String, Object?>.of(base)..remove('id'));
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('name'));
+    maps.add(Map<String, Object?>.of(base)..['name'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('updatedAt'));
+    maps.add(Map<String, Object?>.of(base)..['updatedAt'] = 'not-a-datetime');
+    return maps;
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+DateTime? _boundaryDateTime(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is DateTime) return value;
+  if (value is String) {
+    final parsed = DateTime.tryParse(value);
+    if (parsed != null) return parsed;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'DateTime (ISO-8601 String)',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [Zone] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `Zone.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ZoneLenses {
+  const ZoneLenses();
+
+  ZorphyLens<Zone, DateTime> get createdAt => const ZorphyLens<Zone, DateTime>(
+    path: Zone.createdAtPointer,
+    get: _getCreatedAt,
+    set: _setCreatedAt,
   );
 
-  static const id = Field<Zone, String>('id', _$id);
+  static DateTime _getCreatedAt(Zone root) => root.createdAt;
 
-  static const name = Field<Zone, String>('name', _$name);
+  static Zone _setCreatedAt(Zone root, DateTime value) =>
+      root.copyWith(createdAt: value);
 
-  static const updatedAt = Field<Zone, DateTime>('updatedAt', _$updatedAt);
+  ZorphyLens<Zone, Map<String, dynamic>?> get customFields =>
+      const ZorphyLens<Zone, Map<String, dynamic>?>(
+        path: Zone.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
 
-  static DateTime _$createdAt(Zone e) {
-    return e.createdAt;
-  }
+  static Map<String, dynamic>? _getCustomFields(Zone root) => root.customFields;
 
-  static Map<String, dynamic>? _$customFields(Zone e) {
-    return e.customFields;
-  }
+  static Zone _setCustomFields(Zone root, Map<String, dynamic>? value) =>
+      root.copyWith(customFields: value);
 
-  static String _$id(Zone e) {
-    return e.id;
-  }
+  ZorphyLens<Zone, String> get id => const ZorphyLens<Zone, String>(
+    path: Zone.idPointer,
+    get: _getId,
+    set: _setId,
+  );
 
-  static String _$name(Zone e) {
-    return e.name;
-  }
+  static String _getId(Zone root) => root.id;
 
-  static DateTime _$updatedAt(Zone e) {
-    return e.updatedAt;
-  }
+  static Zone _setId(Zone root, String value) => root.copyWith(id: value);
+
+  ZorphyLens<Zone, String> get name => const ZorphyLens<Zone, String>(
+    path: Zone.namePointer,
+    get: _getName,
+    set: _setName,
+  );
+
+  static String _getName(Zone root) => root.name;
+
+  static Zone _setName(Zone root, String value) => root.copyWith(name: value);
+
+  ZorphyLens<Zone, DateTime> get updatedAt => const ZorphyLens<Zone, DateTime>(
+    path: Zone.updatedAtPointer,
+    get: _getUpdatedAt,
+    set: _setUpdatedAt,
+  );
+
+  static DateTime _getUpdatedAt(Zone root) => root.updatedAt;
+
+  static Zone _setUpdatedAt(Zone root, DateTime value) =>
+      root.copyWith(updatedAt: value);
 }
 
-extension ZoneCompareE on Zone {
-  Map<String, dynamic> compareToZone(Zone other) {
-    final Map<String, dynamic> diff = {};
+/// Typed field descriptors over [Zone] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `ZoneFields.all`.
+abstract final class ZoneFields {
+  static const ZorphyField<Zone, DateTime> createdAt =
+      ZorphyField<Zone, DateTime>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: Zone.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
 
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
+  static const ZorphyField<Zone, Map<String, dynamic>?> customFields =
+      ZorphyField<Zone, Map<String, dynamic>?>(
+        name: 'customFields',
+        jsonKey: 'customFields',
+        pointer: Zone.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
 
-    if (customFields != other.customFields) {
-      diff['customFields'] = () => other.customFields;
-    }
+  static const ZorphyField<Zone, String> id = ZorphyField<Zone, String>(
+    name: 'id',
+    jsonKey: 'id',
+    pointer: Zone.idPointer,
+    get: _getId,
+    set: _setId,
+  );
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  static const ZorphyField<Zone, String> name = ZorphyField<Zone, String>(
+    name: 'name',
+    jsonKey: 'name',
+    pointer: Zone.namePointer,
+    get: _getName,
+    set: _setName,
+  );
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
+  static const ZorphyField<Zone, DateTime> updatedAt =
+      ZorphyField<Zone, DateTime>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: Zone.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
 
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
+  static final List<ZorphyField<Zone, Object?>> all = List.unmodifiable([
+    createdAt.asObject,
+    customFields.asObject,
+    id.asObject,
+    name.asObject,
+    updatedAt.asObject,
+  ]);
+
+  static DateTime _getCreatedAt(Zone root) => root.createdAt;
+
+  static Zone _setCreatedAt(Zone root, DateTime value) =>
+      root.copyWith(createdAt: value);
+
+  static Map<String, dynamic>? _getCustomFields(Zone root) => root.customFields;
+
+  static Zone _setCustomFields(Zone root, Map<String, dynamic>? value) =>
+      root.copyWith(customFields: value);
+
+  static String _getId(Zone root) => root.id;
+
+  static Zone _setId(Zone root, String value) => root.copyWith(id: value);
+
+  static String _getName(Zone root) => root.name;
+
+  static Zone _setName(Zone root, String value) => root.copyWith(name: value);
+
+  static DateTime _getUpdatedAt(Zone root) => root.updatedAt;
+
+  static Zone _setUpdatedAt(Zone root, DateTime value) =>
+      root.copyWith(updatedAt: value);
+}
+
+/// The reflection-free descriptor for [Zone] (issue #251).
+final class _ZoneDescriptor implements ZorphySingleKeyDescriptor<Zone> {
+  const _ZoneDescriptor._();
+
+  String get typeName {
+    return 'Zone';
+  }
+
+  int get schemaVersion {
+    return 1;
+  }
+
+  Map<String, Object?> Function(Map<String, Object?> raw, int fromVersion)?
+  get migrateWire {
+    return null;
+  }
+
+  List<Field<Zone, Object?>> get principalKeyFields {
+    return [
+      Field<Zone, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+    ];
+  }
+
+  Field<Zone, Object?> get principalKeyField {
+    return principalKeyFields.single;
+  }
+
+  Map<String, Object?> encodeKey(Zone entity) {
+    return <String, Object?>{'id': entity.id};
+  }
+
+  ZorphyBoundaryResult<void> validateKey(Zone entity) {
+    final violations = <FieldViolation>[];
+    if (violations.isEmpty) return const BoundaryOk<void>(null);
+    return BoundaryErr<void>(
+      targetType: 'Zone',
+      violations: List<FieldViolation>.unmodifiable(violations),
+    );
+  }
+
+  String keyDigest(Zone entity) {
+    return _keySegment('id', entity.id);
+  }
+
+  static String _keySegment(String field, Object? value) {
+    final text = value == null ? '' : value.toString();
+    final tag = value == null ? '~' : '=';
+    return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  Object? keyComponent(Zone entity, String field) {
+    switch (field) {
+      case 'id':
+        return entity.id;
     }
-    return diff;
+    return null;
+  }
+
+  ZorphyBoundaryResult<String> decodeKey(Map<String, Object?> key) {
+    final violations = <FieldViolation>[];
+    final c0 = key['id'];
+    if (c0 is! String) {
+      violations.add(
+        FieldViolation(
+          path: Zone.idPointer,
+          expected: 'String',
+          actual: c0 == null ? 'null' : c0.runtimeType.toString(),
+          code: c0 == null ? 'missing_principal_key' : 'invalid_principal_key',
+        ),
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr(
+        targetType: 'Zone',
+        violations: List<FieldViolation>.unmodifiable(violations),
+      );
+    }
+    return BoundaryOk(c0 as String);
+  }
+
+  List<Field<Zone, Object?>> get fields {
+    return [
+      Field<Zone, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as DateTime),
+      ),
+      Field<Zone, Object?>(
+        'customFields',
+        (entity) => entity.customFields,
+        (entity, value) =>
+            entity.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      Field<Zone, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+      Field<Zone, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as String),
+      ),
+      Field<Zone, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as DateTime),
+      ),
+    ];
+  }
+
+  List<ZorphyIndex<Zone>> get indexes {
+    return const <ZorphyIndex<Zone>>[];
+  }
+
+  ZorphyPatch<Zone> diff(Zone previous, Zone next) {
+    return ZonePatch.diff(previous, next);
+  }
+
+  Zone applyPatch(Zone entity, ZorphyPatch<Zone> patch) {
+    return patch.apply(entity);
+  }
+
+  Map<String, Object?> toWire(Zone entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<Zone> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return Zone.fromWire(raw, mode: mode);
+  }
+
+  Object principalKeyOf(Zone entity) {
+    return entity.id;
+  }
+
+  Field<Zone, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+
+  Set<String> conflictingPaths(ZorphyPatch<Zone> a, ZorphyPatch<Zone> b) {
+    final mine = a.toWire().keys.toSet();
+    final theirs = b.toWire().keys.toSet();
+    return <String>{for (final key in mine.intersection(theirs)) '/$key'};
+  }
+
+  ZorphyPatch<Zone> composePatches(
+    ZorphyPatch<Zone> base,
+    ZorphyPatch<Zone> next,
+  ) {
+    return base.compose(next);
   }
 }

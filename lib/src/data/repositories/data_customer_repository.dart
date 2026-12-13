@@ -26,7 +26,7 @@ class DataCustomerRepository implements CustomerRepository {
       getActiveCustomerQuery,
       variables: {},
       headers: const {},
-      fromJson: Customer.fromJson,
+      fromJson: (json) => Customer.fromWire(json).getOrThrow(),
       expectedDataType: 'activeCustomer',
     );
   }
@@ -37,7 +37,7 @@ class DataCustomerRepository implements CustomerRepository {
       getCurrentUserQuery,
       variables: {},
       headers: const {},
-      fromJson: CurrentUser.fromJson,
+      fromJson: (json) => CurrentUser.fromWire(json).getOrThrow(),
       expectedDataType: 'me',
     );
   }
@@ -48,7 +48,7 @@ class DataCustomerRepository implements CustomerRepository {
       getActiveChannelQuery,
       variables: {},
       headers: const {},
-      fromJson: Channel.fromJson,
+      fromJson: (json) => Channel.fromWire(json).getOrThrow(),
       expectedDataType: 'activeChannel',
     );
   }
@@ -57,9 +57,9 @@ class DataCustomerRepository implements CustomerRepository {
   Future<Customer> updateCustomer({required UpdateCustomerInput input}) {
     return _dataSource.mutate<Customer>(
       updateCustomerMutation,
-      variables: {'input': input.toJson()},
+      variables: {'input': input.toWire()},
       headers: const {},
-      fromJson: Customer.fromJson,
+      fromJson: (json) => Customer.fromWire(json).getOrThrow(),
       expectedDataType: 'updateCustomer',
     );
   }
@@ -68,9 +68,9 @@ class DataCustomerRepository implements CustomerRepository {
   Future<Address> createCustomerAddress({required CreateAddressInput input}) {
     return _dataSource.mutate<Address>(
       createCustomerAddressMutation,
-      variables: {'input': input.toJson()},
+      variables: {'input': input.toWire()},
       headers: const {},
-      fromJson: Address.fromJson,
+      fromJson: (json) => Address.fromWire(json).getOrThrow(),
       expectedDataType: 'createCustomerAddress',
     );
   }
@@ -79,9 +79,9 @@ class DataCustomerRepository implements CustomerRepository {
   Future<Address> updateCustomerAddress({required UpdateAddressInput input}) {
     return _dataSource.mutate<Address>(
       updateCustomerAddressMutation,
-      variables: {'input': input.toJson()},
+      variables: {'input': input.toWire()},
       headers: const {},
-      fromJson: Address.fromJson,
+      fromJson: (json) => Address.fromWire(json).getOrThrow(),
       expectedDataType: 'updateCustomerAddress',
     );
   }
@@ -92,7 +92,7 @@ class DataCustomerRepository implements CustomerRepository {
       deleteCustomerAddressMutation,
       variables: {'id': id},
       headers: const {},
-      fromJson: Success.fromJson,
+      fromJson: (json) => Success.fromWire(json).getOrThrow(),
       expectedDataType: 'deleteCustomerAddress',
     );
   }

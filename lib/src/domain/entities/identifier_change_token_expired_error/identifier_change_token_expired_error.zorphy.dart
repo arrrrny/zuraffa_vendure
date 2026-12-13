@@ -1,342 +1,330 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'identifier_change_token_expired_error.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class IdentifierChangeTokenExpiredError {
-  IdentifierChangeTokenExpiredError({
-    required ErrorCode this.errorCode,
-    required String this.message,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class IdentifierChangeTokenExpiredError implements ZorphyValueBase {
+  const IdentifierChangeTokenExpiredError.fromTrusted({
+    required this.errorCode,
+    required this.message,
   });
-
-  factory IdentifierChangeTokenExpiredError.fromJson(
-    Map<String, dynamic> json,
-  ) => _$IdentifierChangeTokenExpiredErrorFromJson(json);
 
   final ErrorCode errorCode;
 
   final String message;
 
-  IdentifierChangeTokenExpiredError copyWith({
-    ErrorCode? errorCode,
-    String? message,
-  }) {
-    return IdentifierChangeTokenExpiredError(
-      errorCode: errorCode ?? this.errorCode,
-      message: message ?? this.message,
-    );
-  }
+  static const IdentifierChangeTokenExpiredErrorLenses lenses =
+      IdentifierChangeTokenExpiredErrorLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  IdentifierChangeTokenExpiredError copyWithField<T>(
-    Field<IdentifierChangeTokenExpiredError, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'errorCode':
-        return copyWith(errorCode: value as ErrorCode);
-      case 'message':
-        return copyWith(message: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'IdentifierChangeTokenExpiredError has no settable field with this name',
-        );
-    }
-  }
+  static const String errorCodePointer = '/errorCode';
 
-  IdentifierChangeTokenExpiredError copyWithIdentifierChangeTokenExpiredError({
-    ErrorCode? errorCode,
-    String? message,
-  }) {
-    return copyWith(errorCode: errorCode, message: message);
-  }
+  static const String messagePointer = '/message';
 
-  IdentifierChangeTokenExpiredError patchWithIdentifierChangeTokenExpiredError([
-    IdentifierChangeTokenExpiredErrorPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? IdentifierChangeTokenExpiredErrorPatch();
-    final _patchMap = _patcher.patchMap;
-    return IdentifierChangeTokenExpiredError(
-      errorCode:
-          _patchMap.containsKey(IdentifierChangeTokenExpiredError$.errorCode)
-          ? ((_patchMap[IdentifierChangeTokenExpiredError$.errorCode]
-                        is Function)
-                    ? _patchMap[IdentifierChangeTokenExpiredError$.errorCode](
-                        this.errorCode,
-                      )
-                    : (_patchMap[IdentifierChangeTokenExpiredError$.errorCode]
-                          is Patch)
-                    ? _patchMap[IdentifierChangeTokenExpiredError$.errorCode]
-                          .applyTo(this.errorCode)
-                    : _patchMap[IdentifierChangeTokenExpiredError$.errorCode])
-                as ErrorCode
-          : this.errorCode,
-      message: _patchMap.containsKey(IdentifierChangeTokenExpiredError$.message)
-          ? ((_patchMap[IdentifierChangeTokenExpiredError$.message] is Function)
-                    ? _patchMap[IdentifierChangeTokenExpiredError$.message](
-                        this.message,
-                      )
-                    : (_patchMap[IdentifierChangeTokenExpiredError$.message]
-                          is Patch)
-                    ? _patchMap[IdentifierChangeTokenExpiredError$.message]
-                          .applyTo(this.message)
-                    : _patchMap[IdentifierChangeTokenExpiredError$.message])
-                as String
-          : this.message,
-    );
-  }
+  IdentifierChangeTokenExpiredErrorCopyWith get copyWith =>
+      _IdentifierChangeTokenExpiredErrorCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is IdentifierChangeTokenExpiredError &&
-        errorCode == other.errorCode &&
-        message == other.message;
+        this.errorCode == other.errorCode &&
+        this.message == other.message;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.errorCode, this.message);
-  }
+  int get hashCode => Object.hashAll([errorCode, message]);
 
   @override
-  String toString() {
-    return 'IdentifierChangeTokenExpiredError(' +
-        'errorCode: ${errorCode}' +
-        ', ' +
-        'message: ${message})';
-  }
+  String toString() =>
+      'IdentifierChangeTokenExpiredError(errorCode: ${errorCode}, message: ${message})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$IdentifierChangeTokenExpiredErrorToJson(
-      this,
+  static ZorphyBoundaryResult<IdentifierChangeTokenExpiredError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<IdentifierChangeTokenExpiredError>(
+        targetType: 'IdentifierChangeTokenExpiredError',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'errorCode', 'message'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_errorCode = rawMap['errorCode'];
+    final ErrorCode? _errorCode = ZorphyPatchWire.enumByName<ErrorCode>(
+      ErrorCode.values,
+      raw_errorCode,
+      errorCodePointer,
+      violations,
     );
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+    final Object? raw_message = rawMap['message'];
+    final String? _message = _boundaryAs<String>(
+      raw_message,
+      messagePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<IdentifierChangeTokenExpiredError>(
+        targetType: 'IdentifierChangeTokenExpiredError',
+        violations: violations,
+      );
     }
-    return json;
-  }
-}
-
-extension IdentifierChangeTokenExpiredErrorPropertyHelpers
-    on IdentifierChangeTokenExpiredError {
-  bool get isErrorCodeAlreadyLoggedInError {
-    return this.errorCode == ErrorCode.alreadyLoggedInError;
+    return BoundaryOk<IdentifierChangeTokenExpiredError>(
+      IdentifierChangeTokenExpiredError.fromTrusted(
+        errorCode: _errorCode!,
+        message: _message!,
+      ),
+    );
   }
 
-  bool get isErrorCodeCouponCodeExpiredError {
-    return this.errorCode == ErrorCode.couponCodeExpiredError;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding IdentifierChangeTokenExpiredError',
+      );
+    }
+    final map = <String, Object?>{};
+    map['errorCode'] = this.errorCode.name;
+    map['message'] = this.message;
+    return map;
   }
 
-  bool get isErrorCodeCouponCodeInvalidError {
-    return this.errorCode == ErrorCode.couponCodeInvalidError;
+  static ZorphyBoundaryResult<IdentifierChangeTokenExpiredError> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return IdentifierChangeTokenExpiredError.fromWire(json);
   }
 
-  bool get isErrorCodeCouponCodeLimitError {
-    return this.errorCode == ErrorCode.couponCodeLimitError;
-  }
-
-  bool get isErrorCodeEmailAddressConflictError {
-    return this.errorCode == ErrorCode.emailAddressConflictError;
-  }
-
-  bool get isErrorCodeGuestCheckoutError {
-    return this.errorCode == ErrorCode.guestCheckoutError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenExpiredError {
-    return this.errorCode == ErrorCode.identifierChangeTokenExpiredError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenInvalidError {
-    return this.errorCode == ErrorCode.identifierChangeTokenInvalidError;
-  }
-
-  bool get isErrorCodeIneligiblePaymentMethodError {
-    return this.errorCode == ErrorCode.ineligiblePaymentMethodError;
-  }
-
-  bool get isErrorCodeIneligibleShippingMethodError {
-    return this.errorCode == ErrorCode.ineligibleShippingMethodError;
-  }
-
-  bool get isErrorCodeInsufficientStockError {
-    return this.errorCode == ErrorCode.insufficientStockError;
-  }
-
-  bool get isErrorCodeInvalidCredentialsError {
-    return this.errorCode == ErrorCode.invalidCredentialsError;
-  }
-
-  bool get isErrorCodeMissingPasswordError {
-    return this.errorCode == ErrorCode.missingPasswordError;
-  }
-
-  bool get isErrorCodeNativeAuthStrategyError {
-    return this.errorCode == ErrorCode.nativeAuthStrategyError;
-  }
-
-  bool get isErrorCodeNegativeQuantityError {
-    return this.errorCode == ErrorCode.negativeQuantityError;
-  }
-
-  bool get isErrorCodeNotVerifiedError {
-    return this.errorCode == ErrorCode.notVerifiedError;
-  }
-
-  bool get isErrorCodeNoActiveOrderError {
-    return this.errorCode == ErrorCode.noActiveOrderError;
-  }
-
-  bool get isErrorCodeOrderLimitError {
-    return this.errorCode == ErrorCode.orderLimitError;
-  }
-
-  bool get isErrorCodeOrderModificationError {
-    return this.errorCode == ErrorCode.orderModificationError;
-  }
-
-  bool get isErrorCodeOrderPaymentStateError {
-    return this.errorCode == ErrorCode.orderPaymentStateError;
-  }
-
-  bool get isErrorCodeOrderStateTransitionError {
-    return this.errorCode == ErrorCode.orderStateTransitionError;
-  }
-
-  bool get isErrorCodePasswordAlreadySetError {
-    return this.errorCode == ErrorCode.passwordAlreadySetError;
-  }
-
-  bool get isErrorCodePasswordResetTokenExpiredError {
-    return this.errorCode == ErrorCode.passwordResetTokenExpiredError;
-  }
-
-  bool get isErrorCodePasswordResetTokenInvalidError {
-    return this.errorCode == ErrorCode.passwordResetTokenInvalidError;
-  }
-
-  bool get isErrorCodePasswordValidationError {
-    return this.errorCode == ErrorCode.passwordValidationError;
-  }
-
-  bool get isErrorCodePaymentDeclinedError {
-    return this.errorCode == ErrorCode.paymentDeclinedError;
-  }
-
-  bool get isErrorCodePaymentFailedError {
-    return this.errorCode == ErrorCode.paymentFailedError;
-  }
-
-  bool get isErrorCodeUnknownError {
-    return this.errorCode == ErrorCode.unknownError;
-  }
-
-  bool get isErrorCodeVerificationTokenExpiredError {
-    return this.errorCode == ErrorCode.verificationTokenExpiredError;
-  }
-
-  bool get isErrorCodeVerificationTokenInvalidError {
-    return this.errorCode == ErrorCode.verificationTokenInvalidError;
-  }
-
-  bool get hasMessage {
-    return this.message.isNotEmpty;
-  }
-
-  bool get noMessage {
-    return this.message.isEmpty;
-  }
-}
-
-extension IdentifierChangeTokenExpiredErrorSerialization
-    on IdentifierChangeTokenExpiredError {
   Map<String, dynamic> toJson() {
-    return _$IdentifierChangeTokenExpiredErrorToJson(this);
+    return toWire();
   }
-}
 
-enum IdentifierChangeTokenExpiredError$ { errorCode, message }
-
-class IdentifierChangeTokenExpiredErrorPatch
-    extends
-        PatchBase<
-          IdentifierChangeTokenExpiredError,
-          IdentifierChangeTokenExpiredError$
-        > {
-  IdentifierChangeTokenExpiredError applyTo(
-    IdentifierChangeTokenExpiredError entity,
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [IdentifierChangeTokenExpiredError].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<IdentifierChangeTokenExpiredError, Object?>? resolvePath(
+    String pointer,
   ) {
-    return entity.patchWithIdentifierChangeTokenExpiredError(this);
-  }
-
-  IdentifierChangeTokenExpiredErrorPatch withErrorCode(ErrorCode? value) {
-    patchMap[IdentifierChangeTokenExpiredError$.errorCode] = value;
-    return this;
-  }
-
-  IdentifierChangeTokenExpiredErrorPatch withMessage(String? value) {
-    patchMap[IdentifierChangeTokenExpiredError$.message] = value;
-    return this;
+    return switch (pointer) {
+      errorCodePointer =>
+        ZorphyLens<IdentifierChangeTokenExpiredError, Object?>(
+          path: errorCodePointer,
+          get: (root) => root.errorCode,
+          set: (root, value) => root.copyWith(errorCode: value as ErrorCode),
+        ),
+      messagePointer => ZorphyLens<IdentifierChangeTokenExpiredError, Object?>(
+        path: messagePointer,
+        get: (root) => root.message,
+        set: (root, value) => root.copyWith(message: value as String),
+      ),
+      _ => null,
+    };
   }
 }
 
-/// Field descriptors for [IdentifierChangeTokenExpiredError] query construction
+abstract interface class IdentifierChangeTokenExpiredErrorCopyWith {
+  IdentifierChangeTokenExpiredError call({
+    ErrorCode? errorCode,
+    String? message,
+  });
+}
+
+final class _IdentifierChangeTokenExpiredErrorCopyWith
+    implements IdentifierChangeTokenExpiredErrorCopyWith {
+  const _IdentifierChangeTokenExpiredErrorCopyWith(this._value);
+
+  final IdentifierChangeTokenExpiredError _value;
+
+  @override
+  IdentifierChangeTokenExpiredError call({Object? errorCode, Object? message}) {
+    _value;
+    return IdentifierChangeTokenExpiredError.fromTrusted(
+      errorCode: errorCode == null ? _value.errorCode : errorCode as ErrorCode,
+      message: message == null ? _value.message : message as String,
+    );
+  }
+}
+
+class IdentifierChangeTokenExpiredErrorMockData {
+  IdentifierChangeTokenExpiredErrorMockData._();
+
+  static IdentifierChangeTokenExpiredError single({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    return IdentifierChangeTokenExpiredError.fromTrusted(
+      errorCode: ErrorCode.values[seed % ErrorCode.values.length],
+      message: 'message-${seed}',
+    );
+  }
+
+  static IdentifierChangeTokenExpiredError? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<IdentifierChangeTokenExpiredError> list({int count = 10}) {
+    return List<IdentifierChangeTokenExpiredError>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [IdentifierChangeTokenExpiredError] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `IdentifierChangeTokenExpiredError.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class IdentifierChangeTokenExpiredErrorLenses {
+  const IdentifierChangeTokenExpiredErrorLenses();
+
+  ZorphyLens<IdentifierChangeTokenExpiredError, ErrorCode> get errorCode =>
+      const ZorphyLens<IdentifierChangeTokenExpiredError, ErrorCode>(
+        path: IdentifierChangeTokenExpiredError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
+
+  static ErrorCode _getErrorCode(IdentifierChangeTokenExpiredError root) =>
+      root.errorCode;
+
+  static IdentifierChangeTokenExpiredError _setErrorCode(
+    IdentifierChangeTokenExpiredError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
+
+  ZorphyLens<IdentifierChangeTokenExpiredError, String> get message =>
+      const ZorphyLens<IdentifierChangeTokenExpiredError, String>(
+        path: IdentifierChangeTokenExpiredError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static String _getMessage(IdentifierChangeTokenExpiredError root) =>
+      root.message;
+
+  static IdentifierChangeTokenExpiredError _setMessage(
+    IdentifierChangeTokenExpiredError root,
+    String value,
+  ) => root.copyWith(message: value);
+}
+
+/// Typed field descriptors over [IdentifierChangeTokenExpiredError] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `IdentifierChangeTokenExpiredErrorFields.all`.
 abstract final class IdentifierChangeTokenExpiredErrorFields {
-  static const errorCode = Field<IdentifierChangeTokenExpiredError, ErrorCode>(
-    'errorCode',
-    _$errorCode,
+  static const ZorphyField<IdentifierChangeTokenExpiredError, ErrorCode>
+  errorCode = ZorphyField<IdentifierChangeTokenExpiredError, ErrorCode>(
+    name: 'errorCode',
+    jsonKey: 'errorCode',
+    pointer: IdentifierChangeTokenExpiredError.errorCodePointer,
+    get: _getErrorCode,
+    set: _setErrorCode,
   );
 
-  static const message = Field<IdentifierChangeTokenExpiredError, String>(
-    'message',
-    _$message,
-  );
+  static const ZorphyField<IdentifierChangeTokenExpiredError, String> message =
+      ZorphyField<IdentifierChangeTokenExpiredError, String>(
+        name: 'message',
+        jsonKey: 'message',
+        pointer: IdentifierChangeTokenExpiredError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
 
-  static ErrorCode _$errorCode(IdentifierChangeTokenExpiredError e) {
-    return e.errorCode;
-  }
+  static final List<ZorphyField<IdentifierChangeTokenExpiredError, Object?>>
+  all = List.unmodifiable([errorCode.asObject, message.asObject]);
 
-  static String _$message(IdentifierChangeTokenExpiredError e) {
-    return e.message;
-  }
-}
+  static ErrorCode _getErrorCode(IdentifierChangeTokenExpiredError root) =>
+      root.errorCode;
 
-extension IdentifierChangeTokenExpiredErrorCompareE
-    on IdentifierChangeTokenExpiredError {
-  Map<String, dynamic> compareToIdentifierChangeTokenExpiredError(
-    IdentifierChangeTokenExpiredError other,
-  ) {
-    final Map<String, dynamic> diff = {};
+  static IdentifierChangeTokenExpiredError _setErrorCode(
+    IdentifierChangeTokenExpiredError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
 
-    if (errorCode != other.errorCode) {
-      diff['errorCode'] = () => other.errorCode;
-    }
+  static String _getMessage(IdentifierChangeTokenExpiredError root) =>
+      root.message;
 
-    if (message != other.message) {
-      diff['message'] = () => other.message;
-    }
-    return diff;
-  }
+  static IdentifierChangeTokenExpiredError _setMessage(
+    IdentifierChangeTokenExpiredError root,
+    String value,
+  ) => root.copyWith(message: value);
 }

@@ -1,30 +1,37 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'locale_text_custom_field_config.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class LocaleTextCustomFieldConfig {
-  LocaleTextCustomFieldConfig({
-    List<LocalizedString>? this.description,
-    bool? this.internal,
-    List<LocalizedString>? this.label,
-    required bool this.list,
-    required String this.name,
-    bool? this.nullable,
-    bool? this.readonly,
-    List<Permission>? this.requiresPermission,
-    required String this.type,
-    Map<String, dynamic>? this.ui,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory LocaleTextCustomFieldConfig.fromJson(Map<String, dynamic> json) =>
-      _$LocaleTextCustomFieldConfigFromJson(json);
+final class LocaleTextCustomFieldConfig implements ZorphyValueBase {
+  LocaleTextCustomFieldConfig.fromTrusted({
+    List<LocalizedString>? description,
+    this.internal,
+    List<LocalizedString>? label,
+    required this.list,
+    required this.name,
+    this.nullable,
+    this.readonly,
+    List<Permission>? requiresPermission,
+    required this.type,
+    Map<String, dynamic>? ui,
+  }) : description = description == null
+           ? null
+           : List<LocalizedString>.of(description),
+       label = label == null ? null : List<LocalizedString>.of(label),
+       requiresPermission = requiresPermission == null
+           ? null
+           : List<Permission>.of(requiresPermission),
+       ui = ui == null ? null : Map<String, dynamic>.of(ui);
 
   final List<LocalizedString>? description;
 
@@ -46,655 +53,943 @@ class LocaleTextCustomFieldConfig {
 
   final Map<String, dynamic>? ui;
 
-  LocaleTextCustomFieldConfig copyWith({
-    List<LocalizedString>? description,
-    bool? internal,
-    List<LocalizedString>? label,
-    bool? list,
-    String? name,
-    bool? nullable,
-    bool? readonly,
-    List<Permission>? requiresPermission,
-    String? type,
-    Map<String, dynamic>? ui,
-  }) {
-    return LocaleTextCustomFieldConfig(
-      description: description ?? this.description,
-      internal: internal ?? this.internal,
-      label: label ?? this.label,
-      list: list ?? this.list,
-      name: name ?? this.name,
-      nullable: nullable ?? this.nullable,
-      readonly: readonly ?? this.readonly,
-      requiresPermission: requiresPermission ?? this.requiresPermission,
-      type: type ?? this.type,
-      ui: ui ?? this.ui,
-    );
-  }
+  static const LocaleTextCustomFieldConfigLenses lenses =
+      LocaleTextCustomFieldConfigLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  LocaleTextCustomFieldConfig copyWithField<T>(
-    Field<LocaleTextCustomFieldConfig, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'description':
-        return copyWith(description: value as List<LocalizedString>?);
-      case 'internal':
-        return copyWith(internal: value as bool?);
-      case 'label':
-        return copyWith(label: value as List<LocalizedString>?);
-      case 'list':
-        return copyWith(list: value as bool);
-      case 'name':
-        return copyWith(name: value as String);
-      case 'nullable':
-        return copyWith(nullable: value as bool?);
-      case 'readonly':
-        return copyWith(readonly: value as bool?);
-      case 'requiresPermission':
-        return copyWith(requiresPermission: value as List<Permission>?);
-      case 'type':
-        return copyWith(type: value as String);
-      case 'ui':
-        return copyWith(ui: value as Map<String, dynamic>?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'LocaleTextCustomFieldConfig has no settable field with this name',
-        );
-    }
-  }
+  static const String descriptionPointer = '/description';
 
-  LocaleTextCustomFieldConfig copyWithLocaleTextCustomFieldConfig({
-    List<LocalizedString>? description,
-    bool? internal,
-    List<LocalizedString>? label,
-    bool? list,
-    String? name,
-    bool? nullable,
-    bool? readonly,
-    List<Permission>? requiresPermission,
-    String? type,
-    Map<String, dynamic>? ui,
-  }) {
-    return copyWith(
-      description: description,
-      internal: internal,
-      label: label,
-      list: list,
-      name: name,
-      nullable: nullable,
-      readonly: readonly,
-      requiresPermission: requiresPermission,
-      type: type,
-      ui: ui,
-    );
-  }
+  static const String internalPointer = '/internal';
 
-  LocaleTextCustomFieldConfig patchWithLocaleTextCustomFieldConfig([
-    LocaleTextCustomFieldConfigPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? LocaleTextCustomFieldConfigPatch();
-    final _patchMap = _patcher.patchMap;
-    return LocaleTextCustomFieldConfig(
-      description:
-          _patchMap.containsKey(LocaleTextCustomFieldConfig$.description)
-          ? ((_patchMap[LocaleTextCustomFieldConfig$.description] is Function)
-                    ? _patchMap[LocaleTextCustomFieldConfig$.description](
-                        this.description,
-                      )
-                    : (_patchMap[LocaleTextCustomFieldConfig$.description]
-                          is Patch)
-                    ? _patchMap[LocaleTextCustomFieldConfig$.description]
-                          .applyTo(this.description)
-                    : _patchMap[LocaleTextCustomFieldConfig$.description])
-                as List<LocalizedString>?
-          : this.description,
-      internal: _patchMap.containsKey(LocaleTextCustomFieldConfig$.internal)
-          ? ((_patchMap[LocaleTextCustomFieldConfig$.internal] is Function)
-                    ? _patchMap[LocaleTextCustomFieldConfig$.internal](
-                        this.internal,
-                      )
-                    : (_patchMap[LocaleTextCustomFieldConfig$.internal]
-                          is Patch)
-                    ? _patchMap[LocaleTextCustomFieldConfig$.internal].applyTo(
-                        this.internal,
-                      )
-                    : _patchMap[LocaleTextCustomFieldConfig$.internal])
-                as bool?
-          : this.internal,
-      label: _patchMap.containsKey(LocaleTextCustomFieldConfig$.label)
-          ? ((_patchMap[LocaleTextCustomFieldConfig$.label] is Function)
-                    ? _patchMap[LocaleTextCustomFieldConfig$.label](this.label)
-                    : (_patchMap[LocaleTextCustomFieldConfig$.label] is Patch)
-                    ? _patchMap[LocaleTextCustomFieldConfig$.label].applyTo(
-                        this.label,
-                      )
-                    : _patchMap[LocaleTextCustomFieldConfig$.label])
-                as List<LocalizedString>?
-          : this.label,
-      list: _patchMap.containsKey(LocaleTextCustomFieldConfig$.list)
-          ? ((_patchMap[LocaleTextCustomFieldConfig$.list] is Function)
-                    ? _patchMap[LocaleTextCustomFieldConfig$.list](this.list)
-                    : (_patchMap[LocaleTextCustomFieldConfig$.list] is Patch)
-                    ? _patchMap[LocaleTextCustomFieldConfig$.list].applyTo(
-                        this.list,
-                      )
-                    : _patchMap[LocaleTextCustomFieldConfig$.list])
-                as bool
-          : this.list,
-      name: _patchMap.containsKey(LocaleTextCustomFieldConfig$.name_)
-          ? ((_patchMap[LocaleTextCustomFieldConfig$.name_] is Function)
-                    ? _patchMap[LocaleTextCustomFieldConfig$.name_](this.name)
-                    : (_patchMap[LocaleTextCustomFieldConfig$.name_] is Patch)
-                    ? _patchMap[LocaleTextCustomFieldConfig$.name_].applyTo(
-                        this.name,
-                      )
-                    : _patchMap[LocaleTextCustomFieldConfig$.name_])
-                as String
-          : this.name,
-      nullable: _patchMap.containsKey(LocaleTextCustomFieldConfig$.nullable)
-          ? ((_patchMap[LocaleTextCustomFieldConfig$.nullable] is Function)
-                    ? _patchMap[LocaleTextCustomFieldConfig$.nullable](
-                        this.nullable,
-                      )
-                    : (_patchMap[LocaleTextCustomFieldConfig$.nullable]
-                          is Patch)
-                    ? _patchMap[LocaleTextCustomFieldConfig$.nullable].applyTo(
-                        this.nullable,
-                      )
-                    : _patchMap[LocaleTextCustomFieldConfig$.nullable])
-                as bool?
-          : this.nullable,
-      readonly: _patchMap.containsKey(LocaleTextCustomFieldConfig$.readonly)
-          ? ((_patchMap[LocaleTextCustomFieldConfig$.readonly] is Function)
-                    ? _patchMap[LocaleTextCustomFieldConfig$.readonly](
-                        this.readonly,
-                      )
-                    : (_patchMap[LocaleTextCustomFieldConfig$.readonly]
-                          is Patch)
-                    ? _patchMap[LocaleTextCustomFieldConfig$.readonly].applyTo(
-                        this.readonly,
-                      )
-                    : _patchMap[LocaleTextCustomFieldConfig$.readonly])
-                as bool?
-          : this.readonly,
-      requiresPermission:
-          _patchMap.containsKey(LocaleTextCustomFieldConfig$.requiresPermission)
-          ? ((_patchMap[LocaleTextCustomFieldConfig$.requiresPermission]
-                        is Function)
-                    ? _patchMap[LocaleTextCustomFieldConfig$
-                          .requiresPermission](this.requiresPermission)
-                    : (_patchMap[LocaleTextCustomFieldConfig$
-                              .requiresPermission]
-                          is Patch)
-                    ? _patchMap[LocaleTextCustomFieldConfig$.requiresPermission]
-                          .applyTo(this.requiresPermission)
-                    : _patchMap[LocaleTextCustomFieldConfig$
-                          .requiresPermission])
-                as List<Permission>?
-          : this.requiresPermission,
-      type: _patchMap.containsKey(LocaleTextCustomFieldConfig$.type)
-          ? ((_patchMap[LocaleTextCustomFieldConfig$.type] is Function)
-                    ? _patchMap[LocaleTextCustomFieldConfig$.type](this.type)
-                    : (_patchMap[LocaleTextCustomFieldConfig$.type] is Patch)
-                    ? _patchMap[LocaleTextCustomFieldConfig$.type].applyTo(
-                        this.type,
-                      )
-                    : _patchMap[LocaleTextCustomFieldConfig$.type])
-                as String
-          : this.type,
-      ui: _patchMap.containsKey(LocaleTextCustomFieldConfig$.ui)
-          ? ((_patchMap[LocaleTextCustomFieldConfig$.ui] is Function)
-                    ? _patchMap[LocaleTextCustomFieldConfig$.ui](this.ui)
-                    : (_patchMap[LocaleTextCustomFieldConfig$.ui] is Patch)
-                    ? _patchMap[LocaleTextCustomFieldConfig$.ui].applyTo(
-                        this.ui,
-                      )
-                    : _patchMap[LocaleTextCustomFieldConfig$.ui])
-                as Map<String, dynamic>?
-          : this.ui,
-    );
-  }
+  static const String labelPointer = '/label';
+
+  static const String listPointer = '/list';
+
+  static const String namePointer = '/name';
+
+  static const String nullablePointer = '/nullable';
+
+  static const String readonlyPointer = '/readonly';
+
+  static const String requiresPermissionPointer = '/requiresPermission';
+
+  static const String typePointer = '/type';
+
+  static const String uiPointer = '/ui';
+
+  LocaleTextCustomFieldConfigCopyWith get copyWith =>
+      _LocaleTextCustomFieldConfigCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is LocaleTextCustomFieldConfig &&
-        description == other.description &&
-        internal == other.internal &&
-        label == other.label &&
-        list == other.list &&
-        name == other.name &&
-        nullable == other.nullable &&
-        readonly == other.readonly &&
-        requiresPermission == other.requiresPermission &&
-        type == other.type &&
-        ui == other.ui;
+        ZorphyCollections.equals(this.description, other.description) &&
+        this.internal == other.internal &&
+        ZorphyCollections.equals(this.label, other.label) &&
+        this.list == other.list &&
+        this.name == other.name &&
+        this.nullable == other.nullable &&
+        this.readonly == other.readonly &&
+        ZorphyCollections.equals(
+          this.requiresPermission,
+          other.requiresPermission,
+        ) &&
+        this.type == other.type &&
+        ZorphyCollections.equals(this.ui, other.ui);
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.description,
-      this.internal,
-      this.label,
-      this.list,
-      this.name,
-      this.nullable,
-      this.readonly,
-      this.requiresPermission,
-      this.type,
-      this.ui,
+  int get hashCode => Object.hashAll([
+    ZorphyCollections.hash(description),
+    internal,
+    ZorphyCollections.hash(label),
+    list,
+    name,
+    nullable,
+    readonly,
+    ZorphyCollections.hash(requiresPermission),
+    type,
+    ZorphyCollections.hash(ui),
+  ]);
+
+  @override
+  String toString() =>
+      'LocaleTextCustomFieldConfig(description: ${description}, internal: ${internal}, label: ${label}, list: ${list}, name: ${name}, nullable: ${nullable}, readonly: ${readonly}, requiresPermission: ${requiresPermission}, type: ${type}, ui: ${ui})';
+
+  static ZorphyBoundaryResult<LocaleTextCustomFieldConfig> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<LocaleTextCustomFieldConfig>(
+        targetType: 'LocaleTextCustomFieldConfig',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'description',
+          'internal',
+          'label',
+          'list',
+          'name',
+          'nullable',
+          'readonly',
+          'requiresPermission',
+          'type',
+          'ui',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_description = rawMap['description'];
+    List<LocalizedString>? _description;
+    if (raw_description != null) {
+      final list_description = _boundaryList(
+        raw_description,
+        descriptionPointer,
+        violations,
+      );
+      if (list_description != null) {
+        final decoded_description = <LocalizedString>[];
+        for (var i = 0; i < list_description.length; i++) {
+          final path_description = descriptionPointer + '[$i]';
+          final element_description = _boundaryObject(
+            list_description[i],
+            path_description,
+            violations,
+          );
+          if (element_description != null) {
+            LocalizedString.fromWire(
+              element_description,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_description.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_description),
+              ),
+            );
+          }
+        }
+        _description = decoded_description;
+      }
+    }
+    final Object? raw_internal = rawMap['internal'];
+    bool? _internal;
+    if (raw_internal != null) {
+      _internal = _boundaryAs<bool>(raw_internal, internalPointer, violations);
+    }
+    final Object? raw_label = rawMap['label'];
+    List<LocalizedString>? _label;
+    if (raw_label != null) {
+      final list_label = _boundaryList(raw_label, labelPointer, violations);
+      if (list_label != null) {
+        final decoded_label = <LocalizedString>[];
+        for (var i = 0; i < list_label.length; i++) {
+          final path_label = labelPointer + '[$i]';
+          final element_label = _boundaryObject(
+            list_label[i],
+            path_label,
+            violations,
+          );
+          if (element_label != null) {
+            LocalizedString.fromWire(
+              element_label,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_label.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_label),
+              ),
+            );
+          }
+        }
+        _label = decoded_label;
+      }
+    }
+    final Object? raw_list = rawMap['list'];
+    final bool? _list = _boundaryAs<bool>(raw_list, listPointer, violations);
+    final Object? raw_name = rawMap['name'];
+    final String? _name = _boundaryAs<String>(
+      raw_name,
+      namePointer,
+      violations,
+    );
+    final Object? raw_nullable = rawMap['nullable'];
+    bool? _nullable;
+    if (raw_nullable != null) {
+      _nullable = _boundaryAs<bool>(raw_nullable, nullablePointer, violations);
+    }
+    final Object? raw_readonly = rawMap['readonly'];
+    bool? _readonly;
+    if (raw_readonly != null) {
+      _readonly = _boundaryAs<bool>(raw_readonly, readonlyPointer, violations);
+    }
+    final Object? raw_requiresPermission = rawMap['requiresPermission'];
+    List<Permission>? _requiresPermission;
+    if (raw_requiresPermission != null) {
+      final list_requiresPermission = _boundaryList(
+        raw_requiresPermission,
+        requiresPermissionPointer,
+        violations,
+      );
+      if (list_requiresPermission != null) {
+        final decoded_requiresPermission = <Permission>[];
+        for (var i = 0; i < list_requiresPermission.length; i++) {
+          final path_requiresPermission = requiresPermissionPointer + '[$i]';
+          final element_requiresPermission =
+              ZorphyPatchWire.enumByName<Permission>(
+                Permission.values,
+                list_requiresPermission[i],
+                path_requiresPermission,
+                violations,
+              );
+          if (element_requiresPermission != null) {
+            decoded_requiresPermission.add(element_requiresPermission);
+          }
+        }
+        _requiresPermission = decoded_requiresPermission;
+      }
+    }
+    final Object? raw_type = rawMap['type'];
+    final String? _type = _boundaryAs<String>(
+      raw_type,
+      typePointer,
+      violations,
+    );
+    final Object? raw_ui = rawMap['ui'];
+    Map<String, dynamic>? _ui;
+    if (raw_ui != null) {
+      final map_ui = _boundaryObject(raw_ui, uiPointer, violations);
+      if (map_ui != null) {
+        final decoded_ui = <String, dynamic>{};
+        for (final entry in map_ui.entries) {
+          final path_ui =
+              uiPointer + '/' + ZorphyPatchWire.pointerToken(entry.key);
+          if (map_ui[entry.key] == null) {
+            decoded_ui[entry.key] = null;
+          } else {
+            final element_ui = _boundaryAs<dynamic>(
+              map_ui[entry.key],
+              path_ui,
+              violations,
+            );
+            if (element_ui != null) {
+              decoded_ui[entry.key] = element_ui;
+            }
+          }
+        }
+        _ui = decoded_ui;
+      }
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<LocaleTextCustomFieldConfig>(
+        targetType: 'LocaleTextCustomFieldConfig',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<LocaleTextCustomFieldConfig>(
+      LocaleTextCustomFieldConfig.fromTrusted(
+        description: _description,
+        internal: _internal,
+        label: _label,
+        list: _list!,
+        name: _name!,
+        nullable: _nullable,
+        readonly: _readonly,
+        requiresPermission: _requiresPermission,
+        type: _type!,
+        ui: _ui,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'LocaleTextCustomFieldConfig(' +
-        'description: ${description}' +
-        ', ' +
-        'internal: ${internal}' +
-        ', ' +
-        'label: ${label}' +
-        ', ' +
-        'list: ${list}' +
-        ', ' +
-        'name: ${name}' +
-        ', ' +
-        'nullable: ${nullable}' +
-        ', ' +
-        'readonly: ${readonly}' +
-        ', ' +
-        'requiresPermission: ${requiresPermission}' +
-        ', ' +
-        'type: ${type}' +
-        ', ' +
-        'ui: ${ui})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$LocaleTextCustomFieldConfigToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding LocaleTextCustomFieldConfig',
+      );
     }
-    return json;
-  }
-}
-
-extension LocaleTextCustomFieldConfigPropertyHelpers
-    on LocaleTextCustomFieldConfig {
-  List<LocalizedString> get descriptionRequired {
-    return this.description ??
-        (throw StateError('description is required but was null'));
-  }
-
-  bool get hasDescription {
-    return this.description?.isNotEmpty ?? false;
-  }
-
-  bool get noDescription {
-    return this.description?.isEmpty ?? true;
-  }
-
-  bool get hasInternal {
-    return this.internal != null;
-  }
-
-  bool get noInternal {
-    return this.internal == null;
-  }
-
-  bool get internalRequired {
-    return this.internal ??
-        (throw StateError('internal is required but was null'));
-  }
-
-  List<LocalizedString> get labelRequired {
-    return this.label ?? (throw StateError('label is required but was null'));
-  }
-
-  bool get hasLabel {
-    return this.label?.isNotEmpty ?? false;
-  }
-
-  bool get noLabel {
-    return this.label?.isEmpty ?? true;
+    final map = <String, Object?>{};
+    final _description = this.description;
+    if (_description != null) {
+      map['description'] = _description
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    final _internal = this.internal;
+    if (_internal != null) {
+      map['internal'] = _internal;
+    }
+    final _label = this.label;
+    if (_label != null) {
+      map['label'] = _label
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    map['list'] = this.list;
+    map['name'] = this.name;
+    final _nullable = this.nullable;
+    if (_nullable != null) {
+      map['nullable'] = _nullable;
+    }
+    final _readonly = this.readonly;
+    if (_readonly != null) {
+      map['readonly'] = _readonly;
+    }
+    final _requiresPermission = this.requiresPermission;
+    if (_requiresPermission != null) {
+      map['requiresPermission'] = _requiresPermission
+          .map((e) => e.name)
+          .toList();
+    }
+    map['type'] = this.type;
+    final _ui = this.ui;
+    if (_ui != null) {
+      map['ui'] = _ui;
+    }
+    return map;
   }
 
-  bool get hasName {
-    return this.name.isNotEmpty;
+  static ZorphyBoundaryResult<LocaleTextCustomFieldConfig> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return LocaleTextCustomFieldConfig.fromWire(json);
   }
 
-  bool get noName {
-    return this.name.isEmpty;
-  }
-
-  bool get hasNullable {
-    return this.nullable != null;
-  }
-
-  bool get noNullable {
-    return this.nullable == null;
-  }
-
-  bool get nullableRequired {
-    return this.nullable ??
-        (throw StateError('nullable is required but was null'));
-  }
-
-  bool get hasReadonly {
-    return this.readonly != null;
-  }
-
-  bool get noReadonly {
-    return this.readonly == null;
-  }
-
-  bool get readonlyRequired {
-    return this.readonly ??
-        (throw StateError('readonly is required but was null'));
-  }
-
-  List<Permission> get requiresPermissionRequired {
-    return this.requiresPermission ??
-        (throw StateError('requiresPermission is required but was null'));
-  }
-
-  bool get hasRequiresPermission {
-    return this.requiresPermission?.isNotEmpty ?? false;
-  }
-
-  bool get noRequiresPermission {
-    return this.requiresPermission?.isEmpty ?? true;
-  }
-
-  bool get hasType {
-    return this.type.isNotEmpty;
-  }
-
-  bool get noType {
-    return this.type.isEmpty;
-  }
-
-  Map<String, dynamic> get uiRequired {
-    return this.ui ?? (throw StateError('ui is required but was null'));
-  }
-
-  bool get hasUi {
-    return this.ui?.isNotEmpty ?? false;
-  }
-
-  bool get noUi {
-    return this.ui?.isEmpty ?? true;
-  }
-}
-
-extension LocaleTextCustomFieldConfigSerialization
-    on LocaleTextCustomFieldConfig {
   Map<String, dynamic> toJson() {
-    return _$LocaleTextCustomFieldConfigToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [LocaleTextCustomFieldConfig].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<LocaleTextCustomFieldConfig, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      descriptionPointer => ZorphyLens<LocaleTextCustomFieldConfig, Object?>(
+        path: descriptionPointer,
+        get: (root) => root.description,
+        set: (root, value) =>
+            root.copyWith(description: value as List<LocalizedString>?),
+      ),
+      internalPointer => ZorphyLens<LocaleTextCustomFieldConfig, Object?>(
+        path: internalPointer,
+        get: (root) => root.internal,
+        set: (root, value) => root.copyWith(internal: value as bool?),
+      ),
+      labelPointer => ZorphyLens<LocaleTextCustomFieldConfig, Object?>(
+        path: labelPointer,
+        get: (root) => root.label,
+        set: (root, value) =>
+            root.copyWith(label: value as List<LocalizedString>?),
+      ),
+      listPointer => ZorphyLens<LocaleTextCustomFieldConfig, Object?>(
+        path: listPointer,
+        get: (root) => root.list,
+        set: (root, value) => root.copyWith(list: value as bool),
+      ),
+      namePointer => ZorphyLens<LocaleTextCustomFieldConfig, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as String),
+      ),
+      nullablePointer => ZorphyLens<LocaleTextCustomFieldConfig, Object?>(
+        path: nullablePointer,
+        get: (root) => root.nullable,
+        set: (root, value) => root.copyWith(nullable: value as bool?),
+      ),
+      readonlyPointer => ZorphyLens<LocaleTextCustomFieldConfig, Object?>(
+        path: readonlyPointer,
+        get: (root) => root.readonly,
+        set: (root, value) => root.copyWith(readonly: value as bool?),
+      ),
+      requiresPermissionPointer =>
+        ZorphyLens<LocaleTextCustomFieldConfig, Object?>(
+          path: requiresPermissionPointer,
+          get: (root) => root.requiresPermission,
+          set: (root, value) =>
+              root.copyWith(requiresPermission: value as List<Permission>?),
+        ),
+      typePointer => ZorphyLens<LocaleTextCustomFieldConfig, Object?>(
+        path: typePointer,
+        get: (root) => root.type,
+        set: (root, value) => root.copyWith(type: value as String),
+      ),
+      uiPointer => ZorphyLens<LocaleTextCustomFieldConfig, Object?>(
+        path: uiPointer,
+        get: (root) => root.ui,
+        set: (root, value) => root.copyWith(ui: value as Map<String, dynamic>?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum LocaleTextCustomFieldConfig$ {
-  description,
-  internal,
-  label,
-  list,
-  name_,
-  nullable,
-  readonly,
-  requiresPermission,
-  type,
-  ui,
+abstract interface class LocaleTextCustomFieldConfigCopyWith {
+  LocaleTextCustomFieldConfig call({
+    List<LocalizedString>? description,
+    bool? internal,
+    List<LocalizedString>? label,
+    bool? list,
+    String? name,
+    bool? nullable,
+    bool? readonly,
+    List<Permission>? requiresPermission,
+    String? type,
+    Map<String, dynamic>? ui,
+  });
 }
 
-class LocaleTextCustomFieldConfigPatch
-    extends
-        PatchBase<LocaleTextCustomFieldConfig, LocaleTextCustomFieldConfig$> {
-  LocaleTextCustomFieldConfig applyTo(LocaleTextCustomFieldConfig entity) {
-    return entity.patchWithLocaleTextCustomFieldConfig(this);
+final class _LocaleTextCustomFieldConfigCopyWith
+    implements LocaleTextCustomFieldConfigCopyWith {
+  const _LocaleTextCustomFieldConfigCopyWith(this._value);
+
+  final LocaleTextCustomFieldConfig _value;
+
+  @override
+  LocaleTextCustomFieldConfig call({
+    Object? description = _sentinel,
+    Object? internal = _sentinel,
+    Object? label = _sentinel,
+    Object? list,
+    Object? name,
+    Object? nullable = _sentinel,
+    Object? readonly = _sentinel,
+    Object? requiresPermission = _sentinel,
+    Object? type,
+    Object? ui = _sentinel,
+  }) {
+    _value;
+    return LocaleTextCustomFieldConfig.fromTrusted(
+      description: _zorphyCopyWithIdentical(description, _sentinel)
+          ? _value.description
+          : description as List<LocalizedString>?,
+      internal: _zorphyCopyWithIdentical(internal, _sentinel)
+          ? _value.internal
+          : internal as bool?,
+      label: _zorphyCopyWithIdentical(label, _sentinel)
+          ? _value.label
+          : label as List<LocalizedString>?,
+      list: list == null ? _value.list : list as bool,
+      name: name == null ? _value.name : name as String,
+      nullable: _zorphyCopyWithIdentical(nullable, _sentinel)
+          ? _value.nullable
+          : nullable as bool?,
+      readonly: _zorphyCopyWithIdentical(readonly, _sentinel)
+          ? _value.readonly
+          : readonly as bool?,
+      requiresPermission:
+          _zorphyCopyWithIdentical(requiresPermission, _sentinel)
+          ? _value.requiresPermission
+          : requiresPermission as List<Permission>?,
+      type: type == null ? _value.type : type as String,
+      ui: _zorphyCopyWithIdentical(ui, _sentinel)
+          ? _value.ui
+          : ui as Map<String, dynamic>?,
+    );
+  }
+}
+
+class LocaleTextCustomFieldConfigMockData {
+  LocaleTextCustomFieldConfigMockData._();
+
+  static LocaleTextCustomFieldConfig single({int seed = 0, int depth = 0}) {
+    return LocaleTextCustomFieldConfig.fromTrusted(
+      description: [],
+      internal: (seed + 701) % 2 == 0,
+      label: [],
+      list: seed.isEven,
+      name: 'name-${seed}',
+      nullable: (seed + 817) % 2 == 0,
+      readonly: seed.isEven,
+      requiresPermission: [],
+      type: 'type-${seed}',
+      ui: {},
+    );
   }
 
-  LocaleTextCustomFieldConfigPatch withDescription(
+  static LocaleTextCustomFieldConfig? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<LocaleTextCustomFieldConfig> list({int count = 10}) {
+    return List<LocaleTextCustomFieldConfig>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [LocaleTextCustomFieldConfig] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `LocaleTextCustomFieldConfig.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class LocaleTextCustomFieldConfigLenses {
+  const LocaleTextCustomFieldConfigLenses();
+
+  ZorphyLens<LocaleTextCustomFieldConfig, List<LocalizedString>?>
+  get description =>
+      const ZorphyLens<LocaleTextCustomFieldConfig, List<LocalizedString>?>(
+        path: LocaleTextCustomFieldConfig.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
+      );
+
+  static List<LocalizedString>? _getDescription(
+    LocaleTextCustomFieldConfig root,
+  ) => root.description;
+
+  static LocaleTextCustomFieldConfig _setDescription(
+    LocaleTextCustomFieldConfig root,
     List<LocalizedString>? value,
-  ) {
-    patchMap[LocaleTextCustomFieldConfig$.description] = value;
-    return this;
-  }
+  ) => root.copyWith(description: value);
 
-  LocaleTextCustomFieldConfigPatch updateDescriptionAt(
-    int index,
-    LocalizedStringPatch Function(LocalizedStringPatch) patch,
-  ) {
-    patchMap[LocaleTextCustomFieldConfig$.description] = (List<dynamic> list) {
-      var updatedList = List<LocalizedString>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(LocalizedStringPatch())
-            .applyTo(updatedList[index] as LocalizedString);
-      }
-      return updatedList;
-    };
-    return this;
-  }
+  ZorphyLens<LocaleTextCustomFieldConfig, bool?> get internal =>
+      const ZorphyLens<LocaleTextCustomFieldConfig, bool?>(
+        path: LocaleTextCustomFieldConfig.internalPointer,
+        get: _getInternal,
+        set: _setInternal,
+      );
 
-  LocaleTextCustomFieldConfigPatch withInternal(bool? value) {
-    patchMap[LocaleTextCustomFieldConfig$.internal] = value;
-    return this;
-  }
+  static bool? _getInternal(LocaleTextCustomFieldConfig root) => root.internal;
 
-  LocaleTextCustomFieldConfigPatch withLabel(List<LocalizedString>? value) {
-    patchMap[LocaleTextCustomFieldConfig$.label] = value;
-    return this;
-  }
+  static LocaleTextCustomFieldConfig _setInternal(
+    LocaleTextCustomFieldConfig root,
+    bool? value,
+  ) => root.copyWith(internal: value);
 
-  LocaleTextCustomFieldConfigPatch updateLabelAt(
-    int index,
-    LocalizedStringPatch Function(LocalizedStringPatch) patch,
-  ) {
-    patchMap[LocaleTextCustomFieldConfig$.label] = (List<dynamic> list) {
-      var updatedList = List<LocalizedString>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(LocalizedStringPatch())
-            .applyTo(updatedList[index] as LocalizedString);
-      }
-      return updatedList;
-    };
-    return this;
-  }
+  ZorphyLens<LocaleTextCustomFieldConfig, List<LocalizedString>?> get label =>
+      const ZorphyLens<LocaleTextCustomFieldConfig, List<LocalizedString>?>(
+        path: LocaleTextCustomFieldConfig.labelPointer,
+        get: _getLabel,
+        set: _setLabel,
+      );
 
-  LocaleTextCustomFieldConfigPatch withList(bool? value) {
-    patchMap[LocaleTextCustomFieldConfig$.list] = value;
-    return this;
-  }
+  static List<LocalizedString>? _getLabel(LocaleTextCustomFieldConfig root) =>
+      root.label;
 
-  LocaleTextCustomFieldConfigPatch withName(String? value) {
-    patchMap[LocaleTextCustomFieldConfig$.name_] = value;
-    return this;
-  }
+  static LocaleTextCustomFieldConfig _setLabel(
+    LocaleTextCustomFieldConfig root,
+    List<LocalizedString>? value,
+  ) => root.copyWith(label: value);
 
-  LocaleTextCustomFieldConfigPatch withNullable(bool? value) {
-    patchMap[LocaleTextCustomFieldConfig$.nullable] = value;
-    return this;
-  }
+  ZorphyLens<LocaleTextCustomFieldConfig, bool> get list =>
+      const ZorphyLens<LocaleTextCustomFieldConfig, bool>(
+        path: LocaleTextCustomFieldConfig.listPointer,
+        get: _getList,
+        set: _setList,
+      );
 
-  LocaleTextCustomFieldConfigPatch withReadonly(bool? value) {
-    patchMap[LocaleTextCustomFieldConfig$.readonly] = value;
-    return this;
-  }
+  static bool _getList(LocaleTextCustomFieldConfig root) => root.list;
 
-  LocaleTextCustomFieldConfigPatch withRequiresPermission(
+  static LocaleTextCustomFieldConfig _setList(
+    LocaleTextCustomFieldConfig root,
+    bool value,
+  ) => root.copyWith(list: value);
+
+  ZorphyLens<LocaleTextCustomFieldConfig, String> get name =>
+      const ZorphyLens<LocaleTextCustomFieldConfig, String>(
+        path: LocaleTextCustomFieldConfig.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static String _getName(LocaleTextCustomFieldConfig root) => root.name;
+
+  static LocaleTextCustomFieldConfig _setName(
+    LocaleTextCustomFieldConfig root,
+    String value,
+  ) => root.copyWith(name: value);
+
+  ZorphyLens<LocaleTextCustomFieldConfig, bool?> get nullable =>
+      const ZorphyLens<LocaleTextCustomFieldConfig, bool?>(
+        path: LocaleTextCustomFieldConfig.nullablePointer,
+        get: _getNullable,
+        set: _setNullable,
+      );
+
+  static bool? _getNullable(LocaleTextCustomFieldConfig root) => root.nullable;
+
+  static LocaleTextCustomFieldConfig _setNullable(
+    LocaleTextCustomFieldConfig root,
+    bool? value,
+  ) => root.copyWith(nullable: value);
+
+  ZorphyLens<LocaleTextCustomFieldConfig, bool?> get readonly =>
+      const ZorphyLens<LocaleTextCustomFieldConfig, bool?>(
+        path: LocaleTextCustomFieldConfig.readonlyPointer,
+        get: _getReadonly,
+        set: _setReadonly,
+      );
+
+  static bool? _getReadonly(LocaleTextCustomFieldConfig root) => root.readonly;
+
+  static LocaleTextCustomFieldConfig _setReadonly(
+    LocaleTextCustomFieldConfig root,
+    bool? value,
+  ) => root.copyWith(readonly: value);
+
+  ZorphyLens<LocaleTextCustomFieldConfig, List<Permission>?>
+  get requiresPermission =>
+      const ZorphyLens<LocaleTextCustomFieldConfig, List<Permission>?>(
+        path: LocaleTextCustomFieldConfig.requiresPermissionPointer,
+        get: _getRequiresPermission,
+        set: _setRequiresPermission,
+      );
+
+  static List<Permission>? _getRequiresPermission(
+    LocaleTextCustomFieldConfig root,
+  ) => root.requiresPermission;
+
+  static LocaleTextCustomFieldConfig _setRequiresPermission(
+    LocaleTextCustomFieldConfig root,
     List<Permission>? value,
-  ) {
-    patchMap[LocaleTextCustomFieldConfig$.requiresPermission] = value;
-    return this;
-  }
+  ) => root.copyWith(requiresPermission: value);
 
-  LocaleTextCustomFieldConfigPatch withType(String? value) {
-    patchMap[LocaleTextCustomFieldConfig$.type] = value;
-    return this;
-  }
+  ZorphyLens<LocaleTextCustomFieldConfig, String> get type =>
+      const ZorphyLens<LocaleTextCustomFieldConfig, String>(
+        path: LocaleTextCustomFieldConfig.typePointer,
+        get: _getType,
+        set: _setType,
+      );
 
-  LocaleTextCustomFieldConfigPatch withUi(Map<String, dynamic>? value) {
-    patchMap[LocaleTextCustomFieldConfig$.ui] = value;
-    return this;
-  }
+  static String _getType(LocaleTextCustomFieldConfig root) => root.type;
+
+  static LocaleTextCustomFieldConfig _setType(
+    LocaleTextCustomFieldConfig root,
+    String value,
+  ) => root.copyWith(type: value);
+
+  ZorphyLens<LocaleTextCustomFieldConfig, Map<String, dynamic>?> get ui =>
+      const ZorphyLens<LocaleTextCustomFieldConfig, Map<String, dynamic>?>(
+        path: LocaleTextCustomFieldConfig.uiPointer,
+        get: _getUi,
+        set: _setUi,
+      );
+
+  static Map<String, dynamic>? _getUi(LocaleTextCustomFieldConfig root) =>
+      root.ui;
+
+  static LocaleTextCustomFieldConfig _setUi(
+    LocaleTextCustomFieldConfig root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(ui: value);
 }
 
-/// Field descriptors for [LocaleTextCustomFieldConfig] query construction
+/// Typed field descriptors over [LocaleTextCustomFieldConfig] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `LocaleTextCustomFieldConfigFields.all`.
 abstract final class LocaleTextCustomFieldConfigFields {
-  static const description =
-      Field<LocaleTextCustomFieldConfig, List<LocalizedString>?>(
-        'description',
-        _$description,
+  static const ZorphyField<LocaleTextCustomFieldConfig, List<LocalizedString>?>
+  description =
+      ZorphyField<LocaleTextCustomFieldConfig, List<LocalizedString>?>(
+        name: 'description',
+        jsonKey: 'description',
+        pointer: LocaleTextCustomFieldConfig.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
       );
 
-  static const internal = Field<LocaleTextCustomFieldConfig, bool?>(
-    'internal',
-    _$internal,
-  );
-
-  static const label =
-      Field<LocaleTextCustomFieldConfig, List<LocalizedString>?>(
-        'label',
-        _$label,
+  static const ZorphyField<LocaleTextCustomFieldConfig, bool?> internal =
+      ZorphyField<LocaleTextCustomFieldConfig, bool?>(
+        name: 'internal',
+        jsonKey: 'internal',
+        pointer: LocaleTextCustomFieldConfig.internalPointer,
+        get: _getInternal,
+        set: _setInternal,
       );
 
-  static const list = Field<LocaleTextCustomFieldConfig, bool>('list', _$list);
-
-  static const name = Field<LocaleTextCustomFieldConfig, String>(
-    'name',
-    _$name,
+  static const ZorphyField<LocaleTextCustomFieldConfig, List<LocalizedString>?>
+  label = ZorphyField<LocaleTextCustomFieldConfig, List<LocalizedString>?>(
+    name: 'label',
+    jsonKey: 'label',
+    pointer: LocaleTextCustomFieldConfig.labelPointer,
+    get: _getLabel,
+    set: _setLabel,
   );
 
-  static const nullable = Field<LocaleTextCustomFieldConfig, bool?>(
-    'nullable',
-    _$nullable,
-  );
-
-  static const readonly = Field<LocaleTextCustomFieldConfig, bool?>(
-    'readonly',
-    _$readonly,
-  );
-
-  static const requiresPermission =
-      Field<LocaleTextCustomFieldConfig, List<Permission>?>(
-        'requiresPermission',
-        _$requiresPermission,
+  static const ZorphyField<LocaleTextCustomFieldConfig, bool> list =
+      ZorphyField<LocaleTextCustomFieldConfig, bool>(
+        name: 'list',
+        jsonKey: 'list',
+        pointer: LocaleTextCustomFieldConfig.listPointer,
+        get: _getList,
+        set: _setList,
       );
 
-  static const type = Field<LocaleTextCustomFieldConfig, String>(
-    'type',
-    _$type,
+  static const ZorphyField<LocaleTextCustomFieldConfig, String> name =
+      ZorphyField<LocaleTextCustomFieldConfig, String>(
+        name: 'name',
+        jsonKey: 'name',
+        pointer: LocaleTextCustomFieldConfig.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static const ZorphyField<LocaleTextCustomFieldConfig, bool?> nullable =
+      ZorphyField<LocaleTextCustomFieldConfig, bool?>(
+        name: 'nullable',
+        jsonKey: 'nullable',
+        pointer: LocaleTextCustomFieldConfig.nullablePointer,
+        get: _getNullable,
+        set: _setNullable,
+      );
+
+  static const ZorphyField<LocaleTextCustomFieldConfig, bool?> readonly =
+      ZorphyField<LocaleTextCustomFieldConfig, bool?>(
+        name: 'readonly',
+        jsonKey: 'readonly',
+        pointer: LocaleTextCustomFieldConfig.readonlyPointer,
+        get: _getReadonly,
+        set: _setReadonly,
+      );
+
+  static const ZorphyField<LocaleTextCustomFieldConfig, List<Permission>?>
+  requiresPermission =
+      ZorphyField<LocaleTextCustomFieldConfig, List<Permission>?>(
+        name: 'requiresPermission',
+        jsonKey: 'requiresPermission',
+        pointer: LocaleTextCustomFieldConfig.requiresPermissionPointer,
+        get: _getRequiresPermission,
+        set: _setRequiresPermission,
+      );
+
+  static const ZorphyField<LocaleTextCustomFieldConfig, String> type =
+      ZorphyField<LocaleTextCustomFieldConfig, String>(
+        name: 'type',
+        jsonKey: 'type',
+        pointer: LocaleTextCustomFieldConfig.typePointer,
+        get: _getType,
+        set: _setType,
+      );
+
+  static const ZorphyField<LocaleTextCustomFieldConfig, Map<String, dynamic>?>
+  ui = ZorphyField<LocaleTextCustomFieldConfig, Map<String, dynamic>?>(
+    name: 'ui',
+    jsonKey: 'ui',
+    pointer: LocaleTextCustomFieldConfig.uiPointer,
+    get: _getUi,
+    set: _setUi,
   );
 
-  static const ui = Field<LocaleTextCustomFieldConfig, Map<String, dynamic>?>(
-    'ui',
-    _$ui,
-  );
+  static final List<ZorphyField<LocaleTextCustomFieldConfig, Object?>> all =
+      List.unmodifiable([
+        description.asObject,
+        internal.asObject,
+        label.asObject,
+        list.asObject,
+        name.asObject,
+        nullable.asObject,
+        readonly.asObject,
+        requiresPermission.asObject,
+        type.asObject,
+        ui.asObject,
+      ]);
 
-  static List<LocalizedString>? _$description(LocaleTextCustomFieldConfig e) {
-    return e.description;
-  }
+  static List<LocalizedString>? _getDescription(
+    LocaleTextCustomFieldConfig root,
+  ) => root.description;
 
-  static bool? _$internal(LocaleTextCustomFieldConfig e) {
-    return e.internal;
-  }
+  static LocaleTextCustomFieldConfig _setDescription(
+    LocaleTextCustomFieldConfig root,
+    List<LocalizedString>? value,
+  ) => root.copyWith(description: value);
 
-  static List<LocalizedString>? _$label(LocaleTextCustomFieldConfig e) {
-    return e.label;
-  }
+  static bool? _getInternal(LocaleTextCustomFieldConfig root) => root.internal;
 
-  static bool _$list(LocaleTextCustomFieldConfig e) {
-    return e.list;
-  }
+  static LocaleTextCustomFieldConfig _setInternal(
+    LocaleTextCustomFieldConfig root,
+    bool? value,
+  ) => root.copyWith(internal: value);
 
-  static String _$name(LocaleTextCustomFieldConfig e) {
-    return e.name;
-  }
+  static List<LocalizedString>? _getLabel(LocaleTextCustomFieldConfig root) =>
+      root.label;
 
-  static bool? _$nullable(LocaleTextCustomFieldConfig e) {
-    return e.nullable;
-  }
+  static LocaleTextCustomFieldConfig _setLabel(
+    LocaleTextCustomFieldConfig root,
+    List<LocalizedString>? value,
+  ) => root.copyWith(label: value);
 
-  static bool? _$readonly(LocaleTextCustomFieldConfig e) {
-    return e.readonly;
-  }
+  static bool _getList(LocaleTextCustomFieldConfig root) => root.list;
 
-  static List<Permission>? _$requiresPermission(LocaleTextCustomFieldConfig e) {
-    return e.requiresPermission;
-  }
+  static LocaleTextCustomFieldConfig _setList(
+    LocaleTextCustomFieldConfig root,
+    bool value,
+  ) => root.copyWith(list: value);
 
-  static String _$type(LocaleTextCustomFieldConfig e) {
-    return e.type;
-  }
+  static String _getName(LocaleTextCustomFieldConfig root) => root.name;
 
-  static Map<String, dynamic>? _$ui(LocaleTextCustomFieldConfig e) {
-    return e.ui;
-  }
-}
+  static LocaleTextCustomFieldConfig _setName(
+    LocaleTextCustomFieldConfig root,
+    String value,
+  ) => root.copyWith(name: value);
 
-extension LocaleTextCustomFieldConfigCompareE on LocaleTextCustomFieldConfig {
-  Map<String, dynamic> compareToLocaleTextCustomFieldConfig(
-    LocaleTextCustomFieldConfig other,
-  ) {
-    final Map<String, dynamic> diff = {};
+  static bool? _getNullable(LocaleTextCustomFieldConfig root) => root.nullable;
 
-    if (description != other.description) {
-      diff['description'] = () => other.description;
-    }
+  static LocaleTextCustomFieldConfig _setNullable(
+    LocaleTextCustomFieldConfig root,
+    bool? value,
+  ) => root.copyWith(nullable: value);
 
-    if (internal != other.internal) {
-      diff['internal'] = () => other.internal;
-    }
+  static bool? _getReadonly(LocaleTextCustomFieldConfig root) => root.readonly;
 
-    if (label != other.label) {
-      diff['label'] = () => other.label;
-    }
+  static LocaleTextCustomFieldConfig _setReadonly(
+    LocaleTextCustomFieldConfig root,
+    bool? value,
+  ) => root.copyWith(readonly: value);
 
-    if (list != other.list) {
-      diff['list'] = () => other.list;
-    }
+  static List<Permission>? _getRequiresPermission(
+    LocaleTextCustomFieldConfig root,
+  ) => root.requiresPermission;
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
+  static LocaleTextCustomFieldConfig _setRequiresPermission(
+    LocaleTextCustomFieldConfig root,
+    List<Permission>? value,
+  ) => root.copyWith(requiresPermission: value);
 
-    if (nullable != other.nullable) {
-      diff['nullable'] = () => other.nullable;
-    }
+  static String _getType(LocaleTextCustomFieldConfig root) => root.type;
 
-    if (readonly != other.readonly) {
-      diff['readonly'] = () => other.readonly;
-    }
+  static LocaleTextCustomFieldConfig _setType(
+    LocaleTextCustomFieldConfig root,
+    String value,
+  ) => root.copyWith(type: value);
 
-    if (requiresPermission != other.requiresPermission) {
-      diff['requiresPermission'] = () => other.requiresPermission;
-    }
+  static Map<String, dynamic>? _getUi(LocaleTextCustomFieldConfig root) =>
+      root.ui;
 
-    if (type != other.type) {
-      diff['type'] = () => other.type;
-    }
-
-    if (ui != other.ui) {
-      diff['ui'] = () => other.ui;
-    }
-    return diff;
-  }
+  static LocaleTextCustomFieldConfig _setUi(
+    LocaleTextCustomFieldConfig root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(ui: value);
 }

@@ -1,30 +1,30 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'user_custom_fields.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class UserCustomFields {
-  UserCustomFields({
-    String? this.city,
-    String? this.deviceToken,
-    String? this.email,
-    String? this.fullName,
-    String? this.neighborhood,
-    String? this.os,
-    String? this.osVersion,
-    String? this.phoneBrand,
-    String? this.phoneModel,
-    String? this.town,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class UserCustomFields implements ZorphyValueBase {
+  const UserCustomFields.fromTrusted({
+    this.city,
+    this.deviceToken,
+    this.email,
+    this.fullName,
+    this.neighborhood,
+    this.os,
+    this.osVersion,
+    this.phoneBrand,
+    this.phoneModel,
+    this.town,
   });
-
-  factory UserCustomFields.fromJson(Map<String, dynamic> json) =>
-      _$UserCustomFieldsFromJson(json);
 
   final String? city;
 
@@ -46,599 +46,775 @@ class UserCustomFields {
 
   final String? town;
 
-  UserCustomFields copyWith({
-    String? city,
-    String? deviceToken,
-    String? email,
-    String? fullName,
-    String? neighborhood,
-    String? os,
-    String? osVersion,
-    String? phoneBrand,
-    String? phoneModel,
-    String? town,
-  }) {
-    return UserCustomFields(
-      city: city ?? this.city,
-      deviceToken: deviceToken ?? this.deviceToken,
-      email: email ?? this.email,
-      fullName: fullName ?? this.fullName,
-      neighborhood: neighborhood ?? this.neighborhood,
-      os: os ?? this.os,
-      osVersion: osVersion ?? this.osVersion,
-      phoneBrand: phoneBrand ?? this.phoneBrand,
-      phoneModel: phoneModel ?? this.phoneModel,
-      town: town ?? this.town,
-    );
-  }
+  static const UserCustomFieldsLenses lenses = UserCustomFieldsLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  UserCustomFields copyWithField<T>(Field<UserCustomFields, T> field, T value) {
-    switch (field.name) {
-      case 'city':
-        return copyWith(city: value as String?);
-      case 'deviceToken':
-        return copyWith(deviceToken: value as String?);
-      case 'email':
-        return copyWith(email: value as String?);
-      case 'fullName':
-        return copyWith(fullName: value as String?);
-      case 'neighborhood':
-        return copyWith(neighborhood: value as String?);
-      case 'os':
-        return copyWith(os: value as String?);
-      case 'osVersion':
-        return copyWith(osVersion: value as String?);
-      case 'phoneBrand':
-        return copyWith(phoneBrand: value as String?);
-      case 'phoneModel':
-        return copyWith(phoneModel: value as String?);
-      case 'town':
-        return copyWith(town: value as String?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'UserCustomFields has no settable field with this name',
-        );
-    }
-  }
+  static const String cityPointer = '/city';
 
-  UserCustomFields copyWithUserCustomFields({
-    String? city,
-    String? deviceToken,
-    String? email,
-    String? fullName,
-    String? neighborhood,
-    String? os,
-    String? osVersion,
-    String? phoneBrand,
-    String? phoneModel,
-    String? town,
-  }) {
-    return copyWith(
-      city: city,
-      deviceToken: deviceToken,
-      email: email,
-      fullName: fullName,
-      neighborhood: neighborhood,
-      os: os,
-      osVersion: osVersion,
-      phoneBrand: phoneBrand,
-      phoneModel: phoneModel,
-      town: town,
-    );
-  }
+  static const String deviceTokenPointer = '/deviceToken';
 
-  UserCustomFields patchWithUserCustomFields([
-    UserCustomFieldsPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? UserCustomFieldsPatch();
-    final _patchMap = _patcher.patchMap;
-    return UserCustomFields(
-      city: _patchMap.containsKey(UserCustomFields$.city)
-          ? ((_patchMap[UserCustomFields$.city] is Function)
-                    ? _patchMap[UserCustomFields$.city](this.city)
-                    : (_patchMap[UserCustomFields$.city] is Patch)
-                    ? _patchMap[UserCustomFields$.city].applyTo(this.city)
-                    : _patchMap[UserCustomFields$.city])
-                as String?
-          : this.city,
-      deviceToken: _patchMap.containsKey(UserCustomFields$.deviceToken)
-          ? ((_patchMap[UserCustomFields$.deviceToken] is Function)
-                    ? _patchMap[UserCustomFields$.deviceToken](this.deviceToken)
-                    : (_patchMap[UserCustomFields$.deviceToken] is Patch)
-                    ? _patchMap[UserCustomFields$.deviceToken].applyTo(
-                        this.deviceToken,
-                      )
-                    : _patchMap[UserCustomFields$.deviceToken])
-                as String?
-          : this.deviceToken,
-      email: _patchMap.containsKey(UserCustomFields$.email)
-          ? ((_patchMap[UserCustomFields$.email] is Function)
-                    ? _patchMap[UserCustomFields$.email](this.email)
-                    : (_patchMap[UserCustomFields$.email] is Patch)
-                    ? _patchMap[UserCustomFields$.email].applyTo(this.email)
-                    : _patchMap[UserCustomFields$.email])
-                as String?
-          : this.email,
-      fullName: _patchMap.containsKey(UserCustomFields$.fullName)
-          ? ((_patchMap[UserCustomFields$.fullName] is Function)
-                    ? _patchMap[UserCustomFields$.fullName](this.fullName)
-                    : (_patchMap[UserCustomFields$.fullName] is Patch)
-                    ? _patchMap[UserCustomFields$.fullName].applyTo(
-                        this.fullName,
-                      )
-                    : _patchMap[UserCustomFields$.fullName])
-                as String?
-          : this.fullName,
-      neighborhood: _patchMap.containsKey(UserCustomFields$.neighborhood)
-          ? ((_patchMap[UserCustomFields$.neighborhood] is Function)
-                    ? _patchMap[UserCustomFields$.neighborhood](
-                        this.neighborhood,
-                      )
-                    : (_patchMap[UserCustomFields$.neighborhood] is Patch)
-                    ? _patchMap[UserCustomFields$.neighborhood].applyTo(
-                        this.neighborhood,
-                      )
-                    : _patchMap[UserCustomFields$.neighborhood])
-                as String?
-          : this.neighborhood,
-      os: _patchMap.containsKey(UserCustomFields$.os)
-          ? ((_patchMap[UserCustomFields$.os] is Function)
-                    ? _patchMap[UserCustomFields$.os](this.os)
-                    : (_patchMap[UserCustomFields$.os] is Patch)
-                    ? _patchMap[UserCustomFields$.os].applyTo(this.os)
-                    : _patchMap[UserCustomFields$.os])
-                as String?
-          : this.os,
-      osVersion: _patchMap.containsKey(UserCustomFields$.osVersion)
-          ? ((_patchMap[UserCustomFields$.osVersion] is Function)
-                    ? _patchMap[UserCustomFields$.osVersion](this.osVersion)
-                    : (_patchMap[UserCustomFields$.osVersion] is Patch)
-                    ? _patchMap[UserCustomFields$.osVersion].applyTo(
-                        this.osVersion,
-                      )
-                    : _patchMap[UserCustomFields$.osVersion])
-                as String?
-          : this.osVersion,
-      phoneBrand: _patchMap.containsKey(UserCustomFields$.phoneBrand)
-          ? ((_patchMap[UserCustomFields$.phoneBrand] is Function)
-                    ? _patchMap[UserCustomFields$.phoneBrand](this.phoneBrand)
-                    : (_patchMap[UserCustomFields$.phoneBrand] is Patch)
-                    ? _patchMap[UserCustomFields$.phoneBrand].applyTo(
-                        this.phoneBrand,
-                      )
-                    : _patchMap[UserCustomFields$.phoneBrand])
-                as String?
-          : this.phoneBrand,
-      phoneModel: _patchMap.containsKey(UserCustomFields$.phoneModel)
-          ? ((_patchMap[UserCustomFields$.phoneModel] is Function)
-                    ? _patchMap[UserCustomFields$.phoneModel](this.phoneModel)
-                    : (_patchMap[UserCustomFields$.phoneModel] is Patch)
-                    ? _patchMap[UserCustomFields$.phoneModel].applyTo(
-                        this.phoneModel,
-                      )
-                    : _patchMap[UserCustomFields$.phoneModel])
-                as String?
-          : this.phoneModel,
-      town: _patchMap.containsKey(UserCustomFields$.town)
-          ? ((_patchMap[UserCustomFields$.town] is Function)
-                    ? _patchMap[UserCustomFields$.town](this.town)
-                    : (_patchMap[UserCustomFields$.town] is Patch)
-                    ? _patchMap[UserCustomFields$.town].applyTo(this.town)
-                    : _patchMap[UserCustomFields$.town])
-                as String?
-          : this.town,
-    );
-  }
+  static const String emailPointer = '/email';
+
+  static const String fullNamePointer = '/fullName';
+
+  static const String neighborhoodPointer = '/neighborhood';
+
+  static const String osPointer = '/os';
+
+  static const String osVersionPointer = '/osVersion';
+
+  static const String phoneBrandPointer = '/phoneBrand';
+
+  static const String phoneModelPointer = '/phoneModel';
+
+  static const String townPointer = '/town';
+
+  UserCustomFieldsCopyWith get copyWith => _UserCustomFieldsCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is UserCustomFields &&
-        city == other.city &&
-        deviceToken == other.deviceToken &&
-        email == other.email &&
-        fullName == other.fullName &&
-        neighborhood == other.neighborhood &&
-        os == other.os &&
-        osVersion == other.osVersion &&
-        phoneBrand == other.phoneBrand &&
-        phoneModel == other.phoneModel &&
-        town == other.town;
+        this.city == other.city &&
+        this.deviceToken == other.deviceToken &&
+        this.email == other.email &&
+        this.fullName == other.fullName &&
+        this.neighborhood == other.neighborhood &&
+        this.os == other.os &&
+        this.osVersion == other.osVersion &&
+        this.phoneBrand == other.phoneBrand &&
+        this.phoneModel == other.phoneModel &&
+        this.town == other.town;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.city,
-      this.deviceToken,
-      this.email,
-      this.fullName,
-      this.neighborhood,
-      this.os,
-      this.osVersion,
-      this.phoneBrand,
-      this.phoneModel,
-      this.town,
+  int get hashCode => Object.hashAll([
+    city,
+    deviceToken,
+    email,
+    fullName,
+    neighborhood,
+    os,
+    osVersion,
+    phoneBrand,
+    phoneModel,
+    town,
+  ]);
+
+  @override
+  String toString() =>
+      'UserCustomFields(city: ${city}, deviceToken: ${deviceToken}, email: ${email}, fullName: ${fullName}, neighborhood: ${neighborhood}, os: ${os}, osVersion: ${osVersion}, phoneBrand: ${phoneBrand}, phoneModel: ${phoneModel}, town: ${town})';
+
+  static ZorphyBoundaryResult<UserCustomFields> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<UserCustomFields>(
+        targetType: 'UserCustomFields',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'city',
+          'deviceToken',
+          'email',
+          'fullName',
+          'neighborhood',
+          'os',
+          'osVersion',
+          'phoneBrand',
+          'phoneModel',
+          'town',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_city = rawMap['city'];
+    String? _city;
+    if (raw_city != null) {
+      _city = _boundaryAs<String>(raw_city, cityPointer, violations);
+    }
+    final Object? raw_deviceToken = rawMap['deviceToken'];
+    String? _deviceToken;
+    if (raw_deviceToken != null) {
+      _deviceToken = _boundaryAs<String>(
+        raw_deviceToken,
+        deviceTokenPointer,
+        violations,
+      );
+    }
+    final Object? raw_email = rawMap['email'];
+    String? _email;
+    if (raw_email != null) {
+      _email = _boundaryAs<String>(raw_email, emailPointer, violations);
+    }
+    final Object? raw_fullName = rawMap['fullName'];
+    String? _fullName;
+    if (raw_fullName != null) {
+      _fullName = _boundaryAs<String>(
+        raw_fullName,
+        fullNamePointer,
+        violations,
+      );
+    }
+    final Object? raw_neighborhood = rawMap['neighborhood'];
+    String? _neighborhood;
+    if (raw_neighborhood != null) {
+      _neighborhood = _boundaryAs<String>(
+        raw_neighborhood,
+        neighborhoodPointer,
+        violations,
+      );
+    }
+    final Object? raw_os = rawMap['os'];
+    String? _os;
+    if (raw_os != null) {
+      _os = _boundaryAs<String>(raw_os, osPointer, violations);
+    }
+    final Object? raw_osVersion = rawMap['osVersion'];
+    String? _osVersion;
+    if (raw_osVersion != null) {
+      _osVersion = _boundaryAs<String>(
+        raw_osVersion,
+        osVersionPointer,
+        violations,
+      );
+    }
+    final Object? raw_phoneBrand = rawMap['phoneBrand'];
+    String? _phoneBrand;
+    if (raw_phoneBrand != null) {
+      _phoneBrand = _boundaryAs<String>(
+        raw_phoneBrand,
+        phoneBrandPointer,
+        violations,
+      );
+    }
+    final Object? raw_phoneModel = rawMap['phoneModel'];
+    String? _phoneModel;
+    if (raw_phoneModel != null) {
+      _phoneModel = _boundaryAs<String>(
+        raw_phoneModel,
+        phoneModelPointer,
+        violations,
+      );
+    }
+    final Object? raw_town = rawMap['town'];
+    String? _town;
+    if (raw_town != null) {
+      _town = _boundaryAs<String>(raw_town, townPointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<UserCustomFields>(
+        targetType: 'UserCustomFields',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<UserCustomFields>(
+      UserCustomFields.fromTrusted(
+        city: _city,
+        deviceToken: _deviceToken,
+        email: _email,
+        fullName: _fullName,
+        neighborhood: _neighborhood,
+        os: _os,
+        osVersion: _osVersion,
+        phoneBrand: _phoneBrand,
+        phoneModel: _phoneModel,
+        town: _town,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'UserCustomFields(' +
-        'city: ${city}' +
-        ', ' +
-        'deviceToken: ${deviceToken}' +
-        ', ' +
-        'email: ${email}' +
-        ', ' +
-        'fullName: ${fullName}' +
-        ', ' +
-        'neighborhood: ${neighborhood}' +
-        ', ' +
-        'os: ${os}' +
-        ', ' +
-        'osVersion: ${osVersion}' +
-        ', ' +
-        'phoneBrand: ${phoneBrand}' +
-        ', ' +
-        'phoneModel: ${phoneModel}' +
-        ', ' +
-        'town: ${town})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$UserCustomFieldsToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding UserCustomFields',
+      );
     }
-    return json;
-  }
-}
-
-extension UserCustomFieldsPropertyHelpers on UserCustomFields {
-  bool get hasCity {
-    return this.city?.isNotEmpty == true;
-  }
-
-  bool get noCity {
-    return this.city?.isEmpty ?? true;
-  }
-
-  String get cityRequired {
-    return this.city ?? (throw StateError('city is required but was null'));
-  }
-
-  bool get hasDeviceToken {
-    return this.deviceToken?.isNotEmpty == true;
-  }
-
-  bool get noDeviceToken {
-    return this.deviceToken?.isEmpty ?? true;
-  }
-
-  String get deviceTokenRequired {
-    return this.deviceToken ??
-        (throw StateError('deviceToken is required but was null'));
-  }
-
-  bool get hasEmail {
-    return this.email?.isNotEmpty == true;
-  }
-
-  bool get noEmail {
-    return this.email?.isEmpty ?? true;
-  }
-
-  String get emailRequired {
-    return this.email ?? (throw StateError('email is required but was null'));
-  }
-
-  bool get hasFullName {
-    return this.fullName?.isNotEmpty == true;
+    final map = <String, Object?>{};
+    final _city = this.city;
+    if (_city != null) {
+      map['city'] = _city;
+    }
+    final _deviceToken = this.deviceToken;
+    if (_deviceToken != null) {
+      map['deviceToken'] = _deviceToken;
+    }
+    final _email = this.email;
+    if (_email != null) {
+      map['email'] = _email;
+    }
+    final _fullName = this.fullName;
+    if (_fullName != null) {
+      map['fullName'] = _fullName;
+    }
+    final _neighborhood = this.neighborhood;
+    if (_neighborhood != null) {
+      map['neighborhood'] = _neighborhood;
+    }
+    final _os = this.os;
+    if (_os != null) {
+      map['os'] = _os;
+    }
+    final _osVersion = this.osVersion;
+    if (_osVersion != null) {
+      map['osVersion'] = _osVersion;
+    }
+    final _phoneBrand = this.phoneBrand;
+    if (_phoneBrand != null) {
+      map['phoneBrand'] = _phoneBrand;
+    }
+    final _phoneModel = this.phoneModel;
+    if (_phoneModel != null) {
+      map['phoneModel'] = _phoneModel;
+    }
+    final _town = this.town;
+    if (_town != null) {
+      map['town'] = _town;
+    }
+    return map;
   }
 
-  bool get noFullName {
-    return this.fullName?.isEmpty ?? true;
+  static ZorphyBoundaryResult<UserCustomFields> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return UserCustomFields.fromWire(json);
   }
 
-  String get fullNameRequired {
-    return this.fullName ??
-        (throw StateError('fullName is required but was null'));
-  }
-
-  bool get hasNeighborhood {
-    return this.neighborhood?.isNotEmpty == true;
-  }
-
-  bool get noNeighborhood {
-    return this.neighborhood?.isEmpty ?? true;
-  }
-
-  String get neighborhoodRequired {
-    return this.neighborhood ??
-        (throw StateError('neighborhood is required but was null'));
-  }
-
-  bool get hasOs {
-    return this.os?.isNotEmpty == true;
-  }
-
-  bool get noOs {
-    return this.os?.isEmpty ?? true;
-  }
-
-  String get osRequired {
-    return this.os ?? (throw StateError('os is required but was null'));
-  }
-
-  bool get hasOsVersion {
-    return this.osVersion?.isNotEmpty == true;
-  }
-
-  bool get noOsVersion {
-    return this.osVersion?.isEmpty ?? true;
-  }
-
-  String get osVersionRequired {
-    return this.osVersion ??
-        (throw StateError('osVersion is required but was null'));
-  }
-
-  bool get hasPhoneBrand {
-    return this.phoneBrand?.isNotEmpty == true;
-  }
-
-  bool get noPhoneBrand {
-    return this.phoneBrand?.isEmpty ?? true;
-  }
-
-  String get phoneBrandRequired {
-    return this.phoneBrand ??
-        (throw StateError('phoneBrand is required but was null'));
-  }
-
-  bool get hasPhoneModel {
-    return this.phoneModel?.isNotEmpty == true;
-  }
-
-  bool get noPhoneModel {
-    return this.phoneModel?.isEmpty ?? true;
-  }
-
-  String get phoneModelRequired {
-    return this.phoneModel ??
-        (throw StateError('phoneModel is required but was null'));
-  }
-
-  bool get hasTown {
-    return this.town?.isNotEmpty == true;
-  }
-
-  bool get noTown {
-    return this.town?.isEmpty ?? true;
-  }
-
-  String get townRequired {
-    return this.town ?? (throw StateError('town is required but was null'));
-  }
-}
-
-extension UserCustomFieldsSerialization on UserCustomFields {
   Map<String, dynamic> toJson() {
-    return _$UserCustomFieldsToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [UserCustomFields].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<UserCustomFields, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      cityPointer => ZorphyLens<UserCustomFields, Object?>(
+        path: cityPointer,
+        get: (root) => root.city,
+        set: (root, value) => root.copyWith(city: value as String?),
+      ),
+      deviceTokenPointer => ZorphyLens<UserCustomFields, Object?>(
+        path: deviceTokenPointer,
+        get: (root) => root.deviceToken,
+        set: (root, value) => root.copyWith(deviceToken: value as String?),
+      ),
+      emailPointer => ZorphyLens<UserCustomFields, Object?>(
+        path: emailPointer,
+        get: (root) => root.email,
+        set: (root, value) => root.copyWith(email: value as String?),
+      ),
+      fullNamePointer => ZorphyLens<UserCustomFields, Object?>(
+        path: fullNamePointer,
+        get: (root) => root.fullName,
+        set: (root, value) => root.copyWith(fullName: value as String?),
+      ),
+      neighborhoodPointer => ZorphyLens<UserCustomFields, Object?>(
+        path: neighborhoodPointer,
+        get: (root) => root.neighborhood,
+        set: (root, value) => root.copyWith(neighborhood: value as String?),
+      ),
+      osPointer => ZorphyLens<UserCustomFields, Object?>(
+        path: osPointer,
+        get: (root) => root.os,
+        set: (root, value) => root.copyWith(os: value as String?),
+      ),
+      osVersionPointer => ZorphyLens<UserCustomFields, Object?>(
+        path: osVersionPointer,
+        get: (root) => root.osVersion,
+        set: (root, value) => root.copyWith(osVersion: value as String?),
+      ),
+      phoneBrandPointer => ZorphyLens<UserCustomFields, Object?>(
+        path: phoneBrandPointer,
+        get: (root) => root.phoneBrand,
+        set: (root, value) => root.copyWith(phoneBrand: value as String?),
+      ),
+      phoneModelPointer => ZorphyLens<UserCustomFields, Object?>(
+        path: phoneModelPointer,
+        get: (root) => root.phoneModel,
+        set: (root, value) => root.copyWith(phoneModel: value as String?),
+      ),
+      townPointer => ZorphyLens<UserCustomFields, Object?>(
+        path: townPointer,
+        get: (root) => root.town,
+        set: (root, value) => root.copyWith(town: value as String?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum UserCustomFields$ {
-  city,
-  deviceToken,
-  email,
-  fullName,
-  neighborhood,
-  os,
-  osVersion,
-  phoneBrand,
-  phoneModel,
-  town,
+abstract interface class UserCustomFieldsCopyWith {
+  UserCustomFields call({
+    String? city,
+    String? deviceToken,
+    String? email,
+    String? fullName,
+    String? neighborhood,
+    String? os,
+    String? osVersion,
+    String? phoneBrand,
+    String? phoneModel,
+    String? town,
+  });
 }
 
-class UserCustomFieldsPatch
-    extends PatchBase<UserCustomFields, UserCustomFields$> {
-  UserCustomFields applyTo(UserCustomFields entity) {
-    return entity.patchWithUserCustomFields(this);
-  }
+final class _UserCustomFieldsCopyWith implements UserCustomFieldsCopyWith {
+  const _UserCustomFieldsCopyWith(this._value);
 
-  UserCustomFieldsPatch withCity(String? value) {
-    patchMap[UserCustomFields$.city] = value;
-    return this;
-  }
+  final UserCustomFields _value;
 
-  UserCustomFieldsPatch withDeviceToken(String? value) {
-    patchMap[UserCustomFields$.deviceToken] = value;
-    return this;
-  }
-
-  UserCustomFieldsPatch withEmail(String? value) {
-    patchMap[UserCustomFields$.email] = value;
-    return this;
-  }
-
-  UserCustomFieldsPatch withFullName(String? value) {
-    patchMap[UserCustomFields$.fullName] = value;
-    return this;
-  }
-
-  UserCustomFieldsPatch withNeighborhood(String? value) {
-    patchMap[UserCustomFields$.neighborhood] = value;
-    return this;
-  }
-
-  UserCustomFieldsPatch withOs(String? value) {
-    patchMap[UserCustomFields$.os] = value;
-    return this;
-  }
-
-  UserCustomFieldsPatch withOsVersion(String? value) {
-    patchMap[UserCustomFields$.osVersion] = value;
-    return this;
-  }
-
-  UserCustomFieldsPatch withPhoneBrand(String? value) {
-    patchMap[UserCustomFields$.phoneBrand] = value;
-    return this;
-  }
-
-  UserCustomFieldsPatch withPhoneModel(String? value) {
-    patchMap[UserCustomFields$.phoneModel] = value;
-    return this;
-  }
-
-  UserCustomFieldsPatch withTown(String? value) {
-    patchMap[UserCustomFields$.town] = value;
-    return this;
+  @override
+  UserCustomFields call({
+    Object? city = _sentinel,
+    Object? deviceToken = _sentinel,
+    Object? email = _sentinel,
+    Object? fullName = _sentinel,
+    Object? neighborhood = _sentinel,
+    Object? os = _sentinel,
+    Object? osVersion = _sentinel,
+    Object? phoneBrand = _sentinel,
+    Object? phoneModel = _sentinel,
+    Object? town = _sentinel,
+  }) {
+    _value;
+    return UserCustomFields.fromTrusted(
+      city: _zorphyCopyWithIdentical(city, _sentinel)
+          ? _value.city
+          : city as String?,
+      deviceToken: _zorphyCopyWithIdentical(deviceToken, _sentinel)
+          ? _value.deviceToken
+          : deviceToken as String?,
+      email: _zorphyCopyWithIdentical(email, _sentinel)
+          ? _value.email
+          : email as String?,
+      fullName: _zorphyCopyWithIdentical(fullName, _sentinel)
+          ? _value.fullName
+          : fullName as String?,
+      neighborhood: _zorphyCopyWithIdentical(neighborhood, _sentinel)
+          ? _value.neighborhood
+          : neighborhood as String?,
+      os: _zorphyCopyWithIdentical(os, _sentinel) ? _value.os : os as String?,
+      osVersion: _zorphyCopyWithIdentical(osVersion, _sentinel)
+          ? _value.osVersion
+          : osVersion as String?,
+      phoneBrand: _zorphyCopyWithIdentical(phoneBrand, _sentinel)
+          ? _value.phoneBrand
+          : phoneBrand as String?,
+      phoneModel: _zorphyCopyWithIdentical(phoneModel, _sentinel)
+          ? _value.phoneModel
+          : phoneModel as String?,
+      town: _zorphyCopyWithIdentical(town, _sentinel)
+          ? _value.town
+          : town as String?,
+    );
   }
 }
 
-/// Field descriptors for [UserCustomFields] query construction
+class UserCustomFieldsMockData {
+  UserCustomFieldsMockData._();
+
+  static UserCustomFields single({int seed = 0, int depth = 0}) {
+    return UserCustomFields.fromTrusted(
+      city: 'city-${seed}',
+      deviceToken: 'devicetoken-${seed}',
+      email: 'email-${seed}',
+      fullName: 'fullname-${seed}',
+      neighborhood: 'neighborhood-${seed}',
+      os: 'os-${seed}',
+      osVersion: 'osversion-${seed}',
+      phoneBrand: 'phonebrand-${seed}',
+      phoneModel: 'phonemodel-${seed}',
+      town: 'town-${seed}',
+    );
+  }
+
+  static UserCustomFields? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<UserCustomFields> list({int count = 10}) {
+    return List<UserCustomFields>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [UserCustomFields] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `UserCustomFields.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class UserCustomFieldsLenses {
+  const UserCustomFieldsLenses();
+
+  ZorphyLens<UserCustomFields, String?> get city =>
+      const ZorphyLens<UserCustomFields, String?>(
+        path: UserCustomFields.cityPointer,
+        get: _getCity,
+        set: _setCity,
+      );
+
+  static String? _getCity(UserCustomFields root) => root.city;
+
+  static UserCustomFields _setCity(UserCustomFields root, String? value) =>
+      root.copyWith(city: value);
+
+  ZorphyLens<UserCustomFields, String?> get deviceToken =>
+      const ZorphyLens<UserCustomFields, String?>(
+        path: UserCustomFields.deviceTokenPointer,
+        get: _getDeviceToken,
+        set: _setDeviceToken,
+      );
+
+  static String? _getDeviceToken(UserCustomFields root) => root.deviceToken;
+
+  static UserCustomFields _setDeviceToken(
+    UserCustomFields root,
+    String? value,
+  ) => root.copyWith(deviceToken: value);
+
+  ZorphyLens<UserCustomFields, String?> get email =>
+      const ZorphyLens<UserCustomFields, String?>(
+        path: UserCustomFields.emailPointer,
+        get: _getEmail,
+        set: _setEmail,
+      );
+
+  static String? _getEmail(UserCustomFields root) => root.email;
+
+  static UserCustomFields _setEmail(UserCustomFields root, String? value) =>
+      root.copyWith(email: value);
+
+  ZorphyLens<UserCustomFields, String?> get fullName =>
+      const ZorphyLens<UserCustomFields, String?>(
+        path: UserCustomFields.fullNamePointer,
+        get: _getFullName,
+        set: _setFullName,
+      );
+
+  static String? _getFullName(UserCustomFields root) => root.fullName;
+
+  static UserCustomFields _setFullName(UserCustomFields root, String? value) =>
+      root.copyWith(fullName: value);
+
+  ZorphyLens<UserCustomFields, String?> get neighborhood =>
+      const ZorphyLens<UserCustomFields, String?>(
+        path: UserCustomFields.neighborhoodPointer,
+        get: _getNeighborhood,
+        set: _setNeighborhood,
+      );
+
+  static String? _getNeighborhood(UserCustomFields root) => root.neighborhood;
+
+  static UserCustomFields _setNeighborhood(
+    UserCustomFields root,
+    String? value,
+  ) => root.copyWith(neighborhood: value);
+
+  ZorphyLens<UserCustomFields, String?> get os =>
+      const ZorphyLens<UserCustomFields, String?>(
+        path: UserCustomFields.osPointer,
+        get: _getOs,
+        set: _setOs,
+      );
+
+  static String? _getOs(UserCustomFields root) => root.os;
+
+  static UserCustomFields _setOs(UserCustomFields root, String? value) =>
+      root.copyWith(os: value);
+
+  ZorphyLens<UserCustomFields, String?> get osVersion =>
+      const ZorphyLens<UserCustomFields, String?>(
+        path: UserCustomFields.osVersionPointer,
+        get: _getOsVersion,
+        set: _setOsVersion,
+      );
+
+  static String? _getOsVersion(UserCustomFields root) => root.osVersion;
+
+  static UserCustomFields _setOsVersion(UserCustomFields root, String? value) =>
+      root.copyWith(osVersion: value);
+
+  ZorphyLens<UserCustomFields, String?> get phoneBrand =>
+      const ZorphyLens<UserCustomFields, String?>(
+        path: UserCustomFields.phoneBrandPointer,
+        get: _getPhoneBrand,
+        set: _setPhoneBrand,
+      );
+
+  static String? _getPhoneBrand(UserCustomFields root) => root.phoneBrand;
+
+  static UserCustomFields _setPhoneBrand(
+    UserCustomFields root,
+    String? value,
+  ) => root.copyWith(phoneBrand: value);
+
+  ZorphyLens<UserCustomFields, String?> get phoneModel =>
+      const ZorphyLens<UserCustomFields, String?>(
+        path: UserCustomFields.phoneModelPointer,
+        get: _getPhoneModel,
+        set: _setPhoneModel,
+      );
+
+  static String? _getPhoneModel(UserCustomFields root) => root.phoneModel;
+
+  static UserCustomFields _setPhoneModel(
+    UserCustomFields root,
+    String? value,
+  ) => root.copyWith(phoneModel: value);
+
+  ZorphyLens<UserCustomFields, String?> get town =>
+      const ZorphyLens<UserCustomFields, String?>(
+        path: UserCustomFields.townPointer,
+        get: _getTown,
+        set: _setTown,
+      );
+
+  static String? _getTown(UserCustomFields root) => root.town;
+
+  static UserCustomFields _setTown(UserCustomFields root, String? value) =>
+      root.copyWith(town: value);
+}
+
+/// Typed field descriptors over [UserCustomFields] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `UserCustomFieldsFields.all`.
 abstract final class UserCustomFieldsFields {
-  static const city = Field<UserCustomFields, String?>('city', _$city);
+  static const ZorphyField<UserCustomFields, String?> city =
+      ZorphyField<UserCustomFields, String?>(
+        name: 'city',
+        jsonKey: 'city',
+        pointer: UserCustomFields.cityPointer,
+        get: _getCity,
+        set: _setCity,
+      );
 
-  static const deviceToken = Field<UserCustomFields, String?>(
-    'deviceToken',
-    _$deviceToken,
-  );
+  static const ZorphyField<UserCustomFields, String?> deviceToken =
+      ZorphyField<UserCustomFields, String?>(
+        name: 'deviceToken',
+        jsonKey: 'deviceToken',
+        pointer: UserCustomFields.deviceTokenPointer,
+        get: _getDeviceToken,
+        set: _setDeviceToken,
+      );
 
-  static const email = Field<UserCustomFields, String?>('email', _$email);
+  static const ZorphyField<UserCustomFields, String?> email =
+      ZorphyField<UserCustomFields, String?>(
+        name: 'email',
+        jsonKey: 'email',
+        pointer: UserCustomFields.emailPointer,
+        get: _getEmail,
+        set: _setEmail,
+      );
 
-  static const fullName = Field<UserCustomFields, String?>(
-    'fullName',
-    _$fullName,
-  );
+  static const ZorphyField<UserCustomFields, String?> fullName =
+      ZorphyField<UserCustomFields, String?>(
+        name: 'fullName',
+        jsonKey: 'fullName',
+        pointer: UserCustomFields.fullNamePointer,
+        get: _getFullName,
+        set: _setFullName,
+      );
 
-  static const neighborhood = Field<UserCustomFields, String?>(
-    'neighborhood',
-    _$neighborhood,
-  );
+  static const ZorphyField<UserCustomFields, String?> neighborhood =
+      ZorphyField<UserCustomFields, String?>(
+        name: 'neighborhood',
+        jsonKey: 'neighborhood',
+        pointer: UserCustomFields.neighborhoodPointer,
+        get: _getNeighborhood,
+        set: _setNeighborhood,
+      );
 
-  static const os = Field<UserCustomFields, String?>('os', _$os);
+  static const ZorphyField<UserCustomFields, String?> os =
+      ZorphyField<UserCustomFields, String?>(
+        name: 'os',
+        jsonKey: 'os',
+        pointer: UserCustomFields.osPointer,
+        get: _getOs,
+        set: _setOs,
+      );
 
-  static const osVersion = Field<UserCustomFields, String?>(
-    'osVersion',
-    _$osVersion,
-  );
+  static const ZorphyField<UserCustomFields, String?> osVersion =
+      ZorphyField<UserCustomFields, String?>(
+        name: 'osVersion',
+        jsonKey: 'osVersion',
+        pointer: UserCustomFields.osVersionPointer,
+        get: _getOsVersion,
+        set: _setOsVersion,
+      );
 
-  static const phoneBrand = Field<UserCustomFields, String?>(
-    'phoneBrand',
-    _$phoneBrand,
-  );
+  static const ZorphyField<UserCustomFields, String?> phoneBrand =
+      ZorphyField<UserCustomFields, String?>(
+        name: 'phoneBrand',
+        jsonKey: 'phoneBrand',
+        pointer: UserCustomFields.phoneBrandPointer,
+        get: _getPhoneBrand,
+        set: _setPhoneBrand,
+      );
 
-  static const phoneModel = Field<UserCustomFields, String?>(
-    'phoneModel',
-    _$phoneModel,
-  );
+  static const ZorphyField<UserCustomFields, String?> phoneModel =
+      ZorphyField<UserCustomFields, String?>(
+        name: 'phoneModel',
+        jsonKey: 'phoneModel',
+        pointer: UserCustomFields.phoneModelPointer,
+        get: _getPhoneModel,
+        set: _setPhoneModel,
+      );
 
-  static const town = Field<UserCustomFields, String?>('town', _$town);
+  static const ZorphyField<UserCustomFields, String?> town =
+      ZorphyField<UserCustomFields, String?>(
+        name: 'town',
+        jsonKey: 'town',
+        pointer: UserCustomFields.townPointer,
+        get: _getTown,
+        set: _setTown,
+      );
 
-  static String? _$city(UserCustomFields e) {
-    return e.city;
-  }
+  static final List<ZorphyField<UserCustomFields, Object?>> all =
+      List.unmodifiable([
+        city.asObject,
+        deviceToken.asObject,
+        email.asObject,
+        fullName.asObject,
+        neighborhood.asObject,
+        os.asObject,
+        osVersion.asObject,
+        phoneBrand.asObject,
+        phoneModel.asObject,
+        town.asObject,
+      ]);
 
-  static String? _$deviceToken(UserCustomFields e) {
-    return e.deviceToken;
-  }
+  static String? _getCity(UserCustomFields root) => root.city;
 
-  static String? _$email(UserCustomFields e) {
-    return e.email;
-  }
+  static UserCustomFields _setCity(UserCustomFields root, String? value) =>
+      root.copyWith(city: value);
 
-  static String? _$fullName(UserCustomFields e) {
-    return e.fullName;
-  }
+  static String? _getDeviceToken(UserCustomFields root) => root.deviceToken;
 
-  static String? _$neighborhood(UserCustomFields e) {
-    return e.neighborhood;
-  }
+  static UserCustomFields _setDeviceToken(
+    UserCustomFields root,
+    String? value,
+  ) => root.copyWith(deviceToken: value);
 
-  static String? _$os(UserCustomFields e) {
-    return e.os;
-  }
+  static String? _getEmail(UserCustomFields root) => root.email;
 
-  static String? _$osVersion(UserCustomFields e) {
-    return e.osVersion;
-  }
+  static UserCustomFields _setEmail(UserCustomFields root, String? value) =>
+      root.copyWith(email: value);
 
-  static String? _$phoneBrand(UserCustomFields e) {
-    return e.phoneBrand;
-  }
+  static String? _getFullName(UserCustomFields root) => root.fullName;
 
-  static String? _$phoneModel(UserCustomFields e) {
-    return e.phoneModel;
-  }
+  static UserCustomFields _setFullName(UserCustomFields root, String? value) =>
+      root.copyWith(fullName: value);
 
-  static String? _$town(UserCustomFields e) {
-    return e.town;
-  }
-}
+  static String? _getNeighborhood(UserCustomFields root) => root.neighborhood;
 
-extension UserCustomFieldsCompareE on UserCustomFields {
-  Map<String, dynamic> compareToUserCustomFields(UserCustomFields other) {
-    final Map<String, dynamic> diff = {};
+  static UserCustomFields _setNeighborhood(
+    UserCustomFields root,
+    String? value,
+  ) => root.copyWith(neighborhood: value);
 
-    if (city != other.city) {
-      diff['city'] = () => other.city;
-    }
+  static String? _getOs(UserCustomFields root) => root.os;
 
-    if (deviceToken != other.deviceToken) {
-      diff['deviceToken'] = () => other.deviceToken;
-    }
+  static UserCustomFields _setOs(UserCustomFields root, String? value) =>
+      root.copyWith(os: value);
 
-    if (email != other.email) {
-      diff['email'] = () => other.email;
-    }
+  static String? _getOsVersion(UserCustomFields root) => root.osVersion;
 
-    if (fullName != other.fullName) {
-      diff['fullName'] = () => other.fullName;
-    }
+  static UserCustomFields _setOsVersion(UserCustomFields root, String? value) =>
+      root.copyWith(osVersion: value);
 
-    if (neighborhood != other.neighborhood) {
-      diff['neighborhood'] = () => other.neighborhood;
-    }
+  static String? _getPhoneBrand(UserCustomFields root) => root.phoneBrand;
 
-    if (os != other.os) {
-      diff['os'] = () => other.os;
-    }
+  static UserCustomFields _setPhoneBrand(
+    UserCustomFields root,
+    String? value,
+  ) => root.copyWith(phoneBrand: value);
 
-    if (osVersion != other.osVersion) {
-      diff['osVersion'] = () => other.osVersion;
-    }
+  static String? _getPhoneModel(UserCustomFields root) => root.phoneModel;
 
-    if (phoneBrand != other.phoneBrand) {
-      diff['phoneBrand'] = () => other.phoneBrand;
-    }
+  static UserCustomFields _setPhoneModel(
+    UserCustomFields root,
+    String? value,
+  ) => root.copyWith(phoneModel: value);
 
-    if (phoneModel != other.phoneModel) {
-      diff['phoneModel'] = () => other.phoneModel;
-    }
+  static String? _getTown(UserCustomFields root) => root.town;
 
-    if (town != other.town) {
-      diff['town'] = () => other.town;
-    }
-    return diff;
-  }
+  static UserCustomFields _setTown(UserCustomFields root, String? value) =>
+      root.copyWith(town: value);
 }

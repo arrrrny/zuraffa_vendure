@@ -1,189 +1,363 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'role_list.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class RoleList {
-  RoleList({required List<Role> this.items, required int this.totalItems});
-
-  factory RoleList.fromJson(Map<String, dynamic> json) =>
-      _$RoleListFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class RoleList implements ZorphyValueBase {
+  RoleList.fromTrusted({required List<Role> items, required this.totalItems})
+    : items = List<Role>.of(items);
 
   final List<Role> items;
 
   final int totalItems;
 
-  RoleList copyWith({List<Role>? items, int? totalItems}) {
-    return RoleList(
-      items: items ?? this.items,
-      totalItems: totalItems ?? this.totalItems,
-    );
-  }
+  static const RoleListLenses lenses = RoleListLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  RoleList copyWithField<T>(Field<RoleList, T> field, T value) {
-    switch (field.name) {
-      case 'items':
-        return copyWith(items: value as List<Role>);
-      case 'totalItems':
-        return copyWith(totalItems: value as int);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'RoleList has no settable field with this name',
-        );
-    }
-  }
+  static const String itemsPointer = '/items';
 
-  RoleList copyWithRoleList({List<Role>? items, int? totalItems}) {
-    return copyWith(items: items, totalItems: totalItems);
-  }
+  static const String totalItemsPointer = '/totalItems';
 
-  RoleList patchWithRoleList([RoleListPatch? patchInput]) {
-    final _patcher = patchInput ?? RoleListPatch();
-    final _patchMap = _patcher.patchMap;
-    return RoleList(
-      items: _patchMap.containsKey(RoleList$.items)
-          ? ((_patchMap[RoleList$.items] is Function)
-                    ? _patchMap[RoleList$.items](this.items)
-                    : (_patchMap[RoleList$.items] is Patch)
-                    ? _patchMap[RoleList$.items].applyTo(this.items)
-                    : _patchMap[RoleList$.items])
-                as List<Role>
-          : this.items,
-      totalItems: _patchMap.containsKey(RoleList$.totalItems)
-          ? ((_patchMap[RoleList$.totalItems] is Function)
-                    ? _patchMap[RoleList$.totalItems](this.totalItems)
-                    : (_patchMap[RoleList$.totalItems] is Patch)
-                    ? _patchMap[RoleList$.totalItems].applyTo(this.totalItems)
-                    : _patchMap[RoleList$.totalItems])
-                as int
-          : this.totalItems,
-    );
-  }
+  RoleListCopyWith get copyWith => _RoleListCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is RoleList &&
-        items == other.items &&
-        totalItems == other.totalItems;
+        ZorphyCollections.equals(this.items, other.items) &&
+        this.totalItems == other.totalItems;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.items, this.totalItems);
-  }
+  int get hashCode =>
+      Object.hashAll([ZorphyCollections.hash(items), totalItems]);
 
   @override
-  String toString() {
-    return 'RoleList(' +
-        'items: ${items}' +
-        ', ' +
-        'totalItems: ${totalItems})';
-  }
+  String toString() => 'RoleList(items: ${items}, totalItems: ${totalItems})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$RoleListToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<RoleList> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension RoleListPropertyHelpers on RoleList {
-  bool get hasItems {
-    return this.items.isNotEmpty;
-  }
-
-  bool get noItems {
-    return this.items.isEmpty;
-  }
-}
-
-extension RoleListSerialization on RoleList {
-  Map<String, dynamic> toJson() {
-    return _$RoleListToJson(this);
-  }
-}
-
-enum RoleList$ { items, totalItems }
-
-class RoleListPatch extends PatchBase<RoleList, RoleList$> {
-  RoleList applyTo(RoleList entity) {
-    return entity.patchWithRoleList(this);
-  }
-
-  RoleListPatch withItems(List<Role>? value) {
-    patchMap[RoleList$.items] = value;
-    return this;
-  }
-
-  RoleListPatch updateItemsAt(int index, RolePatch Function(RolePatch) patch) {
-    patchMap[RoleList$.items] = (List<dynamic> list) {
-      var updatedList = List<Role>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(RolePatch())
-            .applyTo(updatedList[index] as Role);
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<RoleList>(
+        targetType: 'RoleList',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'items', 'totalItems'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
       }
-      return updatedList;
+    }
+    final Object? raw_items = rawMap['items'];
+    List<Role>? _items;
+    final list_items = _boundaryList(raw_items, itemsPointer, violations);
+    if (list_items != null) {
+      final decoded_items = <Role>[];
+      for (var i = 0; i < list_items.length; i++) {
+        final path_items = itemsPointer + '[$i]';
+        final element_items = _boundaryObject(
+          list_items[i],
+          path_items,
+          violations,
+        );
+        if (element_items != null) {
+          Role.fromWire(
+            element_items,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_items.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_items),
+            ),
+          );
+        }
+      }
+      _items = decoded_items;
+    }
+    final Object? raw_totalItems = rawMap['totalItems'];
+    final int? _totalItems = _boundaryAs<int>(
+      raw_totalItems,
+      totalItemsPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<RoleList>(
+        targetType: 'RoleList',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<RoleList>(
+      RoleList.fromTrusted(items: _items!, totalItems: _totalItems!),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding RoleList',
+      );
+    }
+    final map = <String, Object?>{};
+    map['items'] = this.items
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['totalItems'] = this.totalItems;
+    return map;
+  }
+
+  static ZorphyBoundaryResult<RoleList> fromJson(Map<String, dynamic> json) {
+    return RoleList.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [RoleList].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<RoleList, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      itemsPointer => ZorphyLens<RoleList, Object?>(
+        path: itemsPointer,
+        get: (root) => root.items,
+        set: (root, value) => root.copyWith(items: value as List<Role>),
+      ),
+      totalItemsPointer => ZorphyLens<RoleList, Object?>(
+        path: totalItemsPointer,
+        get: (root) => root.totalItems,
+        set: (root, value) => root.copyWith(totalItems: value as int),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  RoleListPatch withTotalItems(int? value) {
-    patchMap[RoleList$.totalItems] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [RoleList] query construction
+abstract interface class RoleListCopyWith {
+  RoleList call({List<Role>? items, int? totalItems});
+}
+
+final class _RoleListCopyWith implements RoleListCopyWith {
+  const _RoleListCopyWith(this._value);
+
+  final RoleList _value;
+
+  @override
+  RoleList call({Object? items, Object? totalItems}) {
+    _value;
+    return RoleList.fromTrusted(
+      items: items == null ? _value.items : items as List<Role>,
+      totalItems: totalItems == null ? _value.totalItems : totalItems as int,
+    );
+  }
+}
+
+class RoleListMockData {
+  RoleListMockData._();
+
+  static RoleList single({int seed = 0, int depth = 0}) {
+    return RoleList.fromTrusted(items: [], totalItems: seed % 97 + 372);
+  }
+
+  static RoleList? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<RoleList> list({int count = 10}) {
+    return List<RoleList>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [RoleList] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `RoleList.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class RoleListLenses {
+  const RoleListLenses();
+
+  ZorphyLens<RoleList, List<Role>> get items =>
+      const ZorphyLens<RoleList, List<Role>>(
+        path: RoleList.itemsPointer,
+        get: _getItems,
+        set: _setItems,
+      );
+
+  static List<Role> _getItems(RoleList root) => root.items;
+
+  static RoleList _setItems(RoleList root, List<Role> value) =>
+      root.copyWith(items: value);
+
+  ZorphyLens<RoleList, int> get totalItems => const ZorphyLens<RoleList, int>(
+    path: RoleList.totalItemsPointer,
+    get: _getTotalItems,
+    set: _setTotalItems,
+  );
+
+  static int _getTotalItems(RoleList root) => root.totalItems;
+
+  static RoleList _setTotalItems(RoleList root, int value) =>
+      root.copyWith(totalItems: value);
+}
+
+/// Typed field descriptors over [RoleList] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `RoleListFields.all`.
 abstract final class RoleListFields {
-  static const items = Field<RoleList, List<Role>>('items', _$items);
+  static const ZorphyField<RoleList, List<Role>> items =
+      ZorphyField<RoleList, List<Role>>(
+        name: 'items',
+        jsonKey: 'items',
+        pointer: RoleList.itemsPointer,
+        get: _getItems,
+        set: _setItems,
+      );
 
-  static const totalItems = Field<RoleList, int>('totalItems', _$totalItems);
+  static const ZorphyField<RoleList, int> totalItems =
+      ZorphyField<RoleList, int>(
+        name: 'totalItems',
+        jsonKey: 'totalItems',
+        pointer: RoleList.totalItemsPointer,
+        get: _getTotalItems,
+        set: _setTotalItems,
+      );
 
-  static List<Role> _$items(RoleList e) {
-    return e.items;
-  }
+  static final List<ZorphyField<RoleList, Object?>> all = List.unmodifiable([
+    items.asObject,
+    totalItems.asObject,
+  ]);
 
-  static int _$totalItems(RoleList e) {
-    return e.totalItems;
-  }
-}
+  static List<Role> _getItems(RoleList root) => root.items;
 
-extension RoleListCompareE on RoleList {
-  Map<String, dynamic> compareToRoleList(RoleList other) {
-    final Map<String, dynamic> diff = {};
+  static RoleList _setItems(RoleList root, List<Role> value) =>
+      root.copyWith(items: value);
 
-    if (items != other.items) {
-      diff['items'] = () => other.items;
-    }
+  static int _getTotalItems(RoleList root) => root.totalItems;
 
-    if (totalItems != other.totalItems) {
-      diff['totalItems'] = () => other.totalItems;
-    }
-    return diff;
-  }
+  static RoleList _setTotalItems(RoleList root, int value) =>
+      root.copyWith(totalItems: value);
 }

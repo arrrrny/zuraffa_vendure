@@ -1,38 +1,39 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'order_filter_parameter.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class OrderFilterParameter {
-  OrderFilterParameter({
-    List<OrderFilterParameter>? this.and,
-    List<OrderFilterParameter>? this.or,
-    BooleanOperators? this.active,
-    StringOperators? this.code,
-    DateOperators? this.createdAt,
-    StringOperators? this.currencyCode,
-    IdOperators? this.id,
-    DateOperators? this.orderPlacedAt,
-    NumberOperators? this.shipping,
-    NumberOperators? this.shippingWithTax,
-    StringOperators? this.state,
-    NumberOperators? this.subTotal,
-    NumberOperators? this.subTotalWithTax,
-    NumberOperators? this.total,
-    NumberOperators? this.totalQuantity,
-    NumberOperators? this.totalWithTax,
-    StringOperators? this.type,
-    DateOperators? this.updatedAt,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory OrderFilterParameter.fromJson(Map<String, dynamic> json) =>
-      _$OrderFilterParameterFromJson(json);
+final class OrderFilterParameter implements ZorphyValueBase {
+  OrderFilterParameter.fromTrusted({
+    List<OrderFilterParameter>? and,
+    List<OrderFilterParameter>? or,
+    this.active,
+    this.code,
+    this.createdAt,
+    this.currencyCode,
+    this.id,
+    this.orderPlacedAt,
+    this.shipping,
+    this.shippingWithTax,
+    this.state,
+    this.subTotal,
+    this.subTotalWithTax,
+    this.total,
+    this.totalQuantity,
+    this.totalWithTax,
+    this.type,
+    this.updatedAt,
+  }) : and = and == null ? null : List<OrderFilterParameter>.of(and),
+       or = or == null ? null : List<OrderFilterParameter>.of(or);
 
   final List<OrderFilterParameter>? and;
 
@@ -70,1307 +71,1639 @@ class OrderFilterParameter {
 
   final DateOperators? updatedAt;
 
-  OrderFilterParameter copyWith({
-    List<OrderFilterParameter>? and,
-    List<OrderFilterParameter>? or,
-    BooleanOperators? active,
-    StringOperators? code,
-    DateOperators? createdAt,
-    StringOperators? currencyCode,
-    IdOperators? id,
-    DateOperators? orderPlacedAt,
-    NumberOperators? shipping,
-    NumberOperators? shippingWithTax,
-    StringOperators? state,
-    NumberOperators? subTotal,
-    NumberOperators? subTotalWithTax,
-    NumberOperators? total,
-    NumberOperators? totalQuantity,
-    NumberOperators? totalWithTax,
-    StringOperators? type,
-    DateOperators? updatedAt,
-  }) {
-    return OrderFilterParameter(
-      and: and ?? this.and,
-      or: or ?? this.or,
-      active: active ?? this.active,
-      code: code ?? this.code,
-      createdAt: createdAt ?? this.createdAt,
-      currencyCode: currencyCode ?? this.currencyCode,
-      id: id ?? this.id,
-      orderPlacedAt: orderPlacedAt ?? this.orderPlacedAt,
-      shipping: shipping ?? this.shipping,
-      shippingWithTax: shippingWithTax ?? this.shippingWithTax,
-      state: state ?? this.state,
-      subTotal: subTotal ?? this.subTotal,
-      subTotalWithTax: subTotalWithTax ?? this.subTotalWithTax,
-      total: total ?? this.total,
-      totalQuantity: totalQuantity ?? this.totalQuantity,
-      totalWithTax: totalWithTax ?? this.totalWithTax,
-      type: type ?? this.type,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
+  static const OrderFilterParameterLenses lenses = OrderFilterParameterLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  OrderFilterParameter copyWithField<T>(
-    Field<OrderFilterParameter, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'and':
-        return copyWith(and: value as List<OrderFilterParameter>?);
-      case 'or':
-        return copyWith(or: value as List<OrderFilterParameter>?);
-      case 'active':
-        return copyWith(active: value as BooleanOperators?);
-      case 'code':
-        return copyWith(code: value as StringOperators?);
-      case 'createdAt':
-        return copyWith(createdAt: value as DateOperators?);
-      case 'currencyCode':
-        return copyWith(currencyCode: value as StringOperators?);
-      case 'id':
-        return copyWith(id: value as IdOperators?);
-      case 'orderPlacedAt':
-        return copyWith(orderPlacedAt: value as DateOperators?);
-      case 'shipping':
-        return copyWith(shipping: value as NumberOperators?);
-      case 'shippingWithTax':
-        return copyWith(shippingWithTax: value as NumberOperators?);
-      case 'state':
-        return copyWith(state: value as StringOperators?);
-      case 'subTotal':
-        return copyWith(subTotal: value as NumberOperators?);
-      case 'subTotalWithTax':
-        return copyWith(subTotalWithTax: value as NumberOperators?);
-      case 'total':
-        return copyWith(total: value as NumberOperators?);
-      case 'totalQuantity':
-        return copyWith(totalQuantity: value as NumberOperators?);
-      case 'totalWithTax':
-        return copyWith(totalWithTax: value as NumberOperators?);
-      case 'type':
-        return copyWith(type: value as StringOperators?);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as DateOperators?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'OrderFilterParameter has no settable field with this name',
-        );
-    }
-  }
+  static const String andPointer = '/and';
 
-  OrderFilterParameter copyWithOrderFilterParameter({
-    List<OrderFilterParameter>? and,
-    List<OrderFilterParameter>? or,
-    BooleanOperators? active,
-    StringOperators? code,
-    DateOperators? createdAt,
-    StringOperators? currencyCode,
-    IdOperators? id,
-    DateOperators? orderPlacedAt,
-    NumberOperators? shipping,
-    NumberOperators? shippingWithTax,
-    StringOperators? state,
-    NumberOperators? subTotal,
-    NumberOperators? subTotalWithTax,
-    NumberOperators? total,
-    NumberOperators? totalQuantity,
-    NumberOperators? totalWithTax,
-    StringOperators? type,
-    DateOperators? updatedAt,
-  }) {
-    return copyWith(
-      and: and,
-      or: or,
-      active: active,
-      code: code,
-      createdAt: createdAt,
-      currencyCode: currencyCode,
-      id: id,
-      orderPlacedAt: orderPlacedAt,
-      shipping: shipping,
-      shippingWithTax: shippingWithTax,
-      state: state,
-      subTotal: subTotal,
-      subTotalWithTax: subTotalWithTax,
-      total: total,
-      totalQuantity: totalQuantity,
-      totalWithTax: totalWithTax,
-      type: type,
-      updatedAt: updatedAt,
-    );
-  }
+  static const String orPointer = '/or';
 
-  OrderFilterParameter patchWithOrderFilterParameter([
-    OrderFilterParameterPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? OrderFilterParameterPatch();
-    final _patchMap = _patcher.patchMap;
-    return OrderFilterParameter(
-      and: _patchMap.containsKey(OrderFilterParameter$.and)
-          ? ((_patchMap[OrderFilterParameter$.and] is Function)
-                    ? _patchMap[OrderFilterParameter$.and](this.and)
-                    : (_patchMap[OrderFilterParameter$.and] is Patch)
-                    ? _patchMap[OrderFilterParameter$.and].applyTo(this.and)
-                    : _patchMap[OrderFilterParameter$.and])
-                as List<OrderFilterParameter>?
-          : this.and,
-      or: _patchMap.containsKey(OrderFilterParameter$.or)
-          ? ((_patchMap[OrderFilterParameter$.or] is Function)
-                    ? _patchMap[OrderFilterParameter$.or](this.or)
-                    : (_patchMap[OrderFilterParameter$.or] is Patch)
-                    ? _patchMap[OrderFilterParameter$.or].applyTo(this.or)
-                    : _patchMap[OrderFilterParameter$.or])
-                as List<OrderFilterParameter>?
-          : this.or,
-      active: _patchMap.containsKey(OrderFilterParameter$.active)
-          ? ((_patchMap[OrderFilterParameter$.active] is Function)
-                    ? _patchMap[OrderFilterParameter$.active](this.active)
-                    : (_patchMap[OrderFilterParameter$.active] is Patch)
-                    ? _patchMap[OrderFilterParameter$.active].applyTo(
-                        this.active,
-                      )
-                    : _patchMap[OrderFilterParameter$.active])
-                as BooleanOperators?
-          : this.active,
-      code: _patchMap.containsKey(OrderFilterParameter$.code)
-          ? ((_patchMap[OrderFilterParameter$.code] is Function)
-                    ? _patchMap[OrderFilterParameter$.code](this.code)
-                    : (_patchMap[OrderFilterParameter$.code] is Patch)
-                    ? _patchMap[OrderFilterParameter$.code].applyTo(this.code)
-                    : _patchMap[OrderFilterParameter$.code])
-                as StringOperators?
-          : this.code,
-      createdAt: _patchMap.containsKey(OrderFilterParameter$.createdAt)
-          ? ((_patchMap[OrderFilterParameter$.createdAt] is Function)
-                    ? _patchMap[OrderFilterParameter$.createdAt](this.createdAt)
-                    : (_patchMap[OrderFilterParameter$.createdAt] is Patch)
-                    ? _patchMap[OrderFilterParameter$.createdAt].applyTo(
-                        this.createdAt,
-                      )
-                    : _patchMap[OrderFilterParameter$.createdAt])
-                as DateOperators?
-          : this.createdAt,
-      currencyCode: _patchMap.containsKey(OrderFilterParameter$.currencyCode)
-          ? ((_patchMap[OrderFilterParameter$.currencyCode] is Function)
-                    ? _patchMap[OrderFilterParameter$.currencyCode](
-                        this.currencyCode,
-                      )
-                    : (_patchMap[OrderFilterParameter$.currencyCode] is Patch)
-                    ? _patchMap[OrderFilterParameter$.currencyCode].applyTo(
-                        this.currencyCode,
-                      )
-                    : _patchMap[OrderFilterParameter$.currencyCode])
-                as StringOperators?
-          : this.currencyCode,
-      id: _patchMap.containsKey(OrderFilterParameter$.id)
-          ? ((_patchMap[OrderFilterParameter$.id] is Function)
-                    ? _patchMap[OrderFilterParameter$.id](this.id)
-                    : (_patchMap[OrderFilterParameter$.id] is Patch)
-                    ? _patchMap[OrderFilterParameter$.id].applyTo(this.id)
-                    : _patchMap[OrderFilterParameter$.id])
-                as IdOperators?
-          : this.id,
-      orderPlacedAt: _patchMap.containsKey(OrderFilterParameter$.orderPlacedAt)
-          ? ((_patchMap[OrderFilterParameter$.orderPlacedAt] is Function)
-                    ? _patchMap[OrderFilterParameter$.orderPlacedAt](
-                        this.orderPlacedAt,
-                      )
-                    : (_patchMap[OrderFilterParameter$.orderPlacedAt] is Patch)
-                    ? _patchMap[OrderFilterParameter$.orderPlacedAt].applyTo(
-                        this.orderPlacedAt,
-                      )
-                    : _patchMap[OrderFilterParameter$.orderPlacedAt])
-                as DateOperators?
-          : this.orderPlacedAt,
-      shipping: _patchMap.containsKey(OrderFilterParameter$.shipping)
-          ? ((_patchMap[OrderFilterParameter$.shipping] is Function)
-                    ? _patchMap[OrderFilterParameter$.shipping](this.shipping)
-                    : (_patchMap[OrderFilterParameter$.shipping] is Patch)
-                    ? _patchMap[OrderFilterParameter$.shipping].applyTo(
-                        this.shipping,
-                      )
-                    : _patchMap[OrderFilterParameter$.shipping])
-                as NumberOperators?
-          : this.shipping,
-      shippingWithTax:
-          _patchMap.containsKey(OrderFilterParameter$.shippingWithTax)
-          ? ((_patchMap[OrderFilterParameter$.shippingWithTax] is Function)
-                    ? _patchMap[OrderFilterParameter$.shippingWithTax](
-                        this.shippingWithTax,
-                      )
-                    : (_patchMap[OrderFilterParameter$.shippingWithTax]
-                          is Patch)
-                    ? _patchMap[OrderFilterParameter$.shippingWithTax].applyTo(
-                        this.shippingWithTax,
-                      )
-                    : _patchMap[OrderFilterParameter$.shippingWithTax])
-                as NumberOperators?
-          : this.shippingWithTax,
-      state: _patchMap.containsKey(OrderFilterParameter$.state)
-          ? ((_patchMap[OrderFilterParameter$.state] is Function)
-                    ? _patchMap[OrderFilterParameter$.state](this.state)
-                    : (_patchMap[OrderFilterParameter$.state] is Patch)
-                    ? _patchMap[OrderFilterParameter$.state].applyTo(this.state)
-                    : _patchMap[OrderFilterParameter$.state])
-                as StringOperators?
-          : this.state,
-      subTotal: _patchMap.containsKey(OrderFilterParameter$.subTotal)
-          ? ((_patchMap[OrderFilterParameter$.subTotal] is Function)
-                    ? _patchMap[OrderFilterParameter$.subTotal](this.subTotal)
-                    : (_patchMap[OrderFilterParameter$.subTotal] is Patch)
-                    ? _patchMap[OrderFilterParameter$.subTotal].applyTo(
-                        this.subTotal,
-                      )
-                    : _patchMap[OrderFilterParameter$.subTotal])
-                as NumberOperators?
-          : this.subTotal,
-      subTotalWithTax:
-          _patchMap.containsKey(OrderFilterParameter$.subTotalWithTax)
-          ? ((_patchMap[OrderFilterParameter$.subTotalWithTax] is Function)
-                    ? _patchMap[OrderFilterParameter$.subTotalWithTax](
-                        this.subTotalWithTax,
-                      )
-                    : (_patchMap[OrderFilterParameter$.subTotalWithTax]
-                          is Patch)
-                    ? _patchMap[OrderFilterParameter$.subTotalWithTax].applyTo(
-                        this.subTotalWithTax,
-                      )
-                    : _patchMap[OrderFilterParameter$.subTotalWithTax])
-                as NumberOperators?
-          : this.subTotalWithTax,
-      total: _patchMap.containsKey(OrderFilterParameter$.total)
-          ? ((_patchMap[OrderFilterParameter$.total] is Function)
-                    ? _patchMap[OrderFilterParameter$.total](this.total)
-                    : (_patchMap[OrderFilterParameter$.total] is Patch)
-                    ? _patchMap[OrderFilterParameter$.total].applyTo(this.total)
-                    : _patchMap[OrderFilterParameter$.total])
-                as NumberOperators?
-          : this.total,
-      totalQuantity: _patchMap.containsKey(OrderFilterParameter$.totalQuantity)
-          ? ((_patchMap[OrderFilterParameter$.totalQuantity] is Function)
-                    ? _patchMap[OrderFilterParameter$.totalQuantity](
-                        this.totalQuantity,
-                      )
-                    : (_patchMap[OrderFilterParameter$.totalQuantity] is Patch)
-                    ? _patchMap[OrderFilterParameter$.totalQuantity].applyTo(
-                        this.totalQuantity,
-                      )
-                    : _patchMap[OrderFilterParameter$.totalQuantity])
-                as NumberOperators?
-          : this.totalQuantity,
-      totalWithTax: _patchMap.containsKey(OrderFilterParameter$.totalWithTax)
-          ? ((_patchMap[OrderFilterParameter$.totalWithTax] is Function)
-                    ? _patchMap[OrderFilterParameter$.totalWithTax](
-                        this.totalWithTax,
-                      )
-                    : (_patchMap[OrderFilterParameter$.totalWithTax] is Patch)
-                    ? _patchMap[OrderFilterParameter$.totalWithTax].applyTo(
-                        this.totalWithTax,
-                      )
-                    : _patchMap[OrderFilterParameter$.totalWithTax])
-                as NumberOperators?
-          : this.totalWithTax,
-      type: _patchMap.containsKey(OrderFilterParameter$.type)
-          ? ((_patchMap[OrderFilterParameter$.type] is Function)
-                    ? _patchMap[OrderFilterParameter$.type](this.type)
-                    : (_patchMap[OrderFilterParameter$.type] is Patch)
-                    ? _patchMap[OrderFilterParameter$.type].applyTo(this.type)
-                    : _patchMap[OrderFilterParameter$.type])
-                as StringOperators?
-          : this.type,
-      updatedAt: _patchMap.containsKey(OrderFilterParameter$.updatedAt)
-          ? ((_patchMap[OrderFilterParameter$.updatedAt] is Function)
-                    ? _patchMap[OrderFilterParameter$.updatedAt](this.updatedAt)
-                    : (_patchMap[OrderFilterParameter$.updatedAt] is Patch)
-                    ? _patchMap[OrderFilterParameter$.updatedAt].applyTo(
-                        this.updatedAt,
-                      )
-                    : _patchMap[OrderFilterParameter$.updatedAt])
-                as DateOperators?
-          : this.updatedAt,
-    );
-  }
+  static const String activePointer = '/active';
+
+  static const String codePointer = '/code';
+
+  static const String createdAtPointer = '/createdAt';
+
+  static const String currencyCodePointer = '/currencyCode';
+
+  static const String idPointer = '/id';
+
+  static const String orderPlacedAtPointer = '/orderPlacedAt';
+
+  static const String shippingPointer = '/shipping';
+
+  static const String shippingWithTaxPointer = '/shippingWithTax';
+
+  static const String statePointer = '/state';
+
+  static const String subTotalPointer = '/subTotal';
+
+  static const String subTotalWithTaxPointer = '/subTotalWithTax';
+
+  static const String totalPointer = '/total';
+
+  static const String totalQuantityPointer = '/totalQuantity';
+
+  static const String totalWithTaxPointer = '/totalWithTax';
+
+  static const String typePointer = '/type';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  OrderFilterParameterCopyWith get copyWith =>
+      _OrderFilterParameterCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is OrderFilterParameter &&
-        and == other.and &&
-        or == other.or &&
-        active == other.active &&
-        code == other.code &&
-        createdAt == other.createdAt &&
-        currencyCode == other.currencyCode &&
-        id == other.id &&
-        orderPlacedAt == other.orderPlacedAt &&
-        shipping == other.shipping &&
-        shippingWithTax == other.shippingWithTax &&
-        state == other.state &&
-        subTotal == other.subTotal &&
-        subTotalWithTax == other.subTotalWithTax &&
-        total == other.total &&
-        totalQuantity == other.totalQuantity &&
-        totalWithTax == other.totalWithTax &&
-        type == other.type &&
-        updatedAt == other.updatedAt;
+        ZorphyCollections.equals(this.and, other.and) &&
+        ZorphyCollections.equals(this.or, other.or) &&
+        this.active == other.active &&
+        this.code == other.code &&
+        this.createdAt == other.createdAt &&
+        this.currencyCode == other.currencyCode &&
+        this.id == other.id &&
+        this.orderPlacedAt == other.orderPlacedAt &&
+        this.shipping == other.shipping &&
+        this.shippingWithTax == other.shippingWithTax &&
+        this.state == other.state &&
+        this.subTotal == other.subTotal &&
+        this.subTotalWithTax == other.subTotalWithTax &&
+        this.total == other.total &&
+        this.totalQuantity == other.totalQuantity &&
+        this.totalWithTax == other.totalWithTax &&
+        this.type == other.type &&
+        this.updatedAt == other.updatedAt;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.and,
-      this.or,
-      this.active,
-      this.code,
-      this.createdAt,
-      this.currencyCode,
-      this.id,
-      this.orderPlacedAt,
-      this.shipping,
-      this.shippingWithTax,
-      this.state,
-      this.subTotal,
-      this.subTotalWithTax,
-      this.total,
-      this.totalQuantity,
-      this.totalWithTax,
-      this.type,
-      this.updatedAt,
+  int get hashCode => Object.hashAll([
+    ZorphyCollections.hash(and),
+    ZorphyCollections.hash(or),
+    active,
+    code,
+    createdAt,
+    currencyCode,
+    id,
+    orderPlacedAt,
+    shipping,
+    shippingWithTax,
+    state,
+    subTotal,
+    subTotalWithTax,
+    total,
+    totalQuantity,
+    totalWithTax,
+    type,
+    updatedAt,
+  ]);
+
+  @override
+  String toString() =>
+      'OrderFilterParameter(and: ${and}, or: ${or}, active: ${active}, code: ${code}, createdAt: ${createdAt}, currencyCode: ${currencyCode}, id: ${id}, orderPlacedAt: ${orderPlacedAt}, shipping: ${shipping}, shippingWithTax: ${shippingWithTax}, state: ${state}, subTotal: ${subTotal}, subTotalWithTax: ${subTotalWithTax}, total: ${total}, totalQuantity: ${totalQuantity}, totalWithTax: ${totalWithTax}, type: ${type}, updatedAt: ${updatedAt})';
+
+  static ZorphyBoundaryResult<OrderFilterParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<OrderFilterParameter>(
+        targetType: 'OrderFilterParameter',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'and',
+          'or',
+          'active',
+          'code',
+          'createdAt',
+          'currencyCode',
+          'id',
+          'orderPlacedAt',
+          'shipping',
+          'shippingWithTax',
+          'state',
+          'subTotal',
+          'subTotalWithTax',
+          'total',
+          'totalQuantity',
+          'totalWithTax',
+          'type',
+          'updatedAt',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_and = rawMap['and'];
+    List<OrderFilterParameter>? _and;
+    if (raw_and != null) {
+      final list_and = _boundaryList(raw_and, andPointer, violations);
+      if (list_and != null) {
+        final decoded_and = <OrderFilterParameter>[];
+        for (var i = 0; i < list_and.length; i++) {
+          final path_and = andPointer + '[$i]';
+          final element_and = _boundaryObject(
+            list_and[i],
+            path_and,
+            violations,
+          );
+          if (element_and != null) {
+            OrderFilterParameter.fromWire(
+              element_and,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_and.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_and),
+              ),
+            );
+          }
+        }
+        _and = decoded_and;
+      }
+    }
+    final Object? raw_or = rawMap['or'];
+    List<OrderFilterParameter>? _or;
+    if (raw_or != null) {
+      final list_or = _boundaryList(raw_or, orPointer, violations);
+      if (list_or != null) {
+        final decoded_or = <OrderFilterParameter>[];
+        for (var i = 0; i < list_or.length; i++) {
+          final path_or = orPointer + '[$i]';
+          final element_or = _boundaryObject(list_or[i], path_or, violations);
+          if (element_or != null) {
+            OrderFilterParameter.fromWire(
+              element_or,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_or.add(value),
+              (error) =>
+                  violations.addAll(_boundaryPrefix(error.violations, path_or)),
+            );
+          }
+        }
+        _or = decoded_or;
+      }
+    }
+    final Object? raw_active = rawMap['active'];
+    BooleanOperators? _active;
+    if (raw_active != null) {
+      final map_active = _boundaryObject(raw_active, activePointer, violations);
+      if (map_active != null) {
+        BooleanOperators.fromWire(
+          map_active,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _active = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, activePointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_code = rawMap['code'];
+    StringOperators? _code;
+    if (raw_code != null) {
+      final map_code = _boundaryObject(raw_code, codePointer, violations);
+      if (map_code != null) {
+        StringOperators.fromWire(
+          map_code,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _code = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, codePointer)),
+        );
+      }
+    }
+    final Object? raw_createdAt = rawMap['createdAt'];
+    DateOperators? _createdAt;
+    if (raw_createdAt != null) {
+      final map_createdAt = _boundaryObject(
+        raw_createdAt,
+        createdAtPointer,
+        violations,
+      );
+      if (map_createdAt != null) {
+        DateOperators.fromWire(
+          map_createdAt,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _createdAt = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, createdAtPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_currencyCode = rawMap['currencyCode'];
+    StringOperators? _currencyCode;
+    if (raw_currencyCode != null) {
+      final map_currencyCode = _boundaryObject(
+        raw_currencyCode,
+        currencyCodePointer,
+        violations,
+      );
+      if (map_currencyCode != null) {
+        StringOperators.fromWire(
+          map_currencyCode,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _currencyCode = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, currencyCodePointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_id = rawMap['id'];
+    IdOperators? _id;
+    if (raw_id != null) {
+      final map_id = _boundaryObject(raw_id, idPointer, violations);
+      if (map_id != null) {
+        IdOperators.fromWire(
+          map_id,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _id = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, idPointer)),
+        );
+      }
+    }
+    final Object? raw_orderPlacedAt = rawMap['orderPlacedAt'];
+    DateOperators? _orderPlacedAt;
+    if (raw_orderPlacedAt != null) {
+      final map_orderPlacedAt = _boundaryObject(
+        raw_orderPlacedAt,
+        orderPlacedAtPointer,
+        violations,
+      );
+      if (map_orderPlacedAt != null) {
+        DateOperators.fromWire(
+          map_orderPlacedAt,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _orderPlacedAt = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, orderPlacedAtPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_shipping = rawMap['shipping'];
+    NumberOperators? _shipping;
+    if (raw_shipping != null) {
+      final map_shipping = _boundaryObject(
+        raw_shipping,
+        shippingPointer,
+        violations,
+      );
+      if (map_shipping != null) {
+        NumberOperators.fromWire(
+          map_shipping,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _shipping = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, shippingPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_shippingWithTax = rawMap['shippingWithTax'];
+    NumberOperators? _shippingWithTax;
+    if (raw_shippingWithTax != null) {
+      final map_shippingWithTax = _boundaryObject(
+        raw_shippingWithTax,
+        shippingWithTaxPointer,
+        violations,
+      );
+      if (map_shippingWithTax != null) {
+        NumberOperators.fromWire(
+          map_shippingWithTax,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _shippingWithTax = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, shippingWithTaxPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_state = rawMap['state'];
+    StringOperators? _state;
+    if (raw_state != null) {
+      final map_state = _boundaryObject(raw_state, statePointer, violations);
+      if (map_state != null) {
+        StringOperators.fromWire(
+          map_state,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _state = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, statePointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_subTotal = rawMap['subTotal'];
+    NumberOperators? _subTotal;
+    if (raw_subTotal != null) {
+      final map_subTotal = _boundaryObject(
+        raw_subTotal,
+        subTotalPointer,
+        violations,
+      );
+      if (map_subTotal != null) {
+        NumberOperators.fromWire(
+          map_subTotal,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _subTotal = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, subTotalPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_subTotalWithTax = rawMap['subTotalWithTax'];
+    NumberOperators? _subTotalWithTax;
+    if (raw_subTotalWithTax != null) {
+      final map_subTotalWithTax = _boundaryObject(
+        raw_subTotalWithTax,
+        subTotalWithTaxPointer,
+        violations,
+      );
+      if (map_subTotalWithTax != null) {
+        NumberOperators.fromWire(
+          map_subTotalWithTax,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _subTotalWithTax = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, subTotalWithTaxPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_total = rawMap['total'];
+    NumberOperators? _total;
+    if (raw_total != null) {
+      final map_total = _boundaryObject(raw_total, totalPointer, violations);
+      if (map_total != null) {
+        NumberOperators.fromWire(
+          map_total,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _total = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, totalPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_totalQuantity = rawMap['totalQuantity'];
+    NumberOperators? _totalQuantity;
+    if (raw_totalQuantity != null) {
+      final map_totalQuantity = _boundaryObject(
+        raw_totalQuantity,
+        totalQuantityPointer,
+        violations,
+      );
+      if (map_totalQuantity != null) {
+        NumberOperators.fromWire(
+          map_totalQuantity,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _totalQuantity = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, totalQuantityPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_totalWithTax = rawMap['totalWithTax'];
+    NumberOperators? _totalWithTax;
+    if (raw_totalWithTax != null) {
+      final map_totalWithTax = _boundaryObject(
+        raw_totalWithTax,
+        totalWithTaxPointer,
+        violations,
+      );
+      if (map_totalWithTax != null) {
+        NumberOperators.fromWire(
+          map_totalWithTax,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _totalWithTax = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, totalWithTaxPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_type = rawMap['type'];
+    StringOperators? _type;
+    if (raw_type != null) {
+      final map_type = _boundaryObject(raw_type, typePointer, violations);
+      if (map_type != null) {
+        StringOperators.fromWire(
+          map_type,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _type = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, typePointer)),
+        );
+      }
+    }
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    DateOperators? _updatedAt;
+    if (raw_updatedAt != null) {
+      final map_updatedAt = _boundaryObject(
+        raw_updatedAt,
+        updatedAtPointer,
+        violations,
+      );
+      if (map_updatedAt != null) {
+        DateOperators.fromWire(
+          map_updatedAt,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _updatedAt = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, updatedAtPointer),
+          ),
+        );
+      }
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<OrderFilterParameter>(
+        targetType: 'OrderFilterParameter',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<OrderFilterParameter>(
+      OrderFilterParameter.fromTrusted(
+        and: _and,
+        or: _or,
+        active: _active,
+        code: _code,
+        createdAt: _createdAt,
+        currencyCode: _currencyCode,
+        id: _id,
+        orderPlacedAt: _orderPlacedAt,
+        shipping: _shipping,
+        shippingWithTax: _shippingWithTax,
+        state: _state,
+        subTotal: _subTotal,
+        subTotalWithTax: _subTotalWithTax,
+        total: _total,
+        totalQuantity: _totalQuantity,
+        totalWithTax: _totalWithTax,
+        type: _type,
+        updatedAt: _updatedAt,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'OrderFilterParameter(' +
-        'and: ${and}' +
-        ', ' +
-        'or: ${or}' +
-        ', ' +
-        'active: ${active}' +
-        ', ' +
-        'code: ${code}' +
-        ', ' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'currencyCode: ${currencyCode}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'orderPlacedAt: ${orderPlacedAt}' +
-        ', ' +
-        'shipping: ${shipping}' +
-        ', ' +
-        'shippingWithTax: ${shippingWithTax}' +
-        ', ' +
-        'state: ${state}' +
-        ', ' +
-        'subTotal: ${subTotal}' +
-        ', ' +
-        'subTotalWithTax: ${subTotalWithTax}' +
-        ', ' +
-        'total: ${total}' +
-        ', ' +
-        'totalQuantity: ${totalQuantity}' +
-        ', ' +
-        'totalWithTax: ${totalWithTax}' +
-        ', ' +
-        'type: ${type}' +
-        ', ' +
-        'updatedAt: ${updatedAt})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$OrderFilterParameterToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding OrderFilterParameter',
+      );
     }
-    return json;
-  }
-}
-
-extension OrderFilterParameterPropertyHelpers on OrderFilterParameter {
-  List<OrderFilterParameter> get andRequired {
-    return this.and ?? (throw StateError('and is required but was null'));
-  }
-
-  bool get hasAnd {
-    return this.and?.isNotEmpty ?? false;
-  }
-
-  bool get noAnd {
-    return this.and?.isEmpty ?? true;
-  }
-
-  List<OrderFilterParameter> get orRequired {
-    return this.or ?? (throw StateError('or is required but was null'));
-  }
-
-  bool get hasOr {
-    return this.or?.isNotEmpty ?? false;
-  }
-
-  bool get noOr {
-    return this.or?.isEmpty ?? true;
-  }
-
-  bool get hasActive {
-    return this.active != null;
-  }
-
-  bool get noActive {
-    return this.active == null;
-  }
-
-  BooleanOperators get activeRequired {
-    return this.active ?? (throw StateError('active is required but was null'));
-  }
-
-  bool get hasCode {
-    return this.code != null;
-  }
-
-  bool get noCode {
-    return this.code == null;
-  }
-
-  StringOperators get codeRequired {
-    return this.code ?? (throw StateError('code is required but was null'));
-  }
-
-  bool get hasCreatedAt {
-    return this.createdAt != null;
-  }
-
-  bool get noCreatedAt {
-    return this.createdAt == null;
-  }
-
-  DateOperators get createdAtRequired {
-    return this.createdAt ??
-        (throw StateError('createdAt is required but was null'));
-  }
-
-  bool get hasCurrencyCode {
-    return this.currencyCode != null;
-  }
-
-  bool get noCurrencyCode {
-    return this.currencyCode == null;
-  }
-
-  StringOperators get currencyCodeRequired {
-    return this.currencyCode ??
-        (throw StateError('currencyCode is required but was null'));
-  }
-
-  bool get hasId {
-    return this.id != null;
-  }
-
-  bool get noId {
-    return this.id == null;
-  }
-
-  IdOperators get idRequired {
-    return this.id ?? (throw StateError('id is required but was null'));
-  }
-
-  bool get hasOrderPlacedAt {
-    return this.orderPlacedAt != null;
-  }
-
-  bool get noOrderPlacedAt {
-    return this.orderPlacedAt == null;
-  }
-
-  DateOperators get orderPlacedAtRequired {
-    return this.orderPlacedAt ??
-        (throw StateError('orderPlacedAt is required but was null'));
-  }
-
-  bool get hasShipping {
-    return this.shipping != null;
+    final map = <String, Object?>{};
+    final _and = this.and;
+    if (_and != null) {
+      map['and'] = _and
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    final _or = this.or;
+    if (_or != null) {
+      map['or'] = _or
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    final _active = this.active;
+    if (_active != null) {
+      map['active'] = _active.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _code = this.code;
+    if (_code != null) {
+      map['code'] = _code.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _createdAt = this.createdAt;
+    if (_createdAt != null) {
+      map['createdAt'] = _createdAt.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _currencyCode = this.currencyCode;
+    if (_currencyCode != null) {
+      map['currencyCode'] = _currencyCode.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _id = this.id;
+    if (_id != null) {
+      map['id'] = _id.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _orderPlacedAt = this.orderPlacedAt;
+    if (_orderPlacedAt != null) {
+      map['orderPlacedAt'] = _orderPlacedAt.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _shipping = this.shipping;
+    if (_shipping != null) {
+      map['shipping'] = _shipping.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _shippingWithTax = this.shippingWithTax;
+    if (_shippingWithTax != null) {
+      map['shippingWithTax'] = _shippingWithTax.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _state = this.state;
+    if (_state != null) {
+      map['state'] = _state.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _subTotal = this.subTotal;
+    if (_subTotal != null) {
+      map['subTotal'] = _subTotal.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _subTotalWithTax = this.subTotalWithTax;
+    if (_subTotalWithTax != null) {
+      map['subTotalWithTax'] = _subTotalWithTax.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _total = this.total;
+    if (_total != null) {
+      map['total'] = _total.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _totalQuantity = this.totalQuantity;
+    if (_totalQuantity != null) {
+      map['totalQuantity'] = _totalQuantity.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _totalWithTax = this.totalWithTax;
+    if (_totalWithTax != null) {
+      map['totalWithTax'] = _totalWithTax.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _type = this.type;
+    if (_type != null) {
+      map['type'] = _type.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _updatedAt = this.updatedAt;
+    if (_updatedAt != null) {
+      map['updatedAt'] = _updatedAt.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    return map;
   }
 
-  bool get noShipping {
-    return this.shipping == null;
+  static ZorphyBoundaryResult<OrderFilterParameter> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return OrderFilterParameter.fromWire(json);
   }
 
-  NumberOperators get shippingRequired {
-    return this.shipping ??
-        (throw StateError('shipping is required but was null'));
-  }
-
-  bool get hasShippingWithTax {
-    return this.shippingWithTax != null;
-  }
-
-  bool get noShippingWithTax {
-    return this.shippingWithTax == null;
-  }
-
-  NumberOperators get shippingWithTaxRequired {
-    return this.shippingWithTax ??
-        (throw StateError('shippingWithTax is required but was null'));
-  }
-
-  bool get hasState {
-    return this.state != null;
-  }
-
-  bool get noState {
-    return this.state == null;
-  }
-
-  StringOperators get stateRequired {
-    return this.state ?? (throw StateError('state is required but was null'));
-  }
-
-  bool get hasSubTotal {
-    return this.subTotal != null;
-  }
-
-  bool get noSubTotal {
-    return this.subTotal == null;
-  }
-
-  NumberOperators get subTotalRequired {
-    return this.subTotal ??
-        (throw StateError('subTotal is required but was null'));
-  }
-
-  bool get hasSubTotalWithTax {
-    return this.subTotalWithTax != null;
-  }
-
-  bool get noSubTotalWithTax {
-    return this.subTotalWithTax == null;
-  }
-
-  NumberOperators get subTotalWithTaxRequired {
-    return this.subTotalWithTax ??
-        (throw StateError('subTotalWithTax is required but was null'));
-  }
-
-  bool get hasTotal {
-    return this.total != null;
-  }
-
-  bool get noTotal {
-    return this.total == null;
-  }
-
-  NumberOperators get totalRequired {
-    return this.total ?? (throw StateError('total is required but was null'));
-  }
-
-  bool get hasTotalQuantity {
-    return this.totalQuantity != null;
-  }
-
-  bool get noTotalQuantity {
-    return this.totalQuantity == null;
-  }
-
-  NumberOperators get totalQuantityRequired {
-    return this.totalQuantity ??
-        (throw StateError('totalQuantity is required but was null'));
-  }
-
-  bool get hasTotalWithTax {
-    return this.totalWithTax != null;
-  }
-
-  bool get noTotalWithTax {
-    return this.totalWithTax == null;
-  }
-
-  NumberOperators get totalWithTaxRequired {
-    return this.totalWithTax ??
-        (throw StateError('totalWithTax is required but was null'));
-  }
-
-  bool get hasType {
-    return this.type != null;
-  }
-
-  bool get noType {
-    return this.type == null;
-  }
-
-  StringOperators get typeRequired {
-    return this.type ?? (throw StateError('type is required but was null'));
-  }
-
-  bool get hasUpdatedAt {
-    return this.updatedAt != null;
-  }
-
-  bool get noUpdatedAt {
-    return this.updatedAt == null;
-  }
-
-  DateOperators get updatedAtRequired {
-    return this.updatedAt ??
-        (throw StateError('updatedAt is required but was null'));
-  }
-}
-
-extension OrderFilterParameterSerialization on OrderFilterParameter {
   Map<String, dynamic> toJson() {
-    return _$OrderFilterParameterToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [OrderFilterParameter].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<OrderFilterParameter, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      andPointer => ZorphyLens<OrderFilterParameter, Object?>(
+        path: andPointer,
+        get: (root) => root.and,
+        set: (root, value) =>
+            root.copyWith(and: value as List<OrderFilterParameter>?),
+      ),
+      orPointer => ZorphyLens<OrderFilterParameter, Object?>(
+        path: orPointer,
+        get: (root) => root.or,
+        set: (root, value) =>
+            root.copyWith(or: value as List<OrderFilterParameter>?),
+      ),
+      activePointer => ZorphyLens<OrderFilterParameter, Object?>(
+        path: activePointer,
+        get: (root) => root.active,
+        set: (root, value) => root.copyWith(active: value as BooleanOperators?),
+      ),
+      codePointer => ZorphyLens<OrderFilterParameter, Object?>(
+        path: codePointer,
+        get: (root) => root.code,
+        set: (root, value) => root.copyWith(code: value as StringOperators?),
+      ),
+      createdAtPointer => ZorphyLens<OrderFilterParameter, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as DateOperators?),
+      ),
+      currencyCodePointer => ZorphyLens<OrderFilterParameter, Object?>(
+        path: currencyCodePointer,
+        get: (root) => root.currencyCode,
+        set: (root, value) =>
+            root.copyWith(currencyCode: value as StringOperators?),
+      ),
+      idPointer => ZorphyLens<OrderFilterParameter, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as IdOperators?),
+      ),
+      orderPlacedAtPointer => ZorphyLens<OrderFilterParameter, Object?>(
+        path: orderPlacedAtPointer,
+        get: (root) => root.orderPlacedAt,
+        set: (root, value) =>
+            root.copyWith(orderPlacedAt: value as DateOperators?),
+      ),
+      shippingPointer => ZorphyLens<OrderFilterParameter, Object?>(
+        path: shippingPointer,
+        get: (root) => root.shipping,
+        set: (root, value) =>
+            root.copyWith(shipping: value as NumberOperators?),
+      ),
+      shippingWithTaxPointer => ZorphyLens<OrderFilterParameter, Object?>(
+        path: shippingWithTaxPointer,
+        get: (root) => root.shippingWithTax,
+        set: (root, value) =>
+            root.copyWith(shippingWithTax: value as NumberOperators?),
+      ),
+      statePointer => ZorphyLens<OrderFilterParameter, Object?>(
+        path: statePointer,
+        get: (root) => root.state,
+        set: (root, value) => root.copyWith(state: value as StringOperators?),
+      ),
+      subTotalPointer => ZorphyLens<OrderFilterParameter, Object?>(
+        path: subTotalPointer,
+        get: (root) => root.subTotal,
+        set: (root, value) =>
+            root.copyWith(subTotal: value as NumberOperators?),
+      ),
+      subTotalWithTaxPointer => ZorphyLens<OrderFilterParameter, Object?>(
+        path: subTotalWithTaxPointer,
+        get: (root) => root.subTotalWithTax,
+        set: (root, value) =>
+            root.copyWith(subTotalWithTax: value as NumberOperators?),
+      ),
+      totalPointer => ZorphyLens<OrderFilterParameter, Object?>(
+        path: totalPointer,
+        get: (root) => root.total,
+        set: (root, value) => root.copyWith(total: value as NumberOperators?),
+      ),
+      totalQuantityPointer => ZorphyLens<OrderFilterParameter, Object?>(
+        path: totalQuantityPointer,
+        get: (root) => root.totalQuantity,
+        set: (root, value) =>
+            root.copyWith(totalQuantity: value as NumberOperators?),
+      ),
+      totalWithTaxPointer => ZorphyLens<OrderFilterParameter, Object?>(
+        path: totalWithTaxPointer,
+        get: (root) => root.totalWithTax,
+        set: (root, value) =>
+            root.copyWith(totalWithTax: value as NumberOperators?),
+      ),
+      typePointer => ZorphyLens<OrderFilterParameter, Object?>(
+        path: typePointer,
+        get: (root) => root.type,
+        set: (root, value) => root.copyWith(type: value as StringOperators?),
+      ),
+      updatedAtPointer => ZorphyLens<OrderFilterParameter, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as DateOperators?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum OrderFilterParameter$ {
-  and,
-  or,
-  active,
-  code,
-  createdAt,
-  currencyCode,
-  id,
-  orderPlacedAt,
-  shipping,
-  shippingWithTax,
-  state,
-  subTotal,
-  subTotalWithTax,
-  total,
-  totalQuantity,
-  totalWithTax,
-  type,
-  updatedAt,
+abstract interface class OrderFilterParameterCopyWith {
+  OrderFilterParameter call({
+    List<OrderFilterParameter>? and,
+    List<OrderFilterParameter>? or,
+    BooleanOperators? active,
+    StringOperators? code,
+    DateOperators? createdAt,
+    StringOperators? currencyCode,
+    IdOperators? id,
+    DateOperators? orderPlacedAt,
+    NumberOperators? shipping,
+    NumberOperators? shippingWithTax,
+    StringOperators? state,
+    NumberOperators? subTotal,
+    NumberOperators? subTotalWithTax,
+    NumberOperators? total,
+    NumberOperators? totalQuantity,
+    NumberOperators? totalWithTax,
+    StringOperators? type,
+    DateOperators? updatedAt,
+  });
 }
 
-class OrderFilterParameterPatch
-    extends PatchBase<OrderFilterParameter, OrderFilterParameter$> {
-  OrderFilterParameter applyTo(OrderFilterParameter entity) {
-    return entity.patchWithOrderFilterParameter(this);
-  }
+final class _OrderFilterParameterCopyWith
+    implements OrderFilterParameterCopyWith {
+  const _OrderFilterParameterCopyWith(this._value);
 
-  OrderFilterParameterPatch withAnd(List<OrderFilterParameter>? value) {
-    patchMap[OrderFilterParameter$.and] = value;
-    return this;
-  }
+  final OrderFilterParameter _value;
 
-  OrderFilterParameterPatch updateAndAt(
-    int index,
-    OrderFilterParameterPatch Function(OrderFilterParameterPatch) patch,
-  ) {
-    patchMap[OrderFilterParameter$.and] = (List<dynamic> list) {
-      var updatedList = List<OrderFilterParameter>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(OrderFilterParameterPatch())
-            .applyTo(updatedList[index] as OrderFilterParameter);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  OrderFilterParameterPatch withOr(List<OrderFilterParameter>? value) {
-    patchMap[OrderFilterParameter$.or] = value;
-    return this;
-  }
-
-  OrderFilterParameterPatch updateOrAt(
-    int index,
-    OrderFilterParameterPatch Function(OrderFilterParameterPatch) patch,
-  ) {
-    patchMap[OrderFilterParameter$.or] = (List<dynamic> list) {
-      var updatedList = List<OrderFilterParameter>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(OrderFilterParameterPatch())
-            .applyTo(updatedList[index] as OrderFilterParameter);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  OrderFilterParameterPatch withActive(BooleanOperators? value) {
-    patchMap[OrderFilterParameter$.active] = value;
-    return this;
-  }
-
-  OrderFilterParameterPatch withActivePatch(BooleanOperatorsPatch patch) {
-    patchMap[OrderFilterParameter$.active] = patch;
-    return this;
-  }
-
-  OrderFilterParameterPatch withActivePatchFunc(
-    BooleanOperatorsPatch Function(BooleanOperatorsPatch) patch,
-  ) {
-    patchMap[OrderFilterParameter$.active] = (dynamic current) {
-      var currentPatch = BooleanOperatorsPatch();
-      return patch(currentPatch).applyTo(current as BooleanOperators);
-    };
-    return this;
-  }
-
-  OrderFilterParameterPatch withCode(StringOperators? value) {
-    patchMap[OrderFilterParameter$.code] = value;
-    return this;
-  }
-
-  OrderFilterParameterPatch withCodePatch(StringOperatorsPatch patch) {
-    patchMap[OrderFilterParameter$.code] = patch;
-    return this;
-  }
-
-  OrderFilterParameterPatch withCodePatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[OrderFilterParameter$.code] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
-
-  OrderFilterParameterPatch withCreatedAt(DateOperators? value) {
-    patchMap[OrderFilterParameter$.createdAt] = value;
-    return this;
-  }
-
-  OrderFilterParameterPatch withCreatedAtPatch(DateOperatorsPatch patch) {
-    patchMap[OrderFilterParameter$.createdAt] = patch;
-    return this;
-  }
-
-  OrderFilterParameterPatch withCreatedAtPatchFunc(
-    DateOperatorsPatch Function(DateOperatorsPatch) patch,
-  ) {
-    patchMap[OrderFilterParameter$.createdAt] = (dynamic current) {
-      var currentPatch = DateOperatorsPatch();
-      return patch(currentPatch).applyTo(current as DateOperators);
-    };
-    return this;
-  }
-
-  OrderFilterParameterPatch withCurrencyCode(StringOperators? value) {
-    patchMap[OrderFilterParameter$.currencyCode] = value;
-    return this;
-  }
-
-  OrderFilterParameterPatch withCurrencyCodePatch(StringOperatorsPatch patch) {
-    patchMap[OrderFilterParameter$.currencyCode] = patch;
-    return this;
-  }
-
-  OrderFilterParameterPatch withCurrencyCodePatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[OrderFilterParameter$.currencyCode] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
-
-  OrderFilterParameterPatch withId(IdOperators? value) {
-    patchMap[OrderFilterParameter$.id] = value;
-    return this;
-  }
-
-  OrderFilterParameterPatch withIdPatch(IdOperatorsPatch patch) {
-    patchMap[OrderFilterParameter$.id] = patch;
-    return this;
-  }
-
-  OrderFilterParameterPatch withIdPatchFunc(
-    IdOperatorsPatch Function(IdOperatorsPatch) patch,
-  ) {
-    patchMap[OrderFilterParameter$.id] = (dynamic current) {
-      var currentPatch = IdOperatorsPatch();
-      return patch(currentPatch).applyTo(current as IdOperators);
-    };
-    return this;
-  }
-
-  OrderFilterParameterPatch withOrderPlacedAt(DateOperators? value) {
-    patchMap[OrderFilterParameter$.orderPlacedAt] = value;
-    return this;
-  }
-
-  OrderFilterParameterPatch withOrderPlacedAtPatch(DateOperatorsPatch patch) {
-    patchMap[OrderFilterParameter$.orderPlacedAt] = patch;
-    return this;
-  }
-
-  OrderFilterParameterPatch withOrderPlacedAtPatchFunc(
-    DateOperatorsPatch Function(DateOperatorsPatch) patch,
-  ) {
-    patchMap[OrderFilterParameter$.orderPlacedAt] = (dynamic current) {
-      var currentPatch = DateOperatorsPatch();
-      return patch(currentPatch).applyTo(current as DateOperators);
-    };
-    return this;
-  }
-
-  OrderFilterParameterPatch withShipping(NumberOperators? value) {
-    patchMap[OrderFilterParameter$.shipping] = value;
-    return this;
-  }
-
-  OrderFilterParameterPatch withShippingPatch(NumberOperatorsPatch patch) {
-    patchMap[OrderFilterParameter$.shipping] = patch;
-    return this;
-  }
-
-  OrderFilterParameterPatch withShippingPatchFunc(
-    NumberOperatorsPatch Function(NumberOperatorsPatch) patch,
-  ) {
-    patchMap[OrderFilterParameter$.shipping] = (dynamic current) {
-      var currentPatch = NumberOperatorsPatch();
-      return patch(currentPatch).applyTo(current as NumberOperators);
-    };
-    return this;
-  }
-
-  OrderFilterParameterPatch withShippingWithTax(NumberOperators? value) {
-    patchMap[OrderFilterParameter$.shippingWithTax] = value;
-    return this;
-  }
-
-  OrderFilterParameterPatch withShippingWithTaxPatch(
-    NumberOperatorsPatch patch,
-  ) {
-    patchMap[OrderFilterParameter$.shippingWithTax] = patch;
-    return this;
-  }
-
-  OrderFilterParameterPatch withShippingWithTaxPatchFunc(
-    NumberOperatorsPatch Function(NumberOperatorsPatch) patch,
-  ) {
-    patchMap[OrderFilterParameter$.shippingWithTax] = (dynamic current) {
-      var currentPatch = NumberOperatorsPatch();
-      return patch(currentPatch).applyTo(current as NumberOperators);
-    };
-    return this;
-  }
-
-  OrderFilterParameterPatch withState(StringOperators? value) {
-    patchMap[OrderFilterParameter$.state] = value;
-    return this;
-  }
-
-  OrderFilterParameterPatch withStatePatch(StringOperatorsPatch patch) {
-    patchMap[OrderFilterParameter$.state] = patch;
-    return this;
-  }
-
-  OrderFilterParameterPatch withStatePatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[OrderFilterParameter$.state] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
-
-  OrderFilterParameterPatch withSubTotal(NumberOperators? value) {
-    patchMap[OrderFilterParameter$.subTotal] = value;
-    return this;
-  }
-
-  OrderFilterParameterPatch withSubTotalPatch(NumberOperatorsPatch patch) {
-    patchMap[OrderFilterParameter$.subTotal] = patch;
-    return this;
-  }
-
-  OrderFilterParameterPatch withSubTotalPatchFunc(
-    NumberOperatorsPatch Function(NumberOperatorsPatch) patch,
-  ) {
-    patchMap[OrderFilterParameter$.subTotal] = (dynamic current) {
-      var currentPatch = NumberOperatorsPatch();
-      return patch(currentPatch).applyTo(current as NumberOperators);
-    };
-    return this;
-  }
-
-  OrderFilterParameterPatch withSubTotalWithTax(NumberOperators? value) {
-    patchMap[OrderFilterParameter$.subTotalWithTax] = value;
-    return this;
-  }
-
-  OrderFilterParameterPatch withSubTotalWithTaxPatch(
-    NumberOperatorsPatch patch,
-  ) {
-    patchMap[OrderFilterParameter$.subTotalWithTax] = patch;
-    return this;
-  }
-
-  OrderFilterParameterPatch withSubTotalWithTaxPatchFunc(
-    NumberOperatorsPatch Function(NumberOperatorsPatch) patch,
-  ) {
-    patchMap[OrderFilterParameter$.subTotalWithTax] = (dynamic current) {
-      var currentPatch = NumberOperatorsPatch();
-      return patch(currentPatch).applyTo(current as NumberOperators);
-    };
-    return this;
-  }
-
-  OrderFilterParameterPatch withTotal(NumberOperators? value) {
-    patchMap[OrderFilterParameter$.total] = value;
-    return this;
-  }
-
-  OrderFilterParameterPatch withTotalPatch(NumberOperatorsPatch patch) {
-    patchMap[OrderFilterParameter$.total] = patch;
-    return this;
-  }
-
-  OrderFilterParameterPatch withTotalPatchFunc(
-    NumberOperatorsPatch Function(NumberOperatorsPatch) patch,
-  ) {
-    patchMap[OrderFilterParameter$.total] = (dynamic current) {
-      var currentPatch = NumberOperatorsPatch();
-      return patch(currentPatch).applyTo(current as NumberOperators);
-    };
-    return this;
-  }
-
-  OrderFilterParameterPatch withTotalQuantity(NumberOperators? value) {
-    patchMap[OrderFilterParameter$.totalQuantity] = value;
-    return this;
-  }
-
-  OrderFilterParameterPatch withTotalQuantityPatch(NumberOperatorsPatch patch) {
-    patchMap[OrderFilterParameter$.totalQuantity] = patch;
-    return this;
-  }
-
-  OrderFilterParameterPatch withTotalQuantityPatchFunc(
-    NumberOperatorsPatch Function(NumberOperatorsPatch) patch,
-  ) {
-    patchMap[OrderFilterParameter$.totalQuantity] = (dynamic current) {
-      var currentPatch = NumberOperatorsPatch();
-      return patch(currentPatch).applyTo(current as NumberOperators);
-    };
-    return this;
-  }
-
-  OrderFilterParameterPatch withTotalWithTax(NumberOperators? value) {
-    patchMap[OrderFilterParameter$.totalWithTax] = value;
-    return this;
-  }
-
-  OrderFilterParameterPatch withTotalWithTaxPatch(NumberOperatorsPatch patch) {
-    patchMap[OrderFilterParameter$.totalWithTax] = patch;
-    return this;
-  }
-
-  OrderFilterParameterPatch withTotalWithTaxPatchFunc(
-    NumberOperatorsPatch Function(NumberOperatorsPatch) patch,
-  ) {
-    patchMap[OrderFilterParameter$.totalWithTax] = (dynamic current) {
-      var currentPatch = NumberOperatorsPatch();
-      return patch(currentPatch).applyTo(current as NumberOperators);
-    };
-    return this;
-  }
-
-  OrderFilterParameterPatch withType(StringOperators? value) {
-    patchMap[OrderFilterParameter$.type] = value;
-    return this;
-  }
-
-  OrderFilterParameterPatch withTypePatch(StringOperatorsPatch patch) {
-    patchMap[OrderFilterParameter$.type] = patch;
-    return this;
-  }
-
-  OrderFilterParameterPatch withTypePatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[OrderFilterParameter$.type] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
-
-  OrderFilterParameterPatch withUpdatedAt(DateOperators? value) {
-    patchMap[OrderFilterParameter$.updatedAt] = value;
-    return this;
-  }
-
-  OrderFilterParameterPatch withUpdatedAtPatch(DateOperatorsPatch patch) {
-    patchMap[OrderFilterParameter$.updatedAt] = patch;
-    return this;
-  }
-
-  OrderFilterParameterPatch withUpdatedAtPatchFunc(
-    DateOperatorsPatch Function(DateOperatorsPatch) patch,
-  ) {
-    patchMap[OrderFilterParameter$.updatedAt] = (dynamic current) {
-      var currentPatch = DateOperatorsPatch();
-      return patch(currentPatch).applyTo(current as DateOperators);
-    };
-    return this;
+  @override
+  OrderFilterParameter call({
+    Object? and = _sentinel,
+    Object? or = _sentinel,
+    Object? active = _sentinel,
+    Object? code = _sentinel,
+    Object? createdAt = _sentinel,
+    Object? currencyCode = _sentinel,
+    Object? id = _sentinel,
+    Object? orderPlacedAt = _sentinel,
+    Object? shipping = _sentinel,
+    Object? shippingWithTax = _sentinel,
+    Object? state = _sentinel,
+    Object? subTotal = _sentinel,
+    Object? subTotalWithTax = _sentinel,
+    Object? total = _sentinel,
+    Object? totalQuantity = _sentinel,
+    Object? totalWithTax = _sentinel,
+    Object? type = _sentinel,
+    Object? updatedAt = _sentinel,
+  }) {
+    _value;
+    return OrderFilterParameter.fromTrusted(
+      and: _zorphyCopyWithIdentical(and, _sentinel)
+          ? _value.and
+          : and as List<OrderFilterParameter>?,
+      or: _zorphyCopyWithIdentical(or, _sentinel)
+          ? _value.or
+          : or as List<OrderFilterParameter>?,
+      active: _zorphyCopyWithIdentical(active, _sentinel)
+          ? _value.active
+          : active as BooleanOperators?,
+      code: _zorphyCopyWithIdentical(code, _sentinel)
+          ? _value.code
+          : code as StringOperators?,
+      createdAt: _zorphyCopyWithIdentical(createdAt, _sentinel)
+          ? _value.createdAt
+          : createdAt as DateOperators?,
+      currencyCode: _zorphyCopyWithIdentical(currencyCode, _sentinel)
+          ? _value.currencyCode
+          : currencyCode as StringOperators?,
+      id: _zorphyCopyWithIdentical(id, _sentinel)
+          ? _value.id
+          : id as IdOperators?,
+      orderPlacedAt: _zorphyCopyWithIdentical(orderPlacedAt, _sentinel)
+          ? _value.orderPlacedAt
+          : orderPlacedAt as DateOperators?,
+      shipping: _zorphyCopyWithIdentical(shipping, _sentinel)
+          ? _value.shipping
+          : shipping as NumberOperators?,
+      shippingWithTax: _zorphyCopyWithIdentical(shippingWithTax, _sentinel)
+          ? _value.shippingWithTax
+          : shippingWithTax as NumberOperators?,
+      state: _zorphyCopyWithIdentical(state, _sentinel)
+          ? _value.state
+          : state as StringOperators?,
+      subTotal: _zorphyCopyWithIdentical(subTotal, _sentinel)
+          ? _value.subTotal
+          : subTotal as NumberOperators?,
+      subTotalWithTax: _zorphyCopyWithIdentical(subTotalWithTax, _sentinel)
+          ? _value.subTotalWithTax
+          : subTotalWithTax as NumberOperators?,
+      total: _zorphyCopyWithIdentical(total, _sentinel)
+          ? _value.total
+          : total as NumberOperators?,
+      totalQuantity: _zorphyCopyWithIdentical(totalQuantity, _sentinel)
+          ? _value.totalQuantity
+          : totalQuantity as NumberOperators?,
+      totalWithTax: _zorphyCopyWithIdentical(totalWithTax, _sentinel)
+          ? _value.totalWithTax
+          : totalWithTax as NumberOperators?,
+      type: _zorphyCopyWithIdentical(type, _sentinel)
+          ? _value.type
+          : type as StringOperators?,
+      updatedAt: _zorphyCopyWithIdentical(updatedAt, _sentinel)
+          ? _value.updatedAt
+          : updatedAt as DateOperators?,
+    );
   }
 }
 
-/// Field descriptors for [OrderFilterParameter] query construction
+class OrderFilterParameterMockData {
+  OrderFilterParameterMockData._();
+
+  static OrderFilterParameter single({int seed = 0, int depth = 0}) {
+    return OrderFilterParameter.fromTrusted(and: [], or: []);
+  }
+
+  static OrderFilterParameter? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<OrderFilterParameter> list({int count = 10}) {
+    return List<OrderFilterParameter>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [OrderFilterParameter] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `OrderFilterParameter.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class OrderFilterParameterLenses {
+  const OrderFilterParameterLenses();
+
+  ZorphyLens<OrderFilterParameter, List<OrderFilterParameter>?> get and =>
+      const ZorphyLens<OrderFilterParameter, List<OrderFilterParameter>?>(
+        path: OrderFilterParameter.andPointer,
+        get: _getAnd,
+        set: _setAnd,
+      );
+
+  static List<OrderFilterParameter>? _getAnd(OrderFilterParameter root) =>
+      root.and;
+
+  static OrderFilterParameter _setAnd(
+    OrderFilterParameter root,
+    List<OrderFilterParameter>? value,
+  ) => root.copyWith(and: value);
+
+  ZorphyLens<OrderFilterParameter, List<OrderFilterParameter>?> get or =>
+      const ZorphyLens<OrderFilterParameter, List<OrderFilterParameter>?>(
+        path: OrderFilterParameter.orPointer,
+        get: _getOr,
+        set: _setOr,
+      );
+
+  static List<OrderFilterParameter>? _getOr(OrderFilterParameter root) =>
+      root.or;
+
+  static OrderFilterParameter _setOr(
+    OrderFilterParameter root,
+    List<OrderFilterParameter>? value,
+  ) => root.copyWith(or: value);
+
+  ZorphyLens<OrderFilterParameter, BooleanOperators?> get active =>
+      const ZorphyLens<OrderFilterParameter, BooleanOperators?>(
+        path: OrderFilterParameter.activePointer,
+        get: _getActive,
+        set: _setActive,
+      );
+
+  static BooleanOperators? _getActive(OrderFilterParameter root) => root.active;
+
+  static OrderFilterParameter _setActive(
+    OrderFilterParameter root,
+    BooleanOperators? value,
+  ) => root.copyWith(active: value);
+
+  ZorphyLens<OrderFilterParameter, StringOperators?> get code =>
+      const ZorphyLens<OrderFilterParameter, StringOperators?>(
+        path: OrderFilterParameter.codePointer,
+        get: _getCode,
+        set: _setCode,
+      );
+
+  static StringOperators? _getCode(OrderFilterParameter root) => root.code;
+
+  static OrderFilterParameter _setCode(
+    OrderFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(code: value);
+
+  ZorphyLens<OrderFilterParameter, DateOperators?> get createdAt =>
+      const ZorphyLens<OrderFilterParameter, DateOperators?>(
+        path: OrderFilterParameter.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static DateOperators? _getCreatedAt(OrderFilterParameter root) =>
+      root.createdAt;
+
+  static OrderFilterParameter _setCreatedAt(
+    OrderFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(createdAt: value);
+
+  ZorphyLens<OrderFilterParameter, StringOperators?> get currencyCode =>
+      const ZorphyLens<OrderFilterParameter, StringOperators?>(
+        path: OrderFilterParameter.currencyCodePointer,
+        get: _getCurrencyCode,
+        set: _setCurrencyCode,
+      );
+
+  static StringOperators? _getCurrencyCode(OrderFilterParameter root) =>
+      root.currencyCode;
+
+  static OrderFilterParameter _setCurrencyCode(
+    OrderFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(currencyCode: value);
+
+  ZorphyLens<OrderFilterParameter, IdOperators?> get id =>
+      const ZorphyLens<OrderFilterParameter, IdOperators?>(
+        path: OrderFilterParameter.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static IdOperators? _getId(OrderFilterParameter root) => root.id;
+
+  static OrderFilterParameter _setId(
+    OrderFilterParameter root,
+    IdOperators? value,
+  ) => root.copyWith(id: value);
+
+  ZorphyLens<OrderFilterParameter, DateOperators?> get orderPlacedAt =>
+      const ZorphyLens<OrderFilterParameter, DateOperators?>(
+        path: OrderFilterParameter.orderPlacedAtPointer,
+        get: _getOrderPlacedAt,
+        set: _setOrderPlacedAt,
+      );
+
+  static DateOperators? _getOrderPlacedAt(OrderFilterParameter root) =>
+      root.orderPlacedAt;
+
+  static OrderFilterParameter _setOrderPlacedAt(
+    OrderFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(orderPlacedAt: value);
+
+  ZorphyLens<OrderFilterParameter, NumberOperators?> get shipping =>
+      const ZorphyLens<OrderFilterParameter, NumberOperators?>(
+        path: OrderFilterParameter.shippingPointer,
+        get: _getShipping,
+        set: _setShipping,
+      );
+
+  static NumberOperators? _getShipping(OrderFilterParameter root) =>
+      root.shipping;
+
+  static OrderFilterParameter _setShipping(
+    OrderFilterParameter root,
+    NumberOperators? value,
+  ) => root.copyWith(shipping: value);
+
+  ZorphyLens<OrderFilterParameter, NumberOperators?> get shippingWithTax =>
+      const ZorphyLens<OrderFilterParameter, NumberOperators?>(
+        path: OrderFilterParameter.shippingWithTaxPointer,
+        get: _getShippingWithTax,
+        set: _setShippingWithTax,
+      );
+
+  static NumberOperators? _getShippingWithTax(OrderFilterParameter root) =>
+      root.shippingWithTax;
+
+  static OrderFilterParameter _setShippingWithTax(
+    OrderFilterParameter root,
+    NumberOperators? value,
+  ) => root.copyWith(shippingWithTax: value);
+
+  ZorphyLens<OrderFilterParameter, StringOperators?> get state =>
+      const ZorphyLens<OrderFilterParameter, StringOperators?>(
+        path: OrderFilterParameter.statePointer,
+        get: _getState,
+        set: _setState,
+      );
+
+  static StringOperators? _getState(OrderFilterParameter root) => root.state;
+
+  static OrderFilterParameter _setState(
+    OrderFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(state: value);
+
+  ZorphyLens<OrderFilterParameter, NumberOperators?> get subTotal =>
+      const ZorphyLens<OrderFilterParameter, NumberOperators?>(
+        path: OrderFilterParameter.subTotalPointer,
+        get: _getSubTotal,
+        set: _setSubTotal,
+      );
+
+  static NumberOperators? _getSubTotal(OrderFilterParameter root) =>
+      root.subTotal;
+
+  static OrderFilterParameter _setSubTotal(
+    OrderFilterParameter root,
+    NumberOperators? value,
+  ) => root.copyWith(subTotal: value);
+
+  ZorphyLens<OrderFilterParameter, NumberOperators?> get subTotalWithTax =>
+      const ZorphyLens<OrderFilterParameter, NumberOperators?>(
+        path: OrderFilterParameter.subTotalWithTaxPointer,
+        get: _getSubTotalWithTax,
+        set: _setSubTotalWithTax,
+      );
+
+  static NumberOperators? _getSubTotalWithTax(OrderFilterParameter root) =>
+      root.subTotalWithTax;
+
+  static OrderFilterParameter _setSubTotalWithTax(
+    OrderFilterParameter root,
+    NumberOperators? value,
+  ) => root.copyWith(subTotalWithTax: value);
+
+  ZorphyLens<OrderFilterParameter, NumberOperators?> get total =>
+      const ZorphyLens<OrderFilterParameter, NumberOperators?>(
+        path: OrderFilterParameter.totalPointer,
+        get: _getTotal,
+        set: _setTotal,
+      );
+
+  static NumberOperators? _getTotal(OrderFilterParameter root) => root.total;
+
+  static OrderFilterParameter _setTotal(
+    OrderFilterParameter root,
+    NumberOperators? value,
+  ) => root.copyWith(total: value);
+
+  ZorphyLens<OrderFilterParameter, NumberOperators?> get totalQuantity =>
+      const ZorphyLens<OrderFilterParameter, NumberOperators?>(
+        path: OrderFilterParameter.totalQuantityPointer,
+        get: _getTotalQuantity,
+        set: _setTotalQuantity,
+      );
+
+  static NumberOperators? _getTotalQuantity(OrderFilterParameter root) =>
+      root.totalQuantity;
+
+  static OrderFilterParameter _setTotalQuantity(
+    OrderFilterParameter root,
+    NumberOperators? value,
+  ) => root.copyWith(totalQuantity: value);
+
+  ZorphyLens<OrderFilterParameter, NumberOperators?> get totalWithTax =>
+      const ZorphyLens<OrderFilterParameter, NumberOperators?>(
+        path: OrderFilterParameter.totalWithTaxPointer,
+        get: _getTotalWithTax,
+        set: _setTotalWithTax,
+      );
+
+  static NumberOperators? _getTotalWithTax(OrderFilterParameter root) =>
+      root.totalWithTax;
+
+  static OrderFilterParameter _setTotalWithTax(
+    OrderFilterParameter root,
+    NumberOperators? value,
+  ) => root.copyWith(totalWithTax: value);
+
+  ZorphyLens<OrderFilterParameter, StringOperators?> get type =>
+      const ZorphyLens<OrderFilterParameter, StringOperators?>(
+        path: OrderFilterParameter.typePointer,
+        get: _getType,
+        set: _setType,
+      );
+
+  static StringOperators? _getType(OrderFilterParameter root) => root.type;
+
+  static OrderFilterParameter _setType(
+    OrderFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(type: value);
+
+  ZorphyLens<OrderFilterParameter, DateOperators?> get updatedAt =>
+      const ZorphyLens<OrderFilterParameter, DateOperators?>(
+        path: OrderFilterParameter.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static DateOperators? _getUpdatedAt(OrderFilterParameter root) =>
+      root.updatedAt;
+
+  static OrderFilterParameter _setUpdatedAt(
+    OrderFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(updatedAt: value);
+}
+
+/// Typed field descriptors over [OrderFilterParameter] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `OrderFilterParameterFields.all`.
 abstract final class OrderFilterParameterFields {
-  static const and = Field<OrderFilterParameter, List<OrderFilterParameter>?>(
-    'and',
-    _$and,
+  static const ZorphyField<OrderFilterParameter, List<OrderFilterParameter>?>
+  and = ZorphyField<OrderFilterParameter, List<OrderFilterParameter>?>(
+    name: 'and',
+    jsonKey: 'and',
+    pointer: OrderFilterParameter.andPointer,
+    get: _getAnd,
+    set: _setAnd,
   );
 
-  static const or = Field<OrderFilterParameter, List<OrderFilterParameter>?>(
-    'or',
-    _$or,
+  static const ZorphyField<OrderFilterParameter, List<OrderFilterParameter>?>
+  or = ZorphyField<OrderFilterParameter, List<OrderFilterParameter>?>(
+    name: 'or',
+    jsonKey: 'or',
+    pointer: OrderFilterParameter.orPointer,
+    get: _getOr,
+    set: _setOr,
   );
 
-  static const active = Field<OrderFilterParameter, BooleanOperators?>(
-    'active',
-    _$active,
+  static const ZorphyField<OrderFilterParameter, BooleanOperators?> active =
+      ZorphyField<OrderFilterParameter, BooleanOperators?>(
+        name: 'active',
+        jsonKey: 'active',
+        pointer: OrderFilterParameter.activePointer,
+        get: _getActive,
+        set: _setActive,
+      );
+
+  static const ZorphyField<OrderFilterParameter, StringOperators?> code =
+      ZorphyField<OrderFilterParameter, StringOperators?>(
+        name: 'code',
+        jsonKey: 'code',
+        pointer: OrderFilterParameter.codePointer,
+        get: _getCode,
+        set: _setCode,
+      );
+
+  static const ZorphyField<OrderFilterParameter, DateOperators?> createdAt =
+      ZorphyField<OrderFilterParameter, DateOperators?>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: OrderFilterParameter.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static const ZorphyField<OrderFilterParameter, StringOperators?>
+  currencyCode = ZorphyField<OrderFilterParameter, StringOperators?>(
+    name: 'currencyCode',
+    jsonKey: 'currencyCode',
+    pointer: OrderFilterParameter.currencyCodePointer,
+    get: _getCurrencyCode,
+    set: _setCurrencyCode,
   );
 
-  static const code = Field<OrderFilterParameter, StringOperators?>(
-    'code',
-    _$code,
+  static const ZorphyField<OrderFilterParameter, IdOperators?> id =
+      ZorphyField<OrderFilterParameter, IdOperators?>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: OrderFilterParameter.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static const ZorphyField<OrderFilterParameter, DateOperators?> orderPlacedAt =
+      ZorphyField<OrderFilterParameter, DateOperators?>(
+        name: 'orderPlacedAt',
+        jsonKey: 'orderPlacedAt',
+        pointer: OrderFilterParameter.orderPlacedAtPointer,
+        get: _getOrderPlacedAt,
+        set: _setOrderPlacedAt,
+      );
+
+  static const ZorphyField<OrderFilterParameter, NumberOperators?> shipping =
+      ZorphyField<OrderFilterParameter, NumberOperators?>(
+        name: 'shipping',
+        jsonKey: 'shipping',
+        pointer: OrderFilterParameter.shippingPointer,
+        get: _getShipping,
+        set: _setShipping,
+      );
+
+  static const ZorphyField<OrderFilterParameter, NumberOperators?>
+  shippingWithTax = ZorphyField<OrderFilterParameter, NumberOperators?>(
+    name: 'shippingWithTax',
+    jsonKey: 'shippingWithTax',
+    pointer: OrderFilterParameter.shippingWithTaxPointer,
+    get: _getShippingWithTax,
+    set: _setShippingWithTax,
   );
 
-  static const createdAt = Field<OrderFilterParameter, DateOperators?>(
-    'createdAt',
-    _$createdAt,
+  static const ZorphyField<OrderFilterParameter, StringOperators?> state =
+      ZorphyField<OrderFilterParameter, StringOperators?>(
+        name: 'state',
+        jsonKey: 'state',
+        pointer: OrderFilterParameter.statePointer,
+        get: _getState,
+        set: _setState,
+      );
+
+  static const ZorphyField<OrderFilterParameter, NumberOperators?> subTotal =
+      ZorphyField<OrderFilterParameter, NumberOperators?>(
+        name: 'subTotal',
+        jsonKey: 'subTotal',
+        pointer: OrderFilterParameter.subTotalPointer,
+        get: _getSubTotal,
+        set: _setSubTotal,
+      );
+
+  static const ZorphyField<OrderFilterParameter, NumberOperators?>
+  subTotalWithTax = ZorphyField<OrderFilterParameter, NumberOperators?>(
+    name: 'subTotalWithTax',
+    jsonKey: 'subTotalWithTax',
+    pointer: OrderFilterParameter.subTotalWithTaxPointer,
+    get: _getSubTotalWithTax,
+    set: _setSubTotalWithTax,
   );
 
-  static const currencyCode = Field<OrderFilterParameter, StringOperators?>(
-    'currencyCode',
-    _$currencyCode,
+  static const ZorphyField<OrderFilterParameter, NumberOperators?> total =
+      ZorphyField<OrderFilterParameter, NumberOperators?>(
+        name: 'total',
+        jsonKey: 'total',
+        pointer: OrderFilterParameter.totalPointer,
+        get: _getTotal,
+        set: _setTotal,
+      );
+
+  static const ZorphyField<OrderFilterParameter, NumberOperators?>
+  totalQuantity = ZorphyField<OrderFilterParameter, NumberOperators?>(
+    name: 'totalQuantity',
+    jsonKey: 'totalQuantity',
+    pointer: OrderFilterParameter.totalQuantityPointer,
+    get: _getTotalQuantity,
+    set: _setTotalQuantity,
   );
 
-  static const id = Field<OrderFilterParameter, IdOperators?>('id', _$id);
-
-  static const orderPlacedAt = Field<OrderFilterParameter, DateOperators?>(
-    'orderPlacedAt',
-    _$orderPlacedAt,
+  static const ZorphyField<OrderFilterParameter, NumberOperators?>
+  totalWithTax = ZorphyField<OrderFilterParameter, NumberOperators?>(
+    name: 'totalWithTax',
+    jsonKey: 'totalWithTax',
+    pointer: OrderFilterParameter.totalWithTaxPointer,
+    get: _getTotalWithTax,
+    set: _setTotalWithTax,
   );
 
-  static const shipping = Field<OrderFilterParameter, NumberOperators?>(
-    'shipping',
-    _$shipping,
-  );
+  static const ZorphyField<OrderFilterParameter, StringOperators?> type =
+      ZorphyField<OrderFilterParameter, StringOperators?>(
+        name: 'type',
+        jsonKey: 'type',
+        pointer: OrderFilterParameter.typePointer,
+        get: _getType,
+        set: _setType,
+      );
 
-  static const shippingWithTax = Field<OrderFilterParameter, NumberOperators?>(
-    'shippingWithTax',
-    _$shippingWithTax,
-  );
+  static const ZorphyField<OrderFilterParameter, DateOperators?> updatedAt =
+      ZorphyField<OrderFilterParameter, DateOperators?>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: OrderFilterParameter.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
 
-  static const state = Field<OrderFilterParameter, StringOperators?>(
-    'state',
-    _$state,
-  );
+  static final List<ZorphyField<OrderFilterParameter, Object?>> all =
+      List.unmodifiable([
+        and.asObject,
+        or.asObject,
+        active.asObject,
+        code.asObject,
+        createdAt.asObject,
+        currencyCode.asObject,
+        id.asObject,
+        orderPlacedAt.asObject,
+        shipping.asObject,
+        shippingWithTax.asObject,
+        state.asObject,
+        subTotal.asObject,
+        subTotalWithTax.asObject,
+        total.asObject,
+        totalQuantity.asObject,
+        totalWithTax.asObject,
+        type.asObject,
+        updatedAt.asObject,
+      ]);
 
-  static const subTotal = Field<OrderFilterParameter, NumberOperators?>(
-    'subTotal',
-    _$subTotal,
-  );
+  static List<OrderFilterParameter>? _getAnd(OrderFilterParameter root) =>
+      root.and;
 
-  static const subTotalWithTax = Field<OrderFilterParameter, NumberOperators?>(
-    'subTotalWithTax',
-    _$subTotalWithTax,
-  );
+  static OrderFilterParameter _setAnd(
+    OrderFilterParameter root,
+    List<OrderFilterParameter>? value,
+  ) => root.copyWith(and: value);
 
-  static const total = Field<OrderFilterParameter, NumberOperators?>(
-    'total',
-    _$total,
-  );
+  static List<OrderFilterParameter>? _getOr(OrderFilterParameter root) =>
+      root.or;
 
-  static const totalQuantity = Field<OrderFilterParameter, NumberOperators?>(
-    'totalQuantity',
-    _$totalQuantity,
-  );
+  static OrderFilterParameter _setOr(
+    OrderFilterParameter root,
+    List<OrderFilterParameter>? value,
+  ) => root.copyWith(or: value);
 
-  static const totalWithTax = Field<OrderFilterParameter, NumberOperators?>(
-    'totalWithTax',
-    _$totalWithTax,
-  );
+  static BooleanOperators? _getActive(OrderFilterParameter root) => root.active;
 
-  static const type = Field<OrderFilterParameter, StringOperators?>(
-    'type',
-    _$type,
-  );
+  static OrderFilterParameter _setActive(
+    OrderFilterParameter root,
+    BooleanOperators? value,
+  ) => root.copyWith(active: value);
 
-  static const updatedAt = Field<OrderFilterParameter, DateOperators?>(
-    'updatedAt',
-    _$updatedAt,
-  );
+  static StringOperators? _getCode(OrderFilterParameter root) => root.code;
 
-  static List<OrderFilterParameter>? _$and(OrderFilterParameter e) {
-    return e.and;
-  }
+  static OrderFilterParameter _setCode(
+    OrderFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(code: value);
 
-  static List<OrderFilterParameter>? _$or(OrderFilterParameter e) {
-    return e.or;
-  }
+  static DateOperators? _getCreatedAt(OrderFilterParameter root) =>
+      root.createdAt;
 
-  static BooleanOperators? _$active(OrderFilterParameter e) {
-    return e.active;
-  }
+  static OrderFilterParameter _setCreatedAt(
+    OrderFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(createdAt: value);
 
-  static StringOperators? _$code(OrderFilterParameter e) {
-    return e.code;
-  }
+  static StringOperators? _getCurrencyCode(OrderFilterParameter root) =>
+      root.currencyCode;
 
-  static DateOperators? _$createdAt(OrderFilterParameter e) {
-    return e.createdAt;
-  }
+  static OrderFilterParameter _setCurrencyCode(
+    OrderFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(currencyCode: value);
 
-  static StringOperators? _$currencyCode(OrderFilterParameter e) {
-    return e.currencyCode;
-  }
+  static IdOperators? _getId(OrderFilterParameter root) => root.id;
 
-  static IdOperators? _$id(OrderFilterParameter e) {
-    return e.id;
-  }
+  static OrderFilterParameter _setId(
+    OrderFilterParameter root,
+    IdOperators? value,
+  ) => root.copyWith(id: value);
 
-  static DateOperators? _$orderPlacedAt(OrderFilterParameter e) {
-    return e.orderPlacedAt;
-  }
+  static DateOperators? _getOrderPlacedAt(OrderFilterParameter root) =>
+      root.orderPlacedAt;
 
-  static NumberOperators? _$shipping(OrderFilterParameter e) {
-    return e.shipping;
-  }
+  static OrderFilterParameter _setOrderPlacedAt(
+    OrderFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(orderPlacedAt: value);
 
-  static NumberOperators? _$shippingWithTax(OrderFilterParameter e) {
-    return e.shippingWithTax;
-  }
+  static NumberOperators? _getShipping(OrderFilterParameter root) =>
+      root.shipping;
 
-  static StringOperators? _$state(OrderFilterParameter e) {
-    return e.state;
-  }
+  static OrderFilterParameter _setShipping(
+    OrderFilterParameter root,
+    NumberOperators? value,
+  ) => root.copyWith(shipping: value);
 
-  static NumberOperators? _$subTotal(OrderFilterParameter e) {
-    return e.subTotal;
-  }
+  static NumberOperators? _getShippingWithTax(OrderFilterParameter root) =>
+      root.shippingWithTax;
 
-  static NumberOperators? _$subTotalWithTax(OrderFilterParameter e) {
-    return e.subTotalWithTax;
-  }
+  static OrderFilterParameter _setShippingWithTax(
+    OrderFilterParameter root,
+    NumberOperators? value,
+  ) => root.copyWith(shippingWithTax: value);
 
-  static NumberOperators? _$total(OrderFilterParameter e) {
-    return e.total;
-  }
+  static StringOperators? _getState(OrderFilterParameter root) => root.state;
 
-  static NumberOperators? _$totalQuantity(OrderFilterParameter e) {
-    return e.totalQuantity;
-  }
+  static OrderFilterParameter _setState(
+    OrderFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(state: value);
 
-  static NumberOperators? _$totalWithTax(OrderFilterParameter e) {
-    return e.totalWithTax;
-  }
+  static NumberOperators? _getSubTotal(OrderFilterParameter root) =>
+      root.subTotal;
 
-  static StringOperators? _$type(OrderFilterParameter e) {
-    return e.type;
-  }
+  static OrderFilterParameter _setSubTotal(
+    OrderFilterParameter root,
+    NumberOperators? value,
+  ) => root.copyWith(subTotal: value);
 
-  static DateOperators? _$updatedAt(OrderFilterParameter e) {
-    return e.updatedAt;
-  }
-}
+  static NumberOperators? _getSubTotalWithTax(OrderFilterParameter root) =>
+      root.subTotalWithTax;
 
-extension OrderFilterParameterCompareE on OrderFilterParameter {
-  Map<String, dynamic> compareToOrderFilterParameter(
-    OrderFilterParameter other,
-  ) {
-    final Map<String, dynamic> diff = {};
+  static OrderFilterParameter _setSubTotalWithTax(
+    OrderFilterParameter root,
+    NumberOperators? value,
+  ) => root.copyWith(subTotalWithTax: value);
 
-    if (and != other.and) {
-      diff['and'] = () => other.and;
-    }
+  static NumberOperators? _getTotal(OrderFilterParameter root) => root.total;
 
-    if (or != other.or) {
-      diff['or'] = () => other.or;
-    }
+  static OrderFilterParameter _setTotal(
+    OrderFilterParameter root,
+    NumberOperators? value,
+  ) => root.copyWith(total: value);
 
-    if (active != other.active) {
-      diff['active'] = () => other.active;
-    }
+  static NumberOperators? _getTotalQuantity(OrderFilterParameter root) =>
+      root.totalQuantity;
 
-    if (code != other.code) {
-      diff['code'] = () => other.code;
-    }
+  static OrderFilterParameter _setTotalQuantity(
+    OrderFilterParameter root,
+    NumberOperators? value,
+  ) => root.copyWith(totalQuantity: value);
 
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
+  static NumberOperators? _getTotalWithTax(OrderFilterParameter root) =>
+      root.totalWithTax;
 
-    if (currencyCode != other.currencyCode) {
-      diff['currencyCode'] = () => other.currencyCode;
-    }
+  static OrderFilterParameter _setTotalWithTax(
+    OrderFilterParameter root,
+    NumberOperators? value,
+  ) => root.copyWith(totalWithTax: value);
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  static StringOperators? _getType(OrderFilterParameter root) => root.type;
 
-    if (orderPlacedAt != other.orderPlacedAt) {
-      diff['orderPlacedAt'] = () => other.orderPlacedAt;
-    }
+  static OrderFilterParameter _setType(
+    OrderFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(type: value);
 
-    if (shipping != other.shipping) {
-      diff['shipping'] = () => other.shipping;
-    }
+  static DateOperators? _getUpdatedAt(OrderFilterParameter root) =>
+      root.updatedAt;
 
-    if (shippingWithTax != other.shippingWithTax) {
-      diff['shippingWithTax'] = () => other.shippingWithTax;
-    }
-
-    if (state != other.state) {
-      diff['state'] = () => other.state;
-    }
-
-    if (subTotal != other.subTotal) {
-      diff['subTotal'] = () => other.subTotal;
-    }
-
-    if (subTotalWithTax != other.subTotalWithTax) {
-      diff['subTotalWithTax'] = () => other.subTotalWithTax;
-    }
-
-    if (total != other.total) {
-      diff['total'] = () => other.total;
-    }
-
-    if (totalQuantity != other.totalQuantity) {
-      diff['totalQuantity'] = () => other.totalQuantity;
-    }
-
-    if (totalWithTax != other.totalWithTax) {
-      diff['totalWithTax'] = () => other.totalWithTax;
-    }
-
-    if (type != other.type) {
-      diff['type'] = () => other.type;
-    }
-
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
-    }
-    return diff;
-  }
+  static OrderFilterParameter _setUpdatedAt(
+    OrderFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(updatedAt: value);
 }

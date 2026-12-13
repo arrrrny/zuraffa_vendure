@@ -4,11 +4,10 @@ import '../configurable_operation/configurable_operation.dart';
 import '../payment_method_translation/payment_method_translation.dart';
 
 part 'payment_method.zorphy.dart';
-part 'payment_method.g.dart';
 
 /// Vendure `PaymentMethod` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $PaymentMethod {
   ConfigurableOperation? get checker;
   String get code;

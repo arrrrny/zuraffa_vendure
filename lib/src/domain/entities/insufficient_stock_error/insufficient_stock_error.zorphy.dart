@@ -1,24 +1,15 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'insufficient_stock_error.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class InsufficientStockError {
-  InsufficientStockError({
-    required ErrorCode this.errorCode,
-    required String this.message,
-    required Order this.order,
-    required int this.quantityAvailable,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class InsufficientStockError implements ZorphyValueBase {
+  const InsufficientStockError.fromTrusted({
+    required this.errorCode,
+    required this.message,
+    required this.order,
+    required this.quantityAvailable,
   });
-
-  factory InsufficientStockError.fromJson(Map<String, dynamic> json) =>
-      _$InsufficientStockErrorFromJson(json);
 
   final ErrorCode errorCode;
 
@@ -28,402 +19,478 @@ class InsufficientStockError {
 
   final int quantityAvailable;
 
-  InsufficientStockError copyWith({
-    ErrorCode? errorCode,
-    String? message,
-    Order? order,
-    int? quantityAvailable,
-  }) {
-    return InsufficientStockError(
-      errorCode: errorCode ?? this.errorCode,
-      message: message ?? this.message,
-      order: order ?? this.order,
-      quantityAvailable: quantityAvailable ?? this.quantityAvailable,
-    );
-  }
+  static const InsufficientStockErrorLenses lenses =
+      InsufficientStockErrorLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  InsufficientStockError copyWithField<T>(
-    Field<InsufficientStockError, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'errorCode':
-        return copyWith(errorCode: value as ErrorCode);
-      case 'message':
-        return copyWith(message: value as String);
-      case 'order':
-        return copyWith(order: value as Order);
-      case 'quantityAvailable':
-        return copyWith(quantityAvailable: value as int);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'InsufficientStockError has no settable field with this name',
-        );
-    }
-  }
+  static const String errorCodePointer = '/errorCode';
 
-  InsufficientStockError copyWithInsufficientStockError({
-    ErrorCode? errorCode,
-    String? message,
-    Order? order,
-    int? quantityAvailable,
-  }) {
-    return copyWith(
-      errorCode: errorCode,
-      message: message,
-      order: order,
-      quantityAvailable: quantityAvailable,
-    );
-  }
+  static const String messagePointer = '/message';
 
-  InsufficientStockError patchWithInsufficientStockError([
-    InsufficientStockErrorPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? InsufficientStockErrorPatch();
-    final _patchMap = _patcher.patchMap;
-    return InsufficientStockError(
-      errorCode: _patchMap.containsKey(InsufficientStockError$.errorCode)
-          ? ((_patchMap[InsufficientStockError$.errorCode] is Function)
-                    ? _patchMap[InsufficientStockError$.errorCode](
-                        this.errorCode,
-                      )
-                    : (_patchMap[InsufficientStockError$.errorCode] is Patch)
-                    ? _patchMap[InsufficientStockError$.errorCode].applyTo(
-                        this.errorCode,
-                      )
-                    : _patchMap[InsufficientStockError$.errorCode])
-                as ErrorCode
-          : this.errorCode,
-      message: _patchMap.containsKey(InsufficientStockError$.message)
-          ? ((_patchMap[InsufficientStockError$.message] is Function)
-                    ? _patchMap[InsufficientStockError$.message](this.message)
-                    : (_patchMap[InsufficientStockError$.message] is Patch)
-                    ? _patchMap[InsufficientStockError$.message].applyTo(
-                        this.message,
-                      )
-                    : _patchMap[InsufficientStockError$.message])
-                as String
-          : this.message,
-      order: _patchMap.containsKey(InsufficientStockError$.order)
-          ? ((_patchMap[InsufficientStockError$.order] is Function)
-                    ? _patchMap[InsufficientStockError$.order](this.order)
-                    : (_patchMap[InsufficientStockError$.order] is Patch)
-                    ? _patchMap[InsufficientStockError$.order].applyTo(
-                        this.order,
-                      )
-                    : _patchMap[InsufficientStockError$.order])
-                as Order
-          : this.order,
-      quantityAvailable:
-          _patchMap.containsKey(InsufficientStockError$.quantityAvailable)
-          ? ((_patchMap[InsufficientStockError$.quantityAvailable] is Function)
-                    ? _patchMap[InsufficientStockError$.quantityAvailable](
-                        this.quantityAvailable,
-                      )
-                    : (_patchMap[InsufficientStockError$.quantityAvailable]
-                          is Patch)
-                    ? _patchMap[InsufficientStockError$.quantityAvailable]
-                          .applyTo(this.quantityAvailable)
-                    : _patchMap[InsufficientStockError$.quantityAvailable])
-                as int
-          : this.quantityAvailable,
-    );
-  }
+  static const String orderPointer = '/order';
+
+  static const String quantityAvailablePointer = '/quantityAvailable';
+
+  InsufficientStockErrorCopyWith get copyWith =>
+      _InsufficientStockErrorCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is InsufficientStockError &&
-        errorCode == other.errorCode &&
-        message == other.message &&
-        order == other.order &&
-        quantityAvailable == other.quantityAvailable;
+        this.errorCode == other.errorCode &&
+        this.message == other.message &&
+        this.order == other.order &&
+        this.quantityAvailable == other.quantityAvailable;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.errorCode,
-      this.message,
-      this.order,
-      this.quantityAvailable,
+  int get hashCode =>
+      Object.hashAll([errorCode, message, order, quantityAvailable]);
+
+  @override
+  String toString() =>
+      'InsufficientStockError(errorCode: ${errorCode}, message: ${message}, order: ${order}, quantityAvailable: ${quantityAvailable})';
+
+  static ZorphyBoundaryResult<InsufficientStockError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<InsufficientStockError>(
+        targetType: 'InsufficientStockError',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'errorCode',
+          'message',
+          'order',
+          'quantityAvailable',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_errorCode = rawMap['errorCode'];
+    final ErrorCode? _errorCode = ZorphyPatchWire.enumByName<ErrorCode>(
+      ErrorCode.values,
+      raw_errorCode,
+      errorCodePointer,
+      violations,
+    );
+    final Object? raw_message = rawMap['message'];
+    final String? _message = _boundaryAs<String>(
+      raw_message,
+      messagePointer,
+      violations,
+    );
+    final Object? raw_order = rawMap['order'];
+    Order? _order;
+    final map_order = _boundaryObject(raw_order, orderPointer, violations);
+    if (map_order != null) {
+      Order.fromWire(
+        map_order,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _order = value;
+        },
+        (error) =>
+            violations.addAll(_boundaryPrefix(error.violations, orderPointer)),
+      );
+    }
+    final Object? raw_quantityAvailable = rawMap['quantityAvailable'];
+    final int? _quantityAvailable = _boundaryAs<int>(
+      raw_quantityAvailable,
+      quantityAvailablePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<InsufficientStockError>(
+        targetType: 'InsufficientStockError',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<InsufficientStockError>(
+      InsufficientStockError.fromTrusted(
+        errorCode: _errorCode!,
+        message: _message!,
+        order: _order!,
+        quantityAvailable: _quantityAvailable!,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'InsufficientStockError(' +
-        'errorCode: ${errorCode}' +
-        ', ' +
-        'message: ${message}' +
-        ', ' +
-        'order: ${order}' +
-        ', ' +
-        'quantityAvailable: ${quantityAvailable})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$InsufficientStockErrorToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding InsufficientStockError',
+      );
     }
-    return json;
-  }
-}
-
-extension InsufficientStockErrorPropertyHelpers on InsufficientStockError {
-  bool get isErrorCodeAlreadyLoggedInError {
-    return this.errorCode == ErrorCode.alreadyLoggedInError;
-  }
-
-  bool get isErrorCodeCouponCodeExpiredError {
-    return this.errorCode == ErrorCode.couponCodeExpiredError;
+    final map = <String, Object?>{};
+    map['errorCode'] = this.errorCode.name;
+    map['message'] = this.message;
+    map['order'] = this.order.toWire(depth: depth + 1, maxDepth: maxDepth);
+    map['quantityAvailable'] = this.quantityAvailable;
+    return map;
   }
 
-  bool get isErrorCodeCouponCodeInvalidError {
-    return this.errorCode == ErrorCode.couponCodeInvalidError;
+  static ZorphyBoundaryResult<InsufficientStockError> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return InsufficientStockError.fromWire(json);
   }
 
-  bool get isErrorCodeCouponCodeLimitError {
-    return this.errorCode == ErrorCode.couponCodeLimitError;
-  }
-
-  bool get isErrorCodeEmailAddressConflictError {
-    return this.errorCode == ErrorCode.emailAddressConflictError;
-  }
-
-  bool get isErrorCodeGuestCheckoutError {
-    return this.errorCode == ErrorCode.guestCheckoutError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenExpiredError {
-    return this.errorCode == ErrorCode.identifierChangeTokenExpiredError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenInvalidError {
-    return this.errorCode == ErrorCode.identifierChangeTokenInvalidError;
-  }
-
-  bool get isErrorCodeIneligiblePaymentMethodError {
-    return this.errorCode == ErrorCode.ineligiblePaymentMethodError;
-  }
-
-  bool get isErrorCodeIneligibleShippingMethodError {
-    return this.errorCode == ErrorCode.ineligibleShippingMethodError;
-  }
-
-  bool get isErrorCodeInsufficientStockError {
-    return this.errorCode == ErrorCode.insufficientStockError;
-  }
-
-  bool get isErrorCodeInvalidCredentialsError {
-    return this.errorCode == ErrorCode.invalidCredentialsError;
-  }
-
-  bool get isErrorCodeMissingPasswordError {
-    return this.errorCode == ErrorCode.missingPasswordError;
-  }
-
-  bool get isErrorCodeNativeAuthStrategyError {
-    return this.errorCode == ErrorCode.nativeAuthStrategyError;
-  }
-
-  bool get isErrorCodeNegativeQuantityError {
-    return this.errorCode == ErrorCode.negativeQuantityError;
-  }
-
-  bool get isErrorCodeNotVerifiedError {
-    return this.errorCode == ErrorCode.notVerifiedError;
-  }
-
-  bool get isErrorCodeNoActiveOrderError {
-    return this.errorCode == ErrorCode.noActiveOrderError;
-  }
-
-  bool get isErrorCodeOrderLimitError {
-    return this.errorCode == ErrorCode.orderLimitError;
-  }
-
-  bool get isErrorCodeOrderModificationError {
-    return this.errorCode == ErrorCode.orderModificationError;
-  }
-
-  bool get isErrorCodeOrderPaymentStateError {
-    return this.errorCode == ErrorCode.orderPaymentStateError;
-  }
-
-  bool get isErrorCodeOrderStateTransitionError {
-    return this.errorCode == ErrorCode.orderStateTransitionError;
-  }
-
-  bool get isErrorCodePasswordAlreadySetError {
-    return this.errorCode == ErrorCode.passwordAlreadySetError;
-  }
-
-  bool get isErrorCodePasswordResetTokenExpiredError {
-    return this.errorCode == ErrorCode.passwordResetTokenExpiredError;
-  }
-
-  bool get isErrorCodePasswordResetTokenInvalidError {
-    return this.errorCode == ErrorCode.passwordResetTokenInvalidError;
-  }
-
-  bool get isErrorCodePasswordValidationError {
-    return this.errorCode == ErrorCode.passwordValidationError;
-  }
-
-  bool get isErrorCodePaymentDeclinedError {
-    return this.errorCode == ErrorCode.paymentDeclinedError;
-  }
-
-  bool get isErrorCodePaymentFailedError {
-    return this.errorCode == ErrorCode.paymentFailedError;
-  }
-
-  bool get isErrorCodeUnknownError {
-    return this.errorCode == ErrorCode.unknownError;
-  }
-
-  bool get isErrorCodeVerificationTokenExpiredError {
-    return this.errorCode == ErrorCode.verificationTokenExpiredError;
-  }
-
-  bool get isErrorCodeVerificationTokenInvalidError {
-    return this.errorCode == ErrorCode.verificationTokenInvalidError;
-  }
-
-  bool get hasMessage {
-    return this.message.isNotEmpty;
-  }
-
-  bool get noMessage {
-    return this.message.isEmpty;
-  }
-}
-
-extension InsufficientStockErrorSerialization on InsufficientStockError {
   Map<String, dynamic> toJson() {
-    return _$InsufficientStockErrorToJson(this);
-  }
-}
-
-enum InsufficientStockError$ { errorCode, message, order, quantityAvailable }
-
-class InsufficientStockErrorPatch
-    extends PatchBase<InsufficientStockError, InsufficientStockError$> {
-  InsufficientStockError applyTo(InsufficientStockError entity) {
-    return entity.patchWithInsufficientStockError(this);
+    return toWire();
   }
 
-  InsufficientStockErrorPatch withErrorCode(ErrorCode? value) {
-    patchMap[InsufficientStockError$.errorCode] = value;
-    return this;
-  }
-
-  InsufficientStockErrorPatch withMessage(String? value) {
-    patchMap[InsufficientStockError$.message] = value;
-    return this;
-  }
-
-  InsufficientStockErrorPatch withOrder(Order? value) {
-    patchMap[InsufficientStockError$.order] = value;
-    return this;
-  }
-
-  InsufficientStockErrorPatch withOrderPatch(OrderPatch patch) {
-    patchMap[InsufficientStockError$.order] = patch;
-    return this;
-  }
-
-  InsufficientStockErrorPatch withOrderPatchFunc(
-    OrderPatch Function(OrderPatch) patch,
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [InsufficientStockError].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<InsufficientStockError, Object?>? resolvePath(
+    String pointer,
   ) {
-    patchMap[InsufficientStockError$.order] = (dynamic current) {
-      var currentPatch = OrderPatch();
-      return patch(currentPatch).applyTo(current as Order);
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/order/')) {
+        final nested = Order.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<InsufficientStockError, Order>(
+          path: orderPointer,
+          get: (root) => root.order,
+          set: (root, value) => root.copyWith(order: value as Order),
+        ).then(nested);
+      }
+    }
+    return switch (pointer) {
+      errorCodePointer => ZorphyLens<InsufficientStockError, Object?>(
+        path: errorCodePointer,
+        get: (root) => root.errorCode,
+        set: (root, value) => root.copyWith(errorCode: value as ErrorCode),
+      ),
+      messagePointer => ZorphyLens<InsufficientStockError, Object?>(
+        path: messagePointer,
+        get: (root) => root.message,
+        set: (root, value) => root.copyWith(message: value as String),
+      ),
+      orderPointer => ZorphyLens<InsufficientStockError, Object?>(
+        path: orderPointer,
+        get: (root) => root.order,
+        set: (root, value) => root.copyWith(order: value as Order),
+      ),
+      quantityAvailablePointer => ZorphyLens<InsufficientStockError, Object?>(
+        path: quantityAvailablePointer,
+        get: (root) => root.quantityAvailable,
+        set: (root, value) => root.copyWith(quantityAvailable: value as int),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  InsufficientStockErrorPatch withQuantityAvailable(int? value) {
-    patchMap[InsufficientStockError$.quantityAvailable] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [InsufficientStockError] query construction
+abstract interface class InsufficientStockErrorCopyWith {
+  InsufficientStockError call({
+    ErrorCode? errorCode,
+    String? message,
+    Order? order,
+    int? quantityAvailable,
+  });
+}
+
+final class _InsufficientStockErrorCopyWith
+    implements InsufficientStockErrorCopyWith {
+  const _InsufficientStockErrorCopyWith(this._value);
+
+  final InsufficientStockError _value;
+
+  @override
+  InsufficientStockError call({
+    Object? errorCode,
+    Object? message,
+    Object? order,
+    Object? quantityAvailable,
+  }) {
+    _value;
+    return InsufficientStockError.fromTrusted(
+      errorCode: errorCode == null ? _value.errorCode : errorCode as ErrorCode,
+      message: message == null ? _value.message : message as String,
+      order: order == null ? _value.order : order as Order,
+      quantityAvailable: quantityAvailable == null
+          ? _value.quantityAvailable
+          : quantityAvailable as int,
+    );
+  }
+}
+
+class InsufficientStockErrorMockData {
+  InsufficientStockErrorMockData._();
+
+  static InsufficientStockError single({int seed = 0, int depth = 0}) {
+    throw UnsupportedError(
+      'InsufficientStockErrorMockData has no seedable value: order is Order, which this emitter cannot seed',
+    );
+  }
+
+  static InsufficientStockError? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<InsufficientStockError> list({int count = 10}) {
+    return List<InsufficientStockError>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [InsufficientStockError] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `InsufficientStockError.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class InsufficientStockErrorLenses {
+  const InsufficientStockErrorLenses();
+
+  ZorphyLens<InsufficientStockError, ErrorCode> get errorCode =>
+      const ZorphyLens<InsufficientStockError, ErrorCode>(
+        path: InsufficientStockError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
+
+  static ErrorCode _getErrorCode(InsufficientStockError root) => root.errorCode;
+
+  static InsufficientStockError _setErrorCode(
+    InsufficientStockError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
+
+  ZorphyLens<InsufficientStockError, String> get message =>
+      const ZorphyLens<InsufficientStockError, String>(
+        path: InsufficientStockError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static String _getMessage(InsufficientStockError root) => root.message;
+
+  static InsufficientStockError _setMessage(
+    InsufficientStockError root,
+    String value,
+  ) => root.copyWith(message: value);
+
+  ZorphyLens<InsufficientStockError, Order> get order =>
+      const ZorphyLens<InsufficientStockError, Order>(
+        path: InsufficientStockError.orderPointer,
+        get: _getOrder,
+        set: _setOrder,
+      );
+
+  static Order _getOrder(InsufficientStockError root) => root.order;
+
+  static InsufficientStockError _setOrder(
+    InsufficientStockError root,
+    Order value,
+  ) => root.copyWith(order: value);
+
+  ZorphyLens<InsufficientStockError, int> get quantityAvailable =>
+      const ZorphyLens<InsufficientStockError, int>(
+        path: InsufficientStockError.quantityAvailablePointer,
+        get: _getQuantityAvailable,
+        set: _setQuantityAvailable,
+      );
+
+  static int _getQuantityAvailable(InsufficientStockError root) =>
+      root.quantityAvailable;
+
+  static InsufficientStockError _setQuantityAvailable(
+    InsufficientStockError root,
+    int value,
+  ) => root.copyWith(quantityAvailable: value);
+}
+
+/// Typed field descriptors over [InsufficientStockError] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `InsufficientStockErrorFields.all`.
 abstract final class InsufficientStockErrorFields {
-  static const errorCode = Field<InsufficientStockError, ErrorCode>(
-    'errorCode',
-    _$errorCode,
-  );
+  static const ZorphyField<InsufficientStockError, ErrorCode> errorCode =
+      ZorphyField<InsufficientStockError, ErrorCode>(
+        name: 'errorCode',
+        jsonKey: 'errorCode',
+        pointer: InsufficientStockError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
 
-  static const message = Field<InsufficientStockError, String>(
-    'message',
-    _$message,
-  );
+  static const ZorphyField<InsufficientStockError, String> message =
+      ZorphyField<InsufficientStockError, String>(
+        name: 'message',
+        jsonKey: 'message',
+        pointer: InsufficientStockError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
 
-  static const order = Field<InsufficientStockError, Order>('order', _$order);
+  static const ZorphyField<InsufficientStockError, Order> order =
+      ZorphyField<InsufficientStockError, Order>(
+        name: 'order',
+        jsonKey: 'order',
+        pointer: InsufficientStockError.orderPointer,
+        get: _getOrder,
+        set: _setOrder,
+      );
 
-  static const quantityAvailable = Field<InsufficientStockError, int>(
-    'quantityAvailable',
-    _$quantityAvailable,
-  );
+  static const ZorphyField<InsufficientStockError, int> quantityAvailable =
+      ZorphyField<InsufficientStockError, int>(
+        name: 'quantityAvailable',
+        jsonKey: 'quantityAvailable',
+        pointer: InsufficientStockError.quantityAvailablePointer,
+        get: _getQuantityAvailable,
+        set: _setQuantityAvailable,
+      );
 
-  static ErrorCode _$errorCode(InsufficientStockError e) {
-    return e.errorCode;
-  }
+  static final List<ZorphyField<InsufficientStockError, Object?>> all =
+      List.unmodifiable([
+        errorCode.asObject,
+        message.asObject,
+        order.asObject,
+        quantityAvailable.asObject,
+      ]);
 
-  static String _$message(InsufficientStockError e) {
-    return e.message;
-  }
+  static ErrorCode _getErrorCode(InsufficientStockError root) => root.errorCode;
 
-  static Order _$order(InsufficientStockError e) {
-    return e.order;
-  }
+  static InsufficientStockError _setErrorCode(
+    InsufficientStockError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
 
-  static int _$quantityAvailable(InsufficientStockError e) {
-    return e.quantityAvailable;
-  }
-}
+  static String _getMessage(InsufficientStockError root) => root.message;
 
-extension InsufficientStockErrorCompareE on InsufficientStockError {
-  Map<String, dynamic> compareToInsufficientStockError(
-    InsufficientStockError other,
-  ) {
-    final Map<String, dynamic> diff = {};
+  static InsufficientStockError _setMessage(
+    InsufficientStockError root,
+    String value,
+  ) => root.copyWith(message: value);
 
-    if (errorCode != other.errorCode) {
-      diff['errorCode'] = () => other.errorCode;
-    }
+  static Order _getOrder(InsufficientStockError root) => root.order;
 
-    if (message != other.message) {
-      diff['message'] = () => other.message;
-    }
+  static InsufficientStockError _setOrder(
+    InsufficientStockError root,
+    Order value,
+  ) => root.copyWith(order: value);
 
-    if (order != other.order) {
-      diff['order'] = () => other.order;
-    }
+  static int _getQuantityAvailable(InsufficientStockError root) =>
+      root.quantityAvailable;
 
-    if (quantityAvailable != other.quantityAvailable) {
-      diff['quantityAvailable'] = () => other.quantityAvailable;
-    }
-    return diff;
-  }
+  static InsufficientStockError _setQuantityAvailable(
+    InsufficientStockError root,
+    int value,
+  ) => root.copyWith(quantityAvailable: value);
 }

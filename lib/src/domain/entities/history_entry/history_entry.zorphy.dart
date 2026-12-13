@@ -1,25 +1,16 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'history_entry.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class HistoryEntry {
-  HistoryEntry({
-    required DateTime this.createdAt,
-    required Map<String, dynamic> this.data,
-    required String this.id,
-    required HistoryEntryType this.type,
-    required DateTime this.updatedAt,
-  });
-
-  factory HistoryEntry.fromJson(Map<String, dynamic> json) =>
-      _$HistoryEntryFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class HistoryEntry implements ZorphyEntityBase<String> {
+  HistoryEntry.fromTrusted({
+    required this.createdAt,
+    required Map<String, dynamic> data,
+    required this.id,
+    required this.type,
+    required this.updatedAt,
+  }) : data = Map<String, dynamic>.of(data);
 
   final DateTime createdAt;
 
@@ -31,384 +22,1132 @@ class HistoryEntry {
 
   final DateTime updatedAt;
 
-  HistoryEntry copyWith({
-    DateTime? createdAt,
-    Map<String, dynamic>? data,
-    String? id,
-    HistoryEntryType? type,
-    DateTime? updatedAt,
-  }) {
-    return HistoryEntry(
-      createdAt: createdAt ?? this.createdAt,
-      data: data ?? this.data,
-      id: id ?? this.id,
-      type: type ?? this.type,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
+  static const HistoryEntryLenses lenses = HistoryEntryLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  HistoryEntry copyWithField<T>(Field<HistoryEntry, T> field, T value) {
-    switch (field.name) {
-      case 'createdAt':
-        return copyWith(createdAt: value as DateTime);
-      case 'data':
-        return copyWith(data: value as Map<String, dynamic>);
-      case 'id':
-        return copyWith(id: value as String);
-      case 'type':
-        return copyWith(type: value as HistoryEntryType);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as DateTime);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'HistoryEntry has no settable field with this name',
-        );
-    }
-  }
+  static const ZorphySingleKeyDescriptor<HistoryEntry> descriptor =
+      _HistoryEntryDescriptor._();
 
-  HistoryEntry copyWithHistoryEntry({
-    DateTime? createdAt,
-    Map<String, dynamic>? data,
-    String? id,
-    HistoryEntryType? type,
-    DateTime? updatedAt,
-  }) {
-    return copyWith(
-      createdAt: createdAt,
-      data: data,
-      id: id,
-      type: type,
-      updatedAt: updatedAt,
-    );
-  }
+  static const String createdAtPointer = '/createdAt';
 
-  HistoryEntry patchWithHistoryEntry([HistoryEntryPatch? patchInput]) {
-    final _patcher = patchInput ?? HistoryEntryPatch();
-    final _patchMap = _patcher.patchMap;
-    return HistoryEntry(
-      createdAt: _patchMap.containsKey(HistoryEntry$.createdAt)
-          ? ((_patchMap[HistoryEntry$.createdAt] is Function)
-                    ? _patchMap[HistoryEntry$.createdAt](this.createdAt)
-                    : (_patchMap[HistoryEntry$.createdAt] is Patch)
-                    ? _patchMap[HistoryEntry$.createdAt].applyTo(this.createdAt)
-                    : _patchMap[HistoryEntry$.createdAt])
-                as DateTime
-          : this.createdAt,
-      data: _patchMap.containsKey(HistoryEntry$.data)
-          ? ((_patchMap[HistoryEntry$.data] is Function)
-                    ? _patchMap[HistoryEntry$.data](this.data)
-                    : (_patchMap[HistoryEntry$.data] is Patch)
-                    ? _patchMap[HistoryEntry$.data].applyTo(this.data)
-                    : _patchMap[HistoryEntry$.data])
-                as Map<String, dynamic>
-          : this.data,
-      id: _patchMap.containsKey(HistoryEntry$.id)
-          ? ((_patchMap[HistoryEntry$.id] is Function)
-                    ? _patchMap[HistoryEntry$.id](this.id)
-                    : (_patchMap[HistoryEntry$.id] is Patch)
-                    ? _patchMap[HistoryEntry$.id].applyTo(this.id)
-                    : _patchMap[HistoryEntry$.id])
-                as String
-          : this.id,
-      type: _patchMap.containsKey(HistoryEntry$.type)
-          ? ((_patchMap[HistoryEntry$.type] is Function)
-                    ? _patchMap[HistoryEntry$.type](this.type)
-                    : (_patchMap[HistoryEntry$.type] is Patch)
-                    ? _patchMap[HistoryEntry$.type].applyTo(this.type)
-                    : _patchMap[HistoryEntry$.type])
-                as HistoryEntryType
-          : this.type,
-      updatedAt: _patchMap.containsKey(HistoryEntry$.updatedAt)
-          ? ((_patchMap[HistoryEntry$.updatedAt] is Function)
-                    ? _patchMap[HistoryEntry$.updatedAt](this.updatedAt)
-                    : (_patchMap[HistoryEntry$.updatedAt] is Patch)
-                    ? _patchMap[HistoryEntry$.updatedAt].applyTo(this.updatedAt)
-                    : _patchMap[HistoryEntry$.updatedAt])
-                as DateTime
-          : this.updatedAt,
-    );
-  }
+  static const String dataPointer = '/data';
+
+  static const String idPointer = '/id';
+
+  static const String typePointer = '/type';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  HistoryEntryCopyWith get copyWith => _HistoryEntryCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is HistoryEntry &&
-        createdAt == other.createdAt &&
-        data == other.data &&
-        id == other.id &&
-        type == other.type &&
-        updatedAt == other.updatedAt;
+        this.createdAt == other.createdAt &&
+        ZorphyCollections.equals(this.data, other.data) &&
+        this.id == other.id &&
+        this.type == other.type &&
+        this.updatedAt == other.updatedAt;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.createdAt,
-      this.data,
-      this.id,
-      this.type,
-      this.updatedAt,
+  int get hashCode => Object.hashAll([
+    createdAt,
+    ZorphyCollections.hash(data),
+    id,
+    type,
+    updatedAt,
+  ]);
+
+  @override
+  String toString() =>
+      'HistoryEntry(createdAt: ${createdAt}, data: ${data}, id: ${id}, type: ${type}, updatedAt: ${updatedAt})';
+
+  String get principalKey => id;
+
+  static ZorphyBoundaryResult<HistoryEntry> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<HistoryEntry>(
+        targetType: 'HistoryEntry',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'createdAt',
+          'data',
+          'id',
+          'type',
+          'updatedAt',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_createdAt = rawMap['createdAt'];
+    final DateTime? _createdAt = _boundaryDateTime(
+      raw_createdAt,
+      createdAtPointer,
+      violations,
+    );
+    final Object? raw_data = rawMap['data'];
+    Map<String, dynamic>? _data;
+    final map_data = _boundaryObject(raw_data, dataPointer, violations);
+    if (map_data != null) {
+      final decoded_data = <String, dynamic>{};
+      for (final entry in map_data.entries) {
+        final path_data =
+            dataPointer + '/' + ZorphyPatchWire.pointerToken(entry.key);
+        if (map_data[entry.key] == null) {
+          decoded_data[entry.key] = null;
+        } else {
+          final element_data = _boundaryAs<dynamic>(
+            map_data[entry.key],
+            path_data,
+            violations,
+          );
+          if (element_data != null) {
+            decoded_data[entry.key] = element_data;
+          }
+        }
+      }
+      _data = decoded_data;
+    }
+    final Object? raw_id = rawMap['id'];
+    final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
+    final Object? raw_type = rawMap['type'];
+    final HistoryEntryType? _type =
+        ZorphyPatchWire.enumByName<HistoryEntryType>(
+          HistoryEntryType.values,
+          raw_type,
+          typePointer,
+          violations,
+        );
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    final DateTime? _updatedAt = _boundaryDateTime(
+      raw_updatedAt,
+      updatedAtPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<HistoryEntry>(
+        targetType: 'HistoryEntry',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<HistoryEntry>(
+      HistoryEntry.fromTrusted(
+        createdAt: _createdAt!,
+        data: _data!,
+        id: _id!,
+        type: _type!,
+        updatedAt: _updatedAt!,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding HistoryEntry',
+      );
+    }
+    final map = <String, Object?>{};
+    map['createdAt'] = this.createdAt.toIso8601String();
+    map['data'] = this.data;
+    map['id'] = this.id;
+    map['type'] = this.type.name;
+    map['updatedAt'] = this.updatedAt.toIso8601String();
+    return map;
+  }
+
+  static ZorphyBoundaryResult<HistoryEntry> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return HistoryEntry.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [HistoryEntry].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<HistoryEntry, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      createdAtPointer => ZorphyLens<HistoryEntry, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as DateTime),
+      ),
+      dataPointer => ZorphyLens<HistoryEntry, Object?>(
+        path: dataPointer,
+        get: (root) => root.data,
+        set: (root, value) =>
+            root.copyWith(data: value as Map<String, dynamic>),
+      ),
+      idPointer => ZorphyLens<HistoryEntry, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String),
+      ),
+      typePointer => ZorphyLens<HistoryEntry, Object?>(
+        path: typePointer,
+        get: (root) => root.type,
+        set: (root, value) => root.copyWith(type: value as HistoryEntryType),
+      ),
+      updatedAtPointer => ZorphyLens<HistoryEntry, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as DateTime),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class HistoryEntryCopyWith {
+  HistoryEntry call({
+    DateTime? createdAt,
+    Map<String, dynamic>? data,
+    String? id,
+    HistoryEntryType? type,
+    DateTime? updatedAt,
+  });
+}
+
+final class _HistoryEntryCopyWith implements HistoryEntryCopyWith {
+  const _HistoryEntryCopyWith(this._value);
+
+  final HistoryEntry _value;
+
+  @override
+  HistoryEntry call({
+    Object? createdAt,
+    Object? data,
+    Object? id,
+    Object? type,
+    Object? updatedAt,
+  }) {
+    _value;
+    return HistoryEntry.fromTrusted(
+      createdAt: createdAt == null ? _value.createdAt : createdAt as DateTime,
+      data: data == null ? _value.data : data as Map<String, dynamic>,
+      id: id == null ? _value.id : id as String,
+      type: type == null ? _value.type : type as HistoryEntryType,
+      updatedAt: updatedAt == null ? _value.updatedAt : updatedAt as DateTime,
+    );
+  }
+}
+
+final class HistoryEntryPatch implements ZorphyPatch<HistoryEntry> {
+  HistoryEntryPatch({
+    PatchValue<DateTime> createdAt = const PatchValue.unchanged(),
+    PatchValue<Map<String, dynamic>> data = const PatchValue.unchanged(),
+    PatchValue<String> id = const PatchValue.unchanged(),
+    PatchValue<HistoryEntryType> type = const PatchValue.unchanged(),
+    PatchValue<DateTime> updatedAt = const PatchValue.unchanged(),
+  }) : createdAt = createdAt,
+       data = data,
+       id = id,
+       type = type,
+       updatedAt = updatedAt;
+
+  final PatchValue<DateTime> createdAt;
+
+  final PatchValue<Map<String, dynamic>> data;
+
+  final PatchValue<String> id;
+
+  final PatchValue<HistoryEntryType> type;
+
+  final PatchValue<DateTime> updatedAt;
+
+  HistoryEntryPatch withCreatedAt(DateTime value) {
+    return HistoryEntryPatch(
+      createdAt: PatchValue.set(value),
+      data: this.data,
+      id: this.id,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  HistoryEntryPatch withData(Map<String, dynamic> value) {
+    return HistoryEntryPatch(
+      createdAt: this.createdAt,
+      data: PatchValue.set(value),
+      id: this.id,
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  HistoryEntryPatch withId(String value) {
+    return HistoryEntryPatch(
+      createdAt: this.createdAt,
+      data: this.data,
+      id: PatchValue.set(value),
+      type: this.type,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  HistoryEntryPatch withType(HistoryEntryType value) {
+    return HistoryEntryPatch(
+      createdAt: this.createdAt,
+      data: this.data,
+      id: this.id,
+      type: PatchValue.set(value),
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  HistoryEntryPatch withUpdatedAt(DateTime value) {
+    return HistoryEntryPatch(
+      createdAt: this.createdAt,
+      data: this.data,
+      id: this.id,
+      type: this.type,
+      updatedAt: PatchValue.set(value),
     );
   }
 
   @override
-  String toString() {
-    return 'HistoryEntry(' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'data: ${data}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'type: ${type}' +
-        ', ' +
-        'updatedAt: ${updatedAt})';
+  bool get isEmpty {
+    return createdAt.isUnchanged &&
+        data.isUnchanged &&
+        id.isUnchanged &&
+        type.isUnchanged &&
+        updatedAt.isUnchanged;
   }
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$HistoryEntryToJson(this);
-    _sanitizeJson(data);
-    return data;
+  @override
+  bool get isNotEmpty {
+    return !isEmpty;
   }
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  @override
+  Set<String> get changedPaths {
+    final paths = <String>{};
+    for (final pointer in this.createdAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? HistoryEntry.createdAtPointer
+            : '${HistoryEntry.createdAtPointer}$pointer',
+      );
     }
-    return json;
+    for (final pointer in this.data.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? HistoryEntry.dataPointer
+            : '${HistoryEntry.dataPointer}$pointer',
+      );
+    }
+    for (final pointer in this.id.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? HistoryEntry.idPointer
+            : '${HistoryEntry.idPointer}$pointer',
+      );
+    }
+    for (final pointer in this.type.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? HistoryEntry.typePointer
+            : '${HistoryEntry.typePointer}$pointer',
+      );
+    }
+    for (final pointer in this.updatedAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? HistoryEntry.updatedAtPointer
+            : '${HistoryEntry.updatedAtPointer}$pointer',
+      );
+    }
+    return paths;
+  }
+
+  @override
+  HistoryEntry apply(covariant HistoryEntry target) {
+    if (isEmpty) return target;
+    return target.copyWith(
+      createdAt: this.createdAt.isUnchanged
+          ? target.createdAt
+          : this.createdAt.valueOrNull,
+      data: this.data.isUnchanged
+          ? target.data
+          : this.data.isDelta
+          ? this.data.deltaOrNull!.apply(target.data)
+          : this.data.valueOrNull,
+      id: this.id.isUnchanged ? target.id : this.id.valueOrNull,
+      type: this.type.isUnchanged ? target.type : this.type.valueOrNull,
+      updatedAt: this.updatedAt.isUnchanged
+          ? target.updatedAt
+          : this.updatedAt.valueOrNull,
+    );
+  }
+
+  @override
+  HistoryEntryPatch compose(ZorphyPatch<HistoryEntry> next) {
+    if (next.isEmpty) return this;
+    if (next is! HistoryEntryPatch) {
+      throw ArgumentError.value(
+        next,
+        'next',
+        'HistoryEntryPatch cannot compose ${next.runtimeType}',
+      );
+    }
+    if (isEmpty) return next;
+    return HistoryEntryPatch(
+      createdAt: next.createdAt.isUnchanged ? this.createdAt : next.createdAt,
+      data: next.data.isUnchanged
+          ? this.data
+          : next.data.isSet
+          ? next.data
+          : this.data.isUnchanged
+          ? next.data
+          : this.data.isDelta
+          ? PatchValue.delta(
+              this.data.deltaOrNull!.compose(next.data.deltaOrNull!),
+            )
+          : PatchValue.set(
+              next.data.deltaOrNull!.apply(this.data.valueOrNull!),
+            ),
+      id: next.id.isUnchanged ? this.id : next.id,
+      type: next.type.isUnchanged ? this.type : next.type,
+      updatedAt: next.updatedAt.isUnchanged ? this.updatedAt : next.updatedAt,
+    );
+  }
+
+  @override
+  HistoryEntryPatch invert(HistoryEntry before) {
+    return HistoryEntryPatch(
+      createdAt: this.createdAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.createdAt),
+      data: this.data.isUnchanged
+          ? const PatchValue.unchanged()
+          : this.data.isDelta
+          ? PatchValue.delta(this.data.deltaOrNull!.invert(before.data))
+          : PatchValue.set(before.data),
+      id: this.id.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.id),
+      type: this.type.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.type),
+      updatedAt: this.updatedAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.updatedAt),
+    );
+  }
+
+  @override
+  Map<String, Object?> toWire() {
+    final wire = <String, Object?>{};
+    if (this.createdAt.isSet)
+      wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
+    if (this.data.isSet)
+      wire['data'] = this.data.valueOrNull?.map(
+        (key, value) => MapEntry(key, value),
+      );
+    if (this.data.isDelta)
+      wire['data'] = (this.data.deltaOrNull! as MapPatchDelta<String, dynamic>)
+          .mapEntries(key: (key) => key, value: (value) => value)
+          .toWireSteps();
+    if (this.id.isSet) wire['id'] = this.id.valueOrNull;
+    if (this.type.isSet)
+      wire['type'] = this.type.valueOrNull == null
+          ? null
+          : EnumName(this.type.valueOrNull!).name;
+    if (this.updatedAt.isSet)
+      wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
+    return wire;
+  }
+
+  Map<String, Object?> toEnvelope({Object? principalKey}) {
+    return <String, Object?>{
+      'entityType': 'HistoryEntry',
+      'patchKind': 'HistoryEntry',
+      'principalKey': principalKey,
+      'ops': toWire(),
+    };
+  }
+
+  static HistoryEntryPatch diff(HistoryEntry previous, HistoryEntry next) {
+    if (identical(previous, next)) return HistoryEntryPatch();
+    final patch_createdAt = previous.createdAt != next.createdAt
+        ? PatchValue<DateTime>.set(next.createdAt)
+        : const PatchValue<DateTime>.unchanged();
+    final patch_data = !zorphyCollectionEquals(previous.data, next.data)
+        ? PatchValue<Map<String, dynamic>>.delta(
+            MapPatchDelta.diff(previous.data, next.data),
+          )
+        : const PatchValue<Map<String, dynamic>>.unchanged();
+    final patch_id = previous.id != next.id
+        ? PatchValue<String>.set(next.id)
+        : const PatchValue<String>.unchanged();
+    final patch_type = previous.type != next.type
+        ? PatchValue<HistoryEntryType>.set(next.type)
+        : const PatchValue<HistoryEntryType>.unchanged();
+    final patch_updatedAt = previous.updatedAt != next.updatedAt
+        ? PatchValue<DateTime>.set(next.updatedAt)
+        : const PatchValue<DateTime>.unchanged();
+    return HistoryEntryPatch(
+      createdAt: patch_createdAt,
+      data: patch_data,
+      id: patch_id,
+      type: patch_type,
+      updatedAt: patch_updatedAt,
+    );
+  }
+
+  static ZorphyBoundaryResult<HistoryEntryPatch> fromWire(
+    Map<String, Object?> raw,
+  ) {
+    final violations = <FieldViolation>[];
+    final ops = ZorphyPatchWire.opsOf(raw, '', violations);
+    final prefix = ZorphyPatchWire.opsPathOf(raw);
+    PatchValue<DateTime>? createdAtValue;
+    if (ops != null && ops.containsKey('createdAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['createdAt'],
+        '$prefix/createdAt',
+        violations,
+      );
+      createdAtValue = (() {
+        final createdAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/createdAt',
+          violations,
+        );
+        return createdAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(createdAtDecoded);
+      })();
+    }
+    PatchValue<Map<String, dynamic>>? dataValue;
+    if (ops != null && ops.containsKey('data')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['data'],
+        '$prefix/data',
+        violations,
+      );
+      dataValue = (() {
+        if (rawValue is Map) {
+          final decoded = ZorphyPatchWire.mapValue<String, dynamic>(
+            rawValue,
+            '$prefix/data',
+            violations,
+            decodeKey: (key, keyPath, violations) =>
+                ZorphyPatchWire.as<String>(key, keyPath, violations),
+            decodeValue: (entry, entryPath, violations) =>
+                ZorphyPatchWire.as<dynamic>(
+                  entry,
+                  entryPath,
+                  violations,
+                  nullable: true,
+                ),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<Map<String, dynamic>>.set(decoded);
+        }
+        if (rawValue is List) {
+          final decoded = ZorphyPatchWire.mapDelta<String, dynamic>(
+            rawValue,
+            '$prefix/data',
+            violations,
+            decodeKey: (key, keyPath, violations) =>
+                ZorphyPatchWire.as<String>(key, keyPath, violations),
+            decodeValue: (entry, entryPath, violations) =>
+                ZorphyPatchWire.as<dynamic>(
+                  entry,
+                  entryPath,
+                  violations,
+                  nullable: true,
+                ),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<Map<String, dynamic>>.delta(decoded);
+        }
+        violations.add(
+          FieldViolation(
+            path: '$prefix/data',
+            expected: 'Map<Object?, Object?> or a map delta',
+            actual: ZorphyPatchWire.describe(rawValue),
+          ),
+        );
+        return null;
+      })();
+    }
+    PatchValue<String>? idValue;
+    if (ops != null && ops.containsKey('id')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['id'],
+        '$prefix/id',
+        violations,
+      );
+      idValue = (() {
+        final idDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/id',
+          violations,
+        );
+        return idDecoded == null ? null : PatchValue<String>.set(idDecoded);
+      })();
+    }
+    PatchValue<HistoryEntryType>? typeValue;
+    if (ops != null && ops.containsKey('type')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['type'],
+        '$prefix/type',
+        violations,
+      );
+      typeValue = (() {
+        final typeDecoded = ZorphyPatchWire.enumByName<HistoryEntryType>(
+          HistoryEntryType.values,
+          rawValue,
+          '$prefix/type',
+          violations,
+        );
+        return typeDecoded == null
+            ? null
+            : PatchValue<HistoryEntryType>.set(typeDecoded);
+      })();
+    }
+    PatchValue<DateTime>? updatedAtValue;
+    if (ops != null && ops.containsKey('updatedAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['updatedAt'],
+        '$prefix/updatedAt',
+        violations,
+      );
+      updatedAtValue = (() {
+        final updatedAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/updatedAt',
+          violations,
+        );
+        return updatedAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(updatedAtDecoded);
+      })();
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<HistoryEntryPatch>(
+        targetType: 'HistoryEntryPatch',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<HistoryEntryPatch>(
+      HistoryEntryPatch(
+        createdAt: createdAtValue ?? const PatchValue<DateTime>.unchanged(),
+        data: dataValue ?? const PatchValue<Map<String, dynamic>>.unchanged(),
+        id: idValue ?? const PatchValue<String>.unchanged(),
+        type: typeValue ?? const PatchValue<HistoryEntryType>.unchanged(),
+        updatedAt: updatedAtValue ?? const PatchValue<DateTime>.unchanged(),
+      ),
+    );
   }
 }
 
-extension HistoryEntryPropertyHelpers on HistoryEntry {
-  bool get hasData {
-    return this.data.isNotEmpty;
+class HistoryEntryMockData {
+  HistoryEntryMockData._();
+
+  static HistoryEntry single({int seed = 0, int depth = 0}) {
+    return HistoryEntry.fromTrusted(
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      data: {},
+      id: 'id-${seed}',
+      type: HistoryEntryType.values[seed % HistoryEntryType.values.length],
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
+    );
   }
 
-  bool get noData {
-    return this.data.isEmpty;
+  static HistoryEntry? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
   }
 
-  bool get hasId {
-    return this.id.isNotEmpty;
+  static List<HistoryEntry> list({int count = 10}) {
+    return List<HistoryEntry>.generate(count, (index) => single(seed: index));
   }
 
-  bool get noId {
-    return this.id.isEmpty;
-  }
-
-  bool get isTypeCustomerAddedToGroup {
-    return this.type == HistoryEntryType.customerAddedToGroup;
-  }
-
-  bool get isTypeCustomerAddressCreated {
-    return this.type == HistoryEntryType.customerAddressCreated;
-  }
-
-  bool get isTypeCustomerAddressDeleted {
-    return this.type == HistoryEntryType.customerAddressDeleted;
-  }
-
-  bool get isTypeCustomerAddressUpdated {
-    return this.type == HistoryEntryType.customerAddressUpdated;
-  }
-
-  bool get isTypeCustomerDetailUpdated {
-    return this.type == HistoryEntryType.customerDetailUpdated;
-  }
-
-  bool get isTypeCustomerEmailUpdateRequested {
-    return this.type == HistoryEntryType.customerEmailUpdateRequested;
-  }
-
-  bool get isTypeCustomerEmailUpdateVerified {
-    return this.type == HistoryEntryType.customerEmailUpdateVerified;
-  }
-
-  bool get isTypeCustomerNote {
-    return this.type == HistoryEntryType.customerNote;
-  }
-
-  bool get isTypeCustomerPasswordResetRequested {
-    return this.type == HistoryEntryType.customerPasswordResetRequested;
-  }
-
-  bool get isTypeCustomerPasswordResetVerified {
-    return this.type == HistoryEntryType.customerPasswordResetVerified;
-  }
-
-  bool get isTypeCustomerPasswordUpdated {
-    return this.type == HistoryEntryType.customerPasswordUpdated;
-  }
-
-  bool get isTypeCustomerRegistered {
-    return this.type == HistoryEntryType.customerRegistered;
-  }
-
-  bool get isTypeCustomerRemovedFromGroup {
-    return this.type == HistoryEntryType.customerRemovedFromGroup;
-  }
-
-  bool get isTypeCustomerVerified {
-    return this.type == HistoryEntryType.customerVerified;
-  }
-
-  bool get isTypeOrderCancellation {
-    return this.type == HistoryEntryType.orderCancellation;
-  }
-
-  bool get isTypeOrderCouponApplied {
-    return this.type == HistoryEntryType.orderCouponApplied;
-  }
-
-  bool get isTypeOrderCouponRemoved {
-    return this.type == HistoryEntryType.orderCouponRemoved;
-  }
-
-  bool get isTypeOrderCustomerUpdated {
-    return this.type == HistoryEntryType.orderCustomerUpdated;
-  }
-
-  bool get isTypeOrderFulfillment {
-    return this.type == HistoryEntryType.orderFulfillment;
-  }
-
-  bool get isTypeOrderFulfillmentTransition {
-    return this.type == HistoryEntryType.orderFulfillmentTransition;
-  }
-
-  bool get isTypeOrderModified {
-    return this.type == HistoryEntryType.orderModified;
-  }
-
-  bool get isTypeOrderNote {
-    return this.type == HistoryEntryType.orderNote;
-  }
-
-  bool get isTypeOrderPaymentTransition {
-    return this.type == HistoryEntryType.orderPaymentTransition;
-  }
-
-  bool get isTypeOrderRefundTransition {
-    return this.type == HistoryEntryType.orderRefundTransition;
-  }
-
-  bool get isTypeOrderStateTransition {
-    return this.type == HistoryEntryType.orderStateTransition;
+  static HistoryEntryPatch samplePatch() {
+    var patch = HistoryEntryPatch();
+    patch = patch.withCreatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
+    );
+    patch = patch.withData({});
+    patch = patch.withId('id-${0}');
+    patch = patch.withType(
+      HistoryEntryType.values[0 % HistoryEntryType.values.length],
+    );
+    patch = patch.withUpdatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
+    );
+    return patch;
   }
 }
 
-extension HistoryEntrySerialization on HistoryEntry {
-  Map<String, dynamic> toJson() {
-    return _$HistoryEntryToJson(this);
+class HistoryEntryWireFixtures {
+  HistoryEntryWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return HistoryEntryMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..remove('createdAt'));
+    maps.add(Map<String, Object?>.of(base)..['createdAt'] = 'not-a-datetime');
+    maps.add(Map<String, Object?>.of(base)..remove('data'));
+    maps.add(Map<String, Object?>.of(base)..['data'] = 'not-a-map');
+    maps.add(Map<String, Object?>.of(base)..remove('id'));
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('type'));
+    maps.add(Map<String, Object?>.of(base)..remove('updatedAt'));
+    maps.add(Map<String, Object?>.of(base)..['updatedAt'] = 'not-a-datetime');
+    return maps;
   }
 }
 
-enum HistoryEntry$ { createdAt, data, id, type, updatedAt }
-
-class HistoryEntryPatch extends PatchBase<HistoryEntry, HistoryEntry$> {
-  HistoryEntry applyTo(HistoryEntry entity) {
-    return entity.patchWithHistoryEntry(this);
-  }
-
-  HistoryEntryPatch withCreatedAt(DateTime? value) {
-    patchMap[HistoryEntry$.createdAt] = value;
-    return this;
-  }
-
-  HistoryEntryPatch withData(Map<String, dynamic>? value) {
-    patchMap[HistoryEntry$.data] = value;
-    return this;
-  }
-
-  HistoryEntryPatch withId(String? value) {
-    patchMap[HistoryEntry$.id] = value;
-    return this;
-  }
-
-  HistoryEntryPatch withType(HistoryEntryType? value) {
-    patchMap[HistoryEntry$.type] = value;
-    return this;
-  }
-
-  HistoryEntryPatch withUpdatedAt(DateTime? value) {
-    patchMap[HistoryEntry$.updatedAt] = value;
-    return this;
-  }
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
 }
 
-/// Field descriptors for [HistoryEntry] query construction
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+DateTime? _boundaryDateTime(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is DateTime) return value;
+  if (value is String) {
+    final parsed = DateTime.tryParse(value);
+    if (parsed != null) return parsed;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'DateTime (ISO-8601 String)',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [HistoryEntry] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `HistoryEntry.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class HistoryEntryLenses {
+  const HistoryEntryLenses();
+
+  ZorphyLens<HistoryEntry, DateTime> get createdAt =>
+      const ZorphyLens<HistoryEntry, DateTime>(
+        path: HistoryEntry.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static DateTime _getCreatedAt(HistoryEntry root) => root.createdAt;
+
+  static HistoryEntry _setCreatedAt(HistoryEntry root, DateTime value) =>
+      root.copyWith(createdAt: value);
+
+  ZorphyLens<HistoryEntry, Map<String, dynamic>> get data =>
+      const ZorphyLens<HistoryEntry, Map<String, dynamic>>(
+        path: HistoryEntry.dataPointer,
+        get: _getData,
+        set: _setData,
+      );
+
+  static Map<String, dynamic> _getData(HistoryEntry root) => root.data;
+
+  static HistoryEntry _setData(HistoryEntry root, Map<String, dynamic> value) =>
+      root.copyWith(data: value);
+
+  ZorphyLens<HistoryEntry, String> get id =>
+      const ZorphyLens<HistoryEntry, String>(
+        path: HistoryEntry.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static String _getId(HistoryEntry root) => root.id;
+
+  static HistoryEntry _setId(HistoryEntry root, String value) =>
+      root.copyWith(id: value);
+
+  ZorphyLens<HistoryEntry, HistoryEntryType> get type =>
+      const ZorphyLens<HistoryEntry, HistoryEntryType>(
+        path: HistoryEntry.typePointer,
+        get: _getType,
+        set: _setType,
+      );
+
+  static HistoryEntryType _getType(HistoryEntry root) => root.type;
+
+  static HistoryEntry _setType(HistoryEntry root, HistoryEntryType value) =>
+      root.copyWith(type: value);
+
+  ZorphyLens<HistoryEntry, DateTime> get updatedAt =>
+      const ZorphyLens<HistoryEntry, DateTime>(
+        path: HistoryEntry.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static DateTime _getUpdatedAt(HistoryEntry root) => root.updatedAt;
+
+  static HistoryEntry _setUpdatedAt(HistoryEntry root, DateTime value) =>
+      root.copyWith(updatedAt: value);
+}
+
+/// Typed field descriptors over [HistoryEntry] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `HistoryEntryFields.all`.
 abstract final class HistoryEntryFields {
-  static const createdAt = Field<HistoryEntry, DateTime>(
-    'createdAt',
-    _$createdAt,
+  static const ZorphyField<HistoryEntry, DateTime> createdAt =
+      ZorphyField<HistoryEntry, DateTime>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: HistoryEntry.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static const ZorphyField<HistoryEntry, Map<String, dynamic>> data =
+      ZorphyField<HistoryEntry, Map<String, dynamic>>(
+        name: 'data',
+        jsonKey: 'data',
+        pointer: HistoryEntry.dataPointer,
+        get: _getData,
+        set: _setData,
+      );
+
+  static const ZorphyField<HistoryEntry, String> id =
+      ZorphyField<HistoryEntry, String>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: HistoryEntry.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static const ZorphyField<HistoryEntry, HistoryEntryType> type =
+      ZorphyField<HistoryEntry, HistoryEntryType>(
+        name: 'type',
+        jsonKey: 'type',
+        pointer: HistoryEntry.typePointer,
+        get: _getType,
+        set: _setType,
+      );
+
+  static const ZorphyField<HistoryEntry, DateTime> updatedAt =
+      ZorphyField<HistoryEntry, DateTime>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: HistoryEntry.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static final List<ZorphyField<HistoryEntry, Object?>> all = List.unmodifiable(
+    [
+      createdAt.asObject,
+      data.asObject,
+      id.asObject,
+      type.asObject,
+      updatedAt.asObject,
+    ],
   );
 
-  static const data = Field<HistoryEntry, Map<String, dynamic>>('data', _$data);
+  static DateTime _getCreatedAt(HistoryEntry root) => root.createdAt;
 
-  static const id = Field<HistoryEntry, String>('id', _$id);
+  static HistoryEntry _setCreatedAt(HistoryEntry root, DateTime value) =>
+      root.copyWith(createdAt: value);
 
-  static const type = Field<HistoryEntry, HistoryEntryType>('type', _$type);
+  static Map<String, dynamic> _getData(HistoryEntry root) => root.data;
 
-  static const updatedAt = Field<HistoryEntry, DateTime>(
-    'updatedAt',
-    _$updatedAt,
-  );
+  static HistoryEntry _setData(HistoryEntry root, Map<String, dynamic> value) =>
+      root.copyWith(data: value);
 
-  static DateTime _$createdAt(HistoryEntry e) {
-    return e.createdAt;
-  }
+  static String _getId(HistoryEntry root) => root.id;
 
-  static Map<String, dynamic> _$data(HistoryEntry e) {
-    return e.data;
-  }
+  static HistoryEntry _setId(HistoryEntry root, String value) =>
+      root.copyWith(id: value);
 
-  static String _$id(HistoryEntry e) {
-    return e.id;
-  }
+  static HistoryEntryType _getType(HistoryEntry root) => root.type;
 
-  static HistoryEntryType _$type(HistoryEntry e) {
-    return e.type;
-  }
+  static HistoryEntry _setType(HistoryEntry root, HistoryEntryType value) =>
+      root.copyWith(type: value);
 
-  static DateTime _$updatedAt(HistoryEntry e) {
-    return e.updatedAt;
-  }
+  static DateTime _getUpdatedAt(HistoryEntry root) => root.updatedAt;
+
+  static HistoryEntry _setUpdatedAt(HistoryEntry root, DateTime value) =>
+      root.copyWith(updatedAt: value);
 }
 
-extension HistoryEntryCompareE on HistoryEntry {
-  Map<String, dynamic> compareToHistoryEntry(HistoryEntry other) {
-    final Map<String, dynamic> diff = {};
+/// The reflection-free descriptor for [HistoryEntry] (issue #251).
+final class _HistoryEntryDescriptor
+    implements ZorphySingleKeyDescriptor<HistoryEntry> {
+  const _HistoryEntryDescriptor._();
 
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
+  String get typeName {
+    return 'HistoryEntry';
+  }
 
-    if (data != other.data) {
-      diff['data'] = () => other.data;
-    }
+  int get schemaVersion {
+    return 1;
+  }
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  Map<String, Object?> Function(Map<String, Object?> raw, int fromVersion)?
+  get migrateWire {
+    return null;
+  }
 
-    if (type != other.type) {
-      diff['type'] = () => other.type;
-    }
+  List<Field<HistoryEntry, Object?>> get principalKeyFields {
+    return [
+      Field<HistoryEntry, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+    ];
+  }
 
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
+  Field<HistoryEntry, Object?> get principalKeyField {
+    return principalKeyFields.single;
+  }
+
+  Map<String, Object?> encodeKey(HistoryEntry entity) {
+    return <String, Object?>{'id': entity.id};
+  }
+
+  ZorphyBoundaryResult<void> validateKey(HistoryEntry entity) {
+    final violations = <FieldViolation>[];
+    if (violations.isEmpty) return const BoundaryOk<void>(null);
+    return BoundaryErr<void>(
+      targetType: 'HistoryEntry',
+      violations: List<FieldViolation>.unmodifiable(violations),
+    );
+  }
+
+  String keyDigest(HistoryEntry entity) {
+    return _keySegment('id', entity.id);
+  }
+
+  static String _keySegment(String field, Object? value) {
+    final text = value == null ? '' : value.toString();
+    final tag = value == null ? '~' : '=';
+    return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  Object? keyComponent(HistoryEntry entity, String field) {
+    switch (field) {
+      case 'id':
+        return entity.id;
     }
-    return diff;
+    return null;
+  }
+
+  ZorphyBoundaryResult<String> decodeKey(Map<String, Object?> key) {
+    final violations = <FieldViolation>[];
+    final c0 = key['id'];
+    if (c0 is! String) {
+      violations.add(
+        FieldViolation(
+          path: HistoryEntry.idPointer,
+          expected: 'String',
+          actual: c0 == null ? 'null' : c0.runtimeType.toString(),
+          code: c0 == null ? 'missing_principal_key' : 'invalid_principal_key',
+        ),
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr(
+        targetType: 'HistoryEntry',
+        violations: List<FieldViolation>.unmodifiable(violations),
+      );
+    }
+    return BoundaryOk(c0 as String);
+  }
+
+  List<Field<HistoryEntry, Object?>> get fields {
+    return [
+      Field<HistoryEntry, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as DateTime),
+      ),
+      Field<HistoryEntry, Object?>(
+        'data',
+        (entity) => entity.data,
+        (entity, value) => entity.copyWith(data: value as Map<String, dynamic>),
+      ),
+      Field<HistoryEntry, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+      Field<HistoryEntry, Object?>(
+        'type',
+        (entity) => entity.type,
+        (entity, value) => entity.copyWith(type: value as HistoryEntryType),
+      ),
+      Field<HistoryEntry, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as DateTime),
+      ),
+    ];
+  }
+
+  List<ZorphyIndex<HistoryEntry>> get indexes {
+    return const <ZorphyIndex<HistoryEntry>>[];
+  }
+
+  ZorphyPatch<HistoryEntry> diff(HistoryEntry previous, HistoryEntry next) {
+    return HistoryEntryPatch.diff(previous, next);
+  }
+
+  HistoryEntry applyPatch(
+    HistoryEntry entity,
+    ZorphyPatch<HistoryEntry> patch,
+  ) {
+    return patch.apply(entity);
+  }
+
+  Map<String, Object?> toWire(HistoryEntry entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<HistoryEntry> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return HistoryEntry.fromWire(raw, mode: mode);
+  }
+
+  Object principalKeyOf(HistoryEntry entity) {
+    return entity.id;
+  }
+
+  Field<HistoryEntry, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+
+  Set<String> conflictingPaths(
+    ZorphyPatch<HistoryEntry> a,
+    ZorphyPatch<HistoryEntry> b,
+  ) {
+    final mine = a.toWire().keys.toSet();
+    final theirs = b.toWire().keys.toSet();
+    return <String>{for (final key in mine.intersection(theirs)) '/$key'};
+  }
+
+  ZorphyPatch<HistoryEntry> composePatches(
+    ZorphyPatch<HistoryEntry> base,
+    ZorphyPatch<HistoryEntry> next,
+  ) {
+    return base.compose(next);
   }
 }

@@ -1,7 +1,5 @@
 import '../../../domain/repositories/auth_repository.dart';
 
-import 'package:zuraffa/zuraffa.dart' hide Success, Failure;
-
 /// FLAG: Vendure-specific — extracts token from response header.
 class GetTokenFirebaseParams {
   final String uid;
@@ -15,16 +13,12 @@ class GetTokenFirebaseParams {
   });
 }
 
-class GetTokenFirebaseUseCase extends UseCase<String?, GetTokenFirebaseParams> {
+class GetTokenFirebaseUseCase {
   final AuthRepository _repository;
 
   GetTokenFirebaseUseCase(this._repository);
 
-  @override
-  Future<String?> execute(
-    GetTokenFirebaseParams params,
-    CancelToken? cancelToken,
-  ) {
+  Future<String?> execute(GetTokenFirebaseParams params) {
     return _repository.getTokenFirebase(
       uid: params.uid,
       jwt: params.jwt,

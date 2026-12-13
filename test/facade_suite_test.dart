@@ -11,14 +11,14 @@ import 'package:vendure/vendure.dart';
 /// `Order.fromJson(result.toJson())`). Empty lists stand in for the
 /// cascade of required collections (lines, discounts, promotions, …).
 Map<String, dynamic> _orderJson(String id) {
-  final order = Order(
+  final order = Order.fromTrusted(
     active: true,
     code: 'T-1',
     couponCodes: const [],
     createdAt: DateTime.parse('2026-01-01T00:00:00.000Z'),
     currencyCode: CurrencyCode.usd,
     discounts: const [],
-    history: HistoryEntryList(items: const [], totalItems: 0),
+    history: HistoryEntryList.fromTrusted(items: const [], totalItems: 0),
     id: id,
     lines: const [],
     promotions: const [],
@@ -218,34 +218,34 @@ void main() {
       expect(rec.expectedDataType, 'authenticate');
     });
 
-    test('A2: getTokenFirebase captures the header when the body is irrelevant',
-        () async {
-      // Regression lock for the zik_zak issue-265/371 init path: the
-      // firebase token-exchange server answers the mutation with only a
-      // __typename (the session token rides the vendure-auth-token HEADER;
-      // the body is irrelevant). The port's mutateWithHeaders must NOT
-      // throw 'No data returned for expected type: authenticate' — it
-      // returns null data plus the captured headers (the source SDK's
-      // extractResponseHeaders contract).
-      final adapter = InMemoryVendureDataSource(
-        script: const {},
-      );
-      adapter.responseHeaders['vendure-auth-token'] = 'firebase-session-1';
-      final vendure = Vendure.forTesting(
-        endpoint: 'https://shop.example.com/shop-api',
-        dataSource: adapter,
-      );
+    test(
+      'A2: getTokenFirebase captures the header when the body is irrelevant',
+      () async {
+        // Regression lock for the zik_zak issue-265/371 init path: the
+        // firebase token-exchange server answers the mutation with only a
+        // __typename (the session token rides the vendure-auth-token HEADER;
+        // the body is irrelevant). The port's mutateWithHeaders must NOT
+        // throw 'No data returned for expected type: authenticate' — it
+        // returns null data plus the captured headers (the source SDK's
+        // extractResponseHeaders contract).
+        final adapter = InMemoryVendureDataSource(script: const {});
+        adapter.responseHeaders['vendure-auth-token'] = 'firebase-session-1';
+        final vendure = Vendure.forTesting(
+          endpoint: 'https://shop.example.com/shop-api',
+          dataSource: adapter,
+        );
 
-      final token = await vendure.auth.getTokenFirebase(
-        uid: 'uid-1',
-        jwt: 'jwt-1',
-      );
+        final token = await vendure.auth.getTokenFirebase(
+          uid: 'uid-1',
+          jwt: 'jwt-1',
+        );
 
-      expect(token, 'firebase-session-1');
-      final rec = adapter.requests.single;
-      expect(rec.isMutation, isTrue);
-      expect(rec.document, contains('FirebaseAuth'));
-    });
+        expect(token, 'firebase-session-1');
+        final rec = adapter.requests.single;
+        expect(rec.isMutation, isTrue);
+        expect(rec.document, contains('FirebaseAuth'));
+      },
+    );
   });
 
   group('the custom group (US2)', () {

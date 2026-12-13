@@ -5,11 +5,10 @@ import '../enums/language_code.dart';
 import '../shipping_method_translation/shipping_method_translation.dart';
 
 part 'shipping_method.zorphy.dart';
-part 'shipping_method.g.dart';
 
 /// Vendure `ShippingMethod` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $ShippingMethod {
   ConfigurableOperation get calculator;
   ConfigurableOperation get checker;

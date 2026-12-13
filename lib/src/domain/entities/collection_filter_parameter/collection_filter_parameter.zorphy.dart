@@ -1,31 +1,32 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'collection_filter_parameter.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class CollectionFilterParameter {
-  CollectionFilterParameter({
-    List<CollectionFilterParameter>? this.and,
-    List<CollectionFilterParameter>? this.or,
-    DateOperators? this.createdAt,
-    StringOperators? this.description,
-    IdOperators? this.id,
-    StringOperators? this.languageCode,
-    StringOperators? this.name,
-    IdOperators? this.parentId,
-    NumberOperators? this.position,
-    StringOperators? this.slug,
-    DateOperators? this.updatedAt,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory CollectionFilterParameter.fromJson(Map<String, dynamic> json) =>
-      _$CollectionFilterParameterFromJson(json);
+final class CollectionFilterParameter implements ZorphyValueBase {
+  CollectionFilterParameter.fromTrusted({
+    List<CollectionFilterParameter>? and,
+    List<CollectionFilterParameter>? or,
+    this.createdAt,
+    this.description,
+    this.id,
+    this.languageCode,
+    this.name,
+    this.parentId,
+    this.position,
+    this.slug,
+    this.updatedAt,
+  }) : and = and == null ? null : List<CollectionFilterParameter>.of(and),
+       or = or == null ? null : List<CollectionFilterParameter>.of(or);
 
   final List<CollectionFilterParameter>? and;
 
@@ -49,859 +50,1113 @@ class CollectionFilterParameter {
 
   final DateOperators? updatedAt;
 
-  CollectionFilterParameter copyWith({
-    List<CollectionFilterParameter>? and,
-    List<CollectionFilterParameter>? or,
-    DateOperators? createdAt,
-    StringOperators? description,
-    IdOperators? id,
-    StringOperators? languageCode,
-    StringOperators? name,
-    IdOperators? parentId,
-    NumberOperators? position,
-    StringOperators? slug,
-    DateOperators? updatedAt,
-  }) {
-    return CollectionFilterParameter(
-      and: and ?? this.and,
-      or: or ?? this.or,
-      createdAt: createdAt ?? this.createdAt,
-      description: description ?? this.description,
-      id: id ?? this.id,
-      languageCode: languageCode ?? this.languageCode,
-      name: name ?? this.name,
-      parentId: parentId ?? this.parentId,
-      position: position ?? this.position,
-      slug: slug ?? this.slug,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
+  static const CollectionFilterParameterLenses lenses =
+      CollectionFilterParameterLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  CollectionFilterParameter copyWithField<T>(
-    Field<CollectionFilterParameter, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'and':
-        return copyWith(and: value as List<CollectionFilterParameter>?);
-      case 'or':
-        return copyWith(or: value as List<CollectionFilterParameter>?);
-      case 'createdAt':
-        return copyWith(createdAt: value as DateOperators?);
-      case 'description':
-        return copyWith(description: value as StringOperators?);
-      case 'id':
-        return copyWith(id: value as IdOperators?);
-      case 'languageCode':
-        return copyWith(languageCode: value as StringOperators?);
-      case 'name':
-        return copyWith(name: value as StringOperators?);
-      case 'parentId':
-        return copyWith(parentId: value as IdOperators?);
-      case 'position':
-        return copyWith(position: value as NumberOperators?);
-      case 'slug':
-        return copyWith(slug: value as StringOperators?);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as DateOperators?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'CollectionFilterParameter has no settable field with this name',
-        );
-    }
-  }
+  static const String andPointer = '/and';
 
-  CollectionFilterParameter copyWithCollectionFilterParameter({
-    List<CollectionFilterParameter>? and,
-    List<CollectionFilterParameter>? or,
-    DateOperators? createdAt,
-    StringOperators? description,
-    IdOperators? id,
-    StringOperators? languageCode,
-    StringOperators? name,
-    IdOperators? parentId,
-    NumberOperators? position,
-    StringOperators? slug,
-    DateOperators? updatedAt,
-  }) {
-    return copyWith(
-      and: and,
-      or: or,
-      createdAt: createdAt,
-      description: description,
-      id: id,
-      languageCode: languageCode,
-      name: name,
-      parentId: parentId,
-      position: position,
-      slug: slug,
-      updatedAt: updatedAt,
-    );
-  }
+  static const String orPointer = '/or';
 
-  CollectionFilterParameter patchWithCollectionFilterParameter([
-    CollectionFilterParameterPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? CollectionFilterParameterPatch();
-    final _patchMap = _patcher.patchMap;
-    return CollectionFilterParameter(
-      and: _patchMap.containsKey(CollectionFilterParameter$.and)
-          ? ((_patchMap[CollectionFilterParameter$.and] is Function)
-                    ? _patchMap[CollectionFilterParameter$.and](this.and)
-                    : (_patchMap[CollectionFilterParameter$.and] is Patch)
-                    ? _patchMap[CollectionFilterParameter$.and].applyTo(
-                        this.and,
-                      )
-                    : _patchMap[CollectionFilterParameter$.and])
-                as List<CollectionFilterParameter>?
-          : this.and,
-      or: _patchMap.containsKey(CollectionFilterParameter$.or)
-          ? ((_patchMap[CollectionFilterParameter$.or] is Function)
-                    ? _patchMap[CollectionFilterParameter$.or](this.or)
-                    : (_patchMap[CollectionFilterParameter$.or] is Patch)
-                    ? _patchMap[CollectionFilterParameter$.or].applyTo(this.or)
-                    : _patchMap[CollectionFilterParameter$.or])
-                as List<CollectionFilterParameter>?
-          : this.or,
-      createdAt: _patchMap.containsKey(CollectionFilterParameter$.createdAt)
-          ? ((_patchMap[CollectionFilterParameter$.createdAt] is Function)
-                    ? _patchMap[CollectionFilterParameter$.createdAt](
-                        this.createdAt,
-                      )
-                    : (_patchMap[CollectionFilterParameter$.createdAt] is Patch)
-                    ? _patchMap[CollectionFilterParameter$.createdAt].applyTo(
-                        this.createdAt,
-                      )
-                    : _patchMap[CollectionFilterParameter$.createdAt])
-                as DateOperators?
-          : this.createdAt,
-      description: _patchMap.containsKey(CollectionFilterParameter$.description)
-          ? ((_patchMap[CollectionFilterParameter$.description] is Function)
-                    ? _patchMap[CollectionFilterParameter$.description](
-                        this.description,
-                      )
-                    : (_patchMap[CollectionFilterParameter$.description]
-                          is Patch)
-                    ? _patchMap[CollectionFilterParameter$.description].applyTo(
-                        this.description,
-                      )
-                    : _patchMap[CollectionFilterParameter$.description])
-                as StringOperators?
-          : this.description,
-      id: _patchMap.containsKey(CollectionFilterParameter$.id)
-          ? ((_patchMap[CollectionFilterParameter$.id] is Function)
-                    ? _patchMap[CollectionFilterParameter$.id](this.id)
-                    : (_patchMap[CollectionFilterParameter$.id] is Patch)
-                    ? _patchMap[CollectionFilterParameter$.id].applyTo(this.id)
-                    : _patchMap[CollectionFilterParameter$.id])
-                as IdOperators?
-          : this.id,
-      languageCode:
-          _patchMap.containsKey(CollectionFilterParameter$.languageCode)
-          ? ((_patchMap[CollectionFilterParameter$.languageCode] is Function)
-                    ? _patchMap[CollectionFilterParameter$.languageCode](
-                        this.languageCode,
-                      )
-                    : (_patchMap[CollectionFilterParameter$.languageCode]
-                          is Patch)
-                    ? _patchMap[CollectionFilterParameter$.languageCode]
-                          .applyTo(this.languageCode)
-                    : _patchMap[CollectionFilterParameter$.languageCode])
-                as StringOperators?
-          : this.languageCode,
-      name: _patchMap.containsKey(CollectionFilterParameter$.name_)
-          ? ((_patchMap[CollectionFilterParameter$.name_] is Function)
-                    ? _patchMap[CollectionFilterParameter$.name_](this.name)
-                    : (_patchMap[CollectionFilterParameter$.name_] is Patch)
-                    ? _patchMap[CollectionFilterParameter$.name_].applyTo(
-                        this.name,
-                      )
-                    : _patchMap[CollectionFilterParameter$.name_])
-                as StringOperators?
-          : this.name,
-      parentId: _patchMap.containsKey(CollectionFilterParameter$.parentId)
-          ? ((_patchMap[CollectionFilterParameter$.parentId] is Function)
-                    ? _patchMap[CollectionFilterParameter$.parentId](
-                        this.parentId,
-                      )
-                    : (_patchMap[CollectionFilterParameter$.parentId] is Patch)
-                    ? _patchMap[CollectionFilterParameter$.parentId].applyTo(
-                        this.parentId,
-                      )
-                    : _patchMap[CollectionFilterParameter$.parentId])
-                as IdOperators?
-          : this.parentId,
-      position: _patchMap.containsKey(CollectionFilterParameter$.position)
-          ? ((_patchMap[CollectionFilterParameter$.position] is Function)
-                    ? _patchMap[CollectionFilterParameter$.position](
-                        this.position,
-                      )
-                    : (_patchMap[CollectionFilterParameter$.position] is Patch)
-                    ? _patchMap[CollectionFilterParameter$.position].applyTo(
-                        this.position,
-                      )
-                    : _patchMap[CollectionFilterParameter$.position])
-                as NumberOperators?
-          : this.position,
-      slug: _patchMap.containsKey(CollectionFilterParameter$.slug)
-          ? ((_patchMap[CollectionFilterParameter$.slug] is Function)
-                    ? _patchMap[CollectionFilterParameter$.slug](this.slug)
-                    : (_patchMap[CollectionFilterParameter$.slug] is Patch)
-                    ? _patchMap[CollectionFilterParameter$.slug].applyTo(
-                        this.slug,
-                      )
-                    : _patchMap[CollectionFilterParameter$.slug])
-                as StringOperators?
-          : this.slug,
-      updatedAt: _patchMap.containsKey(CollectionFilterParameter$.updatedAt)
-          ? ((_patchMap[CollectionFilterParameter$.updatedAt] is Function)
-                    ? _patchMap[CollectionFilterParameter$.updatedAt](
-                        this.updatedAt,
-                      )
-                    : (_patchMap[CollectionFilterParameter$.updatedAt] is Patch)
-                    ? _patchMap[CollectionFilterParameter$.updatedAt].applyTo(
-                        this.updatedAt,
-                      )
-                    : _patchMap[CollectionFilterParameter$.updatedAt])
-                as DateOperators?
-          : this.updatedAt,
-    );
-  }
+  static const String createdAtPointer = '/createdAt';
+
+  static const String descriptionPointer = '/description';
+
+  static const String idPointer = '/id';
+
+  static const String languageCodePointer = '/languageCode';
+
+  static const String namePointer = '/name';
+
+  static const String parentIdPointer = '/parentId';
+
+  static const String positionPointer = '/position';
+
+  static const String slugPointer = '/slug';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  CollectionFilterParameterCopyWith get copyWith =>
+      _CollectionFilterParameterCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is CollectionFilterParameter &&
-        and == other.and &&
-        or == other.or &&
-        createdAt == other.createdAt &&
-        description == other.description &&
-        id == other.id &&
-        languageCode == other.languageCode &&
-        name == other.name &&
-        parentId == other.parentId &&
-        position == other.position &&
-        slug == other.slug &&
-        updatedAt == other.updatedAt;
+        ZorphyCollections.equals(this.and, other.and) &&
+        ZorphyCollections.equals(this.or, other.or) &&
+        this.createdAt == other.createdAt &&
+        this.description == other.description &&
+        this.id == other.id &&
+        this.languageCode == other.languageCode &&
+        this.name == other.name &&
+        this.parentId == other.parentId &&
+        this.position == other.position &&
+        this.slug == other.slug &&
+        this.updatedAt == other.updatedAt;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.and,
-      this.or,
-      this.createdAt,
-      this.description,
-      this.id,
-      this.languageCode,
-      this.name,
-      this.parentId,
-      this.position,
-      this.slug,
-      this.updatedAt,
+  int get hashCode => Object.hashAll([
+    ZorphyCollections.hash(and),
+    ZorphyCollections.hash(or),
+    createdAt,
+    description,
+    id,
+    languageCode,
+    name,
+    parentId,
+    position,
+    slug,
+    updatedAt,
+  ]);
+
+  @override
+  String toString() =>
+      'CollectionFilterParameter(and: ${and}, or: ${or}, createdAt: ${createdAt}, description: ${description}, id: ${id}, languageCode: ${languageCode}, name: ${name}, parentId: ${parentId}, position: ${position}, slug: ${slug}, updatedAt: ${updatedAt})';
+
+  static ZorphyBoundaryResult<CollectionFilterParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<CollectionFilterParameter>(
+        targetType: 'CollectionFilterParameter',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'and',
+          'or',
+          'createdAt',
+          'description',
+          'id',
+          'languageCode',
+          'name',
+          'parentId',
+          'position',
+          'slug',
+          'updatedAt',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_and = rawMap['and'];
+    List<CollectionFilterParameter>? _and;
+    if (raw_and != null) {
+      final list_and = _boundaryList(raw_and, andPointer, violations);
+      if (list_and != null) {
+        final decoded_and = <CollectionFilterParameter>[];
+        for (var i = 0; i < list_and.length; i++) {
+          final path_and = andPointer + '[$i]';
+          final element_and = _boundaryObject(
+            list_and[i],
+            path_and,
+            violations,
+          );
+          if (element_and != null) {
+            CollectionFilterParameter.fromWire(
+              element_and,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_and.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_and),
+              ),
+            );
+          }
+        }
+        _and = decoded_and;
+      }
+    }
+    final Object? raw_or = rawMap['or'];
+    List<CollectionFilterParameter>? _or;
+    if (raw_or != null) {
+      final list_or = _boundaryList(raw_or, orPointer, violations);
+      if (list_or != null) {
+        final decoded_or = <CollectionFilterParameter>[];
+        for (var i = 0; i < list_or.length; i++) {
+          final path_or = orPointer + '[$i]';
+          final element_or = _boundaryObject(list_or[i], path_or, violations);
+          if (element_or != null) {
+            CollectionFilterParameter.fromWire(
+              element_or,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_or.add(value),
+              (error) =>
+                  violations.addAll(_boundaryPrefix(error.violations, path_or)),
+            );
+          }
+        }
+        _or = decoded_or;
+      }
+    }
+    final Object? raw_createdAt = rawMap['createdAt'];
+    DateOperators? _createdAt;
+    if (raw_createdAt != null) {
+      final map_createdAt = _boundaryObject(
+        raw_createdAt,
+        createdAtPointer,
+        violations,
+      );
+      if (map_createdAt != null) {
+        DateOperators.fromWire(
+          map_createdAt,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _createdAt = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, createdAtPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_description = rawMap['description'];
+    StringOperators? _description;
+    if (raw_description != null) {
+      final map_description = _boundaryObject(
+        raw_description,
+        descriptionPointer,
+        violations,
+      );
+      if (map_description != null) {
+        StringOperators.fromWire(
+          map_description,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _description = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, descriptionPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_id = rawMap['id'];
+    IdOperators? _id;
+    if (raw_id != null) {
+      final map_id = _boundaryObject(raw_id, idPointer, violations);
+      if (map_id != null) {
+        IdOperators.fromWire(
+          map_id,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _id = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, idPointer)),
+        );
+      }
+    }
+    final Object? raw_languageCode = rawMap['languageCode'];
+    StringOperators? _languageCode;
+    if (raw_languageCode != null) {
+      final map_languageCode = _boundaryObject(
+        raw_languageCode,
+        languageCodePointer,
+        violations,
+      );
+      if (map_languageCode != null) {
+        StringOperators.fromWire(
+          map_languageCode,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _languageCode = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, languageCodePointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_name = rawMap['name'];
+    StringOperators? _name;
+    if (raw_name != null) {
+      final map_name = _boundaryObject(raw_name, namePointer, violations);
+      if (map_name != null) {
+        StringOperators.fromWire(
+          map_name,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _name = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, namePointer)),
+        );
+      }
+    }
+    final Object? raw_parentId = rawMap['parentId'];
+    IdOperators? _parentId;
+    if (raw_parentId != null) {
+      final map_parentId = _boundaryObject(
+        raw_parentId,
+        parentIdPointer,
+        violations,
+      );
+      if (map_parentId != null) {
+        IdOperators.fromWire(
+          map_parentId,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _parentId = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, parentIdPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_position = rawMap['position'];
+    NumberOperators? _position;
+    if (raw_position != null) {
+      final map_position = _boundaryObject(
+        raw_position,
+        positionPointer,
+        violations,
+      );
+      if (map_position != null) {
+        NumberOperators.fromWire(
+          map_position,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _position = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, positionPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_slug = rawMap['slug'];
+    StringOperators? _slug;
+    if (raw_slug != null) {
+      final map_slug = _boundaryObject(raw_slug, slugPointer, violations);
+      if (map_slug != null) {
+        StringOperators.fromWire(
+          map_slug,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _slug = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, slugPointer)),
+        );
+      }
+    }
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    DateOperators? _updatedAt;
+    if (raw_updatedAt != null) {
+      final map_updatedAt = _boundaryObject(
+        raw_updatedAt,
+        updatedAtPointer,
+        violations,
+      );
+      if (map_updatedAt != null) {
+        DateOperators.fromWire(
+          map_updatedAt,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _updatedAt = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, updatedAtPointer),
+          ),
+        );
+      }
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<CollectionFilterParameter>(
+        targetType: 'CollectionFilterParameter',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<CollectionFilterParameter>(
+      CollectionFilterParameter.fromTrusted(
+        and: _and,
+        or: _or,
+        createdAt: _createdAt,
+        description: _description,
+        id: _id,
+        languageCode: _languageCode,
+        name: _name,
+        parentId: _parentId,
+        position: _position,
+        slug: _slug,
+        updatedAt: _updatedAt,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'CollectionFilterParameter(' +
-        'and: ${and}' +
-        ', ' +
-        'or: ${or}' +
-        ', ' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'description: ${description}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'languageCode: ${languageCode}' +
-        ', ' +
-        'name: ${name}' +
-        ', ' +
-        'parentId: ${parentId}' +
-        ', ' +
-        'position: ${position}' +
-        ', ' +
-        'slug: ${slug}' +
-        ', ' +
-        'updatedAt: ${updatedAt})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$CollectionFilterParameterToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding CollectionFilterParameter',
+      );
     }
-    return json;
-  }
-}
-
-extension CollectionFilterParameterPropertyHelpers
-    on CollectionFilterParameter {
-  List<CollectionFilterParameter> get andRequired {
-    return this.and ?? (throw StateError('and is required but was null'));
-  }
-
-  bool get hasAnd {
-    return this.and?.isNotEmpty ?? false;
-  }
-
-  bool get noAnd {
-    return this.and?.isEmpty ?? true;
-  }
-
-  List<CollectionFilterParameter> get orRequired {
-    return this.or ?? (throw StateError('or is required but was null'));
-  }
-
-  bool get hasOr {
-    return this.or?.isNotEmpty ?? false;
-  }
-
-  bool get noOr {
-    return this.or?.isEmpty ?? true;
-  }
-
-  bool get hasCreatedAt {
-    return this.createdAt != null;
-  }
-
-  bool get noCreatedAt {
-    return this.createdAt == null;
-  }
-
-  DateOperators get createdAtRequired {
-    return this.createdAt ??
-        (throw StateError('createdAt is required but was null'));
-  }
-
-  bool get hasDescription {
-    return this.description != null;
-  }
-
-  bool get noDescription {
-    return this.description == null;
-  }
-
-  StringOperators get descriptionRequired {
-    return this.description ??
-        (throw StateError('description is required but was null'));
-  }
-
-  bool get hasId {
-    return this.id != null;
-  }
-
-  bool get noId {
-    return this.id == null;
-  }
-
-  IdOperators get idRequired {
-    return this.id ?? (throw StateError('id is required but was null'));
+    final map = <String, Object?>{};
+    final _and = this.and;
+    if (_and != null) {
+      map['and'] = _and
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    final _or = this.or;
+    if (_or != null) {
+      map['or'] = _or
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    final _createdAt = this.createdAt;
+    if (_createdAt != null) {
+      map['createdAt'] = _createdAt.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _description = this.description;
+    if (_description != null) {
+      map['description'] = _description.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _id = this.id;
+    if (_id != null) {
+      map['id'] = _id.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _languageCode = this.languageCode;
+    if (_languageCode != null) {
+      map['languageCode'] = _languageCode.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _name = this.name;
+    if (_name != null) {
+      map['name'] = _name.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _parentId = this.parentId;
+    if (_parentId != null) {
+      map['parentId'] = _parentId.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _position = this.position;
+    if (_position != null) {
+      map['position'] = _position.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _slug = this.slug;
+    if (_slug != null) {
+      map['slug'] = _slug.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _updatedAt = this.updatedAt;
+    if (_updatedAt != null) {
+      map['updatedAt'] = _updatedAt.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    return map;
   }
 
-  bool get hasLanguageCode {
-    return this.languageCode != null;
+  static ZorphyBoundaryResult<CollectionFilterParameter> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return CollectionFilterParameter.fromWire(json);
   }
 
-  bool get noLanguageCode {
-    return this.languageCode == null;
-  }
-
-  StringOperators get languageCodeRequired {
-    return this.languageCode ??
-        (throw StateError('languageCode is required but was null'));
-  }
-
-  bool get hasName {
-    return this.name != null;
-  }
-
-  bool get noName {
-    return this.name == null;
-  }
-
-  StringOperators get nameRequired {
-    return this.name ?? (throw StateError('name is required but was null'));
-  }
-
-  bool get hasParentId {
-    return this.parentId != null;
-  }
-
-  bool get noParentId {
-    return this.parentId == null;
-  }
-
-  IdOperators get parentIdRequired {
-    return this.parentId ??
-        (throw StateError('parentId is required but was null'));
-  }
-
-  bool get hasPosition {
-    return this.position != null;
-  }
-
-  bool get noPosition {
-    return this.position == null;
-  }
-
-  NumberOperators get positionRequired {
-    return this.position ??
-        (throw StateError('position is required but was null'));
-  }
-
-  bool get hasSlug {
-    return this.slug != null;
-  }
-
-  bool get noSlug {
-    return this.slug == null;
-  }
-
-  StringOperators get slugRequired {
-    return this.slug ?? (throw StateError('slug is required but was null'));
-  }
-
-  bool get hasUpdatedAt {
-    return this.updatedAt != null;
-  }
-
-  bool get noUpdatedAt {
-    return this.updatedAt == null;
-  }
-
-  DateOperators get updatedAtRequired {
-    return this.updatedAt ??
-        (throw StateError('updatedAt is required but was null'));
-  }
-}
-
-extension CollectionFilterParameterSerialization on CollectionFilterParameter {
   Map<String, dynamic> toJson() {
-    return _$CollectionFilterParameterToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [CollectionFilterParameter].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<CollectionFilterParameter, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      andPointer => ZorphyLens<CollectionFilterParameter, Object?>(
+        path: andPointer,
+        get: (root) => root.and,
+        set: (root, value) =>
+            root.copyWith(and: value as List<CollectionFilterParameter>?),
+      ),
+      orPointer => ZorphyLens<CollectionFilterParameter, Object?>(
+        path: orPointer,
+        get: (root) => root.or,
+        set: (root, value) =>
+            root.copyWith(or: value as List<CollectionFilterParameter>?),
+      ),
+      createdAtPointer => ZorphyLens<CollectionFilterParameter, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as DateOperators?),
+      ),
+      descriptionPointer => ZorphyLens<CollectionFilterParameter, Object?>(
+        path: descriptionPointer,
+        get: (root) => root.description,
+        set: (root, value) =>
+            root.copyWith(description: value as StringOperators?),
+      ),
+      idPointer => ZorphyLens<CollectionFilterParameter, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as IdOperators?),
+      ),
+      languageCodePointer => ZorphyLens<CollectionFilterParameter, Object?>(
+        path: languageCodePointer,
+        get: (root) => root.languageCode,
+        set: (root, value) =>
+            root.copyWith(languageCode: value as StringOperators?),
+      ),
+      namePointer => ZorphyLens<CollectionFilterParameter, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as StringOperators?),
+      ),
+      parentIdPointer => ZorphyLens<CollectionFilterParameter, Object?>(
+        path: parentIdPointer,
+        get: (root) => root.parentId,
+        set: (root, value) => root.copyWith(parentId: value as IdOperators?),
+      ),
+      positionPointer => ZorphyLens<CollectionFilterParameter, Object?>(
+        path: positionPointer,
+        get: (root) => root.position,
+        set: (root, value) =>
+            root.copyWith(position: value as NumberOperators?),
+      ),
+      slugPointer => ZorphyLens<CollectionFilterParameter, Object?>(
+        path: slugPointer,
+        get: (root) => root.slug,
+        set: (root, value) => root.copyWith(slug: value as StringOperators?),
+      ),
+      updatedAtPointer => ZorphyLens<CollectionFilterParameter, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as DateOperators?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum CollectionFilterParameter$ {
-  and,
-  or,
-  createdAt,
-  description,
-  id,
-  languageCode,
-  name_,
-  parentId,
-  position,
-  slug,
-  updatedAt,
+abstract interface class CollectionFilterParameterCopyWith {
+  CollectionFilterParameter call({
+    List<CollectionFilterParameter>? and,
+    List<CollectionFilterParameter>? or,
+    DateOperators? createdAt,
+    StringOperators? description,
+    IdOperators? id,
+    StringOperators? languageCode,
+    StringOperators? name,
+    IdOperators? parentId,
+    NumberOperators? position,
+    StringOperators? slug,
+    DateOperators? updatedAt,
+  });
 }
 
-class CollectionFilterParameterPatch
-    extends PatchBase<CollectionFilterParameter, CollectionFilterParameter$> {
-  CollectionFilterParameter applyTo(CollectionFilterParameter entity) {
-    return entity.patchWithCollectionFilterParameter(this);
+final class _CollectionFilterParameterCopyWith
+    implements CollectionFilterParameterCopyWith {
+  const _CollectionFilterParameterCopyWith(this._value);
+
+  final CollectionFilterParameter _value;
+
+  @override
+  CollectionFilterParameter call({
+    Object? and = _sentinel,
+    Object? or = _sentinel,
+    Object? createdAt = _sentinel,
+    Object? description = _sentinel,
+    Object? id = _sentinel,
+    Object? languageCode = _sentinel,
+    Object? name = _sentinel,
+    Object? parentId = _sentinel,
+    Object? position = _sentinel,
+    Object? slug = _sentinel,
+    Object? updatedAt = _sentinel,
+  }) {
+    _value;
+    return CollectionFilterParameter.fromTrusted(
+      and: _zorphyCopyWithIdentical(and, _sentinel)
+          ? _value.and
+          : and as List<CollectionFilterParameter>?,
+      or: _zorphyCopyWithIdentical(or, _sentinel)
+          ? _value.or
+          : or as List<CollectionFilterParameter>?,
+      createdAt: _zorphyCopyWithIdentical(createdAt, _sentinel)
+          ? _value.createdAt
+          : createdAt as DateOperators?,
+      description: _zorphyCopyWithIdentical(description, _sentinel)
+          ? _value.description
+          : description as StringOperators?,
+      id: _zorphyCopyWithIdentical(id, _sentinel)
+          ? _value.id
+          : id as IdOperators?,
+      languageCode: _zorphyCopyWithIdentical(languageCode, _sentinel)
+          ? _value.languageCode
+          : languageCode as StringOperators?,
+      name: _zorphyCopyWithIdentical(name, _sentinel)
+          ? _value.name
+          : name as StringOperators?,
+      parentId: _zorphyCopyWithIdentical(parentId, _sentinel)
+          ? _value.parentId
+          : parentId as IdOperators?,
+      position: _zorphyCopyWithIdentical(position, _sentinel)
+          ? _value.position
+          : position as NumberOperators?,
+      slug: _zorphyCopyWithIdentical(slug, _sentinel)
+          ? _value.slug
+          : slug as StringOperators?,
+      updatedAt: _zorphyCopyWithIdentical(updatedAt, _sentinel)
+          ? _value.updatedAt
+          : updatedAt as DateOperators?,
+    );
+  }
+}
+
+class CollectionFilterParameterMockData {
+  CollectionFilterParameterMockData._();
+
+  static CollectionFilterParameter single({int seed = 0, int depth = 0}) {
+    return CollectionFilterParameter.fromTrusted(and: [], or: []);
   }
 
-  CollectionFilterParameterPatch withAnd(
+  static CollectionFilterParameter? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<CollectionFilterParameter> list({int count = 10}) {
+    return List<CollectionFilterParameter>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [CollectionFilterParameter] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `CollectionFilterParameter.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class CollectionFilterParameterLenses {
+  const CollectionFilterParameterLenses();
+
+  ZorphyLens<CollectionFilterParameter, List<CollectionFilterParameter>?>
+  get and =>
+      const ZorphyLens<
+        CollectionFilterParameter,
+        List<CollectionFilterParameter>?
+      >(path: CollectionFilterParameter.andPointer, get: _getAnd, set: _setAnd);
+
+  static List<CollectionFilterParameter>? _getAnd(
+    CollectionFilterParameter root,
+  ) => root.and;
+
+  static CollectionFilterParameter _setAnd(
+    CollectionFilterParameter root,
     List<CollectionFilterParameter>? value,
-  ) {
-    patchMap[CollectionFilterParameter$.and] = value;
-    return this;
-  }
+  ) => root.copyWith(and: value);
 
-  CollectionFilterParameterPatch updateAndAt(
-    int index,
-    CollectionFilterParameterPatch Function(CollectionFilterParameterPatch)
-    patch,
-  ) {
-    patchMap[CollectionFilterParameter$.and] = (List<dynamic> list) {
-      var updatedList = List<CollectionFilterParameter>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(CollectionFilterParameterPatch())
-            .applyTo(updatedList[index] as CollectionFilterParameter);
-      }
-      return updatedList;
-    };
-    return this;
-  }
+  ZorphyLens<CollectionFilterParameter, List<CollectionFilterParameter>?>
+  get or =>
+      const ZorphyLens<
+        CollectionFilterParameter,
+        List<CollectionFilterParameter>?
+      >(path: CollectionFilterParameter.orPointer, get: _getOr, set: _setOr);
 
-  CollectionFilterParameterPatch withOr(
+  static List<CollectionFilterParameter>? _getOr(
+    CollectionFilterParameter root,
+  ) => root.or;
+
+  static CollectionFilterParameter _setOr(
+    CollectionFilterParameter root,
     List<CollectionFilterParameter>? value,
-  ) {
-    patchMap[CollectionFilterParameter$.or] = value;
-    return this;
-  }
+  ) => root.copyWith(or: value);
 
-  CollectionFilterParameterPatch updateOrAt(
-    int index,
-    CollectionFilterParameterPatch Function(CollectionFilterParameterPatch)
-    patch,
-  ) {
-    patchMap[CollectionFilterParameter$.or] = (List<dynamic> list) {
-      var updatedList = List<CollectionFilterParameter>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(CollectionFilterParameterPatch())
-            .applyTo(updatedList[index] as CollectionFilterParameter);
-      }
-      return updatedList;
-    };
-    return this;
-  }
+  ZorphyLens<CollectionFilterParameter, DateOperators?> get createdAt =>
+      const ZorphyLens<CollectionFilterParameter, DateOperators?>(
+        path: CollectionFilterParameter.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
 
-  CollectionFilterParameterPatch withCreatedAt(DateOperators? value) {
-    patchMap[CollectionFilterParameter$.createdAt] = value;
-    return this;
-  }
+  static DateOperators? _getCreatedAt(CollectionFilterParameter root) =>
+      root.createdAt;
 
-  CollectionFilterParameterPatch withCreatedAtPatch(DateOperatorsPatch patch) {
-    patchMap[CollectionFilterParameter$.createdAt] = patch;
-    return this;
-  }
+  static CollectionFilterParameter _setCreatedAt(
+    CollectionFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(createdAt: value);
 
-  CollectionFilterParameterPatch withCreatedAtPatchFunc(
-    DateOperatorsPatch Function(DateOperatorsPatch) patch,
-  ) {
-    patchMap[CollectionFilterParameter$.createdAt] = (dynamic current) {
-      var currentPatch = DateOperatorsPatch();
-      return patch(currentPatch).applyTo(current as DateOperators);
-    };
-    return this;
-  }
+  ZorphyLens<CollectionFilterParameter, StringOperators?> get description =>
+      const ZorphyLens<CollectionFilterParameter, StringOperators?>(
+        path: CollectionFilterParameter.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
+      );
 
-  CollectionFilterParameterPatch withDescription(StringOperators? value) {
-    patchMap[CollectionFilterParameter$.description] = value;
-    return this;
-  }
+  static StringOperators? _getDescription(CollectionFilterParameter root) =>
+      root.description;
 
-  CollectionFilterParameterPatch withDescriptionPatch(
-    StringOperatorsPatch patch,
-  ) {
-    patchMap[CollectionFilterParameter$.description] = patch;
-    return this;
-  }
+  static CollectionFilterParameter _setDescription(
+    CollectionFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(description: value);
 
-  CollectionFilterParameterPatch withDescriptionPatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[CollectionFilterParameter$.description] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
+  ZorphyLens<CollectionFilterParameter, IdOperators?> get id =>
+      const ZorphyLens<CollectionFilterParameter, IdOperators?>(
+        path: CollectionFilterParameter.idPointer,
+        get: _getId,
+        set: _setId,
+      );
 
-  CollectionFilterParameterPatch withId(IdOperators? value) {
-    patchMap[CollectionFilterParameter$.id] = value;
-    return this;
-  }
+  static IdOperators? _getId(CollectionFilterParameter root) => root.id;
 
-  CollectionFilterParameterPatch withIdPatch(IdOperatorsPatch patch) {
-    patchMap[CollectionFilterParameter$.id] = patch;
-    return this;
-  }
+  static CollectionFilterParameter _setId(
+    CollectionFilterParameter root,
+    IdOperators? value,
+  ) => root.copyWith(id: value);
 
-  CollectionFilterParameterPatch withIdPatchFunc(
-    IdOperatorsPatch Function(IdOperatorsPatch) patch,
-  ) {
-    patchMap[CollectionFilterParameter$.id] = (dynamic current) {
-      var currentPatch = IdOperatorsPatch();
-      return patch(currentPatch).applyTo(current as IdOperators);
-    };
-    return this;
-  }
+  ZorphyLens<CollectionFilterParameter, StringOperators?> get languageCode =>
+      const ZorphyLens<CollectionFilterParameter, StringOperators?>(
+        path: CollectionFilterParameter.languageCodePointer,
+        get: _getLanguageCode,
+        set: _setLanguageCode,
+      );
 
-  CollectionFilterParameterPatch withLanguageCode(StringOperators? value) {
-    patchMap[CollectionFilterParameter$.languageCode] = value;
-    return this;
-  }
+  static StringOperators? _getLanguageCode(CollectionFilterParameter root) =>
+      root.languageCode;
 
-  CollectionFilterParameterPatch withLanguageCodePatch(
-    StringOperatorsPatch patch,
-  ) {
-    patchMap[CollectionFilterParameter$.languageCode] = patch;
-    return this;
-  }
+  static CollectionFilterParameter _setLanguageCode(
+    CollectionFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(languageCode: value);
 
-  CollectionFilterParameterPatch withLanguageCodePatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[CollectionFilterParameter$.languageCode] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
+  ZorphyLens<CollectionFilterParameter, StringOperators?> get name =>
+      const ZorphyLens<CollectionFilterParameter, StringOperators?>(
+        path: CollectionFilterParameter.namePointer,
+        get: _getName,
+        set: _setName,
+      );
 
-  CollectionFilterParameterPatch withName(StringOperators? value) {
-    patchMap[CollectionFilterParameter$.name_] = value;
-    return this;
-  }
+  static StringOperators? _getName(CollectionFilterParameter root) => root.name;
 
-  CollectionFilterParameterPatch withNamePatch(StringOperatorsPatch patch) {
-    patchMap[CollectionFilterParameter$.name_] = patch;
-    return this;
-  }
+  static CollectionFilterParameter _setName(
+    CollectionFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(name: value);
 
-  CollectionFilterParameterPatch withNamePatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[CollectionFilterParameter$.name_] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
+  ZorphyLens<CollectionFilterParameter, IdOperators?> get parentId =>
+      const ZorphyLens<CollectionFilterParameter, IdOperators?>(
+        path: CollectionFilterParameter.parentIdPointer,
+        get: _getParentId,
+        set: _setParentId,
+      );
 
-  CollectionFilterParameterPatch withParentId(IdOperators? value) {
-    patchMap[CollectionFilterParameter$.parentId] = value;
-    return this;
-  }
+  static IdOperators? _getParentId(CollectionFilterParameter root) =>
+      root.parentId;
 
-  CollectionFilterParameterPatch withParentIdPatch(IdOperatorsPatch patch) {
-    patchMap[CollectionFilterParameter$.parentId] = patch;
-    return this;
-  }
+  static CollectionFilterParameter _setParentId(
+    CollectionFilterParameter root,
+    IdOperators? value,
+  ) => root.copyWith(parentId: value);
 
-  CollectionFilterParameterPatch withParentIdPatchFunc(
-    IdOperatorsPatch Function(IdOperatorsPatch) patch,
-  ) {
-    patchMap[CollectionFilterParameter$.parentId] = (dynamic current) {
-      var currentPatch = IdOperatorsPatch();
-      return patch(currentPatch).applyTo(current as IdOperators);
-    };
-    return this;
-  }
+  ZorphyLens<CollectionFilterParameter, NumberOperators?> get position =>
+      const ZorphyLens<CollectionFilterParameter, NumberOperators?>(
+        path: CollectionFilterParameter.positionPointer,
+        get: _getPosition,
+        set: _setPosition,
+      );
 
-  CollectionFilterParameterPatch withPosition(NumberOperators? value) {
-    patchMap[CollectionFilterParameter$.position] = value;
-    return this;
-  }
+  static NumberOperators? _getPosition(CollectionFilterParameter root) =>
+      root.position;
 
-  CollectionFilterParameterPatch withPositionPatch(NumberOperatorsPatch patch) {
-    patchMap[CollectionFilterParameter$.position] = patch;
-    return this;
-  }
+  static CollectionFilterParameter _setPosition(
+    CollectionFilterParameter root,
+    NumberOperators? value,
+  ) => root.copyWith(position: value);
 
-  CollectionFilterParameterPatch withPositionPatchFunc(
-    NumberOperatorsPatch Function(NumberOperatorsPatch) patch,
-  ) {
-    patchMap[CollectionFilterParameter$.position] = (dynamic current) {
-      var currentPatch = NumberOperatorsPatch();
-      return patch(currentPatch).applyTo(current as NumberOperators);
-    };
-    return this;
-  }
+  ZorphyLens<CollectionFilterParameter, StringOperators?> get slug =>
+      const ZorphyLens<CollectionFilterParameter, StringOperators?>(
+        path: CollectionFilterParameter.slugPointer,
+        get: _getSlug,
+        set: _setSlug,
+      );
 
-  CollectionFilterParameterPatch withSlug(StringOperators? value) {
-    patchMap[CollectionFilterParameter$.slug] = value;
-    return this;
-  }
+  static StringOperators? _getSlug(CollectionFilterParameter root) => root.slug;
 
-  CollectionFilterParameterPatch withSlugPatch(StringOperatorsPatch patch) {
-    patchMap[CollectionFilterParameter$.slug] = patch;
-    return this;
-  }
+  static CollectionFilterParameter _setSlug(
+    CollectionFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(slug: value);
 
-  CollectionFilterParameterPatch withSlugPatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[CollectionFilterParameter$.slug] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
+  ZorphyLens<CollectionFilterParameter, DateOperators?> get updatedAt =>
+      const ZorphyLens<CollectionFilterParameter, DateOperators?>(
+        path: CollectionFilterParameter.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
 
-  CollectionFilterParameterPatch withUpdatedAt(DateOperators? value) {
-    patchMap[CollectionFilterParameter$.updatedAt] = value;
-    return this;
-  }
+  static DateOperators? _getUpdatedAt(CollectionFilterParameter root) =>
+      root.updatedAt;
 
-  CollectionFilterParameterPatch withUpdatedAtPatch(DateOperatorsPatch patch) {
-    patchMap[CollectionFilterParameter$.updatedAt] = patch;
-    return this;
-  }
-
-  CollectionFilterParameterPatch withUpdatedAtPatchFunc(
-    DateOperatorsPatch Function(DateOperatorsPatch) patch,
-  ) {
-    patchMap[CollectionFilterParameter$.updatedAt] = (dynamic current) {
-      var currentPatch = DateOperatorsPatch();
-      return patch(currentPatch).applyTo(current as DateOperators);
-    };
-    return this;
-  }
+  static CollectionFilterParameter _setUpdatedAt(
+    CollectionFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(updatedAt: value);
 }
 
-/// Field descriptors for [CollectionFilterParameter] query construction
+/// Typed field descriptors over [CollectionFilterParameter] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `CollectionFilterParameterFields.all`.
 abstract final class CollectionFilterParameterFields {
-  static const and =
-      Field<CollectionFilterParameter, List<CollectionFilterParameter>?>(
-        'and',
-        _$and,
+  static const ZorphyField<
+    CollectionFilterParameter,
+    List<CollectionFilterParameter>?
+  >
+  and =
+      ZorphyField<CollectionFilterParameter, List<CollectionFilterParameter>?>(
+        name: 'and',
+        jsonKey: 'and',
+        pointer: CollectionFilterParameter.andPointer,
+        get: _getAnd,
+        set: _setAnd,
       );
 
-  static const or =
-      Field<CollectionFilterParameter, List<CollectionFilterParameter>?>(
-        'or',
-        _$or,
+  static const ZorphyField<
+    CollectionFilterParameter,
+    List<CollectionFilterParameter>?
+  >
+  or = ZorphyField<CollectionFilterParameter, List<CollectionFilterParameter>?>(
+    name: 'or',
+    jsonKey: 'or',
+    pointer: CollectionFilterParameter.orPointer,
+    get: _getOr,
+    set: _setOr,
+  );
+
+  static const ZorphyField<CollectionFilterParameter, DateOperators?>
+  createdAt = ZorphyField<CollectionFilterParameter, DateOperators?>(
+    name: 'createdAt',
+    jsonKey: 'createdAt',
+    pointer: CollectionFilterParameter.createdAtPointer,
+    get: _getCreatedAt,
+    set: _setCreatedAt,
+  );
+
+  static const ZorphyField<CollectionFilterParameter, StringOperators?>
+  description = ZorphyField<CollectionFilterParameter, StringOperators?>(
+    name: 'description',
+    jsonKey: 'description',
+    pointer: CollectionFilterParameter.descriptionPointer,
+    get: _getDescription,
+    set: _setDescription,
+  );
+
+  static const ZorphyField<CollectionFilterParameter, IdOperators?> id =
+      ZorphyField<CollectionFilterParameter, IdOperators?>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: CollectionFilterParameter.idPointer,
+        get: _getId,
+        set: _setId,
       );
 
-  static const createdAt = Field<CollectionFilterParameter, DateOperators?>(
-    'createdAt',
-    _$createdAt,
+  static const ZorphyField<CollectionFilterParameter, StringOperators?>
+  languageCode = ZorphyField<CollectionFilterParameter, StringOperators?>(
+    name: 'languageCode',
+    jsonKey: 'languageCode',
+    pointer: CollectionFilterParameter.languageCodePointer,
+    get: _getLanguageCode,
+    set: _setLanguageCode,
   );
 
-  static const description = Field<CollectionFilterParameter, StringOperators?>(
-    'description',
-    _$description,
-  );
-
-  static const id = Field<CollectionFilterParameter, IdOperators?>('id', _$id);
-
-  static const languageCode =
-      Field<CollectionFilterParameter, StringOperators?>(
-        'languageCode',
-        _$languageCode,
+  static const ZorphyField<CollectionFilterParameter, StringOperators?> name =
+      ZorphyField<CollectionFilterParameter, StringOperators?>(
+        name: 'name',
+        jsonKey: 'name',
+        pointer: CollectionFilterParameter.namePointer,
+        get: _getName,
+        set: _setName,
       );
 
-  static const name = Field<CollectionFilterParameter, StringOperators?>(
-    'name',
-    _$name,
+  static const ZorphyField<CollectionFilterParameter, IdOperators?> parentId =
+      ZorphyField<CollectionFilterParameter, IdOperators?>(
+        name: 'parentId',
+        jsonKey: 'parentId',
+        pointer: CollectionFilterParameter.parentIdPointer,
+        get: _getParentId,
+        set: _setParentId,
+      );
+
+  static const ZorphyField<CollectionFilterParameter, NumberOperators?>
+  position = ZorphyField<CollectionFilterParameter, NumberOperators?>(
+    name: 'position',
+    jsonKey: 'position',
+    pointer: CollectionFilterParameter.positionPointer,
+    get: _getPosition,
+    set: _setPosition,
   );
 
-  static const parentId = Field<CollectionFilterParameter, IdOperators?>(
-    'parentId',
-    _$parentId,
+  static const ZorphyField<CollectionFilterParameter, StringOperators?> slug =
+      ZorphyField<CollectionFilterParameter, StringOperators?>(
+        name: 'slug',
+        jsonKey: 'slug',
+        pointer: CollectionFilterParameter.slugPointer,
+        get: _getSlug,
+        set: _setSlug,
+      );
+
+  static const ZorphyField<CollectionFilterParameter, DateOperators?>
+  updatedAt = ZorphyField<CollectionFilterParameter, DateOperators?>(
+    name: 'updatedAt',
+    jsonKey: 'updatedAt',
+    pointer: CollectionFilterParameter.updatedAtPointer,
+    get: _getUpdatedAt,
+    set: _setUpdatedAt,
   );
 
-  static const position = Field<CollectionFilterParameter, NumberOperators?>(
-    'position',
-    _$position,
-  );
+  static final List<ZorphyField<CollectionFilterParameter, Object?>> all =
+      List.unmodifiable([
+        and.asObject,
+        or.asObject,
+        createdAt.asObject,
+        description.asObject,
+        id.asObject,
+        languageCode.asObject,
+        name.asObject,
+        parentId.asObject,
+        position.asObject,
+        slug.asObject,
+        updatedAt.asObject,
+      ]);
 
-  static const slug = Field<CollectionFilterParameter, StringOperators?>(
-    'slug',
-    _$slug,
-  );
+  static List<CollectionFilterParameter>? _getAnd(
+    CollectionFilterParameter root,
+  ) => root.and;
 
-  static const updatedAt = Field<CollectionFilterParameter, DateOperators?>(
-    'updatedAt',
-    _$updatedAt,
-  );
+  static CollectionFilterParameter _setAnd(
+    CollectionFilterParameter root,
+    List<CollectionFilterParameter>? value,
+  ) => root.copyWith(and: value);
 
-  static List<CollectionFilterParameter>? _$and(CollectionFilterParameter e) {
-    return e.and;
-  }
+  static List<CollectionFilterParameter>? _getOr(
+    CollectionFilterParameter root,
+  ) => root.or;
 
-  static List<CollectionFilterParameter>? _$or(CollectionFilterParameter e) {
-    return e.or;
-  }
+  static CollectionFilterParameter _setOr(
+    CollectionFilterParameter root,
+    List<CollectionFilterParameter>? value,
+  ) => root.copyWith(or: value);
 
-  static DateOperators? _$createdAt(CollectionFilterParameter e) {
-    return e.createdAt;
-  }
+  static DateOperators? _getCreatedAt(CollectionFilterParameter root) =>
+      root.createdAt;
 
-  static StringOperators? _$description(CollectionFilterParameter e) {
-    return e.description;
-  }
+  static CollectionFilterParameter _setCreatedAt(
+    CollectionFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(createdAt: value);
 
-  static IdOperators? _$id(CollectionFilterParameter e) {
-    return e.id;
-  }
+  static StringOperators? _getDescription(CollectionFilterParameter root) =>
+      root.description;
 
-  static StringOperators? _$languageCode(CollectionFilterParameter e) {
-    return e.languageCode;
-  }
+  static CollectionFilterParameter _setDescription(
+    CollectionFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(description: value);
 
-  static StringOperators? _$name(CollectionFilterParameter e) {
-    return e.name;
-  }
+  static IdOperators? _getId(CollectionFilterParameter root) => root.id;
 
-  static IdOperators? _$parentId(CollectionFilterParameter e) {
-    return e.parentId;
-  }
+  static CollectionFilterParameter _setId(
+    CollectionFilterParameter root,
+    IdOperators? value,
+  ) => root.copyWith(id: value);
 
-  static NumberOperators? _$position(CollectionFilterParameter e) {
-    return e.position;
-  }
+  static StringOperators? _getLanguageCode(CollectionFilterParameter root) =>
+      root.languageCode;
 
-  static StringOperators? _$slug(CollectionFilterParameter e) {
-    return e.slug;
-  }
+  static CollectionFilterParameter _setLanguageCode(
+    CollectionFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(languageCode: value);
 
-  static DateOperators? _$updatedAt(CollectionFilterParameter e) {
-    return e.updatedAt;
-  }
-}
+  static StringOperators? _getName(CollectionFilterParameter root) => root.name;
 
-extension CollectionFilterParameterCompareE on CollectionFilterParameter {
-  Map<String, dynamic> compareToCollectionFilterParameter(
-    CollectionFilterParameter other,
-  ) {
-    final Map<String, dynamic> diff = {};
+  static CollectionFilterParameter _setName(
+    CollectionFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(name: value);
 
-    if (and != other.and) {
-      diff['and'] = () => other.and;
-    }
+  static IdOperators? _getParentId(CollectionFilterParameter root) =>
+      root.parentId;
 
-    if (or != other.or) {
-      diff['or'] = () => other.or;
-    }
+  static CollectionFilterParameter _setParentId(
+    CollectionFilterParameter root,
+    IdOperators? value,
+  ) => root.copyWith(parentId: value);
 
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
+  static NumberOperators? _getPosition(CollectionFilterParameter root) =>
+      root.position;
 
-    if (description != other.description) {
-      diff['description'] = () => other.description;
-    }
+  static CollectionFilterParameter _setPosition(
+    CollectionFilterParameter root,
+    NumberOperators? value,
+  ) => root.copyWith(position: value);
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  static StringOperators? _getSlug(CollectionFilterParameter root) => root.slug;
 
-    if (languageCode != other.languageCode) {
-      diff['languageCode'] = () => other.languageCode;
-    }
+  static CollectionFilterParameter _setSlug(
+    CollectionFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(slug: value);
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
+  static DateOperators? _getUpdatedAt(CollectionFilterParameter root) =>
+      root.updatedAt;
 
-    if (parentId != other.parentId) {
-      diff['parentId'] = () => other.parentId;
-    }
-
-    if (position != other.position) {
-      diff['position'] = () => other.position;
-    }
-
-    if (slug != other.slug) {
-      diff['slug'] = () => other.slug;
-    }
-
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
-    }
-    return diff;
-  }
+  static CollectionFilterParameter _setUpdatedAt(
+    CollectionFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(updatedAt: value);
 }

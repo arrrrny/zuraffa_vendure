@@ -4,11 +4,10 @@ import '../enums/language_code.dart';
 import '../product_option_translation/product_option_translation.dart';
 
 part 'product_option.zorphy.dart';
-part 'product_option.g.dart';
 
 /// Vendure `ProductOption` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $ProductOption {
   String get code;
   DateTime get createdAt;

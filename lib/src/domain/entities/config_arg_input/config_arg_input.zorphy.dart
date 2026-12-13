@@ -1,179 +1,292 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'config_arg_input.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class ConfigArgInput {
-  ConfigArgInput({required String this.name, required String this.value});
-
-  factory ConfigArgInput.fromJson(Map<String, dynamic> json) =>
-      _$ConfigArgInputFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class ConfigArgInput implements ZorphyValueBase {
+  const ConfigArgInput.fromTrusted({required this.name, required this.value});
 
   final String name;
 
   final String value;
 
-  ConfigArgInput copyWith({String? name, String? value}) {
-    return ConfigArgInput(name: name ?? this.name, value: value ?? this.value);
-  }
+  static const ConfigArgInputLenses lenses = ConfigArgInputLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  ConfigArgInput copyWithField<T>(Field<ConfigArgInput, T> field, T value) {
-    switch (field.name) {
-      case 'name':
-        return copyWith(name: value as String);
-      case 'value':
-        return copyWith(value: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'ConfigArgInput has no settable field with this name',
-        );
-    }
-  }
+  static const String namePointer = '/name';
 
-  ConfigArgInput copyWithConfigArgInput({String? name, String? value}) {
-    return copyWith(name: name, value: value);
-  }
+  static const String valuePointer = '/value';
 
-  ConfigArgInput patchWithConfigArgInput([ConfigArgInputPatch? patchInput]) {
-    final _patcher = patchInput ?? ConfigArgInputPatch();
-    final _patchMap = _patcher.patchMap;
-    return ConfigArgInput(
-      name: _patchMap.containsKey(ConfigArgInput$.name_)
-          ? ((_patchMap[ConfigArgInput$.name_] is Function)
-                    ? _patchMap[ConfigArgInput$.name_](this.name)
-                    : (_patchMap[ConfigArgInput$.name_] is Patch)
-                    ? _patchMap[ConfigArgInput$.name_].applyTo(this.name)
-                    : _patchMap[ConfigArgInput$.name_])
-                as String
-          : this.name,
-      value: _patchMap.containsKey(ConfigArgInput$.value)
-          ? ((_patchMap[ConfigArgInput$.value] is Function)
-                    ? _patchMap[ConfigArgInput$.value](this.value)
-                    : (_patchMap[ConfigArgInput$.value] is Patch)
-                    ? _patchMap[ConfigArgInput$.value].applyTo(this.value)
-                    : _patchMap[ConfigArgInput$.value])
-                as String
-          : this.value,
-    );
-  }
+  ConfigArgInputCopyWith get copyWith => _ConfigArgInputCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ConfigArgInput &&
-        name == other.name &&
-        value == other.value;
+        this.name == other.name &&
+        this.value == other.value;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.name, this.value);
-  }
+  int get hashCode => Object.hashAll([name, value]);
 
   @override
-  String toString() {
-    return 'ConfigArgInput(' + 'name: ${name}' + ', ' + 'value: ${value})';
-  }
+  String toString() => 'ConfigArgInput(name: ${name}, value: ${value})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$ConfigArgInputToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<ConfigArgInput> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<ConfigArgInput>(
+        targetType: 'ConfigArgInput',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'name', 'value'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_name = rawMap['name'];
+    final String? _name = _boundaryAs<String>(
+      raw_name,
+      namePointer,
+      violations,
+    );
+    final Object? raw_value = rawMap['value'];
+    final String? _value = _boundaryAs<String>(
+      raw_value,
+      valuePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ConfigArgInput>(
+        targetType: 'ConfigArgInput',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ConfigArgInput>(
+      ConfigArgInput.fromTrusted(name: _name!, value: _value!),
+    );
   }
-}
 
-extension ConfigArgInputPropertyHelpers on ConfigArgInput {
-  bool get hasName {
-    return this.name.isNotEmpty;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding ConfigArgInput',
+      );
+    }
+    final map = <String, Object?>{};
+    map['name'] = this.name;
+    map['value'] = this.value;
+    return map;
   }
 
-  bool get noName {
-    return this.name.isEmpty;
+  static ZorphyBoundaryResult<ConfigArgInput> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return ConfigArgInput.fromWire(json);
   }
 
-  bool get hasValue {
-    return this.value.isNotEmpty;
-  }
-
-  bool get noValue {
-    return this.value.isEmpty;
-  }
-}
-
-extension ConfigArgInputSerialization on ConfigArgInput {
   Map<String, dynamic> toJson() {
-    return _$ConfigArgInputToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [ConfigArgInput].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<ConfigArgInput, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      namePointer => ZorphyLens<ConfigArgInput, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as String),
+      ),
+      valuePointer => ZorphyLens<ConfigArgInput, Object?>(
+        path: valuePointer,
+        get: (root) => root.value,
+        set: (root, value) => root.copyWith(value: value as String),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum ConfigArgInput$ { name_, value }
+abstract interface class ConfigArgInputCopyWith {
+  ConfigArgInput call({String? name, String? value});
+}
 
-class ConfigArgInputPatch extends PatchBase<ConfigArgInput, ConfigArgInput$> {
-  ConfigArgInput applyTo(ConfigArgInput entity) {
-    return entity.patchWithConfigArgInput(this);
-  }
+final class _ConfigArgInputCopyWith implements ConfigArgInputCopyWith {
+  const _ConfigArgInputCopyWith(this._value);
 
-  ConfigArgInputPatch withName(String? value) {
-    patchMap[ConfigArgInput$.name_] = value;
-    return this;
-  }
+  final ConfigArgInput _value;
 
-  ConfigArgInputPatch withValue(String? value) {
-    patchMap[ConfigArgInput$.value] = value;
-    return this;
+  @override
+  ConfigArgInput call({Object? name, Object? value}) {
+    _value;
+    return ConfigArgInput.fromTrusted(
+      name: name == null ? _value.name : name as String,
+      value: value == null ? _value.value : value as String,
+    );
   }
 }
 
-/// Field descriptors for [ConfigArgInput] query construction
+class ConfigArgInputMockData {
+  ConfigArgInputMockData._();
+
+  static ConfigArgInput single({int seed = 0, int depth = 0}) {
+    return ConfigArgInput.fromTrusted(
+      name: 'name-${seed}',
+      value: 'value-${seed}',
+    );
+  }
+
+  static ConfigArgInput? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<ConfigArgInput> list({int count = 10}) {
+    return List<ConfigArgInput>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [ConfigArgInput] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `ConfigArgInput.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ConfigArgInputLenses {
+  const ConfigArgInputLenses();
+
+  ZorphyLens<ConfigArgInput, String> get name =>
+      const ZorphyLens<ConfigArgInput, String>(
+        path: ConfigArgInput.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static String _getName(ConfigArgInput root) => root.name;
+
+  static ConfigArgInput _setName(ConfigArgInput root, String value) =>
+      root.copyWith(name: value);
+
+  ZorphyLens<ConfigArgInput, String> get value =>
+      const ZorphyLens<ConfigArgInput, String>(
+        path: ConfigArgInput.valuePointer,
+        get: _getValue,
+        set: _setValue,
+      );
+
+  static String _getValue(ConfigArgInput root) => root.value;
+
+  static ConfigArgInput _setValue(ConfigArgInput root, String value) =>
+      root.copyWith(value: value);
+}
+
+/// Typed field descriptors over [ConfigArgInput] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `ConfigArgInputFields.all`.
 abstract final class ConfigArgInputFields {
-  static const name = Field<ConfigArgInput, String>('name', _$name);
+  static const ZorphyField<ConfigArgInput, String> name =
+      ZorphyField<ConfigArgInput, String>(
+        name: 'name',
+        jsonKey: 'name',
+        pointer: ConfigArgInput.namePointer,
+        get: _getName,
+        set: _setName,
+      );
 
-  static const value = Field<ConfigArgInput, String>('value', _$value);
+  static const ZorphyField<ConfigArgInput, String> value =
+      ZorphyField<ConfigArgInput, String>(
+        name: 'value',
+        jsonKey: 'value',
+        pointer: ConfigArgInput.valuePointer,
+        get: _getValue,
+        set: _setValue,
+      );
 
-  static String _$name(ConfigArgInput e) {
-    return e.name;
-  }
+  static final List<ZorphyField<ConfigArgInput, Object?>> all =
+      List.unmodifiable([name.asObject, value.asObject]);
 
-  static String _$value(ConfigArgInput e) {
-    return e.value;
-  }
-}
+  static String _getName(ConfigArgInput root) => root.name;
 
-extension ConfigArgInputCompareE on ConfigArgInput {
-  Map<String, dynamic> compareToConfigArgInput(ConfigArgInput other) {
-    final Map<String, dynamic> diff = {};
+  static ConfigArgInput _setName(ConfigArgInput root, String value) =>
+      root.copyWith(name: value);
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
+  static String _getValue(ConfigArgInput root) => root.value;
 
-    if (value != other.value) {
-      diff['value'] = () => other.value;
-    }
-    return diff;
-  }
+  static ConfigArgInput _setValue(ConfigArgInput root, String value) =>
+      root.copyWith(value: value);
 }

@@ -1,30 +1,31 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'region.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class Region {
-  Region({
-    required String this.id,
-    required DateTime this.createdAt,
-    required DateTime this.updatedAt,
-    required String this.languageCode,
-    required String this.code,
-    required String this.type,
-    required String this.name,
-    required bool this.enabled,
-    Region? this.parent,
-    String? this.parentId,
-    required List<RegionTranslation> this.translations,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory Region.fromJson(Map<String, dynamic> json) => _$RegionFromJson(json);
+final class Region implements ZorphyEntityBase<String> {
+  Region.fromTrusted({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.languageCode,
+    required this.code,
+    required this.type,
+    required this.name,
+    required this.enabled,
+    this.parent,
+    this.parentId,
+    required List<RegionTranslation> translations,
+  }) : translations = List<RegionTranslation>.of(translations);
 
   final String id;
 
@@ -48,579 +49,1832 @@ class Region {
 
   final List<RegionTranslation> translations;
 
-  Region copyWith({
-    String? id,
-    DateTime? createdAt,
-    DateTime? updatedAt,
-    String? languageCode,
-    String? code,
-    String? type,
-    String? name,
-    bool? enabled,
-    Region? parent,
-    String? parentId,
-    List<RegionTranslation>? translations,
-  }) {
-    return Region(
-      id: id ?? this.id,
-      createdAt: createdAt ?? this.createdAt,
-      updatedAt: updatedAt ?? this.updatedAt,
-      languageCode: languageCode ?? this.languageCode,
-      code: code ?? this.code,
-      type: type ?? this.type,
-      name: name ?? this.name,
-      enabled: enabled ?? this.enabled,
-      parent: parent ?? this.parent,
-      parentId: parentId ?? this.parentId,
-      translations: translations ?? this.translations,
-    );
-  }
+  static const RegionLenses lenses = RegionLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  Region copyWithField<T>(Field<Region, T> field, T value) {
-    switch (field.name) {
-      case 'id':
-        return copyWith(id: value as String);
-      case 'createdAt':
-        return copyWith(createdAt: value as DateTime);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as DateTime);
-      case 'languageCode':
-        return copyWith(languageCode: value as String);
-      case 'code':
-        return copyWith(code: value as String);
-      case 'type':
-        return copyWith(type: value as String);
-      case 'name':
-        return copyWith(name: value as String);
-      case 'enabled':
-        return copyWith(enabled: value as bool);
-      case 'parent':
-        return copyWith(parent: value as Region?);
-      case 'parentId':
-        return copyWith(parentId: value as String?);
-      case 'translations':
-        return copyWith(translations: value as List<RegionTranslation>);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'Region has no settable field with this name',
-        );
-    }
-  }
+  static const ZorphySingleKeyDescriptor<Region> descriptor =
+      _RegionDescriptor._();
 
-  Region copyWithRegion({
-    String? id,
-    DateTime? createdAt,
-    DateTime? updatedAt,
-    String? languageCode,
-    String? code,
-    String? type,
-    String? name,
-    bool? enabled,
-    Region? parent,
-    String? parentId,
-    List<RegionTranslation>? translations,
-  }) {
-    return copyWith(
-      id: id,
-      createdAt: createdAt,
-      updatedAt: updatedAt,
-      languageCode: languageCode,
-      code: code,
-      type: type,
-      name: name,
-      enabled: enabled,
-      parent: parent,
-      parentId: parentId,
-      translations: translations,
-    );
-  }
+  static const String idPointer = '/id';
 
-  Region patchWithRegion([RegionPatch? patchInput]) {
-    final _patcher = patchInput ?? RegionPatch();
-    final _patchMap = _patcher.patchMap;
-    return Region(
-      id: _patchMap.containsKey(Region$.id)
-          ? ((_patchMap[Region$.id] is Function)
-                    ? _patchMap[Region$.id](this.id)
-                    : (_patchMap[Region$.id] is Patch)
-                    ? _patchMap[Region$.id].applyTo(this.id)
-                    : _patchMap[Region$.id])
-                as String
-          : this.id,
-      createdAt: _patchMap.containsKey(Region$.createdAt)
-          ? ((_patchMap[Region$.createdAt] is Function)
-                    ? _patchMap[Region$.createdAt](this.createdAt)
-                    : (_patchMap[Region$.createdAt] is Patch)
-                    ? _patchMap[Region$.createdAt].applyTo(this.createdAt)
-                    : _patchMap[Region$.createdAt])
-                as DateTime
-          : this.createdAt,
-      updatedAt: _patchMap.containsKey(Region$.updatedAt)
-          ? ((_patchMap[Region$.updatedAt] is Function)
-                    ? _patchMap[Region$.updatedAt](this.updatedAt)
-                    : (_patchMap[Region$.updatedAt] is Patch)
-                    ? _patchMap[Region$.updatedAt].applyTo(this.updatedAt)
-                    : _patchMap[Region$.updatedAt])
-                as DateTime
-          : this.updatedAt,
-      languageCode: _patchMap.containsKey(Region$.languageCode)
-          ? ((_patchMap[Region$.languageCode] is Function)
-                    ? _patchMap[Region$.languageCode](this.languageCode)
-                    : (_patchMap[Region$.languageCode] is Patch)
-                    ? _patchMap[Region$.languageCode].applyTo(this.languageCode)
-                    : _patchMap[Region$.languageCode])
-                as String
-          : this.languageCode,
-      code: _patchMap.containsKey(Region$.code)
-          ? ((_patchMap[Region$.code] is Function)
-                    ? _patchMap[Region$.code](this.code)
-                    : (_patchMap[Region$.code] is Patch)
-                    ? _patchMap[Region$.code].applyTo(this.code)
-                    : _patchMap[Region$.code])
-                as String
-          : this.code,
-      type: _patchMap.containsKey(Region$.type)
-          ? ((_patchMap[Region$.type] is Function)
-                    ? _patchMap[Region$.type](this.type)
-                    : (_patchMap[Region$.type] is Patch)
-                    ? _patchMap[Region$.type].applyTo(this.type)
-                    : _patchMap[Region$.type])
-                as String
-          : this.type,
-      name: _patchMap.containsKey(Region$.name_)
-          ? ((_patchMap[Region$.name_] is Function)
-                    ? _patchMap[Region$.name_](this.name)
-                    : (_patchMap[Region$.name_] is Patch)
-                    ? _patchMap[Region$.name_].applyTo(this.name)
-                    : _patchMap[Region$.name_])
-                as String
-          : this.name,
-      enabled: _patchMap.containsKey(Region$.enabled)
-          ? ((_patchMap[Region$.enabled] is Function)
-                    ? _patchMap[Region$.enabled](this.enabled)
-                    : (_patchMap[Region$.enabled] is Patch)
-                    ? _patchMap[Region$.enabled].applyTo(this.enabled)
-                    : _patchMap[Region$.enabled])
-                as bool
-          : this.enabled,
-      parent: _patchMap.containsKey(Region$.parent)
-          ? ((_patchMap[Region$.parent] is Function)
-                    ? _patchMap[Region$.parent](this.parent)
-                    : (_patchMap[Region$.parent] is Patch)
-                    ? _patchMap[Region$.parent].applyTo(this.parent)
-                    : _patchMap[Region$.parent])
-                as Region?
-          : this.parent,
-      parentId: _patchMap.containsKey(Region$.parentId)
-          ? ((_patchMap[Region$.parentId] is Function)
-                    ? _patchMap[Region$.parentId](this.parentId)
-                    : (_patchMap[Region$.parentId] is Patch)
-                    ? _patchMap[Region$.parentId].applyTo(this.parentId)
-                    : _patchMap[Region$.parentId])
-                as String?
-          : this.parentId,
-      translations: _patchMap.containsKey(Region$.translations)
-          ? ((_patchMap[Region$.translations] is Function)
-                    ? _patchMap[Region$.translations](this.translations)
-                    : (_patchMap[Region$.translations] is Patch)
-                    ? _patchMap[Region$.translations].applyTo(this.translations)
-                    : _patchMap[Region$.translations])
-                as List<RegionTranslation>
-          : this.translations,
-    );
-  }
+  static const String createdAtPointer = '/createdAt';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  static const String languageCodePointer = '/languageCode';
+
+  static const String codePointer = '/code';
+
+  static const String typePointer = '/type';
+
+  static const String namePointer = '/name';
+
+  static const String enabledPointer = '/enabled';
+
+  static const String parentPointer = '/parent';
+
+  static const String parentIdPointer = '/parentId';
+
+  static const String translationsPointer = '/translations';
+
+  RegionCopyWith get copyWith => _RegionCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is Region &&
-        id == other.id &&
-        createdAt == other.createdAt &&
-        updatedAt == other.updatedAt &&
-        languageCode == other.languageCode &&
-        code == other.code &&
-        type == other.type &&
-        name == other.name &&
-        enabled == other.enabled &&
-        parent == other.parent &&
-        parentId == other.parentId &&
-        translations == other.translations;
+        this.id == other.id &&
+        this.createdAt == other.createdAt &&
+        this.updatedAt == other.updatedAt &&
+        this.languageCode == other.languageCode &&
+        this.code == other.code &&
+        this.type == other.type &&
+        this.name == other.name &&
+        this.enabled == other.enabled &&
+        this.parent == other.parent &&
+        this.parentId == other.parentId &&
+        ZorphyCollections.equals(this.translations, other.translations);
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.id,
-      this.createdAt,
-      this.updatedAt,
-      this.languageCode,
-      this.code,
-      this.type,
-      this.name,
-      this.enabled,
-      this.parent,
-      this.parentId,
-      this.translations,
+  int get hashCode => Object.hashAll([
+    id,
+    createdAt,
+    updatedAt,
+    languageCode,
+    code,
+    type,
+    name,
+    enabled,
+    parent,
+    parentId,
+    ZorphyCollections.hash(translations),
+  ]);
+
+  @override
+  String toString() =>
+      'Region(id: ${id}, createdAt: ${createdAt}, updatedAt: ${updatedAt}, languageCode: ${languageCode}, code: ${code}, type: ${type}, name: ${name}, enabled: ${enabled}, parent: ${parent}, parentId: ${parentId}, translations: ${translations})';
+
+  String get principalKey => id;
+
+  static ZorphyBoundaryResult<Region> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<Region>(
+        targetType: 'Region',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'id',
+          'createdAt',
+          'updatedAt',
+          'languageCode',
+          'code',
+          'type',
+          'name',
+          'enabled',
+          'parent',
+          'parentId',
+          'translations',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_id = rawMap['id'];
+    final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
+    final Object? raw_createdAt = rawMap['createdAt'];
+    final DateTime? _createdAt = _boundaryDateTime(
+      raw_createdAt,
+      createdAtPointer,
+      violations,
+    );
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    final DateTime? _updatedAt = _boundaryDateTime(
+      raw_updatedAt,
+      updatedAtPointer,
+      violations,
+    );
+    final Object? raw_languageCode = rawMap['languageCode'];
+    final String? _languageCode = _boundaryAs<String>(
+      raw_languageCode,
+      languageCodePointer,
+      violations,
+    );
+    final Object? raw_code = rawMap['code'];
+    final String? _code = _boundaryAs<String>(
+      raw_code,
+      codePointer,
+      violations,
+    );
+    final Object? raw_type = rawMap['type'];
+    final String? _type = _boundaryAs<String>(
+      raw_type,
+      typePointer,
+      violations,
+    );
+    final Object? raw_name = rawMap['name'];
+    final String? _name = _boundaryAs<String>(
+      raw_name,
+      namePointer,
+      violations,
+    );
+    final Object? raw_enabled = rawMap['enabled'];
+    final bool? _enabled = _boundaryAs<bool>(
+      raw_enabled,
+      enabledPointer,
+      violations,
+    );
+    final Object? raw_parent = rawMap['parent'];
+    Region? _parent;
+    if (raw_parent != null) {
+      final map_parent = _boundaryObject(raw_parent, parentPointer, violations);
+      if (map_parent != null) {
+        Region.fromWire(
+          map_parent,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _parent = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, parentPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_parentId = rawMap['parentId'];
+    String? _parentId;
+    if (raw_parentId != null) {
+      _parentId = _boundaryAs<String>(
+        raw_parentId,
+        parentIdPointer,
+        violations,
+      );
+    }
+    final Object? raw_translations = rawMap['translations'];
+    List<RegionTranslation>? _translations;
+    final list_translations = _boundaryList(
+      raw_translations,
+      translationsPointer,
+      violations,
+    );
+    if (list_translations != null) {
+      final decoded_translations = <RegionTranslation>[];
+      for (var i = 0; i < list_translations.length; i++) {
+        final path_translations = translationsPointer + '[$i]';
+        final element_translations = _boundaryObject(
+          list_translations[i],
+          path_translations,
+          violations,
+        );
+        if (element_translations != null) {
+          RegionTranslation.fromWire(
+            element_translations,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_translations.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_translations),
+            ),
+          );
+        }
+      }
+      _translations = decoded_translations;
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<Region>(targetType: 'Region', violations: violations);
+    }
+    return BoundaryOk<Region>(
+      Region.fromTrusted(
+        id: _id!,
+        createdAt: _createdAt!,
+        updatedAt: _updatedAt!,
+        languageCode: _languageCode!,
+        code: _code!,
+        type: _type!,
+        name: _name!,
+        enabled: _enabled!,
+        parent: _parent,
+        parentId: _parentId,
+        translations: _translations!,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding Region',
+      );
+    }
+    final map = <String, Object?>{};
+    map['id'] = this.id;
+    map['createdAt'] = this.createdAt.toIso8601String();
+    map['updatedAt'] = this.updatedAt.toIso8601String();
+    map['languageCode'] = this.languageCode;
+    map['code'] = this.code;
+    map['type'] = this.type;
+    map['name'] = this.name;
+    map['enabled'] = this.enabled;
+    final _parent = this.parent;
+    if (_parent != null) {
+      map['parent'] = _parent.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _parentId = this.parentId;
+    if (_parentId != null) {
+      map['parentId'] = _parentId;
+    }
+    map['translations'] = this.translations
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    return map;
+  }
+
+  static ZorphyBoundaryResult<Region> fromJson(Map<String, dynamic> json) {
+    return Region.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [Region].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<Region, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      idPointer => ZorphyLens<Region, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String),
+      ),
+      createdAtPointer => ZorphyLens<Region, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as DateTime),
+      ),
+      updatedAtPointer => ZorphyLens<Region, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as DateTime),
+      ),
+      languageCodePointer => ZorphyLens<Region, Object?>(
+        path: languageCodePointer,
+        get: (root) => root.languageCode,
+        set: (root, value) => root.copyWith(languageCode: value as String),
+      ),
+      codePointer => ZorphyLens<Region, Object?>(
+        path: codePointer,
+        get: (root) => root.code,
+        set: (root, value) => root.copyWith(code: value as String),
+      ),
+      typePointer => ZorphyLens<Region, Object?>(
+        path: typePointer,
+        get: (root) => root.type,
+        set: (root, value) => root.copyWith(type: value as String),
+      ),
+      namePointer => ZorphyLens<Region, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as String),
+      ),
+      enabledPointer => ZorphyLens<Region, Object?>(
+        path: enabledPointer,
+        get: (root) => root.enabled,
+        set: (root, value) => root.copyWith(enabled: value as bool),
+      ),
+      parentPointer => ZorphyLens<Region, Object?>(
+        path: parentPointer,
+        get: (root) => root.parent,
+        set: (root, value) => root.copyWith(parent: value as Region?),
+      ),
+      parentIdPointer => ZorphyLens<Region, Object?>(
+        path: parentIdPointer,
+        get: (root) => root.parentId,
+        set: (root, value) => root.copyWith(parentId: value as String?),
+      ),
+      translationsPointer => ZorphyLens<Region, Object?>(
+        path: translationsPointer,
+        get: (root) => root.translations,
+        set: (root, value) =>
+            root.copyWith(translations: value as List<RegionTranslation>),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class RegionCopyWith {
+  Region call({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    String? languageCode,
+    String? code,
+    String? type,
+    String? name,
+    bool? enabled,
+    Region? parent,
+    String? parentId,
+    List<RegionTranslation>? translations,
+  });
+}
+
+final class _RegionCopyWith implements RegionCopyWith {
+  const _RegionCopyWith(this._value);
+
+  final Region _value;
+
+  @override
+  Region call({
+    Object? id,
+    Object? createdAt,
+    Object? updatedAt,
+    Object? languageCode,
+    Object? code,
+    Object? type,
+    Object? name,
+    Object? enabled,
+    Object? parent = _sentinel,
+    Object? parentId = _sentinel,
+    Object? translations,
+  }) {
+    _value;
+    return Region.fromTrusted(
+      id: id == null ? _value.id : id as String,
+      createdAt: createdAt == null ? _value.createdAt : createdAt as DateTime,
+      updatedAt: updatedAt == null ? _value.updatedAt : updatedAt as DateTime,
+      languageCode: languageCode == null
+          ? _value.languageCode
+          : languageCode as String,
+      code: code == null ? _value.code : code as String,
+      type: type == null ? _value.type : type as String,
+      name: name == null ? _value.name : name as String,
+      enabled: enabled == null ? _value.enabled : enabled as bool,
+      parent: _zorphyCopyWithIdentical(parent, _sentinel)
+          ? _value.parent
+          : parent as Region?,
+      parentId: _zorphyCopyWithIdentical(parentId, _sentinel)
+          ? _value.parentId
+          : parentId as String?,
+      translations: translations == null
+          ? _value.translations
+          : translations as List<RegionTranslation>,
+    );
+  }
+}
+
+final class RegionPatch implements ZorphyPatch<Region> {
+  RegionPatch({
+    PatchValue<String> id = const PatchValue.unchanged(),
+    PatchValue<DateTime> createdAt = const PatchValue.unchanged(),
+    PatchValue<DateTime> updatedAt = const PatchValue.unchanged(),
+    PatchValue<String> languageCode = const PatchValue.unchanged(),
+    PatchValue<String> code = const PatchValue.unchanged(),
+    PatchValue<String> type = const PatchValue.unchanged(),
+    PatchValue<String> name = const PatchValue.unchanged(),
+    PatchValue<bool> enabled = const PatchValue.unchanged(),
+    PatchValue<Region?> parent = const PatchValue.unchanged(),
+    PatchValue<String?> parentId = const PatchValue.unchanged(),
+    PatchValue<List<RegionTranslation>> translations =
+        const PatchValue.unchanged(),
+  }) : id = id,
+       createdAt = createdAt,
+       updatedAt = updatedAt,
+       languageCode = languageCode,
+       code = code,
+       type = type,
+       name = name,
+       enabled = enabled,
+       parent = parent,
+       parentId = parentId,
+       translations = translations;
+
+  final PatchValue<String> id;
+
+  final PatchValue<DateTime> createdAt;
+
+  final PatchValue<DateTime> updatedAt;
+
+  final PatchValue<String> languageCode;
+
+  final PatchValue<String> code;
+
+  final PatchValue<String> type;
+
+  final PatchValue<String> name;
+
+  final PatchValue<bool> enabled;
+
+  final PatchValue<Region?> parent;
+
+  final PatchValue<String?> parentId;
+
+  final PatchValue<List<RegionTranslation>> translations;
+
+  RegionPatch withId(String value) {
+    return RegionPatch(
+      id: PatchValue.set(value),
+      createdAt: this.createdAt,
+      updatedAt: this.updatedAt,
+      languageCode: this.languageCode,
+      code: this.code,
+      type: this.type,
+      name: this.name,
+      enabled: this.enabled,
+      parent: this.parent,
+      parentId: this.parentId,
+      translations: this.translations,
+    );
+  }
+
+  RegionPatch withCreatedAt(DateTime value) {
+    return RegionPatch(
+      id: this.id,
+      createdAt: PatchValue.set(value),
+      updatedAt: this.updatedAt,
+      languageCode: this.languageCode,
+      code: this.code,
+      type: this.type,
+      name: this.name,
+      enabled: this.enabled,
+      parent: this.parent,
+      parentId: this.parentId,
+      translations: this.translations,
+    );
+  }
+
+  RegionPatch withUpdatedAt(DateTime value) {
+    return RegionPatch(
+      id: this.id,
+      createdAt: this.createdAt,
+      updatedAt: PatchValue.set(value),
+      languageCode: this.languageCode,
+      code: this.code,
+      type: this.type,
+      name: this.name,
+      enabled: this.enabled,
+      parent: this.parent,
+      parentId: this.parentId,
+      translations: this.translations,
+    );
+  }
+
+  RegionPatch withLanguageCode(String value) {
+    return RegionPatch(
+      id: this.id,
+      createdAt: this.createdAt,
+      updatedAt: this.updatedAt,
+      languageCode: PatchValue.set(value),
+      code: this.code,
+      type: this.type,
+      name: this.name,
+      enabled: this.enabled,
+      parent: this.parent,
+      parentId: this.parentId,
+      translations: this.translations,
+    );
+  }
+
+  RegionPatch withCode(String value) {
+    return RegionPatch(
+      id: this.id,
+      createdAt: this.createdAt,
+      updatedAt: this.updatedAt,
+      languageCode: this.languageCode,
+      code: PatchValue.set(value),
+      type: this.type,
+      name: this.name,
+      enabled: this.enabled,
+      parent: this.parent,
+      parentId: this.parentId,
+      translations: this.translations,
+    );
+  }
+
+  RegionPatch withType(String value) {
+    return RegionPatch(
+      id: this.id,
+      createdAt: this.createdAt,
+      updatedAt: this.updatedAt,
+      languageCode: this.languageCode,
+      code: this.code,
+      type: PatchValue.set(value),
+      name: this.name,
+      enabled: this.enabled,
+      parent: this.parent,
+      parentId: this.parentId,
+      translations: this.translations,
+    );
+  }
+
+  RegionPatch withName(String value) {
+    return RegionPatch(
+      id: this.id,
+      createdAt: this.createdAt,
+      updatedAt: this.updatedAt,
+      languageCode: this.languageCode,
+      code: this.code,
+      type: this.type,
+      name: PatchValue.set(value),
+      enabled: this.enabled,
+      parent: this.parent,
+      parentId: this.parentId,
+      translations: this.translations,
+    );
+  }
+
+  RegionPatch withEnabled(bool value) {
+    return RegionPatch(
+      id: this.id,
+      createdAt: this.createdAt,
+      updatedAt: this.updatedAt,
+      languageCode: this.languageCode,
+      code: this.code,
+      type: this.type,
+      name: this.name,
+      enabled: PatchValue.set(value),
+      parent: this.parent,
+      parentId: this.parentId,
+      translations: this.translations,
+    );
+  }
+
+  RegionPatch withParent(Region? value) {
+    return RegionPatch(
+      id: this.id,
+      createdAt: this.createdAt,
+      updatedAt: this.updatedAt,
+      languageCode: this.languageCode,
+      code: this.code,
+      type: this.type,
+      name: this.name,
+      enabled: this.enabled,
+      parent: PatchValue.set(value),
+      parentId: this.parentId,
+      translations: this.translations,
+    );
+  }
+
+  RegionPatch withParentId(String? value) {
+    return RegionPatch(
+      id: this.id,
+      createdAt: this.createdAt,
+      updatedAt: this.updatedAt,
+      languageCode: this.languageCode,
+      code: this.code,
+      type: this.type,
+      name: this.name,
+      enabled: this.enabled,
+      parent: this.parent,
+      parentId: PatchValue.set(value),
+      translations: this.translations,
+    );
+  }
+
+  RegionPatch withTranslations(List<RegionTranslation> value) {
+    return RegionPatch(
+      id: this.id,
+      createdAt: this.createdAt,
+      updatedAt: this.updatedAt,
+      languageCode: this.languageCode,
+      code: this.code,
+      type: this.type,
+      name: this.name,
+      enabled: this.enabled,
+      parent: this.parent,
+      parentId: this.parentId,
+      translations: PatchValue.set(value),
     );
   }
 
   @override
-  String toString() {
-    return 'Region(' +
-        'id: ${id}' +
-        ', ' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'updatedAt: ${updatedAt}' +
-        ', ' +
-        'languageCode: ${languageCode}' +
-        ', ' +
-        'code: ${code}' +
-        ', ' +
-        'type: ${type}' +
-        ', ' +
-        'name: ${name}' +
-        ', ' +
-        'enabled: ${enabled}' +
-        ', ' +
-        'parent: ${parent}' +
-        ', ' +
-        'parentId: ${parentId}' +
-        ', ' +
-        'translations: ${translations})';
+  bool get isEmpty {
+    return id.isUnchanged &&
+        createdAt.isUnchanged &&
+        updatedAt.isUnchanged &&
+        languageCode.isUnchanged &&
+        code.isUnchanged &&
+        type.isUnchanged &&
+        name.isUnchanged &&
+        enabled.isUnchanged &&
+        parent.isUnchanged &&
+        parentId.isUnchanged &&
+        translations.isUnchanged;
   }
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$RegionToJson(this);
-    _sanitizeJson(data);
-    return data;
+  @override
+  bool get isNotEmpty {
+    return !isEmpty;
   }
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  @override
+  Set<String> get changedPaths {
+    final paths = <String>{};
+    for (final pointer in this.id.changedPaths) {
+      paths.add(
+        pointer.isEmpty ? Region.idPointer : '${Region.idPointer}$pointer',
+      );
     }
-    return json;
-  }
-}
-
-extension RegionPropertyHelpers on Region {
-  bool get hasId {
-    return this.id.isNotEmpty;
-  }
-
-  bool get noId {
-    return this.id.isEmpty;
-  }
-
-  bool get hasLanguageCode {
-    return this.languageCode.isNotEmpty;
-  }
-
-  bool get noLanguageCode {
-    return this.languageCode.isEmpty;
-  }
-
-  bool get hasCode {
-    return this.code.isNotEmpty;
-  }
-
-  bool get noCode {
-    return this.code.isEmpty;
-  }
-
-  bool get hasType {
-    return this.type.isNotEmpty;
-  }
-
-  bool get noType {
-    return this.type.isEmpty;
-  }
-
-  bool get hasName {
-    return this.name.isNotEmpty;
-  }
-
-  bool get noName {
-    return this.name.isEmpty;
-  }
-
-  bool get hasParent {
-    return this.parent != null;
-  }
-
-  bool get noParent {
-    return this.parent == null;
-  }
-
-  Region get parentRequired {
-    return this.parent ?? (throw StateError('parent is required but was null'));
-  }
-
-  bool get hasParentId {
-    return this.parentId?.isNotEmpty == true;
-  }
-
-  bool get noParentId {
-    return this.parentId?.isEmpty ?? true;
-  }
-
-  String get parentIdRequired {
-    return this.parentId ??
-        (throw StateError('parentId is required but was null'));
+    for (final pointer in this.createdAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Region.createdAtPointer
+            : '${Region.createdAtPointer}$pointer',
+      );
+    }
+    for (final pointer in this.updatedAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Region.updatedAtPointer
+            : '${Region.updatedAtPointer}$pointer',
+      );
+    }
+    for (final pointer in this.languageCode.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Region.languageCodePointer
+            : '${Region.languageCodePointer}$pointer',
+      );
+    }
+    for (final pointer in this.code.changedPaths) {
+      paths.add(
+        pointer.isEmpty ? Region.codePointer : '${Region.codePointer}$pointer',
+      );
+    }
+    for (final pointer in this.type.changedPaths) {
+      paths.add(
+        pointer.isEmpty ? Region.typePointer : '${Region.typePointer}$pointer',
+      );
+    }
+    for (final pointer in this.name.changedPaths) {
+      paths.add(
+        pointer.isEmpty ? Region.namePointer : '${Region.namePointer}$pointer',
+      );
+    }
+    for (final pointer in this.enabled.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Region.enabledPointer
+            : '${Region.enabledPointer}$pointer',
+      );
+    }
+    for (final pointer in this.parent.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Region.parentPointer
+            : '${Region.parentPointer}$pointer',
+      );
+    }
+    for (final pointer in this.parentId.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Region.parentIdPointer
+            : '${Region.parentIdPointer}$pointer',
+      );
+    }
+    for (final pointer in this.translations.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Region.translationsPointer
+            : '${Region.translationsPointer}$pointer',
+      );
+    }
+    return paths;
   }
 
-  bool get hasTranslations {
-    return this.translations.isNotEmpty;
+  @override
+  Region apply(covariant Region target) {
+    if (isEmpty) return target;
+    return target.copyWith(
+      id: this.id.isUnchanged ? target.id : this.id.valueOrNull,
+      createdAt: this.createdAt.isUnchanged
+          ? target.createdAt
+          : this.createdAt.valueOrNull,
+      updatedAt: this.updatedAt.isUnchanged
+          ? target.updatedAt
+          : this.updatedAt.valueOrNull,
+      languageCode: this.languageCode.isUnchanged
+          ? target.languageCode
+          : this.languageCode.valueOrNull,
+      code: this.code.isUnchanged ? target.code : this.code.valueOrNull,
+      type: this.type.isUnchanged ? target.type : this.type.valueOrNull,
+      name: this.name.isUnchanged ? target.name : this.name.valueOrNull,
+      enabled: this.enabled.isUnchanged
+          ? target.enabled
+          : this.enabled.valueOrNull,
+      parent: this.parent.isUnchanged ? target.parent : this.parent.valueOrNull,
+      parentId: this.parentId.isUnchanged
+          ? target.parentId
+          : this.parentId.valueOrNull,
+      translations: this.translations.isUnchanged
+          ? target.translations
+          : this.translations.valueOrNull,
+    );
   }
 
-  bool get noTranslations {
-    return this.translations.isEmpty;
-  }
-}
-
-extension RegionSerialization on Region {
-  Map<String, dynamic> toJson() {
-    return _$RegionToJson(this);
-  }
-}
-
-enum Region$ {
-  id,
-  createdAt,
-  updatedAt,
-  languageCode,
-  code,
-  type,
-  name_,
-  enabled,
-  parent,
-  parentId,
-  translations,
-}
-
-class RegionPatch extends PatchBase<Region, Region$> {
-  Region applyTo(Region entity) {
-    return entity.patchWithRegion(this);
-  }
-
-  RegionPatch withId(String? value) {
-    patchMap[Region$.id] = value;
-    return this;
+  @override
+  RegionPatch compose(ZorphyPatch<Region> next) {
+    if (next.isEmpty) return this;
+    if (next is! RegionPatch) {
+      throw ArgumentError.value(
+        next,
+        'next',
+        'RegionPatch cannot compose ${next.runtimeType}',
+      );
+    }
+    if (isEmpty) return next;
+    return RegionPatch(
+      id: next.id.isUnchanged ? this.id : next.id,
+      createdAt: next.createdAt.isUnchanged ? this.createdAt : next.createdAt,
+      updatedAt: next.updatedAt.isUnchanged ? this.updatedAt : next.updatedAt,
+      languageCode: next.languageCode.isUnchanged
+          ? this.languageCode
+          : next.languageCode,
+      code: next.code.isUnchanged ? this.code : next.code,
+      type: next.type.isUnchanged ? this.type : next.type,
+      name: next.name.isUnchanged ? this.name : next.name,
+      enabled: next.enabled.isUnchanged ? this.enabled : next.enabled,
+      parent: next.parent.isUnchanged ? this.parent : next.parent,
+      parentId: next.parentId.isUnchanged ? this.parentId : next.parentId,
+      translations: next.translations.isUnchanged
+          ? this.translations
+          : next.translations,
+    );
   }
 
-  RegionPatch withCreatedAt(DateTime? value) {
-    patchMap[Region$.createdAt] = value;
-    return this;
+  @override
+  RegionPatch invert(Region before) {
+    return RegionPatch(
+      id: this.id.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.id),
+      createdAt: this.createdAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.createdAt),
+      updatedAt: this.updatedAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.updatedAt),
+      languageCode: this.languageCode.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.languageCode),
+      code: this.code.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.code),
+      type: this.type.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.type),
+      name: this.name.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.name),
+      enabled: this.enabled.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.enabled),
+      parent: this.parent.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.parent),
+      parentId: this.parentId.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.parentId),
+      translations: this.translations.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.translations),
+    );
   }
 
-  RegionPatch withUpdatedAt(DateTime? value) {
-    patchMap[Region$.updatedAt] = value;
-    return this;
+  @override
+  Map<String, Object?> toWire() {
+    final wire = <String, Object?>{};
+    if (this.id.isSet) wire['id'] = this.id.valueOrNull;
+    if (this.createdAt.isSet)
+      wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
+    if (this.updatedAt.isSet)
+      wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
+    if (this.languageCode.isSet)
+      wire['languageCode'] = this.languageCode.valueOrNull;
+    if (this.code.isSet) wire['code'] = this.code.valueOrNull;
+    if (this.type.isSet) wire['type'] = this.type.valueOrNull;
+    if (this.name.isSet) wire['name'] = this.name.valueOrNull;
+    if (this.enabled.isSet) wire['enabled'] = this.enabled.valueOrNull;
+    if (this.parent.isSet) wire['parent'] = this.parent.valueOrNull;
+    if (this.parentId.isSet) wire['parentId'] = this.parentId.valueOrNull;
+    if (this.translations.isSet)
+      wire['translations'] = this.translations.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    return wire;
   }
 
-  RegionPatch withLanguageCode(String? value) {
-    patchMap[Region$.languageCode] = value;
-    return this;
-  }
-
-  RegionPatch withCode(String? value) {
-    patchMap[Region$.code] = value;
-    return this;
-  }
-
-  RegionPatch withType(String? value) {
-    patchMap[Region$.type] = value;
-    return this;
-  }
-
-  RegionPatch withName(String? value) {
-    patchMap[Region$.name_] = value;
-    return this;
-  }
-
-  RegionPatch withEnabled(bool? value) {
-    patchMap[Region$.enabled] = value;
-    return this;
-  }
-
-  RegionPatch withParent(Region? value) {
-    patchMap[Region$.parent] = value;
-    return this;
-  }
-
-  RegionPatch withParentPatch(RegionPatch patch) {
-    patchMap[Region$.parent] = patch;
-    return this;
-  }
-
-  RegionPatch withParentPatchFunc(RegionPatch Function(RegionPatch) patch) {
-    patchMap[Region$.parent] = (dynamic current) {
-      var currentPatch = RegionPatch();
-      return patch(currentPatch).applyTo(current as Region);
+  Map<String, Object?> toEnvelope({Object? principalKey}) {
+    return <String, Object?>{
+      'entityType': 'Region',
+      'patchKind': 'Region',
+      'principalKey': principalKey,
+      'ops': toWire(),
     };
-    return this;
   }
 
-  RegionPatch withParentId(String? value) {
-    patchMap[Region$.parentId] = value;
-    return this;
+  static RegionPatch diff(Region previous, Region next) {
+    if (identical(previous, next)) return RegionPatch();
+    final patch_id = previous.id != next.id
+        ? PatchValue<String>.set(next.id)
+        : const PatchValue<String>.unchanged();
+    final patch_createdAt = previous.createdAt != next.createdAt
+        ? PatchValue<DateTime>.set(next.createdAt)
+        : const PatchValue<DateTime>.unchanged();
+    final patch_updatedAt = previous.updatedAt != next.updatedAt
+        ? PatchValue<DateTime>.set(next.updatedAt)
+        : const PatchValue<DateTime>.unchanged();
+    final patch_languageCode = previous.languageCode != next.languageCode
+        ? PatchValue<String>.set(next.languageCode)
+        : const PatchValue<String>.unchanged();
+    final patch_code = previous.code != next.code
+        ? PatchValue<String>.set(next.code)
+        : const PatchValue<String>.unchanged();
+    final patch_type = previous.type != next.type
+        ? PatchValue<String>.set(next.type)
+        : const PatchValue<String>.unchanged();
+    final patch_name = previous.name != next.name
+        ? PatchValue<String>.set(next.name)
+        : const PatchValue<String>.unchanged();
+    final patch_enabled = previous.enabled != next.enabled
+        ? PatchValue<bool>.set(next.enabled)
+        : const PatchValue<bool>.unchanged();
+    final patch_parent = previous.parent != next.parent
+        ? PatchValue<Region?>.set(next.parent)
+        : const PatchValue<Region?>.unchanged();
+    final patch_parentId = previous.parentId != next.parentId
+        ? PatchValue<String?>.set(next.parentId)
+        : const PatchValue<String?>.unchanged();
+    final patch_translations =
+        !zorphyCollectionEquals(previous.translations, next.translations)
+        ? PatchValue<List<RegionTranslation>>.set(next.translations)
+        : const PatchValue<List<RegionTranslation>>.unchanged();
+    return RegionPatch(
+      id: patch_id,
+      createdAt: patch_createdAt,
+      updatedAt: patch_updatedAt,
+      languageCode: patch_languageCode,
+      code: patch_code,
+      type: patch_type,
+      name: patch_name,
+      enabled: patch_enabled,
+      parent: patch_parent,
+      parentId: patch_parentId,
+      translations: patch_translations,
+    );
   }
 
-  RegionPatch withTranslations(List<RegionTranslation>? value) {
-    patchMap[Region$.translations] = value;
-    return this;
-  }
-
-  RegionPatch updateTranslationsAt(
-    int index,
-    RegionTranslationPatch Function(RegionTranslationPatch) patch,
-  ) {
-    patchMap[Region$.translations] = (List<dynamic> list) {
-      var updatedList = List<RegionTranslation>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(RegionTranslationPatch())
-            .applyTo(updatedList[index] as RegionTranslation);
-      }
-      return updatedList;
-    };
-    return this;
+  static ZorphyBoundaryResult<RegionPatch> fromWire(Map<String, Object?> raw) {
+    final violations = <FieldViolation>[];
+    final ops = ZorphyPatchWire.opsOf(raw, '', violations);
+    final prefix = ZorphyPatchWire.opsPathOf(raw);
+    PatchValue<String>? idValue;
+    if (ops != null && ops.containsKey('id')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['id'],
+        '$prefix/id',
+        violations,
+      );
+      idValue = (() {
+        final idDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/id',
+          violations,
+        );
+        return idDecoded == null ? null : PatchValue<String>.set(idDecoded);
+      })();
+    }
+    PatchValue<DateTime>? createdAtValue;
+    if (ops != null && ops.containsKey('createdAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['createdAt'],
+        '$prefix/createdAt',
+        violations,
+      );
+      createdAtValue = (() {
+        final createdAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/createdAt',
+          violations,
+        );
+        return createdAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(createdAtDecoded);
+      })();
+    }
+    PatchValue<DateTime>? updatedAtValue;
+    if (ops != null && ops.containsKey('updatedAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['updatedAt'],
+        '$prefix/updatedAt',
+        violations,
+      );
+      updatedAtValue = (() {
+        final updatedAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/updatedAt',
+          violations,
+        );
+        return updatedAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(updatedAtDecoded);
+      })();
+    }
+    PatchValue<String>? languageCodeValue;
+    if (ops != null && ops.containsKey('languageCode')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['languageCode'],
+        '$prefix/languageCode',
+        violations,
+      );
+      languageCodeValue = (() {
+        final languageCodeDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/languageCode',
+          violations,
+        );
+        return languageCodeDecoded == null
+            ? null
+            : PatchValue<String>.set(languageCodeDecoded);
+      })();
+    }
+    PatchValue<String>? codeValue;
+    if (ops != null && ops.containsKey('code')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['code'],
+        '$prefix/code',
+        violations,
+      );
+      codeValue = (() {
+        final codeDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/code',
+          violations,
+        );
+        return codeDecoded == null ? null : PatchValue<String>.set(codeDecoded);
+      })();
+    }
+    PatchValue<String>? typeValue;
+    if (ops != null && ops.containsKey('type')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['type'],
+        '$prefix/type',
+        violations,
+      );
+      typeValue = (() {
+        final typeDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/type',
+          violations,
+        );
+        return typeDecoded == null ? null : PatchValue<String>.set(typeDecoded);
+      })();
+    }
+    PatchValue<String>? nameValue;
+    if (ops != null && ops.containsKey('name')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['name'],
+        '$prefix/name',
+        violations,
+      );
+      nameValue = (() {
+        final nameDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/name',
+          violations,
+        );
+        return nameDecoded == null ? null : PatchValue<String>.set(nameDecoded);
+      })();
+    }
+    PatchValue<bool>? enabledValue;
+    if (ops != null && ops.containsKey('enabled')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['enabled'],
+        '$prefix/enabled',
+        violations,
+      );
+      enabledValue = (() {
+        final enabledDecoded = ZorphyPatchWire.as<bool>(
+          rawValue,
+          '$prefix/enabled',
+          violations,
+        );
+        return enabledDecoded == null
+            ? null
+            : PatchValue<bool>.set(enabledDecoded);
+      })();
+    }
+    PatchValue<Region?>? parentValue;
+    if (ops != null && ops.containsKey('parent')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['parent'],
+        '$prefix/parent',
+        violations,
+      );
+      parentValue = (() {
+        if (rawValue == null) return PatchValue<Region?>.set(null);
+        final parentDecoded = ZorphyPatchWire.as<Region>(
+          rawValue,
+          '$prefix/parent',
+          violations,
+        );
+        return parentDecoded == null
+            ? null
+            : PatchValue<Region?>.set(parentDecoded);
+      })();
+    }
+    PatchValue<String?>? parentIdValue;
+    if (ops != null && ops.containsKey('parentId')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['parentId'],
+        '$prefix/parentId',
+        violations,
+      );
+      parentIdValue = (() {
+        if (rawValue == null) return PatchValue<String?>.set(null);
+        final parentIdDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/parentId',
+          violations,
+        );
+        return parentIdDecoded == null
+            ? null
+            : PatchValue<String?>.set(parentIdDecoded);
+      })();
+    }
+    PatchValue<List<RegionTranslation>>? translationsValue;
+    if (ops != null && ops.containsKey('translations')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['translations'],
+        '$prefix/translations',
+        violations,
+      );
+      translationsValue = (() {
+        final translationsDecoded =
+            ZorphyPatchWire.listValue<RegionTranslation>(
+              rawValue,
+              '$prefix/translations',
+              violations,
+              (element, elementPath, violations) =>
+                  ZorphyPatchWire.as<RegionTranslation>(
+                    element,
+                    elementPath,
+                    violations,
+                  ),
+            );
+        return translationsDecoded == null
+            ? null
+            : PatchValue<List<RegionTranslation>>.set(translationsDecoded);
+      })();
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<RegionPatch>(
+        targetType: 'RegionPatch',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<RegionPatch>(
+      RegionPatch(
+        id: idValue ?? const PatchValue<String>.unchanged(),
+        createdAt: createdAtValue ?? const PatchValue<DateTime>.unchanged(),
+        updatedAt: updatedAtValue ?? const PatchValue<DateTime>.unchanged(),
+        languageCode: languageCodeValue ?? const PatchValue<String>.unchanged(),
+        code: codeValue ?? const PatchValue<String>.unchanged(),
+        type: typeValue ?? const PatchValue<String>.unchanged(),
+        name: nameValue ?? const PatchValue<String>.unchanged(),
+        enabled: enabledValue ?? const PatchValue<bool>.unchanged(),
+        parent: parentValue ?? const PatchValue<Region?>.unchanged(),
+        parentId: parentIdValue ?? const PatchValue<String?>.unchanged(),
+        translations:
+            translationsValue ??
+            const PatchValue<List<RegionTranslation>>.unchanged(),
+      ),
+    );
   }
 }
 
-/// Field descriptors for [Region] query construction
+class RegionMockData {
+  RegionMockData._();
+
+  static Region single({int seed = 0, int depth = 0}) {
+    return Region.fromTrusted(
+      id: 'id-${seed}',
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
+      languageCode: 'languagecode-${seed}',
+      code: 'code-${seed}',
+      type: 'type-${seed}',
+      name: 'name-${seed}',
+      enabled: (seed + 465) % 2 == 0,
+      parentId: 'parentid-${seed}',
+      translations: [],
+    );
+  }
+
+  static Region? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<Region> list({int count = 10}) {
+    return List<Region>.generate(count, (index) => single(seed: index));
+  }
+
+  static RegionPatch samplePatch() {
+    var patch = RegionPatch();
+    patch = patch.withId('id-${0}');
+    patch = patch.withCreatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
+    );
+    patch = patch.withUpdatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
+    );
+    patch = patch.withLanguageCode('languagecode-${0}');
+    patch = patch.withCode('code-${0}');
+    patch = patch.withType('type-${0}');
+    patch = patch.withName('name-${0}');
+    patch = patch.withEnabled((0 + 465) % 2 == 0);
+    patch = patch.withParentId('parentid-${0}');
+    patch = patch.withTranslations([]);
+    return patch;
+  }
+}
+
+class RegionWireFixtures {
+  RegionWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return RegionMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..remove('id'));
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('createdAt'));
+    maps.add(Map<String, Object?>.of(base)..['createdAt'] = 'not-a-datetime');
+    maps.add(Map<String, Object?>.of(base)..remove('updatedAt'));
+    maps.add(Map<String, Object?>.of(base)..['updatedAt'] = 'not-a-datetime');
+    maps.add(Map<String, Object?>.of(base)..remove('languageCode'));
+    maps.add(Map<String, Object?>.of(base)..['languageCode'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('code'));
+    maps.add(Map<String, Object?>.of(base)..['code'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('type'));
+    maps.add(Map<String, Object?>.of(base)..['type'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('name'));
+    maps.add(Map<String, Object?>.of(base)..['name'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('enabled'));
+    maps.add(Map<String, Object?>.of(base)..['enabled'] = 'not-a-bool');
+    maps.add(Map<String, Object?>.of(base)..['parentId'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('translations'));
+    maps.add(Map<String, Object?>.of(base)..['translations'] = 'not-a-list');
+    return maps;
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+DateTime? _boundaryDateTime(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is DateTime) return value;
+  if (value is String) {
+    final parsed = DateTime.tryParse(value);
+    if (parsed != null) return parsed;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'DateTime (ISO-8601 String)',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [Region] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `Region.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class RegionLenses {
+  const RegionLenses();
+
+  ZorphyLens<Region, String> get id => const ZorphyLens<Region, String>(
+    path: Region.idPointer,
+    get: _getId,
+    set: _setId,
+  );
+
+  static String _getId(Region root) => root.id;
+
+  static Region _setId(Region root, String value) => root.copyWith(id: value);
+
+  ZorphyLens<Region, DateTime> get createdAt =>
+      const ZorphyLens<Region, DateTime>(
+        path: Region.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static DateTime _getCreatedAt(Region root) => root.createdAt;
+
+  static Region _setCreatedAt(Region root, DateTime value) =>
+      root.copyWith(createdAt: value);
+
+  ZorphyLens<Region, DateTime> get updatedAt =>
+      const ZorphyLens<Region, DateTime>(
+        path: Region.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static DateTime _getUpdatedAt(Region root) => root.updatedAt;
+
+  static Region _setUpdatedAt(Region root, DateTime value) =>
+      root.copyWith(updatedAt: value);
+
+  ZorphyLens<Region, String> get languageCode =>
+      const ZorphyLens<Region, String>(
+        path: Region.languageCodePointer,
+        get: _getLanguageCode,
+        set: _setLanguageCode,
+      );
+
+  static String _getLanguageCode(Region root) => root.languageCode;
+
+  static Region _setLanguageCode(Region root, String value) =>
+      root.copyWith(languageCode: value);
+
+  ZorphyLens<Region, String> get code => const ZorphyLens<Region, String>(
+    path: Region.codePointer,
+    get: _getCode,
+    set: _setCode,
+  );
+
+  static String _getCode(Region root) => root.code;
+
+  static Region _setCode(Region root, String value) =>
+      root.copyWith(code: value);
+
+  ZorphyLens<Region, String> get type => const ZorphyLens<Region, String>(
+    path: Region.typePointer,
+    get: _getType,
+    set: _setType,
+  );
+
+  static String _getType(Region root) => root.type;
+
+  static Region _setType(Region root, String value) =>
+      root.copyWith(type: value);
+
+  ZorphyLens<Region, String> get name => const ZorphyLens<Region, String>(
+    path: Region.namePointer,
+    get: _getName,
+    set: _setName,
+  );
+
+  static String _getName(Region root) => root.name;
+
+  static Region _setName(Region root, String value) =>
+      root.copyWith(name: value);
+
+  ZorphyLens<Region, bool> get enabled => const ZorphyLens<Region, bool>(
+    path: Region.enabledPointer,
+    get: _getEnabled,
+    set: _setEnabled,
+  );
+
+  static bool _getEnabled(Region root) => root.enabled;
+
+  static Region _setEnabled(Region root, bool value) =>
+      root.copyWith(enabled: value);
+
+  ZorphyLens<Region, Region?> get parent => const ZorphyLens<Region, Region?>(
+    path: Region.parentPointer,
+    get: _getParent,
+    set: _setParent,
+  );
+
+  static Region? _getParent(Region root) => root.parent;
+
+  static Region _setParent(Region root, Region? value) =>
+      root.copyWith(parent: value);
+
+  ZorphyLens<Region, String?> get parentId => const ZorphyLens<Region, String?>(
+    path: Region.parentIdPointer,
+    get: _getParentId,
+    set: _setParentId,
+  );
+
+  static String? _getParentId(Region root) => root.parentId;
+
+  static Region _setParentId(Region root, String? value) =>
+      root.copyWith(parentId: value);
+
+  ZorphyLens<Region, List<RegionTranslation>> get translations =>
+      const ZorphyLens<Region, List<RegionTranslation>>(
+        path: Region.translationsPointer,
+        get: _getTranslations,
+        set: _setTranslations,
+      );
+
+  static List<RegionTranslation> _getTranslations(Region root) =>
+      root.translations;
+
+  static Region _setTranslations(Region root, List<RegionTranslation> value) =>
+      root.copyWith(translations: value);
+}
+
+/// Typed field descriptors over [Region] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `RegionFields.all`.
 abstract final class RegionFields {
-  static const id = Field<Region, String>('id', _$id);
-
-  static const createdAt = Field<Region, DateTime>('createdAt', _$createdAt);
-
-  static const updatedAt = Field<Region, DateTime>('updatedAt', _$updatedAt);
-
-  static const languageCode = Field<Region, String>(
-    'languageCode',
-    _$languageCode,
+  static const ZorphyField<Region, String> id = ZorphyField<Region, String>(
+    name: 'id',
+    jsonKey: 'id',
+    pointer: Region.idPointer,
+    get: _getId,
+    set: _setId,
   );
 
-  static const code = Field<Region, String>('code', _$code);
+  static const ZorphyField<Region, DateTime> createdAt =
+      ZorphyField<Region, DateTime>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: Region.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
 
-  static const type = Field<Region, String>('type', _$type);
+  static const ZorphyField<Region, DateTime> updatedAt =
+      ZorphyField<Region, DateTime>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: Region.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
 
-  static const name = Field<Region, String>('name', _$name);
+  static const ZorphyField<Region, String> languageCode =
+      ZorphyField<Region, String>(
+        name: 'languageCode',
+        jsonKey: 'languageCode',
+        pointer: Region.languageCodePointer,
+        get: _getLanguageCode,
+        set: _setLanguageCode,
+      );
 
-  static const enabled = Field<Region, bool>('enabled', _$enabled);
-
-  static const parent = Field<Region, Region?>('parent', _$parent);
-
-  static const parentId = Field<Region, String?>('parentId', _$parentId);
-
-  static const translations = Field<Region, List<RegionTranslation>>(
-    'translations',
-    _$translations,
+  static const ZorphyField<Region, String> code = ZorphyField<Region, String>(
+    name: 'code',
+    jsonKey: 'code',
+    pointer: Region.codePointer,
+    get: _getCode,
+    set: _setCode,
   );
 
-  static String _$id(Region e) {
-    return e.id;
-  }
+  static const ZorphyField<Region, String> type = ZorphyField<Region, String>(
+    name: 'type',
+    jsonKey: 'type',
+    pointer: Region.typePointer,
+    get: _getType,
+    set: _setType,
+  );
 
-  static DateTime _$createdAt(Region e) {
-    return e.createdAt;
-  }
+  static const ZorphyField<Region, String> name = ZorphyField<Region, String>(
+    name: 'name',
+    jsonKey: 'name',
+    pointer: Region.namePointer,
+    get: _getName,
+    set: _setName,
+  );
 
-  static DateTime _$updatedAt(Region e) {
-    return e.updatedAt;
-  }
+  static const ZorphyField<Region, bool> enabled = ZorphyField<Region, bool>(
+    name: 'enabled',
+    jsonKey: 'enabled',
+    pointer: Region.enabledPointer,
+    get: _getEnabled,
+    set: _setEnabled,
+  );
 
-  static String _$languageCode(Region e) {
-    return e.languageCode;
-  }
+  static const ZorphyField<Region, Region?> parent =
+      ZorphyField<Region, Region?>(
+        name: 'parent',
+        jsonKey: 'parent',
+        pointer: Region.parentPointer,
+        get: _getParent,
+        set: _setParent,
+      );
 
-  static String _$code(Region e) {
-    return e.code;
-  }
+  static const ZorphyField<Region, String?> parentId =
+      ZorphyField<Region, String?>(
+        name: 'parentId',
+        jsonKey: 'parentId',
+        pointer: Region.parentIdPointer,
+        get: _getParentId,
+        set: _setParentId,
+      );
 
-  static String _$type(Region e) {
-    return e.type;
-  }
+  static const ZorphyField<Region, List<RegionTranslation>> translations =
+      ZorphyField<Region, List<RegionTranslation>>(
+        name: 'translations',
+        jsonKey: 'translations',
+        pointer: Region.translationsPointer,
+        get: _getTranslations,
+        set: _setTranslations,
+      );
 
-  static String _$name(Region e) {
-    return e.name;
-  }
+  static final List<ZorphyField<Region, Object?>> all = List.unmodifiable([
+    id.asObject,
+    createdAt.asObject,
+    updatedAt.asObject,
+    languageCode.asObject,
+    code.asObject,
+    type.asObject,
+    name.asObject,
+    enabled.asObject,
+    parent.asObject,
+    parentId.asObject,
+    translations.asObject,
+  ]);
 
-  static bool _$enabled(Region e) {
-    return e.enabled;
-  }
+  static String _getId(Region root) => root.id;
 
-  static Region? _$parent(Region e) {
-    return e.parent;
-  }
+  static Region _setId(Region root, String value) => root.copyWith(id: value);
 
-  static String? _$parentId(Region e) {
-    return e.parentId;
-  }
+  static DateTime _getCreatedAt(Region root) => root.createdAt;
 
-  static List<RegionTranslation> _$translations(Region e) {
-    return e.translations;
-  }
+  static Region _setCreatedAt(Region root, DateTime value) =>
+      root.copyWith(createdAt: value);
+
+  static DateTime _getUpdatedAt(Region root) => root.updatedAt;
+
+  static Region _setUpdatedAt(Region root, DateTime value) =>
+      root.copyWith(updatedAt: value);
+
+  static String _getLanguageCode(Region root) => root.languageCode;
+
+  static Region _setLanguageCode(Region root, String value) =>
+      root.copyWith(languageCode: value);
+
+  static String _getCode(Region root) => root.code;
+
+  static Region _setCode(Region root, String value) =>
+      root.copyWith(code: value);
+
+  static String _getType(Region root) => root.type;
+
+  static Region _setType(Region root, String value) =>
+      root.copyWith(type: value);
+
+  static String _getName(Region root) => root.name;
+
+  static Region _setName(Region root, String value) =>
+      root.copyWith(name: value);
+
+  static bool _getEnabled(Region root) => root.enabled;
+
+  static Region _setEnabled(Region root, bool value) =>
+      root.copyWith(enabled: value);
+
+  static Region? _getParent(Region root) => root.parent;
+
+  static Region _setParent(Region root, Region? value) =>
+      root.copyWith(parent: value);
+
+  static String? _getParentId(Region root) => root.parentId;
+
+  static Region _setParentId(Region root, String? value) =>
+      root.copyWith(parentId: value);
+
+  static List<RegionTranslation> _getTranslations(Region root) =>
+      root.translations;
+
+  static Region _setTranslations(Region root, List<RegionTranslation> value) =>
+      root.copyWith(translations: value);
 }
 
-extension RegionCompareE on Region {
-  Map<String, dynamic> compareToRegion(Region other) {
-    final Map<String, dynamic> diff = {};
+/// The reflection-free descriptor for [Region] (issue #251).
+final class _RegionDescriptor implements ZorphySingleKeyDescriptor<Region> {
+  const _RegionDescriptor._();
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  String get typeName {
+    return 'Region';
+  }
 
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
+  int get schemaVersion {
+    return 1;
+  }
 
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
-    }
+  Map<String, Object?> Function(Map<String, Object?> raw, int fromVersion)?
+  get migrateWire {
+    return null;
+  }
 
-    if (languageCode != other.languageCode) {
-      diff['languageCode'] = () => other.languageCode;
-    }
+  List<Field<Region, Object?>> get principalKeyFields {
+    return [
+      Field<Region, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+    ];
+  }
 
-    if (code != other.code) {
-      diff['code'] = () => other.code;
-    }
+  Field<Region, Object?> get principalKeyField {
+    return principalKeyFields.single;
+  }
 
-    if (type != other.type) {
-      diff['type'] = () => other.type;
-    }
+  Map<String, Object?> encodeKey(Region entity) {
+    return <String, Object?>{'id': entity.id};
+  }
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
+  ZorphyBoundaryResult<void> validateKey(Region entity) {
+    final violations = <FieldViolation>[];
+    if (violations.isEmpty) return const BoundaryOk<void>(null);
+    return BoundaryErr<void>(
+      targetType: 'Region',
+      violations: List<FieldViolation>.unmodifiable(violations),
+    );
+  }
 
-    if (enabled != other.enabled) {
-      diff['enabled'] = () => other.enabled;
-    }
+  String keyDigest(Region entity) {
+    return _keySegment('id', entity.id);
+  }
 
-    if (parent != other.parent) {
-      diff['parent'] = () => other.parent;
-    }
+  static String _keySegment(String field, Object? value) {
+    final text = value == null ? '' : value.toString();
+    final tag = value == null ? '~' : '=';
+    return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
 
-    if (parentId != other.parentId) {
-      diff['parentId'] = () => other.parentId;
+  Object? keyComponent(Region entity, String field) {
+    switch (field) {
+      case 'id':
+        return entity.id;
     }
+    return null;
+  }
 
-    if (translations != other.translations) {
-      diff['translations'] = () => other.translations;
+  ZorphyBoundaryResult<String> decodeKey(Map<String, Object?> key) {
+    final violations = <FieldViolation>[];
+    final c0 = key['id'];
+    if (c0 is! String) {
+      violations.add(
+        FieldViolation(
+          path: Region.idPointer,
+          expected: 'String',
+          actual: c0 == null ? 'null' : c0.runtimeType.toString(),
+          code: c0 == null ? 'missing_principal_key' : 'invalid_principal_key',
+        ),
+      );
     }
-    return diff;
+    if (violations.isNotEmpty) {
+      return BoundaryErr(
+        targetType: 'Region',
+        violations: List<FieldViolation>.unmodifiable(violations),
+      );
+    }
+    return BoundaryOk(c0 as String);
+  }
+
+  List<Field<Region, Object?>> get fields {
+    return [
+      Field<Region, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+      Field<Region, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as DateTime),
+      ),
+      Field<Region, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as DateTime),
+      ),
+      Field<Region, Object?>(
+        'languageCode',
+        (entity) => entity.languageCode,
+        (entity, value) => entity.copyWith(languageCode: value as String),
+      ),
+      Field<Region, Object?>(
+        'code',
+        (entity) => entity.code,
+        (entity, value) => entity.copyWith(code: value as String),
+      ),
+      Field<Region, Object?>(
+        'type',
+        (entity) => entity.type,
+        (entity, value) => entity.copyWith(type: value as String),
+      ),
+      Field<Region, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as String),
+      ),
+      Field<Region, Object?>(
+        'enabled',
+        (entity) => entity.enabled,
+        (entity, value) => entity.copyWith(enabled: value as bool),
+      ),
+      Field<Region, Object?>(
+        'parent',
+        (entity) => entity.parent,
+        (entity, value) => entity.copyWith(parent: value as Region?),
+      ),
+      Field<Region, Object?>(
+        'parentId',
+        (entity) => entity.parentId,
+        (entity, value) => entity.copyWith(parentId: value as String?),
+      ),
+      Field<Region, Object?>(
+        'translations',
+        (entity) => entity.translations,
+        (entity, value) =>
+            entity.copyWith(translations: value as List<RegionTranslation>),
+      ),
+    ];
+  }
+
+  List<ZorphyIndex<Region>> get indexes {
+    return const <ZorphyIndex<Region>>[];
+  }
+
+  ZorphyPatch<Region> diff(Region previous, Region next) {
+    return RegionPatch.diff(previous, next);
+  }
+
+  Region applyPatch(Region entity, ZorphyPatch<Region> patch) {
+    return patch.apply(entity);
+  }
+
+  Map<String, Object?> toWire(Region entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<Region> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return Region.fromWire(raw, mode: mode);
+  }
+
+  Object principalKeyOf(Region entity) {
+    return entity.id;
+  }
+
+  Field<Region, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+
+  Set<String> conflictingPaths(ZorphyPatch<Region> a, ZorphyPatch<Region> b) {
+    final mine = a.toWire().keys.toSet();
+    final theirs = b.toWire().keys.toSet();
+    return <String>{for (final key in mine.intersection(theirs)) '/$key'};
+  }
+
+  ZorphyPatch<Region> composePatches(
+    ZorphyPatch<Region> base,
+    ZorphyPatch<Region> next,
+  ) {
+    return base.compose(next);
   }
 }

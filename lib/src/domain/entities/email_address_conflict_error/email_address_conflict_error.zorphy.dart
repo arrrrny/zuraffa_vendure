@@ -1,326 +1,318 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'email_address_conflict_error.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class EmailAddressConflictError {
-  EmailAddressConflictError({
-    required ErrorCode this.errorCode,
-    required String this.message,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class EmailAddressConflictError implements ZorphyValueBase {
+  const EmailAddressConflictError.fromTrusted({
+    required this.errorCode,
+    required this.message,
   });
-
-  factory EmailAddressConflictError.fromJson(Map<String, dynamic> json) =>
-      _$EmailAddressConflictErrorFromJson(json);
 
   final ErrorCode errorCode;
 
   final String message;
 
-  EmailAddressConflictError copyWith({ErrorCode? errorCode, String? message}) {
-    return EmailAddressConflictError(
-      errorCode: errorCode ?? this.errorCode,
-      message: message ?? this.message,
-    );
-  }
+  static const EmailAddressConflictErrorLenses lenses =
+      EmailAddressConflictErrorLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  EmailAddressConflictError copyWithField<T>(
-    Field<EmailAddressConflictError, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'errorCode':
-        return copyWith(errorCode: value as ErrorCode);
-      case 'message':
-        return copyWith(message: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'EmailAddressConflictError has no settable field with this name',
-        );
-    }
-  }
+  static const String errorCodePointer = '/errorCode';
 
-  EmailAddressConflictError copyWithEmailAddressConflictError({
-    ErrorCode? errorCode,
-    String? message,
-  }) {
-    return copyWith(errorCode: errorCode, message: message);
-  }
+  static const String messagePointer = '/message';
 
-  EmailAddressConflictError patchWithEmailAddressConflictError([
-    EmailAddressConflictErrorPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? EmailAddressConflictErrorPatch();
-    final _patchMap = _patcher.patchMap;
-    return EmailAddressConflictError(
-      errorCode: _patchMap.containsKey(EmailAddressConflictError$.errorCode)
-          ? ((_patchMap[EmailAddressConflictError$.errorCode] is Function)
-                    ? _patchMap[EmailAddressConflictError$.errorCode](
-                        this.errorCode,
-                      )
-                    : (_patchMap[EmailAddressConflictError$.errorCode] is Patch)
-                    ? _patchMap[EmailAddressConflictError$.errorCode].applyTo(
-                        this.errorCode,
-                      )
-                    : _patchMap[EmailAddressConflictError$.errorCode])
-                as ErrorCode
-          : this.errorCode,
-      message: _patchMap.containsKey(EmailAddressConflictError$.message)
-          ? ((_patchMap[EmailAddressConflictError$.message] is Function)
-                    ? _patchMap[EmailAddressConflictError$.message](
-                        this.message,
-                      )
-                    : (_patchMap[EmailAddressConflictError$.message] is Patch)
-                    ? _patchMap[EmailAddressConflictError$.message].applyTo(
-                        this.message,
-                      )
-                    : _patchMap[EmailAddressConflictError$.message])
-                as String
-          : this.message,
-    );
-  }
+  EmailAddressConflictErrorCopyWith get copyWith =>
+      _EmailAddressConflictErrorCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is EmailAddressConflictError &&
-        errorCode == other.errorCode &&
-        message == other.message;
+        this.errorCode == other.errorCode &&
+        this.message == other.message;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.errorCode, this.message);
-  }
+  int get hashCode => Object.hashAll([errorCode, message]);
 
   @override
-  String toString() {
-    return 'EmailAddressConflictError(' +
-        'errorCode: ${errorCode}' +
-        ', ' +
-        'message: ${message})';
-  }
+  String toString() =>
+      'EmailAddressConflictError(errorCode: ${errorCode}, message: ${message})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$EmailAddressConflictErrorToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<EmailAddressConflictError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension EmailAddressConflictErrorPropertyHelpers
-    on EmailAddressConflictError {
-  bool get isErrorCodeAlreadyLoggedInError {
-    return this.errorCode == ErrorCode.alreadyLoggedInError;
-  }
-
-  bool get isErrorCodeCouponCodeExpiredError {
-    return this.errorCode == ErrorCode.couponCodeExpiredError;
-  }
-
-  bool get isErrorCodeCouponCodeInvalidError {
-    return this.errorCode == ErrorCode.couponCodeInvalidError;
-  }
-
-  bool get isErrorCodeCouponCodeLimitError {
-    return this.errorCode == ErrorCode.couponCodeLimitError;
-  }
-
-  bool get isErrorCodeEmailAddressConflictError {
-    return this.errorCode == ErrorCode.emailAddressConflictError;
-  }
-
-  bool get isErrorCodeGuestCheckoutError {
-    return this.errorCode == ErrorCode.guestCheckoutError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenExpiredError {
-    return this.errorCode == ErrorCode.identifierChangeTokenExpiredError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenInvalidError {
-    return this.errorCode == ErrorCode.identifierChangeTokenInvalidError;
-  }
-
-  bool get isErrorCodeIneligiblePaymentMethodError {
-    return this.errorCode == ErrorCode.ineligiblePaymentMethodError;
-  }
-
-  bool get isErrorCodeIneligibleShippingMethodError {
-    return this.errorCode == ErrorCode.ineligibleShippingMethodError;
-  }
-
-  bool get isErrorCodeInsufficientStockError {
-    return this.errorCode == ErrorCode.insufficientStockError;
-  }
-
-  bool get isErrorCodeInvalidCredentialsError {
-    return this.errorCode == ErrorCode.invalidCredentialsError;
-  }
-
-  bool get isErrorCodeMissingPasswordError {
-    return this.errorCode == ErrorCode.missingPasswordError;
-  }
-
-  bool get isErrorCodeNativeAuthStrategyError {
-    return this.errorCode == ErrorCode.nativeAuthStrategyError;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<EmailAddressConflictError>(
+        targetType: 'EmailAddressConflictError',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'errorCode', 'message'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_errorCode = rawMap['errorCode'];
+    final ErrorCode? _errorCode = ZorphyPatchWire.enumByName<ErrorCode>(
+      ErrorCode.values,
+      raw_errorCode,
+      errorCodePointer,
+      violations,
+    );
+    final Object? raw_message = rawMap['message'];
+    final String? _message = _boundaryAs<String>(
+      raw_message,
+      messagePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<EmailAddressConflictError>(
+        targetType: 'EmailAddressConflictError',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<EmailAddressConflictError>(
+      EmailAddressConflictError.fromTrusted(
+        errorCode: _errorCode!,
+        message: _message!,
+      ),
+    );
   }
 
-  bool get isErrorCodeNegativeQuantityError {
-    return this.errorCode == ErrorCode.negativeQuantityError;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding EmailAddressConflictError',
+      );
+    }
+    final map = <String, Object?>{};
+    map['errorCode'] = this.errorCode.name;
+    map['message'] = this.message;
+    return map;
   }
 
-  bool get isErrorCodeNotVerifiedError {
-    return this.errorCode == ErrorCode.notVerifiedError;
-  }
-
-  bool get isErrorCodeNoActiveOrderError {
-    return this.errorCode == ErrorCode.noActiveOrderError;
-  }
-
-  bool get isErrorCodeOrderLimitError {
-    return this.errorCode == ErrorCode.orderLimitError;
-  }
-
-  bool get isErrorCodeOrderModificationError {
-    return this.errorCode == ErrorCode.orderModificationError;
-  }
-
-  bool get isErrorCodeOrderPaymentStateError {
-    return this.errorCode == ErrorCode.orderPaymentStateError;
-  }
-
-  bool get isErrorCodeOrderStateTransitionError {
-    return this.errorCode == ErrorCode.orderStateTransitionError;
-  }
-
-  bool get isErrorCodePasswordAlreadySetError {
-    return this.errorCode == ErrorCode.passwordAlreadySetError;
-  }
-
-  bool get isErrorCodePasswordResetTokenExpiredError {
-    return this.errorCode == ErrorCode.passwordResetTokenExpiredError;
-  }
-
-  bool get isErrorCodePasswordResetTokenInvalidError {
-    return this.errorCode == ErrorCode.passwordResetTokenInvalidError;
-  }
-
-  bool get isErrorCodePasswordValidationError {
-    return this.errorCode == ErrorCode.passwordValidationError;
-  }
-
-  bool get isErrorCodePaymentDeclinedError {
-    return this.errorCode == ErrorCode.paymentDeclinedError;
-  }
-
-  bool get isErrorCodePaymentFailedError {
-    return this.errorCode == ErrorCode.paymentFailedError;
-  }
-
-  bool get isErrorCodeUnknownError {
-    return this.errorCode == ErrorCode.unknownError;
-  }
-
-  bool get isErrorCodeVerificationTokenExpiredError {
-    return this.errorCode == ErrorCode.verificationTokenExpiredError;
-  }
-
-  bool get isErrorCodeVerificationTokenInvalidError {
-    return this.errorCode == ErrorCode.verificationTokenInvalidError;
-  }
-
-  bool get hasMessage {
-    return this.message.isNotEmpty;
-  }
-
-  bool get noMessage {
-    return this.message.isEmpty;
-  }
-}
-
-extension EmailAddressConflictErrorSerialization on EmailAddressConflictError {
-  Map<String, dynamic> toJson() {
-    return _$EmailAddressConflictErrorToJson(this);
-  }
-}
-
-enum EmailAddressConflictError$ { errorCode, message }
-
-class EmailAddressConflictErrorPatch
-    extends PatchBase<EmailAddressConflictError, EmailAddressConflictError$> {
-  EmailAddressConflictError applyTo(EmailAddressConflictError entity) {
-    return entity.patchWithEmailAddressConflictError(this);
-  }
-
-  EmailAddressConflictErrorPatch withErrorCode(ErrorCode? value) {
-    patchMap[EmailAddressConflictError$.errorCode] = value;
-    return this;
-  }
-
-  EmailAddressConflictErrorPatch withMessage(String? value) {
-    patchMap[EmailAddressConflictError$.message] = value;
-    return this;
-  }
-}
-
-/// Field descriptors for [EmailAddressConflictError] query construction
-abstract final class EmailAddressConflictErrorFields {
-  static const errorCode = Field<EmailAddressConflictError, ErrorCode>(
-    'errorCode',
-    _$errorCode,
-  );
-
-  static const message = Field<EmailAddressConflictError, String>(
-    'message',
-    _$message,
-  );
-
-  static ErrorCode _$errorCode(EmailAddressConflictError e) {
-    return e.errorCode;
-  }
-
-  static String _$message(EmailAddressConflictError e) {
-    return e.message;
-  }
-}
-
-extension EmailAddressConflictErrorCompareE on EmailAddressConflictError {
-  Map<String, dynamic> compareToEmailAddressConflictError(
-    EmailAddressConflictError other,
+  static ZorphyBoundaryResult<EmailAddressConflictError> fromJson(
+    Map<String, dynamic> json,
   ) {
-    final Map<String, dynamic> diff = {};
-
-    if (errorCode != other.errorCode) {
-      diff['errorCode'] = () => other.errorCode;
-    }
-
-    if (message != other.message) {
-      diff['message'] = () => other.message;
-    }
-    return diff;
+    return EmailAddressConflictError.fromWire(json);
   }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [EmailAddressConflictError].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<EmailAddressConflictError, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      errorCodePointer => ZorphyLens<EmailAddressConflictError, Object?>(
+        path: errorCodePointer,
+        get: (root) => root.errorCode,
+        set: (root, value) => root.copyWith(errorCode: value as ErrorCode),
+      ),
+      messagePointer => ZorphyLens<EmailAddressConflictError, Object?>(
+        path: messagePointer,
+        get: (root) => root.message,
+        set: (root, value) => root.copyWith(message: value as String),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class EmailAddressConflictErrorCopyWith {
+  EmailAddressConflictError call({ErrorCode? errorCode, String? message});
+}
+
+final class _EmailAddressConflictErrorCopyWith
+    implements EmailAddressConflictErrorCopyWith {
+  const _EmailAddressConflictErrorCopyWith(this._value);
+
+  final EmailAddressConflictError _value;
+
+  @override
+  EmailAddressConflictError call({Object? errorCode, Object? message}) {
+    _value;
+    return EmailAddressConflictError.fromTrusted(
+      errorCode: errorCode == null ? _value.errorCode : errorCode as ErrorCode,
+      message: message == null ? _value.message : message as String,
+    );
+  }
+}
+
+class EmailAddressConflictErrorMockData {
+  EmailAddressConflictErrorMockData._();
+
+  static EmailAddressConflictError single({int seed = 0, int depth = 0}) {
+    return EmailAddressConflictError.fromTrusted(
+      errorCode: ErrorCode.values[seed % ErrorCode.values.length],
+      message: 'message-${seed}',
+    );
+  }
+
+  static EmailAddressConflictError? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<EmailAddressConflictError> list({int count = 10}) {
+    return List<EmailAddressConflictError>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [EmailAddressConflictError] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `EmailAddressConflictError.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class EmailAddressConflictErrorLenses {
+  const EmailAddressConflictErrorLenses();
+
+  ZorphyLens<EmailAddressConflictError, ErrorCode> get errorCode =>
+      const ZorphyLens<EmailAddressConflictError, ErrorCode>(
+        path: EmailAddressConflictError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
+
+  static ErrorCode _getErrorCode(EmailAddressConflictError root) =>
+      root.errorCode;
+
+  static EmailAddressConflictError _setErrorCode(
+    EmailAddressConflictError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
+
+  ZorphyLens<EmailAddressConflictError, String> get message =>
+      const ZorphyLens<EmailAddressConflictError, String>(
+        path: EmailAddressConflictError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static String _getMessage(EmailAddressConflictError root) => root.message;
+
+  static EmailAddressConflictError _setMessage(
+    EmailAddressConflictError root,
+    String value,
+  ) => root.copyWith(message: value);
+}
+
+/// Typed field descriptors over [EmailAddressConflictError] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `EmailAddressConflictErrorFields.all`.
+abstract final class EmailAddressConflictErrorFields {
+  static const ZorphyField<EmailAddressConflictError, ErrorCode> errorCode =
+      ZorphyField<EmailAddressConflictError, ErrorCode>(
+        name: 'errorCode',
+        jsonKey: 'errorCode',
+        pointer: EmailAddressConflictError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
+
+  static const ZorphyField<EmailAddressConflictError, String> message =
+      ZorphyField<EmailAddressConflictError, String>(
+        name: 'message',
+        jsonKey: 'message',
+        pointer: EmailAddressConflictError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static final List<ZorphyField<EmailAddressConflictError, Object?>> all =
+      List.unmodifiable([errorCode.asObject, message.asObject]);
+
+  static ErrorCode _getErrorCode(EmailAddressConflictError root) =>
+      root.errorCode;
+
+  static EmailAddressConflictError _setErrorCode(
+    EmailAddressConflictError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
+
+  static String _getMessage(EmailAddressConflictError root) => root.message;
+
+  static EmailAddressConflictError _setMessage(
+    EmailAddressConflictError root,
+    String value,
+  ) => root.copyWith(message: value);
 }

@@ -1,161 +1,283 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'coordinate.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class Coordinate {
-  Coordinate({required double this.x, required double this.y});
-
-  factory Coordinate.fromJson(Map<String, dynamic> json) =>
-      _$CoordinateFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class Coordinate implements ZorphyValueBase {
+  const Coordinate.fromTrusted({required this.x, required this.y});
 
   final double x;
 
   final double y;
 
-  Coordinate copyWith({double? x, double? y}) {
-    return Coordinate(x: x ?? this.x, y: y ?? this.y);
-  }
+  static const CoordinateLenses lenses = CoordinateLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  Coordinate copyWithField<T>(Field<Coordinate, T> field, T value) {
-    switch (field.name) {
-      case 'x':
-        return copyWith(x: value as double);
-      case 'y':
-        return copyWith(y: value as double);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'Coordinate has no settable field with this name',
-        );
-    }
-  }
+  static const String xPointer = '/x';
 
-  Coordinate copyWithCoordinate({double? x, double? y}) {
-    return copyWith(x: x, y: y);
-  }
+  static const String yPointer = '/y';
 
-  Coordinate patchWithCoordinate([CoordinatePatch? patchInput]) {
-    final _patcher = patchInput ?? CoordinatePatch();
-    final _patchMap = _patcher.patchMap;
-    return Coordinate(
-      x: _patchMap.containsKey(Coordinate$.x)
-          ? ((_patchMap[Coordinate$.x] is Function)
-                    ? _patchMap[Coordinate$.x](this.x)
-                    : (_patchMap[Coordinate$.x] is Patch)
-                    ? _patchMap[Coordinate$.x].applyTo(this.x)
-                    : _patchMap[Coordinate$.x])
-                as double
-          : this.x,
-      y: _patchMap.containsKey(Coordinate$.y)
-          ? ((_patchMap[Coordinate$.y] is Function)
-                    ? _patchMap[Coordinate$.y](this.y)
-                    : (_patchMap[Coordinate$.y] is Patch)
-                    ? _patchMap[Coordinate$.y].applyTo(this.y)
-                    : _patchMap[Coordinate$.y])
-                as double
-          : this.y,
-    );
-  }
+  CoordinateCopyWith get copyWith => _CoordinateCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-    return other is Coordinate && x == other.x && y == other.y;
+    return other is Coordinate && this.x == other.x && this.y == other.y;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.x, this.y);
-  }
+  int get hashCode => Object.hashAll([x, y]);
 
   @override
-  String toString() {
-    return 'Coordinate(' + 'x: ${x}' + ', ' + 'y: ${y})';
-  }
+  String toString() => 'Coordinate(x: ${x}, y: ${y})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$CoordinateToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<Coordinate> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<Coordinate>(
+        targetType: 'Coordinate',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'x', 'y'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_x = rawMap['x'];
+    final double? _x = _boundaryDouble(raw_x, xPointer, violations);
+    final Object? raw_y = rawMap['y'];
+    final double? _y = _boundaryDouble(raw_y, yPointer, violations);
+    if (violations.isNotEmpty) {
+      return BoundaryErr<Coordinate>(
+        targetType: 'Coordinate',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<Coordinate>(Coordinate.fromTrusted(x: _x!, y: _y!));
   }
-}
 
-extension CoordinatePropertyHelpers on Coordinate {}
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding Coordinate',
+      );
+    }
+    final map = <String, Object?>{};
+    map['x'] = this.x;
+    map['y'] = this.y;
+    return map;
+  }
 
-extension CoordinateSerialization on Coordinate {
+  static ZorphyBoundaryResult<Coordinate> fromJson(Map<String, dynamic> json) {
+    return Coordinate.fromWire(json);
+  }
+
   Map<String, dynamic> toJson() {
-    return _$CoordinateToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [Coordinate].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<Coordinate, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      xPointer => ZorphyLens<Coordinate, Object?>(
+        path: xPointer,
+        get: (root) => root.x,
+        set: (root, value) => root.copyWith(x: value as double),
+      ),
+      yPointer => ZorphyLens<Coordinate, Object?>(
+        path: yPointer,
+        get: (root) => root.y,
+        set: (root, value) => root.copyWith(y: value as double),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum Coordinate$ { x, y }
+abstract interface class CoordinateCopyWith {
+  Coordinate call({double? x, double? y});
+}
 
-class CoordinatePatch extends PatchBase<Coordinate, Coordinate$> {
-  Coordinate applyTo(Coordinate entity) {
-    return entity.patchWithCoordinate(this);
-  }
+final class _CoordinateCopyWith implements CoordinateCopyWith {
+  const _CoordinateCopyWith(this._value);
 
-  CoordinatePatch withX(double? value) {
-    patchMap[Coordinate$.x] = value;
-    return this;
-  }
+  final Coordinate _value;
 
-  CoordinatePatch withY(double? value) {
-    patchMap[Coordinate$.y] = value;
-    return this;
+  @override
+  Coordinate call({Object? x, Object? y}) {
+    _value;
+    return Coordinate.fromTrusted(
+      x: x == null ? _value.x : x as double,
+      y: y == null ? _value.y : y as double,
+    );
   }
 }
 
-/// Field descriptors for [Coordinate] query construction
+class CoordinateMockData {
+  CoordinateMockData._();
+
+  static Coordinate single({int seed = 0, int depth = 0}) {
+    return Coordinate.fromTrusted(
+      x: (seed % 97 + 120).toDouble() + 0.5,
+      y: (seed % 97 + 121).toDouble() + 0.5,
+    );
+  }
+
+  static Coordinate? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<Coordinate> list({int count = 10}) {
+    return List<Coordinate>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) return value;
+  if (value is num) return value.toDouble();
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [Coordinate] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `Coordinate.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class CoordinateLenses {
+  const CoordinateLenses();
+
+  ZorphyLens<Coordinate, double> get x => const ZorphyLens<Coordinate, double>(
+    path: Coordinate.xPointer,
+    get: _getX,
+    set: _setX,
+  );
+
+  static double _getX(Coordinate root) => root.x;
+
+  static Coordinate _setX(Coordinate root, double value) =>
+      root.copyWith(x: value);
+
+  ZorphyLens<Coordinate, double> get y => const ZorphyLens<Coordinate, double>(
+    path: Coordinate.yPointer,
+    get: _getY,
+    set: _setY,
+  );
+
+  static double _getY(Coordinate root) => root.y;
+
+  static Coordinate _setY(Coordinate root, double value) =>
+      root.copyWith(y: value);
+}
+
+/// Typed field descriptors over [Coordinate] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `CoordinateFields.all`.
 abstract final class CoordinateFields {
-  static const x = Field<Coordinate, double>('x', _$x);
+  static const ZorphyField<Coordinate, double> x =
+      ZorphyField<Coordinate, double>(
+        name: 'x',
+        jsonKey: 'x',
+        pointer: Coordinate.xPointer,
+        get: _getX,
+        set: _setX,
+      );
 
-  static const y = Field<Coordinate, double>('y', _$y);
+  static const ZorphyField<Coordinate, double> y =
+      ZorphyField<Coordinate, double>(
+        name: 'y',
+        jsonKey: 'y',
+        pointer: Coordinate.yPointer,
+        get: _getY,
+        set: _setY,
+      );
 
-  static double _$x(Coordinate e) {
-    return e.x;
-  }
+  static final List<ZorphyField<Coordinate, Object?>> all = List.unmodifiable([
+    x.asObject,
+    y.asObject,
+  ]);
 
-  static double _$y(Coordinate e) {
-    return e.y;
-  }
-}
+  static double _getX(Coordinate root) => root.x;
 
-extension CoordinateCompareE on Coordinate {
-  Map<String, dynamic> compareToCoordinate(Coordinate other) {
-    final Map<String, dynamic> diff = {};
+  static Coordinate _setX(Coordinate root, double value) =>
+      root.copyWith(x: value);
 
-    if (x != other.x) {
-      diff['x'] = () => other.x;
-    }
+  static double _getY(Coordinate root) => root.y;
 
-    if (y != other.y) {
-      diff['y'] = () => other.y;
-    }
-    return diff;
-  }
+  static Coordinate _setY(Coordinate root, double value) =>
+      root.copyWith(y: value);
 }

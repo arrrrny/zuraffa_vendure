@@ -1,5 +1,3 @@
-import 'package:json_annotation/json_annotation.dart';
-
 import '../discount/discount.dart';
 import '../fulfillment/fulfillment.dart';
 import '../history_entry_list/history_entry_list.dart';
@@ -13,8 +11,8 @@ import '../surcharge/surcharge.dart';
 import '../enums/currency_code.dart';
 import '../enums/error_code.dart';
 import '../enums/order_type.dart';
-
-part 'update_order_items_result.g.dart';
+import '../enum_wire.dart';
+part 'update_order_items_result.json.dart';
 
 sealed class UpdateOrderItemsResult {
   const UpdateOrderItemsResult._();
@@ -23,14 +21,19 @@ sealed class UpdateOrderItemsResult {
     final runtimeType = json['runtimeType'] as String?;
     switch (runtimeType) {
       case 'insufficientStockError':
+        // TODO(trust-boundary): handle BoundaryErr
         return InsufficientStockError.fromJson(json);
       case 'negativeQuantityError':
+        // TODO(trust-boundary): handle BoundaryErr
         return NegativeQuantityError.fromJson(json);
       case 'order':
+        // TODO(trust-boundary): handle BoundaryErr
         return Order.fromJson(json);
       case 'orderLimitError':
+        // TODO(trust-boundary): handle BoundaryErr
         return OrderLimitError.fromJson(json);
       case 'orderModificationError':
+        // TODO(trust-boundary): handle BoundaryErr
         return OrderModificationError.fromJson(json);
       default:
         throw ArgumentError(
@@ -42,7 +45,6 @@ sealed class UpdateOrderItemsResult {
   Map<String, dynamic> toJson();
 }
 
-@JsonSerializable(explicitToJson: true)
 class InsufficientStockError extends UpdateOrderItemsResult {
   ErrorCode? errorCode;
   String? message;
@@ -62,7 +64,6 @@ class InsufficientStockError extends UpdateOrderItemsResult {
   Map<String, dynamic> toJson() => _$InsufficientStockErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class NegativeQuantityError extends UpdateOrderItemsResult {
   ErrorCode? errorCode;
   String? message;
@@ -75,7 +76,6 @@ class NegativeQuantityError extends UpdateOrderItemsResult {
   Map<String, dynamic> toJson() => _$NegativeQuantityErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class Order extends UpdateOrderItemsResult {
   bool? active;
   OrderAddress? billingAddress;
@@ -144,7 +144,6 @@ class Order extends UpdateOrderItemsResult {
   Map<String, dynamic> toJson() => _$OrderToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class OrderLimitError extends UpdateOrderItemsResult {
   ErrorCode? errorCode;
   int? maxItems;
@@ -158,7 +157,6 @@ class OrderLimitError extends UpdateOrderItemsResult {
   Map<String, dynamic> toJson() => _$OrderLimitErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class OrderModificationError extends UpdateOrderItemsResult {
   ErrorCode? errorCode;
   String? message;

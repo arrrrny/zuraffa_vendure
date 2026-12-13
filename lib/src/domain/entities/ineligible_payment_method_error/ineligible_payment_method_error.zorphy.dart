@@ -1,23 +1,23 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'ineligible_payment_method_error.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class IneligiblePaymentMethodError {
-  IneligiblePaymentMethodError({
-    String? this.eligibilityCheckerMessage,
-    required ErrorCode this.errorCode,
-    required String this.message,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class IneligiblePaymentMethodError implements ZorphyValueBase {
+  const IneligiblePaymentMethodError.fromTrusted({
+    this.eligibilityCheckerMessage,
+    required this.errorCode,
+    required this.message,
   });
-
-  factory IneligiblePaymentMethodError.fromJson(Map<String, dynamic> json) =>
-      _$IneligiblePaymentMethodErrorFromJson(json);
 
   final String? eligibilityCheckerMessage;
 
@@ -25,390 +25,393 @@ class IneligiblePaymentMethodError {
 
   final String message;
 
-  IneligiblePaymentMethodError copyWith({
-    String? eligibilityCheckerMessage,
-    ErrorCode? errorCode,
-    String? message,
-  }) {
-    return IneligiblePaymentMethodError(
-      eligibilityCheckerMessage:
-          eligibilityCheckerMessage ?? this.eligibilityCheckerMessage,
-      errorCode: errorCode ?? this.errorCode,
-      message: message ?? this.message,
-    );
-  }
+  static const IneligiblePaymentMethodErrorLenses lenses =
+      IneligiblePaymentMethodErrorLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  IneligiblePaymentMethodError copyWithField<T>(
-    Field<IneligiblePaymentMethodError, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'eligibilityCheckerMessage':
-        return copyWith(eligibilityCheckerMessage: value as String?);
-      case 'errorCode':
-        return copyWith(errorCode: value as ErrorCode);
-      case 'message':
-        return copyWith(message: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'IneligiblePaymentMethodError has no settable field with this name',
-        );
-    }
-  }
+  static const String eligibilityCheckerMessagePointer =
+      '/eligibilityCheckerMessage';
 
-  IneligiblePaymentMethodError copyWithIneligiblePaymentMethodError({
-    String? eligibilityCheckerMessage,
-    ErrorCode? errorCode,
-    String? message,
-  }) {
-    return copyWith(
-      eligibilityCheckerMessage: eligibilityCheckerMessage,
-      errorCode: errorCode,
-      message: message,
-    );
-  }
+  static const String errorCodePointer = '/errorCode';
 
-  IneligiblePaymentMethodError patchWithIneligiblePaymentMethodError([
-    IneligiblePaymentMethodErrorPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? IneligiblePaymentMethodErrorPatch();
-    final _patchMap = _patcher.patchMap;
-    return IneligiblePaymentMethodError(
-      eligibilityCheckerMessage:
-          _patchMap.containsKey(
-            IneligiblePaymentMethodError$.eligibilityCheckerMessage,
-          )
-          ? ((_patchMap[IneligiblePaymentMethodError$.eligibilityCheckerMessage]
-                        is Function)
-                    ? _patchMap[IneligiblePaymentMethodError$
-                          .eligibilityCheckerMessage](
-                        this.eligibilityCheckerMessage,
-                      )
-                    : (_patchMap[IneligiblePaymentMethodError$
-                              .eligibilityCheckerMessage]
-                          is Patch)
-                    ? _patchMap[IneligiblePaymentMethodError$
-                              .eligibilityCheckerMessage]
-                          .applyTo(this.eligibilityCheckerMessage)
-                    : _patchMap[IneligiblePaymentMethodError$
-                          .eligibilityCheckerMessage])
-                as String?
-          : this.eligibilityCheckerMessage,
-      errorCode: _patchMap.containsKey(IneligiblePaymentMethodError$.errorCode)
-          ? ((_patchMap[IneligiblePaymentMethodError$.errorCode] is Function)
-                    ? _patchMap[IneligiblePaymentMethodError$.errorCode](
-                        this.errorCode,
-                      )
-                    : (_patchMap[IneligiblePaymentMethodError$.errorCode]
-                          is Patch)
-                    ? _patchMap[IneligiblePaymentMethodError$.errorCode]
-                          .applyTo(this.errorCode)
-                    : _patchMap[IneligiblePaymentMethodError$.errorCode])
-                as ErrorCode
-          : this.errorCode,
-      message: _patchMap.containsKey(IneligiblePaymentMethodError$.message)
-          ? ((_patchMap[IneligiblePaymentMethodError$.message] is Function)
-                    ? _patchMap[IneligiblePaymentMethodError$.message](
-                        this.message,
-                      )
-                    : (_patchMap[IneligiblePaymentMethodError$.message]
-                          is Patch)
-                    ? _patchMap[IneligiblePaymentMethodError$.message].applyTo(
-                        this.message,
-                      )
-                    : _patchMap[IneligiblePaymentMethodError$.message])
-                as String
-          : this.message,
-    );
-  }
+  static const String messagePointer = '/message';
+
+  IneligiblePaymentMethodErrorCopyWith get copyWith =>
+      _IneligiblePaymentMethodErrorCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is IneligiblePaymentMethodError &&
-        eligibilityCheckerMessage == other.eligibilityCheckerMessage &&
-        errorCode == other.errorCode &&
-        message == other.message;
+        this.eligibilityCheckerMessage == other.eligibilityCheckerMessage &&
+        this.errorCode == other.errorCode &&
+        this.message == other.message;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.eligibilityCheckerMessage,
-      this.errorCode,
-      this.message,
-    );
-  }
+  int get hashCode =>
+      Object.hashAll([eligibilityCheckerMessage, errorCode, message]);
 
   @override
-  String toString() {
-    return 'IneligiblePaymentMethodError(' +
-        'eligibilityCheckerMessage: ${eligibilityCheckerMessage}' +
-        ', ' +
-        'errorCode: ${errorCode}' +
-        ', ' +
-        'message: ${message})';
-  }
+  String toString() =>
+      'IneligiblePaymentMethodError(eligibilityCheckerMessage: ${eligibilityCheckerMessage}, errorCode: ${errorCode}, message: ${message})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$IneligiblePaymentMethodErrorToJson(
-      this,
-    );
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<IneligiblePaymentMethodError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension IneligiblePaymentMethodErrorPropertyHelpers
-    on IneligiblePaymentMethodError {
-  bool get hasEligibilityCheckerMessage {
-    return this.eligibilityCheckerMessage?.isNotEmpty == true;
-  }
-
-  bool get noEligibilityCheckerMessage {
-    return this.eligibilityCheckerMessage?.isEmpty ?? true;
-  }
-
-  String get eligibilityCheckerMessageRequired {
-    return this.eligibilityCheckerMessage ??
-        (throw StateError(
-          'eligibilityCheckerMessage is required but was null',
-        ));
-  }
-
-  bool get isErrorCodeAlreadyLoggedInError {
-    return this.errorCode == ErrorCode.alreadyLoggedInError;
-  }
-
-  bool get isErrorCodeCouponCodeExpiredError {
-    return this.errorCode == ErrorCode.couponCodeExpiredError;
-  }
-
-  bool get isErrorCodeCouponCodeInvalidError {
-    return this.errorCode == ErrorCode.couponCodeInvalidError;
-  }
-
-  bool get isErrorCodeCouponCodeLimitError {
-    return this.errorCode == ErrorCode.couponCodeLimitError;
-  }
-
-  bool get isErrorCodeEmailAddressConflictError {
-    return this.errorCode == ErrorCode.emailAddressConflictError;
-  }
-
-  bool get isErrorCodeGuestCheckoutError {
-    return this.errorCode == ErrorCode.guestCheckoutError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenExpiredError {
-    return this.errorCode == ErrorCode.identifierChangeTokenExpiredError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenInvalidError {
-    return this.errorCode == ErrorCode.identifierChangeTokenInvalidError;
-  }
-
-  bool get isErrorCodeIneligiblePaymentMethodError {
-    return this.errorCode == ErrorCode.ineligiblePaymentMethodError;
-  }
-
-  bool get isErrorCodeIneligibleShippingMethodError {
-    return this.errorCode == ErrorCode.ineligibleShippingMethodError;
-  }
-
-  bool get isErrorCodeInsufficientStockError {
-    return this.errorCode == ErrorCode.insufficientStockError;
-  }
-
-  bool get isErrorCodeInvalidCredentialsError {
-    return this.errorCode == ErrorCode.invalidCredentialsError;
-  }
-
-  bool get isErrorCodeMissingPasswordError {
-    return this.errorCode == ErrorCode.missingPasswordError;
-  }
-
-  bool get isErrorCodeNativeAuthStrategyError {
-    return this.errorCode == ErrorCode.nativeAuthStrategyError;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<IneligiblePaymentMethodError>(
+        targetType: 'IneligiblePaymentMethodError',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'eligibilityCheckerMessage',
+          'errorCode',
+          'message',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_eligibilityCheckerMessage =
+        rawMap['eligibilityCheckerMessage'];
+    String? _eligibilityCheckerMessage;
+    if (raw_eligibilityCheckerMessage != null) {
+      _eligibilityCheckerMessage = _boundaryAs<String>(
+        raw_eligibilityCheckerMessage,
+        eligibilityCheckerMessagePointer,
+        violations,
+      );
+    }
+    final Object? raw_errorCode = rawMap['errorCode'];
+    final ErrorCode? _errorCode = ZorphyPatchWire.enumByName<ErrorCode>(
+      ErrorCode.values,
+      raw_errorCode,
+      errorCodePointer,
+      violations,
+    );
+    final Object? raw_message = rawMap['message'];
+    final String? _message = _boundaryAs<String>(
+      raw_message,
+      messagePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<IneligiblePaymentMethodError>(
+        targetType: 'IneligiblePaymentMethodError',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<IneligiblePaymentMethodError>(
+      IneligiblePaymentMethodError.fromTrusted(
+        eligibilityCheckerMessage: _eligibilityCheckerMessage,
+        errorCode: _errorCode!,
+        message: _message!,
+      ),
+    );
   }
 
-  bool get isErrorCodeNegativeQuantityError {
-    return this.errorCode == ErrorCode.negativeQuantityError;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding IneligiblePaymentMethodError',
+      );
+    }
+    final map = <String, Object?>{};
+    final _eligibilityCheckerMessage = this.eligibilityCheckerMessage;
+    if (_eligibilityCheckerMessage != null) {
+      map['eligibilityCheckerMessage'] = _eligibilityCheckerMessage;
+    }
+    map['errorCode'] = this.errorCode.name;
+    map['message'] = this.message;
+    return map;
   }
 
-  bool get isErrorCodeNotVerifiedError {
-    return this.errorCode == ErrorCode.notVerifiedError;
-  }
-
-  bool get isErrorCodeNoActiveOrderError {
-    return this.errorCode == ErrorCode.noActiveOrderError;
-  }
-
-  bool get isErrorCodeOrderLimitError {
-    return this.errorCode == ErrorCode.orderLimitError;
-  }
-
-  bool get isErrorCodeOrderModificationError {
-    return this.errorCode == ErrorCode.orderModificationError;
-  }
-
-  bool get isErrorCodeOrderPaymentStateError {
-    return this.errorCode == ErrorCode.orderPaymentStateError;
-  }
-
-  bool get isErrorCodeOrderStateTransitionError {
-    return this.errorCode == ErrorCode.orderStateTransitionError;
-  }
-
-  bool get isErrorCodePasswordAlreadySetError {
-    return this.errorCode == ErrorCode.passwordAlreadySetError;
-  }
-
-  bool get isErrorCodePasswordResetTokenExpiredError {
-    return this.errorCode == ErrorCode.passwordResetTokenExpiredError;
-  }
-
-  bool get isErrorCodePasswordResetTokenInvalidError {
-    return this.errorCode == ErrorCode.passwordResetTokenInvalidError;
-  }
-
-  bool get isErrorCodePasswordValidationError {
-    return this.errorCode == ErrorCode.passwordValidationError;
-  }
-
-  bool get isErrorCodePaymentDeclinedError {
-    return this.errorCode == ErrorCode.paymentDeclinedError;
-  }
-
-  bool get isErrorCodePaymentFailedError {
-    return this.errorCode == ErrorCode.paymentFailedError;
-  }
-
-  bool get isErrorCodeUnknownError {
-    return this.errorCode == ErrorCode.unknownError;
-  }
-
-  bool get isErrorCodeVerificationTokenExpiredError {
-    return this.errorCode == ErrorCode.verificationTokenExpiredError;
-  }
-
-  bool get isErrorCodeVerificationTokenInvalidError {
-    return this.errorCode == ErrorCode.verificationTokenInvalidError;
-  }
-
-  bool get hasMessage {
-    return this.message.isNotEmpty;
-  }
-
-  bool get noMessage {
-    return this.message.isEmpty;
-  }
-}
-
-extension IneligiblePaymentMethodErrorSerialization
-    on IneligiblePaymentMethodError {
-  Map<String, dynamic> toJson() {
-    return _$IneligiblePaymentMethodErrorToJson(this);
-  }
-}
-
-enum IneligiblePaymentMethodError$ {
-  eligibilityCheckerMessage,
-  errorCode,
-  message,
-}
-
-class IneligiblePaymentMethodErrorPatch
-    extends
-        PatchBase<IneligiblePaymentMethodError, IneligiblePaymentMethodError$> {
-  IneligiblePaymentMethodError applyTo(IneligiblePaymentMethodError entity) {
-    return entity.patchWithIneligiblePaymentMethodError(this);
-  }
-
-  IneligiblePaymentMethodErrorPatch withEligibilityCheckerMessage(
-    String? value,
+  static ZorphyBoundaryResult<IneligiblePaymentMethodError> fromJson(
+    Map<String, dynamic> json,
   ) {
-    patchMap[IneligiblePaymentMethodError$.eligibilityCheckerMessage] = value;
-    return this;
+    return IneligiblePaymentMethodError.fromWire(json);
   }
 
-  IneligiblePaymentMethodErrorPatch withErrorCode(ErrorCode? value) {
-    patchMap[IneligiblePaymentMethodError$.errorCode] = value;
-    return this;
+  Map<String, dynamic> toJson() {
+    return toWire();
   }
 
-  IneligiblePaymentMethodErrorPatch withMessage(String? value) {
-    patchMap[IneligiblePaymentMethodError$.message] = value;
-    return this;
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [IneligiblePaymentMethodError].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<IneligiblePaymentMethodError, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      eligibilityCheckerMessagePointer =>
+        ZorphyLens<IneligiblePaymentMethodError, Object?>(
+          path: eligibilityCheckerMessagePointer,
+          get: (root) => root.eligibilityCheckerMessage,
+          set: (root, value) =>
+              root.copyWith(eligibilityCheckerMessage: value as String?),
+        ),
+      errorCodePointer => ZorphyLens<IneligiblePaymentMethodError, Object?>(
+        path: errorCodePointer,
+        get: (root) => root.errorCode,
+        set: (root, value) => root.copyWith(errorCode: value as ErrorCode),
+      ),
+      messagePointer => ZorphyLens<IneligiblePaymentMethodError, Object?>(
+        path: messagePointer,
+        get: (root) => root.message,
+        set: (root, value) => root.copyWith(message: value as String),
+      ),
+      _ => null,
+    };
   }
 }
 
-/// Field descriptors for [IneligiblePaymentMethodError] query construction
-abstract final class IneligiblePaymentMethodErrorFields {
-  static const eligibilityCheckerMessage =
-      Field<IneligiblePaymentMethodError, String?>(
-        'eligibilityCheckerMessage',
-        _$eligibilityCheckerMessage,
+abstract interface class IneligiblePaymentMethodErrorCopyWith {
+  IneligiblePaymentMethodError call({
+    String? eligibilityCheckerMessage,
+    ErrorCode? errorCode,
+    String? message,
+  });
+}
+
+final class _IneligiblePaymentMethodErrorCopyWith
+    implements IneligiblePaymentMethodErrorCopyWith {
+  const _IneligiblePaymentMethodErrorCopyWith(this._value);
+
+  final IneligiblePaymentMethodError _value;
+
+  @override
+  IneligiblePaymentMethodError call({
+    Object? eligibilityCheckerMessage = _sentinel,
+    Object? errorCode,
+    Object? message,
+  }) {
+    _value;
+    return IneligiblePaymentMethodError.fromTrusted(
+      eligibilityCheckerMessage:
+          _zorphyCopyWithIdentical(eligibilityCheckerMessage, _sentinel)
+          ? _value.eligibilityCheckerMessage
+          : eligibilityCheckerMessage as String?,
+      errorCode: errorCode == null ? _value.errorCode : errorCode as ErrorCode,
+      message: message == null ? _value.message : message as String,
+    );
+  }
+}
+
+class IneligiblePaymentMethodErrorMockData {
+  IneligiblePaymentMethodErrorMockData._();
+
+  static IneligiblePaymentMethodError single({int seed = 0, int depth = 0}) {
+    return IneligiblePaymentMethodError.fromTrusted(
+      eligibilityCheckerMessage: 'eligibilitycheckermessage-${seed}',
+      errorCode: ErrorCode.values[seed % ErrorCode.values.length],
+      message: 'message-${seed}',
+    );
+  }
+
+  static IneligiblePaymentMethodError? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<IneligiblePaymentMethodError> list({int count = 10}) {
+    return List<IneligiblePaymentMethodError>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [IneligiblePaymentMethodError] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `IneligiblePaymentMethodError.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class IneligiblePaymentMethodErrorLenses {
+  const IneligiblePaymentMethodErrorLenses();
+
+  ZorphyLens<IneligiblePaymentMethodError, String?>
+  get eligibilityCheckerMessage =>
+      const ZorphyLens<IneligiblePaymentMethodError, String?>(
+        path: IneligiblePaymentMethodError.eligibilityCheckerMessagePointer,
+        get: _getEligibilityCheckerMessage,
+        set: _setEligibilityCheckerMessage,
       );
 
-  static const errorCode = Field<IneligiblePaymentMethodError, ErrorCode>(
-    'errorCode',
-    _$errorCode,
-  );
+  static String? _getEligibilityCheckerMessage(
+    IneligiblePaymentMethodError root,
+  ) => root.eligibilityCheckerMessage;
 
-  static const message = Field<IneligiblePaymentMethodError, String>(
-    'message',
-    _$message,
-  );
+  static IneligiblePaymentMethodError _setEligibilityCheckerMessage(
+    IneligiblePaymentMethodError root,
+    String? value,
+  ) => root.copyWith(eligibilityCheckerMessage: value);
 
-  static String? _$eligibilityCheckerMessage(IneligiblePaymentMethodError e) {
-    return e.eligibilityCheckerMessage;
-  }
+  ZorphyLens<IneligiblePaymentMethodError, ErrorCode> get errorCode =>
+      const ZorphyLens<IneligiblePaymentMethodError, ErrorCode>(
+        path: IneligiblePaymentMethodError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
 
-  static ErrorCode _$errorCode(IneligiblePaymentMethodError e) {
-    return e.errorCode;
-  }
+  static ErrorCode _getErrorCode(IneligiblePaymentMethodError root) =>
+      root.errorCode;
 
-  static String _$message(IneligiblePaymentMethodError e) {
-    return e.message;
-  }
+  static IneligiblePaymentMethodError _setErrorCode(
+    IneligiblePaymentMethodError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
+
+  ZorphyLens<IneligiblePaymentMethodError, String> get message =>
+      const ZorphyLens<IneligiblePaymentMethodError, String>(
+        path: IneligiblePaymentMethodError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static String _getMessage(IneligiblePaymentMethodError root) => root.message;
+
+  static IneligiblePaymentMethodError _setMessage(
+    IneligiblePaymentMethodError root,
+    String value,
+  ) => root.copyWith(message: value);
 }
 
-extension IneligiblePaymentMethodErrorCompareE on IneligiblePaymentMethodError {
-  Map<String, dynamic> compareToIneligiblePaymentMethodError(
-    IneligiblePaymentMethodError other,
-  ) {
-    final Map<String, dynamic> diff = {};
+/// Typed field descriptors over [IneligiblePaymentMethodError] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `IneligiblePaymentMethodErrorFields.all`.
+abstract final class IneligiblePaymentMethodErrorFields {
+  static const ZorphyField<IneligiblePaymentMethodError, String?>
+  eligibilityCheckerMessage =
+      ZorphyField<IneligiblePaymentMethodError, String?>(
+        name: 'eligibilityCheckerMessage',
+        jsonKey: 'eligibilityCheckerMessage',
+        pointer: IneligiblePaymentMethodError.eligibilityCheckerMessagePointer,
+        get: _getEligibilityCheckerMessage,
+        set: _setEligibilityCheckerMessage,
+      );
 
-    if (eligibilityCheckerMessage != other.eligibilityCheckerMessage) {
-      diff['eligibilityCheckerMessage'] = () => other.eligibilityCheckerMessage;
-    }
+  static const ZorphyField<IneligiblePaymentMethodError, ErrorCode> errorCode =
+      ZorphyField<IneligiblePaymentMethodError, ErrorCode>(
+        name: 'errorCode',
+        jsonKey: 'errorCode',
+        pointer: IneligiblePaymentMethodError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
 
-    if (errorCode != other.errorCode) {
-      diff['errorCode'] = () => other.errorCode;
-    }
+  static const ZorphyField<IneligiblePaymentMethodError, String> message =
+      ZorphyField<IneligiblePaymentMethodError, String>(
+        name: 'message',
+        jsonKey: 'message',
+        pointer: IneligiblePaymentMethodError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
 
-    if (message != other.message) {
-      diff['message'] = () => other.message;
-    }
-    return diff;
-  }
+  static final List<ZorphyField<IneligiblePaymentMethodError, Object?>> all =
+      List.unmodifiable([
+        eligibilityCheckerMessage.asObject,
+        errorCode.asObject,
+        message.asObject,
+      ]);
+
+  static String? _getEligibilityCheckerMessage(
+    IneligiblePaymentMethodError root,
+  ) => root.eligibilityCheckerMessage;
+
+  static IneligiblePaymentMethodError _setEligibilityCheckerMessage(
+    IneligiblePaymentMethodError root,
+    String? value,
+  ) => root.copyWith(eligibilityCheckerMessage: value);
+
+  static ErrorCode _getErrorCode(IneligiblePaymentMethodError root) =>
+      root.errorCode;
+
+  static IneligiblePaymentMethodError _setErrorCode(
+    IneligiblePaymentMethodError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
+
+  static String _getMessage(IneligiblePaymentMethodError root) => root.message;
+
+  static IneligiblePaymentMethodError _setMessage(
+    IneligiblePaymentMethodError root,
+    String value,
+  ) => root.copyWith(message: value);
 }

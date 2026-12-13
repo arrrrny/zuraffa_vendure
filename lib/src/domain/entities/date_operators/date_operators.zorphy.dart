@@ -1,25 +1,25 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'date_operators.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class DateOperators {
-  DateOperators({
-    DateTime? this.after,
-    DateTime? this.before,
-    DateRange? this.between,
-    DateTime? this.eq,
-    bool? this.isNull,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class DateOperators implements ZorphyValueBase {
+  const DateOperators.fromTrusted({
+    this.after,
+    this.before,
+    this.between,
+    this.eq,
+    this.isNull,
   });
-
-  factory DateOperators.fromJson(Map<String, dynamic> json) =>
-      _$DateOperatorsFromJson(json);
 
   final DateTime? after;
 
@@ -31,338 +31,531 @@ class DateOperators {
 
   final bool? isNull;
 
-  DateOperators copyWith({
-    DateTime? after,
-    DateTime? before,
-    DateRange? between,
-    DateTime? eq,
-    bool? isNull,
-  }) {
-    return DateOperators(
-      after: after ?? this.after,
-      before: before ?? this.before,
-      between: between ?? this.between,
-      eq: eq ?? this.eq,
-      isNull: isNull ?? this.isNull,
-    );
-  }
+  static const DateOperatorsLenses lenses = DateOperatorsLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  DateOperators copyWithField<T>(Field<DateOperators, T> field, T value) {
-    switch (field.name) {
-      case 'after':
-        return copyWith(after: value as DateTime?);
-      case 'before':
-        return copyWith(before: value as DateTime?);
-      case 'between':
-        return copyWith(between: value as DateRange?);
-      case 'eq':
-        return copyWith(eq: value as DateTime?);
-      case 'isNull':
-        return copyWith(isNull: value as bool?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'DateOperators has no settable field with this name',
-        );
-    }
-  }
+  static const String afterPointer = '/after';
 
-  DateOperators copyWithDateOperators({
-    DateTime? after,
-    DateTime? before,
-    DateRange? between,
-    DateTime? eq,
-    bool? isNull,
-  }) {
-    return copyWith(
-      after: after,
-      before: before,
-      between: between,
-      eq: eq,
-      isNull: isNull,
-    );
-  }
+  static const String beforePointer = '/before';
 
-  DateOperators patchWithDateOperators([DateOperatorsPatch? patchInput]) {
-    final _patcher = patchInput ?? DateOperatorsPatch();
-    final _patchMap = _patcher.patchMap;
-    return DateOperators(
-      after: _patchMap.containsKey(DateOperators$.after)
-          ? ((_patchMap[DateOperators$.after] is Function)
-                    ? _patchMap[DateOperators$.after](this.after)
-                    : (_patchMap[DateOperators$.after] is Patch)
-                    ? _patchMap[DateOperators$.after].applyTo(this.after)
-                    : _patchMap[DateOperators$.after])
-                as DateTime?
-          : this.after,
-      before: _patchMap.containsKey(DateOperators$.before)
-          ? ((_patchMap[DateOperators$.before] is Function)
-                    ? _patchMap[DateOperators$.before](this.before)
-                    : (_patchMap[DateOperators$.before] is Patch)
-                    ? _patchMap[DateOperators$.before].applyTo(this.before)
-                    : _patchMap[DateOperators$.before])
-                as DateTime?
-          : this.before,
-      between: _patchMap.containsKey(DateOperators$.between)
-          ? ((_patchMap[DateOperators$.between] is Function)
-                    ? _patchMap[DateOperators$.between](this.between)
-                    : (_patchMap[DateOperators$.between] is Patch)
-                    ? _patchMap[DateOperators$.between].applyTo(this.between)
-                    : _patchMap[DateOperators$.between])
-                as DateRange?
-          : this.between,
-      eq: _patchMap.containsKey(DateOperators$.eq)
-          ? ((_patchMap[DateOperators$.eq] is Function)
-                    ? _patchMap[DateOperators$.eq](this.eq)
-                    : (_patchMap[DateOperators$.eq] is Patch)
-                    ? _patchMap[DateOperators$.eq].applyTo(this.eq)
-                    : _patchMap[DateOperators$.eq])
-                as DateTime?
-          : this.eq,
-      isNull: _patchMap.containsKey(DateOperators$.isNull)
-          ? ((_patchMap[DateOperators$.isNull] is Function)
-                    ? _patchMap[DateOperators$.isNull](this.isNull)
-                    : (_patchMap[DateOperators$.isNull] is Patch)
-                    ? _patchMap[DateOperators$.isNull].applyTo(this.isNull)
-                    : _patchMap[DateOperators$.isNull])
-                as bool?
-          : this.isNull,
-    );
-  }
+  static const String betweenPointer = '/between';
+
+  static const String eqPointer = '/eq';
+
+  static const String isNullPointer = '/isNull';
+
+  DateOperatorsCopyWith get copyWith => _DateOperatorsCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is DateOperators &&
-        after == other.after &&
-        before == other.before &&
-        between == other.between &&
-        eq == other.eq &&
-        isNull == other.isNull;
+        this.after == other.after &&
+        this.before == other.before &&
+        this.between == other.between &&
+        this.eq == other.eq &&
+        this.isNull == other.isNull;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.after,
-      this.before,
-      this.between,
-      this.eq,
-      this.isNull,
+  int get hashCode => Object.hashAll([after, before, between, eq, isNull]);
+
+  @override
+  String toString() =>
+      'DateOperators(after: ${after}, before: ${before}, between: ${between}, eq: ${eq}, isNull: ${isNull})';
+
+  static ZorphyBoundaryResult<DateOperators> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<DateOperators>(
+        targetType: 'DateOperators',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'after',
+          'before',
+          'between',
+          'eq',
+          'isNull',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_after = rawMap['after'];
+    DateTime? _after;
+    if (raw_after != null) {
+      _after = _boundaryDateTime(raw_after, afterPointer, violations);
+    }
+    final Object? raw_before = rawMap['before'];
+    DateTime? _before;
+    if (raw_before != null) {
+      _before = _boundaryDateTime(raw_before, beforePointer, violations);
+    }
+    final Object? raw_between = rawMap['between'];
+    DateRange? _between;
+    if (raw_between != null) {
+      final map_between = _boundaryObject(
+        raw_between,
+        betweenPointer,
+        violations,
+      );
+      if (map_between != null) {
+        DateRange.fromWire(
+          map_between,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _between = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, betweenPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_eq = rawMap['eq'];
+    DateTime? _eq;
+    if (raw_eq != null) {
+      _eq = _boundaryDateTime(raw_eq, eqPointer, violations);
+    }
+    final Object? raw_isNull = rawMap['isNull'];
+    bool? _isNull;
+    if (raw_isNull != null) {
+      _isNull = _boundaryAs<bool>(raw_isNull, isNullPointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<DateOperators>(
+        targetType: 'DateOperators',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<DateOperators>(
+      DateOperators.fromTrusted(
+        after: _after,
+        before: _before,
+        between: _between,
+        eq: _eq,
+        isNull: _isNull,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'DateOperators(' +
-        'after: ${after}' +
-        ', ' +
-        'before: ${before}' +
-        ', ' +
-        'between: ${between}' +
-        ', ' +
-        'eq: ${eq}' +
-        ', ' +
-        'isNull: ${isNull})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$DateOperatorsToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding DateOperators',
+      );
     }
-    return json;
-  }
-}
-
-extension DateOperatorsPropertyHelpers on DateOperators {
-  bool get hasAfter {
-    return this.after != null;
-  }
-
-  bool get noAfter {
-    return this.after == null;
-  }
-
-  DateTime get afterRequired {
-    return this.after ?? (throw StateError('after is required but was null'));
-  }
-
-  bool get hasBefore {
-    return this.before != null;
-  }
-
-  bool get noBefore {
-    return this.before == null;
-  }
-
-  DateTime get beforeRequired {
-    return this.before ?? (throw StateError('before is required but was null'));
+    final map = <String, Object?>{};
+    final _after = this.after;
+    if (_after != null) {
+      map['after'] = _after.toIso8601String();
+    }
+    final _before = this.before;
+    if (_before != null) {
+      map['before'] = _before.toIso8601String();
+    }
+    final _between = this.between;
+    if (_between != null) {
+      map['between'] = _between.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _eq = this.eq;
+    if (_eq != null) {
+      map['eq'] = _eq.toIso8601String();
+    }
+    final _isNull = this.isNull;
+    if (_isNull != null) {
+      map['isNull'] = _isNull;
+    }
+    return map;
   }
 
-  bool get hasBetween {
-    return this.between != null;
-  }
-
-  bool get noBetween {
-    return this.between == null;
-  }
-
-  DateRange get betweenRequired {
-    return this.between ??
-        (throw StateError('between is required but was null'));
-  }
-
-  bool get hasEq {
-    return this.eq != null;
-  }
-
-  bool get noEq {
-    return this.eq == null;
-  }
-
-  DateTime get eqRequired {
-    return this.eq ?? (throw StateError('eq is required but was null'));
-  }
-
-  bool get hasIsNull {
-    return this.isNull != null;
-  }
-
-  bool get noIsNull {
-    return this.isNull == null;
-  }
-
-  bool get isNullRequired {
-    return this.isNull ?? (throw StateError('isNull is required but was null'));
-  }
-}
-
-extension DateOperatorsSerialization on DateOperators {
-  Map<String, dynamic> toJson() {
-    return _$DateOperatorsToJson(this);
-  }
-}
-
-enum DateOperators$ { after, before, between, eq, isNull }
-
-class DateOperatorsPatch extends PatchBase<DateOperators, DateOperators$> {
-  DateOperators applyTo(DateOperators entity) {
-    return entity.patchWithDateOperators(this);
-  }
-
-  DateOperatorsPatch withAfter(DateTime? value) {
-    patchMap[DateOperators$.after] = value;
-    return this;
-  }
-
-  DateOperatorsPatch withBefore(DateTime? value) {
-    patchMap[DateOperators$.before] = value;
-    return this;
-  }
-
-  DateOperatorsPatch withBetween(DateRange? value) {
-    patchMap[DateOperators$.between] = value;
-    return this;
-  }
-
-  DateOperatorsPatch withBetweenPatch(DateRangePatch patch) {
-    patchMap[DateOperators$.between] = patch;
-    return this;
-  }
-
-  DateOperatorsPatch withBetweenPatchFunc(
-    DateRangePatch Function(DateRangePatch) patch,
+  static ZorphyBoundaryResult<DateOperators> fromJson(
+    Map<String, dynamic> json,
   ) {
-    patchMap[DateOperators$.between] = (dynamic current) {
-      var currentPatch = DateRangePatch();
-      return patch(currentPatch).applyTo(current as DateRange);
+    return DateOperators.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [DateOperators].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<DateOperators, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      afterPointer => ZorphyLens<DateOperators, Object?>(
+        path: afterPointer,
+        get: (root) => root.after,
+        set: (root, value) => root.copyWith(after: value as DateTime?),
+      ),
+      beforePointer => ZorphyLens<DateOperators, Object?>(
+        path: beforePointer,
+        get: (root) => root.before,
+        set: (root, value) => root.copyWith(before: value as DateTime?),
+      ),
+      betweenPointer => ZorphyLens<DateOperators, Object?>(
+        path: betweenPointer,
+        get: (root) => root.between,
+        set: (root, value) => root.copyWith(between: value as DateRange?),
+      ),
+      eqPointer => ZorphyLens<DateOperators, Object?>(
+        path: eqPointer,
+        get: (root) => root.eq,
+        set: (root, value) => root.copyWith(eq: value as DateTime?),
+      ),
+      isNullPointer => ZorphyLens<DateOperators, Object?>(
+        path: isNullPointer,
+        get: (root) => root.isNull,
+        set: (root, value) => root.copyWith(isNull: value as bool?),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  DateOperatorsPatch withEq(DateTime? value) {
-    patchMap[DateOperators$.eq] = value;
-    return this;
-  }
-
-  DateOperatorsPatch withIsNull(bool? value) {
-    patchMap[DateOperators$.isNull] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [DateOperators] query construction
+abstract interface class DateOperatorsCopyWith {
+  DateOperators call({
+    DateTime? after,
+    DateTime? before,
+    DateRange? between,
+    DateTime? eq,
+    bool? isNull,
+  });
+}
+
+final class _DateOperatorsCopyWith implements DateOperatorsCopyWith {
+  const _DateOperatorsCopyWith(this._value);
+
+  final DateOperators _value;
+
+  @override
+  DateOperators call({
+    Object? after = _sentinel,
+    Object? before = _sentinel,
+    Object? between = _sentinel,
+    Object? eq = _sentinel,
+    Object? isNull = _sentinel,
+  }) {
+    _value;
+    return DateOperators.fromTrusted(
+      after: _zorphyCopyWithIdentical(after, _sentinel)
+          ? _value.after
+          : after as DateTime?,
+      before: _zorphyCopyWithIdentical(before, _sentinel)
+          ? _value.before
+          : before as DateTime?,
+      between: _zorphyCopyWithIdentical(between, _sentinel)
+          ? _value.between
+          : between as DateRange?,
+      eq: _zorphyCopyWithIdentical(eq, _sentinel) ? _value.eq : eq as DateTime?,
+      isNull: _zorphyCopyWithIdentical(isNull, _sentinel)
+          ? _value.isNull
+          : isNull as bool?,
+    );
+  }
+}
+
+class DateOperatorsMockData {
+  DateOperatorsMockData._();
+
+  static DateOperators single({int seed = 0, int depth = 0}) {
+    return DateOperators.fromTrusted(
+      after: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 940)),
+      before: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 407)),
+      eq: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 244)),
+      isNull: (seed + 361) % 2 == 0,
+    );
+  }
+
+  static DateOperators? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<DateOperators> list({int count = 10}) {
+    return List<DateOperators>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+DateTime? _boundaryDateTime(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is DateTime) return value;
+  if (value is String) {
+    final parsed = DateTime.tryParse(value);
+    if (parsed != null) return parsed;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'DateTime (ISO-8601 String)',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [DateOperators] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `DateOperators.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class DateOperatorsLenses {
+  const DateOperatorsLenses();
+
+  ZorphyLens<DateOperators, DateTime?> get after =>
+      const ZorphyLens<DateOperators, DateTime?>(
+        path: DateOperators.afterPointer,
+        get: _getAfter,
+        set: _setAfter,
+      );
+
+  static DateTime? _getAfter(DateOperators root) => root.after;
+
+  static DateOperators _setAfter(DateOperators root, DateTime? value) =>
+      root.copyWith(after: value);
+
+  ZorphyLens<DateOperators, DateTime?> get before =>
+      const ZorphyLens<DateOperators, DateTime?>(
+        path: DateOperators.beforePointer,
+        get: _getBefore,
+        set: _setBefore,
+      );
+
+  static DateTime? _getBefore(DateOperators root) => root.before;
+
+  static DateOperators _setBefore(DateOperators root, DateTime? value) =>
+      root.copyWith(before: value);
+
+  ZorphyLens<DateOperators, DateRange?> get between =>
+      const ZorphyLens<DateOperators, DateRange?>(
+        path: DateOperators.betweenPointer,
+        get: _getBetween,
+        set: _setBetween,
+      );
+
+  static DateRange? _getBetween(DateOperators root) => root.between;
+
+  static DateOperators _setBetween(DateOperators root, DateRange? value) =>
+      root.copyWith(between: value);
+
+  ZorphyLens<DateOperators, DateTime?> get eq =>
+      const ZorphyLens<DateOperators, DateTime?>(
+        path: DateOperators.eqPointer,
+        get: _getEq,
+        set: _setEq,
+      );
+
+  static DateTime? _getEq(DateOperators root) => root.eq;
+
+  static DateOperators _setEq(DateOperators root, DateTime? value) =>
+      root.copyWith(eq: value);
+
+  ZorphyLens<DateOperators, bool?> get isNull =>
+      const ZorphyLens<DateOperators, bool?>(
+        path: DateOperators.isNullPointer,
+        get: _getIsNull,
+        set: _setIsNull,
+      );
+
+  static bool? _getIsNull(DateOperators root) => root.isNull;
+
+  static DateOperators _setIsNull(DateOperators root, bool? value) =>
+      root.copyWith(isNull: value);
+}
+
+/// Typed field descriptors over [DateOperators] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `DateOperatorsFields.all`.
 abstract final class DateOperatorsFields {
-  static const after = Field<DateOperators, DateTime?>('after', _$after);
+  static const ZorphyField<DateOperators, DateTime?> after =
+      ZorphyField<DateOperators, DateTime?>(
+        name: 'after',
+        jsonKey: 'after',
+        pointer: DateOperators.afterPointer,
+        get: _getAfter,
+        set: _setAfter,
+      );
 
-  static const before = Field<DateOperators, DateTime?>('before', _$before);
+  static const ZorphyField<DateOperators, DateTime?> before =
+      ZorphyField<DateOperators, DateTime?>(
+        name: 'before',
+        jsonKey: 'before',
+        pointer: DateOperators.beforePointer,
+        get: _getBefore,
+        set: _setBefore,
+      );
 
-  static const between = Field<DateOperators, DateRange?>('between', _$between);
+  static const ZorphyField<DateOperators, DateRange?> between =
+      ZorphyField<DateOperators, DateRange?>(
+        name: 'between',
+        jsonKey: 'between',
+        pointer: DateOperators.betweenPointer,
+        get: _getBetween,
+        set: _setBetween,
+      );
 
-  static const eq = Field<DateOperators, DateTime?>('eq', _$eq);
+  static const ZorphyField<DateOperators, DateTime?> eq =
+      ZorphyField<DateOperators, DateTime?>(
+        name: 'eq',
+        jsonKey: 'eq',
+        pointer: DateOperators.eqPointer,
+        get: _getEq,
+        set: _setEq,
+      );
 
-  static const isNull = Field<DateOperators, bool?>('isNull', _$isNull);
+  static const ZorphyField<DateOperators, bool?> isNull =
+      ZorphyField<DateOperators, bool?>(
+        name: 'isNull',
+        jsonKey: 'isNull',
+        pointer: DateOperators.isNullPointer,
+        get: _getIsNull,
+        set: _setIsNull,
+      );
 
-  static DateTime? _$after(DateOperators e) {
-    return e.after;
-  }
+  static final List<ZorphyField<DateOperators, Object?>> all =
+      List.unmodifiable([
+        after.asObject,
+        before.asObject,
+        between.asObject,
+        eq.asObject,
+        isNull.asObject,
+      ]);
 
-  static DateTime? _$before(DateOperators e) {
-    return e.before;
-  }
+  static DateTime? _getAfter(DateOperators root) => root.after;
 
-  static DateRange? _$between(DateOperators e) {
-    return e.between;
-  }
+  static DateOperators _setAfter(DateOperators root, DateTime? value) =>
+      root.copyWith(after: value);
 
-  static DateTime? _$eq(DateOperators e) {
-    return e.eq;
-  }
+  static DateTime? _getBefore(DateOperators root) => root.before;
 
-  static bool? _$isNull(DateOperators e) {
-    return e.isNull;
-  }
-}
+  static DateOperators _setBefore(DateOperators root, DateTime? value) =>
+      root.copyWith(before: value);
 
-extension DateOperatorsCompareE on DateOperators {
-  Map<String, dynamic> compareToDateOperators(DateOperators other) {
-    final Map<String, dynamic> diff = {};
+  static DateRange? _getBetween(DateOperators root) => root.between;
 
-    if (after != other.after) {
-      diff['after'] = () => other.after;
-    }
+  static DateOperators _setBetween(DateOperators root, DateRange? value) =>
+      root.copyWith(between: value);
 
-    if (before != other.before) {
-      diff['before'] = () => other.before;
-    }
+  static DateTime? _getEq(DateOperators root) => root.eq;
 
-    if (between != other.between) {
-      diff['between'] = () => other.between;
-    }
+  static DateOperators _setEq(DateOperators root, DateTime? value) =>
+      root.copyWith(eq: value);
 
-    if (eq != other.eq) {
-      diff['eq'] = () => other.eq;
-    }
+  static bool? _getIsNull(DateOperators root) => root.isNull;
 
-    if (isNull != other.isNull) {
-      diff['isNull'] = () => other.isNull;
-    }
-    return diff;
-  }
+  static DateOperators _setIsNull(DateOperators root, bool? value) =>
+      root.copyWith(isNull: value);
 }

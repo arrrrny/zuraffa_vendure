@@ -6,11 +6,10 @@ import '../number_operators/number_operators.dart';
 import '../string_operators/string_operators.dart';
 
 part 'product_variant_filter_parameter.zorphy.dart';
-part 'product_variant_filter_parameter.g.dart';
 
 /// Vendure `ProductVariantFilterParameter` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyValue()
 abstract class $ProductVariantFilterParameter {
   List<ProductVariantFilterParameter>? get and;
   List<ProductVariantFilterParameter>? get or;

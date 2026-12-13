@@ -1,7 +1,5 @@
 import '../../../domain/repositories/auth_repository.dart';
 
-import 'package:zuraffa/zuraffa.dart' hide Success, Failure;
-
 import '../../entities/exports.dart';
 
 class RequestUpdateCustomerEmailAddressParams {
@@ -14,20 +12,13 @@ class RequestUpdateCustomerEmailAddressParams {
   });
 }
 
-class RequestUpdateCustomerEmailAddressUseCase
-    extends
-        UseCase<
-          RequestUpdateCustomerEmailAddressResult,
-          RequestUpdateCustomerEmailAddressParams
-        > {
+class RequestUpdateCustomerEmailAddressUseCase {
   final AuthRepository _repository;
 
   RequestUpdateCustomerEmailAddressUseCase(this._repository);
 
-  @override
   Future<RequestUpdateCustomerEmailAddressResult> execute(
     RequestUpdateCustomerEmailAddressParams params,
-    CancelToken? cancelToken,
   ) {
     return _repository.requestUpdateCustomerEmailAddress(
       password: params.password,

@@ -22,7 +22,7 @@ class DataSystemRepository implements SystemRepository {
       getAvailableCountriesQuery,
       variables: {},
       headers: const {},
-      fromJson: Country.fromJson,
+      fromJson: (json) => Country.fromWire(json).getOrThrow(),
       expectedDataType: 'availableCountries',
     );
   }
@@ -31,9 +31,9 @@ class DataSystemRepository implements SystemRepository {
   Future<FacetList> getFacets({FacetListOptions? options}) {
     return _dataSource.query<FacetList>(
       getFacetsQuery,
-      variables: {"options": options?.toJson()},
+      variables: {"options": options?.toWire()},
       headers: const {},
-      fromJson: FacetList.fromJson,
+      fromJson: (json) => FacetList.fromWire(json).getOrThrow(),
       expectedDataType: 'facets',
     );
   }
@@ -44,7 +44,7 @@ class DataSystemRepository implements SystemRepository {
       getFacetQuery,
       variables: {'id': id},
       headers: const {},
-      fromJson: Facet.fromJson,
+      fromJson: (json) => Facet.fromWire(json).getOrThrow(),
       expectedDataType: 'facet',
     );
   }

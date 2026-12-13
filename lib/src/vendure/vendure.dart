@@ -3,9 +3,6 @@
 // setters; an initializing formal would rename the public API)
 import 'dart:async';
 
-import 'package:get_it/get_it.dart';
-import 'package:zuraffa/zuraffa.dart';
-
 import '../data/datasources/graphql/graphql_vendure_datasource.dart';
 import '../data/datasources/in_memory/in_memory_vendure_datasource.dart';
 import '../data/datasources/local/token_local_datasource.dart';
@@ -610,7 +607,7 @@ class Vendure {
       activeCustomerStreamSubscription,
       variables: const {},
       headers: const {},
-      fromJson: Customer.fromJson,
+      fromJson: (json) => Customer.fromWire(json).getOrThrow(),
       expectedDataType: 'activeCustomerStream',
     );
   }
@@ -669,67 +666,80 @@ class Vendure {
   }
 }
 
-/// Registers the Vendure stack onto [getIt]: the GraphQL datasource and
-/// the five repositories as lazy singletons (the fleet's composition-root
-/// pattern). The in-memory adapters are bound by
-/// [registerVendureTestDependencies].
-void registerVendureDependencies(
-  GetIt getIt, {
-  required String endpoint,
-  String? languageCode,
-  String? channelToken,
-  String? apiKey,
-  String? apiKeyHeaderKey,
-  String? token,
-}) {
-  getIt.registerLazySingleton<VendureDataSource>(
-    () => GraphQLVendureDataSource(
-      VendureContext(
-        endpoint: endpoint,
-        languageCode: languageCode,
-        channelToken: channelToken,
-        apiKey: apiKey,
-        apiKeyHeaderKey: apiKeyHeaderKey ?? 'vendure-api-key',
-        token: token,
-      ),
-    ),
-  );
-  getIt.registerLazySingleton<AuthRepository>(
-    () => DataAuthRepository(dataSource: getIt()),
-  );
-  getIt.registerLazySingleton<OrderRepository>(
-    () => DataOrderRepository(dataSource: getIt()),
-  );
-  getIt.registerLazySingleton<CatalogRepository>(
-    () => DataCatalogRepository(dataSource: getIt()),
-  );
-  getIt.registerLazySingleton<CustomerRepository>(
-    () => DataCustomerRepository(dataSource: getIt()),
-  );
-  getIt.registerLazySingleton<SystemRepository>(
-    () => DataSystemRepository(dataSource: getIt()),
-  );
-}
+/// The explicit composition root for the Vendure stack: one datasource port
+/// and the five repository ports built over it, all constructor-injected.
+///
+/// This replaces the v7 `registerVendureDependencies(getIt)` service locator:
+/// a caller holds the graph it built (or asks for one of the two named
+/// factories below) and passes the pieces it needs, instead of resolving them
+/// from a global container.
+final class VendureDependencies {
+  /// Builds the five repositories over [dataSource].
+  ///
+  /// [tokenLocalDataSource] is the session-token store the auth repository
+  /// persists into; when omitted it falls back to `TokenManager`'s default,
+  /// which is a DIFFERENT store from the one a datasource built with an
+  /// explicit token was given.
+  VendureDependencies({
+    required this.dataSource,
+    TokenLocalDataSource? tokenLocalDataSource,
+  }) : authRepository = DataAuthRepository(
+         dataSource: dataSource,
+         tokenLocalDataSource: tokenLocalDataSource,
+       ),
+       orderRepository = DataOrderRepository(dataSource: dataSource),
+       catalogRepository = DataCatalogRepository(dataSource: dataSource),
+       customerRepository = DataCustomerRepository(dataSource: dataSource),
+       systemRepository = DataSystemRepository(dataSource: dataSource);
 
-/// The test/dev composition root: binds the in-memory datasource and the
-/// repositories over it — the pure-Dart stack the suite asserts against.
-void registerVendureTestDependencies(GetIt getIt) {
-  getIt.registerLazySingleton<VendureDataSource>(
-    () => InMemoryVendureDataSource(),
-  );
-  getIt.registerLazySingleton<AuthRepository>(
-    () => DataAuthRepository(dataSource: getIt()),
-  );
-  getIt.registerLazySingleton<OrderRepository>(
-    () => DataOrderRepository(dataSource: getIt()),
-  );
-  getIt.registerLazySingleton<CatalogRepository>(
-    () => DataCatalogRepository(dataSource: getIt()),
-  );
-  getIt.registerLazySingleton<CustomerRepository>(
-    () => DataCustomerRepository(dataSource: getIt()),
-  );
-  getIt.registerLazySingleton<SystemRepository>(
-    () => DataSystemRepository(dataSource: getIt()),
-  );
+  /// The live stack: the GraphQL datasource against a Vendure endpoint.
+  ///
+  /// Forwards the whole [VendureContext] vocabulary, so a consumer keeps the
+  /// guest session, App Check, the per-operation timeout, the custom-field
+  /// sanitizer and the default headers instead of silently losing them.
+  factory VendureDependencies.graphql({
+    required String endpoint,
+    String? languageCode,
+    String? channelToken,
+    String? apiKey,
+    String? apiKeyHeaderKey,
+    String? token,
+    bool useVendureGuestSession = false,
+    Map<String, List<dynamic>>? customFieldsConfig,
+    Duration? timeout,
+    AppCheckConfig? appCheckConfig,
+    Map<String, String> defaultHeaders = const {},
+    TokenLocalDataSource? tokenLocalDataSource,
+  }) {
+    return VendureDependencies(
+      tokenLocalDataSource: tokenLocalDataSource,
+      dataSource: GraphQLVendureDataSource(
+        VendureContext(
+          endpoint: endpoint,
+          languageCode: languageCode,
+          channelToken: channelToken,
+          apiKey: apiKey,
+          apiKeyHeaderKey: apiKeyHeaderKey ?? 'vendure-api-key',
+          token: token,
+          useVendureGuestSession: useVendureGuestSession,
+          customFieldsConfig: customFieldsConfig,
+          timeout: timeout,
+          appCheckConfig: appCheckConfig,
+          defaultHeaders: defaultHeaders,
+        ),
+      ),
+    );
+  }
+
+  /// The test/dev stack: the pure-Dart in-memory datasource.
+  factory VendureDependencies.inMemory() {
+    return VendureDependencies(dataSource: InMemoryVendureDataSource());
+  }
+
+  final VendureDataSource dataSource;
+  final AuthRepository authRepository;
+  final OrderRepository orderRepository;
+  final CatalogRepository catalogRepository;
+  final CustomerRepository customerRepository;
+  final SystemRepository systemRepository;
 }

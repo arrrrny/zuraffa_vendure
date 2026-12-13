@@ -4,11 +4,10 @@ import '../localized_string/localized_string.dart';
 import '../enums/permission.dart';
 
 part 'boolean_custom_field_config.zorphy.dart';
-part 'boolean_custom_field_config.g.dart';
 
 /// Vendure `BooleanCustomFieldConfig` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyValue()
 abstract class $BooleanCustomFieldConfig {
   List<LocalizedString>? get description;
   bool? get internal;

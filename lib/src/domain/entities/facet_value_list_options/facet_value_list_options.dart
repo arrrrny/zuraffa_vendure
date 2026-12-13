@@ -5,11 +5,10 @@ import '../facet_value_sort_parameter/facet_value_sort_parameter.dart';
 import '../enums/logical_operator.dart';
 
 part 'facet_value_list_options.zorphy.dart';
-part 'facet_value_list_options.g.dart';
 
 /// Vendure `FacetValueListOptions` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyValue()
 abstract class $FacetValueListOptions {
   FacetValueFilterParameter? get filter;
   LogicalOperator? get filterOperator;

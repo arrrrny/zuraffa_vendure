@@ -3,11 +3,10 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../country/country.dart';
 
 part 'address.zorphy.dart';
-part 'address.g.dart';
 
 /// Vendure `Address` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $Address {
   String? get city;
   String? get company;

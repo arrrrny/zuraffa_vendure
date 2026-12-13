@@ -6,11 +6,10 @@ import '../facet_value_list/facet_value_list.dart';
 import '../enums/language_code.dart';
 
 part 'facet.zorphy.dart';
-part 'facet.g.dart';
 
 /// Vendure `Facet` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $Facet {
   String get code;
   DateTime get createdAt;

@@ -1,134 +1,242 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'single_price.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class SinglePrice {
-  SinglePrice({required double this.value});
-
-  factory SinglePrice.fromJson(Map<String, dynamic> json) =>
-      _$SinglePriceFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class SinglePrice implements ZorphyValueBase {
+  const SinglePrice.fromTrusted({required this.value});
 
   final double value;
 
-  SinglePrice copyWith({double? value}) {
-    return SinglePrice(value: value ?? this.value);
-  }
+  static const SinglePriceLenses lenses = SinglePriceLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  SinglePrice copyWithField<T>(Field<SinglePrice, T> field, T value) {
-    switch (field.name) {
-      case 'value':
-        return copyWith(value: value as double);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'SinglePrice has no settable field with this name',
-        );
-    }
-  }
+  static const String valuePointer = '/value';
 
-  SinglePrice copyWithSinglePrice({double? value}) {
-    return copyWith(value: value);
-  }
-
-  SinglePrice patchWithSinglePrice([SinglePricePatch? patchInput]) {
-    final _patcher = patchInput ?? SinglePricePatch();
-    final _patchMap = _patcher.patchMap;
-    return SinglePrice(
-      value: _patchMap.containsKey(SinglePrice$.value)
-          ? ((_patchMap[SinglePrice$.value] is Function)
-                    ? _patchMap[SinglePrice$.value](this.value)
-                    : (_patchMap[SinglePrice$.value] is Patch)
-                    ? _patchMap[SinglePrice$.value].applyTo(this.value)
-                    : _patchMap[SinglePrice$.value])
-                as double
-          : this.value,
-    );
-  }
+  SinglePriceCopyWith get copyWith => _SinglePriceCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-    return other is SinglePrice && value == other.value;
+    return other is SinglePrice && this.value == other.value;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(value, 0);
-  }
+  int get hashCode => Object.hashAll([value]);
 
   @override
-  String toString() {
-    return 'SinglePrice(' + 'value: ${value})';
-  }
+  String toString() => 'SinglePrice(value: ${value})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$SinglePriceToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<SinglePrice> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<SinglePrice>(
+        targetType: 'SinglePrice',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'value'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_value = rawMap['value'];
+    final double? _value = _boundaryDouble(raw_value, valuePointer, violations);
+    if (violations.isNotEmpty) {
+      return BoundaryErr<SinglePrice>(
+        targetType: 'SinglePrice',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<SinglePrice>(SinglePrice.fromTrusted(value: _value!));
   }
-}
 
-extension SinglePricePropertyHelpers on SinglePrice {}
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding SinglePrice',
+      );
+    }
+    final map = <String, Object?>{};
+    map['value'] = this.value;
+    return map;
+  }
 
-extension SinglePriceSerialization on SinglePrice {
+  static ZorphyBoundaryResult<SinglePrice> fromJson(Map<String, dynamic> json) {
+    return SinglePrice.fromWire(json);
+  }
+
   Map<String, dynamic> toJson() {
-    return _$SinglePriceToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [SinglePrice].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<SinglePrice, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      valuePointer => ZorphyLens<SinglePrice, Object?>(
+        path: valuePointer,
+        get: (root) => root.value,
+        set: (root, value) => root.copyWith(value: value as double),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum SinglePrice$ { value }
+abstract interface class SinglePriceCopyWith {
+  SinglePrice call({double? value});
+}
 
-class SinglePricePatch extends PatchBase<SinglePrice, SinglePrice$> {
-  SinglePrice applyTo(SinglePrice entity) {
-    return entity.patchWithSinglePrice(this);
-  }
+final class _SinglePriceCopyWith implements SinglePriceCopyWith {
+  const _SinglePriceCopyWith(this._value);
 
-  SinglePricePatch withValue(double? value) {
-    patchMap[SinglePrice$.value] = value;
-    return this;
+  final SinglePrice _value;
+
+  @override
+  SinglePrice call({Object? value}) {
+    _value;
+    return SinglePrice.fromTrusted(
+      value: value == null ? _value.value : value as double,
+    );
   }
 }
 
-/// Field descriptors for [SinglePrice] query construction
-abstract final class SinglePriceFields {
-  static const value = Field<SinglePrice, double>('value', _$value);
+class SinglePriceMockData {
+  SinglePriceMockData._();
 
-  static double _$value(SinglePrice e) {
-    return e.value;
+  static SinglePrice single({int seed = 0, int depth = 0}) {
+    return SinglePrice.fromTrusted(value: (seed % 97 + 721).toDouble() + 0.5);
   }
-}
 
-extension SinglePriceCompareE on SinglePrice {
-  Map<String, dynamic> compareToSinglePrice(SinglePrice other) {
-    final Map<String, dynamic> diff = {};
-
-    if (value != other.value) {
-      diff['value'] = () => other.value;
+  static SinglePrice? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
     }
-    return diff;
   }
+
+  static List<SinglePrice> list({int count = 10}) {
+    return List<SinglePrice>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) return value;
+  if (value is num) return value.toDouble();
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [SinglePrice] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `SinglePrice.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class SinglePriceLenses {
+  const SinglePriceLenses();
+
+  ZorphyLens<SinglePrice, double> get value =>
+      const ZorphyLens<SinglePrice, double>(
+        path: SinglePrice.valuePointer,
+        get: _getValue,
+        set: _setValue,
+      );
+
+  static double _getValue(SinglePrice root) => root.value;
+
+  static SinglePrice _setValue(SinglePrice root, double value) =>
+      root.copyWith(value: value);
+}
+
+/// Typed field descriptors over [SinglePrice] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `SinglePriceFields.all`.
+abstract final class SinglePriceFields {
+  static const ZorphyField<SinglePrice, double> value =
+      ZorphyField<SinglePrice, double>(
+        name: 'value',
+        jsonKey: 'value',
+        pointer: SinglePrice.valuePointer,
+        get: _getValue,
+        set: _setValue,
+      );
+
+  static final List<ZorphyField<SinglePrice, Object?>> all = List.unmodifiable([
+    value.asObject,
+  ]);
+
+  static double _getValue(SinglePrice root) => root.value;
+
+  static SinglePrice _setValue(SinglePrice root, double value) =>
+      root.copyWith(value: value);
 }

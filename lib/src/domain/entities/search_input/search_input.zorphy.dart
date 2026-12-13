@@ -1,29 +1,31 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'search_input.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class SearchInput {
-  SearchInput({
-    String? this.collectionId,
-    String? this.collectionSlug,
-    List<FacetValueFilterInput>? this.facetValueFilters,
-    bool? this.groupByProduct,
-    bool? this.inStock,
-    int? this.skip,
-    SearchResultSortParameter? this.sort,
-    int? this.take,
-    String? this.term,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory SearchInput.fromJson(Map<String, dynamic> json) =>
-      _$SearchInputFromJson(json);
+final class SearchInput implements ZorphyValueBase {
+  SearchInput.fromTrusted({
+    this.collectionId,
+    this.collectionSlug,
+    List<FacetValueFilterInput>? facetValueFilters,
+    this.groupByProduct,
+    this.inStock,
+    this.skip,
+    this.sort,
+    this.take,
+    this.term,
+  }) : facetValueFilters = facetValueFilters == null
+           ? null
+           : List<FacetValueFilterInput>.of(facetValueFilters);
 
   final String? collectionId;
 
@@ -43,580 +45,797 @@ class SearchInput {
 
   final String? term;
 
-  SearchInput copyWith({
-    String? collectionId,
-    String? collectionSlug,
-    List<FacetValueFilterInput>? facetValueFilters,
-    bool? groupByProduct,
-    bool? inStock,
-    int? skip,
-    SearchResultSortParameter? sort,
-    int? take,
-    String? term,
-  }) {
-    return SearchInput(
-      collectionId: collectionId ?? this.collectionId,
-      collectionSlug: collectionSlug ?? this.collectionSlug,
-      facetValueFilters: facetValueFilters ?? this.facetValueFilters,
-      groupByProduct: groupByProduct ?? this.groupByProduct,
-      inStock: inStock ?? this.inStock,
-      skip: skip ?? this.skip,
-      sort: sort ?? this.sort,
-      take: take ?? this.take,
-      term: term ?? this.term,
-    );
-  }
+  static const SearchInputLenses lenses = SearchInputLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  SearchInput copyWithField<T>(Field<SearchInput, T> field, T value) {
-    switch (field.name) {
-      case 'collectionId':
-        return copyWith(collectionId: value as String?);
-      case 'collectionSlug':
-        return copyWith(collectionSlug: value as String?);
-      case 'facetValueFilters':
-        return copyWith(
-          facetValueFilters: value as List<FacetValueFilterInput>?,
-        );
-      case 'groupByProduct':
-        return copyWith(groupByProduct: value as bool?);
-      case 'inStock':
-        return copyWith(inStock: value as bool?);
-      case 'skip':
-        return copyWith(skip: value as int?);
-      case 'sort':
-        return copyWith(sort: value as SearchResultSortParameter?);
-      case 'take':
-        return copyWith(take: value as int?);
-      case 'term':
-        return copyWith(term: value as String?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'SearchInput has no settable field with this name',
-        );
-    }
-  }
+  static const String collectionIdPointer = '/collectionId';
 
-  SearchInput copyWithSearchInput({
-    String? collectionId,
-    String? collectionSlug,
-    List<FacetValueFilterInput>? facetValueFilters,
-    bool? groupByProduct,
-    bool? inStock,
-    int? skip,
-    SearchResultSortParameter? sort,
-    int? take,
-    String? term,
-  }) {
-    return copyWith(
-      collectionId: collectionId,
-      collectionSlug: collectionSlug,
-      facetValueFilters: facetValueFilters,
-      groupByProduct: groupByProduct,
-      inStock: inStock,
-      skip: skip,
-      sort: sort,
-      take: take,
-      term: term,
-    );
-  }
+  static const String collectionSlugPointer = '/collectionSlug';
 
-  SearchInput patchWithSearchInput([SearchInputPatch? patchInput]) {
-    final _patcher = patchInput ?? SearchInputPatch();
-    final _patchMap = _patcher.patchMap;
-    return SearchInput(
-      collectionId: _patchMap.containsKey(SearchInput$.collectionId)
-          ? ((_patchMap[SearchInput$.collectionId] is Function)
-                    ? _patchMap[SearchInput$.collectionId](this.collectionId)
-                    : (_patchMap[SearchInput$.collectionId] is Patch)
-                    ? _patchMap[SearchInput$.collectionId].applyTo(
-                        this.collectionId,
-                      )
-                    : _patchMap[SearchInput$.collectionId])
-                as String?
-          : this.collectionId,
-      collectionSlug: _patchMap.containsKey(SearchInput$.collectionSlug)
-          ? ((_patchMap[SearchInput$.collectionSlug] is Function)
-                    ? _patchMap[SearchInput$.collectionSlug](
-                        this.collectionSlug,
-                      )
-                    : (_patchMap[SearchInput$.collectionSlug] is Patch)
-                    ? _patchMap[SearchInput$.collectionSlug].applyTo(
-                        this.collectionSlug,
-                      )
-                    : _patchMap[SearchInput$.collectionSlug])
-                as String?
-          : this.collectionSlug,
-      facetValueFilters: _patchMap.containsKey(SearchInput$.facetValueFilters)
-          ? ((_patchMap[SearchInput$.facetValueFilters] is Function)
-                    ? _patchMap[SearchInput$.facetValueFilters](
-                        this.facetValueFilters,
-                      )
-                    : (_patchMap[SearchInput$.facetValueFilters] is Patch)
-                    ? _patchMap[SearchInput$.facetValueFilters].applyTo(
-                        this.facetValueFilters,
-                      )
-                    : _patchMap[SearchInput$.facetValueFilters])
-                as List<FacetValueFilterInput>?
-          : this.facetValueFilters,
-      groupByProduct: _patchMap.containsKey(SearchInput$.groupByProduct)
-          ? ((_patchMap[SearchInput$.groupByProduct] is Function)
-                    ? _patchMap[SearchInput$.groupByProduct](
-                        this.groupByProduct,
-                      )
-                    : (_patchMap[SearchInput$.groupByProduct] is Patch)
-                    ? _patchMap[SearchInput$.groupByProduct].applyTo(
-                        this.groupByProduct,
-                      )
-                    : _patchMap[SearchInput$.groupByProduct])
-                as bool?
-          : this.groupByProduct,
-      inStock: _patchMap.containsKey(SearchInput$.inStock)
-          ? ((_patchMap[SearchInput$.inStock] is Function)
-                    ? _patchMap[SearchInput$.inStock](this.inStock)
-                    : (_patchMap[SearchInput$.inStock] is Patch)
-                    ? _patchMap[SearchInput$.inStock].applyTo(this.inStock)
-                    : _patchMap[SearchInput$.inStock])
-                as bool?
-          : this.inStock,
-      skip: _patchMap.containsKey(SearchInput$.skip)
-          ? ((_patchMap[SearchInput$.skip] is Function)
-                    ? _patchMap[SearchInput$.skip](this.skip)
-                    : (_patchMap[SearchInput$.skip] is Patch)
-                    ? _patchMap[SearchInput$.skip].applyTo(this.skip)
-                    : _patchMap[SearchInput$.skip])
-                as int?
-          : this.skip,
-      sort: _patchMap.containsKey(SearchInput$.sort)
-          ? ((_patchMap[SearchInput$.sort] is Function)
-                    ? _patchMap[SearchInput$.sort](this.sort)
-                    : (_patchMap[SearchInput$.sort] is Patch)
-                    ? _patchMap[SearchInput$.sort].applyTo(this.sort)
-                    : _patchMap[SearchInput$.sort])
-                as SearchResultSortParameter?
-          : this.sort,
-      take: _patchMap.containsKey(SearchInput$.take)
-          ? ((_patchMap[SearchInput$.take] is Function)
-                    ? _patchMap[SearchInput$.take](this.take)
-                    : (_patchMap[SearchInput$.take] is Patch)
-                    ? _patchMap[SearchInput$.take].applyTo(this.take)
-                    : _patchMap[SearchInput$.take])
-                as int?
-          : this.take,
-      term: _patchMap.containsKey(SearchInput$.term)
-          ? ((_patchMap[SearchInput$.term] is Function)
-                    ? _patchMap[SearchInput$.term](this.term)
-                    : (_patchMap[SearchInput$.term] is Patch)
-                    ? _patchMap[SearchInput$.term].applyTo(this.term)
-                    : _patchMap[SearchInput$.term])
-                as String?
-          : this.term,
-    );
-  }
+  static const String facetValueFiltersPointer = '/facetValueFilters';
+
+  static const String groupByProductPointer = '/groupByProduct';
+
+  static const String inStockPointer = '/inStock';
+
+  static const String skipPointer = '/skip';
+
+  static const String sortPointer = '/sort';
+
+  static const String takePointer = '/take';
+
+  static const String termPointer = '/term';
+
+  SearchInputCopyWith get copyWith => _SearchInputCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is SearchInput &&
-        collectionId == other.collectionId &&
-        collectionSlug == other.collectionSlug &&
-        facetValueFilters == other.facetValueFilters &&
-        groupByProduct == other.groupByProduct &&
-        inStock == other.inStock &&
-        skip == other.skip &&
-        sort == other.sort &&
-        take == other.take &&
-        term == other.term;
+        this.collectionId == other.collectionId &&
+        this.collectionSlug == other.collectionSlug &&
+        ZorphyCollections.equals(
+          this.facetValueFilters,
+          other.facetValueFilters,
+        ) &&
+        this.groupByProduct == other.groupByProduct &&
+        this.inStock == other.inStock &&
+        this.skip == other.skip &&
+        this.sort == other.sort &&
+        this.take == other.take &&
+        this.term == other.term;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.collectionId,
-      this.collectionSlug,
-      this.facetValueFilters,
-      this.groupByProduct,
-      this.inStock,
-      this.skip,
-      this.sort,
-      this.take,
-      this.term,
+  int get hashCode => Object.hashAll([
+    collectionId,
+    collectionSlug,
+    ZorphyCollections.hash(facetValueFilters),
+    groupByProduct,
+    inStock,
+    skip,
+    sort,
+    take,
+    term,
+  ]);
+
+  @override
+  String toString() =>
+      'SearchInput(collectionId: ${collectionId}, collectionSlug: ${collectionSlug}, facetValueFilters: ${facetValueFilters}, groupByProduct: ${groupByProduct}, inStock: ${inStock}, skip: ${skip}, sort: ${sort}, take: ${take}, term: ${term})';
+
+  static ZorphyBoundaryResult<SearchInput> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<SearchInput>(
+        targetType: 'SearchInput',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'collectionId',
+          'collectionSlug',
+          'facetValueFilters',
+          'groupByProduct',
+          'inStock',
+          'skip',
+          'sort',
+          'take',
+          'term',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_collectionId = rawMap['collectionId'];
+    String? _collectionId;
+    if (raw_collectionId != null) {
+      _collectionId = _boundaryAs<String>(
+        raw_collectionId,
+        collectionIdPointer,
+        violations,
+      );
+    }
+    final Object? raw_collectionSlug = rawMap['collectionSlug'];
+    String? _collectionSlug;
+    if (raw_collectionSlug != null) {
+      _collectionSlug = _boundaryAs<String>(
+        raw_collectionSlug,
+        collectionSlugPointer,
+        violations,
+      );
+    }
+    final Object? raw_facetValueFilters = rawMap['facetValueFilters'];
+    List<FacetValueFilterInput>? _facetValueFilters;
+    if (raw_facetValueFilters != null) {
+      final list_facetValueFilters = _boundaryList(
+        raw_facetValueFilters,
+        facetValueFiltersPointer,
+        violations,
+      );
+      if (list_facetValueFilters != null) {
+        final decoded_facetValueFilters = <FacetValueFilterInput>[];
+        for (var i = 0; i < list_facetValueFilters.length; i++) {
+          final path_facetValueFilters = facetValueFiltersPointer + '[$i]';
+          final element_facetValueFilters = _boundaryObject(
+            list_facetValueFilters[i],
+            path_facetValueFilters,
+            violations,
+          );
+          if (element_facetValueFilters != null) {
+            FacetValueFilterInput.fromWire(
+              element_facetValueFilters,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_facetValueFilters.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_facetValueFilters),
+              ),
+            );
+          }
+        }
+        _facetValueFilters = decoded_facetValueFilters;
+      }
+    }
+    final Object? raw_groupByProduct = rawMap['groupByProduct'];
+    bool? _groupByProduct;
+    if (raw_groupByProduct != null) {
+      _groupByProduct = _boundaryAs<bool>(
+        raw_groupByProduct,
+        groupByProductPointer,
+        violations,
+      );
+    }
+    final Object? raw_inStock = rawMap['inStock'];
+    bool? _inStock;
+    if (raw_inStock != null) {
+      _inStock = _boundaryAs<bool>(raw_inStock, inStockPointer, violations);
+    }
+    final Object? raw_skip = rawMap['skip'];
+    int? _skip;
+    if (raw_skip != null) {
+      _skip = _boundaryAs<int>(raw_skip, skipPointer, violations);
+    }
+    final Object? raw_sort = rawMap['sort'];
+    SearchResultSortParameter? _sort;
+    if (raw_sort != null) {
+      final map_sort = _boundaryObject(raw_sort, sortPointer, violations);
+      if (map_sort != null) {
+        SearchResultSortParameter.fromWire(
+          map_sort,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _sort = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, sortPointer)),
+        );
+      }
+    }
+    final Object? raw_take = rawMap['take'];
+    int? _take;
+    if (raw_take != null) {
+      _take = _boundaryAs<int>(raw_take, takePointer, violations);
+    }
+    final Object? raw_term = rawMap['term'];
+    String? _term;
+    if (raw_term != null) {
+      _term = _boundaryAs<String>(raw_term, termPointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<SearchInput>(
+        targetType: 'SearchInput',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<SearchInput>(
+      SearchInput.fromTrusted(
+        collectionId: _collectionId,
+        collectionSlug: _collectionSlug,
+        facetValueFilters: _facetValueFilters,
+        groupByProduct: _groupByProduct,
+        inStock: _inStock,
+        skip: _skip,
+        sort: _sort,
+        take: _take,
+        term: _term,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'SearchInput(' +
-        'collectionId: ${collectionId}' +
-        ', ' +
-        'collectionSlug: ${collectionSlug}' +
-        ', ' +
-        'facetValueFilters: ${facetValueFilters}' +
-        ', ' +
-        'groupByProduct: ${groupByProduct}' +
-        ', ' +
-        'inStock: ${inStock}' +
-        ', ' +
-        'skip: ${skip}' +
-        ', ' +
-        'sort: ${sort}' +
-        ', ' +
-        'take: ${take}' +
-        ', ' +
-        'term: ${term})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$SearchInputToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding SearchInput',
+      );
     }
-    return json;
-  }
-}
-
-extension SearchInputPropertyHelpers on SearchInput {
-  bool get hasCollectionId {
-    return this.collectionId?.isNotEmpty == true;
-  }
-
-  bool get noCollectionId {
-    return this.collectionId?.isEmpty ?? true;
-  }
-
-  String get collectionIdRequired {
-    return this.collectionId ??
-        (throw StateError('collectionId is required but was null'));
-  }
-
-  bool get hasCollectionSlug {
-    return this.collectionSlug?.isNotEmpty == true;
-  }
-
-  bool get noCollectionSlug {
-    return this.collectionSlug?.isEmpty ?? true;
-  }
-
-  String get collectionSlugRequired {
-    return this.collectionSlug ??
-        (throw StateError('collectionSlug is required but was null'));
-  }
-
-  List<FacetValueFilterInput> get facetValueFiltersRequired {
-    return this.facetValueFilters ??
-        (throw StateError('facetValueFilters is required but was null'));
-  }
-
-  bool get hasFacetValueFilters {
-    return this.facetValueFilters?.isNotEmpty ?? false;
-  }
-
-  bool get noFacetValueFilters {
-    return this.facetValueFilters?.isEmpty ?? true;
+    final map = <String, Object?>{};
+    final _collectionId = this.collectionId;
+    if (_collectionId != null) {
+      map['collectionId'] = _collectionId;
+    }
+    final _collectionSlug = this.collectionSlug;
+    if (_collectionSlug != null) {
+      map['collectionSlug'] = _collectionSlug;
+    }
+    final _facetValueFilters = this.facetValueFilters;
+    if (_facetValueFilters != null) {
+      map['facetValueFilters'] = _facetValueFilters
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    final _groupByProduct = this.groupByProduct;
+    if (_groupByProduct != null) {
+      map['groupByProduct'] = _groupByProduct;
+    }
+    final _inStock = this.inStock;
+    if (_inStock != null) {
+      map['inStock'] = _inStock;
+    }
+    final _skip = this.skip;
+    if (_skip != null) {
+      map['skip'] = _skip;
+    }
+    final _sort = this.sort;
+    if (_sort != null) {
+      map['sort'] = _sort.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _take = this.take;
+    if (_take != null) {
+      map['take'] = _take;
+    }
+    final _term = this.term;
+    if (_term != null) {
+      map['term'] = _term;
+    }
+    return map;
   }
 
-  bool get hasGroupByProduct {
-    return this.groupByProduct != null;
+  static ZorphyBoundaryResult<SearchInput> fromJson(Map<String, dynamic> json) {
+    return SearchInput.fromWire(json);
   }
 
-  bool get noGroupByProduct {
-    return this.groupByProduct == null;
-  }
-
-  bool get groupByProductRequired {
-    return this.groupByProduct ??
-        (throw StateError('groupByProduct is required but was null'));
-  }
-
-  bool get hasInStock {
-    return this.inStock != null;
-  }
-
-  bool get noInStock {
-    return this.inStock == null;
-  }
-
-  bool get inStockRequired {
-    return this.inStock ??
-        (throw StateError('inStock is required but was null'));
-  }
-
-  bool get hasSkip {
-    return this.skip != null;
-  }
-
-  bool get noSkip {
-    return this.skip == null;
-  }
-
-  int get skipRequired {
-    return this.skip ?? (throw StateError('skip is required but was null'));
-  }
-
-  bool get hasSort {
-    return this.sort != null;
-  }
-
-  bool get noSort {
-    return this.sort == null;
-  }
-
-  SearchResultSortParameter get sortRequired {
-    return this.sort ?? (throw StateError('sort is required but was null'));
-  }
-
-  bool get hasTake {
-    return this.take != null;
-  }
-
-  bool get noTake {
-    return this.take == null;
-  }
-
-  int get takeRequired {
-    return this.take ?? (throw StateError('take is required but was null'));
-  }
-
-  bool get hasTerm {
-    return this.term?.isNotEmpty == true;
-  }
-
-  bool get noTerm {
-    return this.term?.isEmpty ?? true;
-  }
-
-  String get termRequired {
-    return this.term ?? (throw StateError('term is required but was null'));
-  }
-}
-
-extension SearchInputSerialization on SearchInput {
   Map<String, dynamic> toJson() {
-    return _$SearchInputToJson(this);
-  }
-}
-
-enum SearchInput$ {
-  collectionId,
-  collectionSlug,
-  facetValueFilters,
-  groupByProduct,
-  inStock,
-  skip,
-  sort,
-  take,
-  term,
-}
-
-class SearchInputPatch extends PatchBase<SearchInput, SearchInput$> {
-  SearchInput applyTo(SearchInput entity) {
-    return entity.patchWithSearchInput(this);
+    return toWire();
   }
 
-  SearchInputPatch withCollectionId(String? value) {
-    patchMap[SearchInput$.collectionId] = value;
-    return this;
-  }
-
-  SearchInputPatch withCollectionSlug(String? value) {
-    patchMap[SearchInput$.collectionSlug] = value;
-    return this;
-  }
-
-  SearchInputPatch withFacetValueFilters(List<FacetValueFilterInput>? value) {
-    patchMap[SearchInput$.facetValueFilters] = value;
-    return this;
-  }
-
-  SearchInputPatch updateFacetValueFiltersAt(
-    int index,
-    FacetValueFilterInputPatch Function(FacetValueFilterInputPatch) patch,
-  ) {
-    patchMap[SearchInput$.facetValueFilters] = (List<dynamic> list) {
-      var updatedList = List<FacetValueFilterInput>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(FacetValueFilterInputPatch())
-            .applyTo(updatedList[index] as FacetValueFilterInput);
-      }
-      return updatedList;
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [SearchInput].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<SearchInput, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      collectionIdPointer => ZorphyLens<SearchInput, Object?>(
+        path: collectionIdPointer,
+        get: (root) => root.collectionId,
+        set: (root, value) => root.copyWith(collectionId: value as String?),
+      ),
+      collectionSlugPointer => ZorphyLens<SearchInput, Object?>(
+        path: collectionSlugPointer,
+        get: (root) => root.collectionSlug,
+        set: (root, value) => root.copyWith(collectionSlug: value as String?),
+      ),
+      facetValueFiltersPointer => ZorphyLens<SearchInput, Object?>(
+        path: facetValueFiltersPointer,
+        get: (root) => root.facetValueFilters,
+        set: (root, value) => root.copyWith(
+          facetValueFilters: value as List<FacetValueFilterInput>?,
+        ),
+      ),
+      groupByProductPointer => ZorphyLens<SearchInput, Object?>(
+        path: groupByProductPointer,
+        get: (root) => root.groupByProduct,
+        set: (root, value) => root.copyWith(groupByProduct: value as bool?),
+      ),
+      inStockPointer => ZorphyLens<SearchInput, Object?>(
+        path: inStockPointer,
+        get: (root) => root.inStock,
+        set: (root, value) => root.copyWith(inStock: value as bool?),
+      ),
+      skipPointer => ZorphyLens<SearchInput, Object?>(
+        path: skipPointer,
+        get: (root) => root.skip,
+        set: (root, value) => root.copyWith(skip: value as int?),
+      ),
+      sortPointer => ZorphyLens<SearchInput, Object?>(
+        path: sortPointer,
+        get: (root) => root.sort,
+        set: (root, value) =>
+            root.copyWith(sort: value as SearchResultSortParameter?),
+      ),
+      takePointer => ZorphyLens<SearchInput, Object?>(
+        path: takePointer,
+        get: (root) => root.take,
+        set: (root, value) => root.copyWith(take: value as int?),
+      ),
+      termPointer => ZorphyLens<SearchInput, Object?>(
+        path: termPointer,
+        get: (root) => root.term,
+        set: (root, value) => root.copyWith(term: value as String?),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  SearchInputPatch withGroupByProduct(bool? value) {
-    patchMap[SearchInput$.groupByProduct] = value;
-    return this;
-  }
-
-  SearchInputPatch withInStock(bool? value) {
-    patchMap[SearchInput$.inStock] = value;
-    return this;
-  }
-
-  SearchInputPatch withSkip(int? value) {
-    patchMap[SearchInput$.skip] = value;
-    return this;
-  }
-
-  SearchInputPatch withSort(SearchResultSortParameter? value) {
-    patchMap[SearchInput$.sort] = value;
-    return this;
-  }
-
-  SearchInputPatch withSortPatch(SearchResultSortParameterPatch patch) {
-    patchMap[SearchInput$.sort] = patch;
-    return this;
-  }
-
-  SearchInputPatch withSortPatchFunc(
-    SearchResultSortParameterPatch Function(SearchResultSortParameterPatch)
-    patch,
-  ) {
-    patchMap[SearchInput$.sort] = (dynamic current) {
-      var currentPatch = SearchResultSortParameterPatch();
-      return patch(currentPatch).applyTo(current as SearchResultSortParameter);
-    };
-    return this;
-  }
-
-  SearchInputPatch withTake(int? value) {
-    patchMap[SearchInput$.take] = value;
-    return this;
-  }
-
-  SearchInputPatch withTerm(String? value) {
-    patchMap[SearchInput$.term] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [SearchInput] query construction
-abstract final class SearchInputFields {
-  static const collectionId = Field<SearchInput, String?>(
-    'collectionId',
-    _$collectionId,
-  );
+abstract interface class SearchInputCopyWith {
+  SearchInput call({
+    String? collectionId,
+    String? collectionSlug,
+    List<FacetValueFilterInput>? facetValueFilters,
+    bool? groupByProduct,
+    bool? inStock,
+    int? skip,
+    SearchResultSortParameter? sort,
+    int? take,
+    String? term,
+  });
+}
 
-  static const collectionSlug = Field<SearchInput, String?>(
-    'collectionSlug',
-    _$collectionSlug,
-  );
+final class _SearchInputCopyWith implements SearchInputCopyWith {
+  const _SearchInputCopyWith(this._value);
 
-  static const facetValueFilters =
-      Field<SearchInput, List<FacetValueFilterInput>?>(
-        'facetValueFilters',
-        _$facetValueFilters,
+  final SearchInput _value;
+
+  @override
+  SearchInput call({
+    Object? collectionId = _sentinel,
+    Object? collectionSlug = _sentinel,
+    Object? facetValueFilters = _sentinel,
+    Object? groupByProduct = _sentinel,
+    Object? inStock = _sentinel,
+    Object? skip = _sentinel,
+    Object? sort = _sentinel,
+    Object? take = _sentinel,
+    Object? term = _sentinel,
+  }) {
+    _value;
+    return SearchInput.fromTrusted(
+      collectionId: _zorphyCopyWithIdentical(collectionId, _sentinel)
+          ? _value.collectionId
+          : collectionId as String?,
+      collectionSlug: _zorphyCopyWithIdentical(collectionSlug, _sentinel)
+          ? _value.collectionSlug
+          : collectionSlug as String?,
+      facetValueFilters: _zorphyCopyWithIdentical(facetValueFilters, _sentinel)
+          ? _value.facetValueFilters
+          : facetValueFilters as List<FacetValueFilterInput>?,
+      groupByProduct: _zorphyCopyWithIdentical(groupByProduct, _sentinel)
+          ? _value.groupByProduct
+          : groupByProduct as bool?,
+      inStock: _zorphyCopyWithIdentical(inStock, _sentinel)
+          ? _value.inStock
+          : inStock as bool?,
+      skip: _zorphyCopyWithIdentical(skip, _sentinel)
+          ? _value.skip
+          : skip as int?,
+      sort: _zorphyCopyWithIdentical(sort, _sentinel)
+          ? _value.sort
+          : sort as SearchResultSortParameter?,
+      take: _zorphyCopyWithIdentical(take, _sentinel)
+          ? _value.take
+          : take as int?,
+      term: _zorphyCopyWithIdentical(term, _sentinel)
+          ? _value.term
+          : term as String?,
+    );
+  }
+}
+
+class SearchInputMockData {
+  SearchInputMockData._();
+
+  static SearchInput single({int seed = 0, int depth = 0}) {
+    return SearchInput.fromTrusted(
+      collectionId: 'collectionid-${seed}',
+      collectionSlug: 'collectionslug-${seed}',
+      facetValueFilters: [],
+      groupByProduct: (seed + 521) % 2 == 0,
+      inStock: (seed + 961) % 2 == 0,
+      skip: seed % 97 + 159,
+      take: seed % 97 + 391,
+      term: 'term-${seed}',
+    );
+  }
+
+  static SearchInput? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<SearchInput> list({int count = 10}) {
+    return List<SearchInput>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [SearchInput] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `SearchInput.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class SearchInputLenses {
+  const SearchInputLenses();
+
+  ZorphyLens<SearchInput, String?> get collectionId =>
+      const ZorphyLens<SearchInput, String?>(
+        path: SearchInput.collectionIdPointer,
+        get: _getCollectionId,
+        set: _setCollectionId,
       );
 
-  static const groupByProduct = Field<SearchInput, bool?>(
-    'groupByProduct',
-    _$groupByProduct,
+  static String? _getCollectionId(SearchInput root) => root.collectionId;
+
+  static SearchInput _setCollectionId(SearchInput root, String? value) =>
+      root.copyWith(collectionId: value);
+
+  ZorphyLens<SearchInput, String?> get collectionSlug =>
+      const ZorphyLens<SearchInput, String?>(
+        path: SearchInput.collectionSlugPointer,
+        get: _getCollectionSlug,
+        set: _setCollectionSlug,
+      );
+
+  static String? _getCollectionSlug(SearchInput root) => root.collectionSlug;
+
+  static SearchInput _setCollectionSlug(SearchInput root, String? value) =>
+      root.copyWith(collectionSlug: value);
+
+  ZorphyLens<SearchInput, List<FacetValueFilterInput>?> get facetValueFilters =>
+      const ZorphyLens<SearchInput, List<FacetValueFilterInput>?>(
+        path: SearchInput.facetValueFiltersPointer,
+        get: _getFacetValueFilters,
+        set: _setFacetValueFilters,
+      );
+
+  static List<FacetValueFilterInput>? _getFacetValueFilters(SearchInput root) =>
+      root.facetValueFilters;
+
+  static SearchInput _setFacetValueFilters(
+    SearchInput root,
+    List<FacetValueFilterInput>? value,
+  ) => root.copyWith(facetValueFilters: value);
+
+  ZorphyLens<SearchInput, bool?> get groupByProduct =>
+      const ZorphyLens<SearchInput, bool?>(
+        path: SearchInput.groupByProductPointer,
+        get: _getGroupByProduct,
+        set: _setGroupByProduct,
+      );
+
+  static bool? _getGroupByProduct(SearchInput root) => root.groupByProduct;
+
+  static SearchInput _setGroupByProduct(SearchInput root, bool? value) =>
+      root.copyWith(groupByProduct: value);
+
+  ZorphyLens<SearchInput, bool?> get inStock =>
+      const ZorphyLens<SearchInput, bool?>(
+        path: SearchInput.inStockPointer,
+        get: _getInStock,
+        set: _setInStock,
+      );
+
+  static bool? _getInStock(SearchInput root) => root.inStock;
+
+  static SearchInput _setInStock(SearchInput root, bool? value) =>
+      root.copyWith(inStock: value);
+
+  ZorphyLens<SearchInput, int?> get skip => const ZorphyLens<SearchInput, int?>(
+    path: SearchInput.skipPointer,
+    get: _getSkip,
+    set: _setSkip,
   );
 
-  static const inStock = Field<SearchInput, bool?>('inStock', _$inStock);
+  static int? _getSkip(SearchInput root) => root.skip;
 
-  static const skip = Field<SearchInput, int?>('skip', _$skip);
+  static SearchInput _setSkip(SearchInput root, int? value) =>
+      root.copyWith(skip: value);
 
-  static const sort = Field<SearchInput, SearchResultSortParameter?>(
-    'sort',
-    _$sort,
+  ZorphyLens<SearchInput, SearchResultSortParameter?> get sort =>
+      const ZorphyLens<SearchInput, SearchResultSortParameter?>(
+        path: SearchInput.sortPointer,
+        get: _getSort,
+        set: _setSort,
+      );
+
+  static SearchResultSortParameter? _getSort(SearchInput root) => root.sort;
+
+  static SearchInput _setSort(
+    SearchInput root,
+    SearchResultSortParameter? value,
+  ) => root.copyWith(sort: value);
+
+  ZorphyLens<SearchInput, int?> get take => const ZorphyLens<SearchInput, int?>(
+    path: SearchInput.takePointer,
+    get: _getTake,
+    set: _setTake,
   );
 
-  static const take = Field<SearchInput, int?>('take', _$take);
+  static int? _getTake(SearchInput root) => root.take;
 
-  static const term = Field<SearchInput, String?>('term', _$term);
+  static SearchInput _setTake(SearchInput root, int? value) =>
+      root.copyWith(take: value);
 
-  static String? _$collectionId(SearchInput e) {
-    return e.collectionId;
-  }
+  ZorphyLens<SearchInput, String?> get term =>
+      const ZorphyLens<SearchInput, String?>(
+        path: SearchInput.termPointer,
+        get: _getTerm,
+        set: _setTerm,
+      );
 
-  static String? _$collectionSlug(SearchInput e) {
-    return e.collectionSlug;
-  }
+  static String? _getTerm(SearchInput root) => root.term;
 
-  static List<FacetValueFilterInput>? _$facetValueFilters(SearchInput e) {
-    return e.facetValueFilters;
-  }
-
-  static bool? _$groupByProduct(SearchInput e) {
-    return e.groupByProduct;
-  }
-
-  static bool? _$inStock(SearchInput e) {
-    return e.inStock;
-  }
-
-  static int? _$skip(SearchInput e) {
-    return e.skip;
-  }
-
-  static SearchResultSortParameter? _$sort(SearchInput e) {
-    return e.sort;
-  }
-
-  static int? _$take(SearchInput e) {
-    return e.take;
-  }
-
-  static String? _$term(SearchInput e) {
-    return e.term;
-  }
+  static SearchInput _setTerm(SearchInput root, String? value) =>
+      root.copyWith(term: value);
 }
 
-extension SearchInputCompareE on SearchInput {
-  Map<String, dynamic> compareToSearchInput(SearchInput other) {
-    final Map<String, dynamic> diff = {};
+/// Typed field descriptors over [SearchInput] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `SearchInputFields.all`.
+abstract final class SearchInputFields {
+  static const ZorphyField<SearchInput, String?> collectionId =
+      ZorphyField<SearchInput, String?>(
+        name: 'collectionId',
+        jsonKey: 'collectionId',
+        pointer: SearchInput.collectionIdPointer,
+        get: _getCollectionId,
+        set: _setCollectionId,
+      );
 
-    if (collectionId != other.collectionId) {
-      diff['collectionId'] = () => other.collectionId;
-    }
+  static const ZorphyField<SearchInput, String?> collectionSlug =
+      ZorphyField<SearchInput, String?>(
+        name: 'collectionSlug',
+        jsonKey: 'collectionSlug',
+        pointer: SearchInput.collectionSlugPointer,
+        get: _getCollectionSlug,
+        set: _setCollectionSlug,
+      );
 
-    if (collectionSlug != other.collectionSlug) {
-      diff['collectionSlug'] = () => other.collectionSlug;
-    }
+  static const ZorphyField<SearchInput, List<FacetValueFilterInput>?>
+  facetValueFilters = ZorphyField<SearchInput, List<FacetValueFilterInput>?>(
+    name: 'facetValueFilters',
+    jsonKey: 'facetValueFilters',
+    pointer: SearchInput.facetValueFiltersPointer,
+    get: _getFacetValueFilters,
+    set: _setFacetValueFilters,
+  );
 
-    if (facetValueFilters != other.facetValueFilters) {
-      diff['facetValueFilters'] = () => other.facetValueFilters;
-    }
+  static const ZorphyField<SearchInput, bool?> groupByProduct =
+      ZorphyField<SearchInput, bool?>(
+        name: 'groupByProduct',
+        jsonKey: 'groupByProduct',
+        pointer: SearchInput.groupByProductPointer,
+        get: _getGroupByProduct,
+        set: _setGroupByProduct,
+      );
 
-    if (groupByProduct != other.groupByProduct) {
-      diff['groupByProduct'] = () => other.groupByProduct;
-    }
+  static const ZorphyField<SearchInput, bool?> inStock =
+      ZorphyField<SearchInput, bool?>(
+        name: 'inStock',
+        jsonKey: 'inStock',
+        pointer: SearchInput.inStockPointer,
+        get: _getInStock,
+        set: _setInStock,
+      );
 
-    if (inStock != other.inStock) {
-      diff['inStock'] = () => other.inStock;
-    }
+  static const ZorphyField<SearchInput, int?> skip =
+      ZorphyField<SearchInput, int?>(
+        name: 'skip',
+        jsonKey: 'skip',
+        pointer: SearchInput.skipPointer,
+        get: _getSkip,
+        set: _setSkip,
+      );
 
-    if (skip != other.skip) {
-      diff['skip'] = () => other.skip;
-    }
+  static const ZorphyField<SearchInput, SearchResultSortParameter?> sort =
+      ZorphyField<SearchInput, SearchResultSortParameter?>(
+        name: 'sort',
+        jsonKey: 'sort',
+        pointer: SearchInput.sortPointer,
+        get: _getSort,
+        set: _setSort,
+      );
 
-    if (sort != other.sort) {
-      diff['sort'] = () => other.sort;
-    }
+  static const ZorphyField<SearchInput, int?> take =
+      ZorphyField<SearchInput, int?>(
+        name: 'take',
+        jsonKey: 'take',
+        pointer: SearchInput.takePointer,
+        get: _getTake,
+        set: _setTake,
+      );
 
-    if (take != other.take) {
-      diff['take'] = () => other.take;
-    }
+  static const ZorphyField<SearchInput, String?> term =
+      ZorphyField<SearchInput, String?>(
+        name: 'term',
+        jsonKey: 'term',
+        pointer: SearchInput.termPointer,
+        get: _getTerm,
+        set: _setTerm,
+      );
 
-    if (term != other.term) {
-      diff['term'] = () => other.term;
-    }
-    return diff;
-  }
+  static final List<ZorphyField<SearchInput, Object?>> all = List.unmodifiable([
+    collectionId.asObject,
+    collectionSlug.asObject,
+    facetValueFilters.asObject,
+    groupByProduct.asObject,
+    inStock.asObject,
+    skip.asObject,
+    sort.asObject,
+    take.asObject,
+    term.asObject,
+  ]);
+
+  static String? _getCollectionId(SearchInput root) => root.collectionId;
+
+  static SearchInput _setCollectionId(SearchInput root, String? value) =>
+      root.copyWith(collectionId: value);
+
+  static String? _getCollectionSlug(SearchInput root) => root.collectionSlug;
+
+  static SearchInput _setCollectionSlug(SearchInput root, String? value) =>
+      root.copyWith(collectionSlug: value);
+
+  static List<FacetValueFilterInput>? _getFacetValueFilters(SearchInput root) =>
+      root.facetValueFilters;
+
+  static SearchInput _setFacetValueFilters(
+    SearchInput root,
+    List<FacetValueFilterInput>? value,
+  ) => root.copyWith(facetValueFilters: value);
+
+  static bool? _getGroupByProduct(SearchInput root) => root.groupByProduct;
+
+  static SearchInput _setGroupByProduct(SearchInput root, bool? value) =>
+      root.copyWith(groupByProduct: value);
+
+  static bool? _getInStock(SearchInput root) => root.inStock;
+
+  static SearchInput _setInStock(SearchInput root, bool? value) =>
+      root.copyWith(inStock: value);
+
+  static int? _getSkip(SearchInput root) => root.skip;
+
+  static SearchInput _setSkip(SearchInput root, int? value) =>
+      root.copyWith(skip: value);
+
+  static SearchResultSortParameter? _getSort(SearchInput root) => root.sort;
+
+  static SearchInput _setSort(
+    SearchInput root,
+    SearchResultSortParameter? value,
+  ) => root.copyWith(sort: value);
+
+  static int? _getTake(SearchInput root) => root.take;
+
+  static SearchInput _setTake(SearchInput root, int? value) =>
+      root.copyWith(take: value);
+
+  static String? _getTerm(SearchInput root) => root.term;
+
+  static SearchInput _setTerm(SearchInput root, String? value) =>
+      root.copyWith(term: value);
 }

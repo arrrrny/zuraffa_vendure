@@ -1,32 +1,35 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'shipping_method.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class ShippingMethod {
-  ShippingMethod({
-    required ConfigurableOperation this.calculator,
-    required ConfigurableOperation this.checker,
-    required String this.code,
-    required DateTime this.createdAt,
-    Map<String, dynamic>? this.customFields,
-    required String this.description,
-    required String this.fulfillmentHandlerCode,
-    required String this.id,
-    required LanguageCode this.languageCode,
-    required String this.name,
-    required List<ShippingMethodTranslation> this.translations,
-    required DateTime this.updatedAt,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory ShippingMethod.fromJson(Map<String, dynamic> json) =>
-      _$ShippingMethodFromJson(json);
+final class ShippingMethod implements ZorphyEntityBase<String> {
+  ShippingMethod.fromTrusted({
+    required this.calculator,
+    required this.checker,
+    required this.code,
+    required this.createdAt,
+    Map<String, dynamic>? customFields,
+    required this.description,
+    required this.fulfillmentHandlerCode,
+    required this.id,
+    required this.languageCode,
+    required this.name,
+    required List<ShippingMethodTranslation> translations,
+    required this.updatedAt,
+  }) : customFields = customFields == null
+           ? null
+           : Map<String, dynamic>.of(customFields),
+       translations = List<ShippingMethodTranslation>.of(translations);
 
   final ConfigurableOperation calculator;
 
@@ -52,1290 +55,2154 @@ class ShippingMethod {
 
   final DateTime updatedAt;
 
-  ShippingMethod copyWith({
-    ConfigurableOperation? calculator,
-    ConfigurableOperation? checker,
-    String? code,
-    DateTime? createdAt,
-    Map<String, dynamic>? customFields,
-    String? description,
-    String? fulfillmentHandlerCode,
-    String? id,
-    LanguageCode? languageCode,
-    String? name,
-    List<ShippingMethodTranslation>? translations,
-    DateTime? updatedAt,
-  }) {
-    return ShippingMethod(
-      calculator: calculator ?? this.calculator,
-      checker: checker ?? this.checker,
-      code: code ?? this.code,
-      createdAt: createdAt ?? this.createdAt,
-      customFields: customFields ?? this.customFields,
-      description: description ?? this.description,
-      fulfillmentHandlerCode:
-          fulfillmentHandlerCode ?? this.fulfillmentHandlerCode,
-      id: id ?? this.id,
-      languageCode: languageCode ?? this.languageCode,
-      name: name ?? this.name,
-      translations: translations ?? this.translations,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
+  static const ShippingMethodLenses lenses = ShippingMethodLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  ShippingMethod copyWithField<T>(Field<ShippingMethod, T> field, T value) {
-    switch (field.name) {
-      case 'calculator':
-        return copyWith(calculator: value as ConfigurableOperation);
-      case 'checker':
-        return copyWith(checker: value as ConfigurableOperation);
-      case 'code':
-        return copyWith(code: value as String);
-      case 'createdAt':
-        return copyWith(createdAt: value as DateTime);
-      case 'customFields':
-        return copyWith(customFields: value as Map<String, dynamic>?);
-      case 'description':
-        return copyWith(description: value as String);
-      case 'fulfillmentHandlerCode':
-        return copyWith(fulfillmentHandlerCode: value as String);
-      case 'id':
-        return copyWith(id: value as String);
-      case 'languageCode':
-        return copyWith(languageCode: value as LanguageCode);
-      case 'name':
-        return copyWith(name: value as String);
-      case 'translations':
-        return copyWith(translations: value as List<ShippingMethodTranslation>);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as DateTime);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'ShippingMethod has no settable field with this name',
-        );
-    }
-  }
+  static const ZorphySingleKeyDescriptor<ShippingMethod> descriptor =
+      _ShippingMethodDescriptor._();
 
-  ShippingMethod copyWithShippingMethod({
-    ConfigurableOperation? calculator,
-    ConfigurableOperation? checker,
-    String? code,
-    DateTime? createdAt,
-    Map<String, dynamic>? customFields,
-    String? description,
-    String? fulfillmentHandlerCode,
-    String? id,
-    LanguageCode? languageCode,
-    String? name,
-    List<ShippingMethodTranslation>? translations,
-    DateTime? updatedAt,
-  }) {
-    return copyWith(
-      calculator: calculator,
-      checker: checker,
-      code: code,
-      createdAt: createdAt,
-      customFields: customFields,
-      description: description,
-      fulfillmentHandlerCode: fulfillmentHandlerCode,
-      id: id,
-      languageCode: languageCode,
-      name: name,
-      translations: translations,
-      updatedAt: updatedAt,
-    );
-  }
+  static const String calculatorPointer = '/calculator';
 
-  ShippingMethod patchWithShippingMethod([ShippingMethodPatch? patchInput]) {
-    final _patcher = patchInput ?? ShippingMethodPatch();
-    final _patchMap = _patcher.patchMap;
-    return ShippingMethod(
-      calculator: _patchMap.containsKey(ShippingMethod$.calculator)
-          ? ((_patchMap[ShippingMethod$.calculator] is Function)
-                    ? _patchMap[ShippingMethod$.calculator](this.calculator)
-                    : (_patchMap[ShippingMethod$.calculator] is Patch)
-                    ? _patchMap[ShippingMethod$.calculator].applyTo(
-                        this.calculator,
-                      )
-                    : _patchMap[ShippingMethod$.calculator])
-                as ConfigurableOperation
-          : this.calculator,
-      checker: _patchMap.containsKey(ShippingMethod$.checker)
-          ? ((_patchMap[ShippingMethod$.checker] is Function)
-                    ? _patchMap[ShippingMethod$.checker](this.checker)
-                    : (_patchMap[ShippingMethod$.checker] is Patch)
-                    ? _patchMap[ShippingMethod$.checker].applyTo(this.checker)
-                    : _patchMap[ShippingMethod$.checker])
-                as ConfigurableOperation
-          : this.checker,
-      code: _patchMap.containsKey(ShippingMethod$.code)
-          ? ((_patchMap[ShippingMethod$.code] is Function)
-                    ? _patchMap[ShippingMethod$.code](this.code)
-                    : (_patchMap[ShippingMethod$.code] is Patch)
-                    ? _patchMap[ShippingMethod$.code].applyTo(this.code)
-                    : _patchMap[ShippingMethod$.code])
-                as String
-          : this.code,
-      createdAt: _patchMap.containsKey(ShippingMethod$.createdAt)
-          ? ((_patchMap[ShippingMethod$.createdAt] is Function)
-                    ? _patchMap[ShippingMethod$.createdAt](this.createdAt)
-                    : (_patchMap[ShippingMethod$.createdAt] is Patch)
-                    ? _patchMap[ShippingMethod$.createdAt].applyTo(
-                        this.createdAt,
-                      )
-                    : _patchMap[ShippingMethod$.createdAt])
-                as DateTime
-          : this.createdAt,
-      customFields: _patchMap.containsKey(ShippingMethod$.customFields)
-          ? ((_patchMap[ShippingMethod$.customFields] is Function)
-                    ? _patchMap[ShippingMethod$.customFields](this.customFields)
-                    : (_patchMap[ShippingMethod$.customFields] is Patch)
-                    ? _patchMap[ShippingMethod$.customFields].applyTo(
-                        this.customFields,
-                      )
-                    : _patchMap[ShippingMethod$.customFields])
-                as Map<String, dynamic>?
-          : this.customFields,
-      description: _patchMap.containsKey(ShippingMethod$.description)
-          ? ((_patchMap[ShippingMethod$.description] is Function)
-                    ? _patchMap[ShippingMethod$.description](this.description)
-                    : (_patchMap[ShippingMethod$.description] is Patch)
-                    ? _patchMap[ShippingMethod$.description].applyTo(
-                        this.description,
-                      )
-                    : _patchMap[ShippingMethod$.description])
-                as String
-          : this.description,
-      fulfillmentHandlerCode:
-          _patchMap.containsKey(ShippingMethod$.fulfillmentHandlerCode)
-          ? ((_patchMap[ShippingMethod$.fulfillmentHandlerCode] is Function)
-                    ? _patchMap[ShippingMethod$.fulfillmentHandlerCode](
-                        this.fulfillmentHandlerCode,
-                      )
-                    : (_patchMap[ShippingMethod$.fulfillmentHandlerCode]
-                          is Patch)
-                    ? _patchMap[ShippingMethod$.fulfillmentHandlerCode].applyTo(
-                        this.fulfillmentHandlerCode,
-                      )
-                    : _patchMap[ShippingMethod$.fulfillmentHandlerCode])
-                as String
-          : this.fulfillmentHandlerCode,
-      id: _patchMap.containsKey(ShippingMethod$.id)
-          ? ((_patchMap[ShippingMethod$.id] is Function)
-                    ? _patchMap[ShippingMethod$.id](this.id)
-                    : (_patchMap[ShippingMethod$.id] is Patch)
-                    ? _patchMap[ShippingMethod$.id].applyTo(this.id)
-                    : _patchMap[ShippingMethod$.id])
-                as String
-          : this.id,
-      languageCode: _patchMap.containsKey(ShippingMethod$.languageCode)
-          ? ((_patchMap[ShippingMethod$.languageCode] is Function)
-                    ? _patchMap[ShippingMethod$.languageCode](this.languageCode)
-                    : (_patchMap[ShippingMethod$.languageCode] is Patch)
-                    ? _patchMap[ShippingMethod$.languageCode].applyTo(
-                        this.languageCode,
-                      )
-                    : _patchMap[ShippingMethod$.languageCode])
-                as LanguageCode
-          : this.languageCode,
-      name: _patchMap.containsKey(ShippingMethod$.name_)
-          ? ((_patchMap[ShippingMethod$.name_] is Function)
-                    ? _patchMap[ShippingMethod$.name_](this.name)
-                    : (_patchMap[ShippingMethod$.name_] is Patch)
-                    ? _patchMap[ShippingMethod$.name_].applyTo(this.name)
-                    : _patchMap[ShippingMethod$.name_])
-                as String
-          : this.name,
-      translations: _patchMap.containsKey(ShippingMethod$.translations)
-          ? ((_patchMap[ShippingMethod$.translations] is Function)
-                    ? _patchMap[ShippingMethod$.translations](this.translations)
-                    : (_patchMap[ShippingMethod$.translations] is Patch)
-                    ? _patchMap[ShippingMethod$.translations].applyTo(
-                        this.translations,
-                      )
-                    : _patchMap[ShippingMethod$.translations])
-                as List<ShippingMethodTranslation>
-          : this.translations,
-      updatedAt: _patchMap.containsKey(ShippingMethod$.updatedAt)
-          ? ((_patchMap[ShippingMethod$.updatedAt] is Function)
-                    ? _patchMap[ShippingMethod$.updatedAt](this.updatedAt)
-                    : (_patchMap[ShippingMethod$.updatedAt] is Patch)
-                    ? _patchMap[ShippingMethod$.updatedAt].applyTo(
-                        this.updatedAt,
-                      )
-                    : _patchMap[ShippingMethod$.updatedAt])
-                as DateTime
-          : this.updatedAt,
-    );
-  }
+  static const String checkerPointer = '/checker';
+
+  static const String codePointer = '/code';
+
+  static const String createdAtPointer = '/createdAt';
+
+  static const String customFieldsPointer = '/customFields';
+
+  static const String descriptionPointer = '/description';
+
+  static const String fulfillmentHandlerCodePointer = '/fulfillmentHandlerCode';
+
+  static const String idPointer = '/id';
+
+  static const String languageCodePointer = '/languageCode';
+
+  static const String namePointer = '/name';
+
+  static const String translationsPointer = '/translations';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  ShippingMethodCopyWith get copyWith => _ShippingMethodCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ShippingMethod &&
-        calculator == other.calculator &&
-        checker == other.checker &&
-        code == other.code &&
-        createdAt == other.createdAt &&
-        customFields == other.customFields &&
-        description == other.description &&
-        fulfillmentHandlerCode == other.fulfillmentHandlerCode &&
-        id == other.id &&
-        languageCode == other.languageCode &&
-        name == other.name &&
-        translations == other.translations &&
-        updatedAt == other.updatedAt;
+        this.calculator == other.calculator &&
+        this.checker == other.checker &&
+        this.code == other.code &&
+        this.createdAt == other.createdAt &&
+        ZorphyCollections.equals(this.customFields, other.customFields) &&
+        this.description == other.description &&
+        this.fulfillmentHandlerCode == other.fulfillmentHandlerCode &&
+        this.id == other.id &&
+        this.languageCode == other.languageCode &&
+        this.name == other.name &&
+        ZorphyCollections.equals(this.translations, other.translations) &&
+        this.updatedAt == other.updatedAt;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.calculator,
-      this.checker,
-      this.code,
-      this.createdAt,
-      this.customFields,
-      this.description,
-      this.fulfillmentHandlerCode,
-      this.id,
-      this.languageCode,
-      this.name,
-      this.translations,
-      this.updatedAt,
+  int get hashCode => Object.hashAll([
+    calculator,
+    checker,
+    code,
+    createdAt,
+    ZorphyCollections.hash(customFields),
+    description,
+    fulfillmentHandlerCode,
+    id,
+    languageCode,
+    name,
+    ZorphyCollections.hash(translations),
+    updatedAt,
+  ]);
+
+  @override
+  String toString() =>
+      'ShippingMethod(calculator: ${calculator}, checker: ${checker}, code: ${code}, createdAt: ${createdAt}, customFields: ${customFields}, description: ${description}, fulfillmentHandlerCode: ${fulfillmentHandlerCode}, id: ${id}, languageCode: ${languageCode}, name: ${name}, translations: ${translations}, updatedAt: ${updatedAt})';
+
+  String get principalKey => id;
+
+  static ZorphyBoundaryResult<ShippingMethod> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<ShippingMethod>(
+        targetType: 'ShippingMethod',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'calculator',
+          'checker',
+          'code',
+          'createdAt',
+          'customFields',
+          'description',
+          'fulfillmentHandlerCode',
+          'id',
+          'languageCode',
+          'name',
+          'translations',
+          'updatedAt',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_calculator = rawMap['calculator'];
+    ConfigurableOperation? _calculator;
+    final map_calculator = _boundaryObject(
+      raw_calculator,
+      calculatorPointer,
+      violations,
+    );
+    if (map_calculator != null) {
+      ConfigurableOperation.fromWire(
+        map_calculator,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _calculator = value;
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, calculatorPointer),
+        ),
+      );
+    }
+    final Object? raw_checker = rawMap['checker'];
+    ConfigurableOperation? _checker;
+    final map_checker = _boundaryObject(
+      raw_checker,
+      checkerPointer,
+      violations,
+    );
+    if (map_checker != null) {
+      ConfigurableOperation.fromWire(
+        map_checker,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _checker = value;
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, checkerPointer),
+        ),
+      );
+    }
+    final Object? raw_code = rawMap['code'];
+    final String? _code = _boundaryAs<String>(
+      raw_code,
+      codePointer,
+      violations,
+    );
+    final Object? raw_createdAt = rawMap['createdAt'];
+    final DateTime? _createdAt = _boundaryDateTime(
+      raw_createdAt,
+      createdAtPointer,
+      violations,
+    );
+    final Object? raw_customFields = rawMap['customFields'];
+    Map<String, dynamic>? _customFields;
+    if (raw_customFields != null) {
+      final map_customFields = _boundaryObject(
+        raw_customFields,
+        customFieldsPointer,
+        violations,
+      );
+      if (map_customFields != null) {
+        final decoded_customFields = <String, dynamic>{};
+        for (final entry in map_customFields.entries) {
+          final path_customFields =
+              customFieldsPointer +
+              '/' +
+              ZorphyPatchWire.pointerToken(entry.key);
+          if (map_customFields[entry.key] == null) {
+            decoded_customFields[entry.key] = null;
+          } else {
+            final element_customFields = _boundaryAs<dynamic>(
+              map_customFields[entry.key],
+              path_customFields,
+              violations,
+            );
+            if (element_customFields != null) {
+              decoded_customFields[entry.key] = element_customFields;
+            }
+          }
+        }
+        _customFields = decoded_customFields;
+      }
+    }
+    final Object? raw_description = rawMap['description'];
+    final String? _description = _boundaryAs<String>(
+      raw_description,
+      descriptionPointer,
+      violations,
+    );
+    final Object? raw_fulfillmentHandlerCode = rawMap['fulfillmentHandlerCode'];
+    final String? _fulfillmentHandlerCode = _boundaryAs<String>(
+      raw_fulfillmentHandlerCode,
+      fulfillmentHandlerCodePointer,
+      violations,
+    );
+    final Object? raw_id = rawMap['id'];
+    final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
+    final Object? raw_languageCode = rawMap['languageCode'];
+    final LanguageCode? _languageCode =
+        ZorphyPatchWire.enumByName<LanguageCode>(
+          LanguageCode.values,
+          raw_languageCode,
+          languageCodePointer,
+          violations,
+        );
+    final Object? raw_name = rawMap['name'];
+    final String? _name = _boundaryAs<String>(
+      raw_name,
+      namePointer,
+      violations,
+    );
+    final Object? raw_translations = rawMap['translations'];
+    List<ShippingMethodTranslation>? _translations;
+    final list_translations = _boundaryList(
+      raw_translations,
+      translationsPointer,
+      violations,
+    );
+    if (list_translations != null) {
+      final decoded_translations = <ShippingMethodTranslation>[];
+      for (var i = 0; i < list_translations.length; i++) {
+        final path_translations = translationsPointer + '[$i]';
+        final element_translations = _boundaryObject(
+          list_translations[i],
+          path_translations,
+          violations,
+        );
+        if (element_translations != null) {
+          ShippingMethodTranslation.fromWire(
+            element_translations,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_translations.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_translations),
+            ),
+          );
+        }
+      }
+      _translations = decoded_translations;
+    }
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    final DateTime? _updatedAt = _boundaryDateTime(
+      raw_updatedAt,
+      updatedAtPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ShippingMethod>(
+        targetType: 'ShippingMethod',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ShippingMethod>(
+      ShippingMethod.fromTrusted(
+        calculator: _calculator!,
+        checker: _checker!,
+        code: _code!,
+        createdAt: _createdAt!,
+        customFields: _customFields,
+        description: _description!,
+        fulfillmentHandlerCode: _fulfillmentHandlerCode!,
+        id: _id!,
+        languageCode: _languageCode!,
+        name: _name!,
+        translations: _translations!,
+        updatedAt: _updatedAt!,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding ShippingMethod',
+      );
+    }
+    final map = <String, Object?>{};
+    map['calculator'] = this.calculator.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
+    map['checker'] = this.checker.toWire(depth: depth + 1, maxDepth: maxDepth);
+    map['code'] = this.code;
+    map['createdAt'] = this.createdAt.toIso8601String();
+    final _customFields = this.customFields;
+    if (_customFields != null) {
+      map['customFields'] = _customFields;
+    }
+    map['description'] = this.description;
+    map['fulfillmentHandlerCode'] = this.fulfillmentHandlerCode;
+    map['id'] = this.id;
+    map['languageCode'] = this.languageCode.name;
+    map['name'] = this.name;
+    map['translations'] = this.translations
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['updatedAt'] = this.updatedAt.toIso8601String();
+    return map;
+  }
+
+  static ZorphyBoundaryResult<ShippingMethod> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return ShippingMethod.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [ShippingMethod].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<ShippingMethod, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/calculator/')) {
+        final nested = ConfigurableOperation.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ShippingMethod, ConfigurableOperation>(
+          path: calculatorPointer,
+          get: (root) => root.calculator,
+          set: (root, value) =>
+              root.copyWith(calculator: value as ConfigurableOperation),
+        ).then(nested);
+      }
+      if (pointer.startsWith('/checker/')) {
+        final nested = ConfigurableOperation.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ShippingMethod, ConfigurableOperation>(
+          path: checkerPointer,
+          get: (root) => root.checker,
+          set: (root, value) =>
+              root.copyWith(checker: value as ConfigurableOperation),
+        ).then(nested);
+      }
+    }
+    return switch (pointer) {
+      calculatorPointer => ZorphyLens<ShippingMethod, Object?>(
+        path: calculatorPointer,
+        get: (root) => root.calculator,
+        set: (root, value) =>
+            root.copyWith(calculator: value as ConfigurableOperation),
+      ),
+      checkerPointer => ZorphyLens<ShippingMethod, Object?>(
+        path: checkerPointer,
+        get: (root) => root.checker,
+        set: (root, value) =>
+            root.copyWith(checker: value as ConfigurableOperation),
+      ),
+      codePointer => ZorphyLens<ShippingMethod, Object?>(
+        path: codePointer,
+        get: (root) => root.code,
+        set: (root, value) => root.copyWith(code: value as String),
+      ),
+      createdAtPointer => ZorphyLens<ShippingMethod, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as DateTime),
+      ),
+      customFieldsPointer => ZorphyLens<ShippingMethod, Object?>(
+        path: customFieldsPointer,
+        get: (root) => root.customFields,
+        set: (root, value) =>
+            root.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      descriptionPointer => ZorphyLens<ShippingMethod, Object?>(
+        path: descriptionPointer,
+        get: (root) => root.description,
+        set: (root, value) => root.copyWith(description: value as String),
+      ),
+      fulfillmentHandlerCodePointer => ZorphyLens<ShippingMethod, Object?>(
+        path: fulfillmentHandlerCodePointer,
+        get: (root) => root.fulfillmentHandlerCode,
+        set: (root, value) =>
+            root.copyWith(fulfillmentHandlerCode: value as String),
+      ),
+      idPointer => ZorphyLens<ShippingMethod, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String),
+      ),
+      languageCodePointer => ZorphyLens<ShippingMethod, Object?>(
+        path: languageCodePointer,
+        get: (root) => root.languageCode,
+        set: (root, value) =>
+            root.copyWith(languageCode: value as LanguageCode),
+      ),
+      namePointer => ZorphyLens<ShippingMethod, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as String),
+      ),
+      translationsPointer => ZorphyLens<ShippingMethod, Object?>(
+        path: translationsPointer,
+        get: (root) => root.translations,
+        set: (root, value) => root.copyWith(
+          translations: value as List<ShippingMethodTranslation>,
+        ),
+      ),
+      updatedAtPointer => ZorphyLens<ShippingMethod, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as DateTime),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class ShippingMethodCopyWith {
+  ShippingMethod call({
+    ConfigurableOperation? calculator,
+    ConfigurableOperation? checker,
+    String? code,
+    DateTime? createdAt,
+    Map<String, dynamic>? customFields,
+    String? description,
+    String? fulfillmentHandlerCode,
+    String? id,
+    LanguageCode? languageCode,
+    String? name,
+    List<ShippingMethodTranslation>? translations,
+    DateTime? updatedAt,
+  });
+}
+
+final class _ShippingMethodCopyWith implements ShippingMethodCopyWith {
+  const _ShippingMethodCopyWith(this._value);
+
+  final ShippingMethod _value;
+
+  @override
+  ShippingMethod call({
+    Object? calculator,
+    Object? checker,
+    Object? code,
+    Object? createdAt,
+    Object? customFields = _sentinel,
+    Object? description,
+    Object? fulfillmentHandlerCode,
+    Object? id,
+    Object? languageCode,
+    Object? name,
+    Object? translations,
+    Object? updatedAt,
+  }) {
+    _value;
+    return ShippingMethod.fromTrusted(
+      calculator: calculator == null
+          ? _value.calculator
+          : calculator as ConfigurableOperation,
+      checker: checker == null
+          ? _value.checker
+          : checker as ConfigurableOperation,
+      code: code == null ? _value.code : code as String,
+      createdAt: createdAt == null ? _value.createdAt : createdAt as DateTime,
+      customFields: _zorphyCopyWithIdentical(customFields, _sentinel)
+          ? _value.customFields
+          : customFields as Map<String, dynamic>?,
+      description: description == null
+          ? _value.description
+          : description as String,
+      fulfillmentHandlerCode: fulfillmentHandlerCode == null
+          ? _value.fulfillmentHandlerCode
+          : fulfillmentHandlerCode as String,
+      id: id == null ? _value.id : id as String,
+      languageCode: languageCode == null
+          ? _value.languageCode
+          : languageCode as LanguageCode,
+      name: name == null ? _value.name : name as String,
+      translations: translations == null
+          ? _value.translations
+          : translations as List<ShippingMethodTranslation>,
+      updatedAt: updatedAt == null ? _value.updatedAt : updatedAt as DateTime,
+    );
+  }
+}
+
+final class ShippingMethodPatch implements ZorphyPatch<ShippingMethod> {
+  ShippingMethodPatch({
+    PatchValue<ConfigurableOperation> calculator = const PatchValue.unchanged(),
+    PatchValue<ConfigurableOperation> checker = const PatchValue.unchanged(),
+    PatchValue<String> code = const PatchValue.unchanged(),
+    PatchValue<DateTime> createdAt = const PatchValue.unchanged(),
+    PatchValue<Map<String, dynamic>?> customFields =
+        const PatchValue.unchanged(),
+    PatchValue<String> description = const PatchValue.unchanged(),
+    PatchValue<String> fulfillmentHandlerCode = const PatchValue.unchanged(),
+    PatchValue<String> id = const PatchValue.unchanged(),
+    PatchValue<LanguageCode> languageCode = const PatchValue.unchanged(),
+    PatchValue<String> name = const PatchValue.unchanged(),
+    PatchValue<List<ShippingMethodTranslation>> translations =
+        const PatchValue.unchanged(),
+    PatchValue<DateTime> updatedAt = const PatchValue.unchanged(),
+  }) : calculator = calculator,
+       checker = checker,
+       code = code,
+       createdAt = createdAt,
+       customFields = customFields,
+       description = description,
+       fulfillmentHandlerCode = fulfillmentHandlerCode,
+       id = id,
+       languageCode = languageCode,
+       name = name,
+       translations = translations,
+       updatedAt = updatedAt;
+
+  final PatchValue<ConfigurableOperation> calculator;
+
+  final PatchValue<ConfigurableOperation> checker;
+
+  final PatchValue<String> code;
+
+  final PatchValue<DateTime> createdAt;
+
+  final PatchValue<Map<String, dynamic>?> customFields;
+
+  final PatchValue<String> description;
+
+  final PatchValue<String> fulfillmentHandlerCode;
+
+  final PatchValue<String> id;
+
+  final PatchValue<LanguageCode> languageCode;
+
+  final PatchValue<String> name;
+
+  final PatchValue<List<ShippingMethodTranslation>> translations;
+
+  final PatchValue<DateTime> updatedAt;
+
+  ShippingMethodPatch withCalculator(ConfigurableOperation value) {
+    return ShippingMethodPatch(
+      calculator: PatchValue.set(value),
+      checker: this.checker,
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      fulfillmentHandlerCode: this.fulfillmentHandlerCode,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ShippingMethodPatch withChecker(ConfigurableOperation value) {
+    return ShippingMethodPatch(
+      calculator: this.calculator,
+      checker: PatchValue.set(value),
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      fulfillmentHandlerCode: this.fulfillmentHandlerCode,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ShippingMethodPatch withCode(String value) {
+    return ShippingMethodPatch(
+      calculator: this.calculator,
+      checker: this.checker,
+      code: PatchValue.set(value),
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      fulfillmentHandlerCode: this.fulfillmentHandlerCode,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ShippingMethodPatch withCreatedAt(DateTime value) {
+    return ShippingMethodPatch(
+      calculator: this.calculator,
+      checker: this.checker,
+      code: this.code,
+      createdAt: PatchValue.set(value),
+      customFields: this.customFields,
+      description: this.description,
+      fulfillmentHandlerCode: this.fulfillmentHandlerCode,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ShippingMethodPatch withCustomFields(Map<String, dynamic>? value) {
+    return ShippingMethodPatch(
+      calculator: this.calculator,
+      checker: this.checker,
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: PatchValue.set(value),
+      description: this.description,
+      fulfillmentHandlerCode: this.fulfillmentHandlerCode,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ShippingMethodPatch withDescription(String value) {
+    return ShippingMethodPatch(
+      calculator: this.calculator,
+      checker: this.checker,
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: PatchValue.set(value),
+      fulfillmentHandlerCode: this.fulfillmentHandlerCode,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ShippingMethodPatch withFulfillmentHandlerCode(String value) {
+    return ShippingMethodPatch(
+      calculator: this.calculator,
+      checker: this.checker,
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      fulfillmentHandlerCode: PatchValue.set(value),
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ShippingMethodPatch withId(String value) {
+    return ShippingMethodPatch(
+      calculator: this.calculator,
+      checker: this.checker,
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      fulfillmentHandlerCode: this.fulfillmentHandlerCode,
+      id: PatchValue.set(value),
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ShippingMethodPatch withLanguageCode(LanguageCode value) {
+    return ShippingMethodPatch(
+      calculator: this.calculator,
+      checker: this.checker,
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      fulfillmentHandlerCode: this.fulfillmentHandlerCode,
+      id: this.id,
+      languageCode: PatchValue.set(value),
+      name: this.name,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ShippingMethodPatch withName(String value) {
+    return ShippingMethodPatch(
+      calculator: this.calculator,
+      checker: this.checker,
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      fulfillmentHandlerCode: this.fulfillmentHandlerCode,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: PatchValue.set(value),
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ShippingMethodPatch withTranslations(List<ShippingMethodTranslation> value) {
+    return ShippingMethodPatch(
+      calculator: this.calculator,
+      checker: this.checker,
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      fulfillmentHandlerCode: this.fulfillmentHandlerCode,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: PatchValue.set(value),
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ShippingMethodPatch withUpdatedAt(DateTime value) {
+    return ShippingMethodPatch(
+      calculator: this.calculator,
+      checker: this.checker,
+      code: this.code,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      description: this.description,
+      fulfillmentHandlerCode: this.fulfillmentHandlerCode,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      translations: this.translations,
+      updatedAt: PatchValue.set(value),
     );
   }
 
   @override
-  String toString() {
-    return 'ShippingMethod(' +
-        'calculator: ${calculator}' +
-        ', ' +
-        'checker: ${checker}' +
-        ', ' +
-        'code: ${code}' +
-        ', ' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'customFields: ${customFields}' +
-        ', ' +
-        'description: ${description}' +
-        ', ' +
-        'fulfillmentHandlerCode: ${fulfillmentHandlerCode}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'languageCode: ${languageCode}' +
-        ', ' +
-        'name: ${name}' +
-        ', ' +
-        'translations: ${translations}' +
-        ', ' +
-        'updatedAt: ${updatedAt})';
+  bool get isEmpty {
+    return calculator.isUnchanged &&
+        checker.isUnchanged &&
+        code.isUnchanged &&
+        createdAt.isUnchanged &&
+        customFields.isUnchanged &&
+        description.isUnchanged &&
+        fulfillmentHandlerCode.isUnchanged &&
+        id.isUnchanged &&
+        languageCode.isUnchanged &&
+        name.isUnchanged &&
+        translations.isUnchanged &&
+        updatedAt.isUnchanged;
   }
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$ShippingMethodToJson(this);
-    _sanitizeJson(data);
-    return data;
+  @override
+  bool get isNotEmpty {
+    return !isEmpty;
   }
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  @override
+  Set<String> get changedPaths {
+    final paths = <String>{};
+    for (final pointer in this.calculator.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ShippingMethod.calculatorPointer
+            : '${ShippingMethod.calculatorPointer}$pointer',
+      );
     }
-    return json;
-  }
-}
-
-extension ShippingMethodPropertyHelpers on ShippingMethod {
-  bool get hasCode {
-    return this.code.isNotEmpty;
-  }
-
-  bool get noCode {
-    return this.code.isEmpty;
-  }
-
-  Map<String, dynamic> get customFieldsRequired {
-    return this.customFields ??
-        (throw StateError('customFields is required but was null'));
-  }
-
-  bool get hasCustomFields {
-    return this.customFields?.isNotEmpty ?? false;
-  }
-
-  bool get noCustomFields {
-    return this.customFields?.isEmpty ?? true;
-  }
-
-  bool get hasDescription {
-    return this.description.isNotEmpty;
-  }
-
-  bool get noDescription {
-    return this.description.isEmpty;
-  }
-
-  bool get hasFulfillmentHandlerCode {
-    return this.fulfillmentHandlerCode.isNotEmpty;
-  }
-
-  bool get noFulfillmentHandlerCode {
-    return this.fulfillmentHandlerCode.isEmpty;
-  }
-
-  bool get hasId {
-    return this.id.isNotEmpty;
-  }
-
-  bool get noId {
-    return this.id.isEmpty;
-  }
-
-  bool get isLanguageCodeAf {
-    return this.languageCode == LanguageCode.af;
-  }
-
-  bool get isLanguageCodeAk {
-    return this.languageCode == LanguageCode.ak;
-  }
-
-  bool get isLanguageCodeAm {
-    return this.languageCode == LanguageCode.am;
-  }
-
-  bool get isLanguageCodeAr {
-    return this.languageCode == LanguageCode.ar;
-  }
-
-  bool get isLanguageCodeAs_ {
-    return this.languageCode == LanguageCode.as_;
-  }
-
-  bool get isLanguageCodeAz {
-    return this.languageCode == LanguageCode.az;
-  }
-
-  bool get isLanguageCodeBe {
-    return this.languageCode == LanguageCode.be;
-  }
-
-  bool get isLanguageCodeBg {
-    return this.languageCode == LanguageCode.bg;
-  }
-
-  bool get isLanguageCodeBm {
-    return this.languageCode == LanguageCode.bm;
-  }
-
-  bool get isLanguageCodeBn {
-    return this.languageCode == LanguageCode.bn;
-  }
-
-  bool get isLanguageCodeBo {
-    return this.languageCode == LanguageCode.bo;
-  }
-
-  bool get isLanguageCodeBr {
-    return this.languageCode == LanguageCode.br;
-  }
-
-  bool get isLanguageCodeBs {
-    return this.languageCode == LanguageCode.bs;
-  }
-
-  bool get isLanguageCodeCa {
-    return this.languageCode == LanguageCode.ca;
-  }
-
-  bool get isLanguageCodeCe {
-    return this.languageCode == LanguageCode.ce;
-  }
-
-  bool get isLanguageCodeCo {
-    return this.languageCode == LanguageCode.co;
-  }
-
-  bool get isLanguageCodeCs {
-    return this.languageCode == LanguageCode.cs;
-  }
-
-  bool get isLanguageCodeCu {
-    return this.languageCode == LanguageCode.cu;
-  }
-
-  bool get isLanguageCodeCy {
-    return this.languageCode == LanguageCode.cy;
-  }
-
-  bool get isLanguageCodeDa {
-    return this.languageCode == LanguageCode.da;
-  }
-
-  bool get isLanguageCodeDe {
-    return this.languageCode == LanguageCode.de;
-  }
-
-  bool get isLanguageCodeDeAt {
-    return this.languageCode == LanguageCode.deAt;
-  }
-
-  bool get isLanguageCodeDeCh {
-    return this.languageCode == LanguageCode.deCh;
-  }
-
-  bool get isLanguageCodeDz {
-    return this.languageCode == LanguageCode.dz;
-  }
-
-  bool get isLanguageCodeEe {
-    return this.languageCode == LanguageCode.ee;
-  }
-
-  bool get isLanguageCodeEl {
-    return this.languageCode == LanguageCode.el;
-  }
-
-  bool get isLanguageCodeEn {
-    return this.languageCode == LanguageCode.en;
-  }
-
-  bool get isLanguageCodeEnAu {
-    return this.languageCode == LanguageCode.enAu;
-  }
-
-  bool get isLanguageCodeEnCa {
-    return this.languageCode == LanguageCode.enCa;
-  }
-
-  bool get isLanguageCodeEnGb {
-    return this.languageCode == LanguageCode.enGb;
-  }
-
-  bool get isLanguageCodeEnUs {
-    return this.languageCode == LanguageCode.enUs;
-  }
-
-  bool get isLanguageCodeEo {
-    return this.languageCode == LanguageCode.eo;
-  }
-
-  bool get isLanguageCodeEs {
-    return this.languageCode == LanguageCode.es;
-  }
-
-  bool get isLanguageCodeEsEs {
-    return this.languageCode == LanguageCode.esEs;
-  }
-
-  bool get isLanguageCodeEsMx {
-    return this.languageCode == LanguageCode.esMx;
-  }
-
-  bool get isLanguageCodeEt {
-    return this.languageCode == LanguageCode.et;
-  }
-
-  bool get isLanguageCodeEu {
-    return this.languageCode == LanguageCode.eu;
-  }
-
-  bool get isLanguageCodeFa {
-    return this.languageCode == LanguageCode.fa;
-  }
-
-  bool get isLanguageCodeFaAf {
-    return this.languageCode == LanguageCode.faAf;
-  }
-
-  bool get isLanguageCodeFf {
-    return this.languageCode == LanguageCode.ff;
-  }
-
-  bool get isLanguageCodeFi {
-    return this.languageCode == LanguageCode.fi;
-  }
-
-  bool get isLanguageCodeFo {
-    return this.languageCode == LanguageCode.fo;
-  }
-
-  bool get isLanguageCodeFr {
-    return this.languageCode == LanguageCode.fr;
-  }
-
-  bool get isLanguageCodeFrCa {
-    return this.languageCode == LanguageCode.frCa;
-  }
-
-  bool get isLanguageCodeFrCh {
-    return this.languageCode == LanguageCode.frCh;
-  }
-
-  bool get isLanguageCodeFy {
-    return this.languageCode == LanguageCode.fy;
-  }
-
-  bool get isLanguageCodeGa {
-    return this.languageCode == LanguageCode.ga;
-  }
-
-  bool get isLanguageCodeGd {
-    return this.languageCode == LanguageCode.gd;
-  }
-
-  bool get isLanguageCodeGl {
-    return this.languageCode == LanguageCode.gl;
-  }
-
-  bool get isLanguageCodeGu {
-    return this.languageCode == LanguageCode.gu;
-  }
-
-  bool get isLanguageCodeGv {
-    return this.languageCode == LanguageCode.gv;
-  }
-
-  bool get isLanguageCodeHa {
-    return this.languageCode == LanguageCode.ha;
-  }
-
-  bool get isLanguageCodeHe {
-    return this.languageCode == LanguageCode.he;
-  }
-
-  bool get isLanguageCodeHi {
-    return this.languageCode == LanguageCode.hi;
-  }
-
-  bool get isLanguageCodeHr {
-    return this.languageCode == LanguageCode.hr;
-  }
-
-  bool get isLanguageCodeHt {
-    return this.languageCode == LanguageCode.ht;
-  }
-
-  bool get isLanguageCodeHu {
-    return this.languageCode == LanguageCode.hu;
-  }
-
-  bool get isLanguageCodeHy {
-    return this.languageCode == LanguageCode.hy;
-  }
-
-  bool get isLanguageCodeIa {
-    return this.languageCode == LanguageCode.ia;
-  }
-
-  bool get isLanguageCodeId {
-    return this.languageCode == LanguageCode.id;
-  }
-
-  bool get isLanguageCodeIg {
-    return this.languageCode == LanguageCode.ig;
-  }
-
-  bool get isLanguageCodeIi {
-    return this.languageCode == LanguageCode.ii;
-  }
-
-  bool get isLanguageCodeIs_ {
-    return this.languageCode == LanguageCode.is_;
-  }
-
-  bool get isLanguageCodeIt {
-    return this.languageCode == LanguageCode.it;
-  }
-
-  bool get isLanguageCodeJa {
-    return this.languageCode == LanguageCode.ja;
-  }
-
-  bool get isLanguageCodeJv {
-    return this.languageCode == LanguageCode.jv;
-  }
-
-  bool get isLanguageCodeKa {
-    return this.languageCode == LanguageCode.ka;
-  }
-
-  bool get isLanguageCodeKi {
-    return this.languageCode == LanguageCode.ki;
-  }
-
-  bool get isLanguageCodeKk {
-    return this.languageCode == LanguageCode.kk;
-  }
-
-  bool get isLanguageCodeKl {
-    return this.languageCode == LanguageCode.kl;
-  }
-
-  bool get isLanguageCodeKm {
-    return this.languageCode == LanguageCode.km;
-  }
-
-  bool get isLanguageCodeKn {
-    return this.languageCode == LanguageCode.kn;
-  }
-
-  bool get isLanguageCodeKo {
-    return this.languageCode == LanguageCode.ko;
-  }
-
-  bool get isLanguageCodeKs {
-    return this.languageCode == LanguageCode.ks;
-  }
-
-  bool get isLanguageCodeKu {
-    return this.languageCode == LanguageCode.ku;
-  }
-
-  bool get isLanguageCodeKw {
-    return this.languageCode == LanguageCode.kw;
-  }
-
-  bool get isLanguageCodeKy {
-    return this.languageCode == LanguageCode.ky;
-  }
-
-  bool get isLanguageCodeLa {
-    return this.languageCode == LanguageCode.la;
-  }
-
-  bool get isLanguageCodeLb {
-    return this.languageCode == LanguageCode.lb;
-  }
-
-  bool get isLanguageCodeLg {
-    return this.languageCode == LanguageCode.lg;
-  }
-
-  bool get isLanguageCodeLn {
-    return this.languageCode == LanguageCode.ln;
-  }
-
-  bool get isLanguageCodeLo {
-    return this.languageCode == LanguageCode.lo;
-  }
-
-  bool get isLanguageCodeLt {
-    return this.languageCode == LanguageCode.lt;
-  }
-
-  bool get isLanguageCodeLu {
-    return this.languageCode == LanguageCode.lu;
-  }
-
-  bool get isLanguageCodeLv {
-    return this.languageCode == LanguageCode.lv;
-  }
-
-  bool get isLanguageCodeMg {
-    return this.languageCode == LanguageCode.mg;
-  }
-
-  bool get isLanguageCodeMi {
-    return this.languageCode == LanguageCode.mi;
-  }
-
-  bool get isLanguageCodeMk {
-    return this.languageCode == LanguageCode.mk;
-  }
-
-  bool get isLanguageCodeMl {
-    return this.languageCode == LanguageCode.ml;
-  }
-
-  bool get isLanguageCodeMn {
-    return this.languageCode == LanguageCode.mn;
-  }
-
-  bool get isLanguageCodeMr {
-    return this.languageCode == LanguageCode.mr;
-  }
-
-  bool get isLanguageCodeMs {
-    return this.languageCode == LanguageCode.ms;
-  }
-
-  bool get isLanguageCodeMt {
-    return this.languageCode == LanguageCode.mt;
-  }
-
-  bool get isLanguageCodeMy {
-    return this.languageCode == LanguageCode.my;
-  }
-
-  bool get isLanguageCodeNb {
-    return this.languageCode == LanguageCode.nb;
-  }
-
-  bool get isLanguageCodeNd {
-    return this.languageCode == LanguageCode.nd;
-  }
-
-  bool get isLanguageCodeNe {
-    return this.languageCode == LanguageCode.ne;
-  }
-
-  bool get isLanguageCodeNl {
-    return this.languageCode == LanguageCode.nl;
-  }
-
-  bool get isLanguageCodeNlBe {
-    return this.languageCode == LanguageCode.nlBe;
-  }
-
-  bool get isLanguageCodeNn {
-    return this.languageCode == LanguageCode.nn;
-  }
-
-  bool get isLanguageCodeNy {
-    return this.languageCode == LanguageCode.ny;
-  }
-
-  bool get isLanguageCodeOm {
-    return this.languageCode == LanguageCode.om;
-  }
-
-  bool get isLanguageCodeOr {
-    return this.languageCode == LanguageCode.or;
-  }
-
-  bool get isLanguageCodeOs {
-    return this.languageCode == LanguageCode.os;
-  }
-
-  bool get isLanguageCodePa {
-    return this.languageCode == LanguageCode.pa;
-  }
-
-  bool get isLanguageCodePl {
-    return this.languageCode == LanguageCode.pl;
-  }
-
-  bool get isLanguageCodePs {
-    return this.languageCode == LanguageCode.ps;
-  }
-
-  bool get isLanguageCodePt {
-    return this.languageCode == LanguageCode.pt;
-  }
-
-  bool get isLanguageCodePtBr {
-    return this.languageCode == LanguageCode.ptBr;
-  }
-
-  bool get isLanguageCodePtPt {
-    return this.languageCode == LanguageCode.ptPt;
-  }
-
-  bool get isLanguageCodeQu {
-    return this.languageCode == LanguageCode.qu;
-  }
-
-  bool get isLanguageCodeRm {
-    return this.languageCode == LanguageCode.rm;
-  }
-
-  bool get isLanguageCodeRn {
-    return this.languageCode == LanguageCode.rn;
-  }
-
-  bool get isLanguageCodeRo {
-    return this.languageCode == LanguageCode.ro;
-  }
-
-  bool get isLanguageCodeRoMd {
-    return this.languageCode == LanguageCode.roMd;
-  }
-
-  bool get isLanguageCodeRu {
-    return this.languageCode == LanguageCode.ru;
-  }
-
-  bool get isLanguageCodeRw {
-    return this.languageCode == LanguageCode.rw;
-  }
-
-  bool get isLanguageCodeSa {
-    return this.languageCode == LanguageCode.sa;
-  }
-
-  bool get isLanguageCodeSd {
-    return this.languageCode == LanguageCode.sd;
-  }
-
-  bool get isLanguageCodeSe {
-    return this.languageCode == LanguageCode.se;
-  }
-
-  bool get isLanguageCodeSg {
-    return this.languageCode == LanguageCode.sg;
-  }
-
-  bool get isLanguageCodeSi {
-    return this.languageCode == LanguageCode.si;
-  }
-
-  bool get isLanguageCodeSk {
-    return this.languageCode == LanguageCode.sk;
-  }
-
-  bool get isLanguageCodeSl {
-    return this.languageCode == LanguageCode.sl;
-  }
-
-  bool get isLanguageCodeSm {
-    return this.languageCode == LanguageCode.sm;
-  }
-
-  bool get isLanguageCodeSn {
-    return this.languageCode == LanguageCode.sn;
-  }
-
-  bool get isLanguageCodeSo {
-    return this.languageCode == LanguageCode.so;
-  }
-
-  bool get isLanguageCodeSq {
-    return this.languageCode == LanguageCode.sq;
-  }
-
-  bool get isLanguageCodeSr {
-    return this.languageCode == LanguageCode.sr;
-  }
-
-  bool get isLanguageCodeSt {
-    return this.languageCode == LanguageCode.st;
-  }
-
-  bool get isLanguageCodeSu {
-    return this.languageCode == LanguageCode.su;
-  }
-
-  bool get isLanguageCodeSv {
-    return this.languageCode == LanguageCode.sv;
-  }
-
-  bool get isLanguageCodeSw {
-    return this.languageCode == LanguageCode.sw;
-  }
-
-  bool get isLanguageCodeSwCd {
-    return this.languageCode == LanguageCode.swCd;
-  }
-
-  bool get isLanguageCodeTa {
-    return this.languageCode == LanguageCode.ta;
-  }
-
-  bool get isLanguageCodeTe {
-    return this.languageCode == LanguageCode.te;
-  }
-
-  bool get isLanguageCodeTg {
-    return this.languageCode == LanguageCode.tg;
-  }
-
-  bool get isLanguageCodeTh {
-    return this.languageCode == LanguageCode.th;
-  }
-
-  bool get isLanguageCodeTi {
-    return this.languageCode == LanguageCode.ti;
-  }
-
-  bool get isLanguageCodeTk {
-    return this.languageCode == LanguageCode.tk;
-  }
-
-  bool get isLanguageCodeTo {
-    return this.languageCode == LanguageCode.to;
-  }
-
-  bool get isLanguageCodeTr {
-    return this.languageCode == LanguageCode.tr;
-  }
-
-  bool get isLanguageCodeTt {
-    return this.languageCode == LanguageCode.tt;
-  }
-
-  bool get isLanguageCodeUg {
-    return this.languageCode == LanguageCode.ug;
-  }
-
-  bool get isLanguageCodeUk {
-    return this.languageCode == LanguageCode.uk;
-  }
-
-  bool get isLanguageCodeUr {
-    return this.languageCode == LanguageCode.ur;
-  }
-
-  bool get isLanguageCodeUz {
-    return this.languageCode == LanguageCode.uz;
-  }
-
-  bool get isLanguageCodeVi {
-    return this.languageCode == LanguageCode.vi;
-  }
-
-  bool get isLanguageCodeVo {
-    return this.languageCode == LanguageCode.vo;
-  }
-
-  bool get isLanguageCodeWo {
-    return this.languageCode == LanguageCode.wo;
-  }
-
-  bool get isLanguageCodeXh {
-    return this.languageCode == LanguageCode.xh;
-  }
-
-  bool get isLanguageCodeYi {
-    return this.languageCode == LanguageCode.yi;
-  }
-
-  bool get isLanguageCodeYo {
-    return this.languageCode == LanguageCode.yo;
-  }
-
-  bool get isLanguageCodeZh {
-    return this.languageCode == LanguageCode.zh;
-  }
-
-  bool get isLanguageCodeZhHans {
-    return this.languageCode == LanguageCode.zhHans;
-  }
-
-  bool get isLanguageCodeZhHant {
-    return this.languageCode == LanguageCode.zhHant;
-  }
-
-  bool get isLanguageCodeZu {
-    return this.languageCode == LanguageCode.zu;
-  }
-
-  bool get hasName {
-    return this.name.isNotEmpty;
-  }
-
-  bool get noName {
-    return this.name.isEmpty;
-  }
-
-  bool get hasTranslations {
-    return this.translations.isNotEmpty;
-  }
-
-  bool get noTranslations {
-    return this.translations.isEmpty;
-  }
-}
-
-extension ShippingMethodSerialization on ShippingMethod {
-  Map<String, dynamic> toJson() {
-    return _$ShippingMethodToJson(this);
-  }
-}
-
-enum ShippingMethod$ {
-  calculator,
-  checker,
-  code,
-  createdAt,
-  customFields,
-  description,
-  fulfillmentHandlerCode,
-  id,
-  languageCode,
-  name_,
-  translations,
-  updatedAt,
-}
-
-class ShippingMethodPatch extends PatchBase<ShippingMethod, ShippingMethod$> {
-  ShippingMethod applyTo(ShippingMethod entity) {
-    return entity.patchWithShippingMethod(this);
-  }
-
-  ShippingMethodPatch withCalculator(ConfigurableOperation? value) {
-    patchMap[ShippingMethod$.calculator] = value;
-    return this;
-  }
-
-  ShippingMethodPatch withCalculatorPatch(ConfigurableOperationPatch patch) {
-    patchMap[ShippingMethod$.calculator] = patch;
-    return this;
-  }
-
-  ShippingMethodPatch withCalculatorPatchFunc(
-    ConfigurableOperationPatch Function(ConfigurableOperationPatch) patch,
-  ) {
-    patchMap[ShippingMethod$.calculator] = (dynamic current) {
-      var currentPatch = ConfigurableOperationPatch();
-      return patch(currentPatch).applyTo(current as ConfigurableOperation);
+    for (final pointer in this.checker.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ShippingMethod.checkerPointer
+            : '${ShippingMethod.checkerPointer}$pointer',
+      );
+    }
+    for (final pointer in this.code.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ShippingMethod.codePointer
+            : '${ShippingMethod.codePointer}$pointer',
+      );
+    }
+    for (final pointer in this.createdAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ShippingMethod.createdAtPointer
+            : '${ShippingMethod.createdAtPointer}$pointer',
+      );
+    }
+    for (final pointer in this.customFields.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ShippingMethod.customFieldsPointer
+            : '${ShippingMethod.customFieldsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.description.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ShippingMethod.descriptionPointer
+            : '${ShippingMethod.descriptionPointer}$pointer',
+      );
+    }
+    for (final pointer in this.fulfillmentHandlerCode.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ShippingMethod.fulfillmentHandlerCodePointer
+            : '${ShippingMethod.fulfillmentHandlerCodePointer}$pointer',
+      );
+    }
+    for (final pointer in this.id.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ShippingMethod.idPointer
+            : '${ShippingMethod.idPointer}$pointer',
+      );
+    }
+    for (final pointer in this.languageCode.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ShippingMethod.languageCodePointer
+            : '${ShippingMethod.languageCodePointer}$pointer',
+      );
+    }
+    for (final pointer in this.name.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ShippingMethod.namePointer
+            : '${ShippingMethod.namePointer}$pointer',
+      );
+    }
+    for (final pointer in this.translations.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ShippingMethod.translationsPointer
+            : '${ShippingMethod.translationsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.updatedAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ShippingMethod.updatedAtPointer
+            : '${ShippingMethod.updatedAtPointer}$pointer',
+      );
+    }
+    return paths;
+  }
+
+  @override
+  ShippingMethod apply(covariant ShippingMethod target) {
+    if (isEmpty) return target;
+    return target.copyWith(
+      calculator: this.calculator.isUnchanged
+          ? target.calculator
+          : this.calculator.valueOrNull,
+      checker: this.checker.isUnchanged
+          ? target.checker
+          : this.checker.valueOrNull,
+      code: this.code.isUnchanged ? target.code : this.code.valueOrNull,
+      createdAt: this.createdAt.isUnchanged
+          ? target.createdAt
+          : this.createdAt.valueOrNull,
+      customFields: this.customFields.isUnchanged
+          ? target.customFields
+          : this.customFields.valueOrNull,
+      description: this.description.isUnchanged
+          ? target.description
+          : this.description.valueOrNull,
+      fulfillmentHandlerCode: this.fulfillmentHandlerCode.isUnchanged
+          ? target.fulfillmentHandlerCode
+          : this.fulfillmentHandlerCode.valueOrNull,
+      id: this.id.isUnchanged ? target.id : this.id.valueOrNull,
+      languageCode: this.languageCode.isUnchanged
+          ? target.languageCode
+          : this.languageCode.valueOrNull,
+      name: this.name.isUnchanged ? target.name : this.name.valueOrNull,
+      translations: this.translations.isUnchanged
+          ? target.translations
+          : this.translations.valueOrNull,
+      updatedAt: this.updatedAt.isUnchanged
+          ? target.updatedAt
+          : this.updatedAt.valueOrNull,
+    );
+  }
+
+  @override
+  ShippingMethodPatch compose(ZorphyPatch<ShippingMethod> next) {
+    if (next.isEmpty) return this;
+    if (next is! ShippingMethodPatch) {
+      throw ArgumentError.value(
+        next,
+        'next',
+        'ShippingMethodPatch cannot compose ${next.runtimeType}',
+      );
+    }
+    if (isEmpty) return next;
+    return ShippingMethodPatch(
+      calculator: next.calculator.isUnchanged
+          ? this.calculator
+          : next.calculator,
+      checker: next.checker.isUnchanged ? this.checker : next.checker,
+      code: next.code.isUnchanged ? this.code : next.code,
+      createdAt: next.createdAt.isUnchanged ? this.createdAt : next.createdAt,
+      customFields: next.customFields.isUnchanged
+          ? this.customFields
+          : next.customFields,
+      description: next.description.isUnchanged
+          ? this.description
+          : next.description,
+      fulfillmentHandlerCode: next.fulfillmentHandlerCode.isUnchanged
+          ? this.fulfillmentHandlerCode
+          : next.fulfillmentHandlerCode,
+      id: next.id.isUnchanged ? this.id : next.id,
+      languageCode: next.languageCode.isUnchanged
+          ? this.languageCode
+          : next.languageCode,
+      name: next.name.isUnchanged ? this.name : next.name,
+      translations: next.translations.isUnchanged
+          ? this.translations
+          : next.translations,
+      updatedAt: next.updatedAt.isUnchanged ? this.updatedAt : next.updatedAt,
+    );
+  }
+
+  @override
+  ShippingMethodPatch invert(ShippingMethod before) {
+    return ShippingMethodPatch(
+      calculator: this.calculator.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.calculator),
+      checker: this.checker.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.checker),
+      code: this.code.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.code),
+      createdAt: this.createdAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.createdAt),
+      customFields: this.customFields.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.customFields),
+      description: this.description.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.description),
+      fulfillmentHandlerCode: this.fulfillmentHandlerCode.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.fulfillmentHandlerCode),
+      id: this.id.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.id),
+      languageCode: this.languageCode.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.languageCode),
+      name: this.name.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.name),
+      translations: this.translations.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.translations),
+      updatedAt: this.updatedAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.updatedAt),
+    );
+  }
+
+  @override
+  Map<String, Object?> toWire() {
+    final wire = <String, Object?>{};
+    if (this.calculator.isSet) wire['calculator'] = this.calculator.valueOrNull;
+    if (this.checker.isSet) wire['checker'] = this.checker.valueOrNull;
+    if (this.code.isSet) wire['code'] = this.code.valueOrNull;
+    if (this.createdAt.isSet)
+      wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
+    if (this.customFields.isSet)
+      wire['customFields'] = this.customFields.valueOrNull?.map(
+        (key, value) => MapEntry(key, value),
+      );
+    if (this.description.isSet)
+      wire['description'] = this.description.valueOrNull;
+    if (this.fulfillmentHandlerCode.isSet)
+      wire['fulfillmentHandlerCode'] = this.fulfillmentHandlerCode.valueOrNull;
+    if (this.id.isSet) wire['id'] = this.id.valueOrNull;
+    if (this.languageCode.isSet)
+      wire['languageCode'] = this.languageCode.valueOrNull == null
+          ? null
+          : EnumName(this.languageCode.valueOrNull!).name;
+    if (this.name.isSet) wire['name'] = this.name.valueOrNull;
+    if (this.translations.isSet)
+      wire['translations'] = this.translations.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.updatedAt.isSet)
+      wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
+    return wire;
+  }
+
+  Map<String, Object?> toEnvelope({Object? principalKey}) {
+    return <String, Object?>{
+      'entityType': 'ShippingMethod',
+      'patchKind': 'ShippingMethod',
+      'principalKey': principalKey,
+      'ops': toWire(),
     };
-    return this;
   }
 
-  ShippingMethodPatch withChecker(ConfigurableOperation? value) {
-    patchMap[ShippingMethod$.checker] = value;
-    return this;
-  }
-
-  ShippingMethodPatch withCheckerPatch(ConfigurableOperationPatch patch) {
-    patchMap[ShippingMethod$.checker] = patch;
-    return this;
-  }
-
-  ShippingMethodPatch withCheckerPatchFunc(
-    ConfigurableOperationPatch Function(ConfigurableOperationPatch) patch,
+  static ShippingMethodPatch diff(
+    ShippingMethod previous,
+    ShippingMethod next,
   ) {
-    patchMap[ShippingMethod$.checker] = (dynamic current) {
-      var currentPatch = ConfigurableOperationPatch();
-      return patch(currentPatch).applyTo(current as ConfigurableOperation);
-    };
-    return this;
+    if (identical(previous, next)) return ShippingMethodPatch();
+    final patch_calculator = previous.calculator != next.calculator
+        ? PatchValue<ConfigurableOperation>.set(next.calculator)
+        : const PatchValue<ConfigurableOperation>.unchanged();
+    final patch_checker = previous.checker != next.checker
+        ? PatchValue<ConfigurableOperation>.set(next.checker)
+        : const PatchValue<ConfigurableOperation>.unchanged();
+    final patch_code = previous.code != next.code
+        ? PatchValue<String>.set(next.code)
+        : const PatchValue<String>.unchanged();
+    final patch_createdAt = previous.createdAt != next.createdAt
+        ? PatchValue<DateTime>.set(next.createdAt)
+        : const PatchValue<DateTime>.unchanged();
+    final patch_customFields =
+        !zorphyCollectionEquals(previous.customFields, next.customFields)
+        ? PatchValue<Map<String, dynamic>?>.set(next.customFields)
+        : const PatchValue<Map<String, dynamic>?>.unchanged();
+    final patch_description = previous.description != next.description
+        ? PatchValue<String>.set(next.description)
+        : const PatchValue<String>.unchanged();
+    final patch_fulfillmentHandlerCode =
+        previous.fulfillmentHandlerCode != next.fulfillmentHandlerCode
+        ? PatchValue<String>.set(next.fulfillmentHandlerCode)
+        : const PatchValue<String>.unchanged();
+    final patch_id = previous.id != next.id
+        ? PatchValue<String>.set(next.id)
+        : const PatchValue<String>.unchanged();
+    final patch_languageCode = previous.languageCode != next.languageCode
+        ? PatchValue<LanguageCode>.set(next.languageCode)
+        : const PatchValue<LanguageCode>.unchanged();
+    final patch_name = previous.name != next.name
+        ? PatchValue<String>.set(next.name)
+        : const PatchValue<String>.unchanged();
+    final patch_translations =
+        !zorphyCollectionEquals(previous.translations, next.translations)
+        ? PatchValue<List<ShippingMethodTranslation>>.set(next.translations)
+        : const PatchValue<List<ShippingMethodTranslation>>.unchanged();
+    final patch_updatedAt = previous.updatedAt != next.updatedAt
+        ? PatchValue<DateTime>.set(next.updatedAt)
+        : const PatchValue<DateTime>.unchanged();
+    return ShippingMethodPatch(
+      calculator: patch_calculator,
+      checker: patch_checker,
+      code: patch_code,
+      createdAt: patch_createdAt,
+      customFields: patch_customFields,
+      description: patch_description,
+      fulfillmentHandlerCode: patch_fulfillmentHandlerCode,
+      id: patch_id,
+      languageCode: patch_languageCode,
+      name: patch_name,
+      translations: patch_translations,
+      updatedAt: patch_updatedAt,
+    );
   }
 
-  ShippingMethodPatch withCode(String? value) {
-    patchMap[ShippingMethod$.code] = value;
-    return this;
-  }
-
-  ShippingMethodPatch withCreatedAt(DateTime? value) {
-    patchMap[ShippingMethod$.createdAt] = value;
-    return this;
-  }
-
-  ShippingMethodPatch withCustomFields(Map<String, dynamic>? value) {
-    patchMap[ShippingMethod$.customFields] = value;
-    return this;
-  }
-
-  ShippingMethodPatch withDescription(String? value) {
-    patchMap[ShippingMethod$.description] = value;
-    return this;
-  }
-
-  ShippingMethodPatch withFulfillmentHandlerCode(String? value) {
-    patchMap[ShippingMethod$.fulfillmentHandlerCode] = value;
-    return this;
-  }
-
-  ShippingMethodPatch withId(String? value) {
-    patchMap[ShippingMethod$.id] = value;
-    return this;
-  }
-
-  ShippingMethodPatch withLanguageCode(LanguageCode? value) {
-    patchMap[ShippingMethod$.languageCode] = value;
-    return this;
-  }
-
-  ShippingMethodPatch withName(String? value) {
-    patchMap[ShippingMethod$.name_] = value;
-    return this;
-  }
-
-  ShippingMethodPatch withTranslations(List<ShippingMethodTranslation>? value) {
-    patchMap[ShippingMethod$.translations] = value;
-    return this;
-  }
-
-  ShippingMethodPatch updateTranslationsAt(
-    int index,
-    ShippingMethodTranslationPatch Function(ShippingMethodTranslationPatch)
-    patch,
+  static ZorphyBoundaryResult<ShippingMethodPatch> fromWire(
+    Map<String, Object?> raw,
   ) {
-    patchMap[ShippingMethod$.translations] = (List<dynamic> list) {
-      var updatedList = List<ShippingMethodTranslation>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(ShippingMethodTranslationPatch())
-            .applyTo(updatedList[index] as ShippingMethodTranslation);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  ShippingMethodPatch withUpdatedAt(DateTime? value) {
-    patchMap[ShippingMethod$.updatedAt] = value;
-    return this;
+    final violations = <FieldViolation>[];
+    final ops = ZorphyPatchWire.opsOf(raw, '', violations);
+    final prefix = ZorphyPatchWire.opsPathOf(raw);
+    PatchValue<ConfigurableOperation>? calculatorValue;
+    if (ops != null && ops.containsKey('calculator')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['calculator'],
+        '$prefix/calculator',
+        violations,
+      );
+      calculatorValue = (() {
+        final calculatorDecoded = ZorphyPatchWire.as<ConfigurableOperation>(
+          rawValue,
+          '$prefix/calculator',
+          violations,
+        );
+        return calculatorDecoded == null
+            ? null
+            : PatchValue<ConfigurableOperation>.set(calculatorDecoded);
+      })();
+    }
+    PatchValue<ConfigurableOperation>? checkerValue;
+    if (ops != null && ops.containsKey('checker')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['checker'],
+        '$prefix/checker',
+        violations,
+      );
+      checkerValue = (() {
+        final checkerDecoded = ZorphyPatchWire.as<ConfigurableOperation>(
+          rawValue,
+          '$prefix/checker',
+          violations,
+        );
+        return checkerDecoded == null
+            ? null
+            : PatchValue<ConfigurableOperation>.set(checkerDecoded);
+      })();
+    }
+    PatchValue<String>? codeValue;
+    if (ops != null && ops.containsKey('code')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['code'],
+        '$prefix/code',
+        violations,
+      );
+      codeValue = (() {
+        final codeDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/code',
+          violations,
+        );
+        return codeDecoded == null ? null : PatchValue<String>.set(codeDecoded);
+      })();
+    }
+    PatchValue<DateTime>? createdAtValue;
+    if (ops != null && ops.containsKey('createdAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['createdAt'],
+        '$prefix/createdAt',
+        violations,
+      );
+      createdAtValue = (() {
+        final createdAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/createdAt',
+          violations,
+        );
+        return createdAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(createdAtDecoded);
+      })();
+    }
+    PatchValue<Map<String, dynamic>?>? customFieldsValue;
+    if (ops != null && ops.containsKey('customFields')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['customFields'],
+        '$prefix/customFields',
+        violations,
+      );
+      customFieldsValue = (() {
+        if (rawValue == null)
+          return PatchValue<Map<String, dynamic>?>.set(null);
+        final customFieldsDecoded = ZorphyPatchWire.mapValue<String, dynamic>(
+          rawValue,
+          '$prefix/customFields',
+          violations,
+          decodeKey: (key, keyPath, violations) =>
+              ZorphyPatchWire.as<String>(key, keyPath, violations),
+          decodeValue: (entry, entryPath, violations) =>
+              ZorphyPatchWire.as<dynamic>(
+                entry,
+                entryPath,
+                violations,
+                nullable: true,
+              ),
+        );
+        return customFieldsDecoded == null
+            ? null
+            : PatchValue<Map<String, dynamic>?>.set(customFieldsDecoded);
+      })();
+    }
+    PatchValue<String>? descriptionValue;
+    if (ops != null && ops.containsKey('description')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['description'],
+        '$prefix/description',
+        violations,
+      );
+      descriptionValue = (() {
+        final descriptionDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/description',
+          violations,
+        );
+        return descriptionDecoded == null
+            ? null
+            : PatchValue<String>.set(descriptionDecoded);
+      })();
+    }
+    PatchValue<String>? fulfillmentHandlerCodeValue;
+    if (ops != null && ops.containsKey('fulfillmentHandlerCode')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['fulfillmentHandlerCode'],
+        '$prefix/fulfillmentHandlerCode',
+        violations,
+      );
+      fulfillmentHandlerCodeValue = (() {
+        final fulfillmentHandlerCodeDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/fulfillmentHandlerCode',
+          violations,
+        );
+        return fulfillmentHandlerCodeDecoded == null
+            ? null
+            : PatchValue<String>.set(fulfillmentHandlerCodeDecoded);
+      })();
+    }
+    PatchValue<String>? idValue;
+    if (ops != null && ops.containsKey('id')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['id'],
+        '$prefix/id',
+        violations,
+      );
+      idValue = (() {
+        final idDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/id',
+          violations,
+        );
+        return idDecoded == null ? null : PatchValue<String>.set(idDecoded);
+      })();
+    }
+    PatchValue<LanguageCode>? languageCodeValue;
+    if (ops != null && ops.containsKey('languageCode')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['languageCode'],
+        '$prefix/languageCode',
+        violations,
+      );
+      languageCodeValue = (() {
+        final languageCodeDecoded = ZorphyPatchWire.enumByName<LanguageCode>(
+          LanguageCode.values,
+          rawValue,
+          '$prefix/languageCode',
+          violations,
+        );
+        return languageCodeDecoded == null
+            ? null
+            : PatchValue<LanguageCode>.set(languageCodeDecoded);
+      })();
+    }
+    PatchValue<String>? nameValue;
+    if (ops != null && ops.containsKey('name')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['name'],
+        '$prefix/name',
+        violations,
+      );
+      nameValue = (() {
+        final nameDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/name',
+          violations,
+        );
+        return nameDecoded == null ? null : PatchValue<String>.set(nameDecoded);
+      })();
+    }
+    PatchValue<List<ShippingMethodTranslation>>? translationsValue;
+    if (ops != null && ops.containsKey('translations')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['translations'],
+        '$prefix/translations',
+        violations,
+      );
+      translationsValue = (() {
+        final translationsDecoded =
+            ZorphyPatchWire.listValue<ShippingMethodTranslation>(
+              rawValue,
+              '$prefix/translations',
+              violations,
+              (element, elementPath, violations) =>
+                  ZorphyPatchWire.as<ShippingMethodTranslation>(
+                    element,
+                    elementPath,
+                    violations,
+                  ),
+            );
+        return translationsDecoded == null
+            ? null
+            : PatchValue<List<ShippingMethodTranslation>>.set(
+                translationsDecoded,
+              );
+      })();
+    }
+    PatchValue<DateTime>? updatedAtValue;
+    if (ops != null && ops.containsKey('updatedAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['updatedAt'],
+        '$prefix/updatedAt',
+        violations,
+      );
+      updatedAtValue = (() {
+        final updatedAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/updatedAt',
+          violations,
+        );
+        return updatedAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(updatedAtDecoded);
+      })();
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ShippingMethodPatch>(
+        targetType: 'ShippingMethodPatch',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ShippingMethodPatch>(
+      ShippingMethodPatch(
+        calculator:
+            calculatorValue ??
+            const PatchValue<ConfigurableOperation>.unchanged(),
+        checker:
+            checkerValue ?? const PatchValue<ConfigurableOperation>.unchanged(),
+        code: codeValue ?? const PatchValue<String>.unchanged(),
+        createdAt: createdAtValue ?? const PatchValue<DateTime>.unchanged(),
+        customFields:
+            customFieldsValue ??
+            const PatchValue<Map<String, dynamic>?>.unchanged(),
+        description: descriptionValue ?? const PatchValue<String>.unchanged(),
+        fulfillmentHandlerCode:
+            fulfillmentHandlerCodeValue ?? const PatchValue<String>.unchanged(),
+        id: idValue ?? const PatchValue<String>.unchanged(),
+        languageCode:
+            languageCodeValue ?? const PatchValue<LanguageCode>.unchanged(),
+        name: nameValue ?? const PatchValue<String>.unchanged(),
+        translations:
+            translationsValue ??
+            const PatchValue<List<ShippingMethodTranslation>>.unchanged(),
+        updatedAt: updatedAtValue ?? const PatchValue<DateTime>.unchanged(),
+      ),
+    );
   }
 }
 
-/// Field descriptors for [ShippingMethod] query construction
-abstract final class ShippingMethodFields {
-  static const calculator = Field<ShippingMethod, ConfigurableOperation>(
-    'calculator',
-    _$calculator,
+class ShippingMethodMockData {
+  ShippingMethodMockData._();
+
+  static ShippingMethod single({int seed = 0, int depth = 0}) {
+    throw UnsupportedError(
+      'ShippingMethodMockData has no seedable value: calculator is ConfigurableOperation, which this emitter cannot seed',
+    );
+  }
+
+  static ShippingMethod? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<ShippingMethod> list({int count = 10}) {
+    return List<ShippingMethod>.generate(count, (index) => single(seed: index));
+  }
+
+  static ShippingMethodPatch samplePatch() {
+    var patch = ShippingMethodPatch();
+    patch = patch.withCode('code-${0}');
+    patch = patch.withCreatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
+    );
+    patch = patch.withCustomFields({});
+    patch = patch.withDescription('description-${0}');
+    patch = patch.withFulfillmentHandlerCode('fulfillmenthandlercode-${0}');
+    patch = patch.withId('id-${0}');
+    patch = patch.withLanguageCode(
+      LanguageCode.values[0 % LanguageCode.values.length],
+    );
+    patch = patch.withName('name-${0}');
+    patch = patch.withTranslations([]);
+    patch = patch.withUpdatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
+    );
+    return patch;
+  }
+}
+
+class ShippingMethodWireFixtures {
+  ShippingMethodWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ShippingMethodMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..remove('calculator'));
+    maps.add(Map<String, Object?>.of(base)..remove('checker'));
+    maps.add(Map<String, Object?>.of(base)..remove('code'));
+    maps.add(Map<String, Object?>.of(base)..['code'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('createdAt'));
+    maps.add(Map<String, Object?>.of(base)..['createdAt'] = 'not-a-datetime');
+    maps.add(Map<String, Object?>.of(base)..['customFields'] = 'not-a-map');
+    maps.add(Map<String, Object?>.of(base)..remove('description'));
+    maps.add(Map<String, Object?>.of(base)..['description'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('fulfillmentHandlerCode'));
+    maps.add(Map<String, Object?>.of(base)..['fulfillmentHandlerCode'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('id'));
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('languageCode'));
+    maps.add(Map<String, Object?>.of(base)..remove('name'));
+    maps.add(Map<String, Object?>.of(base)..['name'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('translations'));
+    maps.add(Map<String, Object?>.of(base)..['translations'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('updatedAt'));
+    maps.add(Map<String, Object?>.of(base)..['updatedAt'] = 'not-a-datetime');
+    return maps;
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
+  return null;
+}
 
-  static const checker = Field<ShippingMethod, ConfigurableOperation>(
-    'checker',
-    _$checker,
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
   );
+  return null;
+}
 
-  static const code = Field<ShippingMethod, String>('code', _$code);
-
-  static const createdAt = Field<ShippingMethod, DateTime>(
-    'createdAt',
-    _$createdAt,
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
   );
+  return null;
+}
 
-  static const customFields = Field<ShippingMethod, Map<String, dynamic>?>(
-    'customFields',
-    _$customFields,
+DateTime? _boundaryDateTime(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is DateTime) return value;
+  if (value is String) {
+    final parsed = DateTime.tryParse(value);
+    if (parsed != null) return parsed;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'DateTime (ISO-8601 String)',
+      actual: _boundaryDescribe(value),
+    ),
   );
+  return null;
+}
 
-  static const description = Field<ShippingMethod, String>(
-    'description',
-    _$description,
-  );
+/// Typed lenses over [ShippingMethod] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `ShippingMethod.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ShippingMethodLenses {
+  const ShippingMethodLenses();
 
-  static const fulfillmentHandlerCode = Field<ShippingMethod, String>(
-    'fulfillmentHandlerCode',
-    _$fulfillmentHandlerCode,
-  );
-
-  static const id = Field<ShippingMethod, String>('id', _$id);
-
-  static const languageCode = Field<ShippingMethod, LanguageCode>(
-    'languageCode',
-    _$languageCode,
-  );
-
-  static const name = Field<ShippingMethod, String>('name', _$name);
-
-  static const translations =
-      Field<ShippingMethod, List<ShippingMethodTranslation>>(
-        'translations',
-        _$translations,
+  ZorphyLens<ShippingMethod, ConfigurableOperation> get calculator =>
+      const ZorphyLens<ShippingMethod, ConfigurableOperation>(
+        path: ShippingMethod.calculatorPointer,
+        get: _getCalculator,
+        set: _setCalculator,
       );
 
-  static const updatedAt = Field<ShippingMethod, DateTime>(
-    'updatedAt',
-    _$updatedAt,
-  );
+  static ConfigurableOperation _getCalculator(ShippingMethod root) =>
+      root.calculator;
 
-  static ConfigurableOperation _$calculator(ShippingMethod e) {
-    return e.calculator;
-  }
+  static ShippingMethod _setCalculator(
+    ShippingMethod root,
+    ConfigurableOperation value,
+  ) => root.copyWith(calculator: value);
 
-  static ConfigurableOperation _$checker(ShippingMethod e) {
-    return e.checker;
-  }
+  ZorphyLens<ShippingMethod, ConfigurableOperation> get checker =>
+      const ZorphyLens<ShippingMethod, ConfigurableOperation>(
+        path: ShippingMethod.checkerPointer,
+        get: _getChecker,
+        set: _setChecker,
+      );
 
-  static String _$code(ShippingMethod e) {
-    return e.code;
-  }
+  static ConfigurableOperation _getChecker(ShippingMethod root) => root.checker;
 
-  static DateTime _$createdAt(ShippingMethod e) {
-    return e.createdAt;
-  }
+  static ShippingMethod _setChecker(
+    ShippingMethod root,
+    ConfigurableOperation value,
+  ) => root.copyWith(checker: value);
 
-  static Map<String, dynamic>? _$customFields(ShippingMethod e) {
-    return e.customFields;
-  }
+  ZorphyLens<ShippingMethod, String> get code =>
+      const ZorphyLens<ShippingMethod, String>(
+        path: ShippingMethod.codePointer,
+        get: _getCode,
+        set: _setCode,
+      );
 
-  static String _$description(ShippingMethod e) {
-    return e.description;
-  }
+  static String _getCode(ShippingMethod root) => root.code;
 
-  static String _$fulfillmentHandlerCode(ShippingMethod e) {
-    return e.fulfillmentHandlerCode;
-  }
+  static ShippingMethod _setCode(ShippingMethod root, String value) =>
+      root.copyWith(code: value);
 
-  static String _$id(ShippingMethod e) {
-    return e.id;
-  }
+  ZorphyLens<ShippingMethod, DateTime> get createdAt =>
+      const ZorphyLens<ShippingMethod, DateTime>(
+        path: ShippingMethod.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
 
-  static LanguageCode _$languageCode(ShippingMethod e) {
-    return e.languageCode;
-  }
+  static DateTime _getCreatedAt(ShippingMethod root) => root.createdAt;
 
-  static String _$name(ShippingMethod e) {
-    return e.name;
-  }
+  static ShippingMethod _setCreatedAt(ShippingMethod root, DateTime value) =>
+      root.copyWith(createdAt: value);
 
-  static List<ShippingMethodTranslation> _$translations(ShippingMethod e) {
-    return e.translations;
-  }
+  ZorphyLens<ShippingMethod, Map<String, dynamic>?> get customFields =>
+      const ZorphyLens<ShippingMethod, Map<String, dynamic>?>(
+        path: ShippingMethod.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
 
-  static DateTime _$updatedAt(ShippingMethod e) {
-    return e.updatedAt;
-  }
+  static Map<String, dynamic>? _getCustomFields(ShippingMethod root) =>
+      root.customFields;
+
+  static ShippingMethod _setCustomFields(
+    ShippingMethod root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(customFields: value);
+
+  ZorphyLens<ShippingMethod, String> get description =>
+      const ZorphyLens<ShippingMethod, String>(
+        path: ShippingMethod.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
+      );
+
+  static String _getDescription(ShippingMethod root) => root.description;
+
+  static ShippingMethod _setDescription(ShippingMethod root, String value) =>
+      root.copyWith(description: value);
+
+  ZorphyLens<ShippingMethod, String> get fulfillmentHandlerCode =>
+      const ZorphyLens<ShippingMethod, String>(
+        path: ShippingMethod.fulfillmentHandlerCodePointer,
+        get: _getFulfillmentHandlerCode,
+        set: _setFulfillmentHandlerCode,
+      );
+
+  static String _getFulfillmentHandlerCode(ShippingMethod root) =>
+      root.fulfillmentHandlerCode;
+
+  static ShippingMethod _setFulfillmentHandlerCode(
+    ShippingMethod root,
+    String value,
+  ) => root.copyWith(fulfillmentHandlerCode: value);
+
+  ZorphyLens<ShippingMethod, String> get id =>
+      const ZorphyLens<ShippingMethod, String>(
+        path: ShippingMethod.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static String _getId(ShippingMethod root) => root.id;
+
+  static ShippingMethod _setId(ShippingMethod root, String value) =>
+      root.copyWith(id: value);
+
+  ZorphyLens<ShippingMethod, LanguageCode> get languageCode =>
+      const ZorphyLens<ShippingMethod, LanguageCode>(
+        path: ShippingMethod.languageCodePointer,
+        get: _getLanguageCode,
+        set: _setLanguageCode,
+      );
+
+  static LanguageCode _getLanguageCode(ShippingMethod root) =>
+      root.languageCode;
+
+  static ShippingMethod _setLanguageCode(
+    ShippingMethod root,
+    LanguageCode value,
+  ) => root.copyWith(languageCode: value);
+
+  ZorphyLens<ShippingMethod, String> get name =>
+      const ZorphyLens<ShippingMethod, String>(
+        path: ShippingMethod.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static String _getName(ShippingMethod root) => root.name;
+
+  static ShippingMethod _setName(ShippingMethod root, String value) =>
+      root.copyWith(name: value);
+
+  ZorphyLens<ShippingMethod, List<ShippingMethodTranslation>>
+  get translations =>
+      const ZorphyLens<ShippingMethod, List<ShippingMethodTranslation>>(
+        path: ShippingMethod.translationsPointer,
+        get: _getTranslations,
+        set: _setTranslations,
+      );
+
+  static List<ShippingMethodTranslation> _getTranslations(
+    ShippingMethod root,
+  ) => root.translations;
+
+  static ShippingMethod _setTranslations(
+    ShippingMethod root,
+    List<ShippingMethodTranslation> value,
+  ) => root.copyWith(translations: value);
+
+  ZorphyLens<ShippingMethod, DateTime> get updatedAt =>
+      const ZorphyLens<ShippingMethod, DateTime>(
+        path: ShippingMethod.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static DateTime _getUpdatedAt(ShippingMethod root) => root.updatedAt;
+
+  static ShippingMethod _setUpdatedAt(ShippingMethod root, DateTime value) =>
+      root.copyWith(updatedAt: value);
 }
 
-extension ShippingMethodCompareE on ShippingMethod {
-  Map<String, dynamic> compareToShippingMethod(ShippingMethod other) {
-    final Map<String, dynamic> diff = {};
+/// Typed field descriptors over [ShippingMethod] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `ShippingMethodFields.all`.
+abstract final class ShippingMethodFields {
+  static const ZorphyField<ShippingMethod, ConfigurableOperation> calculator =
+      ZorphyField<ShippingMethod, ConfigurableOperation>(
+        name: 'calculator',
+        jsonKey: 'calculator',
+        pointer: ShippingMethod.calculatorPointer,
+        get: _getCalculator,
+        set: _setCalculator,
+      );
 
-    if (calculator != other.calculator) {
-      diff['calculator'] = () => other.calculator;
-    }
+  static const ZorphyField<ShippingMethod, ConfigurableOperation> checker =
+      ZorphyField<ShippingMethod, ConfigurableOperation>(
+        name: 'checker',
+        jsonKey: 'checker',
+        pointer: ShippingMethod.checkerPointer,
+        get: _getChecker,
+        set: _setChecker,
+      );
 
-    if (checker != other.checker) {
-      diff['checker'] = () => other.checker;
-    }
+  static const ZorphyField<ShippingMethod, String> code =
+      ZorphyField<ShippingMethod, String>(
+        name: 'code',
+        jsonKey: 'code',
+        pointer: ShippingMethod.codePointer,
+        get: _getCode,
+        set: _setCode,
+      );
 
-    if (code != other.code) {
-      diff['code'] = () => other.code;
-    }
+  static const ZorphyField<ShippingMethod, DateTime> createdAt =
+      ZorphyField<ShippingMethod, DateTime>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: ShippingMethod.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
 
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
+  static const ZorphyField<ShippingMethod, Map<String, dynamic>?> customFields =
+      ZorphyField<ShippingMethod, Map<String, dynamic>?>(
+        name: 'customFields',
+        jsonKey: 'customFields',
+        pointer: ShippingMethod.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
 
-    if (customFields != other.customFields) {
-      diff['customFields'] = () => other.customFields;
-    }
+  static const ZorphyField<ShippingMethod, String> description =
+      ZorphyField<ShippingMethod, String>(
+        name: 'description',
+        jsonKey: 'description',
+        pointer: ShippingMethod.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
+      );
 
-    if (description != other.description) {
-      diff['description'] = () => other.description;
-    }
+  static const ZorphyField<ShippingMethod, String> fulfillmentHandlerCode =
+      ZorphyField<ShippingMethod, String>(
+        name: 'fulfillmentHandlerCode',
+        jsonKey: 'fulfillmentHandlerCode',
+        pointer: ShippingMethod.fulfillmentHandlerCodePointer,
+        get: _getFulfillmentHandlerCode,
+        set: _setFulfillmentHandlerCode,
+      );
 
-    if (fulfillmentHandlerCode != other.fulfillmentHandlerCode) {
-      diff['fulfillmentHandlerCode'] = () => other.fulfillmentHandlerCode;
-    }
+  static const ZorphyField<ShippingMethod, String> id =
+      ZorphyField<ShippingMethod, String>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: ShippingMethod.idPointer,
+        get: _getId,
+        set: _setId,
+      );
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  static const ZorphyField<ShippingMethod, LanguageCode> languageCode =
+      ZorphyField<ShippingMethod, LanguageCode>(
+        name: 'languageCode',
+        jsonKey: 'languageCode',
+        pointer: ShippingMethod.languageCodePointer,
+        get: _getLanguageCode,
+        set: _setLanguageCode,
+      );
 
-    if (languageCode != other.languageCode) {
-      diff['languageCode'] = () => other.languageCode;
-    }
+  static const ZorphyField<ShippingMethod, String> name =
+      ZorphyField<ShippingMethod, String>(
+        name: 'name',
+        jsonKey: 'name',
+        pointer: ShippingMethod.namePointer,
+        get: _getName,
+        set: _setName,
+      );
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
+  static const ZorphyField<ShippingMethod, List<ShippingMethodTranslation>>
+  translations = ZorphyField<ShippingMethod, List<ShippingMethodTranslation>>(
+    name: 'translations',
+    jsonKey: 'translations',
+    pointer: ShippingMethod.translationsPointer,
+    get: _getTranslations,
+    set: _setTranslations,
+  );
 
-    if (translations != other.translations) {
-      diff['translations'] = () => other.translations;
-    }
+  static const ZorphyField<ShippingMethod, DateTime> updatedAt =
+      ZorphyField<ShippingMethod, DateTime>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: ShippingMethod.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
 
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
+  static final List<ZorphyField<ShippingMethod, Object?>> all =
+      List.unmodifiable([
+        calculator.asObject,
+        checker.asObject,
+        code.asObject,
+        createdAt.asObject,
+        customFields.asObject,
+        description.asObject,
+        fulfillmentHandlerCode.asObject,
+        id.asObject,
+        languageCode.asObject,
+        name.asObject,
+        translations.asObject,
+        updatedAt.asObject,
+      ]);
+
+  static ConfigurableOperation _getCalculator(ShippingMethod root) =>
+      root.calculator;
+
+  static ShippingMethod _setCalculator(
+    ShippingMethod root,
+    ConfigurableOperation value,
+  ) => root.copyWith(calculator: value);
+
+  static ConfigurableOperation _getChecker(ShippingMethod root) => root.checker;
+
+  static ShippingMethod _setChecker(
+    ShippingMethod root,
+    ConfigurableOperation value,
+  ) => root.copyWith(checker: value);
+
+  static String _getCode(ShippingMethod root) => root.code;
+
+  static ShippingMethod _setCode(ShippingMethod root, String value) =>
+      root.copyWith(code: value);
+
+  static DateTime _getCreatedAt(ShippingMethod root) => root.createdAt;
+
+  static ShippingMethod _setCreatedAt(ShippingMethod root, DateTime value) =>
+      root.copyWith(createdAt: value);
+
+  static Map<String, dynamic>? _getCustomFields(ShippingMethod root) =>
+      root.customFields;
+
+  static ShippingMethod _setCustomFields(
+    ShippingMethod root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(customFields: value);
+
+  static String _getDescription(ShippingMethod root) => root.description;
+
+  static ShippingMethod _setDescription(ShippingMethod root, String value) =>
+      root.copyWith(description: value);
+
+  static String _getFulfillmentHandlerCode(ShippingMethod root) =>
+      root.fulfillmentHandlerCode;
+
+  static ShippingMethod _setFulfillmentHandlerCode(
+    ShippingMethod root,
+    String value,
+  ) => root.copyWith(fulfillmentHandlerCode: value);
+
+  static String _getId(ShippingMethod root) => root.id;
+
+  static ShippingMethod _setId(ShippingMethod root, String value) =>
+      root.copyWith(id: value);
+
+  static LanguageCode _getLanguageCode(ShippingMethod root) =>
+      root.languageCode;
+
+  static ShippingMethod _setLanguageCode(
+    ShippingMethod root,
+    LanguageCode value,
+  ) => root.copyWith(languageCode: value);
+
+  static String _getName(ShippingMethod root) => root.name;
+
+  static ShippingMethod _setName(ShippingMethod root, String value) =>
+      root.copyWith(name: value);
+
+  static List<ShippingMethodTranslation> _getTranslations(
+    ShippingMethod root,
+  ) => root.translations;
+
+  static ShippingMethod _setTranslations(
+    ShippingMethod root,
+    List<ShippingMethodTranslation> value,
+  ) => root.copyWith(translations: value);
+
+  static DateTime _getUpdatedAt(ShippingMethod root) => root.updatedAt;
+
+  static ShippingMethod _setUpdatedAt(ShippingMethod root, DateTime value) =>
+      root.copyWith(updatedAt: value);
+}
+
+/// The reflection-free descriptor for [ShippingMethod] (issue #251).
+final class _ShippingMethodDescriptor
+    implements ZorphySingleKeyDescriptor<ShippingMethod> {
+  const _ShippingMethodDescriptor._();
+
+  String get typeName {
+    return 'ShippingMethod';
+  }
+
+  int get schemaVersion {
+    return 1;
+  }
+
+  Map<String, Object?> Function(Map<String, Object?> raw, int fromVersion)?
+  get migrateWire {
+    return null;
+  }
+
+  List<Field<ShippingMethod, Object?>> get principalKeyFields {
+    return [
+      Field<ShippingMethod, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+    ];
+  }
+
+  Field<ShippingMethod, Object?> get principalKeyField {
+    return principalKeyFields.single;
+  }
+
+  Map<String, Object?> encodeKey(ShippingMethod entity) {
+    return <String, Object?>{'id': entity.id};
+  }
+
+  ZorphyBoundaryResult<void> validateKey(ShippingMethod entity) {
+    final violations = <FieldViolation>[];
+    if (violations.isEmpty) return const BoundaryOk<void>(null);
+    return BoundaryErr<void>(
+      targetType: 'ShippingMethod',
+      violations: List<FieldViolation>.unmodifiable(violations),
+    );
+  }
+
+  String keyDigest(ShippingMethod entity) {
+    return _keySegment('id', entity.id);
+  }
+
+  static String _keySegment(String field, Object? value) {
+    final text = value == null ? '' : value.toString();
+    final tag = value == null ? '~' : '=';
+    return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  Object? keyComponent(ShippingMethod entity, String field) {
+    switch (field) {
+      case 'id':
+        return entity.id;
     }
-    return diff;
+    return null;
+  }
+
+  ZorphyBoundaryResult<String> decodeKey(Map<String, Object?> key) {
+    final violations = <FieldViolation>[];
+    final c0 = key['id'];
+    if (c0 is! String) {
+      violations.add(
+        FieldViolation(
+          path: ShippingMethod.idPointer,
+          expected: 'String',
+          actual: c0 == null ? 'null' : c0.runtimeType.toString(),
+          code: c0 == null ? 'missing_principal_key' : 'invalid_principal_key',
+        ),
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr(
+        targetType: 'ShippingMethod',
+        violations: List<FieldViolation>.unmodifiable(violations),
+      );
+    }
+    return BoundaryOk(c0 as String);
+  }
+
+  List<Field<ShippingMethod, Object?>> get fields {
+    return [
+      Field<ShippingMethod, Object?>(
+        'calculator',
+        (entity) => entity.calculator,
+        (entity, value) =>
+            entity.copyWith(calculator: value as ConfigurableOperation),
+      ),
+      Field<ShippingMethod, Object?>(
+        'checker',
+        (entity) => entity.checker,
+        (entity, value) =>
+            entity.copyWith(checker: value as ConfigurableOperation),
+      ),
+      Field<ShippingMethod, Object?>(
+        'code',
+        (entity) => entity.code,
+        (entity, value) => entity.copyWith(code: value as String),
+      ),
+      Field<ShippingMethod, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as DateTime),
+      ),
+      Field<ShippingMethod, Object?>(
+        'customFields',
+        (entity) => entity.customFields,
+        (entity, value) =>
+            entity.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      Field<ShippingMethod, Object?>(
+        'description',
+        (entity) => entity.description,
+        (entity, value) => entity.copyWith(description: value as String),
+      ),
+      Field<ShippingMethod, Object?>(
+        'fulfillmentHandlerCode',
+        (entity) => entity.fulfillmentHandlerCode,
+        (entity, value) =>
+            entity.copyWith(fulfillmentHandlerCode: value as String),
+      ),
+      Field<ShippingMethod, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+      Field<ShippingMethod, Object?>(
+        'languageCode',
+        (entity) => entity.languageCode,
+        (entity, value) => entity.copyWith(languageCode: value as LanguageCode),
+      ),
+      Field<ShippingMethod, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as String),
+      ),
+      Field<ShippingMethod, Object?>(
+        'translations',
+        (entity) => entity.translations,
+        (entity, value) => entity.copyWith(
+          translations: value as List<ShippingMethodTranslation>,
+        ),
+      ),
+      Field<ShippingMethod, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as DateTime),
+      ),
+    ];
+  }
+
+  List<ZorphyIndex<ShippingMethod>> get indexes {
+    return const <ZorphyIndex<ShippingMethod>>[];
+  }
+
+  ZorphyPatch<ShippingMethod> diff(
+    ShippingMethod previous,
+    ShippingMethod next,
+  ) {
+    return ShippingMethodPatch.diff(previous, next);
+  }
+
+  ShippingMethod applyPatch(
+    ShippingMethod entity,
+    ZorphyPatch<ShippingMethod> patch,
+  ) {
+    return patch.apply(entity);
+  }
+
+  Map<String, Object?> toWire(ShippingMethod entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ShippingMethod> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ShippingMethod.fromWire(raw, mode: mode);
+  }
+
+  Object principalKeyOf(ShippingMethod entity) {
+    return entity.id;
+  }
+
+  Field<ShippingMethod, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+
+  Set<String> conflictingPaths(
+    ZorphyPatch<ShippingMethod> a,
+    ZorphyPatch<ShippingMethod> b,
+  ) {
+    final mine = a.toWire().keys.toSet();
+    final theirs = b.toWire().keys.toSet();
+    return <String>{for (final key in mine.intersection(theirs)) '/$key'};
+  }
+
+  ZorphyPatch<ShippingMethod> composePatches(
+    ZorphyPatch<ShippingMethod> base,
+    ZorphyPatch<ShippingMethod> next,
+  ) {
+    return base.compose(next);
   }
 }

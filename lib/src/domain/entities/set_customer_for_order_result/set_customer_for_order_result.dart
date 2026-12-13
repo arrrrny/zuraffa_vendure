@@ -1,5 +1,3 @@
-import 'package:json_annotation/json_annotation.dart';
-
 import '../customer/customer.dart';
 import '../discount/discount.dart';
 import '../fulfillment/fulfillment.dart';
@@ -14,8 +12,8 @@ import '../surcharge/surcharge.dart';
 import '../enums/currency_code.dart';
 import '../enums/error_code.dart';
 import '../enums/order_type.dart';
-
-part 'set_customer_for_order_result.g.dart';
+import '../enum_wire.dart';
+part 'set_customer_for_order_result.json.dart';
 
 sealed class SetCustomerForOrderResult {
   const SetCustomerForOrderResult._();
@@ -24,14 +22,19 @@ sealed class SetCustomerForOrderResult {
     final runtimeType = json['runtimeType'] as String?;
     switch (runtimeType) {
       case 'alreadyLoggedInError':
+        // TODO(trust-boundary): handle BoundaryErr
         return AlreadyLoggedInError.fromJson(json);
       case 'emailAddressConflictError':
+        // TODO(trust-boundary): handle BoundaryErr
         return EmailAddressConflictError.fromJson(json);
       case 'guestCheckoutError':
+        // TODO(trust-boundary): handle BoundaryErr
         return GuestCheckoutError.fromJson(json);
       case 'noActiveOrderError':
+        // TODO(trust-boundary): handle BoundaryErr
         return NoActiveOrderError.fromJson(json);
       case 'order':
+        // TODO(trust-boundary): handle BoundaryErr
         return Order.fromJson(json);
       default:
         throw ArgumentError(
@@ -43,7 +46,6 @@ sealed class SetCustomerForOrderResult {
   Map<String, dynamic> toJson();
 }
 
-@JsonSerializable(explicitToJson: true)
 class AlreadyLoggedInError extends SetCustomerForOrderResult {
   ErrorCode? errorCode;
   String? message;
@@ -56,7 +58,6 @@ class AlreadyLoggedInError extends SetCustomerForOrderResult {
   Map<String, dynamic> toJson() => _$AlreadyLoggedInErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class EmailAddressConflictError extends SetCustomerForOrderResult {
   ErrorCode? errorCode;
   String? message;
@@ -69,7 +70,6 @@ class EmailAddressConflictError extends SetCustomerForOrderResult {
   Map<String, dynamic> toJson() => _$EmailAddressConflictErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class GuestCheckoutError extends SetCustomerForOrderResult {
   ErrorCode? errorCode;
   String? errorDetail;
@@ -84,7 +84,6 @@ class GuestCheckoutError extends SetCustomerForOrderResult {
   Map<String, dynamic> toJson() => _$GuestCheckoutErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class NoActiveOrderError extends SetCustomerForOrderResult {
   ErrorCode? errorCode;
   String? message;
@@ -97,7 +96,6 @@ class NoActiveOrderError extends SetCustomerForOrderResult {
   Map<String, dynamic> toJson() => _$NoActiveOrderErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class Order extends SetCustomerForOrderResult {
   bool? active;
   OrderAddress? billingAddress;

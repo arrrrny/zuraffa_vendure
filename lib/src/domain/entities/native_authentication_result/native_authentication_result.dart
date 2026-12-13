@@ -1,9 +1,7 @@
-import 'package:json_annotation/json_annotation.dart';
-
 import '../current_user_channel/current_user_channel.dart';
 import '../enums/error_code.dart';
-
-part 'native_authentication_result.g.dart';
+import '../enum_wire.dart';
+part 'native_authentication_result.json.dart';
 
 sealed class NativeAuthenticationResult {
   const NativeAuthenticationResult._();
@@ -12,12 +10,16 @@ sealed class NativeAuthenticationResult {
     final runtimeType = json['runtimeType'] as String?;
     switch (runtimeType) {
       case 'currentUser':
+        // TODO(trust-boundary): handle BoundaryErr
         return CurrentUser.fromJson(json);
       case 'invalidCredentialsError':
+        // TODO(trust-boundary): handle BoundaryErr
         return InvalidCredentialsError.fromJson(json);
       case 'nativeAuthStrategyError':
+        // TODO(trust-boundary): handle BoundaryErr
         return NativeAuthStrategyError.fromJson(json);
       case 'notVerifiedError':
+        // TODO(trust-boundary): handle BoundaryErr
         return NotVerifiedError.fromJson(json);
       default:
         throw ArgumentError(
@@ -29,7 +31,6 @@ sealed class NativeAuthenticationResult {
   Map<String, dynamic> toJson();
 }
 
-@JsonSerializable(explicitToJson: true)
 class CurrentUser extends NativeAuthenticationResult {
   List<CurrentUserChannel>? channels;
   String? id;
@@ -43,7 +44,6 @@ class CurrentUser extends NativeAuthenticationResult {
   Map<String, dynamic> toJson() => _$CurrentUserToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class InvalidCredentialsError extends NativeAuthenticationResult {
   String? authenticationError;
   ErrorCode? errorCode;
@@ -61,7 +61,6 @@ class InvalidCredentialsError extends NativeAuthenticationResult {
   Map<String, dynamic> toJson() => _$InvalidCredentialsErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class NativeAuthStrategyError extends NativeAuthenticationResult {
   ErrorCode? errorCode;
   String? message;
@@ -74,7 +73,6 @@ class NativeAuthStrategyError extends NativeAuthenticationResult {
   Map<String, dynamic> toJson() => _$NativeAuthStrategyErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class NotVerifiedError extends NativeAuthenticationResult {
   ErrorCode? errorCode;
   String? message;

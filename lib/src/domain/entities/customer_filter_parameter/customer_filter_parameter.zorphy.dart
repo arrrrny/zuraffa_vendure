@@ -1,30 +1,31 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'customer_filter_parameter.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class CustomerFilterParameter {
-  CustomerFilterParameter({
-    List<CustomerFilterParameter>? this.and,
-    List<CustomerFilterParameter>? this.or,
-    DateOperators? this.createdAt,
-    StringOperators? this.emailAddress,
-    StringOperators? this.firstName,
-    IdOperators? this.id,
-    StringOperators? this.lastName,
-    StringOperators? this.phoneNumber,
-    StringOperators? this.title,
-    DateOperators? this.updatedAt,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory CustomerFilterParameter.fromJson(Map<String, dynamic> json) =>
-      _$CustomerFilterParameterFromJson(json);
+final class CustomerFilterParameter implements ZorphyValueBase {
+  CustomerFilterParameter.fromTrusted({
+    List<CustomerFilterParameter>? and,
+    List<CustomerFilterParameter>? or,
+    this.createdAt,
+    this.emailAddress,
+    this.firstName,
+    this.id,
+    this.lastName,
+    this.phoneNumber,
+    this.title,
+    this.updatedAt,
+  }) : and = and == null ? null : List<CustomerFilterParameter>.of(and),
+       or = or == null ? null : List<CustomerFilterParameter>.of(or);
 
   final List<CustomerFilterParameter>? and;
 
@@ -46,782 +47,1043 @@ class CustomerFilterParameter {
 
   final DateOperators? updatedAt;
 
-  CustomerFilterParameter copyWith({
-    List<CustomerFilterParameter>? and,
-    List<CustomerFilterParameter>? or,
-    DateOperators? createdAt,
-    StringOperators? emailAddress,
-    StringOperators? firstName,
-    IdOperators? id,
-    StringOperators? lastName,
-    StringOperators? phoneNumber,
-    StringOperators? title,
-    DateOperators? updatedAt,
-  }) {
-    return CustomerFilterParameter(
-      and: and ?? this.and,
-      or: or ?? this.or,
-      createdAt: createdAt ?? this.createdAt,
-      emailAddress: emailAddress ?? this.emailAddress,
-      firstName: firstName ?? this.firstName,
-      id: id ?? this.id,
-      lastName: lastName ?? this.lastName,
-      phoneNumber: phoneNumber ?? this.phoneNumber,
-      title: title ?? this.title,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
+  static const CustomerFilterParameterLenses lenses =
+      CustomerFilterParameterLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  CustomerFilterParameter copyWithField<T>(
-    Field<CustomerFilterParameter, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'and':
-        return copyWith(and: value as List<CustomerFilterParameter>?);
-      case 'or':
-        return copyWith(or: value as List<CustomerFilterParameter>?);
-      case 'createdAt':
-        return copyWith(createdAt: value as DateOperators?);
-      case 'emailAddress':
-        return copyWith(emailAddress: value as StringOperators?);
-      case 'firstName':
-        return copyWith(firstName: value as StringOperators?);
-      case 'id':
-        return copyWith(id: value as IdOperators?);
-      case 'lastName':
-        return copyWith(lastName: value as StringOperators?);
-      case 'phoneNumber':
-        return copyWith(phoneNumber: value as StringOperators?);
-      case 'title':
-        return copyWith(title: value as StringOperators?);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as DateOperators?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'CustomerFilterParameter has no settable field with this name',
-        );
-    }
-  }
+  static const String andPointer = '/and';
 
-  CustomerFilterParameter copyWithCustomerFilterParameter({
-    List<CustomerFilterParameter>? and,
-    List<CustomerFilterParameter>? or,
-    DateOperators? createdAt,
-    StringOperators? emailAddress,
-    StringOperators? firstName,
-    IdOperators? id,
-    StringOperators? lastName,
-    StringOperators? phoneNumber,
-    StringOperators? title,
-    DateOperators? updatedAt,
-  }) {
-    return copyWith(
-      and: and,
-      or: or,
-      createdAt: createdAt,
-      emailAddress: emailAddress,
-      firstName: firstName,
-      id: id,
-      lastName: lastName,
-      phoneNumber: phoneNumber,
-      title: title,
-      updatedAt: updatedAt,
-    );
-  }
+  static const String orPointer = '/or';
 
-  CustomerFilterParameter patchWithCustomerFilterParameter([
-    CustomerFilterParameterPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? CustomerFilterParameterPatch();
-    final _patchMap = _patcher.patchMap;
-    return CustomerFilterParameter(
-      and: _patchMap.containsKey(CustomerFilterParameter$.and)
-          ? ((_patchMap[CustomerFilterParameter$.and] is Function)
-                    ? _patchMap[CustomerFilterParameter$.and](this.and)
-                    : (_patchMap[CustomerFilterParameter$.and] is Patch)
-                    ? _patchMap[CustomerFilterParameter$.and].applyTo(this.and)
-                    : _patchMap[CustomerFilterParameter$.and])
-                as List<CustomerFilterParameter>?
-          : this.and,
-      or: _patchMap.containsKey(CustomerFilterParameter$.or)
-          ? ((_patchMap[CustomerFilterParameter$.or] is Function)
-                    ? _patchMap[CustomerFilterParameter$.or](this.or)
-                    : (_patchMap[CustomerFilterParameter$.or] is Patch)
-                    ? _patchMap[CustomerFilterParameter$.or].applyTo(this.or)
-                    : _patchMap[CustomerFilterParameter$.or])
-                as List<CustomerFilterParameter>?
-          : this.or,
-      createdAt: _patchMap.containsKey(CustomerFilterParameter$.createdAt)
-          ? ((_patchMap[CustomerFilterParameter$.createdAt] is Function)
-                    ? _patchMap[CustomerFilterParameter$.createdAt](
-                        this.createdAt,
-                      )
-                    : (_patchMap[CustomerFilterParameter$.createdAt] is Patch)
-                    ? _patchMap[CustomerFilterParameter$.createdAt].applyTo(
-                        this.createdAt,
-                      )
-                    : _patchMap[CustomerFilterParameter$.createdAt])
-                as DateOperators?
-          : this.createdAt,
-      emailAddress: _patchMap.containsKey(CustomerFilterParameter$.emailAddress)
-          ? ((_patchMap[CustomerFilterParameter$.emailAddress] is Function)
-                    ? _patchMap[CustomerFilterParameter$.emailAddress](
-                        this.emailAddress,
-                      )
-                    : (_patchMap[CustomerFilterParameter$.emailAddress]
-                          is Patch)
-                    ? _patchMap[CustomerFilterParameter$.emailAddress].applyTo(
-                        this.emailAddress,
-                      )
-                    : _patchMap[CustomerFilterParameter$.emailAddress])
-                as StringOperators?
-          : this.emailAddress,
-      firstName: _patchMap.containsKey(CustomerFilterParameter$.firstName)
-          ? ((_patchMap[CustomerFilterParameter$.firstName] is Function)
-                    ? _patchMap[CustomerFilterParameter$.firstName](
-                        this.firstName,
-                      )
-                    : (_patchMap[CustomerFilterParameter$.firstName] is Patch)
-                    ? _patchMap[CustomerFilterParameter$.firstName].applyTo(
-                        this.firstName,
-                      )
-                    : _patchMap[CustomerFilterParameter$.firstName])
-                as StringOperators?
-          : this.firstName,
-      id: _patchMap.containsKey(CustomerFilterParameter$.id)
-          ? ((_patchMap[CustomerFilterParameter$.id] is Function)
-                    ? _patchMap[CustomerFilterParameter$.id](this.id)
-                    : (_patchMap[CustomerFilterParameter$.id] is Patch)
-                    ? _patchMap[CustomerFilterParameter$.id].applyTo(this.id)
-                    : _patchMap[CustomerFilterParameter$.id])
-                as IdOperators?
-          : this.id,
-      lastName: _patchMap.containsKey(CustomerFilterParameter$.lastName)
-          ? ((_patchMap[CustomerFilterParameter$.lastName] is Function)
-                    ? _patchMap[CustomerFilterParameter$.lastName](
-                        this.lastName,
-                      )
-                    : (_patchMap[CustomerFilterParameter$.lastName] is Patch)
-                    ? _patchMap[CustomerFilterParameter$.lastName].applyTo(
-                        this.lastName,
-                      )
-                    : _patchMap[CustomerFilterParameter$.lastName])
-                as StringOperators?
-          : this.lastName,
-      phoneNumber: _patchMap.containsKey(CustomerFilterParameter$.phoneNumber)
-          ? ((_patchMap[CustomerFilterParameter$.phoneNumber] is Function)
-                    ? _patchMap[CustomerFilterParameter$.phoneNumber](
-                        this.phoneNumber,
-                      )
-                    : (_patchMap[CustomerFilterParameter$.phoneNumber] is Patch)
-                    ? _patchMap[CustomerFilterParameter$.phoneNumber].applyTo(
-                        this.phoneNumber,
-                      )
-                    : _patchMap[CustomerFilterParameter$.phoneNumber])
-                as StringOperators?
-          : this.phoneNumber,
-      title: _patchMap.containsKey(CustomerFilterParameter$.title)
-          ? ((_patchMap[CustomerFilterParameter$.title] is Function)
-                    ? _patchMap[CustomerFilterParameter$.title](this.title)
-                    : (_patchMap[CustomerFilterParameter$.title] is Patch)
-                    ? _patchMap[CustomerFilterParameter$.title].applyTo(
-                        this.title,
-                      )
-                    : _patchMap[CustomerFilterParameter$.title])
-                as StringOperators?
-          : this.title,
-      updatedAt: _patchMap.containsKey(CustomerFilterParameter$.updatedAt)
-          ? ((_patchMap[CustomerFilterParameter$.updatedAt] is Function)
-                    ? _patchMap[CustomerFilterParameter$.updatedAt](
-                        this.updatedAt,
-                      )
-                    : (_patchMap[CustomerFilterParameter$.updatedAt] is Patch)
-                    ? _patchMap[CustomerFilterParameter$.updatedAt].applyTo(
-                        this.updatedAt,
-                      )
-                    : _patchMap[CustomerFilterParameter$.updatedAt])
-                as DateOperators?
-          : this.updatedAt,
-    );
-  }
+  static const String createdAtPointer = '/createdAt';
+
+  static const String emailAddressPointer = '/emailAddress';
+
+  static const String firstNamePointer = '/firstName';
+
+  static const String idPointer = '/id';
+
+  static const String lastNamePointer = '/lastName';
+
+  static const String phoneNumberPointer = '/phoneNumber';
+
+  static const String titlePointer = '/title';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  CustomerFilterParameterCopyWith get copyWith =>
+      _CustomerFilterParameterCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is CustomerFilterParameter &&
-        and == other.and &&
-        or == other.or &&
-        createdAt == other.createdAt &&
-        emailAddress == other.emailAddress &&
-        firstName == other.firstName &&
-        id == other.id &&
-        lastName == other.lastName &&
-        phoneNumber == other.phoneNumber &&
-        title == other.title &&
-        updatedAt == other.updatedAt;
+        ZorphyCollections.equals(this.and, other.and) &&
+        ZorphyCollections.equals(this.or, other.or) &&
+        this.createdAt == other.createdAt &&
+        this.emailAddress == other.emailAddress &&
+        this.firstName == other.firstName &&
+        this.id == other.id &&
+        this.lastName == other.lastName &&
+        this.phoneNumber == other.phoneNumber &&
+        this.title == other.title &&
+        this.updatedAt == other.updatedAt;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.and,
-      this.or,
-      this.createdAt,
-      this.emailAddress,
-      this.firstName,
-      this.id,
-      this.lastName,
-      this.phoneNumber,
-      this.title,
-      this.updatedAt,
+  int get hashCode => Object.hashAll([
+    ZorphyCollections.hash(and),
+    ZorphyCollections.hash(or),
+    createdAt,
+    emailAddress,
+    firstName,
+    id,
+    lastName,
+    phoneNumber,
+    title,
+    updatedAt,
+  ]);
+
+  @override
+  String toString() =>
+      'CustomerFilterParameter(and: ${and}, or: ${or}, createdAt: ${createdAt}, emailAddress: ${emailAddress}, firstName: ${firstName}, id: ${id}, lastName: ${lastName}, phoneNumber: ${phoneNumber}, title: ${title}, updatedAt: ${updatedAt})';
+
+  static ZorphyBoundaryResult<CustomerFilterParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<CustomerFilterParameter>(
+        targetType: 'CustomerFilterParameter',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'and',
+          'or',
+          'createdAt',
+          'emailAddress',
+          'firstName',
+          'id',
+          'lastName',
+          'phoneNumber',
+          'title',
+          'updatedAt',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_and = rawMap['and'];
+    List<CustomerFilterParameter>? _and;
+    if (raw_and != null) {
+      final list_and = _boundaryList(raw_and, andPointer, violations);
+      if (list_and != null) {
+        final decoded_and = <CustomerFilterParameter>[];
+        for (var i = 0; i < list_and.length; i++) {
+          final path_and = andPointer + '[$i]';
+          final element_and = _boundaryObject(
+            list_and[i],
+            path_and,
+            violations,
+          );
+          if (element_and != null) {
+            CustomerFilterParameter.fromWire(
+              element_and,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_and.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_and),
+              ),
+            );
+          }
+        }
+        _and = decoded_and;
+      }
+    }
+    final Object? raw_or = rawMap['or'];
+    List<CustomerFilterParameter>? _or;
+    if (raw_or != null) {
+      final list_or = _boundaryList(raw_or, orPointer, violations);
+      if (list_or != null) {
+        final decoded_or = <CustomerFilterParameter>[];
+        for (var i = 0; i < list_or.length; i++) {
+          final path_or = orPointer + '[$i]';
+          final element_or = _boundaryObject(list_or[i], path_or, violations);
+          if (element_or != null) {
+            CustomerFilterParameter.fromWire(
+              element_or,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_or.add(value),
+              (error) =>
+                  violations.addAll(_boundaryPrefix(error.violations, path_or)),
+            );
+          }
+        }
+        _or = decoded_or;
+      }
+    }
+    final Object? raw_createdAt = rawMap['createdAt'];
+    DateOperators? _createdAt;
+    if (raw_createdAt != null) {
+      final map_createdAt = _boundaryObject(
+        raw_createdAt,
+        createdAtPointer,
+        violations,
+      );
+      if (map_createdAt != null) {
+        DateOperators.fromWire(
+          map_createdAt,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _createdAt = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, createdAtPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_emailAddress = rawMap['emailAddress'];
+    StringOperators? _emailAddress;
+    if (raw_emailAddress != null) {
+      final map_emailAddress = _boundaryObject(
+        raw_emailAddress,
+        emailAddressPointer,
+        violations,
+      );
+      if (map_emailAddress != null) {
+        StringOperators.fromWire(
+          map_emailAddress,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _emailAddress = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, emailAddressPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_firstName = rawMap['firstName'];
+    StringOperators? _firstName;
+    if (raw_firstName != null) {
+      final map_firstName = _boundaryObject(
+        raw_firstName,
+        firstNamePointer,
+        violations,
+      );
+      if (map_firstName != null) {
+        StringOperators.fromWire(
+          map_firstName,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _firstName = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, firstNamePointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_id = rawMap['id'];
+    IdOperators? _id;
+    if (raw_id != null) {
+      final map_id = _boundaryObject(raw_id, idPointer, violations);
+      if (map_id != null) {
+        IdOperators.fromWire(
+          map_id,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _id = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, idPointer)),
+        );
+      }
+    }
+    final Object? raw_lastName = rawMap['lastName'];
+    StringOperators? _lastName;
+    if (raw_lastName != null) {
+      final map_lastName = _boundaryObject(
+        raw_lastName,
+        lastNamePointer,
+        violations,
+      );
+      if (map_lastName != null) {
+        StringOperators.fromWire(
+          map_lastName,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _lastName = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, lastNamePointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_phoneNumber = rawMap['phoneNumber'];
+    StringOperators? _phoneNumber;
+    if (raw_phoneNumber != null) {
+      final map_phoneNumber = _boundaryObject(
+        raw_phoneNumber,
+        phoneNumberPointer,
+        violations,
+      );
+      if (map_phoneNumber != null) {
+        StringOperators.fromWire(
+          map_phoneNumber,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _phoneNumber = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, phoneNumberPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_title = rawMap['title'];
+    StringOperators? _title;
+    if (raw_title != null) {
+      final map_title = _boundaryObject(raw_title, titlePointer, violations);
+      if (map_title != null) {
+        StringOperators.fromWire(
+          map_title,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _title = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, titlePointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    DateOperators? _updatedAt;
+    if (raw_updatedAt != null) {
+      final map_updatedAt = _boundaryObject(
+        raw_updatedAt,
+        updatedAtPointer,
+        violations,
+      );
+      if (map_updatedAt != null) {
+        DateOperators.fromWire(
+          map_updatedAt,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _updatedAt = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, updatedAtPointer),
+          ),
+        );
+      }
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<CustomerFilterParameter>(
+        targetType: 'CustomerFilterParameter',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<CustomerFilterParameter>(
+      CustomerFilterParameter.fromTrusted(
+        and: _and,
+        or: _or,
+        createdAt: _createdAt,
+        emailAddress: _emailAddress,
+        firstName: _firstName,
+        id: _id,
+        lastName: _lastName,
+        phoneNumber: _phoneNumber,
+        title: _title,
+        updatedAt: _updatedAt,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'CustomerFilterParameter(' +
-        'and: ${and}' +
-        ', ' +
-        'or: ${or}' +
-        ', ' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'emailAddress: ${emailAddress}' +
-        ', ' +
-        'firstName: ${firstName}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'lastName: ${lastName}' +
-        ', ' +
-        'phoneNumber: ${phoneNumber}' +
-        ', ' +
-        'title: ${title}' +
-        ', ' +
-        'updatedAt: ${updatedAt})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$CustomerFilterParameterToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding CustomerFilterParameter',
+      );
     }
-    return json;
-  }
-}
-
-extension CustomerFilterParameterPropertyHelpers on CustomerFilterParameter {
-  List<CustomerFilterParameter> get andRequired {
-    return this.and ?? (throw StateError('and is required but was null'));
-  }
-
-  bool get hasAnd {
-    return this.and?.isNotEmpty ?? false;
-  }
-
-  bool get noAnd {
-    return this.and?.isEmpty ?? true;
-  }
-
-  List<CustomerFilterParameter> get orRequired {
-    return this.or ?? (throw StateError('or is required but was null'));
-  }
-
-  bool get hasOr {
-    return this.or?.isNotEmpty ?? false;
-  }
-
-  bool get noOr {
-    return this.or?.isEmpty ?? true;
-  }
-
-  bool get hasCreatedAt {
-    return this.createdAt != null;
-  }
-
-  bool get noCreatedAt {
-    return this.createdAt == null;
-  }
-
-  DateOperators get createdAtRequired {
-    return this.createdAt ??
-        (throw StateError('createdAt is required but was null'));
-  }
-
-  bool get hasEmailAddress {
-    return this.emailAddress != null;
-  }
-
-  bool get noEmailAddress {
-    return this.emailAddress == null;
-  }
-
-  StringOperators get emailAddressRequired {
-    return this.emailAddress ??
-        (throw StateError('emailAddress is required but was null'));
-  }
-
-  bool get hasFirstName {
-    return this.firstName != null;
-  }
-
-  bool get noFirstName {
-    return this.firstName == null;
-  }
-
-  StringOperators get firstNameRequired {
-    return this.firstName ??
-        (throw StateError('firstName is required but was null'));
+    final map = <String, Object?>{};
+    final _and = this.and;
+    if (_and != null) {
+      map['and'] = _and
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    final _or = this.or;
+    if (_or != null) {
+      map['or'] = _or
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    final _createdAt = this.createdAt;
+    if (_createdAt != null) {
+      map['createdAt'] = _createdAt.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _emailAddress = this.emailAddress;
+    if (_emailAddress != null) {
+      map['emailAddress'] = _emailAddress.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _firstName = this.firstName;
+    if (_firstName != null) {
+      map['firstName'] = _firstName.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _id = this.id;
+    if (_id != null) {
+      map['id'] = _id.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _lastName = this.lastName;
+    if (_lastName != null) {
+      map['lastName'] = _lastName.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _phoneNumber = this.phoneNumber;
+    if (_phoneNumber != null) {
+      map['phoneNumber'] = _phoneNumber.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _title = this.title;
+    if (_title != null) {
+      map['title'] = _title.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _updatedAt = this.updatedAt;
+    if (_updatedAt != null) {
+      map['updatedAt'] = _updatedAt.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    return map;
   }
 
-  bool get hasId {
-    return this.id != null;
+  static ZorphyBoundaryResult<CustomerFilterParameter> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return CustomerFilterParameter.fromWire(json);
   }
 
-  bool get noId {
-    return this.id == null;
-  }
-
-  IdOperators get idRequired {
-    return this.id ?? (throw StateError('id is required but was null'));
-  }
-
-  bool get hasLastName {
-    return this.lastName != null;
-  }
-
-  bool get noLastName {
-    return this.lastName == null;
-  }
-
-  StringOperators get lastNameRequired {
-    return this.lastName ??
-        (throw StateError('lastName is required but was null'));
-  }
-
-  bool get hasPhoneNumber {
-    return this.phoneNumber != null;
-  }
-
-  bool get noPhoneNumber {
-    return this.phoneNumber == null;
-  }
-
-  StringOperators get phoneNumberRequired {
-    return this.phoneNumber ??
-        (throw StateError('phoneNumber is required but was null'));
-  }
-
-  bool get hasTitle {
-    return this.title != null;
-  }
-
-  bool get noTitle {
-    return this.title == null;
-  }
-
-  StringOperators get titleRequired {
-    return this.title ?? (throw StateError('title is required but was null'));
-  }
-
-  bool get hasUpdatedAt {
-    return this.updatedAt != null;
-  }
-
-  bool get noUpdatedAt {
-    return this.updatedAt == null;
-  }
-
-  DateOperators get updatedAtRequired {
-    return this.updatedAt ??
-        (throw StateError('updatedAt is required but was null'));
-  }
-}
-
-extension CustomerFilterParameterSerialization on CustomerFilterParameter {
   Map<String, dynamic> toJson() {
-    return _$CustomerFilterParameterToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [CustomerFilterParameter].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<CustomerFilterParameter, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      andPointer => ZorphyLens<CustomerFilterParameter, Object?>(
+        path: andPointer,
+        get: (root) => root.and,
+        set: (root, value) =>
+            root.copyWith(and: value as List<CustomerFilterParameter>?),
+      ),
+      orPointer => ZorphyLens<CustomerFilterParameter, Object?>(
+        path: orPointer,
+        get: (root) => root.or,
+        set: (root, value) =>
+            root.copyWith(or: value as List<CustomerFilterParameter>?),
+      ),
+      createdAtPointer => ZorphyLens<CustomerFilterParameter, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as DateOperators?),
+      ),
+      emailAddressPointer => ZorphyLens<CustomerFilterParameter, Object?>(
+        path: emailAddressPointer,
+        get: (root) => root.emailAddress,
+        set: (root, value) =>
+            root.copyWith(emailAddress: value as StringOperators?),
+      ),
+      firstNamePointer => ZorphyLens<CustomerFilterParameter, Object?>(
+        path: firstNamePointer,
+        get: (root) => root.firstName,
+        set: (root, value) =>
+            root.copyWith(firstName: value as StringOperators?),
+      ),
+      idPointer => ZorphyLens<CustomerFilterParameter, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as IdOperators?),
+      ),
+      lastNamePointer => ZorphyLens<CustomerFilterParameter, Object?>(
+        path: lastNamePointer,
+        get: (root) => root.lastName,
+        set: (root, value) =>
+            root.copyWith(lastName: value as StringOperators?),
+      ),
+      phoneNumberPointer => ZorphyLens<CustomerFilterParameter, Object?>(
+        path: phoneNumberPointer,
+        get: (root) => root.phoneNumber,
+        set: (root, value) =>
+            root.copyWith(phoneNumber: value as StringOperators?),
+      ),
+      titlePointer => ZorphyLens<CustomerFilterParameter, Object?>(
+        path: titlePointer,
+        get: (root) => root.title,
+        set: (root, value) => root.copyWith(title: value as StringOperators?),
+      ),
+      updatedAtPointer => ZorphyLens<CustomerFilterParameter, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as DateOperators?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum CustomerFilterParameter$ {
-  and,
-  or,
-  createdAt,
-  emailAddress,
-  firstName,
-  id,
-  lastName,
-  phoneNumber,
-  title,
-  updatedAt,
+abstract interface class CustomerFilterParameterCopyWith {
+  CustomerFilterParameter call({
+    List<CustomerFilterParameter>? and,
+    List<CustomerFilterParameter>? or,
+    DateOperators? createdAt,
+    StringOperators? emailAddress,
+    StringOperators? firstName,
+    IdOperators? id,
+    StringOperators? lastName,
+    StringOperators? phoneNumber,
+    StringOperators? title,
+    DateOperators? updatedAt,
+  });
 }
 
-class CustomerFilterParameterPatch
-    extends PatchBase<CustomerFilterParameter, CustomerFilterParameter$> {
-  CustomerFilterParameter applyTo(CustomerFilterParameter entity) {
-    return entity.patchWithCustomerFilterParameter(this);
-  }
+final class _CustomerFilterParameterCopyWith
+    implements CustomerFilterParameterCopyWith {
+  const _CustomerFilterParameterCopyWith(this._value);
 
-  CustomerFilterParameterPatch withAnd(List<CustomerFilterParameter>? value) {
-    patchMap[CustomerFilterParameter$.and] = value;
-    return this;
-  }
+  final CustomerFilterParameter _value;
 
-  CustomerFilterParameterPatch updateAndAt(
-    int index,
-    CustomerFilterParameterPatch Function(CustomerFilterParameterPatch) patch,
-  ) {
-    patchMap[CustomerFilterParameter$.and] = (List<dynamic> list) {
-      var updatedList = List<CustomerFilterParameter>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(CustomerFilterParameterPatch())
-            .applyTo(updatedList[index] as CustomerFilterParameter);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  CustomerFilterParameterPatch withOr(List<CustomerFilterParameter>? value) {
-    patchMap[CustomerFilterParameter$.or] = value;
-    return this;
-  }
-
-  CustomerFilterParameterPatch updateOrAt(
-    int index,
-    CustomerFilterParameterPatch Function(CustomerFilterParameterPatch) patch,
-  ) {
-    patchMap[CustomerFilterParameter$.or] = (List<dynamic> list) {
-      var updatedList = List<CustomerFilterParameter>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(CustomerFilterParameterPatch())
-            .applyTo(updatedList[index] as CustomerFilterParameter);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  CustomerFilterParameterPatch withCreatedAt(DateOperators? value) {
-    patchMap[CustomerFilterParameter$.createdAt] = value;
-    return this;
-  }
-
-  CustomerFilterParameterPatch withCreatedAtPatch(DateOperatorsPatch patch) {
-    patchMap[CustomerFilterParameter$.createdAt] = patch;
-    return this;
-  }
-
-  CustomerFilterParameterPatch withCreatedAtPatchFunc(
-    DateOperatorsPatch Function(DateOperatorsPatch) patch,
-  ) {
-    patchMap[CustomerFilterParameter$.createdAt] = (dynamic current) {
-      var currentPatch = DateOperatorsPatch();
-      return patch(currentPatch).applyTo(current as DateOperators);
-    };
-    return this;
-  }
-
-  CustomerFilterParameterPatch withEmailAddress(StringOperators? value) {
-    patchMap[CustomerFilterParameter$.emailAddress] = value;
-    return this;
-  }
-
-  CustomerFilterParameterPatch withEmailAddressPatch(
-    StringOperatorsPatch patch,
-  ) {
-    patchMap[CustomerFilterParameter$.emailAddress] = patch;
-    return this;
-  }
-
-  CustomerFilterParameterPatch withEmailAddressPatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[CustomerFilterParameter$.emailAddress] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
-
-  CustomerFilterParameterPatch withFirstName(StringOperators? value) {
-    patchMap[CustomerFilterParameter$.firstName] = value;
-    return this;
-  }
-
-  CustomerFilterParameterPatch withFirstNamePatch(StringOperatorsPatch patch) {
-    patchMap[CustomerFilterParameter$.firstName] = patch;
-    return this;
-  }
-
-  CustomerFilterParameterPatch withFirstNamePatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[CustomerFilterParameter$.firstName] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
-
-  CustomerFilterParameterPatch withId(IdOperators? value) {
-    patchMap[CustomerFilterParameter$.id] = value;
-    return this;
-  }
-
-  CustomerFilterParameterPatch withIdPatch(IdOperatorsPatch patch) {
-    patchMap[CustomerFilterParameter$.id] = patch;
-    return this;
-  }
-
-  CustomerFilterParameterPatch withIdPatchFunc(
-    IdOperatorsPatch Function(IdOperatorsPatch) patch,
-  ) {
-    patchMap[CustomerFilterParameter$.id] = (dynamic current) {
-      var currentPatch = IdOperatorsPatch();
-      return patch(currentPatch).applyTo(current as IdOperators);
-    };
-    return this;
-  }
-
-  CustomerFilterParameterPatch withLastName(StringOperators? value) {
-    patchMap[CustomerFilterParameter$.lastName] = value;
-    return this;
-  }
-
-  CustomerFilterParameterPatch withLastNamePatch(StringOperatorsPatch patch) {
-    patchMap[CustomerFilterParameter$.lastName] = patch;
-    return this;
-  }
-
-  CustomerFilterParameterPatch withLastNamePatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[CustomerFilterParameter$.lastName] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
-
-  CustomerFilterParameterPatch withPhoneNumber(StringOperators? value) {
-    patchMap[CustomerFilterParameter$.phoneNumber] = value;
-    return this;
-  }
-
-  CustomerFilterParameterPatch withPhoneNumberPatch(
-    StringOperatorsPatch patch,
-  ) {
-    patchMap[CustomerFilterParameter$.phoneNumber] = patch;
-    return this;
-  }
-
-  CustomerFilterParameterPatch withPhoneNumberPatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[CustomerFilterParameter$.phoneNumber] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
-
-  CustomerFilterParameterPatch withTitle(StringOperators? value) {
-    patchMap[CustomerFilterParameter$.title] = value;
-    return this;
-  }
-
-  CustomerFilterParameterPatch withTitlePatch(StringOperatorsPatch patch) {
-    patchMap[CustomerFilterParameter$.title] = patch;
-    return this;
-  }
-
-  CustomerFilterParameterPatch withTitlePatchFunc(
-    StringOperatorsPatch Function(StringOperatorsPatch) patch,
-  ) {
-    patchMap[CustomerFilterParameter$.title] = (dynamic current) {
-      var currentPatch = StringOperatorsPatch();
-      return patch(currentPatch).applyTo(current as StringOperators);
-    };
-    return this;
-  }
-
-  CustomerFilterParameterPatch withUpdatedAt(DateOperators? value) {
-    patchMap[CustomerFilterParameter$.updatedAt] = value;
-    return this;
-  }
-
-  CustomerFilterParameterPatch withUpdatedAtPatch(DateOperatorsPatch patch) {
-    patchMap[CustomerFilterParameter$.updatedAt] = patch;
-    return this;
-  }
-
-  CustomerFilterParameterPatch withUpdatedAtPatchFunc(
-    DateOperatorsPatch Function(DateOperatorsPatch) patch,
-  ) {
-    patchMap[CustomerFilterParameter$.updatedAt] = (dynamic current) {
-      var currentPatch = DateOperatorsPatch();
-      return patch(currentPatch).applyTo(current as DateOperators);
-    };
-    return this;
+  @override
+  CustomerFilterParameter call({
+    Object? and = _sentinel,
+    Object? or = _sentinel,
+    Object? createdAt = _sentinel,
+    Object? emailAddress = _sentinel,
+    Object? firstName = _sentinel,
+    Object? id = _sentinel,
+    Object? lastName = _sentinel,
+    Object? phoneNumber = _sentinel,
+    Object? title = _sentinel,
+    Object? updatedAt = _sentinel,
+  }) {
+    _value;
+    return CustomerFilterParameter.fromTrusted(
+      and: _zorphyCopyWithIdentical(and, _sentinel)
+          ? _value.and
+          : and as List<CustomerFilterParameter>?,
+      or: _zorphyCopyWithIdentical(or, _sentinel)
+          ? _value.or
+          : or as List<CustomerFilterParameter>?,
+      createdAt: _zorphyCopyWithIdentical(createdAt, _sentinel)
+          ? _value.createdAt
+          : createdAt as DateOperators?,
+      emailAddress: _zorphyCopyWithIdentical(emailAddress, _sentinel)
+          ? _value.emailAddress
+          : emailAddress as StringOperators?,
+      firstName: _zorphyCopyWithIdentical(firstName, _sentinel)
+          ? _value.firstName
+          : firstName as StringOperators?,
+      id: _zorphyCopyWithIdentical(id, _sentinel)
+          ? _value.id
+          : id as IdOperators?,
+      lastName: _zorphyCopyWithIdentical(lastName, _sentinel)
+          ? _value.lastName
+          : lastName as StringOperators?,
+      phoneNumber: _zorphyCopyWithIdentical(phoneNumber, _sentinel)
+          ? _value.phoneNumber
+          : phoneNumber as StringOperators?,
+      title: _zorphyCopyWithIdentical(title, _sentinel)
+          ? _value.title
+          : title as StringOperators?,
+      updatedAt: _zorphyCopyWithIdentical(updatedAt, _sentinel)
+          ? _value.updatedAt
+          : updatedAt as DateOperators?,
+    );
   }
 }
 
-/// Field descriptors for [CustomerFilterParameter] query construction
+class CustomerFilterParameterMockData {
+  CustomerFilterParameterMockData._();
+
+  static CustomerFilterParameter single({int seed = 0, int depth = 0}) {
+    return CustomerFilterParameter.fromTrusted(and: [], or: []);
+  }
+
+  static CustomerFilterParameter? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<CustomerFilterParameter> list({int count = 10}) {
+    return List<CustomerFilterParameter>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [CustomerFilterParameter] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `CustomerFilterParameter.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class CustomerFilterParameterLenses {
+  const CustomerFilterParameterLenses();
+
+  ZorphyLens<CustomerFilterParameter, List<CustomerFilterParameter>?> get and =>
+      const ZorphyLens<CustomerFilterParameter, List<CustomerFilterParameter>?>(
+        path: CustomerFilterParameter.andPointer,
+        get: _getAnd,
+        set: _setAnd,
+      );
+
+  static List<CustomerFilterParameter>? _getAnd(CustomerFilterParameter root) =>
+      root.and;
+
+  static CustomerFilterParameter _setAnd(
+    CustomerFilterParameter root,
+    List<CustomerFilterParameter>? value,
+  ) => root.copyWith(and: value);
+
+  ZorphyLens<CustomerFilterParameter, List<CustomerFilterParameter>?> get or =>
+      const ZorphyLens<CustomerFilterParameter, List<CustomerFilterParameter>?>(
+        path: CustomerFilterParameter.orPointer,
+        get: _getOr,
+        set: _setOr,
+      );
+
+  static List<CustomerFilterParameter>? _getOr(CustomerFilterParameter root) =>
+      root.or;
+
+  static CustomerFilterParameter _setOr(
+    CustomerFilterParameter root,
+    List<CustomerFilterParameter>? value,
+  ) => root.copyWith(or: value);
+
+  ZorphyLens<CustomerFilterParameter, DateOperators?> get createdAt =>
+      const ZorphyLens<CustomerFilterParameter, DateOperators?>(
+        path: CustomerFilterParameter.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static DateOperators? _getCreatedAt(CustomerFilterParameter root) =>
+      root.createdAt;
+
+  static CustomerFilterParameter _setCreatedAt(
+    CustomerFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(createdAt: value);
+
+  ZorphyLens<CustomerFilterParameter, StringOperators?> get emailAddress =>
+      const ZorphyLens<CustomerFilterParameter, StringOperators?>(
+        path: CustomerFilterParameter.emailAddressPointer,
+        get: _getEmailAddress,
+        set: _setEmailAddress,
+      );
+
+  static StringOperators? _getEmailAddress(CustomerFilterParameter root) =>
+      root.emailAddress;
+
+  static CustomerFilterParameter _setEmailAddress(
+    CustomerFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(emailAddress: value);
+
+  ZorphyLens<CustomerFilterParameter, StringOperators?> get firstName =>
+      const ZorphyLens<CustomerFilterParameter, StringOperators?>(
+        path: CustomerFilterParameter.firstNamePointer,
+        get: _getFirstName,
+        set: _setFirstName,
+      );
+
+  static StringOperators? _getFirstName(CustomerFilterParameter root) =>
+      root.firstName;
+
+  static CustomerFilterParameter _setFirstName(
+    CustomerFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(firstName: value);
+
+  ZorphyLens<CustomerFilterParameter, IdOperators?> get id =>
+      const ZorphyLens<CustomerFilterParameter, IdOperators?>(
+        path: CustomerFilterParameter.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static IdOperators? _getId(CustomerFilterParameter root) => root.id;
+
+  static CustomerFilterParameter _setId(
+    CustomerFilterParameter root,
+    IdOperators? value,
+  ) => root.copyWith(id: value);
+
+  ZorphyLens<CustomerFilterParameter, StringOperators?> get lastName =>
+      const ZorphyLens<CustomerFilterParameter, StringOperators?>(
+        path: CustomerFilterParameter.lastNamePointer,
+        get: _getLastName,
+        set: _setLastName,
+      );
+
+  static StringOperators? _getLastName(CustomerFilterParameter root) =>
+      root.lastName;
+
+  static CustomerFilterParameter _setLastName(
+    CustomerFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(lastName: value);
+
+  ZorphyLens<CustomerFilterParameter, StringOperators?> get phoneNumber =>
+      const ZorphyLens<CustomerFilterParameter, StringOperators?>(
+        path: CustomerFilterParameter.phoneNumberPointer,
+        get: _getPhoneNumber,
+        set: _setPhoneNumber,
+      );
+
+  static StringOperators? _getPhoneNumber(CustomerFilterParameter root) =>
+      root.phoneNumber;
+
+  static CustomerFilterParameter _setPhoneNumber(
+    CustomerFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(phoneNumber: value);
+
+  ZorphyLens<CustomerFilterParameter, StringOperators?> get title =>
+      const ZorphyLens<CustomerFilterParameter, StringOperators?>(
+        path: CustomerFilterParameter.titlePointer,
+        get: _getTitle,
+        set: _setTitle,
+      );
+
+  static StringOperators? _getTitle(CustomerFilterParameter root) => root.title;
+
+  static CustomerFilterParameter _setTitle(
+    CustomerFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(title: value);
+
+  ZorphyLens<CustomerFilterParameter, DateOperators?> get updatedAt =>
+      const ZorphyLens<CustomerFilterParameter, DateOperators?>(
+        path: CustomerFilterParameter.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static DateOperators? _getUpdatedAt(CustomerFilterParameter root) =>
+      root.updatedAt;
+
+  static CustomerFilterParameter _setUpdatedAt(
+    CustomerFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(updatedAt: value);
+}
+
+/// Typed field descriptors over [CustomerFilterParameter] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `CustomerFilterParameterFields.all`.
 abstract final class CustomerFilterParameterFields {
-  static const and =
-      Field<CustomerFilterParameter, List<CustomerFilterParameter>?>(
-        'and',
-        _$and,
+  static const ZorphyField<
+    CustomerFilterParameter,
+    List<CustomerFilterParameter>?
+  >
+  and = ZorphyField<CustomerFilterParameter, List<CustomerFilterParameter>?>(
+    name: 'and',
+    jsonKey: 'and',
+    pointer: CustomerFilterParameter.andPointer,
+    get: _getAnd,
+    set: _setAnd,
+  );
+
+  static const ZorphyField<
+    CustomerFilterParameter,
+    List<CustomerFilterParameter>?
+  >
+  or = ZorphyField<CustomerFilterParameter, List<CustomerFilterParameter>?>(
+    name: 'or',
+    jsonKey: 'or',
+    pointer: CustomerFilterParameter.orPointer,
+    get: _getOr,
+    set: _setOr,
+  );
+
+  static const ZorphyField<CustomerFilterParameter, DateOperators?> createdAt =
+      ZorphyField<CustomerFilterParameter, DateOperators?>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: CustomerFilterParameter.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
       );
 
-  static const or =
-      Field<CustomerFilterParameter, List<CustomerFilterParameter>?>(
-        'or',
-        _$or,
+  static const ZorphyField<CustomerFilterParameter, StringOperators?>
+  emailAddress = ZorphyField<CustomerFilterParameter, StringOperators?>(
+    name: 'emailAddress',
+    jsonKey: 'emailAddress',
+    pointer: CustomerFilterParameter.emailAddressPointer,
+    get: _getEmailAddress,
+    set: _setEmailAddress,
+  );
+
+  static const ZorphyField<CustomerFilterParameter, StringOperators?>
+  firstName = ZorphyField<CustomerFilterParameter, StringOperators?>(
+    name: 'firstName',
+    jsonKey: 'firstName',
+    pointer: CustomerFilterParameter.firstNamePointer,
+    get: _getFirstName,
+    set: _setFirstName,
+  );
+
+  static const ZorphyField<CustomerFilterParameter, IdOperators?> id =
+      ZorphyField<CustomerFilterParameter, IdOperators?>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: CustomerFilterParameter.idPointer,
+        get: _getId,
+        set: _setId,
       );
 
-  static const createdAt = Field<CustomerFilterParameter, DateOperators?>(
-    'createdAt',
-    _$createdAt,
+  static const ZorphyField<CustomerFilterParameter, StringOperators?> lastName =
+      ZorphyField<CustomerFilterParameter, StringOperators?>(
+        name: 'lastName',
+        jsonKey: 'lastName',
+        pointer: CustomerFilterParameter.lastNamePointer,
+        get: _getLastName,
+        set: _setLastName,
+      );
+
+  static const ZorphyField<CustomerFilterParameter, StringOperators?>
+  phoneNumber = ZorphyField<CustomerFilterParameter, StringOperators?>(
+    name: 'phoneNumber',
+    jsonKey: 'phoneNumber',
+    pointer: CustomerFilterParameter.phoneNumberPointer,
+    get: _getPhoneNumber,
+    set: _setPhoneNumber,
   );
 
-  static const emailAddress = Field<CustomerFilterParameter, StringOperators?>(
-    'emailAddress',
-    _$emailAddress,
-  );
+  static const ZorphyField<CustomerFilterParameter, StringOperators?> title =
+      ZorphyField<CustomerFilterParameter, StringOperators?>(
+        name: 'title',
+        jsonKey: 'title',
+        pointer: CustomerFilterParameter.titlePointer,
+        get: _getTitle,
+        set: _setTitle,
+      );
 
-  static const firstName = Field<CustomerFilterParameter, StringOperators?>(
-    'firstName',
-    _$firstName,
-  );
+  static const ZorphyField<CustomerFilterParameter, DateOperators?> updatedAt =
+      ZorphyField<CustomerFilterParameter, DateOperators?>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: CustomerFilterParameter.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
 
-  static const id = Field<CustomerFilterParameter, IdOperators?>('id', _$id);
+  static final List<ZorphyField<CustomerFilterParameter, Object?>> all =
+      List.unmodifiable([
+        and.asObject,
+        or.asObject,
+        createdAt.asObject,
+        emailAddress.asObject,
+        firstName.asObject,
+        id.asObject,
+        lastName.asObject,
+        phoneNumber.asObject,
+        title.asObject,
+        updatedAt.asObject,
+      ]);
 
-  static const lastName = Field<CustomerFilterParameter, StringOperators?>(
-    'lastName',
-    _$lastName,
-  );
+  static List<CustomerFilterParameter>? _getAnd(CustomerFilterParameter root) =>
+      root.and;
 
-  static const phoneNumber = Field<CustomerFilterParameter, StringOperators?>(
-    'phoneNumber',
-    _$phoneNumber,
-  );
+  static CustomerFilterParameter _setAnd(
+    CustomerFilterParameter root,
+    List<CustomerFilterParameter>? value,
+  ) => root.copyWith(and: value);
 
-  static const title = Field<CustomerFilterParameter, StringOperators?>(
-    'title',
-    _$title,
-  );
+  static List<CustomerFilterParameter>? _getOr(CustomerFilterParameter root) =>
+      root.or;
 
-  static const updatedAt = Field<CustomerFilterParameter, DateOperators?>(
-    'updatedAt',
-    _$updatedAt,
-  );
+  static CustomerFilterParameter _setOr(
+    CustomerFilterParameter root,
+    List<CustomerFilterParameter>? value,
+  ) => root.copyWith(or: value);
 
-  static List<CustomerFilterParameter>? _$and(CustomerFilterParameter e) {
-    return e.and;
-  }
+  static DateOperators? _getCreatedAt(CustomerFilterParameter root) =>
+      root.createdAt;
 
-  static List<CustomerFilterParameter>? _$or(CustomerFilterParameter e) {
-    return e.or;
-  }
+  static CustomerFilterParameter _setCreatedAt(
+    CustomerFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(createdAt: value);
 
-  static DateOperators? _$createdAt(CustomerFilterParameter e) {
-    return e.createdAt;
-  }
+  static StringOperators? _getEmailAddress(CustomerFilterParameter root) =>
+      root.emailAddress;
 
-  static StringOperators? _$emailAddress(CustomerFilterParameter e) {
-    return e.emailAddress;
-  }
+  static CustomerFilterParameter _setEmailAddress(
+    CustomerFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(emailAddress: value);
 
-  static StringOperators? _$firstName(CustomerFilterParameter e) {
-    return e.firstName;
-  }
+  static StringOperators? _getFirstName(CustomerFilterParameter root) =>
+      root.firstName;
 
-  static IdOperators? _$id(CustomerFilterParameter e) {
-    return e.id;
-  }
+  static CustomerFilterParameter _setFirstName(
+    CustomerFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(firstName: value);
 
-  static StringOperators? _$lastName(CustomerFilterParameter e) {
-    return e.lastName;
-  }
+  static IdOperators? _getId(CustomerFilterParameter root) => root.id;
 
-  static StringOperators? _$phoneNumber(CustomerFilterParameter e) {
-    return e.phoneNumber;
-  }
+  static CustomerFilterParameter _setId(
+    CustomerFilterParameter root,
+    IdOperators? value,
+  ) => root.copyWith(id: value);
 
-  static StringOperators? _$title(CustomerFilterParameter e) {
-    return e.title;
-  }
+  static StringOperators? _getLastName(CustomerFilterParameter root) =>
+      root.lastName;
 
-  static DateOperators? _$updatedAt(CustomerFilterParameter e) {
-    return e.updatedAt;
-  }
-}
+  static CustomerFilterParameter _setLastName(
+    CustomerFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(lastName: value);
 
-extension CustomerFilterParameterCompareE on CustomerFilterParameter {
-  Map<String, dynamic> compareToCustomerFilterParameter(
-    CustomerFilterParameter other,
-  ) {
-    final Map<String, dynamic> diff = {};
+  static StringOperators? _getPhoneNumber(CustomerFilterParameter root) =>
+      root.phoneNumber;
 
-    if (and != other.and) {
-      diff['and'] = () => other.and;
-    }
+  static CustomerFilterParameter _setPhoneNumber(
+    CustomerFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(phoneNumber: value);
 
-    if (or != other.or) {
-      diff['or'] = () => other.or;
-    }
+  static StringOperators? _getTitle(CustomerFilterParameter root) => root.title;
 
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
+  static CustomerFilterParameter _setTitle(
+    CustomerFilterParameter root,
+    StringOperators? value,
+  ) => root.copyWith(title: value);
 
-    if (emailAddress != other.emailAddress) {
-      diff['emailAddress'] = () => other.emailAddress;
-    }
+  static DateOperators? _getUpdatedAt(CustomerFilterParameter root) =>
+      root.updatedAt;
 
-    if (firstName != other.firstName) {
-      diff['firstName'] = () => other.firstName;
-    }
-
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
-
-    if (lastName != other.lastName) {
-      diff['lastName'] = () => other.lastName;
-    }
-
-    if (phoneNumber != other.phoneNumber) {
-      diff['phoneNumber'] = () => other.phoneNumber;
-    }
-
-    if (title != other.title) {
-      diff['title'] = () => other.title;
-    }
-
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
-    }
-    return diff;
-  }
+  static CustomerFilterParameter _setUpdatedAt(
+    CustomerFilterParameter root,
+    DateOperators? value,
+  ) => root.copyWith(updatedAt: value);
 }

@@ -4,11 +4,10 @@ import '../enums/language_code.dart';
 import '../region_translation/region_translation.dart';
 
 part 'country.zorphy.dart';
-part 'country.g.dart';
 
 /// Vendure `Country` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $Country {
   String get code;
   DateTime get createdAt;

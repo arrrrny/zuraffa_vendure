@@ -1,26 +1,26 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'collection_list_options.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class CollectionListOptions {
-  CollectionListOptions({
-    CollectionFilterParameter? this.filter,
-    LogicalOperator? this.filterOperator,
-    int? this.skip,
-    CollectionSortParameter? this.sort,
-    int? this.take,
-    bool? this.topLevelOnly,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class CollectionListOptions implements ZorphyValueBase {
+  const CollectionListOptions.fromTrusted({
+    this.filter,
+    this.filterOperator,
+    this.skip,
+    this.sort,
+    this.take,
+    this.topLevelOnly,
   });
-
-  factory CollectionListOptions.fromJson(Map<String, dynamic> json) =>
-      _$CollectionListOptionsFromJson(json);
 
   final CollectionFilterParameter? filter;
 
@@ -34,450 +34,628 @@ class CollectionListOptions {
 
   final bool? topLevelOnly;
 
-  CollectionListOptions copyWith({
-    CollectionFilterParameter? filter,
-    LogicalOperator? filterOperator,
-    int? skip,
-    CollectionSortParameter? sort,
-    int? take,
-    bool? topLevelOnly,
-  }) {
-    return CollectionListOptions(
-      filter: filter ?? this.filter,
-      filterOperator: filterOperator ?? this.filterOperator,
-      skip: skip ?? this.skip,
-      sort: sort ?? this.sort,
-      take: take ?? this.take,
-      topLevelOnly: topLevelOnly ?? this.topLevelOnly,
-    );
-  }
+  static const CollectionListOptionsLenses lenses =
+      CollectionListOptionsLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  CollectionListOptions copyWithField<T>(
-    Field<CollectionListOptions, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'filter':
-        return copyWith(filter: value as CollectionFilterParameter?);
-      case 'filterOperator':
-        return copyWith(filterOperator: value as LogicalOperator?);
-      case 'skip':
-        return copyWith(skip: value as int?);
-      case 'sort':
-        return copyWith(sort: value as CollectionSortParameter?);
-      case 'take':
-        return copyWith(take: value as int?);
-      case 'topLevelOnly':
-        return copyWith(topLevelOnly: value as bool?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'CollectionListOptions has no settable field with this name',
-        );
-    }
-  }
+  static const String filterPointer = '/filter';
 
-  CollectionListOptions copyWithCollectionListOptions({
-    CollectionFilterParameter? filter,
-    LogicalOperator? filterOperator,
-    int? skip,
-    CollectionSortParameter? sort,
-    int? take,
-    bool? topLevelOnly,
-  }) {
-    return copyWith(
-      filter: filter,
-      filterOperator: filterOperator,
-      skip: skip,
-      sort: sort,
-      take: take,
-      topLevelOnly: topLevelOnly,
-    );
-  }
+  static const String filterOperatorPointer = '/filterOperator';
 
-  CollectionListOptions patchWithCollectionListOptions([
-    CollectionListOptionsPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? CollectionListOptionsPatch();
-    final _patchMap = _patcher.patchMap;
-    return CollectionListOptions(
-      filter: _patchMap.containsKey(CollectionListOptions$.filter)
-          ? ((_patchMap[CollectionListOptions$.filter] is Function)
-                    ? _patchMap[CollectionListOptions$.filter](this.filter)
-                    : (_patchMap[CollectionListOptions$.filter] is Patch)
-                    ? _patchMap[CollectionListOptions$.filter].applyTo(
-                        this.filter,
-                      )
-                    : _patchMap[CollectionListOptions$.filter])
-                as CollectionFilterParameter?
-          : this.filter,
-      filterOperator:
-          _patchMap.containsKey(CollectionListOptions$.filterOperator)
-          ? ((_patchMap[CollectionListOptions$.filterOperator] is Function)
-                    ? _patchMap[CollectionListOptions$.filterOperator](
-                        this.filterOperator,
-                      )
-                    : (_patchMap[CollectionListOptions$.filterOperator]
-                          is Patch)
-                    ? _patchMap[CollectionListOptions$.filterOperator].applyTo(
-                        this.filterOperator,
-                      )
-                    : _patchMap[CollectionListOptions$.filterOperator])
-                as LogicalOperator?
-          : this.filterOperator,
-      skip: _patchMap.containsKey(CollectionListOptions$.skip)
-          ? ((_patchMap[CollectionListOptions$.skip] is Function)
-                    ? _patchMap[CollectionListOptions$.skip](this.skip)
-                    : (_patchMap[CollectionListOptions$.skip] is Patch)
-                    ? _patchMap[CollectionListOptions$.skip].applyTo(this.skip)
-                    : _patchMap[CollectionListOptions$.skip])
-                as int?
-          : this.skip,
-      sort: _patchMap.containsKey(CollectionListOptions$.sort)
-          ? ((_patchMap[CollectionListOptions$.sort] is Function)
-                    ? _patchMap[CollectionListOptions$.sort](this.sort)
-                    : (_patchMap[CollectionListOptions$.sort] is Patch)
-                    ? _patchMap[CollectionListOptions$.sort].applyTo(this.sort)
-                    : _patchMap[CollectionListOptions$.sort])
-                as CollectionSortParameter?
-          : this.sort,
-      take: _patchMap.containsKey(CollectionListOptions$.take)
-          ? ((_patchMap[CollectionListOptions$.take] is Function)
-                    ? _patchMap[CollectionListOptions$.take](this.take)
-                    : (_patchMap[CollectionListOptions$.take] is Patch)
-                    ? _patchMap[CollectionListOptions$.take].applyTo(this.take)
-                    : _patchMap[CollectionListOptions$.take])
-                as int?
-          : this.take,
-      topLevelOnly: _patchMap.containsKey(CollectionListOptions$.topLevelOnly)
-          ? ((_patchMap[CollectionListOptions$.topLevelOnly] is Function)
-                    ? _patchMap[CollectionListOptions$.topLevelOnly](
-                        this.topLevelOnly,
-                      )
-                    : (_patchMap[CollectionListOptions$.topLevelOnly] is Patch)
-                    ? _patchMap[CollectionListOptions$.topLevelOnly].applyTo(
-                        this.topLevelOnly,
-                      )
-                    : _patchMap[CollectionListOptions$.topLevelOnly])
-                as bool?
-          : this.topLevelOnly,
-    );
-  }
+  static const String skipPointer = '/skip';
+
+  static const String sortPointer = '/sort';
+
+  static const String takePointer = '/take';
+
+  static const String topLevelOnlyPointer = '/topLevelOnly';
+
+  CollectionListOptionsCopyWith get copyWith =>
+      _CollectionListOptionsCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is CollectionListOptions &&
-        filter == other.filter &&
-        filterOperator == other.filterOperator &&
-        skip == other.skip &&
-        sort == other.sort &&
-        take == other.take &&
-        topLevelOnly == other.topLevelOnly;
+        this.filter == other.filter &&
+        this.filterOperator == other.filterOperator &&
+        this.skip == other.skip &&
+        this.sort == other.sort &&
+        this.take == other.take &&
+        this.topLevelOnly == other.topLevelOnly;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.filter,
-      this.filterOperator,
-      this.skip,
-      this.sort,
-      this.take,
-      this.topLevelOnly,
+  int get hashCode =>
+      Object.hashAll([filter, filterOperator, skip, sort, take, topLevelOnly]);
+
+  @override
+  String toString() =>
+      'CollectionListOptions(filter: ${filter}, filterOperator: ${filterOperator}, skip: ${skip}, sort: ${sort}, take: ${take}, topLevelOnly: ${topLevelOnly})';
+
+  static ZorphyBoundaryResult<CollectionListOptions> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<CollectionListOptions>(
+        targetType: 'CollectionListOptions',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'filter',
+          'filterOperator',
+          'skip',
+          'sort',
+          'take',
+          'topLevelOnly',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_filter = rawMap['filter'];
+    CollectionFilterParameter? _filter;
+    if (raw_filter != null) {
+      final map_filter = _boundaryObject(raw_filter, filterPointer, violations);
+      if (map_filter != null) {
+        CollectionFilterParameter.fromWire(
+          map_filter,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _filter = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, filterPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_filterOperator = rawMap['filterOperator'];
+    LogicalOperator? _filterOperator;
+    if (raw_filterOperator != null) {
+      _filterOperator = ZorphyPatchWire.enumByName<LogicalOperator>(
+        LogicalOperator.values,
+        raw_filterOperator,
+        filterOperatorPointer,
+        violations,
+      );
+    }
+    final Object? raw_skip = rawMap['skip'];
+    int? _skip;
+    if (raw_skip != null) {
+      _skip = _boundaryAs<int>(raw_skip, skipPointer, violations);
+    }
+    final Object? raw_sort = rawMap['sort'];
+    CollectionSortParameter? _sort;
+    if (raw_sort != null) {
+      final map_sort = _boundaryObject(raw_sort, sortPointer, violations);
+      if (map_sort != null) {
+        CollectionSortParameter.fromWire(
+          map_sort,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _sort = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, sortPointer)),
+        );
+      }
+    }
+    final Object? raw_take = rawMap['take'];
+    int? _take;
+    if (raw_take != null) {
+      _take = _boundaryAs<int>(raw_take, takePointer, violations);
+    }
+    final Object? raw_topLevelOnly = rawMap['topLevelOnly'];
+    bool? _topLevelOnly;
+    if (raw_topLevelOnly != null) {
+      _topLevelOnly = _boundaryAs<bool>(
+        raw_topLevelOnly,
+        topLevelOnlyPointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<CollectionListOptions>(
+        targetType: 'CollectionListOptions',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<CollectionListOptions>(
+      CollectionListOptions.fromTrusted(
+        filter: _filter,
+        filterOperator: _filterOperator,
+        skip: _skip,
+        sort: _sort,
+        take: _take,
+        topLevelOnly: _topLevelOnly,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'CollectionListOptions(' +
-        'filter: ${filter}' +
-        ', ' +
-        'filterOperator: ${filterOperator}' +
-        ', ' +
-        'skip: ${skip}' +
-        ', ' +
-        'sort: ${sort}' +
-        ', ' +
-        'take: ${take}' +
-        ', ' +
-        'topLevelOnly: ${topLevelOnly})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$CollectionListOptionsToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding CollectionListOptions',
+      );
     }
-    return json;
-  }
-}
-
-extension CollectionListOptionsPropertyHelpers on CollectionListOptions {
-  bool get hasFilter {
-    return this.filter != null;
-  }
-
-  bool get noFilter {
-    return this.filter == null;
-  }
-
-  CollectionFilterParameter get filterRequired {
-    return this.filter ?? (throw StateError('filter is required but was null'));
-  }
-
-  bool get hasFilterOperator {
-    return this.filterOperator != null;
-  }
-
-  bool get noFilterOperator {
-    return this.filterOperator == null;
-  }
-
-  LogicalOperator get filterOperatorRequired {
-    return this.filterOperator ??
-        (throw StateError('filterOperator is required but was null'));
+    final map = <String, Object?>{};
+    final _filter = this.filter;
+    if (_filter != null) {
+      map['filter'] = _filter.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _filterOperator = this.filterOperator;
+    if (_filterOperator != null) {
+      map['filterOperator'] = _filterOperator.name;
+    }
+    final _skip = this.skip;
+    if (_skip != null) {
+      map['skip'] = _skip;
+    }
+    final _sort = this.sort;
+    if (_sort != null) {
+      map['sort'] = _sort.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _take = this.take;
+    if (_take != null) {
+      map['take'] = _take;
+    }
+    final _topLevelOnly = this.topLevelOnly;
+    if (_topLevelOnly != null) {
+      map['topLevelOnly'] = _topLevelOnly;
+    }
+    return map;
   }
 
-  bool get isFilterOperatorAnd {
-    return this.filterOperator == LogicalOperator.and;
+  static ZorphyBoundaryResult<CollectionListOptions> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return CollectionListOptions.fromWire(json);
   }
 
-  bool get isFilterOperatorOr {
-    return this.filterOperator == LogicalOperator.or;
-  }
-
-  bool get hasSkip {
-    return this.skip != null;
-  }
-
-  bool get noSkip {
-    return this.skip == null;
-  }
-
-  int get skipRequired {
-    return this.skip ?? (throw StateError('skip is required but was null'));
-  }
-
-  bool get hasSort {
-    return this.sort != null;
-  }
-
-  bool get noSort {
-    return this.sort == null;
-  }
-
-  CollectionSortParameter get sortRequired {
-    return this.sort ?? (throw StateError('sort is required but was null'));
-  }
-
-  bool get hasTake {
-    return this.take != null;
-  }
-
-  bool get noTake {
-    return this.take == null;
-  }
-
-  int get takeRequired {
-    return this.take ?? (throw StateError('take is required but was null'));
-  }
-
-  bool get hasTopLevelOnly {
-    return this.topLevelOnly != null;
-  }
-
-  bool get noTopLevelOnly {
-    return this.topLevelOnly == null;
-  }
-
-  bool get topLevelOnlyRequired {
-    return this.topLevelOnly ??
-        (throw StateError('topLevelOnly is required but was null'));
-  }
-}
-
-extension CollectionListOptionsSerialization on CollectionListOptions {
   Map<String, dynamic> toJson() {
-    return _$CollectionListOptionsToJson(this);
-  }
-}
-
-enum CollectionListOptions$ {
-  filter,
-  filterOperator,
-  skip,
-  sort,
-  take,
-  topLevelOnly,
-}
-
-class CollectionListOptionsPatch
-    extends PatchBase<CollectionListOptions, CollectionListOptions$> {
-  CollectionListOptions applyTo(CollectionListOptions entity) {
-    return entity.patchWithCollectionListOptions(this);
+    return toWire();
   }
 
-  CollectionListOptionsPatch withFilter(CollectionFilterParameter? value) {
-    patchMap[CollectionListOptions$.filter] = value;
-    return this;
-  }
-
-  CollectionListOptionsPatch withFilterPatch(
-    CollectionFilterParameterPatch patch,
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [CollectionListOptions].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<CollectionListOptions, Object?>? resolvePath(
+    String pointer,
   ) {
-    patchMap[CollectionListOptions$.filter] = patch;
-    return this;
-  }
-
-  CollectionListOptionsPatch withFilterPatchFunc(
-    CollectionFilterParameterPatch Function(CollectionFilterParameterPatch)
-    patch,
-  ) {
-    patchMap[CollectionListOptions$.filter] = (dynamic current) {
-      var currentPatch = CollectionFilterParameterPatch();
-      return patch(currentPatch).applyTo(current as CollectionFilterParameter);
+    return switch (pointer) {
+      filterPointer => ZorphyLens<CollectionListOptions, Object?>(
+        path: filterPointer,
+        get: (root) => root.filter,
+        set: (root, value) =>
+            root.copyWith(filter: value as CollectionFilterParameter?),
+      ),
+      filterOperatorPointer => ZorphyLens<CollectionListOptions, Object?>(
+        path: filterOperatorPointer,
+        get: (root) => root.filterOperator,
+        set: (root, value) =>
+            root.copyWith(filterOperator: value as LogicalOperator?),
+      ),
+      skipPointer => ZorphyLens<CollectionListOptions, Object?>(
+        path: skipPointer,
+        get: (root) => root.skip,
+        set: (root, value) => root.copyWith(skip: value as int?),
+      ),
+      sortPointer => ZorphyLens<CollectionListOptions, Object?>(
+        path: sortPointer,
+        get: (root) => root.sort,
+        set: (root, value) =>
+            root.copyWith(sort: value as CollectionSortParameter?),
+      ),
+      takePointer => ZorphyLens<CollectionListOptions, Object?>(
+        path: takePointer,
+        get: (root) => root.take,
+        set: (root, value) => root.copyWith(take: value as int?),
+      ),
+      topLevelOnlyPointer => ZorphyLens<CollectionListOptions, Object?>(
+        path: topLevelOnlyPointer,
+        get: (root) => root.topLevelOnly,
+        set: (root, value) => root.copyWith(topLevelOnly: value as bool?),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  CollectionListOptionsPatch withFilterOperator(LogicalOperator? value) {
-    patchMap[CollectionListOptions$.filterOperator] = value;
-    return this;
-  }
-
-  CollectionListOptionsPatch withSkip(int? value) {
-    patchMap[CollectionListOptions$.skip] = value;
-    return this;
-  }
-
-  CollectionListOptionsPatch withSort(CollectionSortParameter? value) {
-    patchMap[CollectionListOptions$.sort] = value;
-    return this;
-  }
-
-  CollectionListOptionsPatch withSortPatch(CollectionSortParameterPatch patch) {
-    patchMap[CollectionListOptions$.sort] = patch;
-    return this;
-  }
-
-  CollectionListOptionsPatch withSortPatchFunc(
-    CollectionSortParameterPatch Function(CollectionSortParameterPatch) patch,
-  ) {
-    patchMap[CollectionListOptions$.sort] = (dynamic current) {
-      var currentPatch = CollectionSortParameterPatch();
-      return patch(currentPatch).applyTo(current as CollectionSortParameter);
-    };
-    return this;
-  }
-
-  CollectionListOptionsPatch withTake(int? value) {
-    patchMap[CollectionListOptions$.take] = value;
-    return this;
-  }
-
-  CollectionListOptionsPatch withTopLevelOnly(bool? value) {
-    patchMap[CollectionListOptions$.topLevelOnly] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [CollectionListOptions] query construction
-abstract final class CollectionListOptionsFields {
-  static const filter =
-      Field<CollectionListOptions, CollectionFilterParameter?>(
-        'filter',
-        _$filter,
+abstract interface class CollectionListOptionsCopyWith {
+  CollectionListOptions call({
+    CollectionFilterParameter? filter,
+    LogicalOperator? filterOperator,
+    int? skip,
+    CollectionSortParameter? sort,
+    int? take,
+    bool? topLevelOnly,
+  });
+}
+
+final class _CollectionListOptionsCopyWith
+    implements CollectionListOptionsCopyWith {
+  const _CollectionListOptionsCopyWith(this._value);
+
+  final CollectionListOptions _value;
+
+  @override
+  CollectionListOptions call({
+    Object? filter = _sentinel,
+    Object? filterOperator = _sentinel,
+    Object? skip = _sentinel,
+    Object? sort = _sentinel,
+    Object? take = _sentinel,
+    Object? topLevelOnly = _sentinel,
+  }) {
+    _value;
+    return CollectionListOptions.fromTrusted(
+      filter: _zorphyCopyWithIdentical(filter, _sentinel)
+          ? _value.filter
+          : filter as CollectionFilterParameter?,
+      filterOperator: _zorphyCopyWithIdentical(filterOperator, _sentinel)
+          ? _value.filterOperator
+          : filterOperator as LogicalOperator?,
+      skip: _zorphyCopyWithIdentical(skip, _sentinel)
+          ? _value.skip
+          : skip as int?,
+      sort: _zorphyCopyWithIdentical(sort, _sentinel)
+          ? _value.sort
+          : sort as CollectionSortParameter?,
+      take: _zorphyCopyWithIdentical(take, _sentinel)
+          ? _value.take
+          : take as int?,
+      topLevelOnly: _zorphyCopyWithIdentical(topLevelOnly, _sentinel)
+          ? _value.topLevelOnly
+          : topLevelOnly as bool?,
+    );
+  }
+}
+
+class CollectionListOptionsMockData {
+  CollectionListOptionsMockData._();
+
+  static CollectionListOptions single({int seed = 0, int depth = 0}) {
+    return CollectionListOptions.fromTrusted(
+      filterOperator:
+          LogicalOperator.values[seed % LogicalOperator.values.length],
+      skip: seed % 97 + 159,
+      take: seed % 97 + 391,
+      topLevelOnly: (seed + 731) % 2 == 0,
+    );
+  }
+
+  static CollectionListOptions? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<CollectionListOptions> list({int count = 10}) {
+    return List<CollectionListOptions>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [CollectionListOptions] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `CollectionListOptions.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class CollectionListOptionsLenses {
+  const CollectionListOptionsLenses();
+
+  ZorphyLens<CollectionListOptions, CollectionFilterParameter?> get filter =>
+      const ZorphyLens<CollectionListOptions, CollectionFilterParameter?>(
+        path: CollectionListOptions.filterPointer,
+        get: _getFilter,
+        set: _setFilter,
       );
 
-  static const filterOperator = Field<CollectionListOptions, LogicalOperator?>(
-    'filterOperator',
-    _$filterOperator,
-  );
+  static CollectionFilterParameter? _getFilter(CollectionListOptions root) =>
+      root.filter;
 
-  static const skip = Field<CollectionListOptions, int?>('skip', _$skip);
+  static CollectionListOptions _setFilter(
+    CollectionListOptions root,
+    CollectionFilterParameter? value,
+  ) => root.copyWith(filter: value);
 
-  static const sort = Field<CollectionListOptions, CollectionSortParameter?>(
-    'sort',
-    _$sort,
-  );
+  ZorphyLens<CollectionListOptions, LogicalOperator?> get filterOperator =>
+      const ZorphyLens<CollectionListOptions, LogicalOperator?>(
+        path: CollectionListOptions.filterOperatorPointer,
+        get: _getFilterOperator,
+        set: _setFilterOperator,
+      );
 
-  static const take = Field<CollectionListOptions, int?>('take', _$take);
+  static LogicalOperator? _getFilterOperator(CollectionListOptions root) =>
+      root.filterOperator;
 
-  static const topLevelOnly = Field<CollectionListOptions, bool?>(
-    'topLevelOnly',
-    _$topLevelOnly,
-  );
+  static CollectionListOptions _setFilterOperator(
+    CollectionListOptions root,
+    LogicalOperator? value,
+  ) => root.copyWith(filterOperator: value);
 
-  static CollectionFilterParameter? _$filter(CollectionListOptions e) {
-    return e.filter;
-  }
+  ZorphyLens<CollectionListOptions, int?> get skip =>
+      const ZorphyLens<CollectionListOptions, int?>(
+        path: CollectionListOptions.skipPointer,
+        get: _getSkip,
+        set: _setSkip,
+      );
 
-  static LogicalOperator? _$filterOperator(CollectionListOptions e) {
-    return e.filterOperator;
-  }
+  static int? _getSkip(CollectionListOptions root) => root.skip;
 
-  static int? _$skip(CollectionListOptions e) {
-    return e.skip;
-  }
+  static CollectionListOptions _setSkip(
+    CollectionListOptions root,
+    int? value,
+  ) => root.copyWith(skip: value);
 
-  static CollectionSortParameter? _$sort(CollectionListOptions e) {
-    return e.sort;
-  }
+  ZorphyLens<CollectionListOptions, CollectionSortParameter?> get sort =>
+      const ZorphyLens<CollectionListOptions, CollectionSortParameter?>(
+        path: CollectionListOptions.sortPointer,
+        get: _getSort,
+        set: _setSort,
+      );
 
-  static int? _$take(CollectionListOptions e) {
-    return e.take;
-  }
+  static CollectionSortParameter? _getSort(CollectionListOptions root) =>
+      root.sort;
 
-  static bool? _$topLevelOnly(CollectionListOptions e) {
-    return e.topLevelOnly;
-  }
+  static CollectionListOptions _setSort(
+    CollectionListOptions root,
+    CollectionSortParameter? value,
+  ) => root.copyWith(sort: value);
+
+  ZorphyLens<CollectionListOptions, int?> get take =>
+      const ZorphyLens<CollectionListOptions, int?>(
+        path: CollectionListOptions.takePointer,
+        get: _getTake,
+        set: _setTake,
+      );
+
+  static int? _getTake(CollectionListOptions root) => root.take;
+
+  static CollectionListOptions _setTake(
+    CollectionListOptions root,
+    int? value,
+  ) => root.copyWith(take: value);
+
+  ZorphyLens<CollectionListOptions, bool?> get topLevelOnly =>
+      const ZorphyLens<CollectionListOptions, bool?>(
+        path: CollectionListOptions.topLevelOnlyPointer,
+        get: _getTopLevelOnly,
+        set: _setTopLevelOnly,
+      );
+
+  static bool? _getTopLevelOnly(CollectionListOptions root) =>
+      root.topLevelOnly;
+
+  static CollectionListOptions _setTopLevelOnly(
+    CollectionListOptions root,
+    bool? value,
+  ) => root.copyWith(topLevelOnly: value);
 }
 
-extension CollectionListOptionsCompareE on CollectionListOptions {
-  Map<String, dynamic> compareToCollectionListOptions(
-    CollectionListOptions other,
-  ) {
-    final Map<String, dynamic> diff = {};
+/// Typed field descriptors over [CollectionListOptions] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `CollectionListOptionsFields.all`.
+abstract final class CollectionListOptionsFields {
+  static const ZorphyField<CollectionListOptions, CollectionFilterParameter?>
+  filter = ZorphyField<CollectionListOptions, CollectionFilterParameter?>(
+    name: 'filter',
+    jsonKey: 'filter',
+    pointer: CollectionListOptions.filterPointer,
+    get: _getFilter,
+    set: _setFilter,
+  );
 
-    if (filter != other.filter) {
-      diff['filter'] = () => other.filter;
-    }
+  static const ZorphyField<CollectionListOptions, LogicalOperator?>
+  filterOperator = ZorphyField<CollectionListOptions, LogicalOperator?>(
+    name: 'filterOperator',
+    jsonKey: 'filterOperator',
+    pointer: CollectionListOptions.filterOperatorPointer,
+    get: _getFilterOperator,
+    set: _setFilterOperator,
+  );
 
-    if (filterOperator != other.filterOperator) {
-      diff['filterOperator'] = () => other.filterOperator;
-    }
+  static const ZorphyField<CollectionListOptions, int?> skip =
+      ZorphyField<CollectionListOptions, int?>(
+        name: 'skip',
+        jsonKey: 'skip',
+        pointer: CollectionListOptions.skipPointer,
+        get: _getSkip,
+        set: _setSkip,
+      );
 
-    if (skip != other.skip) {
-      diff['skip'] = () => other.skip;
-    }
+  static const ZorphyField<CollectionListOptions, CollectionSortParameter?>
+  sort = ZorphyField<CollectionListOptions, CollectionSortParameter?>(
+    name: 'sort',
+    jsonKey: 'sort',
+    pointer: CollectionListOptions.sortPointer,
+    get: _getSort,
+    set: _setSort,
+  );
 
-    if (sort != other.sort) {
-      diff['sort'] = () => other.sort;
-    }
+  static const ZorphyField<CollectionListOptions, int?> take =
+      ZorphyField<CollectionListOptions, int?>(
+        name: 'take',
+        jsonKey: 'take',
+        pointer: CollectionListOptions.takePointer,
+        get: _getTake,
+        set: _setTake,
+      );
 
-    if (take != other.take) {
-      diff['take'] = () => other.take;
-    }
+  static const ZorphyField<CollectionListOptions, bool?> topLevelOnly =
+      ZorphyField<CollectionListOptions, bool?>(
+        name: 'topLevelOnly',
+        jsonKey: 'topLevelOnly',
+        pointer: CollectionListOptions.topLevelOnlyPointer,
+        get: _getTopLevelOnly,
+        set: _setTopLevelOnly,
+      );
 
-    if (topLevelOnly != other.topLevelOnly) {
-      diff['topLevelOnly'] = () => other.topLevelOnly;
-    }
-    return diff;
-  }
+  static final List<ZorphyField<CollectionListOptions, Object?>> all =
+      List.unmodifiable([
+        filter.asObject,
+        filterOperator.asObject,
+        skip.asObject,
+        sort.asObject,
+        take.asObject,
+        topLevelOnly.asObject,
+      ]);
+
+  static CollectionFilterParameter? _getFilter(CollectionListOptions root) =>
+      root.filter;
+
+  static CollectionListOptions _setFilter(
+    CollectionListOptions root,
+    CollectionFilterParameter? value,
+  ) => root.copyWith(filter: value);
+
+  static LogicalOperator? _getFilterOperator(CollectionListOptions root) =>
+      root.filterOperator;
+
+  static CollectionListOptions _setFilterOperator(
+    CollectionListOptions root,
+    LogicalOperator? value,
+  ) => root.copyWith(filterOperator: value);
+
+  static int? _getSkip(CollectionListOptions root) => root.skip;
+
+  static CollectionListOptions _setSkip(
+    CollectionListOptions root,
+    int? value,
+  ) => root.copyWith(skip: value);
+
+  static CollectionSortParameter? _getSort(CollectionListOptions root) =>
+      root.sort;
+
+  static CollectionListOptions _setSort(
+    CollectionListOptions root,
+    CollectionSortParameter? value,
+  ) => root.copyWith(sort: value);
+
+  static int? _getTake(CollectionListOptions root) => root.take;
+
+  static CollectionListOptions _setTake(
+    CollectionListOptions root,
+    int? value,
+  ) => root.copyWith(take: value);
+
+  static bool? _getTopLevelOnly(CollectionListOptions root) =>
+      root.topLevelOnly;
+
+  static CollectionListOptions _setTopLevelOnly(
+    CollectionListOptions root,
+    bool? value,
+  ) => root.copyWith(topLevelOnly: value);
 }

@@ -1,9 +1,7 @@
-import 'package:json_annotation/json_annotation.dart';
-
 import '../current_user_channel/current_user_channel.dart';
 import '../enums/error_code.dart';
-
-part 'verify_customer_account_result.g.dart';
+import '../enum_wire.dart';
+part 'verify_customer_account_result.json.dart';
 
 sealed class VerifyCustomerAccountResult {
   const VerifyCustomerAccountResult._();
@@ -12,18 +10,25 @@ sealed class VerifyCustomerAccountResult {
     final runtimeType = json['runtimeType'] as String?;
     switch (runtimeType) {
       case 'currentUser':
+        // TODO(trust-boundary): handle BoundaryErr
         return CurrentUser.fromJson(json);
       case 'missingPasswordError':
+        // TODO(trust-boundary): handle BoundaryErr
         return MissingPasswordError.fromJson(json);
       case 'nativeAuthStrategyError':
+        // TODO(trust-boundary): handle BoundaryErr
         return NativeAuthStrategyError.fromJson(json);
       case 'passwordAlreadySetError':
+        // TODO(trust-boundary): handle BoundaryErr
         return PasswordAlreadySetError.fromJson(json);
       case 'passwordValidationError':
+        // TODO(trust-boundary): handle BoundaryErr
         return PasswordValidationError.fromJson(json);
       case 'verificationTokenExpiredError':
+        // TODO(trust-boundary): handle BoundaryErr
         return VerificationTokenExpiredError.fromJson(json);
       case 'verificationTokenInvalidError':
+        // TODO(trust-boundary): handle BoundaryErr
         return VerificationTokenInvalidError.fromJson(json);
       default:
         throw ArgumentError(
@@ -35,7 +40,6 @@ sealed class VerifyCustomerAccountResult {
   Map<String, dynamic> toJson();
 }
 
-@JsonSerializable(explicitToJson: true)
 class CurrentUser extends VerifyCustomerAccountResult {
   List<CurrentUserChannel>? channels;
   String? id;
@@ -49,7 +53,6 @@ class CurrentUser extends VerifyCustomerAccountResult {
   Map<String, dynamic> toJson() => _$CurrentUserToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class MissingPasswordError extends VerifyCustomerAccountResult {
   ErrorCode? errorCode;
   String? message;
@@ -62,7 +65,6 @@ class MissingPasswordError extends VerifyCustomerAccountResult {
   Map<String, dynamic> toJson() => _$MissingPasswordErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class NativeAuthStrategyError extends VerifyCustomerAccountResult {
   ErrorCode? errorCode;
   String? message;
@@ -75,7 +77,6 @@ class NativeAuthStrategyError extends VerifyCustomerAccountResult {
   Map<String, dynamic> toJson() => _$NativeAuthStrategyErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class PasswordAlreadySetError extends VerifyCustomerAccountResult {
   ErrorCode? errorCode;
   String? message;
@@ -88,7 +89,6 @@ class PasswordAlreadySetError extends VerifyCustomerAccountResult {
   Map<String, dynamic> toJson() => _$PasswordAlreadySetErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class PasswordValidationError extends VerifyCustomerAccountResult {
   ErrorCode? errorCode;
   String? message;
@@ -106,7 +106,6 @@ class PasswordValidationError extends VerifyCustomerAccountResult {
   Map<String, dynamic> toJson() => _$PasswordValidationErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class VerificationTokenExpiredError extends VerifyCustomerAccountResult {
   ErrorCode? errorCode;
   String? message;
@@ -119,7 +118,6 @@ class VerificationTokenExpiredError extends VerifyCustomerAccountResult {
   Map<String, dynamic> toJson() => _$VerificationTokenExpiredErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class VerificationTokenInvalidError extends VerifyCustomerAccountResult {
   ErrorCode? errorCode;
   String? message;

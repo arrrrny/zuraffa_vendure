@@ -8,11 +8,10 @@ import '../product_translation/product_translation.dart';
 import '../product_variant/product_variant.dart';
 
 part 'product.zorphy.dart';
-part 'product.g.dart';
 
 /// Vendure `Product` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $Product {
   List<Asset> get assets;
   DateTime get createdAt;

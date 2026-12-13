@@ -1,31 +1,33 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'order_address.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class OrderAddress {
-  OrderAddress({
-    String? this.city,
-    String? this.company,
-    String? this.country,
-    String? this.countryCode,
-    Map<String, dynamic>? this.customFields,
-    String? this.fullName,
-    String? this.phoneNumber,
-    String? this.postalCode,
-    String? this.province,
-    String? this.streetLine1,
-    String? this.streetLine2,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory OrderAddress.fromJson(Map<String, dynamic> json) =>
-      _$OrderAddressFromJson(json);
+final class OrderAddress implements ZorphyValueBase {
+  OrderAddress.fromTrusted({
+    this.city,
+    this.company,
+    this.country,
+    this.countryCode,
+    Map<String, dynamic>? customFields,
+    this.fullName,
+    this.phoneNumber,
+    this.postalCode,
+    this.province,
+    this.streetLine1,
+    this.streetLine2,
+  }) : customFields = customFields == null
+           ? null
+           : Map<String, dynamic>.of(customFields);
 
   final String? city;
 
@@ -49,644 +51,865 @@ class OrderAddress {
 
   final String? streetLine2;
 
-  OrderAddress copyWith({
-    String? city,
-    String? company,
-    String? country,
-    String? countryCode,
-    Map<String, dynamic>? customFields,
-    String? fullName,
-    String? phoneNumber,
-    String? postalCode,
-    String? province,
-    String? streetLine1,
-    String? streetLine2,
-  }) {
-    return OrderAddress(
-      city: city ?? this.city,
-      company: company ?? this.company,
-      country: country ?? this.country,
-      countryCode: countryCode ?? this.countryCode,
-      customFields: customFields ?? this.customFields,
-      fullName: fullName ?? this.fullName,
-      phoneNumber: phoneNumber ?? this.phoneNumber,
-      postalCode: postalCode ?? this.postalCode,
-      province: province ?? this.province,
-      streetLine1: streetLine1 ?? this.streetLine1,
-      streetLine2: streetLine2 ?? this.streetLine2,
-    );
-  }
+  static const OrderAddressLenses lenses = OrderAddressLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  OrderAddress copyWithField<T>(Field<OrderAddress, T> field, T value) {
-    switch (field.name) {
-      case 'city':
-        return copyWith(city: value as String?);
-      case 'company':
-        return copyWith(company: value as String?);
-      case 'country':
-        return copyWith(country: value as String?);
-      case 'countryCode':
-        return copyWith(countryCode: value as String?);
-      case 'customFields':
-        return copyWith(customFields: value as Map<String, dynamic>?);
-      case 'fullName':
-        return copyWith(fullName: value as String?);
-      case 'phoneNumber':
-        return copyWith(phoneNumber: value as String?);
-      case 'postalCode':
-        return copyWith(postalCode: value as String?);
-      case 'province':
-        return copyWith(province: value as String?);
-      case 'streetLine1':
-        return copyWith(streetLine1: value as String?);
-      case 'streetLine2':
-        return copyWith(streetLine2: value as String?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'OrderAddress has no settable field with this name',
-        );
-    }
-  }
+  static const String cityPointer = '/city';
 
-  OrderAddress copyWithOrderAddress({
-    String? city,
-    String? company,
-    String? country,
-    String? countryCode,
-    Map<String, dynamic>? customFields,
-    String? fullName,
-    String? phoneNumber,
-    String? postalCode,
-    String? province,
-    String? streetLine1,
-    String? streetLine2,
-  }) {
-    return copyWith(
-      city: city,
-      company: company,
-      country: country,
-      countryCode: countryCode,
-      customFields: customFields,
-      fullName: fullName,
-      phoneNumber: phoneNumber,
-      postalCode: postalCode,
-      province: province,
-      streetLine1: streetLine1,
-      streetLine2: streetLine2,
-    );
-  }
+  static const String companyPointer = '/company';
 
-  OrderAddress patchWithOrderAddress([OrderAddressPatch? patchInput]) {
-    final _patcher = patchInput ?? OrderAddressPatch();
-    final _patchMap = _patcher.patchMap;
-    return OrderAddress(
-      city: _patchMap.containsKey(OrderAddress$.city)
-          ? ((_patchMap[OrderAddress$.city] is Function)
-                    ? _patchMap[OrderAddress$.city](this.city)
-                    : (_patchMap[OrderAddress$.city] is Patch)
-                    ? _patchMap[OrderAddress$.city].applyTo(this.city)
-                    : _patchMap[OrderAddress$.city])
-                as String?
-          : this.city,
-      company: _patchMap.containsKey(OrderAddress$.company)
-          ? ((_patchMap[OrderAddress$.company] is Function)
-                    ? _patchMap[OrderAddress$.company](this.company)
-                    : (_patchMap[OrderAddress$.company] is Patch)
-                    ? _patchMap[OrderAddress$.company].applyTo(this.company)
-                    : _patchMap[OrderAddress$.company])
-                as String?
-          : this.company,
-      country: _patchMap.containsKey(OrderAddress$.country)
-          ? ((_patchMap[OrderAddress$.country] is Function)
-                    ? _patchMap[OrderAddress$.country](this.country)
-                    : (_patchMap[OrderAddress$.country] is Patch)
-                    ? _patchMap[OrderAddress$.country].applyTo(this.country)
-                    : _patchMap[OrderAddress$.country])
-                as String?
-          : this.country,
-      countryCode: _patchMap.containsKey(OrderAddress$.countryCode)
-          ? ((_patchMap[OrderAddress$.countryCode] is Function)
-                    ? _patchMap[OrderAddress$.countryCode](this.countryCode)
-                    : (_patchMap[OrderAddress$.countryCode] is Patch)
-                    ? _patchMap[OrderAddress$.countryCode].applyTo(
-                        this.countryCode,
-                      )
-                    : _patchMap[OrderAddress$.countryCode])
-                as String?
-          : this.countryCode,
-      customFields: _patchMap.containsKey(OrderAddress$.customFields)
-          ? ((_patchMap[OrderAddress$.customFields] is Function)
-                    ? _patchMap[OrderAddress$.customFields](this.customFields)
-                    : (_patchMap[OrderAddress$.customFields] is Patch)
-                    ? _patchMap[OrderAddress$.customFields].applyTo(
-                        this.customFields,
-                      )
-                    : _patchMap[OrderAddress$.customFields])
-                as Map<String, dynamic>?
-          : this.customFields,
-      fullName: _patchMap.containsKey(OrderAddress$.fullName)
-          ? ((_patchMap[OrderAddress$.fullName] is Function)
-                    ? _patchMap[OrderAddress$.fullName](this.fullName)
-                    : (_patchMap[OrderAddress$.fullName] is Patch)
-                    ? _patchMap[OrderAddress$.fullName].applyTo(this.fullName)
-                    : _patchMap[OrderAddress$.fullName])
-                as String?
-          : this.fullName,
-      phoneNumber: _patchMap.containsKey(OrderAddress$.phoneNumber)
-          ? ((_patchMap[OrderAddress$.phoneNumber] is Function)
-                    ? _patchMap[OrderAddress$.phoneNumber](this.phoneNumber)
-                    : (_patchMap[OrderAddress$.phoneNumber] is Patch)
-                    ? _patchMap[OrderAddress$.phoneNumber].applyTo(
-                        this.phoneNumber,
-                      )
-                    : _patchMap[OrderAddress$.phoneNumber])
-                as String?
-          : this.phoneNumber,
-      postalCode: _patchMap.containsKey(OrderAddress$.postalCode)
-          ? ((_patchMap[OrderAddress$.postalCode] is Function)
-                    ? _patchMap[OrderAddress$.postalCode](this.postalCode)
-                    : (_patchMap[OrderAddress$.postalCode] is Patch)
-                    ? _patchMap[OrderAddress$.postalCode].applyTo(
-                        this.postalCode,
-                      )
-                    : _patchMap[OrderAddress$.postalCode])
-                as String?
-          : this.postalCode,
-      province: _patchMap.containsKey(OrderAddress$.province)
-          ? ((_patchMap[OrderAddress$.province] is Function)
-                    ? _patchMap[OrderAddress$.province](this.province)
-                    : (_patchMap[OrderAddress$.province] is Patch)
-                    ? _patchMap[OrderAddress$.province].applyTo(this.province)
-                    : _patchMap[OrderAddress$.province])
-                as String?
-          : this.province,
-      streetLine1: _patchMap.containsKey(OrderAddress$.streetLine1)
-          ? ((_patchMap[OrderAddress$.streetLine1] is Function)
-                    ? _patchMap[OrderAddress$.streetLine1](this.streetLine1)
-                    : (_patchMap[OrderAddress$.streetLine1] is Patch)
-                    ? _patchMap[OrderAddress$.streetLine1].applyTo(
-                        this.streetLine1,
-                      )
-                    : _patchMap[OrderAddress$.streetLine1])
-                as String?
-          : this.streetLine1,
-      streetLine2: _patchMap.containsKey(OrderAddress$.streetLine2)
-          ? ((_patchMap[OrderAddress$.streetLine2] is Function)
-                    ? _patchMap[OrderAddress$.streetLine2](this.streetLine2)
-                    : (_patchMap[OrderAddress$.streetLine2] is Patch)
-                    ? _patchMap[OrderAddress$.streetLine2].applyTo(
-                        this.streetLine2,
-                      )
-                    : _patchMap[OrderAddress$.streetLine2])
-                as String?
-          : this.streetLine2,
-    );
-  }
+  static const String countryPointer = '/country';
+
+  static const String countryCodePointer = '/countryCode';
+
+  static const String customFieldsPointer = '/customFields';
+
+  static const String fullNamePointer = '/fullName';
+
+  static const String phoneNumberPointer = '/phoneNumber';
+
+  static const String postalCodePointer = '/postalCode';
+
+  static const String provincePointer = '/province';
+
+  static const String streetLine1Pointer = '/streetLine1';
+
+  static const String streetLine2Pointer = '/streetLine2';
+
+  OrderAddressCopyWith get copyWith => _OrderAddressCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is OrderAddress &&
-        city == other.city &&
-        company == other.company &&
-        country == other.country &&
-        countryCode == other.countryCode &&
-        customFields == other.customFields &&
-        fullName == other.fullName &&
-        phoneNumber == other.phoneNumber &&
-        postalCode == other.postalCode &&
-        province == other.province &&
-        streetLine1 == other.streetLine1 &&
-        streetLine2 == other.streetLine2;
+        this.city == other.city &&
+        this.company == other.company &&
+        this.country == other.country &&
+        this.countryCode == other.countryCode &&
+        ZorphyCollections.equals(this.customFields, other.customFields) &&
+        this.fullName == other.fullName &&
+        this.phoneNumber == other.phoneNumber &&
+        this.postalCode == other.postalCode &&
+        this.province == other.province &&
+        this.streetLine1 == other.streetLine1 &&
+        this.streetLine2 == other.streetLine2;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.city,
-      this.company,
-      this.country,
-      this.countryCode,
-      this.customFields,
-      this.fullName,
-      this.phoneNumber,
-      this.postalCode,
-      this.province,
-      this.streetLine1,
-      this.streetLine2,
+  int get hashCode => Object.hashAll([
+    city,
+    company,
+    country,
+    countryCode,
+    ZorphyCollections.hash(customFields),
+    fullName,
+    phoneNumber,
+    postalCode,
+    province,
+    streetLine1,
+    streetLine2,
+  ]);
+
+  @override
+  String toString() =>
+      'OrderAddress(city: ${city}, company: ${company}, country: ${country}, countryCode: ${countryCode}, customFields: ${customFields}, fullName: ${fullName}, phoneNumber: ${phoneNumber}, postalCode: ${postalCode}, province: ${province}, streetLine1: ${streetLine1}, streetLine2: ${streetLine2})';
+
+  static ZorphyBoundaryResult<OrderAddress> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<OrderAddress>(
+        targetType: 'OrderAddress',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'city',
+          'company',
+          'country',
+          'countryCode',
+          'customFields',
+          'fullName',
+          'phoneNumber',
+          'postalCode',
+          'province',
+          'streetLine1',
+          'streetLine2',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_city = rawMap['city'];
+    String? _city;
+    if (raw_city != null) {
+      _city = _boundaryAs<String>(raw_city, cityPointer, violations);
+    }
+    final Object? raw_company = rawMap['company'];
+    String? _company;
+    if (raw_company != null) {
+      _company = _boundaryAs<String>(raw_company, companyPointer, violations);
+    }
+    final Object? raw_country = rawMap['country'];
+    String? _country;
+    if (raw_country != null) {
+      _country = _boundaryAs<String>(raw_country, countryPointer, violations);
+    }
+    final Object? raw_countryCode = rawMap['countryCode'];
+    String? _countryCode;
+    if (raw_countryCode != null) {
+      _countryCode = _boundaryAs<String>(
+        raw_countryCode,
+        countryCodePointer,
+        violations,
+      );
+    }
+    final Object? raw_customFields = rawMap['customFields'];
+    Map<String, dynamic>? _customFields;
+    if (raw_customFields != null) {
+      final map_customFields = _boundaryObject(
+        raw_customFields,
+        customFieldsPointer,
+        violations,
+      );
+      if (map_customFields != null) {
+        final decoded_customFields = <String, dynamic>{};
+        for (final entry in map_customFields.entries) {
+          final path_customFields =
+              customFieldsPointer +
+              '/' +
+              ZorphyPatchWire.pointerToken(entry.key);
+          if (map_customFields[entry.key] == null) {
+            decoded_customFields[entry.key] = null;
+          } else {
+            final element_customFields = _boundaryAs<dynamic>(
+              map_customFields[entry.key],
+              path_customFields,
+              violations,
+            );
+            if (element_customFields != null) {
+              decoded_customFields[entry.key] = element_customFields;
+            }
+          }
+        }
+        _customFields = decoded_customFields;
+      }
+    }
+    final Object? raw_fullName = rawMap['fullName'];
+    String? _fullName;
+    if (raw_fullName != null) {
+      _fullName = _boundaryAs<String>(
+        raw_fullName,
+        fullNamePointer,
+        violations,
+      );
+    }
+    final Object? raw_phoneNumber = rawMap['phoneNumber'];
+    String? _phoneNumber;
+    if (raw_phoneNumber != null) {
+      _phoneNumber = _boundaryAs<String>(
+        raw_phoneNumber,
+        phoneNumberPointer,
+        violations,
+      );
+    }
+    final Object? raw_postalCode = rawMap['postalCode'];
+    String? _postalCode;
+    if (raw_postalCode != null) {
+      _postalCode = _boundaryAs<String>(
+        raw_postalCode,
+        postalCodePointer,
+        violations,
+      );
+    }
+    final Object? raw_province = rawMap['province'];
+    String? _province;
+    if (raw_province != null) {
+      _province = _boundaryAs<String>(
+        raw_province,
+        provincePointer,
+        violations,
+      );
+    }
+    final Object? raw_streetLine1 = rawMap['streetLine1'];
+    String? _streetLine1;
+    if (raw_streetLine1 != null) {
+      _streetLine1 = _boundaryAs<String>(
+        raw_streetLine1,
+        streetLine1Pointer,
+        violations,
+      );
+    }
+    final Object? raw_streetLine2 = rawMap['streetLine2'];
+    String? _streetLine2;
+    if (raw_streetLine2 != null) {
+      _streetLine2 = _boundaryAs<String>(
+        raw_streetLine2,
+        streetLine2Pointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<OrderAddress>(
+        targetType: 'OrderAddress',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<OrderAddress>(
+      OrderAddress.fromTrusted(
+        city: _city,
+        company: _company,
+        country: _country,
+        countryCode: _countryCode,
+        customFields: _customFields,
+        fullName: _fullName,
+        phoneNumber: _phoneNumber,
+        postalCode: _postalCode,
+        province: _province,
+        streetLine1: _streetLine1,
+        streetLine2: _streetLine2,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'OrderAddress(' +
-        'city: ${city}' +
-        ', ' +
-        'company: ${company}' +
-        ', ' +
-        'country: ${country}' +
-        ', ' +
-        'countryCode: ${countryCode}' +
-        ', ' +
-        'customFields: ${customFields}' +
-        ', ' +
-        'fullName: ${fullName}' +
-        ', ' +
-        'phoneNumber: ${phoneNumber}' +
-        ', ' +
-        'postalCode: ${postalCode}' +
-        ', ' +
-        'province: ${province}' +
-        ', ' +
-        'streetLine1: ${streetLine1}' +
-        ', ' +
-        'streetLine2: ${streetLine2})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$OrderAddressToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding OrderAddress',
+      );
     }
-    return json;
-  }
-}
-
-extension OrderAddressPropertyHelpers on OrderAddress {
-  bool get hasCity {
-    return this.city?.isNotEmpty == true;
-  }
-
-  bool get noCity {
-    return this.city?.isEmpty ?? true;
-  }
-
-  String get cityRequired {
-    return this.city ?? (throw StateError('city is required but was null'));
-  }
-
-  bool get hasCompany {
-    return this.company?.isNotEmpty == true;
-  }
-
-  bool get noCompany {
-    return this.company?.isEmpty ?? true;
-  }
-
-  String get companyRequired {
-    return this.company ??
-        (throw StateError('company is required but was null'));
-  }
-
-  bool get hasCountry {
-    return this.country?.isNotEmpty == true;
-  }
-
-  bool get noCountry {
-    return this.country?.isEmpty ?? true;
-  }
-
-  String get countryRequired {
-    return this.country ??
-        (throw StateError('country is required but was null'));
-  }
-
-  bool get hasCountryCode {
-    return this.countryCode?.isNotEmpty == true;
-  }
-
-  bool get noCountryCode {
-    return this.countryCode?.isEmpty ?? true;
+    final map = <String, Object?>{};
+    final _city = this.city;
+    if (_city != null) {
+      map['city'] = _city;
+    }
+    final _company = this.company;
+    if (_company != null) {
+      map['company'] = _company;
+    }
+    final _country = this.country;
+    if (_country != null) {
+      map['country'] = _country;
+    }
+    final _countryCode = this.countryCode;
+    if (_countryCode != null) {
+      map['countryCode'] = _countryCode;
+    }
+    final _customFields = this.customFields;
+    if (_customFields != null) {
+      map['customFields'] = _customFields;
+    }
+    final _fullName = this.fullName;
+    if (_fullName != null) {
+      map['fullName'] = _fullName;
+    }
+    final _phoneNumber = this.phoneNumber;
+    if (_phoneNumber != null) {
+      map['phoneNumber'] = _phoneNumber;
+    }
+    final _postalCode = this.postalCode;
+    if (_postalCode != null) {
+      map['postalCode'] = _postalCode;
+    }
+    final _province = this.province;
+    if (_province != null) {
+      map['province'] = _province;
+    }
+    final _streetLine1 = this.streetLine1;
+    if (_streetLine1 != null) {
+      map['streetLine1'] = _streetLine1;
+    }
+    final _streetLine2 = this.streetLine2;
+    if (_streetLine2 != null) {
+      map['streetLine2'] = _streetLine2;
+    }
+    return map;
   }
 
-  String get countryCodeRequired {
-    return this.countryCode ??
-        (throw StateError('countryCode is required but was null'));
+  static ZorphyBoundaryResult<OrderAddress> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return OrderAddress.fromWire(json);
   }
 
-  Map<String, dynamic> get customFieldsRequired {
-    return this.customFields ??
-        (throw StateError('customFields is required but was null'));
-  }
-
-  bool get hasCustomFields {
-    return this.customFields?.isNotEmpty ?? false;
-  }
-
-  bool get noCustomFields {
-    return this.customFields?.isEmpty ?? true;
-  }
-
-  bool get hasFullName {
-    return this.fullName?.isNotEmpty == true;
-  }
-
-  bool get noFullName {
-    return this.fullName?.isEmpty ?? true;
-  }
-
-  String get fullNameRequired {
-    return this.fullName ??
-        (throw StateError('fullName is required but was null'));
-  }
-
-  bool get hasPhoneNumber {
-    return this.phoneNumber?.isNotEmpty == true;
-  }
-
-  bool get noPhoneNumber {
-    return this.phoneNumber?.isEmpty ?? true;
-  }
-
-  String get phoneNumberRequired {
-    return this.phoneNumber ??
-        (throw StateError('phoneNumber is required but was null'));
-  }
-
-  bool get hasPostalCode {
-    return this.postalCode?.isNotEmpty == true;
-  }
-
-  bool get noPostalCode {
-    return this.postalCode?.isEmpty ?? true;
-  }
-
-  String get postalCodeRequired {
-    return this.postalCode ??
-        (throw StateError('postalCode is required but was null'));
-  }
-
-  bool get hasProvince {
-    return this.province?.isNotEmpty == true;
-  }
-
-  bool get noProvince {
-    return this.province?.isEmpty ?? true;
-  }
-
-  String get provinceRequired {
-    return this.province ??
-        (throw StateError('province is required but was null'));
-  }
-
-  bool get hasStreetLine1 {
-    return this.streetLine1?.isNotEmpty == true;
-  }
-
-  bool get noStreetLine1 {
-    return this.streetLine1?.isEmpty ?? true;
-  }
-
-  String get streetLine1Required {
-    return this.streetLine1 ??
-        (throw StateError('streetLine1 is required but was null'));
-  }
-
-  bool get hasStreetLine2 {
-    return this.streetLine2?.isNotEmpty == true;
-  }
-
-  bool get noStreetLine2 {
-    return this.streetLine2?.isEmpty ?? true;
-  }
-
-  String get streetLine2Required {
-    return this.streetLine2 ??
-        (throw StateError('streetLine2 is required but was null'));
-  }
-}
-
-extension OrderAddressSerialization on OrderAddress {
   Map<String, dynamic> toJson() {
-    return _$OrderAddressToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [OrderAddress].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<OrderAddress, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      cityPointer => ZorphyLens<OrderAddress, Object?>(
+        path: cityPointer,
+        get: (root) => root.city,
+        set: (root, value) => root.copyWith(city: value as String?),
+      ),
+      companyPointer => ZorphyLens<OrderAddress, Object?>(
+        path: companyPointer,
+        get: (root) => root.company,
+        set: (root, value) => root.copyWith(company: value as String?),
+      ),
+      countryPointer => ZorphyLens<OrderAddress, Object?>(
+        path: countryPointer,
+        get: (root) => root.country,
+        set: (root, value) => root.copyWith(country: value as String?),
+      ),
+      countryCodePointer => ZorphyLens<OrderAddress, Object?>(
+        path: countryCodePointer,
+        get: (root) => root.countryCode,
+        set: (root, value) => root.copyWith(countryCode: value as String?),
+      ),
+      customFieldsPointer => ZorphyLens<OrderAddress, Object?>(
+        path: customFieldsPointer,
+        get: (root) => root.customFields,
+        set: (root, value) =>
+            root.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      fullNamePointer => ZorphyLens<OrderAddress, Object?>(
+        path: fullNamePointer,
+        get: (root) => root.fullName,
+        set: (root, value) => root.copyWith(fullName: value as String?),
+      ),
+      phoneNumberPointer => ZorphyLens<OrderAddress, Object?>(
+        path: phoneNumberPointer,
+        get: (root) => root.phoneNumber,
+        set: (root, value) => root.copyWith(phoneNumber: value as String?),
+      ),
+      postalCodePointer => ZorphyLens<OrderAddress, Object?>(
+        path: postalCodePointer,
+        get: (root) => root.postalCode,
+        set: (root, value) => root.copyWith(postalCode: value as String?),
+      ),
+      provincePointer => ZorphyLens<OrderAddress, Object?>(
+        path: provincePointer,
+        get: (root) => root.province,
+        set: (root, value) => root.copyWith(province: value as String?),
+      ),
+      streetLine1Pointer => ZorphyLens<OrderAddress, Object?>(
+        path: streetLine1Pointer,
+        get: (root) => root.streetLine1,
+        set: (root, value) => root.copyWith(streetLine1: value as String?),
+      ),
+      streetLine2Pointer => ZorphyLens<OrderAddress, Object?>(
+        path: streetLine2Pointer,
+        get: (root) => root.streetLine2,
+        set: (root, value) => root.copyWith(streetLine2: value as String?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum OrderAddress$ {
-  city,
-  company,
-  country,
-  countryCode,
-  customFields,
-  fullName,
-  phoneNumber,
-  postalCode,
-  province,
-  streetLine1,
-  streetLine2,
+abstract interface class OrderAddressCopyWith {
+  OrderAddress call({
+    String? city,
+    String? company,
+    String? country,
+    String? countryCode,
+    Map<String, dynamic>? customFields,
+    String? fullName,
+    String? phoneNumber,
+    String? postalCode,
+    String? province,
+    String? streetLine1,
+    String? streetLine2,
+  });
 }
 
-class OrderAddressPatch extends PatchBase<OrderAddress, OrderAddress$> {
-  OrderAddress applyTo(OrderAddress entity) {
-    return entity.patchWithOrderAddress(this);
-  }
+final class _OrderAddressCopyWith implements OrderAddressCopyWith {
+  const _OrderAddressCopyWith(this._value);
 
-  OrderAddressPatch withCity(String? value) {
-    patchMap[OrderAddress$.city] = value;
-    return this;
-  }
+  final OrderAddress _value;
 
-  OrderAddressPatch withCompany(String? value) {
-    patchMap[OrderAddress$.company] = value;
-    return this;
-  }
-
-  OrderAddressPatch withCountry(String? value) {
-    patchMap[OrderAddress$.country] = value;
-    return this;
-  }
-
-  OrderAddressPatch withCountryCode(String? value) {
-    patchMap[OrderAddress$.countryCode] = value;
-    return this;
-  }
-
-  OrderAddressPatch withCustomFields(Map<String, dynamic>? value) {
-    patchMap[OrderAddress$.customFields] = value;
-    return this;
-  }
-
-  OrderAddressPatch withFullName(String? value) {
-    patchMap[OrderAddress$.fullName] = value;
-    return this;
-  }
-
-  OrderAddressPatch withPhoneNumber(String? value) {
-    patchMap[OrderAddress$.phoneNumber] = value;
-    return this;
-  }
-
-  OrderAddressPatch withPostalCode(String? value) {
-    patchMap[OrderAddress$.postalCode] = value;
-    return this;
-  }
-
-  OrderAddressPatch withProvince(String? value) {
-    patchMap[OrderAddress$.province] = value;
-    return this;
-  }
-
-  OrderAddressPatch withStreetLine1(String? value) {
-    patchMap[OrderAddress$.streetLine1] = value;
-    return this;
-  }
-
-  OrderAddressPatch withStreetLine2(String? value) {
-    patchMap[OrderAddress$.streetLine2] = value;
-    return this;
+  @override
+  OrderAddress call({
+    Object? city = _sentinel,
+    Object? company = _sentinel,
+    Object? country = _sentinel,
+    Object? countryCode = _sentinel,
+    Object? customFields = _sentinel,
+    Object? fullName = _sentinel,
+    Object? phoneNumber = _sentinel,
+    Object? postalCode = _sentinel,
+    Object? province = _sentinel,
+    Object? streetLine1 = _sentinel,
+    Object? streetLine2 = _sentinel,
+  }) {
+    _value;
+    return OrderAddress.fromTrusted(
+      city: _zorphyCopyWithIdentical(city, _sentinel)
+          ? _value.city
+          : city as String?,
+      company: _zorphyCopyWithIdentical(company, _sentinel)
+          ? _value.company
+          : company as String?,
+      country: _zorphyCopyWithIdentical(country, _sentinel)
+          ? _value.country
+          : country as String?,
+      countryCode: _zorphyCopyWithIdentical(countryCode, _sentinel)
+          ? _value.countryCode
+          : countryCode as String?,
+      customFields: _zorphyCopyWithIdentical(customFields, _sentinel)
+          ? _value.customFields
+          : customFields as Map<String, dynamic>?,
+      fullName: _zorphyCopyWithIdentical(fullName, _sentinel)
+          ? _value.fullName
+          : fullName as String?,
+      phoneNumber: _zorphyCopyWithIdentical(phoneNumber, _sentinel)
+          ? _value.phoneNumber
+          : phoneNumber as String?,
+      postalCode: _zorphyCopyWithIdentical(postalCode, _sentinel)
+          ? _value.postalCode
+          : postalCode as String?,
+      province: _zorphyCopyWithIdentical(province, _sentinel)
+          ? _value.province
+          : province as String?,
+      streetLine1: _zorphyCopyWithIdentical(streetLine1, _sentinel)
+          ? _value.streetLine1
+          : streetLine1 as String?,
+      streetLine2: _zorphyCopyWithIdentical(streetLine2, _sentinel)
+          ? _value.streetLine2
+          : streetLine2 as String?,
+    );
   }
 }
 
-/// Field descriptors for [OrderAddress] query construction
+class OrderAddressMockData {
+  OrderAddressMockData._();
+
+  static OrderAddress single({int seed = 0, int depth = 0}) {
+    return OrderAddress.fromTrusted(
+      city: 'city-${seed}',
+      company: 'company-${seed}',
+      country: 'country-${seed}',
+      countryCode: 'countrycode-${seed}',
+      customFields: {},
+      fullName: 'fullname-${seed}',
+      phoneNumber: 'phonenumber-${seed}',
+      postalCode: 'postalcode-${seed}',
+      province: 'province-${seed}',
+      streetLine1: 'streetline1-${seed}',
+      streetLine2: 'streetline2-${seed}',
+    );
+  }
+
+  static OrderAddress? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<OrderAddress> list({int count = 10}) {
+    return List<OrderAddress>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [OrderAddress] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `OrderAddress.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class OrderAddressLenses {
+  const OrderAddressLenses();
+
+  ZorphyLens<OrderAddress, String?> get city =>
+      const ZorphyLens<OrderAddress, String?>(
+        path: OrderAddress.cityPointer,
+        get: _getCity,
+        set: _setCity,
+      );
+
+  static String? _getCity(OrderAddress root) => root.city;
+
+  static OrderAddress _setCity(OrderAddress root, String? value) =>
+      root.copyWith(city: value);
+
+  ZorphyLens<OrderAddress, String?> get company =>
+      const ZorphyLens<OrderAddress, String?>(
+        path: OrderAddress.companyPointer,
+        get: _getCompany,
+        set: _setCompany,
+      );
+
+  static String? _getCompany(OrderAddress root) => root.company;
+
+  static OrderAddress _setCompany(OrderAddress root, String? value) =>
+      root.copyWith(company: value);
+
+  ZorphyLens<OrderAddress, String?> get country =>
+      const ZorphyLens<OrderAddress, String?>(
+        path: OrderAddress.countryPointer,
+        get: _getCountry,
+        set: _setCountry,
+      );
+
+  static String? _getCountry(OrderAddress root) => root.country;
+
+  static OrderAddress _setCountry(OrderAddress root, String? value) =>
+      root.copyWith(country: value);
+
+  ZorphyLens<OrderAddress, String?> get countryCode =>
+      const ZorphyLens<OrderAddress, String?>(
+        path: OrderAddress.countryCodePointer,
+        get: _getCountryCode,
+        set: _setCountryCode,
+      );
+
+  static String? _getCountryCode(OrderAddress root) => root.countryCode;
+
+  static OrderAddress _setCountryCode(OrderAddress root, String? value) =>
+      root.copyWith(countryCode: value);
+
+  ZorphyLens<OrderAddress, Map<String, dynamic>?> get customFields =>
+      const ZorphyLens<OrderAddress, Map<String, dynamic>?>(
+        path: OrderAddress.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
+
+  static Map<String, dynamic>? _getCustomFields(OrderAddress root) =>
+      root.customFields;
+
+  static OrderAddress _setCustomFields(
+    OrderAddress root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(customFields: value);
+
+  ZorphyLens<OrderAddress, String?> get fullName =>
+      const ZorphyLens<OrderAddress, String?>(
+        path: OrderAddress.fullNamePointer,
+        get: _getFullName,
+        set: _setFullName,
+      );
+
+  static String? _getFullName(OrderAddress root) => root.fullName;
+
+  static OrderAddress _setFullName(OrderAddress root, String? value) =>
+      root.copyWith(fullName: value);
+
+  ZorphyLens<OrderAddress, String?> get phoneNumber =>
+      const ZorphyLens<OrderAddress, String?>(
+        path: OrderAddress.phoneNumberPointer,
+        get: _getPhoneNumber,
+        set: _setPhoneNumber,
+      );
+
+  static String? _getPhoneNumber(OrderAddress root) => root.phoneNumber;
+
+  static OrderAddress _setPhoneNumber(OrderAddress root, String? value) =>
+      root.copyWith(phoneNumber: value);
+
+  ZorphyLens<OrderAddress, String?> get postalCode =>
+      const ZorphyLens<OrderAddress, String?>(
+        path: OrderAddress.postalCodePointer,
+        get: _getPostalCode,
+        set: _setPostalCode,
+      );
+
+  static String? _getPostalCode(OrderAddress root) => root.postalCode;
+
+  static OrderAddress _setPostalCode(OrderAddress root, String? value) =>
+      root.copyWith(postalCode: value);
+
+  ZorphyLens<OrderAddress, String?> get province =>
+      const ZorphyLens<OrderAddress, String?>(
+        path: OrderAddress.provincePointer,
+        get: _getProvince,
+        set: _setProvince,
+      );
+
+  static String? _getProvince(OrderAddress root) => root.province;
+
+  static OrderAddress _setProvince(OrderAddress root, String? value) =>
+      root.copyWith(province: value);
+
+  ZorphyLens<OrderAddress, String?> get streetLine1 =>
+      const ZorphyLens<OrderAddress, String?>(
+        path: OrderAddress.streetLine1Pointer,
+        get: _getStreetLine1,
+        set: _setStreetLine1,
+      );
+
+  static String? _getStreetLine1(OrderAddress root) => root.streetLine1;
+
+  static OrderAddress _setStreetLine1(OrderAddress root, String? value) =>
+      root.copyWith(streetLine1: value);
+
+  ZorphyLens<OrderAddress, String?> get streetLine2 =>
+      const ZorphyLens<OrderAddress, String?>(
+        path: OrderAddress.streetLine2Pointer,
+        get: _getStreetLine2,
+        set: _setStreetLine2,
+      );
+
+  static String? _getStreetLine2(OrderAddress root) => root.streetLine2;
+
+  static OrderAddress _setStreetLine2(OrderAddress root, String? value) =>
+      root.copyWith(streetLine2: value);
+}
+
+/// Typed field descriptors over [OrderAddress] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `OrderAddressFields.all`.
 abstract final class OrderAddressFields {
-  static const city = Field<OrderAddress, String?>('city', _$city);
+  static const ZorphyField<OrderAddress, String?> city =
+      ZorphyField<OrderAddress, String?>(
+        name: 'city',
+        jsonKey: 'city',
+        pointer: OrderAddress.cityPointer,
+        get: _getCity,
+        set: _setCity,
+      );
 
-  static const company = Field<OrderAddress, String?>('company', _$company);
+  static const ZorphyField<OrderAddress, String?> company =
+      ZorphyField<OrderAddress, String?>(
+        name: 'company',
+        jsonKey: 'company',
+        pointer: OrderAddress.companyPointer,
+        get: _getCompany,
+        set: _setCompany,
+      );
 
-  static const country = Field<OrderAddress, String?>('country', _$country);
+  static const ZorphyField<OrderAddress, String?> country =
+      ZorphyField<OrderAddress, String?>(
+        name: 'country',
+        jsonKey: 'country',
+        pointer: OrderAddress.countryPointer,
+        get: _getCountry,
+        set: _setCountry,
+      );
 
-  static const countryCode = Field<OrderAddress, String?>(
-    'countryCode',
-    _$countryCode,
+  static const ZorphyField<OrderAddress, String?> countryCode =
+      ZorphyField<OrderAddress, String?>(
+        name: 'countryCode',
+        jsonKey: 'countryCode',
+        pointer: OrderAddress.countryCodePointer,
+        get: _getCountryCode,
+        set: _setCountryCode,
+      );
+
+  static const ZorphyField<OrderAddress, Map<String, dynamic>?> customFields =
+      ZorphyField<OrderAddress, Map<String, dynamic>?>(
+        name: 'customFields',
+        jsonKey: 'customFields',
+        pointer: OrderAddress.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
+
+  static const ZorphyField<OrderAddress, String?> fullName =
+      ZorphyField<OrderAddress, String?>(
+        name: 'fullName',
+        jsonKey: 'fullName',
+        pointer: OrderAddress.fullNamePointer,
+        get: _getFullName,
+        set: _setFullName,
+      );
+
+  static const ZorphyField<OrderAddress, String?> phoneNumber =
+      ZorphyField<OrderAddress, String?>(
+        name: 'phoneNumber',
+        jsonKey: 'phoneNumber',
+        pointer: OrderAddress.phoneNumberPointer,
+        get: _getPhoneNumber,
+        set: _setPhoneNumber,
+      );
+
+  static const ZorphyField<OrderAddress, String?> postalCode =
+      ZorphyField<OrderAddress, String?>(
+        name: 'postalCode',
+        jsonKey: 'postalCode',
+        pointer: OrderAddress.postalCodePointer,
+        get: _getPostalCode,
+        set: _setPostalCode,
+      );
+
+  static const ZorphyField<OrderAddress, String?> province =
+      ZorphyField<OrderAddress, String?>(
+        name: 'province',
+        jsonKey: 'province',
+        pointer: OrderAddress.provincePointer,
+        get: _getProvince,
+        set: _setProvince,
+      );
+
+  static const ZorphyField<OrderAddress, String?> streetLine1 =
+      ZorphyField<OrderAddress, String?>(
+        name: 'streetLine1',
+        jsonKey: 'streetLine1',
+        pointer: OrderAddress.streetLine1Pointer,
+        get: _getStreetLine1,
+        set: _setStreetLine1,
+      );
+
+  static const ZorphyField<OrderAddress, String?> streetLine2 =
+      ZorphyField<OrderAddress, String?>(
+        name: 'streetLine2',
+        jsonKey: 'streetLine2',
+        pointer: OrderAddress.streetLine2Pointer,
+        get: _getStreetLine2,
+        set: _setStreetLine2,
+      );
+
+  static final List<ZorphyField<OrderAddress, Object?>> all = List.unmodifiable(
+    [
+      city.asObject,
+      company.asObject,
+      country.asObject,
+      countryCode.asObject,
+      customFields.asObject,
+      fullName.asObject,
+      phoneNumber.asObject,
+      postalCode.asObject,
+      province.asObject,
+      streetLine1.asObject,
+      streetLine2.asObject,
+    ],
   );
 
-  static const customFields = Field<OrderAddress, Map<String, dynamic>?>(
-    'customFields',
-    _$customFields,
-  );
+  static String? _getCity(OrderAddress root) => root.city;
 
-  static const fullName = Field<OrderAddress, String?>('fullName', _$fullName);
+  static OrderAddress _setCity(OrderAddress root, String? value) =>
+      root.copyWith(city: value);
 
-  static const phoneNumber = Field<OrderAddress, String?>(
-    'phoneNumber',
-    _$phoneNumber,
-  );
+  static String? _getCompany(OrderAddress root) => root.company;
 
-  static const postalCode = Field<OrderAddress, String?>(
-    'postalCode',
-    _$postalCode,
-  );
+  static OrderAddress _setCompany(OrderAddress root, String? value) =>
+      root.copyWith(company: value);
 
-  static const province = Field<OrderAddress, String?>('province', _$province);
+  static String? _getCountry(OrderAddress root) => root.country;
 
-  static const streetLine1 = Field<OrderAddress, String?>(
-    'streetLine1',
-    _$streetLine1,
-  );
+  static OrderAddress _setCountry(OrderAddress root, String? value) =>
+      root.copyWith(country: value);
 
-  static const streetLine2 = Field<OrderAddress, String?>(
-    'streetLine2',
-    _$streetLine2,
-  );
+  static String? _getCountryCode(OrderAddress root) => root.countryCode;
 
-  static String? _$city(OrderAddress e) {
-    return e.city;
-  }
+  static OrderAddress _setCountryCode(OrderAddress root, String? value) =>
+      root.copyWith(countryCode: value);
 
-  static String? _$company(OrderAddress e) {
-    return e.company;
-  }
+  static Map<String, dynamic>? _getCustomFields(OrderAddress root) =>
+      root.customFields;
 
-  static String? _$country(OrderAddress e) {
-    return e.country;
-  }
+  static OrderAddress _setCustomFields(
+    OrderAddress root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(customFields: value);
 
-  static String? _$countryCode(OrderAddress e) {
-    return e.countryCode;
-  }
+  static String? _getFullName(OrderAddress root) => root.fullName;
 
-  static Map<String, dynamic>? _$customFields(OrderAddress e) {
-    return e.customFields;
-  }
+  static OrderAddress _setFullName(OrderAddress root, String? value) =>
+      root.copyWith(fullName: value);
 
-  static String? _$fullName(OrderAddress e) {
-    return e.fullName;
-  }
+  static String? _getPhoneNumber(OrderAddress root) => root.phoneNumber;
 
-  static String? _$phoneNumber(OrderAddress e) {
-    return e.phoneNumber;
-  }
+  static OrderAddress _setPhoneNumber(OrderAddress root, String? value) =>
+      root.copyWith(phoneNumber: value);
 
-  static String? _$postalCode(OrderAddress e) {
-    return e.postalCode;
-  }
+  static String? _getPostalCode(OrderAddress root) => root.postalCode;
 
-  static String? _$province(OrderAddress e) {
-    return e.province;
-  }
+  static OrderAddress _setPostalCode(OrderAddress root, String? value) =>
+      root.copyWith(postalCode: value);
 
-  static String? _$streetLine1(OrderAddress e) {
-    return e.streetLine1;
-  }
+  static String? _getProvince(OrderAddress root) => root.province;
 
-  static String? _$streetLine2(OrderAddress e) {
-    return e.streetLine2;
-  }
-}
+  static OrderAddress _setProvince(OrderAddress root, String? value) =>
+      root.copyWith(province: value);
 
-extension OrderAddressCompareE on OrderAddress {
-  Map<String, dynamic> compareToOrderAddress(OrderAddress other) {
-    final Map<String, dynamic> diff = {};
+  static String? _getStreetLine1(OrderAddress root) => root.streetLine1;
 
-    if (city != other.city) {
-      diff['city'] = () => other.city;
-    }
+  static OrderAddress _setStreetLine1(OrderAddress root, String? value) =>
+      root.copyWith(streetLine1: value);
 
-    if (company != other.company) {
-      diff['company'] = () => other.company;
-    }
+  static String? _getStreetLine2(OrderAddress root) => root.streetLine2;
 
-    if (country != other.country) {
-      diff['country'] = () => other.country;
-    }
-
-    if (countryCode != other.countryCode) {
-      diff['countryCode'] = () => other.countryCode;
-    }
-
-    if (customFields != other.customFields) {
-      diff['customFields'] = () => other.customFields;
-    }
-
-    if (fullName != other.fullName) {
-      diff['fullName'] = () => other.fullName;
-    }
-
-    if (phoneNumber != other.phoneNumber) {
-      diff['phoneNumber'] = () => other.phoneNumber;
-    }
-
-    if (postalCode != other.postalCode) {
-      diff['postalCode'] = () => other.postalCode;
-    }
-
-    if (province != other.province) {
-      diff['province'] = () => other.province;
-    }
-
-    if (streetLine1 != other.streetLine1) {
-      diff['streetLine1'] = () => other.streetLine1;
-    }
-
-    if (streetLine2 != other.streetLine2) {
-      diff['streetLine2'] = () => other.streetLine2;
-    }
-    return diff;
-  }
+  static OrderAddress _setStreetLine2(OrderAddress root, String? value) =>
+      root.copyWith(streetLine2: value);
 }

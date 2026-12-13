@@ -1,27 +1,27 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'number_operators.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class NumberOperators {
-  NumberOperators({
-    NumberRange? this.between,
-    double? this.eq,
-    double? this.gt,
-    double? this.gte,
-    bool? this.isNull,
-    double? this.lt,
-    double? this.lte,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class NumberOperators implements ZorphyValueBase {
+  const NumberOperators.fromTrusted({
+    this.between,
+    this.eq,
+    this.gt,
+    this.gte,
+    this.isNull,
+    this.lt,
+    this.lte,
   });
-
-  factory NumberOperators.fromJson(Map<String, dynamic> json) =>
-      _$NumberOperatorsFromJson(json);
 
   final NumberRange? between;
 
@@ -37,432 +37,635 @@ class NumberOperators {
 
   final double? lte;
 
-  NumberOperators copyWith({
-    NumberRange? between,
-    double? eq,
-    double? gt,
-    double? gte,
-    bool? isNull,
-    double? lt,
-    double? lte,
-  }) {
-    return NumberOperators(
-      between: between ?? this.between,
-      eq: eq ?? this.eq,
-      gt: gt ?? this.gt,
-      gte: gte ?? this.gte,
-      isNull: isNull ?? this.isNull,
-      lt: lt ?? this.lt,
-      lte: lte ?? this.lte,
-    );
-  }
+  static const NumberOperatorsLenses lenses = NumberOperatorsLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  NumberOperators copyWithField<T>(Field<NumberOperators, T> field, T value) {
-    switch (field.name) {
-      case 'between':
-        return copyWith(between: value as NumberRange?);
-      case 'eq':
-        return copyWith(eq: value as double?);
-      case 'gt':
-        return copyWith(gt: value as double?);
-      case 'gte':
-        return copyWith(gte: value as double?);
-      case 'isNull':
-        return copyWith(isNull: value as bool?);
-      case 'lt':
-        return copyWith(lt: value as double?);
-      case 'lte':
-        return copyWith(lte: value as double?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'NumberOperators has no settable field with this name',
-        );
-    }
-  }
+  static const String betweenPointer = '/between';
 
-  NumberOperators copyWithNumberOperators({
-    NumberRange? between,
-    double? eq,
-    double? gt,
-    double? gte,
-    bool? isNull,
-    double? lt,
-    double? lte,
-  }) {
-    return copyWith(
-      between: between,
-      eq: eq,
-      gt: gt,
-      gte: gte,
-      isNull: isNull,
-      lt: lt,
-      lte: lte,
-    );
-  }
+  static const String eqPointer = '/eq';
 
-  NumberOperators patchWithNumberOperators([NumberOperatorsPatch? patchInput]) {
-    final _patcher = patchInput ?? NumberOperatorsPatch();
-    final _patchMap = _patcher.patchMap;
-    return NumberOperators(
-      between: _patchMap.containsKey(NumberOperators$.between)
-          ? ((_patchMap[NumberOperators$.between] is Function)
-                    ? _patchMap[NumberOperators$.between](this.between)
-                    : (_patchMap[NumberOperators$.between] is Patch)
-                    ? _patchMap[NumberOperators$.between].applyTo(this.between)
-                    : _patchMap[NumberOperators$.between])
-                as NumberRange?
-          : this.between,
-      eq: _patchMap.containsKey(NumberOperators$.eq)
-          ? ((_patchMap[NumberOperators$.eq] is Function)
-                    ? _patchMap[NumberOperators$.eq](this.eq)
-                    : (_patchMap[NumberOperators$.eq] is Patch)
-                    ? _patchMap[NumberOperators$.eq].applyTo(this.eq)
-                    : _patchMap[NumberOperators$.eq])
-                as double?
-          : this.eq,
-      gt: _patchMap.containsKey(NumberOperators$.gt)
-          ? ((_patchMap[NumberOperators$.gt] is Function)
-                    ? _patchMap[NumberOperators$.gt](this.gt)
-                    : (_patchMap[NumberOperators$.gt] is Patch)
-                    ? _patchMap[NumberOperators$.gt].applyTo(this.gt)
-                    : _patchMap[NumberOperators$.gt])
-                as double?
-          : this.gt,
-      gte: _patchMap.containsKey(NumberOperators$.gte)
-          ? ((_patchMap[NumberOperators$.gte] is Function)
-                    ? _patchMap[NumberOperators$.gte](this.gte)
-                    : (_patchMap[NumberOperators$.gte] is Patch)
-                    ? _patchMap[NumberOperators$.gte].applyTo(this.gte)
-                    : _patchMap[NumberOperators$.gte])
-                as double?
-          : this.gte,
-      isNull: _patchMap.containsKey(NumberOperators$.isNull)
-          ? ((_patchMap[NumberOperators$.isNull] is Function)
-                    ? _patchMap[NumberOperators$.isNull](this.isNull)
-                    : (_patchMap[NumberOperators$.isNull] is Patch)
-                    ? _patchMap[NumberOperators$.isNull].applyTo(this.isNull)
-                    : _patchMap[NumberOperators$.isNull])
-                as bool?
-          : this.isNull,
-      lt: _patchMap.containsKey(NumberOperators$.lt)
-          ? ((_patchMap[NumberOperators$.lt] is Function)
-                    ? _patchMap[NumberOperators$.lt](this.lt)
-                    : (_patchMap[NumberOperators$.lt] is Patch)
-                    ? _patchMap[NumberOperators$.lt].applyTo(this.lt)
-                    : _patchMap[NumberOperators$.lt])
-                as double?
-          : this.lt,
-      lte: _patchMap.containsKey(NumberOperators$.lte)
-          ? ((_patchMap[NumberOperators$.lte] is Function)
-                    ? _patchMap[NumberOperators$.lte](this.lte)
-                    : (_patchMap[NumberOperators$.lte] is Patch)
-                    ? _patchMap[NumberOperators$.lte].applyTo(this.lte)
-                    : _patchMap[NumberOperators$.lte])
-                as double?
-          : this.lte,
-    );
-  }
+  static const String gtPointer = '/gt';
+
+  static const String gtePointer = '/gte';
+
+  static const String isNullPointer = '/isNull';
+
+  static const String ltPointer = '/lt';
+
+  static const String ltePointer = '/lte';
+
+  NumberOperatorsCopyWith get copyWith => _NumberOperatorsCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is NumberOperators &&
-        between == other.between &&
-        eq == other.eq &&
-        gt == other.gt &&
-        gte == other.gte &&
-        isNull == other.isNull &&
-        lt == other.lt &&
-        lte == other.lte;
+        this.between == other.between &&
+        this.eq == other.eq &&
+        this.gt == other.gt &&
+        this.gte == other.gte &&
+        this.isNull == other.isNull &&
+        this.lt == other.lt &&
+        this.lte == other.lte;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.between,
-      this.eq,
-      this.gt,
-      this.gte,
-      this.isNull,
-      this.lt,
-      this.lte,
+  int get hashCode => Object.hashAll([between, eq, gt, gte, isNull, lt, lte]);
+
+  @override
+  String toString() =>
+      'NumberOperators(between: ${between}, eq: ${eq}, gt: ${gt}, gte: ${gte}, isNull: ${isNull}, lt: ${lt}, lte: ${lte})';
+
+  static ZorphyBoundaryResult<NumberOperators> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<NumberOperators>(
+        targetType: 'NumberOperators',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'between',
+          'eq',
+          'gt',
+          'gte',
+          'isNull',
+          'lt',
+          'lte',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_between = rawMap['between'];
+    NumberRange? _between;
+    if (raw_between != null) {
+      final map_between = _boundaryObject(
+        raw_between,
+        betweenPointer,
+        violations,
+      );
+      if (map_between != null) {
+        NumberRange.fromWire(
+          map_between,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _between = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, betweenPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_eq = rawMap['eq'];
+    double? _eq;
+    if (raw_eq != null) {
+      _eq = _boundaryDouble(raw_eq, eqPointer, violations);
+    }
+    final Object? raw_gt = rawMap['gt'];
+    double? _gt;
+    if (raw_gt != null) {
+      _gt = _boundaryDouble(raw_gt, gtPointer, violations);
+    }
+    final Object? raw_gte = rawMap['gte'];
+    double? _gte;
+    if (raw_gte != null) {
+      _gte = _boundaryDouble(raw_gte, gtePointer, violations);
+    }
+    final Object? raw_isNull = rawMap['isNull'];
+    bool? _isNull;
+    if (raw_isNull != null) {
+      _isNull = _boundaryAs<bool>(raw_isNull, isNullPointer, violations);
+    }
+    final Object? raw_lt = rawMap['lt'];
+    double? _lt;
+    if (raw_lt != null) {
+      _lt = _boundaryDouble(raw_lt, ltPointer, violations);
+    }
+    final Object? raw_lte = rawMap['lte'];
+    double? _lte;
+    if (raw_lte != null) {
+      _lte = _boundaryDouble(raw_lte, ltePointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<NumberOperators>(
+        targetType: 'NumberOperators',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<NumberOperators>(
+      NumberOperators.fromTrusted(
+        between: _between,
+        eq: _eq,
+        gt: _gt,
+        gte: _gte,
+        isNull: _isNull,
+        lt: _lt,
+        lte: _lte,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'NumberOperators(' +
-        'between: ${between}' +
-        ', ' +
-        'eq: ${eq}' +
-        ', ' +
-        'gt: ${gt}' +
-        ', ' +
-        'gte: ${gte}' +
-        ', ' +
-        'isNull: ${isNull}' +
-        ', ' +
-        'lt: ${lt}' +
-        ', ' +
-        'lte: ${lte})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$NumberOperatorsToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding NumberOperators',
+      );
     }
-    return json;
-  }
-}
-
-extension NumberOperatorsPropertyHelpers on NumberOperators {
-  bool get hasBetween {
-    return this.between != null;
-  }
-
-  bool get noBetween {
-    return this.between == null;
-  }
-
-  NumberRange get betweenRequired {
-    return this.between ??
-        (throw StateError('between is required but was null'));
-  }
-
-  bool get hasEq {
-    return this.eq != null;
-  }
-
-  bool get noEq {
-    return this.eq == null;
-  }
-
-  double get eqRequired {
-    return this.eq ?? (throw StateError('eq is required but was null'));
-  }
-
-  bool get hasGt {
-    return this.gt != null;
+    final map = <String, Object?>{};
+    final _between = this.between;
+    if (_between != null) {
+      map['between'] = _between.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _eq = this.eq;
+    if (_eq != null) {
+      map['eq'] = _eq;
+    }
+    final _gt = this.gt;
+    if (_gt != null) {
+      map['gt'] = _gt;
+    }
+    final _gte = this.gte;
+    if (_gte != null) {
+      map['gte'] = _gte;
+    }
+    final _isNull = this.isNull;
+    if (_isNull != null) {
+      map['isNull'] = _isNull;
+    }
+    final _lt = this.lt;
+    if (_lt != null) {
+      map['lt'] = _lt;
+    }
+    final _lte = this.lte;
+    if (_lte != null) {
+      map['lte'] = _lte;
+    }
+    return map;
   }
 
-  bool get noGt {
-    return this.gt == null;
-  }
-
-  double get gtRequired {
-    return this.gt ?? (throw StateError('gt is required but was null'));
-  }
-
-  bool get hasGte {
-    return this.gte != null;
-  }
-
-  bool get noGte {
-    return this.gte == null;
-  }
-
-  double get gteRequired {
-    return this.gte ?? (throw StateError('gte is required but was null'));
-  }
-
-  bool get hasIsNull {
-    return this.isNull != null;
-  }
-
-  bool get noIsNull {
-    return this.isNull == null;
-  }
-
-  bool get isNullRequired {
-    return this.isNull ?? (throw StateError('isNull is required but was null'));
-  }
-
-  bool get hasLt {
-    return this.lt != null;
-  }
-
-  bool get noLt {
-    return this.lt == null;
-  }
-
-  double get ltRequired {
-    return this.lt ?? (throw StateError('lt is required but was null'));
-  }
-
-  bool get hasLte {
-    return this.lte != null;
-  }
-
-  bool get noLte {
-    return this.lte == null;
-  }
-
-  double get lteRequired {
-    return this.lte ?? (throw StateError('lte is required but was null'));
-  }
-}
-
-extension NumberOperatorsSerialization on NumberOperators {
-  Map<String, dynamic> toJson() {
-    return _$NumberOperatorsToJson(this);
-  }
-}
-
-enum NumberOperators$ { between, eq, gt, gte, isNull, lt, lte }
-
-class NumberOperatorsPatch
-    extends PatchBase<NumberOperators, NumberOperators$> {
-  NumberOperators applyTo(NumberOperators entity) {
-    return entity.patchWithNumberOperators(this);
-  }
-
-  NumberOperatorsPatch withBetween(NumberRange? value) {
-    patchMap[NumberOperators$.between] = value;
-    return this;
-  }
-
-  NumberOperatorsPatch withBetweenPatch(NumberRangePatch patch) {
-    patchMap[NumberOperators$.between] = patch;
-    return this;
-  }
-
-  NumberOperatorsPatch withBetweenPatchFunc(
-    NumberRangePatch Function(NumberRangePatch) patch,
+  static ZorphyBoundaryResult<NumberOperators> fromJson(
+    Map<String, dynamic> json,
   ) {
-    patchMap[NumberOperators$.between] = (dynamic current) {
-      var currentPatch = NumberRangePatch();
-      return patch(currentPatch).applyTo(current as NumberRange);
+    return NumberOperators.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [NumberOperators].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<NumberOperators, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      betweenPointer => ZorphyLens<NumberOperators, Object?>(
+        path: betweenPointer,
+        get: (root) => root.between,
+        set: (root, value) => root.copyWith(between: value as NumberRange?),
+      ),
+      eqPointer => ZorphyLens<NumberOperators, Object?>(
+        path: eqPointer,
+        get: (root) => root.eq,
+        set: (root, value) => root.copyWith(eq: value as double?),
+      ),
+      gtPointer => ZorphyLens<NumberOperators, Object?>(
+        path: gtPointer,
+        get: (root) => root.gt,
+        set: (root, value) => root.copyWith(gt: value as double?),
+      ),
+      gtePointer => ZorphyLens<NumberOperators, Object?>(
+        path: gtePointer,
+        get: (root) => root.gte,
+        set: (root, value) => root.copyWith(gte: value as double?),
+      ),
+      isNullPointer => ZorphyLens<NumberOperators, Object?>(
+        path: isNullPointer,
+        get: (root) => root.isNull,
+        set: (root, value) => root.copyWith(isNull: value as bool?),
+      ),
+      ltPointer => ZorphyLens<NumberOperators, Object?>(
+        path: ltPointer,
+        get: (root) => root.lt,
+        set: (root, value) => root.copyWith(lt: value as double?),
+      ),
+      ltePointer => ZorphyLens<NumberOperators, Object?>(
+        path: ltePointer,
+        get: (root) => root.lte,
+        set: (root, value) => root.copyWith(lte: value as double?),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  NumberOperatorsPatch withEq(double? value) {
-    patchMap[NumberOperators$.eq] = value;
-    return this;
-  }
-
-  NumberOperatorsPatch withGt(double? value) {
-    patchMap[NumberOperators$.gt] = value;
-    return this;
-  }
-
-  NumberOperatorsPatch withGte(double? value) {
-    patchMap[NumberOperators$.gte] = value;
-    return this;
-  }
-
-  NumberOperatorsPatch withIsNull(bool? value) {
-    patchMap[NumberOperators$.isNull] = value;
-    return this;
-  }
-
-  NumberOperatorsPatch withLt(double? value) {
-    patchMap[NumberOperators$.lt] = value;
-    return this;
-  }
-
-  NumberOperatorsPatch withLte(double? value) {
-    patchMap[NumberOperators$.lte] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [NumberOperators] query construction
-abstract final class NumberOperatorsFields {
-  static const between = Field<NumberOperators, NumberRange?>(
-    'between',
-    _$between,
+abstract interface class NumberOperatorsCopyWith {
+  NumberOperators call({
+    NumberRange? between,
+    double? eq,
+    double? gt,
+    double? gte,
+    bool? isNull,
+    double? lt,
+    double? lte,
+  });
+}
+
+final class _NumberOperatorsCopyWith implements NumberOperatorsCopyWith {
+  const _NumberOperatorsCopyWith(this._value);
+
+  final NumberOperators _value;
+
+  @override
+  NumberOperators call({
+    Object? between = _sentinel,
+    Object? eq = _sentinel,
+    Object? gt = _sentinel,
+    Object? gte = _sentinel,
+    Object? isNull = _sentinel,
+    Object? lt = _sentinel,
+    Object? lte = _sentinel,
+  }) {
+    _value;
+    return NumberOperators.fromTrusted(
+      between: _zorphyCopyWithIdentical(between, _sentinel)
+          ? _value.between
+          : between as NumberRange?,
+      eq: _zorphyCopyWithIdentical(eq, _sentinel) ? _value.eq : eq as double?,
+      gt: _zorphyCopyWithIdentical(gt, _sentinel) ? _value.gt : gt as double?,
+      gte: _zorphyCopyWithIdentical(gte, _sentinel)
+          ? _value.gte
+          : gte as double?,
+      isNull: _zorphyCopyWithIdentical(isNull, _sentinel)
+          ? _value.isNull
+          : isNull as bool?,
+      lt: _zorphyCopyWithIdentical(lt, _sentinel) ? _value.lt : lt as double?,
+      lte: _zorphyCopyWithIdentical(lte, _sentinel)
+          ? _value.lte
+          : lte as double?,
+    );
+  }
+}
+
+class NumberOperatorsMockData {
+  NumberOperatorsMockData._();
+
+  static NumberOperators single({int seed = 0, int depth = 0}) {
+    return NumberOperators.fromTrusted(
+      eq: (seed % 97 + 244).toDouble() + 0.5,
+      gt: (seed % 97 + 309).toDouble() + 0.5,
+      gte: (seed % 97 + 680).toDouble() + 0.5,
+      isNull: (seed + 361) % 2 == 0,
+      lt: (seed % 97 + 464).toDouble() + 0.5,
+      lte: (seed % 97 + 485).toDouble() + 0.5,
+    );
+  }
+
+  static NumberOperators? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<NumberOperators> list({int count = 10}) {
+    return List<NumberOperators>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
-
-  static const eq = Field<NumberOperators, double?>('eq', _$eq);
-
-  static const gt = Field<NumberOperators, double?>('gt', _$gt);
-
-  static const gte = Field<NumberOperators, double?>('gte', _$gte);
-
-  static const isNull = Field<NumberOperators, bool?>('isNull', _$isNull);
-
-  static const lt = Field<NumberOperators, double?>('lt', _$lt);
-
-  static const lte = Field<NumberOperators, double?>('lte', _$lte);
-
-  static NumberRange? _$between(NumberOperators e) {
-    return e.between;
-  }
-
-  static double? _$eq(NumberOperators e) {
-    return e.eq;
-  }
-
-  static double? _$gt(NumberOperators e) {
-    return e.gt;
-  }
-
-  static double? _$gte(NumberOperators e) {
-    return e.gte;
-  }
-
-  static bool? _$isNull(NumberOperators e) {
-    return e.isNull;
-  }
-
-  static double? _$lt(NumberOperators e) {
-    return e.lt;
-  }
-
-  static double? _$lte(NumberOperators e) {
-    return e.lte;
-  }
+  return null;
 }
 
-extension NumberOperatorsCompareE on NumberOperators {
-  Map<String, dynamic> compareToNumberOperators(NumberOperators other) {
-    final Map<String, dynamic> diff = {};
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
 
-    if (between != other.between) {
-      diff['between'] = () => other.between;
-    }
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) return value;
+  if (value is num) return value.toDouble();
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
 
-    if (eq != other.eq) {
-      diff['eq'] = () => other.eq;
-    }
+/// Typed lenses over [NumberOperators] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `NumberOperators.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class NumberOperatorsLenses {
+  const NumberOperatorsLenses();
 
-    if (gt != other.gt) {
-      diff['gt'] = () => other.gt;
-    }
+  ZorphyLens<NumberOperators, NumberRange?> get between =>
+      const ZorphyLens<NumberOperators, NumberRange?>(
+        path: NumberOperators.betweenPointer,
+        get: _getBetween,
+        set: _setBetween,
+      );
 
-    if (gte != other.gte) {
-      diff['gte'] = () => other.gte;
-    }
+  static NumberRange? _getBetween(NumberOperators root) => root.between;
 
-    if (isNull != other.isNull) {
-      diff['isNull'] = () => other.isNull;
-    }
+  static NumberOperators _setBetween(
+    NumberOperators root,
+    NumberRange? value,
+  ) => root.copyWith(between: value);
 
-    if (lt != other.lt) {
-      diff['lt'] = () => other.lt;
-    }
+  ZorphyLens<NumberOperators, double?> get eq =>
+      const ZorphyLens<NumberOperators, double?>(
+        path: NumberOperators.eqPointer,
+        get: _getEq,
+        set: _setEq,
+      );
 
-    if (lte != other.lte) {
-      diff['lte'] = () => other.lte;
-    }
-    return diff;
-  }
+  static double? _getEq(NumberOperators root) => root.eq;
+
+  static NumberOperators _setEq(NumberOperators root, double? value) =>
+      root.copyWith(eq: value);
+
+  ZorphyLens<NumberOperators, double?> get gt =>
+      const ZorphyLens<NumberOperators, double?>(
+        path: NumberOperators.gtPointer,
+        get: _getGt,
+        set: _setGt,
+      );
+
+  static double? _getGt(NumberOperators root) => root.gt;
+
+  static NumberOperators _setGt(NumberOperators root, double? value) =>
+      root.copyWith(gt: value);
+
+  ZorphyLens<NumberOperators, double?> get gte =>
+      const ZorphyLens<NumberOperators, double?>(
+        path: NumberOperators.gtePointer,
+        get: _getGte,
+        set: _setGte,
+      );
+
+  static double? _getGte(NumberOperators root) => root.gte;
+
+  static NumberOperators _setGte(NumberOperators root, double? value) =>
+      root.copyWith(gte: value);
+
+  ZorphyLens<NumberOperators, bool?> get isNull =>
+      const ZorphyLens<NumberOperators, bool?>(
+        path: NumberOperators.isNullPointer,
+        get: _getIsNull,
+        set: _setIsNull,
+      );
+
+  static bool? _getIsNull(NumberOperators root) => root.isNull;
+
+  static NumberOperators _setIsNull(NumberOperators root, bool? value) =>
+      root.copyWith(isNull: value);
+
+  ZorphyLens<NumberOperators, double?> get lt =>
+      const ZorphyLens<NumberOperators, double?>(
+        path: NumberOperators.ltPointer,
+        get: _getLt,
+        set: _setLt,
+      );
+
+  static double? _getLt(NumberOperators root) => root.lt;
+
+  static NumberOperators _setLt(NumberOperators root, double? value) =>
+      root.copyWith(lt: value);
+
+  ZorphyLens<NumberOperators, double?> get lte =>
+      const ZorphyLens<NumberOperators, double?>(
+        path: NumberOperators.ltePointer,
+        get: _getLte,
+        set: _setLte,
+      );
+
+  static double? _getLte(NumberOperators root) => root.lte;
+
+  static NumberOperators _setLte(NumberOperators root, double? value) =>
+      root.copyWith(lte: value);
+}
+
+/// Typed field descriptors over [NumberOperators] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `NumberOperatorsFields.all`.
+abstract final class NumberOperatorsFields {
+  static const ZorphyField<NumberOperators, NumberRange?> between =
+      ZorphyField<NumberOperators, NumberRange?>(
+        name: 'between',
+        jsonKey: 'between',
+        pointer: NumberOperators.betweenPointer,
+        get: _getBetween,
+        set: _setBetween,
+      );
+
+  static const ZorphyField<NumberOperators, double?> eq =
+      ZorphyField<NumberOperators, double?>(
+        name: 'eq',
+        jsonKey: 'eq',
+        pointer: NumberOperators.eqPointer,
+        get: _getEq,
+        set: _setEq,
+      );
+
+  static const ZorphyField<NumberOperators, double?> gt =
+      ZorphyField<NumberOperators, double?>(
+        name: 'gt',
+        jsonKey: 'gt',
+        pointer: NumberOperators.gtPointer,
+        get: _getGt,
+        set: _setGt,
+      );
+
+  static const ZorphyField<NumberOperators, double?> gte =
+      ZorphyField<NumberOperators, double?>(
+        name: 'gte',
+        jsonKey: 'gte',
+        pointer: NumberOperators.gtePointer,
+        get: _getGte,
+        set: _setGte,
+      );
+
+  static const ZorphyField<NumberOperators, bool?> isNull =
+      ZorphyField<NumberOperators, bool?>(
+        name: 'isNull',
+        jsonKey: 'isNull',
+        pointer: NumberOperators.isNullPointer,
+        get: _getIsNull,
+        set: _setIsNull,
+      );
+
+  static const ZorphyField<NumberOperators, double?> lt =
+      ZorphyField<NumberOperators, double?>(
+        name: 'lt',
+        jsonKey: 'lt',
+        pointer: NumberOperators.ltPointer,
+        get: _getLt,
+        set: _setLt,
+      );
+
+  static const ZorphyField<NumberOperators, double?> lte =
+      ZorphyField<NumberOperators, double?>(
+        name: 'lte',
+        jsonKey: 'lte',
+        pointer: NumberOperators.ltePointer,
+        get: _getLte,
+        set: _setLte,
+      );
+
+  static final List<ZorphyField<NumberOperators, Object?>> all =
+      List.unmodifiable([
+        between.asObject,
+        eq.asObject,
+        gt.asObject,
+        gte.asObject,
+        isNull.asObject,
+        lt.asObject,
+        lte.asObject,
+      ]);
+
+  static NumberRange? _getBetween(NumberOperators root) => root.between;
+
+  static NumberOperators _setBetween(
+    NumberOperators root,
+    NumberRange? value,
+  ) => root.copyWith(between: value);
+
+  static double? _getEq(NumberOperators root) => root.eq;
+
+  static NumberOperators _setEq(NumberOperators root, double? value) =>
+      root.copyWith(eq: value);
+
+  static double? _getGt(NumberOperators root) => root.gt;
+
+  static NumberOperators _setGt(NumberOperators root, double? value) =>
+      root.copyWith(gt: value);
+
+  static double? _getGte(NumberOperators root) => root.gte;
+
+  static NumberOperators _setGte(NumberOperators root, double? value) =>
+      root.copyWith(gte: value);
+
+  static bool? _getIsNull(NumberOperators root) => root.isNull;
+
+  static NumberOperators _setIsNull(NumberOperators root, bool? value) =>
+      root.copyWith(isNull: value);
+
+  static double? _getLt(NumberOperators root) => root.lt;
+
+  static NumberOperators _setLt(NumberOperators root, double? value) =>
+      root.copyWith(lt: value);
+
+  static double? _getLte(NumberOperators root) => root.lte;
+
+  static NumberOperators _setLte(NumberOperators root, double? value) =>
+      root.copyWith(lte: value);
 }

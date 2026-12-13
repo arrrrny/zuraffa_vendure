@@ -7,11 +7,10 @@ import '../number_operators/number_operators.dart';
 import '../string_operators/string_operators.dart';
 
 part 'order_filter_parameter.zorphy.dart';
-part 'order_filter_parameter.g.dart';
 
 /// Vendure `OrderFilterParameter` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyValue()
 abstract class $OrderFilterParameter {
   List<OrderFilterParameter>? get and;
   List<OrderFilterParameter>? get or;

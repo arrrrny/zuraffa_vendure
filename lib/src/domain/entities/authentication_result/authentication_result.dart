@@ -1,9 +1,7 @@
-import 'package:json_annotation/json_annotation.dart';
-
 import '../current_user_channel/current_user_channel.dart';
 import '../enums/error_code.dart';
-
-part 'authentication_result.g.dart';
+import '../enum_wire.dart';
+part 'authentication_result.json.dart';
 
 sealed class AuthenticationResult {
   const AuthenticationResult._();
@@ -12,10 +10,13 @@ sealed class AuthenticationResult {
     final runtimeType = json['runtimeType'] as String?;
     switch (runtimeType) {
       case 'currentUser':
+        // TODO(trust-boundary): handle BoundaryErr
         return CurrentUser.fromJson(json);
       case 'invalidCredentialsError':
+        // TODO(trust-boundary): handle BoundaryErr
         return InvalidCredentialsError.fromJson(json);
       case 'notVerifiedError':
+        // TODO(trust-boundary): handle BoundaryErr
         return NotVerifiedError.fromJson(json);
       default:
         throw ArgumentError(
@@ -27,7 +28,6 @@ sealed class AuthenticationResult {
   Map<String, dynamic> toJson();
 }
 
-@JsonSerializable(explicitToJson: true)
 class CurrentUser extends AuthenticationResult {
   List<CurrentUserChannel>? channels;
   String? id;
@@ -41,7 +41,6 @@ class CurrentUser extends AuthenticationResult {
   Map<String, dynamic> toJson() => _$CurrentUserToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class InvalidCredentialsError extends AuthenticationResult {
   String? authenticationError;
   ErrorCode? errorCode;
@@ -59,7 +58,6 @@ class InvalidCredentialsError extends AuthenticationResult {
   Map<String, dynamic> toJson() => _$InvalidCredentialsErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class NotVerifiedError extends AuthenticationResult {
   ErrorCode? errorCode;
   String? message;

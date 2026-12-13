@@ -1,11 +1,10 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 
 part 'update_address_input.zorphy.dart';
-part 'update_address_input.g.dart';
 
 /// Vendure `UpdateAddressInput` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $UpdateAddressInput {
   String? get city;
   String? get company;

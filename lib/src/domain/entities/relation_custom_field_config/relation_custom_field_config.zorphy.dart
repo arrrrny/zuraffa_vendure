@@ -1,32 +1,40 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'relation_custom_field_config.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class RelationCustomFieldConfig {
-  RelationCustomFieldConfig({
-    List<LocalizedString>? this.description,
-    required String this.entity,
-    bool? this.internal,
-    List<LocalizedString>? this.label,
-    required bool this.list,
-    required String this.name,
-    bool? this.nullable,
-    bool? this.readonly,
-    List<Permission>? this.requiresPermission,
-    required List<String> this.scalarFields,
-    required String this.type,
-    Map<String, dynamic>? this.ui,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory RelationCustomFieldConfig.fromJson(Map<String, dynamic> json) =>
-      _$RelationCustomFieldConfigFromJson(json);
+final class RelationCustomFieldConfig implements ZorphyValueBase {
+  RelationCustomFieldConfig.fromTrusted({
+    List<LocalizedString>? description,
+    required this.entity,
+    this.internal,
+    List<LocalizedString>? label,
+    required this.list,
+    required this.name,
+    this.nullable,
+    this.readonly,
+    List<Permission>? requiresPermission,
+    required List<String> scalarFields,
+    required this.type,
+    Map<String, dynamic>? ui,
+  }) : description = description == null
+           ? null
+           : List<LocalizedString>.of(description),
+       label = label == null ? null : List<LocalizedString>.of(label),
+       requiresPermission = requiresPermission == null
+           ? null
+           : List<Permission>.of(requiresPermission),
+       scalarFields = List<String>.of(scalarFields),
+       ui = ui == null ? null : Map<String, dynamic>.of(ui);
 
   final List<LocalizedString>? description;
 
@@ -52,735 +60,1066 @@ class RelationCustomFieldConfig {
 
   final Map<String, dynamic>? ui;
 
-  RelationCustomFieldConfig copyWith({
-    List<LocalizedString>? description,
-    String? entity,
-    bool? internal,
-    List<LocalizedString>? label,
-    bool? list,
-    String? name,
-    bool? nullable,
-    bool? readonly,
-    List<Permission>? requiresPermission,
-    List<String>? scalarFields,
-    String? type,
-    Map<String, dynamic>? ui,
-  }) {
-    return RelationCustomFieldConfig(
-      description: description ?? this.description,
-      entity: entity ?? this.entity,
-      internal: internal ?? this.internal,
-      label: label ?? this.label,
-      list: list ?? this.list,
-      name: name ?? this.name,
-      nullable: nullable ?? this.nullable,
-      readonly: readonly ?? this.readonly,
-      requiresPermission: requiresPermission ?? this.requiresPermission,
-      scalarFields: scalarFields ?? this.scalarFields,
-      type: type ?? this.type,
-      ui: ui ?? this.ui,
-    );
-  }
+  static const RelationCustomFieldConfigLenses lenses =
+      RelationCustomFieldConfigLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  RelationCustomFieldConfig copyWithField<T>(
-    Field<RelationCustomFieldConfig, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'description':
-        return copyWith(description: value as List<LocalizedString>?);
-      case 'entity':
-        return copyWith(entity: value as String);
-      case 'internal':
-        return copyWith(internal: value as bool?);
-      case 'label':
-        return copyWith(label: value as List<LocalizedString>?);
-      case 'list':
-        return copyWith(list: value as bool);
-      case 'name':
-        return copyWith(name: value as String);
-      case 'nullable':
-        return copyWith(nullable: value as bool?);
-      case 'readonly':
-        return copyWith(readonly: value as bool?);
-      case 'requiresPermission':
-        return copyWith(requiresPermission: value as List<Permission>?);
-      case 'scalarFields':
-        return copyWith(scalarFields: value as List<String>);
-      case 'type':
-        return copyWith(type: value as String);
-      case 'ui':
-        return copyWith(ui: value as Map<String, dynamic>?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'RelationCustomFieldConfig has no settable field with this name',
-        );
-    }
-  }
+  static const String descriptionPointer = '/description';
 
-  RelationCustomFieldConfig copyWithRelationCustomFieldConfig({
-    List<LocalizedString>? description,
-    String? entity,
-    bool? internal,
-    List<LocalizedString>? label,
-    bool? list,
-    String? name,
-    bool? nullable,
-    bool? readonly,
-    List<Permission>? requiresPermission,
-    List<String>? scalarFields,
-    String? type,
-    Map<String, dynamic>? ui,
-  }) {
-    return copyWith(
-      description: description,
-      entity: entity,
-      internal: internal,
-      label: label,
-      list: list,
-      name: name,
-      nullable: nullable,
-      readonly: readonly,
-      requiresPermission: requiresPermission,
-      scalarFields: scalarFields,
-      type: type,
-      ui: ui,
-    );
-  }
+  static const String entityPointer = '/entity';
 
-  RelationCustomFieldConfig patchWithRelationCustomFieldConfig([
-    RelationCustomFieldConfigPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? RelationCustomFieldConfigPatch();
-    final _patchMap = _patcher.patchMap;
-    return RelationCustomFieldConfig(
-      description: _patchMap.containsKey(RelationCustomFieldConfig$.description)
-          ? ((_patchMap[RelationCustomFieldConfig$.description] is Function)
-                    ? _patchMap[RelationCustomFieldConfig$.description](
-                        this.description,
-                      )
-                    : (_patchMap[RelationCustomFieldConfig$.description]
-                          is Patch)
-                    ? _patchMap[RelationCustomFieldConfig$.description].applyTo(
-                        this.description,
-                      )
-                    : _patchMap[RelationCustomFieldConfig$.description])
-                as List<LocalizedString>?
-          : this.description,
-      entity: _patchMap.containsKey(RelationCustomFieldConfig$.entity)
-          ? ((_patchMap[RelationCustomFieldConfig$.entity] is Function)
-                    ? _patchMap[RelationCustomFieldConfig$.entity](this.entity)
-                    : (_patchMap[RelationCustomFieldConfig$.entity] is Patch)
-                    ? _patchMap[RelationCustomFieldConfig$.entity].applyTo(
-                        this.entity,
-                      )
-                    : _patchMap[RelationCustomFieldConfig$.entity])
-                as String
-          : this.entity,
-      internal: _patchMap.containsKey(RelationCustomFieldConfig$.internal)
-          ? ((_patchMap[RelationCustomFieldConfig$.internal] is Function)
-                    ? _patchMap[RelationCustomFieldConfig$.internal](
-                        this.internal,
-                      )
-                    : (_patchMap[RelationCustomFieldConfig$.internal] is Patch)
-                    ? _patchMap[RelationCustomFieldConfig$.internal].applyTo(
-                        this.internal,
-                      )
-                    : _patchMap[RelationCustomFieldConfig$.internal])
-                as bool?
-          : this.internal,
-      label: _patchMap.containsKey(RelationCustomFieldConfig$.label)
-          ? ((_patchMap[RelationCustomFieldConfig$.label] is Function)
-                    ? _patchMap[RelationCustomFieldConfig$.label](this.label)
-                    : (_patchMap[RelationCustomFieldConfig$.label] is Patch)
-                    ? _patchMap[RelationCustomFieldConfig$.label].applyTo(
-                        this.label,
-                      )
-                    : _patchMap[RelationCustomFieldConfig$.label])
-                as List<LocalizedString>?
-          : this.label,
-      list: _patchMap.containsKey(RelationCustomFieldConfig$.list)
-          ? ((_patchMap[RelationCustomFieldConfig$.list] is Function)
-                    ? _patchMap[RelationCustomFieldConfig$.list](this.list)
-                    : (_patchMap[RelationCustomFieldConfig$.list] is Patch)
-                    ? _patchMap[RelationCustomFieldConfig$.list].applyTo(
-                        this.list,
-                      )
-                    : _patchMap[RelationCustomFieldConfig$.list])
-                as bool
-          : this.list,
-      name: _patchMap.containsKey(RelationCustomFieldConfig$.name_)
-          ? ((_patchMap[RelationCustomFieldConfig$.name_] is Function)
-                    ? _patchMap[RelationCustomFieldConfig$.name_](this.name)
-                    : (_patchMap[RelationCustomFieldConfig$.name_] is Patch)
-                    ? _patchMap[RelationCustomFieldConfig$.name_].applyTo(
-                        this.name,
-                      )
-                    : _patchMap[RelationCustomFieldConfig$.name_])
-                as String
-          : this.name,
-      nullable: _patchMap.containsKey(RelationCustomFieldConfig$.nullable)
-          ? ((_patchMap[RelationCustomFieldConfig$.nullable] is Function)
-                    ? _patchMap[RelationCustomFieldConfig$.nullable](
-                        this.nullable,
-                      )
-                    : (_patchMap[RelationCustomFieldConfig$.nullable] is Patch)
-                    ? _patchMap[RelationCustomFieldConfig$.nullable].applyTo(
-                        this.nullable,
-                      )
-                    : _patchMap[RelationCustomFieldConfig$.nullable])
-                as bool?
-          : this.nullable,
-      readonly: _patchMap.containsKey(RelationCustomFieldConfig$.readonly)
-          ? ((_patchMap[RelationCustomFieldConfig$.readonly] is Function)
-                    ? _patchMap[RelationCustomFieldConfig$.readonly](
-                        this.readonly,
-                      )
-                    : (_patchMap[RelationCustomFieldConfig$.readonly] is Patch)
-                    ? _patchMap[RelationCustomFieldConfig$.readonly].applyTo(
-                        this.readonly,
-                      )
-                    : _patchMap[RelationCustomFieldConfig$.readonly])
-                as bool?
-          : this.readonly,
-      requiresPermission:
-          _patchMap.containsKey(RelationCustomFieldConfig$.requiresPermission)
-          ? ((_patchMap[RelationCustomFieldConfig$.requiresPermission]
-                        is Function)
-                    ? _patchMap[RelationCustomFieldConfig$.requiresPermission](
-                        this.requiresPermission,
-                      )
-                    : (_patchMap[RelationCustomFieldConfig$.requiresPermission]
-                          is Patch)
-                    ? _patchMap[RelationCustomFieldConfig$.requiresPermission]
-                          .applyTo(this.requiresPermission)
-                    : _patchMap[RelationCustomFieldConfig$.requiresPermission])
-                as List<Permission>?
-          : this.requiresPermission,
-      scalarFields:
-          _patchMap.containsKey(RelationCustomFieldConfig$.scalarFields)
-          ? ((_patchMap[RelationCustomFieldConfig$.scalarFields] is Function)
-                    ? _patchMap[RelationCustomFieldConfig$.scalarFields](
-                        this.scalarFields,
-                      )
-                    : (_patchMap[RelationCustomFieldConfig$.scalarFields]
-                          is Patch)
-                    ? _patchMap[RelationCustomFieldConfig$.scalarFields]
-                          .applyTo(this.scalarFields)
-                    : _patchMap[RelationCustomFieldConfig$.scalarFields])
-                as List<String>
-          : this.scalarFields,
-      type: _patchMap.containsKey(RelationCustomFieldConfig$.type)
-          ? ((_patchMap[RelationCustomFieldConfig$.type] is Function)
-                    ? _patchMap[RelationCustomFieldConfig$.type](this.type)
-                    : (_patchMap[RelationCustomFieldConfig$.type] is Patch)
-                    ? _patchMap[RelationCustomFieldConfig$.type].applyTo(
-                        this.type,
-                      )
-                    : _patchMap[RelationCustomFieldConfig$.type])
-                as String
-          : this.type,
-      ui: _patchMap.containsKey(RelationCustomFieldConfig$.ui)
-          ? ((_patchMap[RelationCustomFieldConfig$.ui] is Function)
-                    ? _patchMap[RelationCustomFieldConfig$.ui](this.ui)
-                    : (_patchMap[RelationCustomFieldConfig$.ui] is Patch)
-                    ? _patchMap[RelationCustomFieldConfig$.ui].applyTo(this.ui)
-                    : _patchMap[RelationCustomFieldConfig$.ui])
-                as Map<String, dynamic>?
-          : this.ui,
-    );
-  }
+  static const String internalPointer = '/internal';
+
+  static const String labelPointer = '/label';
+
+  static const String listPointer = '/list';
+
+  static const String namePointer = '/name';
+
+  static const String nullablePointer = '/nullable';
+
+  static const String readonlyPointer = '/readonly';
+
+  static const String requiresPermissionPointer = '/requiresPermission';
+
+  static const String scalarFieldsPointer = '/scalarFields';
+
+  static const String typePointer = '/type';
+
+  static const String uiPointer = '/ui';
+
+  RelationCustomFieldConfigCopyWith get copyWith =>
+      _RelationCustomFieldConfigCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is RelationCustomFieldConfig &&
-        description == other.description &&
-        entity == other.entity &&
-        internal == other.internal &&
-        label == other.label &&
-        list == other.list &&
-        name == other.name &&
-        nullable == other.nullable &&
-        readonly == other.readonly &&
-        requiresPermission == other.requiresPermission &&
-        scalarFields == other.scalarFields &&
-        type == other.type &&
-        ui == other.ui;
+        ZorphyCollections.equals(this.description, other.description) &&
+        this.entity == other.entity &&
+        this.internal == other.internal &&
+        ZorphyCollections.equals(this.label, other.label) &&
+        this.list == other.list &&
+        this.name == other.name &&
+        this.nullable == other.nullable &&
+        this.readonly == other.readonly &&
+        ZorphyCollections.equals(
+          this.requiresPermission,
+          other.requiresPermission,
+        ) &&
+        ZorphyCollections.equals(this.scalarFields, other.scalarFields) &&
+        this.type == other.type &&
+        ZorphyCollections.equals(this.ui, other.ui);
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.description,
-      this.entity,
-      this.internal,
-      this.label,
-      this.list,
-      this.name,
-      this.nullable,
-      this.readonly,
-      this.requiresPermission,
-      this.scalarFields,
-      this.type,
-      this.ui,
+  int get hashCode => Object.hashAll([
+    ZorphyCollections.hash(description),
+    entity,
+    internal,
+    ZorphyCollections.hash(label),
+    list,
+    name,
+    nullable,
+    readonly,
+    ZorphyCollections.hash(requiresPermission),
+    ZorphyCollections.hash(scalarFields),
+    type,
+    ZorphyCollections.hash(ui),
+  ]);
+
+  @override
+  String toString() =>
+      'RelationCustomFieldConfig(description: ${description}, entity: ${entity}, internal: ${internal}, label: ${label}, list: ${list}, name: ${name}, nullable: ${nullable}, readonly: ${readonly}, requiresPermission: ${requiresPermission}, scalarFields: ${scalarFields}, type: ${type}, ui: ${ui})';
+
+  static ZorphyBoundaryResult<RelationCustomFieldConfig> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<RelationCustomFieldConfig>(
+        targetType: 'RelationCustomFieldConfig',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'description',
+          'entity',
+          'internal',
+          'label',
+          'list',
+          'name',
+          'nullable',
+          'readonly',
+          'requiresPermission',
+          'scalarFields',
+          'type',
+          'ui',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_description = rawMap['description'];
+    List<LocalizedString>? _description;
+    if (raw_description != null) {
+      final list_description = _boundaryList(
+        raw_description,
+        descriptionPointer,
+        violations,
+      );
+      if (list_description != null) {
+        final decoded_description = <LocalizedString>[];
+        for (var i = 0; i < list_description.length; i++) {
+          final path_description = descriptionPointer + '[$i]';
+          final element_description = _boundaryObject(
+            list_description[i],
+            path_description,
+            violations,
+          );
+          if (element_description != null) {
+            LocalizedString.fromWire(
+              element_description,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_description.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_description),
+              ),
+            );
+          }
+        }
+        _description = decoded_description;
+      }
+    }
+    final Object? raw_entity = rawMap['entity'];
+    final String? _entity = _boundaryAs<String>(
+      raw_entity,
+      entityPointer,
+      violations,
+    );
+    final Object? raw_internal = rawMap['internal'];
+    bool? _internal;
+    if (raw_internal != null) {
+      _internal = _boundaryAs<bool>(raw_internal, internalPointer, violations);
+    }
+    final Object? raw_label = rawMap['label'];
+    List<LocalizedString>? _label;
+    if (raw_label != null) {
+      final list_label = _boundaryList(raw_label, labelPointer, violations);
+      if (list_label != null) {
+        final decoded_label = <LocalizedString>[];
+        for (var i = 0; i < list_label.length; i++) {
+          final path_label = labelPointer + '[$i]';
+          final element_label = _boundaryObject(
+            list_label[i],
+            path_label,
+            violations,
+          );
+          if (element_label != null) {
+            LocalizedString.fromWire(
+              element_label,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_label.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_label),
+              ),
+            );
+          }
+        }
+        _label = decoded_label;
+      }
+    }
+    final Object? raw_list = rawMap['list'];
+    final bool? _list = _boundaryAs<bool>(raw_list, listPointer, violations);
+    final Object? raw_name = rawMap['name'];
+    final String? _name = _boundaryAs<String>(
+      raw_name,
+      namePointer,
+      violations,
+    );
+    final Object? raw_nullable = rawMap['nullable'];
+    bool? _nullable;
+    if (raw_nullable != null) {
+      _nullable = _boundaryAs<bool>(raw_nullable, nullablePointer, violations);
+    }
+    final Object? raw_readonly = rawMap['readonly'];
+    bool? _readonly;
+    if (raw_readonly != null) {
+      _readonly = _boundaryAs<bool>(raw_readonly, readonlyPointer, violations);
+    }
+    final Object? raw_requiresPermission = rawMap['requiresPermission'];
+    List<Permission>? _requiresPermission;
+    if (raw_requiresPermission != null) {
+      final list_requiresPermission = _boundaryList(
+        raw_requiresPermission,
+        requiresPermissionPointer,
+        violations,
+      );
+      if (list_requiresPermission != null) {
+        final decoded_requiresPermission = <Permission>[];
+        for (var i = 0; i < list_requiresPermission.length; i++) {
+          final path_requiresPermission = requiresPermissionPointer + '[$i]';
+          final element_requiresPermission =
+              ZorphyPatchWire.enumByName<Permission>(
+                Permission.values,
+                list_requiresPermission[i],
+                path_requiresPermission,
+                violations,
+              );
+          if (element_requiresPermission != null) {
+            decoded_requiresPermission.add(element_requiresPermission);
+          }
+        }
+        _requiresPermission = decoded_requiresPermission;
+      }
+    }
+    final Object? raw_scalarFields = rawMap['scalarFields'];
+    List<String>? _scalarFields;
+    final list_scalarFields = _boundaryList(
+      raw_scalarFields,
+      scalarFieldsPointer,
+      violations,
+    );
+    if (list_scalarFields != null) {
+      final decoded_scalarFields = <String>[];
+      for (var i = 0; i < list_scalarFields.length; i++) {
+        final path_scalarFields = scalarFieldsPointer + '[$i]';
+        final element_scalarFields = _boundaryAs<String>(
+          list_scalarFields[i],
+          path_scalarFields,
+          violations,
+        );
+        if (element_scalarFields != null) {
+          decoded_scalarFields.add(element_scalarFields);
+        }
+      }
+      _scalarFields = decoded_scalarFields;
+    }
+    final Object? raw_type = rawMap['type'];
+    final String? _type = _boundaryAs<String>(
+      raw_type,
+      typePointer,
+      violations,
+    );
+    final Object? raw_ui = rawMap['ui'];
+    Map<String, dynamic>? _ui;
+    if (raw_ui != null) {
+      final map_ui = _boundaryObject(raw_ui, uiPointer, violations);
+      if (map_ui != null) {
+        final decoded_ui = <String, dynamic>{};
+        for (final entry in map_ui.entries) {
+          final path_ui =
+              uiPointer + '/' + ZorphyPatchWire.pointerToken(entry.key);
+          if (map_ui[entry.key] == null) {
+            decoded_ui[entry.key] = null;
+          } else {
+            final element_ui = _boundaryAs<dynamic>(
+              map_ui[entry.key],
+              path_ui,
+              violations,
+            );
+            if (element_ui != null) {
+              decoded_ui[entry.key] = element_ui;
+            }
+          }
+        }
+        _ui = decoded_ui;
+      }
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<RelationCustomFieldConfig>(
+        targetType: 'RelationCustomFieldConfig',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<RelationCustomFieldConfig>(
+      RelationCustomFieldConfig.fromTrusted(
+        description: _description,
+        entity: _entity!,
+        internal: _internal,
+        label: _label,
+        list: _list!,
+        name: _name!,
+        nullable: _nullable,
+        readonly: _readonly,
+        requiresPermission: _requiresPermission,
+        scalarFields: _scalarFields!,
+        type: _type!,
+        ui: _ui,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'RelationCustomFieldConfig(' +
-        'description: ${description}' +
-        ', ' +
-        'entity: ${entity}' +
-        ', ' +
-        'internal: ${internal}' +
-        ', ' +
-        'label: ${label}' +
-        ', ' +
-        'list: ${list}' +
-        ', ' +
-        'name: ${name}' +
-        ', ' +
-        'nullable: ${nullable}' +
-        ', ' +
-        'readonly: ${readonly}' +
-        ', ' +
-        'requiresPermission: ${requiresPermission}' +
-        ', ' +
-        'scalarFields: ${scalarFields}' +
-        ', ' +
-        'type: ${type}' +
-        ', ' +
-        'ui: ${ui})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$RelationCustomFieldConfigToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding RelationCustomFieldConfig',
+      );
     }
-    return json;
-  }
-}
-
-extension RelationCustomFieldConfigPropertyHelpers
-    on RelationCustomFieldConfig {
-  List<LocalizedString> get descriptionRequired {
-    return this.description ??
-        (throw StateError('description is required but was null'));
-  }
-
-  bool get hasDescription {
-    return this.description?.isNotEmpty ?? false;
-  }
-
-  bool get noDescription {
-    return this.description?.isEmpty ?? true;
-  }
-
-  bool get hasEntity {
-    return this.entity.isNotEmpty;
-  }
-
-  bool get noEntity {
-    return this.entity.isEmpty;
-  }
-
-  bool get hasInternal {
-    return this.internal != null;
-  }
-
-  bool get noInternal {
-    return this.internal == null;
-  }
-
-  bool get internalRequired {
-    return this.internal ??
-        (throw StateError('internal is required but was null'));
-  }
-
-  List<LocalizedString> get labelRequired {
-    return this.label ?? (throw StateError('label is required but was null'));
-  }
-
-  bool get hasLabel {
-    return this.label?.isNotEmpty ?? false;
+    final map = <String, Object?>{};
+    final _description = this.description;
+    if (_description != null) {
+      map['description'] = _description
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    map['entity'] = this.entity;
+    final _internal = this.internal;
+    if (_internal != null) {
+      map['internal'] = _internal;
+    }
+    final _label = this.label;
+    if (_label != null) {
+      map['label'] = _label
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    map['list'] = this.list;
+    map['name'] = this.name;
+    final _nullable = this.nullable;
+    if (_nullable != null) {
+      map['nullable'] = _nullable;
+    }
+    final _readonly = this.readonly;
+    if (_readonly != null) {
+      map['readonly'] = _readonly;
+    }
+    final _requiresPermission = this.requiresPermission;
+    if (_requiresPermission != null) {
+      map['requiresPermission'] = _requiresPermission
+          .map((e) => e.name)
+          .toList();
+    }
+    map['scalarFields'] = this.scalarFields;
+    map['type'] = this.type;
+    final _ui = this.ui;
+    if (_ui != null) {
+      map['ui'] = _ui;
+    }
+    return map;
   }
 
-  bool get noLabel {
-    return this.label?.isEmpty ?? true;
+  static ZorphyBoundaryResult<RelationCustomFieldConfig> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return RelationCustomFieldConfig.fromWire(json);
   }
 
-  bool get hasName {
-    return this.name.isNotEmpty;
-  }
-
-  bool get noName {
-    return this.name.isEmpty;
-  }
-
-  bool get hasNullable {
-    return this.nullable != null;
-  }
-
-  bool get noNullable {
-    return this.nullable == null;
-  }
-
-  bool get nullableRequired {
-    return this.nullable ??
-        (throw StateError('nullable is required but was null'));
-  }
-
-  bool get hasReadonly {
-    return this.readonly != null;
-  }
-
-  bool get noReadonly {
-    return this.readonly == null;
-  }
-
-  bool get readonlyRequired {
-    return this.readonly ??
-        (throw StateError('readonly is required but was null'));
-  }
-
-  List<Permission> get requiresPermissionRequired {
-    return this.requiresPermission ??
-        (throw StateError('requiresPermission is required but was null'));
-  }
-
-  bool get hasRequiresPermission {
-    return this.requiresPermission?.isNotEmpty ?? false;
-  }
-
-  bool get noRequiresPermission {
-    return this.requiresPermission?.isEmpty ?? true;
-  }
-
-  bool get hasScalarFields {
-    return this.scalarFields.isNotEmpty;
-  }
-
-  bool get noScalarFields {
-    return this.scalarFields.isEmpty;
-  }
-
-  bool get hasType {
-    return this.type.isNotEmpty;
-  }
-
-  bool get noType {
-    return this.type.isEmpty;
-  }
-
-  Map<String, dynamic> get uiRequired {
-    return this.ui ?? (throw StateError('ui is required but was null'));
-  }
-
-  bool get hasUi {
-    return this.ui?.isNotEmpty ?? false;
-  }
-
-  bool get noUi {
-    return this.ui?.isEmpty ?? true;
-  }
-}
-
-extension RelationCustomFieldConfigSerialization on RelationCustomFieldConfig {
   Map<String, dynamic> toJson() {
-    return _$RelationCustomFieldConfigToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [RelationCustomFieldConfig].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<RelationCustomFieldConfig, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      descriptionPointer => ZorphyLens<RelationCustomFieldConfig, Object?>(
+        path: descriptionPointer,
+        get: (root) => root.description,
+        set: (root, value) =>
+            root.copyWith(description: value as List<LocalizedString>?),
+      ),
+      entityPointer => ZorphyLens<RelationCustomFieldConfig, Object?>(
+        path: entityPointer,
+        get: (root) => root.entity,
+        set: (root, value) => root.copyWith(entity: value as String),
+      ),
+      internalPointer => ZorphyLens<RelationCustomFieldConfig, Object?>(
+        path: internalPointer,
+        get: (root) => root.internal,
+        set: (root, value) => root.copyWith(internal: value as bool?),
+      ),
+      labelPointer => ZorphyLens<RelationCustomFieldConfig, Object?>(
+        path: labelPointer,
+        get: (root) => root.label,
+        set: (root, value) =>
+            root.copyWith(label: value as List<LocalizedString>?),
+      ),
+      listPointer => ZorphyLens<RelationCustomFieldConfig, Object?>(
+        path: listPointer,
+        get: (root) => root.list,
+        set: (root, value) => root.copyWith(list: value as bool),
+      ),
+      namePointer => ZorphyLens<RelationCustomFieldConfig, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as String),
+      ),
+      nullablePointer => ZorphyLens<RelationCustomFieldConfig, Object?>(
+        path: nullablePointer,
+        get: (root) => root.nullable,
+        set: (root, value) => root.copyWith(nullable: value as bool?),
+      ),
+      readonlyPointer => ZorphyLens<RelationCustomFieldConfig, Object?>(
+        path: readonlyPointer,
+        get: (root) => root.readonly,
+        set: (root, value) => root.copyWith(readonly: value as bool?),
+      ),
+      requiresPermissionPointer =>
+        ZorphyLens<RelationCustomFieldConfig, Object?>(
+          path: requiresPermissionPointer,
+          get: (root) => root.requiresPermission,
+          set: (root, value) =>
+              root.copyWith(requiresPermission: value as List<Permission>?),
+        ),
+      scalarFieldsPointer => ZorphyLens<RelationCustomFieldConfig, Object?>(
+        path: scalarFieldsPointer,
+        get: (root) => root.scalarFields,
+        set: (root, value) =>
+            root.copyWith(scalarFields: value as List<String>),
+      ),
+      typePointer => ZorphyLens<RelationCustomFieldConfig, Object?>(
+        path: typePointer,
+        get: (root) => root.type,
+        set: (root, value) => root.copyWith(type: value as String),
+      ),
+      uiPointer => ZorphyLens<RelationCustomFieldConfig, Object?>(
+        path: uiPointer,
+        get: (root) => root.ui,
+        set: (root, value) => root.copyWith(ui: value as Map<String, dynamic>?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum RelationCustomFieldConfig$ {
-  description,
-  entity,
-  internal,
-  label,
-  list,
-  name_,
-  nullable,
-  readonly,
-  requiresPermission,
-  scalarFields,
-  type,
-  ui,
+abstract interface class RelationCustomFieldConfigCopyWith {
+  RelationCustomFieldConfig call({
+    List<LocalizedString>? description,
+    String? entity,
+    bool? internal,
+    List<LocalizedString>? label,
+    bool? list,
+    String? name,
+    bool? nullable,
+    bool? readonly,
+    List<Permission>? requiresPermission,
+    List<String>? scalarFields,
+    String? type,
+    Map<String, dynamic>? ui,
+  });
 }
 
-class RelationCustomFieldConfigPatch
-    extends PatchBase<RelationCustomFieldConfig, RelationCustomFieldConfig$> {
-  RelationCustomFieldConfig applyTo(RelationCustomFieldConfig entity) {
-    return entity.patchWithRelationCustomFieldConfig(this);
+final class _RelationCustomFieldConfigCopyWith
+    implements RelationCustomFieldConfigCopyWith {
+  const _RelationCustomFieldConfigCopyWith(this._value);
+
+  final RelationCustomFieldConfig _value;
+
+  @override
+  RelationCustomFieldConfig call({
+    Object? description = _sentinel,
+    Object? entity,
+    Object? internal = _sentinel,
+    Object? label = _sentinel,
+    Object? list,
+    Object? name,
+    Object? nullable = _sentinel,
+    Object? readonly = _sentinel,
+    Object? requiresPermission = _sentinel,
+    Object? scalarFields,
+    Object? type,
+    Object? ui = _sentinel,
+  }) {
+    _value;
+    return RelationCustomFieldConfig.fromTrusted(
+      description: _zorphyCopyWithIdentical(description, _sentinel)
+          ? _value.description
+          : description as List<LocalizedString>?,
+      entity: entity == null ? _value.entity : entity as String,
+      internal: _zorphyCopyWithIdentical(internal, _sentinel)
+          ? _value.internal
+          : internal as bool?,
+      label: _zorphyCopyWithIdentical(label, _sentinel)
+          ? _value.label
+          : label as List<LocalizedString>?,
+      list: list == null ? _value.list : list as bool,
+      name: name == null ? _value.name : name as String,
+      nullable: _zorphyCopyWithIdentical(nullable, _sentinel)
+          ? _value.nullable
+          : nullable as bool?,
+      readonly: _zorphyCopyWithIdentical(readonly, _sentinel)
+          ? _value.readonly
+          : readonly as bool?,
+      requiresPermission:
+          _zorphyCopyWithIdentical(requiresPermission, _sentinel)
+          ? _value.requiresPermission
+          : requiresPermission as List<Permission>?,
+      scalarFields: scalarFields == null
+          ? _value.scalarFields
+          : scalarFields as List<String>,
+      type: type == null ? _value.type : type as String,
+      ui: _zorphyCopyWithIdentical(ui, _sentinel)
+          ? _value.ui
+          : ui as Map<String, dynamic>?,
+    );
+  }
+}
+
+class RelationCustomFieldConfigMockData {
+  RelationCustomFieldConfigMockData._();
+
+  static RelationCustomFieldConfig single({int seed = 0, int depth = 0}) {
+    return RelationCustomFieldConfig.fromTrusted(
+      description: [],
+      entity: 'entity-${seed}',
+      internal: (seed + 701) % 2 == 0,
+      label: [],
+      list: seed.isEven,
+      name: 'name-${seed}',
+      nullable: (seed + 817) % 2 == 0,
+      readonly: seed.isEven,
+      requiresPermission: [],
+      scalarFields: ['scalarfields-${seed}'],
+      type: 'type-${seed}',
+      ui: {},
+    );
   }
 
-  RelationCustomFieldConfigPatch withDescription(List<LocalizedString>? value) {
-    patchMap[RelationCustomFieldConfig$.description] = value;
-    return this;
+  static RelationCustomFieldConfig? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
   }
 
-  RelationCustomFieldConfigPatch updateDescriptionAt(
-    int index,
-    LocalizedStringPatch Function(LocalizedStringPatch) patch,
-  ) {
-    patchMap[RelationCustomFieldConfig$.description] = (List<dynamic> list) {
-      var updatedList = List<LocalizedString>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(LocalizedStringPatch())
-            .applyTo(updatedList[index] as LocalizedString);
-      }
-      return updatedList;
-    };
-    return this;
+  static List<RelationCustomFieldConfig> list({int count = 10}) {
+    return List<RelationCustomFieldConfig>.generate(
+      count,
+      (index) => single(seed: index),
+    );
   }
+}
 
-  RelationCustomFieldConfigPatch withEntity(String? value) {
-    patchMap[RelationCustomFieldConfig$.entity] = value;
-    return this;
-  }
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
 
-  RelationCustomFieldConfigPatch withInternal(bool? value) {
-    patchMap[RelationCustomFieldConfig$.internal] = value;
-    return this;
-  }
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
 
-  RelationCustomFieldConfigPatch withLabel(List<LocalizedString>? value) {
-    patchMap[RelationCustomFieldConfig$.label] = value;
-    return this;
-  }
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
 
-  RelationCustomFieldConfigPatch updateLabelAt(
-    int index,
-    LocalizedStringPatch Function(LocalizedStringPatch) patch,
-  ) {
-    patchMap[RelationCustomFieldConfig$.label] = (List<dynamic> list) {
-      var updatedList = List<LocalizedString>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(LocalizedStringPatch())
-            .applyTo(updatedList[index] as LocalizedString);
-      }
-      return updatedList;
-    };
-    return this;
-  }
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
 
-  RelationCustomFieldConfigPatch withList(bool? value) {
-    patchMap[RelationCustomFieldConfig$.list] = value;
-    return this;
-  }
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
 
-  RelationCustomFieldConfigPatch withName(String? value) {
-    patchMap[RelationCustomFieldConfig$.name_] = value;
-    return this;
-  }
+/// Typed lenses over [RelationCustomFieldConfig] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `RelationCustomFieldConfig.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class RelationCustomFieldConfigLenses {
+  const RelationCustomFieldConfigLenses();
 
-  RelationCustomFieldConfigPatch withNullable(bool? value) {
-    patchMap[RelationCustomFieldConfig$.nullable] = value;
-    return this;
-  }
+  ZorphyLens<RelationCustomFieldConfig, List<LocalizedString>?>
+  get description =>
+      const ZorphyLens<RelationCustomFieldConfig, List<LocalizedString>?>(
+        path: RelationCustomFieldConfig.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
+      );
 
-  RelationCustomFieldConfigPatch withReadonly(bool? value) {
-    patchMap[RelationCustomFieldConfig$.readonly] = value;
-    return this;
-  }
+  static List<LocalizedString>? _getDescription(
+    RelationCustomFieldConfig root,
+  ) => root.description;
 
-  RelationCustomFieldConfigPatch withRequiresPermission(
+  static RelationCustomFieldConfig _setDescription(
+    RelationCustomFieldConfig root,
+    List<LocalizedString>? value,
+  ) => root.copyWith(description: value);
+
+  ZorphyLens<RelationCustomFieldConfig, String> get entity =>
+      const ZorphyLens<RelationCustomFieldConfig, String>(
+        path: RelationCustomFieldConfig.entityPointer,
+        get: _getEntity,
+        set: _setEntity,
+      );
+
+  static String _getEntity(RelationCustomFieldConfig root) => root.entity;
+
+  static RelationCustomFieldConfig _setEntity(
+    RelationCustomFieldConfig root,
+    String value,
+  ) => root.copyWith(entity: value);
+
+  ZorphyLens<RelationCustomFieldConfig, bool?> get internal =>
+      const ZorphyLens<RelationCustomFieldConfig, bool?>(
+        path: RelationCustomFieldConfig.internalPointer,
+        get: _getInternal,
+        set: _setInternal,
+      );
+
+  static bool? _getInternal(RelationCustomFieldConfig root) => root.internal;
+
+  static RelationCustomFieldConfig _setInternal(
+    RelationCustomFieldConfig root,
+    bool? value,
+  ) => root.copyWith(internal: value);
+
+  ZorphyLens<RelationCustomFieldConfig, List<LocalizedString>?> get label =>
+      const ZorphyLens<RelationCustomFieldConfig, List<LocalizedString>?>(
+        path: RelationCustomFieldConfig.labelPointer,
+        get: _getLabel,
+        set: _setLabel,
+      );
+
+  static List<LocalizedString>? _getLabel(RelationCustomFieldConfig root) =>
+      root.label;
+
+  static RelationCustomFieldConfig _setLabel(
+    RelationCustomFieldConfig root,
+    List<LocalizedString>? value,
+  ) => root.copyWith(label: value);
+
+  ZorphyLens<RelationCustomFieldConfig, bool> get list =>
+      const ZorphyLens<RelationCustomFieldConfig, bool>(
+        path: RelationCustomFieldConfig.listPointer,
+        get: _getList,
+        set: _setList,
+      );
+
+  static bool _getList(RelationCustomFieldConfig root) => root.list;
+
+  static RelationCustomFieldConfig _setList(
+    RelationCustomFieldConfig root,
+    bool value,
+  ) => root.copyWith(list: value);
+
+  ZorphyLens<RelationCustomFieldConfig, String> get name =>
+      const ZorphyLens<RelationCustomFieldConfig, String>(
+        path: RelationCustomFieldConfig.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static String _getName(RelationCustomFieldConfig root) => root.name;
+
+  static RelationCustomFieldConfig _setName(
+    RelationCustomFieldConfig root,
+    String value,
+  ) => root.copyWith(name: value);
+
+  ZorphyLens<RelationCustomFieldConfig, bool?> get nullable =>
+      const ZorphyLens<RelationCustomFieldConfig, bool?>(
+        path: RelationCustomFieldConfig.nullablePointer,
+        get: _getNullable,
+        set: _setNullable,
+      );
+
+  static bool? _getNullable(RelationCustomFieldConfig root) => root.nullable;
+
+  static RelationCustomFieldConfig _setNullable(
+    RelationCustomFieldConfig root,
+    bool? value,
+  ) => root.copyWith(nullable: value);
+
+  ZorphyLens<RelationCustomFieldConfig, bool?> get readonly =>
+      const ZorphyLens<RelationCustomFieldConfig, bool?>(
+        path: RelationCustomFieldConfig.readonlyPointer,
+        get: _getReadonly,
+        set: _setReadonly,
+      );
+
+  static bool? _getReadonly(RelationCustomFieldConfig root) => root.readonly;
+
+  static RelationCustomFieldConfig _setReadonly(
+    RelationCustomFieldConfig root,
+    bool? value,
+  ) => root.copyWith(readonly: value);
+
+  ZorphyLens<RelationCustomFieldConfig, List<Permission>?>
+  get requiresPermission =>
+      const ZorphyLens<RelationCustomFieldConfig, List<Permission>?>(
+        path: RelationCustomFieldConfig.requiresPermissionPointer,
+        get: _getRequiresPermission,
+        set: _setRequiresPermission,
+      );
+
+  static List<Permission>? _getRequiresPermission(
+    RelationCustomFieldConfig root,
+  ) => root.requiresPermission;
+
+  static RelationCustomFieldConfig _setRequiresPermission(
+    RelationCustomFieldConfig root,
     List<Permission>? value,
-  ) {
-    patchMap[RelationCustomFieldConfig$.requiresPermission] = value;
-    return this;
-  }
+  ) => root.copyWith(requiresPermission: value);
 
-  RelationCustomFieldConfigPatch withScalarFields(List<String>? value) {
-    patchMap[RelationCustomFieldConfig$.scalarFields] = value;
-    return this;
-  }
+  ZorphyLens<RelationCustomFieldConfig, List<String>> get scalarFields =>
+      const ZorphyLens<RelationCustomFieldConfig, List<String>>(
+        path: RelationCustomFieldConfig.scalarFieldsPointer,
+        get: _getScalarFields,
+        set: _setScalarFields,
+      );
 
-  RelationCustomFieldConfigPatch withType(String? value) {
-    patchMap[RelationCustomFieldConfig$.type] = value;
-    return this;
-  }
+  static List<String> _getScalarFields(RelationCustomFieldConfig root) =>
+      root.scalarFields;
 
-  RelationCustomFieldConfigPatch withUi(Map<String, dynamic>? value) {
-    patchMap[RelationCustomFieldConfig$.ui] = value;
-    return this;
-  }
+  static RelationCustomFieldConfig _setScalarFields(
+    RelationCustomFieldConfig root,
+    List<String> value,
+  ) => root.copyWith(scalarFields: value);
+
+  ZorphyLens<RelationCustomFieldConfig, String> get type =>
+      const ZorphyLens<RelationCustomFieldConfig, String>(
+        path: RelationCustomFieldConfig.typePointer,
+        get: _getType,
+        set: _setType,
+      );
+
+  static String _getType(RelationCustomFieldConfig root) => root.type;
+
+  static RelationCustomFieldConfig _setType(
+    RelationCustomFieldConfig root,
+    String value,
+  ) => root.copyWith(type: value);
+
+  ZorphyLens<RelationCustomFieldConfig, Map<String, dynamic>?> get ui =>
+      const ZorphyLens<RelationCustomFieldConfig, Map<String, dynamic>?>(
+        path: RelationCustomFieldConfig.uiPointer,
+        get: _getUi,
+        set: _setUi,
+      );
+
+  static Map<String, dynamic>? _getUi(RelationCustomFieldConfig root) =>
+      root.ui;
+
+  static RelationCustomFieldConfig _setUi(
+    RelationCustomFieldConfig root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(ui: value);
 }
 
-/// Field descriptors for [RelationCustomFieldConfig] query construction
+/// Typed field descriptors over [RelationCustomFieldConfig] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `RelationCustomFieldConfigFields.all`.
 abstract final class RelationCustomFieldConfigFields {
-  static const description =
-      Field<RelationCustomFieldConfig, List<LocalizedString>?>(
-        'description',
-        _$description,
+  static const ZorphyField<RelationCustomFieldConfig, List<LocalizedString>?>
+  description = ZorphyField<RelationCustomFieldConfig, List<LocalizedString>?>(
+    name: 'description',
+    jsonKey: 'description',
+    pointer: RelationCustomFieldConfig.descriptionPointer,
+    get: _getDescription,
+    set: _setDescription,
+  );
+
+  static const ZorphyField<RelationCustomFieldConfig, String> entity =
+      ZorphyField<RelationCustomFieldConfig, String>(
+        name: 'entity',
+        jsonKey: 'entity',
+        pointer: RelationCustomFieldConfig.entityPointer,
+        get: _getEntity,
+        set: _setEntity,
       );
 
-  static const entity = Field<RelationCustomFieldConfig, String>(
-    'entity',
-    _$entity,
-  );
-
-  static const internal = Field<RelationCustomFieldConfig, bool?>(
-    'internal',
-    _$internal,
-  );
-
-  static const label = Field<RelationCustomFieldConfig, List<LocalizedString>?>(
-    'label',
-    _$label,
-  );
-
-  static const list = Field<RelationCustomFieldConfig, bool>('list', _$list);
-
-  static const name = Field<RelationCustomFieldConfig, String>('name', _$name);
-
-  static const nullable = Field<RelationCustomFieldConfig, bool?>(
-    'nullable',
-    _$nullable,
-  );
-
-  static const readonly = Field<RelationCustomFieldConfig, bool?>(
-    'readonly',
-    _$readonly,
-  );
-
-  static const requiresPermission =
-      Field<RelationCustomFieldConfig, List<Permission>?>(
-        'requiresPermission',
-        _$requiresPermission,
+  static const ZorphyField<RelationCustomFieldConfig, bool?> internal =
+      ZorphyField<RelationCustomFieldConfig, bool?>(
+        name: 'internal',
+        jsonKey: 'internal',
+        pointer: RelationCustomFieldConfig.internalPointer,
+        get: _getInternal,
+        set: _setInternal,
       );
 
-  static const scalarFields = Field<RelationCustomFieldConfig, List<String>>(
-    'scalarFields',
-    _$scalarFields,
+  static const ZorphyField<RelationCustomFieldConfig, List<LocalizedString>?>
+  label = ZorphyField<RelationCustomFieldConfig, List<LocalizedString>?>(
+    name: 'label',
+    jsonKey: 'label',
+    pointer: RelationCustomFieldConfig.labelPointer,
+    get: _getLabel,
+    set: _setLabel,
   );
 
-  static const type = Field<RelationCustomFieldConfig, String>('type', _$type);
+  static const ZorphyField<RelationCustomFieldConfig, bool> list =
+      ZorphyField<RelationCustomFieldConfig, bool>(
+        name: 'list',
+        jsonKey: 'list',
+        pointer: RelationCustomFieldConfig.listPointer,
+        get: _getList,
+        set: _setList,
+      );
 
-  static const ui = Field<RelationCustomFieldConfig, Map<String, dynamic>?>(
-    'ui',
-    _$ui,
+  static const ZorphyField<RelationCustomFieldConfig, String> name =
+      ZorphyField<RelationCustomFieldConfig, String>(
+        name: 'name',
+        jsonKey: 'name',
+        pointer: RelationCustomFieldConfig.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static const ZorphyField<RelationCustomFieldConfig, bool?> nullable =
+      ZorphyField<RelationCustomFieldConfig, bool?>(
+        name: 'nullable',
+        jsonKey: 'nullable',
+        pointer: RelationCustomFieldConfig.nullablePointer,
+        get: _getNullable,
+        set: _setNullable,
+      );
+
+  static const ZorphyField<RelationCustomFieldConfig, bool?> readonly =
+      ZorphyField<RelationCustomFieldConfig, bool?>(
+        name: 'readonly',
+        jsonKey: 'readonly',
+        pointer: RelationCustomFieldConfig.readonlyPointer,
+        get: _getReadonly,
+        set: _setReadonly,
+      );
+
+  static const ZorphyField<RelationCustomFieldConfig, List<Permission>?>
+  requiresPermission =
+      ZorphyField<RelationCustomFieldConfig, List<Permission>?>(
+        name: 'requiresPermission',
+        jsonKey: 'requiresPermission',
+        pointer: RelationCustomFieldConfig.requiresPermissionPointer,
+        get: _getRequiresPermission,
+        set: _setRequiresPermission,
+      );
+
+  static const ZorphyField<RelationCustomFieldConfig, List<String>>
+  scalarFields = ZorphyField<RelationCustomFieldConfig, List<String>>(
+    name: 'scalarFields',
+    jsonKey: 'scalarFields',
+    pointer: RelationCustomFieldConfig.scalarFieldsPointer,
+    get: _getScalarFields,
+    set: _setScalarFields,
   );
 
-  static List<LocalizedString>? _$description(RelationCustomFieldConfig e) {
-    return e.description;
-  }
+  static const ZorphyField<RelationCustomFieldConfig, String> type =
+      ZorphyField<RelationCustomFieldConfig, String>(
+        name: 'type',
+        jsonKey: 'type',
+        pointer: RelationCustomFieldConfig.typePointer,
+        get: _getType,
+        set: _setType,
+      );
 
-  static String _$entity(RelationCustomFieldConfig e) {
-    return e.entity;
-  }
+  static const ZorphyField<RelationCustomFieldConfig, Map<String, dynamic>?>
+  ui = ZorphyField<RelationCustomFieldConfig, Map<String, dynamic>?>(
+    name: 'ui',
+    jsonKey: 'ui',
+    pointer: RelationCustomFieldConfig.uiPointer,
+    get: _getUi,
+    set: _setUi,
+  );
 
-  static bool? _$internal(RelationCustomFieldConfig e) {
-    return e.internal;
-  }
+  static final List<ZorphyField<RelationCustomFieldConfig, Object?>> all =
+      List.unmodifiable([
+        description.asObject,
+        entity.asObject,
+        internal.asObject,
+        label.asObject,
+        list.asObject,
+        name.asObject,
+        nullable.asObject,
+        readonly.asObject,
+        requiresPermission.asObject,
+        scalarFields.asObject,
+        type.asObject,
+        ui.asObject,
+      ]);
 
-  static List<LocalizedString>? _$label(RelationCustomFieldConfig e) {
-    return e.label;
-  }
+  static List<LocalizedString>? _getDescription(
+    RelationCustomFieldConfig root,
+  ) => root.description;
 
-  static bool _$list(RelationCustomFieldConfig e) {
-    return e.list;
-  }
+  static RelationCustomFieldConfig _setDescription(
+    RelationCustomFieldConfig root,
+    List<LocalizedString>? value,
+  ) => root.copyWith(description: value);
 
-  static String _$name(RelationCustomFieldConfig e) {
-    return e.name;
-  }
+  static String _getEntity(RelationCustomFieldConfig root) => root.entity;
 
-  static bool? _$nullable(RelationCustomFieldConfig e) {
-    return e.nullable;
-  }
+  static RelationCustomFieldConfig _setEntity(
+    RelationCustomFieldConfig root,
+    String value,
+  ) => root.copyWith(entity: value);
 
-  static bool? _$readonly(RelationCustomFieldConfig e) {
-    return e.readonly;
-  }
+  static bool? _getInternal(RelationCustomFieldConfig root) => root.internal;
 
-  static List<Permission>? _$requiresPermission(RelationCustomFieldConfig e) {
-    return e.requiresPermission;
-  }
+  static RelationCustomFieldConfig _setInternal(
+    RelationCustomFieldConfig root,
+    bool? value,
+  ) => root.copyWith(internal: value);
 
-  static List<String> _$scalarFields(RelationCustomFieldConfig e) {
-    return e.scalarFields;
-  }
+  static List<LocalizedString>? _getLabel(RelationCustomFieldConfig root) =>
+      root.label;
 
-  static String _$type(RelationCustomFieldConfig e) {
-    return e.type;
-  }
+  static RelationCustomFieldConfig _setLabel(
+    RelationCustomFieldConfig root,
+    List<LocalizedString>? value,
+  ) => root.copyWith(label: value);
 
-  static Map<String, dynamic>? _$ui(RelationCustomFieldConfig e) {
-    return e.ui;
-  }
-}
+  static bool _getList(RelationCustomFieldConfig root) => root.list;
 
-extension RelationCustomFieldConfigCompareE on RelationCustomFieldConfig {
-  Map<String, dynamic> compareToRelationCustomFieldConfig(
-    RelationCustomFieldConfig other,
-  ) {
-    final Map<String, dynamic> diff = {};
+  static RelationCustomFieldConfig _setList(
+    RelationCustomFieldConfig root,
+    bool value,
+  ) => root.copyWith(list: value);
 
-    if (description != other.description) {
-      diff['description'] = () => other.description;
-    }
+  static String _getName(RelationCustomFieldConfig root) => root.name;
 
-    if (entity != other.entity) {
-      diff['entity'] = () => other.entity;
-    }
+  static RelationCustomFieldConfig _setName(
+    RelationCustomFieldConfig root,
+    String value,
+  ) => root.copyWith(name: value);
 
-    if (internal != other.internal) {
-      diff['internal'] = () => other.internal;
-    }
+  static bool? _getNullable(RelationCustomFieldConfig root) => root.nullable;
 
-    if (label != other.label) {
-      diff['label'] = () => other.label;
-    }
+  static RelationCustomFieldConfig _setNullable(
+    RelationCustomFieldConfig root,
+    bool? value,
+  ) => root.copyWith(nullable: value);
 
-    if (list != other.list) {
-      diff['list'] = () => other.list;
-    }
+  static bool? _getReadonly(RelationCustomFieldConfig root) => root.readonly;
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
+  static RelationCustomFieldConfig _setReadonly(
+    RelationCustomFieldConfig root,
+    bool? value,
+  ) => root.copyWith(readonly: value);
 
-    if (nullable != other.nullable) {
-      diff['nullable'] = () => other.nullable;
-    }
+  static List<Permission>? _getRequiresPermission(
+    RelationCustomFieldConfig root,
+  ) => root.requiresPermission;
 
-    if (readonly != other.readonly) {
-      diff['readonly'] = () => other.readonly;
-    }
+  static RelationCustomFieldConfig _setRequiresPermission(
+    RelationCustomFieldConfig root,
+    List<Permission>? value,
+  ) => root.copyWith(requiresPermission: value);
 
-    if (requiresPermission != other.requiresPermission) {
-      diff['requiresPermission'] = () => other.requiresPermission;
-    }
+  static List<String> _getScalarFields(RelationCustomFieldConfig root) =>
+      root.scalarFields;
 
-    if (scalarFields != other.scalarFields) {
-      diff['scalarFields'] = () => other.scalarFields;
-    }
+  static RelationCustomFieldConfig _setScalarFields(
+    RelationCustomFieldConfig root,
+    List<String> value,
+  ) => root.copyWith(scalarFields: value);
 
-    if (type != other.type) {
-      diff['type'] = () => other.type;
-    }
+  static String _getType(RelationCustomFieldConfig root) => root.type;
 
-    if (ui != other.ui) {
-      diff['ui'] = () => other.ui;
-    }
-    return diff;
-  }
+  static RelationCustomFieldConfig _setType(
+    RelationCustomFieldConfig root,
+    String value,
+  ) => root.copyWith(type: value);
+
+  static Map<String, dynamic>? _getUi(RelationCustomFieldConfig root) =>
+      root.ui;
+
+  static RelationCustomFieldConfig _setUi(
+    RelationCustomFieldConfig root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(ui: value);
 }

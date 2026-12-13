@@ -1,8 +1,6 @@
-import 'package:json_annotation/json_annotation.dart';
-
 import '../enums/error_code.dart';
-
-part 'refresh_customer_verification_result.g.dart';
+import '../enum_wire.dart';
+part 'refresh_customer_verification_result.json.dart';
 
 sealed class RefreshCustomerVerificationResult {
   const RefreshCustomerVerificationResult._();
@@ -13,8 +11,10 @@ sealed class RefreshCustomerVerificationResult {
     final runtimeType = json['runtimeType'] as String?;
     switch (runtimeType) {
       case 'nativeAuthStrategyError':
+        // TODO(trust-boundary): handle BoundaryErr
         return NativeAuthStrategyError.fromJson(json);
       case 'success':
+        // TODO(trust-boundary): handle BoundaryErr
         return Success.fromJson(json);
       default:
         throw ArgumentError(
@@ -26,7 +26,6 @@ sealed class RefreshCustomerVerificationResult {
   Map<String, dynamic> toJson();
 }
 
-@JsonSerializable(explicitToJson: true)
 class NativeAuthStrategyError extends RefreshCustomerVerificationResult {
   ErrorCode? errorCode;
   String? message;
@@ -39,7 +38,6 @@ class NativeAuthStrategyError extends RefreshCustomerVerificationResult {
   Map<String, dynamic> toJson() => _$NativeAuthStrategyErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class Success extends RefreshCustomerVerificationResult {
   bool? success;
 

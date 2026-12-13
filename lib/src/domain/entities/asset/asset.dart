@@ -5,11 +5,10 @@ import '../coordinate/coordinate.dart';
 import '../tag/tag.dart';
 
 part 'asset.zorphy.dart';
-part 'asset.g.dart';
 
 /// Vendure `Asset` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $Asset {
   DateTime get createdAt;
   Map<String, dynamic>? get customFields;

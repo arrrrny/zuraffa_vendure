@@ -3,11 +3,10 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../refund_line/refund_line.dart';
 
 part 'refund.zorphy.dart';
-part 'refund.g.dart';
 
 /// Vendure `Refund` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $Refund {
   double get adjustment;
   DateTime get createdAt;

@@ -1,5 +1,3 @@
-import 'package:json_annotation/json_annotation.dart';
-
 import '../discount/discount.dart';
 import '../fulfillment/fulfillment.dart';
 import '../history_entry_list/history_entry_list.dart';
@@ -13,8 +11,8 @@ import '../surcharge/surcharge.dart';
 import '../enums/currency_code.dart';
 import '../enums/error_code.dart';
 import '../enums/order_type.dart';
-
-part 'add_payment_to_order_result.g.dart';
+import '../enum_wire.dart';
+part 'add_payment_to_order_result.json.dart';
 
 sealed class AddPaymentToOrderResult {
   const AddPaymentToOrderResult._();
@@ -23,18 +21,25 @@ sealed class AddPaymentToOrderResult {
     final runtimeType = json['runtimeType'] as String?;
     switch (runtimeType) {
       case 'ineligiblePaymentMethodError':
+        // TODO(trust-boundary): handle BoundaryErr
         return IneligiblePaymentMethodError.fromJson(json);
       case 'noActiveOrderError':
+        // TODO(trust-boundary): handle BoundaryErr
         return NoActiveOrderError.fromJson(json);
       case 'order':
+        // TODO(trust-boundary): handle BoundaryErr
         return Order.fromJson(json);
       case 'orderPaymentStateError':
+        // TODO(trust-boundary): handle BoundaryErr
         return OrderPaymentStateError.fromJson(json);
       case 'orderStateTransitionError':
+        // TODO(trust-boundary): handle BoundaryErr
         return OrderStateTransitionError.fromJson(json);
       case 'paymentDeclinedError':
+        // TODO(trust-boundary): handle BoundaryErr
         return PaymentDeclinedError.fromJson(json);
       case 'paymentFailedError':
+        // TODO(trust-boundary): handle BoundaryErr
         return PaymentFailedError.fromJson(json);
       default:
         throw ArgumentError(
@@ -46,7 +51,6 @@ sealed class AddPaymentToOrderResult {
   Map<String, dynamic> toJson();
 }
 
-@JsonSerializable(explicitToJson: true)
 class IneligiblePaymentMethodError extends AddPaymentToOrderResult {
   String? eligibilityCheckerMessage;
   ErrorCode? errorCode;
@@ -64,7 +68,6 @@ class IneligiblePaymentMethodError extends AddPaymentToOrderResult {
   Map<String, dynamic> toJson() => _$IneligiblePaymentMethodErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class NoActiveOrderError extends AddPaymentToOrderResult {
   ErrorCode? errorCode;
   String? message;
@@ -77,7 +80,6 @@ class NoActiveOrderError extends AddPaymentToOrderResult {
   Map<String, dynamic> toJson() => _$NoActiveOrderErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class Order extends AddPaymentToOrderResult {
   bool? active;
   OrderAddress? billingAddress;
@@ -146,7 +148,6 @@ class Order extends AddPaymentToOrderResult {
   Map<String, dynamic> toJson() => _$OrderToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class OrderPaymentStateError extends AddPaymentToOrderResult {
   ErrorCode? errorCode;
   String? message;
@@ -159,7 +160,6 @@ class OrderPaymentStateError extends AddPaymentToOrderResult {
   Map<String, dynamic> toJson() => _$OrderPaymentStateErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class OrderStateTransitionError extends AddPaymentToOrderResult {
   ErrorCode? errorCode;
   String? fromState;
@@ -181,7 +181,6 @@ class OrderStateTransitionError extends AddPaymentToOrderResult {
   Map<String, dynamic> toJson() => _$OrderStateTransitionErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class PaymentDeclinedError extends AddPaymentToOrderResult {
   ErrorCode? errorCode;
   String? message;
@@ -196,7 +195,6 @@ class PaymentDeclinedError extends AddPaymentToOrderResult {
   Map<String, dynamic> toJson() => _$PaymentDeclinedErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class PaymentFailedError extends AddPaymentToOrderResult {
   ErrorCode? errorCode;
   String? message;

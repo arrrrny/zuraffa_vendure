@@ -1,142 +1,260 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'number_list_operators.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class NumberListOperators {
-  NumberListOperators({required double this.inList});
-
-  factory NumberListOperators.fromJson(Map<String, dynamic> json) =>
-      _$NumberListOperatorsFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class NumberListOperators implements ZorphyValueBase {
+  const NumberListOperators.fromTrusted({required this.inList});
 
   final double inList;
 
-  NumberListOperators copyWith({double? inList}) {
-    return NumberListOperators(inList: inList ?? this.inList);
-  }
+  static const NumberListOperatorsLenses lenses = NumberListOperatorsLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  NumberListOperators copyWithField<T>(
-    Field<NumberListOperators, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'inList':
-        return copyWith(inList: value as double);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'NumberListOperators has no settable field with this name',
-        );
-    }
-  }
+  static const String inListPointer = '/inList';
 
-  NumberListOperators copyWithNumberListOperators({double? inList}) {
-    return copyWith(inList: inList);
-  }
-
-  NumberListOperators patchWithNumberListOperators([
-    NumberListOperatorsPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? NumberListOperatorsPatch();
-    final _patchMap = _patcher.patchMap;
-    return NumberListOperators(
-      inList: _patchMap.containsKey(NumberListOperators$.inList)
-          ? ((_patchMap[NumberListOperators$.inList] is Function)
-                    ? _patchMap[NumberListOperators$.inList](this.inList)
-                    : (_patchMap[NumberListOperators$.inList] is Patch)
-                    ? _patchMap[NumberListOperators$.inList].applyTo(
-                        this.inList,
-                      )
-                    : _patchMap[NumberListOperators$.inList])
-                as double
-          : this.inList,
-    );
-  }
+  NumberListOperatorsCopyWith get copyWith =>
+      _NumberListOperatorsCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-    return other is NumberListOperators && inList == other.inList;
+    return other is NumberListOperators && this.inList == other.inList;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(inList, 0);
-  }
+  int get hashCode => Object.hashAll([inList]);
 
   @override
-  String toString() {
-    return 'NumberListOperators(' + 'inList: ${inList})';
-  }
+  String toString() => 'NumberListOperators(inList: ${inList})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$NumberListOperatorsToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<NumberListOperators> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<NumberListOperators>(
+        targetType: 'NumberListOperators',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'inList'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_inList = rawMap['inList'];
+    final double? _inList = _boundaryDouble(
+      raw_inList,
+      inListPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<NumberListOperators>(
+        targetType: 'NumberListOperators',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<NumberListOperators>(
+      NumberListOperators.fromTrusted(inList: _inList!),
+    );
   }
-}
 
-extension NumberListOperatorsPropertyHelpers on NumberListOperators {}
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding NumberListOperators',
+      );
+    }
+    final map = <String, Object?>{};
+    map['inList'] = this.inList;
+    return map;
+  }
 
-extension NumberListOperatorsSerialization on NumberListOperators {
+  static ZorphyBoundaryResult<NumberListOperators> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return NumberListOperators.fromWire(json);
+  }
+
   Map<String, dynamic> toJson() {
-    return _$NumberListOperatorsToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [NumberListOperators].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<NumberListOperators, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      inListPointer => ZorphyLens<NumberListOperators, Object?>(
+        path: inListPointer,
+        get: (root) => root.inList,
+        set: (root, value) => root.copyWith(inList: value as double),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum NumberListOperators$ { inList }
+abstract interface class NumberListOperatorsCopyWith {
+  NumberListOperators call({double? inList});
+}
 
-class NumberListOperatorsPatch
-    extends PatchBase<NumberListOperators, NumberListOperators$> {
-  NumberListOperators applyTo(NumberListOperators entity) {
-    return entity.patchWithNumberListOperators(this);
-  }
+final class _NumberListOperatorsCopyWith
+    implements NumberListOperatorsCopyWith {
+  const _NumberListOperatorsCopyWith(this._value);
 
-  NumberListOperatorsPatch withInList(double? value) {
-    patchMap[NumberListOperators$.inList] = value;
-    return this;
+  final NumberListOperators _value;
+
+  @override
+  NumberListOperators call({Object? inList}) {
+    _value;
+    return NumberListOperators.fromTrusted(
+      inList: inList == null ? _value.inList : inList as double,
+    );
   }
 }
 
-/// Field descriptors for [NumberListOperators] query construction
-abstract final class NumberListOperatorsFields {
-  static const inList = Field<NumberListOperators, double>('inList', _$inList);
+class NumberListOperatorsMockData {
+  NumberListOperatorsMockData._();
 
-  static double _$inList(NumberListOperators e) {
-    return e.inList;
+  static NumberListOperators single({int seed = 0, int depth = 0}) {
+    return NumberListOperators.fromTrusted(
+      inList: (seed % 97 + 867).toDouble() + 0.5,
+    );
   }
-}
 
-extension NumberListOperatorsCompareE on NumberListOperators {
-  Map<String, dynamic> compareToNumberListOperators(NumberListOperators other) {
-    final Map<String, dynamic> diff = {};
-
-    if (inList != other.inList) {
-      diff['inList'] = () => other.inList;
+  static NumberListOperators? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
     }
-    return diff;
   }
+
+  static List<NumberListOperators> list({int count = 10}) {
+    return List<NumberListOperators>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) return value;
+  if (value is num) return value.toDouble();
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [NumberListOperators] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `NumberListOperators.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class NumberListOperatorsLenses {
+  const NumberListOperatorsLenses();
+
+  ZorphyLens<NumberListOperators, double> get inList =>
+      const ZorphyLens<NumberListOperators, double>(
+        path: NumberListOperators.inListPointer,
+        get: _getInList,
+        set: _setInList,
+      );
+
+  static double _getInList(NumberListOperators root) => root.inList;
+
+  static NumberListOperators _setInList(
+    NumberListOperators root,
+    double value,
+  ) => root.copyWith(inList: value);
+}
+
+/// Typed field descriptors over [NumberListOperators] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `NumberListOperatorsFields.all`.
+abstract final class NumberListOperatorsFields {
+  static const ZorphyField<NumberListOperators, double> inList =
+      ZorphyField<NumberListOperators, double>(
+        name: 'inList',
+        jsonKey: 'inList',
+        pointer: NumberListOperators.inListPointer,
+        get: _getInList,
+        set: _setInList,
+      );
+
+  static final List<ZorphyField<NumberListOperators, Object?>> all =
+      List.unmodifiable([inList.asObject]);
+
+  static double _getInList(NumberListOperators root) => root.inList;
+
+  static NumberListOperators _setInList(
+    NumberListOperators root,
+    double value,
+  ) => root.copyWith(inList: value);
 }

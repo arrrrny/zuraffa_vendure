@@ -1,23 +1,14 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'refund_line.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class RefundLine {
-  RefundLine({
-    required String this.orderLineId,
-    required int this.quantity,
-    required String this.refundId,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class RefundLine implements ZorphyValueBase {
+  const RefundLine.fromTrusted({
+    required this.orderLineId,
+    required this.quantity,
+    required this.refundId,
   });
-
-  factory RefundLine.fromJson(Map<String, dynamic> json) =>
-      _$RefundLineFromJson(json);
 
   final String orderLineId;
 
@@ -25,209 +16,333 @@ class RefundLine {
 
   final String refundId;
 
-  RefundLine copyWith({String? orderLineId, int? quantity, String? refundId}) {
-    return RefundLine(
-      orderLineId: orderLineId ?? this.orderLineId,
-      quantity: quantity ?? this.quantity,
-      refundId: refundId ?? this.refundId,
-    );
-  }
+  static const RefundLineLenses lenses = RefundLineLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  RefundLine copyWithField<T>(Field<RefundLine, T> field, T value) {
-    switch (field.name) {
-      case 'orderLineId':
-        return copyWith(orderLineId: value as String);
-      case 'quantity':
-        return copyWith(quantity: value as int);
-      case 'refundId':
-        return copyWith(refundId: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'RefundLine has no settable field with this name',
-        );
-    }
-  }
+  static const String orderLineIdPointer = '/orderLineId';
 
-  RefundLine copyWithRefundLine({
-    String? orderLineId,
-    int? quantity,
-    String? refundId,
-  }) {
-    return copyWith(
-      orderLineId: orderLineId,
-      quantity: quantity,
-      refundId: refundId,
-    );
-  }
+  static const String quantityPointer = '/quantity';
 
-  RefundLine patchWithRefundLine([RefundLinePatch? patchInput]) {
-    final _patcher = patchInput ?? RefundLinePatch();
-    final _patchMap = _patcher.patchMap;
-    return RefundLine(
-      orderLineId: _patchMap.containsKey(RefundLine$.orderLineId)
-          ? ((_patchMap[RefundLine$.orderLineId] is Function)
-                    ? _patchMap[RefundLine$.orderLineId](this.orderLineId)
-                    : (_patchMap[RefundLine$.orderLineId] is Patch)
-                    ? _patchMap[RefundLine$.orderLineId].applyTo(
-                        this.orderLineId,
-                      )
-                    : _patchMap[RefundLine$.orderLineId])
-                as String
-          : this.orderLineId,
-      quantity: _patchMap.containsKey(RefundLine$.quantity)
-          ? ((_patchMap[RefundLine$.quantity] is Function)
-                    ? _patchMap[RefundLine$.quantity](this.quantity)
-                    : (_patchMap[RefundLine$.quantity] is Patch)
-                    ? _patchMap[RefundLine$.quantity].applyTo(this.quantity)
-                    : _patchMap[RefundLine$.quantity])
-                as int
-          : this.quantity,
-      refundId: _patchMap.containsKey(RefundLine$.refundId)
-          ? ((_patchMap[RefundLine$.refundId] is Function)
-                    ? _patchMap[RefundLine$.refundId](this.refundId)
-                    : (_patchMap[RefundLine$.refundId] is Patch)
-                    ? _patchMap[RefundLine$.refundId].applyTo(this.refundId)
-                    : _patchMap[RefundLine$.refundId])
-                as String
-          : this.refundId,
-    );
-  }
+  static const String refundIdPointer = '/refundId';
+
+  RefundLineCopyWith get copyWith => _RefundLineCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is RefundLine &&
-        orderLineId == other.orderLineId &&
-        quantity == other.quantity &&
-        refundId == other.refundId;
+        this.orderLineId == other.orderLineId &&
+        this.quantity == other.quantity &&
+        this.refundId == other.refundId;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.orderLineId, this.quantity, this.refundId);
-  }
+  int get hashCode => Object.hashAll([orderLineId, quantity, refundId]);
 
   @override
-  String toString() {
-    return 'RefundLine(' +
-        'orderLineId: ${orderLineId}' +
-        ', ' +
-        'quantity: ${quantity}' +
-        ', ' +
-        'refundId: ${refundId})';
-  }
+  String toString() =>
+      'RefundLine(orderLineId: ${orderLineId}, quantity: ${quantity}, refundId: ${refundId})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$RefundLineToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<RefundLine> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<RefundLine>(
+        targetType: 'RefundLine',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'orderLineId', 'quantity', 'refundId'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_orderLineId = rawMap['orderLineId'];
+    final String? _orderLineId = _boundaryAs<String>(
+      raw_orderLineId,
+      orderLineIdPointer,
+      violations,
+    );
+    final Object? raw_quantity = rawMap['quantity'];
+    final int? _quantity = _boundaryAs<int>(
+      raw_quantity,
+      quantityPointer,
+      violations,
+    );
+    final Object? raw_refundId = rawMap['refundId'];
+    final String? _refundId = _boundaryAs<String>(
+      raw_refundId,
+      refundIdPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<RefundLine>(
+        targetType: 'RefundLine',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<RefundLine>(
+      RefundLine.fromTrusted(
+        orderLineId: _orderLineId!,
+        quantity: _quantity!,
+        refundId: _refundId!,
+      ),
+    );
   }
-}
 
-extension RefundLinePropertyHelpers on RefundLine {
-  bool get hasOrderLineId {
-    return this.orderLineId.isNotEmpty;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding RefundLine',
+      );
+    }
+    final map = <String, Object?>{};
+    map['orderLineId'] = this.orderLineId;
+    map['quantity'] = this.quantity;
+    map['refundId'] = this.refundId;
+    return map;
   }
 
-  bool get noOrderLineId {
-    return this.orderLineId.isEmpty;
+  static ZorphyBoundaryResult<RefundLine> fromJson(Map<String, dynamic> json) {
+    return RefundLine.fromWire(json);
   }
 
-  bool get hasRefundId {
-    return this.refundId.isNotEmpty;
-  }
-
-  bool get noRefundId {
-    return this.refundId.isEmpty;
-  }
-}
-
-extension RefundLineSerialization on RefundLine {
   Map<String, dynamic> toJson() {
-    return _$RefundLineToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [RefundLine].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<RefundLine, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      orderLineIdPointer => ZorphyLens<RefundLine, Object?>(
+        path: orderLineIdPointer,
+        get: (root) => root.orderLineId,
+        set: (root, value) => root.copyWith(orderLineId: value as String),
+      ),
+      quantityPointer => ZorphyLens<RefundLine, Object?>(
+        path: quantityPointer,
+        get: (root) => root.quantity,
+        set: (root, value) => root.copyWith(quantity: value as int),
+      ),
+      refundIdPointer => ZorphyLens<RefundLine, Object?>(
+        path: refundIdPointer,
+        get: (root) => root.refundId,
+        set: (root, value) => root.copyWith(refundId: value as String),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum RefundLine$ { orderLineId, quantity, refundId }
+abstract interface class RefundLineCopyWith {
+  RefundLine call({String? orderLineId, int? quantity, String? refundId});
+}
 
-class RefundLinePatch extends PatchBase<RefundLine, RefundLine$> {
-  RefundLine applyTo(RefundLine entity) {
-    return entity.patchWithRefundLine(this);
-  }
+final class _RefundLineCopyWith implements RefundLineCopyWith {
+  const _RefundLineCopyWith(this._value);
 
-  RefundLinePatch withOrderLineId(String? value) {
-    patchMap[RefundLine$.orderLineId] = value;
-    return this;
-  }
+  final RefundLine _value;
 
-  RefundLinePatch withQuantity(int? value) {
-    patchMap[RefundLine$.quantity] = value;
-    return this;
-  }
-
-  RefundLinePatch withRefundId(String? value) {
-    patchMap[RefundLine$.refundId] = value;
-    return this;
+  @override
+  RefundLine call({Object? orderLineId, Object? quantity, Object? refundId}) {
+    _value;
+    return RefundLine.fromTrusted(
+      orderLineId: orderLineId == null
+          ? _value.orderLineId
+          : orderLineId as String,
+      quantity: quantity == null ? _value.quantity : quantity as int,
+      refundId: refundId == null ? _value.refundId : refundId as String,
+    );
   }
 }
 
-/// Field descriptors for [RefundLine] query construction
-abstract final class RefundLineFields {
-  static const orderLineId = Field<RefundLine, String>(
-    'orderLineId',
-    _$orderLineId,
+class RefundLineMockData {
+  RefundLineMockData._();
+
+  static RefundLine single({int seed = 0, int depth = 0}) {
+    return RefundLine.fromTrusted(
+      orderLineId: 'orderlineid-${seed}',
+      quantity: seed % 97 + 555,
+      refundId: 'refundid-${seed}',
+    );
+  }
+
+  static RefundLine? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<RefundLine> list({int count = 10}) {
+    return List<RefundLine>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [RefundLine] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `RefundLine.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class RefundLineLenses {
+  const RefundLineLenses();
+
+  ZorphyLens<RefundLine, String> get orderLineId =>
+      const ZorphyLens<RefundLine, String>(
+        path: RefundLine.orderLineIdPointer,
+        get: _getOrderLineId,
+        set: _setOrderLineId,
+      );
+
+  static String _getOrderLineId(RefundLine root) => root.orderLineId;
+
+  static RefundLine _setOrderLineId(RefundLine root, String value) =>
+      root.copyWith(orderLineId: value);
+
+  ZorphyLens<RefundLine, int> get quantity => const ZorphyLens<RefundLine, int>(
+    path: RefundLine.quantityPointer,
+    get: _getQuantity,
+    set: _setQuantity,
   );
 
-  static const quantity = Field<RefundLine, int>('quantity', _$quantity);
+  static int _getQuantity(RefundLine root) => root.quantity;
 
-  static const refundId = Field<RefundLine, String>('refundId', _$refundId);
+  static RefundLine _setQuantity(RefundLine root, int value) =>
+      root.copyWith(quantity: value);
 
-  static String _$orderLineId(RefundLine e) {
-    return e.orderLineId;
-  }
+  ZorphyLens<RefundLine, String> get refundId =>
+      const ZorphyLens<RefundLine, String>(
+        path: RefundLine.refundIdPointer,
+        get: _getRefundId,
+        set: _setRefundId,
+      );
 
-  static int _$quantity(RefundLine e) {
-    return e.quantity;
-  }
+  static String _getRefundId(RefundLine root) => root.refundId;
 
-  static String _$refundId(RefundLine e) {
-    return e.refundId;
-  }
+  static RefundLine _setRefundId(RefundLine root, String value) =>
+      root.copyWith(refundId: value);
 }
 
-extension RefundLineCompareE on RefundLine {
-  Map<String, dynamic> compareToRefundLine(RefundLine other) {
-    final Map<String, dynamic> diff = {};
+/// Typed field descriptors over [RefundLine] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `RefundLineFields.all`.
+abstract final class RefundLineFields {
+  static const ZorphyField<RefundLine, String> orderLineId =
+      ZorphyField<RefundLine, String>(
+        name: 'orderLineId',
+        jsonKey: 'orderLineId',
+        pointer: RefundLine.orderLineIdPointer,
+        get: _getOrderLineId,
+        set: _setOrderLineId,
+      );
 
-    if (orderLineId != other.orderLineId) {
-      diff['orderLineId'] = () => other.orderLineId;
-    }
+  static const ZorphyField<RefundLine, int> quantity =
+      ZorphyField<RefundLine, int>(
+        name: 'quantity',
+        jsonKey: 'quantity',
+        pointer: RefundLine.quantityPointer,
+        get: _getQuantity,
+        set: _setQuantity,
+      );
 
-    if (quantity != other.quantity) {
-      diff['quantity'] = () => other.quantity;
-    }
+  static const ZorphyField<RefundLine, String> refundId =
+      ZorphyField<RefundLine, String>(
+        name: 'refundId',
+        jsonKey: 'refundId',
+        pointer: RefundLine.refundIdPointer,
+        get: _getRefundId,
+        set: _setRefundId,
+      );
 
-    if (refundId != other.refundId) {
-      diff['refundId'] = () => other.refundId;
-    }
-    return diff;
-  }
+  static final List<ZorphyField<RefundLine, Object?>> all = List.unmodifiable([
+    orderLineId.asObject,
+    quantity.asObject,
+    refundId.asObject,
+  ]);
+
+  static String _getOrderLineId(RefundLine root) => root.orderLineId;
+
+  static RefundLine _setOrderLineId(RefundLine root, String value) =>
+      root.copyWith(orderLineId: value);
+
+  static int _getQuantity(RefundLine root) => root.quantity;
+
+  static RefundLine _setQuantity(RefundLine root, int value) =>
+      root.copyWith(quantity: value);
+
+  static String _getRefundId(RefundLine root) => root.refundId;
+
+  static RefundLine _setRefundId(RefundLine root, String value) =>
+      root.copyWith(refundId: value);
 }

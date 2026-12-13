@@ -1,32 +1,35 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'customer.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class Customer {
-  Customer({
-    List<Address>? this.addresses,
-    required DateTime this.createdAt,
-    Map<String, dynamic>? this.customFields,
-    required String this.emailAddress,
-    required String this.firstName,
-    required String this.id,
-    required String this.lastName,
-    OrderList? this.orders,
-    String? this.phoneNumber,
-    String? this.title,
-    required DateTime this.updatedAt,
-    User? this.user,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory Customer.fromJson(Map<String, dynamic> json) =>
-      _$CustomerFromJson(json);
+final class Customer implements ZorphyEntityBase<String> {
+  Customer.fromTrusted({
+    List<Address>? addresses,
+    required this.createdAt,
+    Map<String, dynamic>? customFields,
+    required this.emailAddress,
+    required this.firstName,
+    required this.id,
+    required this.lastName,
+    this.orders,
+    this.phoneNumber,
+    this.title,
+    required this.updatedAt,
+    this.user,
+  }) : addresses = addresses == null ? null : List<Address>.of(addresses),
+       customFields = customFields == null
+           ? null
+           : Map<String, dynamic>.of(customFields);
 
   final List<Address>? addresses;
 
@@ -52,672 +55,2061 @@ class Customer {
 
   final User? user;
 
-  Customer copyWith({
-    List<Address>? addresses,
-    DateTime? createdAt,
-    Map<String, dynamic>? customFields,
-    String? emailAddress,
-    String? firstName,
-    String? id,
-    String? lastName,
-    OrderList? orders,
-    String? phoneNumber,
-    String? title,
-    DateTime? updatedAt,
-    User? user,
-  }) {
-    return Customer(
-      addresses: addresses ?? this.addresses,
-      createdAt: createdAt ?? this.createdAt,
-      customFields: customFields ?? this.customFields,
-      emailAddress: emailAddress ?? this.emailAddress,
-      firstName: firstName ?? this.firstName,
-      id: id ?? this.id,
-      lastName: lastName ?? this.lastName,
-      orders: orders ?? this.orders,
-      phoneNumber: phoneNumber ?? this.phoneNumber,
-      title: title ?? this.title,
-      updatedAt: updatedAt ?? this.updatedAt,
-      user: user ?? this.user,
-    );
-  }
+  static const CustomerLenses lenses = CustomerLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  Customer copyWithField<T>(Field<Customer, T> field, T value) {
-    switch (field.name) {
-      case 'addresses':
-        return copyWith(addresses: value as List<Address>?);
-      case 'createdAt':
-        return copyWith(createdAt: value as DateTime);
-      case 'customFields':
-        return copyWith(customFields: value as Map<String, dynamic>?);
-      case 'emailAddress':
-        return copyWith(emailAddress: value as String);
-      case 'firstName':
-        return copyWith(firstName: value as String);
-      case 'id':
-        return copyWith(id: value as String);
-      case 'lastName':
-        return copyWith(lastName: value as String);
-      case 'orders':
-        return copyWith(orders: value as OrderList?);
-      case 'phoneNumber':
-        return copyWith(phoneNumber: value as String?);
-      case 'title':
-        return copyWith(title: value as String?);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as DateTime);
-      case 'user':
-        return copyWith(user: value as User?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'Customer has no settable field with this name',
-        );
-    }
-  }
+  static const ZorphySingleKeyDescriptor<Customer> descriptor =
+      _CustomerDescriptor._();
 
-  Customer copyWithCustomer({
-    List<Address>? addresses,
-    DateTime? createdAt,
-    Map<String, dynamic>? customFields,
-    String? emailAddress,
-    String? firstName,
-    String? id,
-    String? lastName,
-    OrderList? orders,
-    String? phoneNumber,
-    String? title,
-    DateTime? updatedAt,
-    User? user,
-  }) {
-    return copyWith(
-      addresses: addresses,
-      createdAt: createdAt,
-      customFields: customFields,
-      emailAddress: emailAddress,
-      firstName: firstName,
-      id: id,
-      lastName: lastName,
-      orders: orders,
-      phoneNumber: phoneNumber,
-      title: title,
-      updatedAt: updatedAt,
-      user: user,
-    );
-  }
+  static const String addressesPointer = '/addresses';
 
-  Customer patchWithCustomer([CustomerPatch? patchInput]) {
-    final _patcher = patchInput ?? CustomerPatch();
-    final _patchMap = _patcher.patchMap;
-    return Customer(
-      addresses: _patchMap.containsKey(Customer$.addresses)
-          ? ((_patchMap[Customer$.addresses] is Function)
-                    ? _patchMap[Customer$.addresses](this.addresses)
-                    : (_patchMap[Customer$.addresses] is Patch)
-                    ? _patchMap[Customer$.addresses].applyTo(this.addresses)
-                    : _patchMap[Customer$.addresses])
-                as List<Address>?
-          : this.addresses,
-      createdAt: _patchMap.containsKey(Customer$.createdAt)
-          ? ((_patchMap[Customer$.createdAt] is Function)
-                    ? _patchMap[Customer$.createdAt](this.createdAt)
-                    : (_patchMap[Customer$.createdAt] is Patch)
-                    ? _patchMap[Customer$.createdAt].applyTo(this.createdAt)
-                    : _patchMap[Customer$.createdAt])
-                as DateTime
-          : this.createdAt,
-      customFields: _patchMap.containsKey(Customer$.customFields)
-          ? ((_patchMap[Customer$.customFields] is Function)
-                    ? _patchMap[Customer$.customFields](this.customFields)
-                    : (_patchMap[Customer$.customFields] is Patch)
-                    ? _patchMap[Customer$.customFields].applyTo(
-                        this.customFields,
-                      )
-                    : _patchMap[Customer$.customFields])
-                as Map<String, dynamic>?
-          : this.customFields,
-      emailAddress: _patchMap.containsKey(Customer$.emailAddress)
-          ? ((_patchMap[Customer$.emailAddress] is Function)
-                    ? _patchMap[Customer$.emailAddress](this.emailAddress)
-                    : (_patchMap[Customer$.emailAddress] is Patch)
-                    ? _patchMap[Customer$.emailAddress].applyTo(
-                        this.emailAddress,
-                      )
-                    : _patchMap[Customer$.emailAddress])
-                as String
-          : this.emailAddress,
-      firstName: _patchMap.containsKey(Customer$.firstName)
-          ? ((_patchMap[Customer$.firstName] is Function)
-                    ? _patchMap[Customer$.firstName](this.firstName)
-                    : (_patchMap[Customer$.firstName] is Patch)
-                    ? _patchMap[Customer$.firstName].applyTo(this.firstName)
-                    : _patchMap[Customer$.firstName])
-                as String
-          : this.firstName,
-      id: _patchMap.containsKey(Customer$.id)
-          ? ((_patchMap[Customer$.id] is Function)
-                    ? _patchMap[Customer$.id](this.id)
-                    : (_patchMap[Customer$.id] is Patch)
-                    ? _patchMap[Customer$.id].applyTo(this.id)
-                    : _patchMap[Customer$.id])
-                as String
-          : this.id,
-      lastName: _patchMap.containsKey(Customer$.lastName)
-          ? ((_patchMap[Customer$.lastName] is Function)
-                    ? _patchMap[Customer$.lastName](this.lastName)
-                    : (_patchMap[Customer$.lastName] is Patch)
-                    ? _patchMap[Customer$.lastName].applyTo(this.lastName)
-                    : _patchMap[Customer$.lastName])
-                as String
-          : this.lastName,
-      orders: _patchMap.containsKey(Customer$.orders)
-          ? ((_patchMap[Customer$.orders] is Function)
-                    ? _patchMap[Customer$.orders](this.orders)
-                    : (_patchMap[Customer$.orders] is Patch)
-                    ? _patchMap[Customer$.orders].applyTo(this.orders)
-                    : _patchMap[Customer$.orders])
-                as OrderList?
-          : this.orders,
-      phoneNumber: _patchMap.containsKey(Customer$.phoneNumber)
-          ? ((_patchMap[Customer$.phoneNumber] is Function)
-                    ? _patchMap[Customer$.phoneNumber](this.phoneNumber)
-                    : (_patchMap[Customer$.phoneNumber] is Patch)
-                    ? _patchMap[Customer$.phoneNumber].applyTo(this.phoneNumber)
-                    : _patchMap[Customer$.phoneNumber])
-                as String?
-          : this.phoneNumber,
-      title: _patchMap.containsKey(Customer$.title)
-          ? ((_patchMap[Customer$.title] is Function)
-                    ? _patchMap[Customer$.title](this.title)
-                    : (_patchMap[Customer$.title] is Patch)
-                    ? _patchMap[Customer$.title].applyTo(this.title)
-                    : _patchMap[Customer$.title])
-                as String?
-          : this.title,
-      updatedAt: _patchMap.containsKey(Customer$.updatedAt)
-          ? ((_patchMap[Customer$.updatedAt] is Function)
-                    ? _patchMap[Customer$.updatedAt](this.updatedAt)
-                    : (_patchMap[Customer$.updatedAt] is Patch)
-                    ? _patchMap[Customer$.updatedAt].applyTo(this.updatedAt)
-                    : _patchMap[Customer$.updatedAt])
-                as DateTime
-          : this.updatedAt,
-      user: _patchMap.containsKey(Customer$.user)
-          ? ((_patchMap[Customer$.user] is Function)
-                    ? _patchMap[Customer$.user](this.user)
-                    : (_patchMap[Customer$.user] is Patch)
-                    ? _patchMap[Customer$.user].applyTo(this.user)
-                    : _patchMap[Customer$.user])
-                as User?
-          : this.user,
-    );
-  }
+  static const String createdAtPointer = '/createdAt';
+
+  static const String customFieldsPointer = '/customFields';
+
+  static const String emailAddressPointer = '/emailAddress';
+
+  static const String firstNamePointer = '/firstName';
+
+  static const String idPointer = '/id';
+
+  static const String lastNamePointer = '/lastName';
+
+  static const String ordersPointer = '/orders';
+
+  static const String phoneNumberPointer = '/phoneNumber';
+
+  static const String titlePointer = '/title';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  static const String userPointer = '/user';
+
+  CustomerCopyWith get copyWith => _CustomerCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is Customer &&
-        addresses == other.addresses &&
-        createdAt == other.createdAt &&
-        customFields == other.customFields &&
-        emailAddress == other.emailAddress &&
-        firstName == other.firstName &&
-        id == other.id &&
-        lastName == other.lastName &&
-        orders == other.orders &&
-        phoneNumber == other.phoneNumber &&
-        title == other.title &&
-        updatedAt == other.updatedAt &&
-        user == other.user;
+        ZorphyCollections.equals(this.addresses, other.addresses) &&
+        this.createdAt == other.createdAt &&
+        ZorphyCollections.equals(this.customFields, other.customFields) &&
+        this.emailAddress == other.emailAddress &&
+        this.firstName == other.firstName &&
+        this.id == other.id &&
+        this.lastName == other.lastName &&
+        this.orders == other.orders &&
+        this.phoneNumber == other.phoneNumber &&
+        this.title == other.title &&
+        this.updatedAt == other.updatedAt &&
+        this.user == other.user;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.addresses,
-      this.createdAt,
-      this.customFields,
-      this.emailAddress,
-      this.firstName,
-      this.id,
-      this.lastName,
-      this.orders,
-      this.phoneNumber,
-      this.title,
-      this.updatedAt,
-      this.user,
+  int get hashCode => Object.hashAll([
+    ZorphyCollections.hash(addresses),
+    createdAt,
+    ZorphyCollections.hash(customFields),
+    emailAddress,
+    firstName,
+    id,
+    lastName,
+    orders,
+    phoneNumber,
+    title,
+    updatedAt,
+    user,
+  ]);
+
+  @override
+  String toString() =>
+      'Customer(addresses: ${addresses}, createdAt: ${createdAt}, customFields: ${customFields}, emailAddress: ${emailAddress}, firstName: ${firstName}, id: ${id}, lastName: ${lastName}, orders: ${orders}, phoneNumber: ${phoneNumber}, title: ${title}, updatedAt: ${updatedAt}, user: ${user})';
+
+  String get principalKey => id;
+
+  static ZorphyBoundaryResult<Customer> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<Customer>(
+        targetType: 'Customer',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'addresses',
+          'createdAt',
+          'customFields',
+          'emailAddress',
+          'firstName',
+          'id',
+          'lastName',
+          'orders',
+          'phoneNumber',
+          'title',
+          'updatedAt',
+          'user',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_addresses = rawMap['addresses'];
+    List<Address>? _addresses;
+    if (raw_addresses != null) {
+      final list_addresses = _boundaryList(
+        raw_addresses,
+        addressesPointer,
+        violations,
+      );
+      if (list_addresses != null) {
+        final decoded_addresses = <Address>[];
+        for (var i = 0; i < list_addresses.length; i++) {
+          final path_addresses = addressesPointer + '[$i]';
+          final element_addresses = _boundaryObject(
+            list_addresses[i],
+            path_addresses,
+            violations,
+          );
+          if (element_addresses != null) {
+            Address.fromWire(
+              element_addresses,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_addresses.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_addresses),
+              ),
+            );
+          }
+        }
+        _addresses = decoded_addresses;
+      }
+    }
+    final Object? raw_createdAt = rawMap['createdAt'];
+    final DateTime? _createdAt = _boundaryDateTime(
+      raw_createdAt,
+      createdAtPointer,
+      violations,
+    );
+    final Object? raw_customFields = rawMap['customFields'];
+    Map<String, dynamic>? _customFields;
+    if (raw_customFields != null) {
+      final map_customFields = _boundaryObject(
+        raw_customFields,
+        customFieldsPointer,
+        violations,
+      );
+      if (map_customFields != null) {
+        final decoded_customFields = <String, dynamic>{};
+        for (final entry in map_customFields.entries) {
+          final path_customFields =
+              customFieldsPointer +
+              '/' +
+              ZorphyPatchWire.pointerToken(entry.key);
+          if (map_customFields[entry.key] == null) {
+            decoded_customFields[entry.key] = null;
+          } else {
+            final element_customFields = _boundaryAs<dynamic>(
+              map_customFields[entry.key],
+              path_customFields,
+              violations,
+            );
+            if (element_customFields != null) {
+              decoded_customFields[entry.key] = element_customFields;
+            }
+          }
+        }
+        _customFields = decoded_customFields;
+      }
+    }
+    final Object? raw_emailAddress = rawMap['emailAddress'];
+    final String? _emailAddress = _boundaryAs<String>(
+      raw_emailAddress,
+      emailAddressPointer,
+      violations,
+    );
+    final Object? raw_firstName = rawMap['firstName'];
+    final String? _firstName = _boundaryAs<String>(
+      raw_firstName,
+      firstNamePointer,
+      violations,
+    );
+    final Object? raw_id = rawMap['id'];
+    final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
+    final Object? raw_lastName = rawMap['lastName'];
+    final String? _lastName = _boundaryAs<String>(
+      raw_lastName,
+      lastNamePointer,
+      violations,
+    );
+    final Object? raw_orders = rawMap['orders'];
+    OrderList? _orders;
+    if (raw_orders != null) {
+      final map_orders = _boundaryObject(raw_orders, ordersPointer, violations);
+      if (map_orders != null) {
+        OrderList.fromWire(
+          map_orders,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _orders = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, ordersPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_phoneNumber = rawMap['phoneNumber'];
+    String? _phoneNumber;
+    if (raw_phoneNumber != null) {
+      _phoneNumber = _boundaryAs<String>(
+        raw_phoneNumber,
+        phoneNumberPointer,
+        violations,
+      );
+    }
+    final Object? raw_title = rawMap['title'];
+    String? _title;
+    if (raw_title != null) {
+      _title = _boundaryAs<String>(raw_title, titlePointer, violations);
+    }
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    final DateTime? _updatedAt = _boundaryDateTime(
+      raw_updatedAt,
+      updatedAtPointer,
+      violations,
+    );
+    final Object? raw_user = rawMap['user'];
+    User? _user;
+    if (raw_user != null) {
+      final map_user = _boundaryObject(raw_user, userPointer, violations);
+      if (map_user != null) {
+        User.fromWire(
+          map_user,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _user = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, userPointer)),
+        );
+      }
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<Customer>(
+        targetType: 'Customer',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<Customer>(
+      Customer.fromTrusted(
+        addresses: _addresses,
+        createdAt: _createdAt!,
+        customFields: _customFields,
+        emailAddress: _emailAddress!,
+        firstName: _firstName!,
+        id: _id!,
+        lastName: _lastName!,
+        orders: _orders,
+        phoneNumber: _phoneNumber,
+        title: _title,
+        updatedAt: _updatedAt!,
+        user: _user,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding Customer',
+      );
+    }
+    final map = <String, Object?>{};
+    final _addresses = this.addresses;
+    if (_addresses != null) {
+      map['addresses'] = _addresses
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    map['createdAt'] = this.createdAt.toIso8601String();
+    final _customFields = this.customFields;
+    if (_customFields != null) {
+      map['customFields'] = _customFields;
+    }
+    map['emailAddress'] = this.emailAddress;
+    map['firstName'] = this.firstName;
+    map['id'] = this.id;
+    map['lastName'] = this.lastName;
+    final _orders = this.orders;
+    if (_orders != null) {
+      map['orders'] = _orders.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _phoneNumber = this.phoneNumber;
+    if (_phoneNumber != null) {
+      map['phoneNumber'] = _phoneNumber;
+    }
+    final _title = this.title;
+    if (_title != null) {
+      map['title'] = _title;
+    }
+    map['updatedAt'] = this.updatedAt.toIso8601String();
+    final _user = this.user;
+    if (_user != null) {
+      map['user'] = _user.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<Customer> fromJson(Map<String, dynamic> json) {
+    return Customer.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [Customer].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<Customer, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      addressesPointer => ZorphyLens<Customer, Object?>(
+        path: addressesPointer,
+        get: (root) => root.addresses,
+        set: (root, value) => root.copyWith(addresses: value as List<Address>?),
+      ),
+      createdAtPointer => ZorphyLens<Customer, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as DateTime),
+      ),
+      customFieldsPointer => ZorphyLens<Customer, Object?>(
+        path: customFieldsPointer,
+        get: (root) => root.customFields,
+        set: (root, value) =>
+            root.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      emailAddressPointer => ZorphyLens<Customer, Object?>(
+        path: emailAddressPointer,
+        get: (root) => root.emailAddress,
+        set: (root, value) => root.copyWith(emailAddress: value as String),
+      ),
+      firstNamePointer => ZorphyLens<Customer, Object?>(
+        path: firstNamePointer,
+        get: (root) => root.firstName,
+        set: (root, value) => root.copyWith(firstName: value as String),
+      ),
+      idPointer => ZorphyLens<Customer, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String),
+      ),
+      lastNamePointer => ZorphyLens<Customer, Object?>(
+        path: lastNamePointer,
+        get: (root) => root.lastName,
+        set: (root, value) => root.copyWith(lastName: value as String),
+      ),
+      ordersPointer => ZorphyLens<Customer, Object?>(
+        path: ordersPointer,
+        get: (root) => root.orders,
+        set: (root, value) => root.copyWith(orders: value as OrderList?),
+      ),
+      phoneNumberPointer => ZorphyLens<Customer, Object?>(
+        path: phoneNumberPointer,
+        get: (root) => root.phoneNumber,
+        set: (root, value) => root.copyWith(phoneNumber: value as String?),
+      ),
+      titlePointer => ZorphyLens<Customer, Object?>(
+        path: titlePointer,
+        get: (root) => root.title,
+        set: (root, value) => root.copyWith(title: value as String?),
+      ),
+      updatedAtPointer => ZorphyLens<Customer, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as DateTime),
+      ),
+      userPointer => ZorphyLens<Customer, Object?>(
+        path: userPointer,
+        get: (root) => root.user,
+        set: (root, value) => root.copyWith(user: value as User?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class CustomerCopyWith {
+  Customer call({
+    List<Address>? addresses,
+    DateTime? createdAt,
+    Map<String, dynamic>? customFields,
+    String? emailAddress,
+    String? firstName,
+    String? id,
+    String? lastName,
+    OrderList? orders,
+    String? phoneNumber,
+    String? title,
+    DateTime? updatedAt,
+    User? user,
+  });
+}
+
+final class _CustomerCopyWith implements CustomerCopyWith {
+  const _CustomerCopyWith(this._value);
+
+  final Customer _value;
+
+  @override
+  Customer call({
+    Object? addresses = _sentinel,
+    Object? createdAt,
+    Object? customFields = _sentinel,
+    Object? emailAddress,
+    Object? firstName,
+    Object? id,
+    Object? lastName,
+    Object? orders = _sentinel,
+    Object? phoneNumber = _sentinel,
+    Object? title = _sentinel,
+    Object? updatedAt,
+    Object? user = _sentinel,
+  }) {
+    _value;
+    return Customer.fromTrusted(
+      addresses: _zorphyCopyWithIdentical(addresses, _sentinel)
+          ? _value.addresses
+          : addresses as List<Address>?,
+      createdAt: createdAt == null ? _value.createdAt : createdAt as DateTime,
+      customFields: _zorphyCopyWithIdentical(customFields, _sentinel)
+          ? _value.customFields
+          : customFields as Map<String, dynamic>?,
+      emailAddress: emailAddress == null
+          ? _value.emailAddress
+          : emailAddress as String,
+      firstName: firstName == null ? _value.firstName : firstName as String,
+      id: id == null ? _value.id : id as String,
+      lastName: lastName == null ? _value.lastName : lastName as String,
+      orders: _zorphyCopyWithIdentical(orders, _sentinel)
+          ? _value.orders
+          : orders as OrderList?,
+      phoneNumber: _zorphyCopyWithIdentical(phoneNumber, _sentinel)
+          ? _value.phoneNumber
+          : phoneNumber as String?,
+      title: _zorphyCopyWithIdentical(title, _sentinel)
+          ? _value.title
+          : title as String?,
+      updatedAt: updatedAt == null ? _value.updatedAt : updatedAt as DateTime,
+      user: _zorphyCopyWithIdentical(user, _sentinel)
+          ? _value.user
+          : user as User?,
+    );
+  }
+}
+
+final class CustomerPatch implements ZorphyPatch<Customer> {
+  CustomerPatch({
+    PatchValue<List<Address>?> addresses = const PatchValue.unchanged(),
+    PatchValue<DateTime> createdAt = const PatchValue.unchanged(),
+    PatchValue<Map<String, dynamic>?> customFields =
+        const PatchValue.unchanged(),
+    PatchValue<String> emailAddress = const PatchValue.unchanged(),
+    PatchValue<String> firstName = const PatchValue.unchanged(),
+    PatchValue<String> id = const PatchValue.unchanged(),
+    PatchValue<String> lastName = const PatchValue.unchanged(),
+    PatchValue<OrderList?> orders = const PatchValue.unchanged(),
+    PatchValue<String?> phoneNumber = const PatchValue.unchanged(),
+    PatchValue<String?> title = const PatchValue.unchanged(),
+    PatchValue<DateTime> updatedAt = const PatchValue.unchanged(),
+    PatchValue<User?> user = const PatchValue.unchanged(),
+  }) : addresses = addresses,
+       createdAt = createdAt,
+       customFields = customFields,
+       emailAddress = emailAddress,
+       firstName = firstName,
+       id = id,
+       lastName = lastName,
+       orders = orders,
+       phoneNumber = phoneNumber,
+       title = title,
+       updatedAt = updatedAt,
+       user = user;
+
+  final PatchValue<List<Address>?> addresses;
+
+  final PatchValue<DateTime> createdAt;
+
+  final PatchValue<Map<String, dynamic>?> customFields;
+
+  final PatchValue<String> emailAddress;
+
+  final PatchValue<String> firstName;
+
+  final PatchValue<String> id;
+
+  final PatchValue<String> lastName;
+
+  final PatchValue<OrderList?> orders;
+
+  final PatchValue<String?> phoneNumber;
+
+  final PatchValue<String?> title;
+
+  final PatchValue<DateTime> updatedAt;
+
+  final PatchValue<User?> user;
+
+  CustomerPatch withAddresses(List<Address>? value) {
+    return CustomerPatch(
+      addresses: PatchValue.set(value),
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      emailAddress: this.emailAddress,
+      firstName: this.firstName,
+      id: this.id,
+      lastName: this.lastName,
+      orders: this.orders,
+      phoneNumber: this.phoneNumber,
+      title: this.title,
+      updatedAt: this.updatedAt,
+      user: this.user,
+    );
+  }
+
+  CustomerPatch withCreatedAt(DateTime value) {
+    return CustomerPatch(
+      addresses: this.addresses,
+      createdAt: PatchValue.set(value),
+      customFields: this.customFields,
+      emailAddress: this.emailAddress,
+      firstName: this.firstName,
+      id: this.id,
+      lastName: this.lastName,
+      orders: this.orders,
+      phoneNumber: this.phoneNumber,
+      title: this.title,
+      updatedAt: this.updatedAt,
+      user: this.user,
+    );
+  }
+
+  CustomerPatch withCustomFields(Map<String, dynamic>? value) {
+    return CustomerPatch(
+      addresses: this.addresses,
+      createdAt: this.createdAt,
+      customFields: PatchValue.set(value),
+      emailAddress: this.emailAddress,
+      firstName: this.firstName,
+      id: this.id,
+      lastName: this.lastName,
+      orders: this.orders,
+      phoneNumber: this.phoneNumber,
+      title: this.title,
+      updatedAt: this.updatedAt,
+      user: this.user,
+    );
+  }
+
+  CustomerPatch withEmailAddress(String value) {
+    return CustomerPatch(
+      addresses: this.addresses,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      emailAddress: PatchValue.set(value),
+      firstName: this.firstName,
+      id: this.id,
+      lastName: this.lastName,
+      orders: this.orders,
+      phoneNumber: this.phoneNumber,
+      title: this.title,
+      updatedAt: this.updatedAt,
+      user: this.user,
+    );
+  }
+
+  CustomerPatch withFirstName(String value) {
+    return CustomerPatch(
+      addresses: this.addresses,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      emailAddress: this.emailAddress,
+      firstName: PatchValue.set(value),
+      id: this.id,
+      lastName: this.lastName,
+      orders: this.orders,
+      phoneNumber: this.phoneNumber,
+      title: this.title,
+      updatedAt: this.updatedAt,
+      user: this.user,
+    );
+  }
+
+  CustomerPatch withId(String value) {
+    return CustomerPatch(
+      addresses: this.addresses,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      emailAddress: this.emailAddress,
+      firstName: this.firstName,
+      id: PatchValue.set(value),
+      lastName: this.lastName,
+      orders: this.orders,
+      phoneNumber: this.phoneNumber,
+      title: this.title,
+      updatedAt: this.updatedAt,
+      user: this.user,
+    );
+  }
+
+  CustomerPatch withLastName(String value) {
+    return CustomerPatch(
+      addresses: this.addresses,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      emailAddress: this.emailAddress,
+      firstName: this.firstName,
+      id: this.id,
+      lastName: PatchValue.set(value),
+      orders: this.orders,
+      phoneNumber: this.phoneNumber,
+      title: this.title,
+      updatedAt: this.updatedAt,
+      user: this.user,
+    );
+  }
+
+  CustomerPatch withOrders(OrderList? value) {
+    return CustomerPatch(
+      addresses: this.addresses,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      emailAddress: this.emailAddress,
+      firstName: this.firstName,
+      id: this.id,
+      lastName: this.lastName,
+      orders: PatchValue.set(value),
+      phoneNumber: this.phoneNumber,
+      title: this.title,
+      updatedAt: this.updatedAt,
+      user: this.user,
+    );
+  }
+
+  CustomerPatch withPhoneNumber(String? value) {
+    return CustomerPatch(
+      addresses: this.addresses,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      emailAddress: this.emailAddress,
+      firstName: this.firstName,
+      id: this.id,
+      lastName: this.lastName,
+      orders: this.orders,
+      phoneNumber: PatchValue.set(value),
+      title: this.title,
+      updatedAt: this.updatedAt,
+      user: this.user,
+    );
+  }
+
+  CustomerPatch withTitle(String? value) {
+    return CustomerPatch(
+      addresses: this.addresses,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      emailAddress: this.emailAddress,
+      firstName: this.firstName,
+      id: this.id,
+      lastName: this.lastName,
+      orders: this.orders,
+      phoneNumber: this.phoneNumber,
+      title: PatchValue.set(value),
+      updatedAt: this.updatedAt,
+      user: this.user,
+    );
+  }
+
+  CustomerPatch withUpdatedAt(DateTime value) {
+    return CustomerPatch(
+      addresses: this.addresses,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      emailAddress: this.emailAddress,
+      firstName: this.firstName,
+      id: this.id,
+      lastName: this.lastName,
+      orders: this.orders,
+      phoneNumber: this.phoneNumber,
+      title: this.title,
+      updatedAt: PatchValue.set(value),
+      user: this.user,
+    );
+  }
+
+  CustomerPatch withUser(User? value) {
+    return CustomerPatch(
+      addresses: this.addresses,
+      createdAt: this.createdAt,
+      customFields: this.customFields,
+      emailAddress: this.emailAddress,
+      firstName: this.firstName,
+      id: this.id,
+      lastName: this.lastName,
+      orders: this.orders,
+      phoneNumber: this.phoneNumber,
+      title: this.title,
+      updatedAt: this.updatedAt,
+      user: PatchValue.set(value),
     );
   }
 
   @override
-  String toString() {
-    return 'Customer(' +
-        'addresses: ${addresses}' +
-        ', ' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'customFields: ${customFields}' +
-        ', ' +
-        'emailAddress: ${emailAddress}' +
-        ', ' +
-        'firstName: ${firstName}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'lastName: ${lastName}' +
-        ', ' +
-        'orders: ${orders}' +
-        ', ' +
-        'phoneNumber: ${phoneNumber}' +
-        ', ' +
-        'title: ${title}' +
-        ', ' +
-        'updatedAt: ${updatedAt}' +
-        ', ' +
-        'user: ${user})';
+  bool get isEmpty {
+    return addresses.isUnchanged &&
+        createdAt.isUnchanged &&
+        customFields.isUnchanged &&
+        emailAddress.isUnchanged &&
+        firstName.isUnchanged &&
+        id.isUnchanged &&
+        lastName.isUnchanged &&
+        orders.isUnchanged &&
+        phoneNumber.isUnchanged &&
+        title.isUnchanged &&
+        updatedAt.isUnchanged &&
+        user.isUnchanged;
   }
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$CustomerToJson(this);
-    _sanitizeJson(data);
-    return data;
+  @override
+  bool get isNotEmpty {
+    return !isEmpty;
   }
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  @override
+  Set<String> get changedPaths {
+    final paths = <String>{};
+    for (final pointer in this.addresses.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Customer.addressesPointer
+            : '${Customer.addressesPointer}$pointer',
+      );
     }
-    return json;
-  }
-}
-
-extension CustomerPropertyHelpers on Customer {
-  List<Address> get addressesRequired {
-    return this.addresses ??
-        (throw StateError('addresses is required but was null'));
-  }
-
-  bool get hasAddresses {
-    return this.addresses?.isNotEmpty ?? false;
-  }
-
-  bool get noAddresses {
-    return this.addresses?.isEmpty ?? true;
-  }
-
-  Map<String, dynamic> get customFieldsRequired {
-    return this.customFields ??
-        (throw StateError('customFields is required but was null'));
-  }
-
-  bool get hasCustomFields {
-    return this.customFields?.isNotEmpty ?? false;
-  }
-
-  bool get noCustomFields {
-    return this.customFields?.isEmpty ?? true;
-  }
-
-  bool get hasEmailAddress {
-    return this.emailAddress.isNotEmpty;
-  }
-
-  bool get noEmailAddress {
-    return this.emailAddress.isEmpty;
-  }
-
-  bool get hasFirstName {
-    return this.firstName.isNotEmpty;
-  }
-
-  bool get noFirstName {
-    return this.firstName.isEmpty;
-  }
-
-  bool get hasId {
-    return this.id.isNotEmpty;
-  }
-
-  bool get noId {
-    return this.id.isEmpty;
-  }
-
-  bool get hasLastName {
-    return this.lastName.isNotEmpty;
-  }
-
-  bool get noLastName {
-    return this.lastName.isEmpty;
-  }
-
-  bool get hasOrders {
-    return this.orders != null;
-  }
-
-  bool get noOrders {
-    return this.orders == null;
-  }
-
-  OrderList get ordersRequired {
-    return this.orders ?? (throw StateError('orders is required but was null'));
-  }
-
-  bool get hasPhoneNumber {
-    return this.phoneNumber?.isNotEmpty == true;
-  }
-
-  bool get noPhoneNumber {
-    return this.phoneNumber?.isEmpty ?? true;
+    for (final pointer in this.createdAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Customer.createdAtPointer
+            : '${Customer.createdAtPointer}$pointer',
+      );
+    }
+    for (final pointer in this.customFields.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Customer.customFieldsPointer
+            : '${Customer.customFieldsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.emailAddress.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Customer.emailAddressPointer
+            : '${Customer.emailAddressPointer}$pointer',
+      );
+    }
+    for (final pointer in this.firstName.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Customer.firstNamePointer
+            : '${Customer.firstNamePointer}$pointer',
+      );
+    }
+    for (final pointer in this.id.changedPaths) {
+      paths.add(
+        pointer.isEmpty ? Customer.idPointer : '${Customer.idPointer}$pointer',
+      );
+    }
+    for (final pointer in this.lastName.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Customer.lastNamePointer
+            : '${Customer.lastNamePointer}$pointer',
+      );
+    }
+    for (final pointer in this.orders.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Customer.ordersPointer
+            : '${Customer.ordersPointer}$pointer',
+      );
+    }
+    for (final pointer in this.phoneNumber.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Customer.phoneNumberPointer
+            : '${Customer.phoneNumberPointer}$pointer',
+      );
+    }
+    for (final pointer in this.title.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Customer.titlePointer
+            : '${Customer.titlePointer}$pointer',
+      );
+    }
+    for (final pointer in this.updatedAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Customer.updatedAtPointer
+            : '${Customer.updatedAtPointer}$pointer',
+      );
+    }
+    for (final pointer in this.user.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Customer.userPointer
+            : '${Customer.userPointer}$pointer',
+      );
+    }
+    return paths;
   }
 
-  String get phoneNumberRequired {
-    return this.phoneNumber ??
-        (throw StateError('phoneNumber is required but was null'));
+  @override
+  Customer apply(covariant Customer target) {
+    if (isEmpty) return target;
+    return target.copyWith(
+      addresses: this.addresses.isUnchanged
+          ? target.addresses
+          : this.addresses.valueOrNull,
+      createdAt: this.createdAt.isUnchanged
+          ? target.createdAt
+          : this.createdAt.valueOrNull,
+      customFields: this.customFields.isUnchanged
+          ? target.customFields
+          : this.customFields.valueOrNull,
+      emailAddress: this.emailAddress.isUnchanged
+          ? target.emailAddress
+          : this.emailAddress.valueOrNull,
+      firstName: this.firstName.isUnchanged
+          ? target.firstName
+          : this.firstName.valueOrNull,
+      id: this.id.isUnchanged ? target.id : this.id.valueOrNull,
+      lastName: this.lastName.isUnchanged
+          ? target.lastName
+          : this.lastName.valueOrNull,
+      orders: this.orders.isUnchanged ? target.orders : this.orders.valueOrNull,
+      phoneNumber: this.phoneNumber.isUnchanged
+          ? target.phoneNumber
+          : this.phoneNumber.valueOrNull,
+      title: this.title.isUnchanged ? target.title : this.title.valueOrNull,
+      updatedAt: this.updatedAt.isUnchanged
+          ? target.updatedAt
+          : this.updatedAt.valueOrNull,
+      user: this.user.isUnchanged ? target.user : this.user.valueOrNull,
+    );
   }
 
-  bool get hasTitle {
-    return this.title?.isNotEmpty == true;
+  @override
+  CustomerPatch compose(ZorphyPatch<Customer> next) {
+    if (next.isEmpty) return this;
+    if (next is! CustomerPatch) {
+      throw ArgumentError.value(
+        next,
+        'next',
+        'CustomerPatch cannot compose ${next.runtimeType}',
+      );
+    }
+    if (isEmpty) return next;
+    return CustomerPatch(
+      addresses: next.addresses.isUnchanged ? this.addresses : next.addresses,
+      createdAt: next.createdAt.isUnchanged ? this.createdAt : next.createdAt,
+      customFields: next.customFields.isUnchanged
+          ? this.customFields
+          : next.customFields,
+      emailAddress: next.emailAddress.isUnchanged
+          ? this.emailAddress
+          : next.emailAddress,
+      firstName: next.firstName.isUnchanged ? this.firstName : next.firstName,
+      id: next.id.isUnchanged ? this.id : next.id,
+      lastName: next.lastName.isUnchanged ? this.lastName : next.lastName,
+      orders: next.orders.isUnchanged ? this.orders : next.orders,
+      phoneNumber: next.phoneNumber.isUnchanged
+          ? this.phoneNumber
+          : next.phoneNumber,
+      title: next.title.isUnchanged ? this.title : next.title,
+      updatedAt: next.updatedAt.isUnchanged ? this.updatedAt : next.updatedAt,
+      user: next.user.isUnchanged ? this.user : next.user,
+    );
   }
 
-  bool get noTitle {
-    return this.title?.isEmpty ?? true;
+  @override
+  CustomerPatch invert(Customer before) {
+    return CustomerPatch(
+      addresses: this.addresses.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.addresses),
+      createdAt: this.createdAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.createdAt),
+      customFields: this.customFields.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.customFields),
+      emailAddress: this.emailAddress.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.emailAddress),
+      firstName: this.firstName.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.firstName),
+      id: this.id.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.id),
+      lastName: this.lastName.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.lastName),
+      orders: this.orders.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.orders),
+      phoneNumber: this.phoneNumber.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.phoneNumber),
+      title: this.title.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.title),
+      updatedAt: this.updatedAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.updatedAt),
+      user: this.user.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.user),
+    );
   }
 
-  String get titleRequired {
-    return this.title ?? (throw StateError('title is required but was null'));
+  @override
+  Map<String, Object?> toWire() {
+    final wire = <String, Object?>{};
+    if (this.addresses.isSet)
+      wire['addresses'] = this.addresses.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.createdAt.isSet)
+      wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
+    if (this.customFields.isSet)
+      wire['customFields'] = this.customFields.valueOrNull?.map(
+        (key, value) => MapEntry(key, value),
+      );
+    if (this.emailAddress.isSet)
+      wire['emailAddress'] = this.emailAddress.valueOrNull;
+    if (this.firstName.isSet) wire['firstName'] = this.firstName.valueOrNull;
+    if (this.id.isSet) wire['id'] = this.id.valueOrNull;
+    if (this.lastName.isSet) wire['lastName'] = this.lastName.valueOrNull;
+    if (this.orders.isSet) wire['orders'] = this.orders.valueOrNull;
+    if (this.phoneNumber.isSet)
+      wire['phoneNumber'] = this.phoneNumber.valueOrNull;
+    if (this.title.isSet) wire['title'] = this.title.valueOrNull;
+    if (this.updatedAt.isSet)
+      wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
+    if (this.user.isSet) wire['user'] = this.user.valueOrNull;
+    return wire;
   }
 
-  bool get hasUser {
-    return this.user != null;
+  Map<String, Object?> toEnvelope({Object? principalKey}) {
+    return <String, Object?>{
+      'entityType': 'Customer',
+      'patchKind': 'Customer',
+      'principalKey': principalKey,
+      'ops': toWire(),
+    };
   }
 
-  bool get noUser {
-    return this.user == null;
+  static CustomerPatch diff(Customer previous, Customer next) {
+    if (identical(previous, next)) return CustomerPatch();
+    final patch_addresses =
+        !zorphyCollectionEquals(previous.addresses, next.addresses)
+        ? PatchValue<List<Address>?>.set(next.addresses)
+        : const PatchValue<List<Address>?>.unchanged();
+    final patch_createdAt = previous.createdAt != next.createdAt
+        ? PatchValue<DateTime>.set(next.createdAt)
+        : const PatchValue<DateTime>.unchanged();
+    final patch_customFields =
+        !zorphyCollectionEquals(previous.customFields, next.customFields)
+        ? PatchValue<Map<String, dynamic>?>.set(next.customFields)
+        : const PatchValue<Map<String, dynamic>?>.unchanged();
+    final patch_emailAddress = previous.emailAddress != next.emailAddress
+        ? PatchValue<String>.set(next.emailAddress)
+        : const PatchValue<String>.unchanged();
+    final patch_firstName = previous.firstName != next.firstName
+        ? PatchValue<String>.set(next.firstName)
+        : const PatchValue<String>.unchanged();
+    final patch_id = previous.id != next.id
+        ? PatchValue<String>.set(next.id)
+        : const PatchValue<String>.unchanged();
+    final patch_lastName = previous.lastName != next.lastName
+        ? PatchValue<String>.set(next.lastName)
+        : const PatchValue<String>.unchanged();
+    final patch_orders = previous.orders != next.orders
+        ? PatchValue<OrderList?>.set(next.orders)
+        : const PatchValue<OrderList?>.unchanged();
+    final patch_phoneNumber = previous.phoneNumber != next.phoneNumber
+        ? PatchValue<String?>.set(next.phoneNumber)
+        : const PatchValue<String?>.unchanged();
+    final patch_title = previous.title != next.title
+        ? PatchValue<String?>.set(next.title)
+        : const PatchValue<String?>.unchanged();
+    final patch_updatedAt = previous.updatedAt != next.updatedAt
+        ? PatchValue<DateTime>.set(next.updatedAt)
+        : const PatchValue<DateTime>.unchanged();
+    final patch_user = previous.user != next.user
+        ? PatchValue<User?>.set(next.user)
+        : const PatchValue<User?>.unchanged();
+    return CustomerPatch(
+      addresses: patch_addresses,
+      createdAt: patch_createdAt,
+      customFields: patch_customFields,
+      emailAddress: patch_emailAddress,
+      firstName: patch_firstName,
+      id: patch_id,
+      lastName: patch_lastName,
+      orders: patch_orders,
+      phoneNumber: patch_phoneNumber,
+      title: patch_title,
+      updatedAt: patch_updatedAt,
+      user: patch_user,
+    );
   }
 
-  User get userRequired {
-    return this.user ?? (throw StateError('user is required but was null'));
-  }
-}
-
-extension CustomerSerialization on Customer {
-  Map<String, dynamic> toJson() {
-    return _$CustomerToJson(this);
-  }
-}
-
-enum Customer$ {
-  addresses,
-  createdAt,
-  customFields,
-  emailAddress,
-  firstName,
-  id,
-  lastName,
-  orders,
-  phoneNumber,
-  title,
-  updatedAt,
-  user,
-}
-
-class CustomerPatch extends PatchBase<Customer, Customer$> {
-  Customer applyTo(Customer entity) {
-    return entity.patchWithCustomer(this);
-  }
-
-  CustomerPatch withAddresses(List<Address>? value) {
-    patchMap[Customer$.addresses] = value;
-    return this;
-  }
-
-  CustomerPatch updateAddressesAt(
-    int index,
-    AddressPatch Function(AddressPatch) patch,
+  static ZorphyBoundaryResult<CustomerPatch> fromWire(
+    Map<String, Object?> raw,
   ) {
-    patchMap[Customer$.addresses] = (List<dynamic> list) {
-      var updatedList = List<Address>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(AddressPatch())
-            .applyTo(updatedList[index] as Address);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  CustomerPatch withCreatedAt(DateTime? value) {
-    patchMap[Customer$.createdAt] = value;
-    return this;
-  }
-
-  CustomerPatch withCustomFields(Map<String, dynamic>? value) {
-    patchMap[Customer$.customFields] = value;
-    return this;
-  }
-
-  CustomerPatch withEmailAddress(String? value) {
-    patchMap[Customer$.emailAddress] = value;
-    return this;
-  }
-
-  CustomerPatch withFirstName(String? value) {
-    patchMap[Customer$.firstName] = value;
-    return this;
-  }
-
-  CustomerPatch withId(String? value) {
-    patchMap[Customer$.id] = value;
-    return this;
-  }
-
-  CustomerPatch withLastName(String? value) {
-    patchMap[Customer$.lastName] = value;
-    return this;
-  }
-
-  CustomerPatch withOrders(OrderList? value) {
-    patchMap[Customer$.orders] = value;
-    return this;
-  }
-
-  CustomerPatch withOrdersPatch(OrderListPatch patch) {
-    patchMap[Customer$.orders] = patch;
-    return this;
-  }
-
-  CustomerPatch withOrdersPatchFunc(
-    OrderListPatch Function(OrderListPatch) patch,
-  ) {
-    patchMap[Customer$.orders] = (dynamic current) {
-      var currentPatch = OrderListPatch();
-      return patch(currentPatch).applyTo(current as OrderList);
-    };
-    return this;
-  }
-
-  CustomerPatch withPhoneNumber(String? value) {
-    patchMap[Customer$.phoneNumber] = value;
-    return this;
-  }
-
-  CustomerPatch withTitle(String? value) {
-    patchMap[Customer$.title] = value;
-    return this;
-  }
-
-  CustomerPatch withUpdatedAt(DateTime? value) {
-    patchMap[Customer$.updatedAt] = value;
-    return this;
-  }
-
-  CustomerPatch withUser(User? value) {
-    patchMap[Customer$.user] = value;
-    return this;
-  }
-
-  CustomerPatch withUserPatch(UserPatch patch) {
-    patchMap[Customer$.user] = patch;
-    return this;
-  }
-
-  CustomerPatch withUserPatchFunc(UserPatch Function(UserPatch) patch) {
-    patchMap[Customer$.user] = (dynamic current) {
-      var currentPatch = UserPatch();
-      return patch(currentPatch).applyTo(current as User);
-    };
-    return this;
+    final violations = <FieldViolation>[];
+    final ops = ZorphyPatchWire.opsOf(raw, '', violations);
+    final prefix = ZorphyPatchWire.opsPathOf(raw);
+    PatchValue<List<Address>?>? addressesValue;
+    if (ops != null && ops.containsKey('addresses')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['addresses'],
+        '$prefix/addresses',
+        violations,
+      );
+      addressesValue = (() {
+        if (rawValue == null) return PatchValue<List<Address>?>.set(null);
+        final addressesDecoded = ZorphyPatchWire.listValue<Address>(
+          rawValue,
+          '$prefix/addresses',
+          violations,
+          (element, elementPath, violations) =>
+              ZorphyPatchWire.as<Address>(element, elementPath, violations),
+        );
+        return addressesDecoded == null
+            ? null
+            : PatchValue<List<Address>?>.set(addressesDecoded);
+      })();
+    }
+    PatchValue<DateTime>? createdAtValue;
+    if (ops != null && ops.containsKey('createdAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['createdAt'],
+        '$prefix/createdAt',
+        violations,
+      );
+      createdAtValue = (() {
+        final createdAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/createdAt',
+          violations,
+        );
+        return createdAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(createdAtDecoded);
+      })();
+    }
+    PatchValue<Map<String, dynamic>?>? customFieldsValue;
+    if (ops != null && ops.containsKey('customFields')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['customFields'],
+        '$prefix/customFields',
+        violations,
+      );
+      customFieldsValue = (() {
+        if (rawValue == null)
+          return PatchValue<Map<String, dynamic>?>.set(null);
+        final customFieldsDecoded = ZorphyPatchWire.mapValue<String, dynamic>(
+          rawValue,
+          '$prefix/customFields',
+          violations,
+          decodeKey: (key, keyPath, violations) =>
+              ZorphyPatchWire.as<String>(key, keyPath, violations),
+          decodeValue: (entry, entryPath, violations) =>
+              ZorphyPatchWire.as<dynamic>(
+                entry,
+                entryPath,
+                violations,
+                nullable: true,
+              ),
+        );
+        return customFieldsDecoded == null
+            ? null
+            : PatchValue<Map<String, dynamic>?>.set(customFieldsDecoded);
+      })();
+    }
+    PatchValue<String>? emailAddressValue;
+    if (ops != null && ops.containsKey('emailAddress')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['emailAddress'],
+        '$prefix/emailAddress',
+        violations,
+      );
+      emailAddressValue = (() {
+        final emailAddressDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/emailAddress',
+          violations,
+        );
+        return emailAddressDecoded == null
+            ? null
+            : PatchValue<String>.set(emailAddressDecoded);
+      })();
+    }
+    PatchValue<String>? firstNameValue;
+    if (ops != null && ops.containsKey('firstName')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['firstName'],
+        '$prefix/firstName',
+        violations,
+      );
+      firstNameValue = (() {
+        final firstNameDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/firstName',
+          violations,
+        );
+        return firstNameDecoded == null
+            ? null
+            : PatchValue<String>.set(firstNameDecoded);
+      })();
+    }
+    PatchValue<String>? idValue;
+    if (ops != null && ops.containsKey('id')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['id'],
+        '$prefix/id',
+        violations,
+      );
+      idValue = (() {
+        final idDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/id',
+          violations,
+        );
+        return idDecoded == null ? null : PatchValue<String>.set(idDecoded);
+      })();
+    }
+    PatchValue<String>? lastNameValue;
+    if (ops != null && ops.containsKey('lastName')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['lastName'],
+        '$prefix/lastName',
+        violations,
+      );
+      lastNameValue = (() {
+        final lastNameDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/lastName',
+          violations,
+        );
+        return lastNameDecoded == null
+            ? null
+            : PatchValue<String>.set(lastNameDecoded);
+      })();
+    }
+    PatchValue<OrderList?>? ordersValue;
+    if (ops != null && ops.containsKey('orders')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['orders'],
+        '$prefix/orders',
+        violations,
+      );
+      ordersValue = (() {
+        if (rawValue == null) return PatchValue<OrderList?>.set(null);
+        final ordersDecoded = ZorphyPatchWire.as<OrderList>(
+          rawValue,
+          '$prefix/orders',
+          violations,
+        );
+        return ordersDecoded == null
+            ? null
+            : PatchValue<OrderList?>.set(ordersDecoded);
+      })();
+    }
+    PatchValue<String?>? phoneNumberValue;
+    if (ops != null && ops.containsKey('phoneNumber')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['phoneNumber'],
+        '$prefix/phoneNumber',
+        violations,
+      );
+      phoneNumberValue = (() {
+        if (rawValue == null) return PatchValue<String?>.set(null);
+        final phoneNumberDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/phoneNumber',
+          violations,
+        );
+        return phoneNumberDecoded == null
+            ? null
+            : PatchValue<String?>.set(phoneNumberDecoded);
+      })();
+    }
+    PatchValue<String?>? titleValue;
+    if (ops != null && ops.containsKey('title')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['title'],
+        '$prefix/title',
+        violations,
+      );
+      titleValue = (() {
+        if (rawValue == null) return PatchValue<String?>.set(null);
+        final titleDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/title',
+          violations,
+        );
+        return titleDecoded == null
+            ? null
+            : PatchValue<String?>.set(titleDecoded);
+      })();
+    }
+    PatchValue<DateTime>? updatedAtValue;
+    if (ops != null && ops.containsKey('updatedAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['updatedAt'],
+        '$prefix/updatedAt',
+        violations,
+      );
+      updatedAtValue = (() {
+        final updatedAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/updatedAt',
+          violations,
+        );
+        return updatedAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(updatedAtDecoded);
+      })();
+    }
+    PatchValue<User?>? userValue;
+    if (ops != null && ops.containsKey('user')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['user'],
+        '$prefix/user',
+        violations,
+      );
+      userValue = (() {
+        if (rawValue == null) return PatchValue<User?>.set(null);
+        final userDecoded = ZorphyPatchWire.as<User>(
+          rawValue,
+          '$prefix/user',
+          violations,
+        );
+        return userDecoded == null ? null : PatchValue<User?>.set(userDecoded);
+      })();
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<CustomerPatch>(
+        targetType: 'CustomerPatch',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<CustomerPatch>(
+      CustomerPatch(
+        addresses:
+            addressesValue ?? const PatchValue<List<Address>?>.unchanged(),
+        createdAt: createdAtValue ?? const PatchValue<DateTime>.unchanged(),
+        customFields:
+            customFieldsValue ??
+            const PatchValue<Map<String, dynamic>?>.unchanged(),
+        emailAddress: emailAddressValue ?? const PatchValue<String>.unchanged(),
+        firstName: firstNameValue ?? const PatchValue<String>.unchanged(),
+        id: idValue ?? const PatchValue<String>.unchanged(),
+        lastName: lastNameValue ?? const PatchValue<String>.unchanged(),
+        orders: ordersValue ?? const PatchValue<OrderList?>.unchanged(),
+        phoneNumber: phoneNumberValue ?? const PatchValue<String?>.unchanged(),
+        title: titleValue ?? const PatchValue<String?>.unchanged(),
+        updatedAt: updatedAtValue ?? const PatchValue<DateTime>.unchanged(),
+        user: userValue ?? const PatchValue<User?>.unchanged(),
+      ),
+    );
   }
 }
 
-/// Field descriptors for [Customer] query construction
+class CustomerMockData {
+  CustomerMockData._();
+
+  static Customer single({int seed = 0, int depth = 0}) {
+    return Customer.fromTrusted(
+      addresses: [],
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      customFields: {},
+      emailAddress: 'emailaddress-${seed}',
+      firstName: 'firstname-${seed}',
+      id: 'id-${seed}',
+      lastName: 'lastname-${seed}',
+      phoneNumber: 'phonenumber-${seed}',
+      title: 'title-${seed}',
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
+    );
+  }
+
+  static Customer? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<Customer> list({int count = 10}) {
+    return List<Customer>.generate(count, (index) => single(seed: index));
+  }
+
+  static CustomerPatch samplePatch() {
+    var patch = CustomerPatch();
+    patch = patch.withAddresses([]);
+    patch = patch.withCreatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
+    );
+    patch = patch.withCustomFields({});
+    patch = patch.withEmailAddress('emailaddress-${0}');
+    patch = patch.withFirstName('firstname-${0}');
+    patch = patch.withId('id-${0}');
+    patch = patch.withLastName('lastname-${0}');
+    patch = patch.withPhoneNumber('phonenumber-${0}');
+    patch = patch.withTitle('title-${0}');
+    patch = patch.withUpdatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
+    );
+    return patch;
+  }
+}
+
+class CustomerWireFixtures {
+  CustomerWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return CustomerMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['addresses'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('createdAt'));
+    maps.add(Map<String, Object?>.of(base)..['createdAt'] = 'not-a-datetime');
+    maps.add(Map<String, Object?>.of(base)..['customFields'] = 'not-a-map');
+    maps.add(Map<String, Object?>.of(base)..remove('emailAddress'));
+    maps.add(Map<String, Object?>.of(base)..['emailAddress'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('firstName'));
+    maps.add(Map<String, Object?>.of(base)..['firstName'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('id'));
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('lastName'));
+    maps.add(Map<String, Object?>.of(base)..['lastName'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['phoneNumber'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['title'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('updatedAt'));
+    maps.add(Map<String, Object?>.of(base)..['updatedAt'] = 'not-a-datetime');
+    return maps;
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+DateTime? _boundaryDateTime(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is DateTime) return value;
+  if (value is String) {
+    final parsed = DateTime.tryParse(value);
+    if (parsed != null) return parsed;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'DateTime (ISO-8601 String)',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [Customer] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `Customer.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class CustomerLenses {
+  const CustomerLenses();
+
+  ZorphyLens<Customer, List<Address>?> get addresses =>
+      const ZorphyLens<Customer, List<Address>?>(
+        path: Customer.addressesPointer,
+        get: _getAddresses,
+        set: _setAddresses,
+      );
+
+  static List<Address>? _getAddresses(Customer root) => root.addresses;
+
+  static Customer _setAddresses(Customer root, List<Address>? value) =>
+      root.copyWith(addresses: value);
+
+  ZorphyLens<Customer, DateTime> get createdAt =>
+      const ZorphyLens<Customer, DateTime>(
+        path: Customer.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static DateTime _getCreatedAt(Customer root) => root.createdAt;
+
+  static Customer _setCreatedAt(Customer root, DateTime value) =>
+      root.copyWith(createdAt: value);
+
+  ZorphyLens<Customer, Map<String, dynamic>?> get customFields =>
+      const ZorphyLens<Customer, Map<String, dynamic>?>(
+        path: Customer.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
+
+  static Map<String, dynamic>? _getCustomFields(Customer root) =>
+      root.customFields;
+
+  static Customer _setCustomFields(
+    Customer root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(customFields: value);
+
+  ZorphyLens<Customer, String> get emailAddress =>
+      const ZorphyLens<Customer, String>(
+        path: Customer.emailAddressPointer,
+        get: _getEmailAddress,
+        set: _setEmailAddress,
+      );
+
+  static String _getEmailAddress(Customer root) => root.emailAddress;
+
+  static Customer _setEmailAddress(Customer root, String value) =>
+      root.copyWith(emailAddress: value);
+
+  ZorphyLens<Customer, String> get firstName =>
+      const ZorphyLens<Customer, String>(
+        path: Customer.firstNamePointer,
+        get: _getFirstName,
+        set: _setFirstName,
+      );
+
+  static String _getFirstName(Customer root) => root.firstName;
+
+  static Customer _setFirstName(Customer root, String value) =>
+      root.copyWith(firstName: value);
+
+  ZorphyLens<Customer, String> get id => const ZorphyLens<Customer, String>(
+    path: Customer.idPointer,
+    get: _getId,
+    set: _setId,
+  );
+
+  static String _getId(Customer root) => root.id;
+
+  static Customer _setId(Customer root, String value) =>
+      root.copyWith(id: value);
+
+  ZorphyLens<Customer, String> get lastName =>
+      const ZorphyLens<Customer, String>(
+        path: Customer.lastNamePointer,
+        get: _getLastName,
+        set: _setLastName,
+      );
+
+  static String _getLastName(Customer root) => root.lastName;
+
+  static Customer _setLastName(Customer root, String value) =>
+      root.copyWith(lastName: value);
+
+  ZorphyLens<Customer, OrderList?> get orders =>
+      const ZorphyLens<Customer, OrderList?>(
+        path: Customer.ordersPointer,
+        get: _getOrders,
+        set: _setOrders,
+      );
+
+  static OrderList? _getOrders(Customer root) => root.orders;
+
+  static Customer _setOrders(Customer root, OrderList? value) =>
+      root.copyWith(orders: value);
+
+  ZorphyLens<Customer, String?> get phoneNumber =>
+      const ZorphyLens<Customer, String?>(
+        path: Customer.phoneNumberPointer,
+        get: _getPhoneNumber,
+        set: _setPhoneNumber,
+      );
+
+  static String? _getPhoneNumber(Customer root) => root.phoneNumber;
+
+  static Customer _setPhoneNumber(Customer root, String? value) =>
+      root.copyWith(phoneNumber: value);
+
+  ZorphyLens<Customer, String?> get title =>
+      const ZorphyLens<Customer, String?>(
+        path: Customer.titlePointer,
+        get: _getTitle,
+        set: _setTitle,
+      );
+
+  static String? _getTitle(Customer root) => root.title;
+
+  static Customer _setTitle(Customer root, String? value) =>
+      root.copyWith(title: value);
+
+  ZorphyLens<Customer, DateTime> get updatedAt =>
+      const ZorphyLens<Customer, DateTime>(
+        path: Customer.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static DateTime _getUpdatedAt(Customer root) => root.updatedAt;
+
+  static Customer _setUpdatedAt(Customer root, DateTime value) =>
+      root.copyWith(updatedAt: value);
+
+  ZorphyLens<Customer, User?> get user => const ZorphyLens<Customer, User?>(
+    path: Customer.userPointer,
+    get: _getUser,
+    set: _setUser,
+  );
+
+  static User? _getUser(Customer root) => root.user;
+
+  static Customer _setUser(Customer root, User? value) =>
+      root.copyWith(user: value);
+}
+
+/// Typed field descriptors over [Customer] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `CustomerFields.all`.
 abstract final class CustomerFields {
-  static const addresses = Field<Customer, List<Address>?>(
-    'addresses',
-    _$addresses,
+  static const ZorphyField<Customer, List<Address>?> addresses =
+      ZorphyField<Customer, List<Address>?>(
+        name: 'addresses',
+        jsonKey: 'addresses',
+        pointer: Customer.addressesPointer,
+        get: _getAddresses,
+        set: _setAddresses,
+      );
+
+  static const ZorphyField<Customer, DateTime> createdAt =
+      ZorphyField<Customer, DateTime>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: Customer.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static const ZorphyField<Customer, Map<String, dynamic>?> customFields =
+      ZorphyField<Customer, Map<String, dynamic>?>(
+        name: 'customFields',
+        jsonKey: 'customFields',
+        pointer: Customer.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
+
+  static const ZorphyField<Customer, String> emailAddress =
+      ZorphyField<Customer, String>(
+        name: 'emailAddress',
+        jsonKey: 'emailAddress',
+        pointer: Customer.emailAddressPointer,
+        get: _getEmailAddress,
+        set: _setEmailAddress,
+      );
+
+  static const ZorphyField<Customer, String> firstName =
+      ZorphyField<Customer, String>(
+        name: 'firstName',
+        jsonKey: 'firstName',
+        pointer: Customer.firstNamePointer,
+        get: _getFirstName,
+        set: _setFirstName,
+      );
+
+  static const ZorphyField<Customer, String> id = ZorphyField<Customer, String>(
+    name: 'id',
+    jsonKey: 'id',
+    pointer: Customer.idPointer,
+    get: _getId,
+    set: _setId,
   );
 
-  static const createdAt = Field<Customer, DateTime>('createdAt', _$createdAt);
+  static const ZorphyField<Customer, String> lastName =
+      ZorphyField<Customer, String>(
+        name: 'lastName',
+        jsonKey: 'lastName',
+        pointer: Customer.lastNamePointer,
+        get: _getLastName,
+        set: _setLastName,
+      );
 
-  static const customFields = Field<Customer, Map<String, dynamic>?>(
-    'customFields',
-    _$customFields,
+  static const ZorphyField<Customer, OrderList?> orders =
+      ZorphyField<Customer, OrderList?>(
+        name: 'orders',
+        jsonKey: 'orders',
+        pointer: Customer.ordersPointer,
+        get: _getOrders,
+        set: _setOrders,
+      );
+
+  static const ZorphyField<Customer, String?> phoneNumber =
+      ZorphyField<Customer, String?>(
+        name: 'phoneNumber',
+        jsonKey: 'phoneNumber',
+        pointer: Customer.phoneNumberPointer,
+        get: _getPhoneNumber,
+        set: _setPhoneNumber,
+      );
+
+  static const ZorphyField<Customer, String?> title =
+      ZorphyField<Customer, String?>(
+        name: 'title',
+        jsonKey: 'title',
+        pointer: Customer.titlePointer,
+        get: _getTitle,
+        set: _setTitle,
+      );
+
+  static const ZorphyField<Customer, DateTime> updatedAt =
+      ZorphyField<Customer, DateTime>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: Customer.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static const ZorphyField<Customer, User?> user = ZorphyField<Customer, User?>(
+    name: 'user',
+    jsonKey: 'user',
+    pointer: Customer.userPointer,
+    get: _getUser,
+    set: _setUser,
   );
 
-  static const emailAddress = Field<Customer, String>(
-    'emailAddress',
-    _$emailAddress,
-  );
+  static final List<ZorphyField<Customer, Object?>> all = List.unmodifiable([
+    addresses.asObject,
+    createdAt.asObject,
+    customFields.asObject,
+    emailAddress.asObject,
+    firstName.asObject,
+    id.asObject,
+    lastName.asObject,
+    orders.asObject,
+    phoneNumber.asObject,
+    title.asObject,
+    updatedAt.asObject,
+    user.asObject,
+  ]);
 
-  static const firstName = Field<Customer, String>('firstName', _$firstName);
+  static List<Address>? _getAddresses(Customer root) => root.addresses;
 
-  static const id = Field<Customer, String>('id', _$id);
+  static Customer _setAddresses(Customer root, List<Address>? value) =>
+      root.copyWith(addresses: value);
 
-  static const lastName = Field<Customer, String>('lastName', _$lastName);
+  static DateTime _getCreatedAt(Customer root) => root.createdAt;
 
-  static const orders = Field<Customer, OrderList?>('orders', _$orders);
+  static Customer _setCreatedAt(Customer root, DateTime value) =>
+      root.copyWith(createdAt: value);
 
-  static const phoneNumber = Field<Customer, String?>(
-    'phoneNumber',
-    _$phoneNumber,
-  );
+  static Map<String, dynamic>? _getCustomFields(Customer root) =>
+      root.customFields;
 
-  static const title = Field<Customer, String?>('title', _$title);
+  static Customer _setCustomFields(
+    Customer root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(customFields: value);
 
-  static const updatedAt = Field<Customer, DateTime>('updatedAt', _$updatedAt);
+  static String _getEmailAddress(Customer root) => root.emailAddress;
 
-  static const user = Field<Customer, User?>('user', _$user);
+  static Customer _setEmailAddress(Customer root, String value) =>
+      root.copyWith(emailAddress: value);
 
-  static List<Address>? _$addresses(Customer e) {
-    return e.addresses;
-  }
+  static String _getFirstName(Customer root) => root.firstName;
 
-  static DateTime _$createdAt(Customer e) {
-    return e.createdAt;
-  }
+  static Customer _setFirstName(Customer root, String value) =>
+      root.copyWith(firstName: value);
 
-  static Map<String, dynamic>? _$customFields(Customer e) {
-    return e.customFields;
-  }
+  static String _getId(Customer root) => root.id;
 
-  static String _$emailAddress(Customer e) {
-    return e.emailAddress;
-  }
+  static Customer _setId(Customer root, String value) =>
+      root.copyWith(id: value);
 
-  static String _$firstName(Customer e) {
-    return e.firstName;
-  }
+  static String _getLastName(Customer root) => root.lastName;
 
-  static String _$id(Customer e) {
-    return e.id;
-  }
+  static Customer _setLastName(Customer root, String value) =>
+      root.copyWith(lastName: value);
 
-  static String _$lastName(Customer e) {
-    return e.lastName;
-  }
+  static OrderList? _getOrders(Customer root) => root.orders;
 
-  static OrderList? _$orders(Customer e) {
-    return e.orders;
-  }
+  static Customer _setOrders(Customer root, OrderList? value) =>
+      root.copyWith(orders: value);
 
-  static String? _$phoneNumber(Customer e) {
-    return e.phoneNumber;
-  }
+  static String? _getPhoneNumber(Customer root) => root.phoneNumber;
 
-  static String? _$title(Customer e) {
-    return e.title;
-  }
+  static Customer _setPhoneNumber(Customer root, String? value) =>
+      root.copyWith(phoneNumber: value);
 
-  static DateTime _$updatedAt(Customer e) {
-    return e.updatedAt;
-  }
+  static String? _getTitle(Customer root) => root.title;
 
-  static User? _$user(Customer e) {
-    return e.user;
-  }
+  static Customer _setTitle(Customer root, String? value) =>
+      root.copyWith(title: value);
+
+  static DateTime _getUpdatedAt(Customer root) => root.updatedAt;
+
+  static Customer _setUpdatedAt(Customer root, DateTime value) =>
+      root.copyWith(updatedAt: value);
+
+  static User? _getUser(Customer root) => root.user;
+
+  static Customer _setUser(Customer root, User? value) =>
+      root.copyWith(user: value);
 }
 
-extension CustomerCompareE on Customer {
-  Map<String, dynamic> compareToCustomer(Customer other) {
-    final Map<String, dynamic> diff = {};
+/// The reflection-free descriptor for [Customer] (issue #251).
+final class _CustomerDescriptor implements ZorphySingleKeyDescriptor<Customer> {
+  const _CustomerDescriptor._();
 
-    if (addresses != other.addresses) {
-      diff['addresses'] = () => other.addresses;
-    }
+  String get typeName {
+    return 'Customer';
+  }
 
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
+  int get schemaVersion {
+    return 1;
+  }
 
-    if (customFields != other.customFields) {
-      diff['customFields'] = () => other.customFields;
-    }
+  Map<String, Object?> Function(Map<String, Object?> raw, int fromVersion)?
+  get migrateWire {
+    return null;
+  }
 
-    if (emailAddress != other.emailAddress) {
-      diff['emailAddress'] = () => other.emailAddress;
-    }
+  List<Field<Customer, Object?>> get principalKeyFields {
+    return [
+      Field<Customer, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+    ];
+  }
 
-    if (firstName != other.firstName) {
-      diff['firstName'] = () => other.firstName;
-    }
+  Field<Customer, Object?> get principalKeyField {
+    return principalKeyFields.single;
+  }
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  Map<String, Object?> encodeKey(Customer entity) {
+    return <String, Object?>{'id': entity.id};
+  }
 
-    if (lastName != other.lastName) {
-      diff['lastName'] = () => other.lastName;
-    }
+  ZorphyBoundaryResult<void> validateKey(Customer entity) {
+    final violations = <FieldViolation>[];
+    if (violations.isEmpty) return const BoundaryOk<void>(null);
+    return BoundaryErr<void>(
+      targetType: 'Customer',
+      violations: List<FieldViolation>.unmodifiable(violations),
+    );
+  }
 
-    if (orders != other.orders) {
-      diff['orders'] = () => other.orders;
-    }
+  String keyDigest(Customer entity) {
+    return _keySegment('id', entity.id);
+  }
 
-    if (phoneNumber != other.phoneNumber) {
-      diff['phoneNumber'] = () => other.phoneNumber;
-    }
+  static String _keySegment(String field, Object? value) {
+    final text = value == null ? '' : value.toString();
+    final tag = value == null ? '~' : '=';
+    return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
 
-    if (title != other.title) {
-      diff['title'] = () => other.title;
+  Object? keyComponent(Customer entity, String field) {
+    switch (field) {
+      case 'id':
+        return entity.id;
     }
+    return null;
+  }
 
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
+  ZorphyBoundaryResult<String> decodeKey(Map<String, Object?> key) {
+    final violations = <FieldViolation>[];
+    final c0 = key['id'];
+    if (c0 is! String) {
+      violations.add(
+        FieldViolation(
+          path: Customer.idPointer,
+          expected: 'String',
+          actual: c0 == null ? 'null' : c0.runtimeType.toString(),
+          code: c0 == null ? 'missing_principal_key' : 'invalid_principal_key',
+        ),
+      );
     }
+    if (violations.isNotEmpty) {
+      return BoundaryErr(
+        targetType: 'Customer',
+        violations: List<FieldViolation>.unmodifiable(violations),
+      );
+    }
+    return BoundaryOk(c0 as String);
+  }
 
-    if (user != other.user) {
-      diff['user'] = () => other.user;
+  List<Field<Customer, Object?>> get fields {
+    return [
+      Field<Customer, Object?>(
+        'addresses',
+        (entity) => entity.addresses,
+        (entity, value) => entity.copyWith(addresses: value as List<Address>?),
+      ),
+      Field<Customer, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as DateTime),
+      ),
+      Field<Customer, Object?>(
+        'customFields',
+        (entity) => entity.customFields,
+        (entity, value) =>
+            entity.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      Field<Customer, Object?>(
+        'emailAddress',
+        (entity) => entity.emailAddress,
+        (entity, value) => entity.copyWith(emailAddress: value as String),
+      ),
+      Field<Customer, Object?>(
+        'firstName',
+        (entity) => entity.firstName,
+        (entity, value) => entity.copyWith(firstName: value as String),
+      ),
+      Field<Customer, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+      Field<Customer, Object?>(
+        'lastName',
+        (entity) => entity.lastName,
+        (entity, value) => entity.copyWith(lastName: value as String),
+      ),
+      Field<Customer, Object?>(
+        'orders',
+        (entity) => entity.orders,
+        (entity, value) => entity.copyWith(orders: value as OrderList?),
+      ),
+      Field<Customer, Object?>(
+        'phoneNumber',
+        (entity) => entity.phoneNumber,
+        (entity, value) => entity.copyWith(phoneNumber: value as String?),
+      ),
+      Field<Customer, Object?>(
+        'title',
+        (entity) => entity.title,
+        (entity, value) => entity.copyWith(title: value as String?),
+      ),
+      Field<Customer, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as DateTime),
+      ),
+      Field<Customer, Object?>(
+        'user',
+        (entity) => entity.user,
+        (entity, value) => entity.copyWith(user: value as User?),
+      ),
+    ];
+  }
+
+  List<ZorphyIndex<Customer>> get indexes {
+    return const <ZorphyIndex<Customer>>[];
+  }
+
+  ZorphyPatch<Customer> diff(Customer previous, Customer next) {
+    return CustomerPatch.diff(previous, next);
+  }
+
+  Customer applyPatch(Customer entity, ZorphyPatch<Customer> patch) {
+    return patch.apply(entity);
+  }
+
+  Map<String, Object?> toWire(Customer entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<Customer> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return Customer.fromWire(raw, mode: mode);
+  }
+
+  Object principalKeyOf(Customer entity) {
+    return entity.id;
+  }
+
+  Field<Customer, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
     }
-    return diff;
+    return null;
+  }
+
+  Set<String> conflictingPaths(
+    ZorphyPatch<Customer> a,
+    ZorphyPatch<Customer> b,
+  ) {
+    final mine = a.toWire().keys.toSet();
+    final theirs = b.toWire().keys.toSet();
+    return <String>{for (final key in mine.intersection(theirs)) '/$key'};
+  }
+
+  ZorphyPatch<Customer> composePatches(
+    ZorphyPatch<Customer> base,
+    ZorphyPatch<Customer> next,
+  ) {
+    return base.compose(next);
   }
 }

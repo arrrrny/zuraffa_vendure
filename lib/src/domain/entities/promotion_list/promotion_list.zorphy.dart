@@ -1,203 +1,367 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'promotion_list.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class PromotionList {
-  PromotionList({
-    required List<Promotion> this.items,
-    required int this.totalItems,
-  });
-
-  factory PromotionList.fromJson(Map<String, dynamic> json) =>
-      _$PromotionListFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class PromotionList implements ZorphyValueBase {
+  PromotionList.fromTrusted({
+    required List<Promotion> items,
+    required this.totalItems,
+  }) : items = List<Promotion>.of(items);
 
   final List<Promotion> items;
 
   final int totalItems;
 
-  PromotionList copyWith({List<Promotion>? items, int? totalItems}) {
-    return PromotionList(
-      items: items ?? this.items,
-      totalItems: totalItems ?? this.totalItems,
-    );
-  }
+  static const PromotionListLenses lenses = PromotionListLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  PromotionList copyWithField<T>(Field<PromotionList, T> field, T value) {
-    switch (field.name) {
-      case 'items':
-        return copyWith(items: value as List<Promotion>);
-      case 'totalItems':
-        return copyWith(totalItems: value as int);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'PromotionList has no settable field with this name',
-        );
-    }
-  }
+  static const String itemsPointer = '/items';
 
-  PromotionList copyWithPromotionList({
-    List<Promotion>? items,
-    int? totalItems,
-  }) {
-    return copyWith(items: items, totalItems: totalItems);
-  }
+  static const String totalItemsPointer = '/totalItems';
 
-  PromotionList patchWithPromotionList([PromotionListPatch? patchInput]) {
-    final _patcher = patchInput ?? PromotionListPatch();
-    final _patchMap = _patcher.patchMap;
-    return PromotionList(
-      items: _patchMap.containsKey(PromotionList$.items)
-          ? ((_patchMap[PromotionList$.items] is Function)
-                    ? _patchMap[PromotionList$.items](this.items)
-                    : (_patchMap[PromotionList$.items] is Patch)
-                    ? _patchMap[PromotionList$.items].applyTo(this.items)
-                    : _patchMap[PromotionList$.items])
-                as List<Promotion>
-          : this.items,
-      totalItems: _patchMap.containsKey(PromotionList$.totalItems)
-          ? ((_patchMap[PromotionList$.totalItems] is Function)
-                    ? _patchMap[PromotionList$.totalItems](this.totalItems)
-                    : (_patchMap[PromotionList$.totalItems] is Patch)
-                    ? _patchMap[PromotionList$.totalItems].applyTo(
-                        this.totalItems,
-                      )
-                    : _patchMap[PromotionList$.totalItems])
-                as int
-          : this.totalItems,
-    );
-  }
+  PromotionListCopyWith get copyWith => _PromotionListCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is PromotionList &&
-        items == other.items &&
-        totalItems == other.totalItems;
+        ZorphyCollections.equals(this.items, other.items) &&
+        this.totalItems == other.totalItems;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.items, this.totalItems);
-  }
+  int get hashCode =>
+      Object.hashAll([ZorphyCollections.hash(items), totalItems]);
 
   @override
-  String toString() {
-    return 'PromotionList(' +
-        'items: ${items}' +
-        ', ' +
-        'totalItems: ${totalItems})';
-  }
+  String toString() =>
+      'PromotionList(items: ${items}, totalItems: ${totalItems})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$PromotionListToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<PromotionList> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension PromotionListPropertyHelpers on PromotionList {
-  bool get hasItems {
-    return this.items.isNotEmpty;
-  }
-
-  bool get noItems {
-    return this.items.isEmpty;
-  }
-}
-
-extension PromotionListSerialization on PromotionList {
-  Map<String, dynamic> toJson() {
-    return _$PromotionListToJson(this);
-  }
-}
-
-enum PromotionList$ { items, totalItems }
-
-class PromotionListPatch extends PatchBase<PromotionList, PromotionList$> {
-  PromotionList applyTo(PromotionList entity) {
-    return entity.patchWithPromotionList(this);
-  }
-
-  PromotionListPatch withItems(List<Promotion>? value) {
-    patchMap[PromotionList$.items] = value;
-    return this;
-  }
-
-  PromotionListPatch updateItemsAt(
-    int index,
-    PromotionPatch Function(PromotionPatch) patch,
-  ) {
-    patchMap[PromotionList$.items] = (List<dynamic> list) {
-      var updatedList = List<Promotion>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(PromotionPatch())
-            .applyTo(updatedList[index] as Promotion);
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<PromotionList>(
+        targetType: 'PromotionList',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'items', 'totalItems'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
       }
-      return updatedList;
+    }
+    final Object? raw_items = rawMap['items'];
+    List<Promotion>? _items;
+    final list_items = _boundaryList(raw_items, itemsPointer, violations);
+    if (list_items != null) {
+      final decoded_items = <Promotion>[];
+      for (var i = 0; i < list_items.length; i++) {
+        final path_items = itemsPointer + '[$i]';
+        final element_items = _boundaryObject(
+          list_items[i],
+          path_items,
+          violations,
+        );
+        if (element_items != null) {
+          Promotion.fromWire(
+            element_items,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_items.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_items),
+            ),
+          );
+        }
+      }
+      _items = decoded_items;
+    }
+    final Object? raw_totalItems = rawMap['totalItems'];
+    final int? _totalItems = _boundaryAs<int>(
+      raw_totalItems,
+      totalItemsPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<PromotionList>(
+        targetType: 'PromotionList',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<PromotionList>(
+      PromotionList.fromTrusted(items: _items!, totalItems: _totalItems!),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding PromotionList',
+      );
+    }
+    final map = <String, Object?>{};
+    map['items'] = this.items
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['totalItems'] = this.totalItems;
+    return map;
+  }
+
+  static ZorphyBoundaryResult<PromotionList> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return PromotionList.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [PromotionList].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<PromotionList, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      itemsPointer => ZorphyLens<PromotionList, Object?>(
+        path: itemsPointer,
+        get: (root) => root.items,
+        set: (root, value) => root.copyWith(items: value as List<Promotion>),
+      ),
+      totalItemsPointer => ZorphyLens<PromotionList, Object?>(
+        path: totalItemsPointer,
+        get: (root) => root.totalItems,
+        set: (root, value) => root.copyWith(totalItems: value as int),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  PromotionListPatch withTotalItems(int? value) {
-    patchMap[PromotionList$.totalItems] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [PromotionList] query construction
-abstract final class PromotionListFields {
-  static const items = Field<PromotionList, List<Promotion>>('items', _$items);
+abstract interface class PromotionListCopyWith {
+  PromotionList call({List<Promotion>? items, int? totalItems});
+}
 
-  static const totalItems = Field<PromotionList, int>(
-    'totalItems',
-    _$totalItems,
+final class _PromotionListCopyWith implements PromotionListCopyWith {
+  const _PromotionListCopyWith(this._value);
+
+  final PromotionList _value;
+
+  @override
+  PromotionList call({Object? items, Object? totalItems}) {
+    _value;
+    return PromotionList.fromTrusted(
+      items: items == null ? _value.items : items as List<Promotion>,
+      totalItems: totalItems == null ? _value.totalItems : totalItems as int,
+    );
+  }
+}
+
+class PromotionListMockData {
+  PromotionListMockData._();
+
+  static PromotionList single({int seed = 0, int depth = 0}) {
+    return PromotionList.fromTrusted(items: [], totalItems: seed % 97 + 372);
+  }
+
+  static PromotionList? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<PromotionList> list({int count = 10}) {
+    return List<PromotionList>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
-
-  static List<Promotion> _$items(PromotionList e) {
-    return e.items;
-  }
-
-  static int _$totalItems(PromotionList e) {
-    return e.totalItems;
-  }
+  return null;
 }
 
-extension PromotionListCompareE on PromotionList {
-  Map<String, dynamic> compareToPromotionList(PromotionList other) {
-    final Map<String, dynamic> diff = {};
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
 
-    if (items != other.items) {
-      diff['items'] = () => other.items;
-    }
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
 
-    if (totalItems != other.totalItems) {
-      diff['totalItems'] = () => other.totalItems;
-    }
-    return diff;
-  }
+/// Typed lenses over [PromotionList] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `PromotionList.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class PromotionListLenses {
+  const PromotionListLenses();
+
+  ZorphyLens<PromotionList, List<Promotion>> get items =>
+      const ZorphyLens<PromotionList, List<Promotion>>(
+        path: PromotionList.itemsPointer,
+        get: _getItems,
+        set: _setItems,
+      );
+
+  static List<Promotion> _getItems(PromotionList root) => root.items;
+
+  static PromotionList _setItems(PromotionList root, List<Promotion> value) =>
+      root.copyWith(items: value);
+
+  ZorphyLens<PromotionList, int> get totalItems =>
+      const ZorphyLens<PromotionList, int>(
+        path: PromotionList.totalItemsPointer,
+        get: _getTotalItems,
+        set: _setTotalItems,
+      );
+
+  static int _getTotalItems(PromotionList root) => root.totalItems;
+
+  static PromotionList _setTotalItems(PromotionList root, int value) =>
+      root.copyWith(totalItems: value);
+}
+
+/// Typed field descriptors over [PromotionList] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `PromotionListFields.all`.
+abstract final class PromotionListFields {
+  static const ZorphyField<PromotionList, List<Promotion>> items =
+      ZorphyField<PromotionList, List<Promotion>>(
+        name: 'items',
+        jsonKey: 'items',
+        pointer: PromotionList.itemsPointer,
+        get: _getItems,
+        set: _setItems,
+      );
+
+  static const ZorphyField<PromotionList, int> totalItems =
+      ZorphyField<PromotionList, int>(
+        name: 'totalItems',
+        jsonKey: 'totalItems',
+        pointer: PromotionList.totalItemsPointer,
+        get: _getTotalItems,
+        set: _setTotalItems,
+      );
+
+  static final List<ZorphyField<PromotionList, Object?>> all =
+      List.unmodifiable([items.asObject, totalItems.asObject]);
+
+  static List<Promotion> _getItems(PromotionList root) => root.items;
+
+  static PromotionList _setItems(PromotionList root, List<Promotion> value) =>
+      root.copyWith(items: value);
+
+  static int _getTotalItems(PromotionList root) => root.totalItems;
+
+  static PromotionList _setTotalItems(PromotionList root, int value) =>
+      root.copyWith(totalItems: value);
 }

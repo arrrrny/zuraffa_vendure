@@ -1,231 +1,327 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'search_result_sort_parameter.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class SearchResultSortParameter {
-  SearchResultSortParameter({SortOrder? this.name, SortOrder? this.price});
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory SearchResultSortParameter.fromJson(Map<String, dynamic> json) =>
-      _$SearchResultSortParameterFromJson(json);
+final class SearchResultSortParameter implements ZorphyValueBase {
+  const SearchResultSortParameter.fromTrusted({this.name, this.price});
 
   final SortOrder? name;
 
   final SortOrder? price;
 
-  SearchResultSortParameter copyWith({SortOrder? name, SortOrder? price}) {
-    return SearchResultSortParameter(
-      name: name ?? this.name,
-      price: price ?? this.price,
-    );
-  }
+  static const SearchResultSortParameterLenses lenses =
+      SearchResultSortParameterLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  SearchResultSortParameter copyWithField<T>(
-    Field<SearchResultSortParameter, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'name':
-        return copyWith(name: value as SortOrder?);
-      case 'price':
-        return copyWith(price: value as SortOrder?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'SearchResultSortParameter has no settable field with this name',
-        );
-    }
-  }
+  static const String namePointer = '/name';
 
-  SearchResultSortParameter copyWithSearchResultSortParameter({
-    SortOrder? name,
-    SortOrder? price,
-  }) {
-    return copyWith(name: name, price: price);
-  }
+  static const String pricePointer = '/price';
 
-  SearchResultSortParameter patchWithSearchResultSortParameter([
-    SearchResultSortParameterPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? SearchResultSortParameterPatch();
-    final _patchMap = _patcher.patchMap;
-    return SearchResultSortParameter(
-      name: _patchMap.containsKey(SearchResultSortParameter$.name_)
-          ? ((_patchMap[SearchResultSortParameter$.name_] is Function)
-                    ? _patchMap[SearchResultSortParameter$.name_](this.name)
-                    : (_patchMap[SearchResultSortParameter$.name_] is Patch)
-                    ? _patchMap[SearchResultSortParameter$.name_].applyTo(
-                        this.name,
-                      )
-                    : _patchMap[SearchResultSortParameter$.name_])
-                as SortOrder?
-          : this.name,
-      price: _patchMap.containsKey(SearchResultSortParameter$.price)
-          ? ((_patchMap[SearchResultSortParameter$.price] is Function)
-                    ? _patchMap[SearchResultSortParameter$.price](this.price)
-                    : (_patchMap[SearchResultSortParameter$.price] is Patch)
-                    ? _patchMap[SearchResultSortParameter$.price].applyTo(
-                        this.price,
-                      )
-                    : _patchMap[SearchResultSortParameter$.price])
-                as SortOrder?
-          : this.price,
-    );
-  }
+  SearchResultSortParameterCopyWith get copyWith =>
+      _SearchResultSortParameterCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is SearchResultSortParameter &&
-        name == other.name &&
-        price == other.price;
+        this.name == other.name &&
+        this.price == other.price;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.name, this.price);
-  }
+  int get hashCode => Object.hashAll([name, price]);
 
   @override
-  String toString() {
-    return 'SearchResultSortParameter(' +
-        'name: ${name}' +
-        ', ' +
-        'price: ${price})';
-  }
+  String toString() =>
+      'SearchResultSortParameter(name: ${name}, price: ${price})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$SearchResultSortParameterToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<SearchResultSortParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension SearchResultSortParameterPropertyHelpers
-    on SearchResultSortParameter {
-  bool get hasName {
-    return this.name != null;
-  }
-
-  bool get noName {
-    return this.name == null;
-  }
-
-  SortOrder get nameRequired {
-    return this.name ?? (throw StateError('name is required but was null'));
-  }
-
-  bool get isNameAsc {
-    return this.name == SortOrder.asc;
-  }
-
-  bool get isNameDesc {
-    return this.name == SortOrder.desc;
-  }
-
-  bool get hasPrice {
-    return this.price != null;
-  }
-
-  bool get noPrice {
-    return this.price == null;
-  }
-
-  SortOrder get priceRequired {
-    return this.price ?? (throw StateError('price is required but was null'));
-  }
-
-  bool get isPriceAsc {
-    return this.price == SortOrder.asc;
-  }
-
-  bool get isPriceDesc {
-    return this.price == SortOrder.desc;
-  }
-}
-
-extension SearchResultSortParameterSerialization on SearchResultSortParameter {
-  Map<String, dynamic> toJson() {
-    return _$SearchResultSortParameterToJson(this);
-  }
-}
-
-enum SearchResultSortParameter$ { name_, price }
-
-class SearchResultSortParameterPatch
-    extends PatchBase<SearchResultSortParameter, SearchResultSortParameter$> {
-  SearchResultSortParameter applyTo(SearchResultSortParameter entity) {
-    return entity.patchWithSearchResultSortParameter(this);
-  }
-
-  SearchResultSortParameterPatch withName(SortOrder? value) {
-    patchMap[SearchResultSortParameter$.name_] = value;
-    return this;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<SearchResultSortParameter>(
+        targetType: 'SearchResultSortParameter',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'name', 'price'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_name = rawMap['name'];
+    SortOrder? _name;
+    if (raw_name != null) {
+      _name = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_name,
+        namePointer,
+        violations,
+      );
+    }
+    final Object? raw_price = rawMap['price'];
+    SortOrder? _price;
+    if (raw_price != null) {
+      _price = ZorphyPatchWire.enumByName<SortOrder>(
+        SortOrder.values,
+        raw_price,
+        pricePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<SearchResultSortParameter>(
+        targetType: 'SearchResultSortParameter',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<SearchResultSortParameter>(
+      SearchResultSortParameter.fromTrusted(name: _name, price: _price),
+    );
   }
 
-  SearchResultSortParameterPatch withPrice(SortOrder? value) {
-    patchMap[SearchResultSortParameter$.price] = value;
-    return this;
-  }
-}
-
-/// Field descriptors for [SearchResultSortParameter] query construction
-abstract final class SearchResultSortParameterFields {
-  static const name = Field<SearchResultSortParameter, SortOrder?>(
-    'name',
-    _$name,
-  );
-
-  static const price = Field<SearchResultSortParameter, SortOrder?>(
-    'price',
-    _$price,
-  );
-
-  static SortOrder? _$name(SearchResultSortParameter e) {
-    return e.name;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding SearchResultSortParameter',
+      );
+    }
+    final map = <String, Object?>{};
+    final _name = this.name;
+    if (_name != null) {
+      map['name'] = _name.name;
+    }
+    final _price = this.price;
+    if (_price != null) {
+      map['price'] = _price.name;
+    }
+    return map;
   }
 
-  static SortOrder? _$price(SearchResultSortParameter e) {
-    return e.price;
-  }
-}
-
-extension SearchResultSortParameterCompareE on SearchResultSortParameter {
-  Map<String, dynamic> compareToSearchResultSortParameter(
-    SearchResultSortParameter other,
+  static ZorphyBoundaryResult<SearchResultSortParameter> fromJson(
+    Map<String, dynamic> json,
   ) {
-    final Map<String, dynamic> diff = {};
-
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
-
-    if (price != other.price) {
-      diff['price'] = () => other.price;
-    }
-    return diff;
+    return SearchResultSortParameter.fromWire(json);
   }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [SearchResultSortParameter].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<SearchResultSortParameter, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      namePointer => ZorphyLens<SearchResultSortParameter, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as SortOrder?),
+      ),
+      pricePointer => ZorphyLens<SearchResultSortParameter, Object?>(
+        path: pricePointer,
+        get: (root) => root.price,
+        set: (root, value) => root.copyWith(price: value as SortOrder?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class SearchResultSortParameterCopyWith {
+  SearchResultSortParameter call({SortOrder? name, SortOrder? price});
+}
+
+final class _SearchResultSortParameterCopyWith
+    implements SearchResultSortParameterCopyWith {
+  const _SearchResultSortParameterCopyWith(this._value);
+
+  final SearchResultSortParameter _value;
+
+  @override
+  SearchResultSortParameter call({
+    Object? name = _sentinel,
+    Object? price = _sentinel,
+  }) {
+    _value;
+    return SearchResultSortParameter.fromTrusted(
+      name: _zorphyCopyWithIdentical(name, _sentinel)
+          ? _value.name
+          : name as SortOrder?,
+      price: _zorphyCopyWithIdentical(price, _sentinel)
+          ? _value.price
+          : price as SortOrder?,
+    );
+  }
+}
+
+class SearchResultSortParameterMockData {
+  SearchResultSortParameterMockData._();
+
+  static SearchResultSortParameter single({int seed = 0, int depth = 0}) {
+    return SearchResultSortParameter.fromTrusted(
+      name: SortOrder.values[seed % SortOrder.values.length],
+      price: SortOrder.values[seed % SortOrder.values.length],
+    );
+  }
+
+  static SearchResultSortParameter? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<SearchResultSortParameter> list({int count = 10}) {
+    return List<SearchResultSortParameter>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+/// Typed lenses over [SearchResultSortParameter] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `SearchResultSortParameter.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class SearchResultSortParameterLenses {
+  const SearchResultSortParameterLenses();
+
+  ZorphyLens<SearchResultSortParameter, SortOrder?> get name =>
+      const ZorphyLens<SearchResultSortParameter, SortOrder?>(
+        path: SearchResultSortParameter.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static SortOrder? _getName(SearchResultSortParameter root) => root.name;
+
+  static SearchResultSortParameter _setName(
+    SearchResultSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(name: value);
+
+  ZorphyLens<SearchResultSortParameter, SortOrder?> get price =>
+      const ZorphyLens<SearchResultSortParameter, SortOrder?>(
+        path: SearchResultSortParameter.pricePointer,
+        get: _getPrice,
+        set: _setPrice,
+      );
+
+  static SortOrder? _getPrice(SearchResultSortParameter root) => root.price;
+
+  static SearchResultSortParameter _setPrice(
+    SearchResultSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(price: value);
+}
+
+/// Typed field descriptors over [SearchResultSortParameter] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `SearchResultSortParameterFields.all`.
+abstract final class SearchResultSortParameterFields {
+  static const ZorphyField<SearchResultSortParameter, SortOrder?> name =
+      ZorphyField<SearchResultSortParameter, SortOrder?>(
+        name: 'name',
+        jsonKey: 'name',
+        pointer: SearchResultSortParameter.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static const ZorphyField<SearchResultSortParameter, SortOrder?> price =
+      ZorphyField<SearchResultSortParameter, SortOrder?>(
+        name: 'price',
+        jsonKey: 'price',
+        pointer: SearchResultSortParameter.pricePointer,
+        get: _getPrice,
+        set: _setPrice,
+      );
+
+  static final List<ZorphyField<SearchResultSortParameter, Object?>> all =
+      List.unmodifiable([name.asObject, price.asObject]);
+
+  static SortOrder? _getName(SearchResultSortParameter root) => root.name;
+
+  static SearchResultSortParameter _setName(
+    SearchResultSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(name: value);
+
+  static SortOrder? _getPrice(SearchResultSortParameter root) => root.price;
+
+  static SearchResultSortParameter _setPrice(
+    SearchResultSortParameter root,
+    SortOrder? value,
+  ) => root.copyWith(price: value);
 }

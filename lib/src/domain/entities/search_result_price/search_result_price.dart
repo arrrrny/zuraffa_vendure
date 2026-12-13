@@ -1,6 +1,4 @@
-import 'package:json_annotation/json_annotation.dart';
-
-part 'search_result_price.g.dart';
+part 'search_result_price.json.dart';
 
 /// Vendure's `SearchResultPrice` GraphQL union: either a price range
 /// (when the channel's currency rounds a product's price into a band)
@@ -13,8 +11,10 @@ sealed class SearchResultPrice {
     final runtimeType = json['runtimeType'] as String?;
     switch (runtimeType) {
       case 'priceRange':
+        // TODO(trust-boundary): handle BoundaryErr
         return PriceRange.fromJson(json);
       case 'singlePrice':
+        // TODO(trust-boundary): handle BoundaryErr
         return SinglePrice.fromJson(json);
       default:
         throw ArgumentError('Unknown SearchResultPrice variant: $runtimeType');
@@ -24,7 +24,6 @@ sealed class SearchResultPrice {
   Map<String, dynamic> toJson();
 }
 
-@JsonSerializable(explicitToJson: true)
 class PriceRange extends SearchResultPrice {
   double? max;
   double? min;
@@ -37,7 +36,6 @@ class PriceRange extends SearchResultPrice {
   Map<String, dynamic> toJson() => _$PriceRangeToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class SinglePrice extends SearchResultPrice {
   double? value;
 

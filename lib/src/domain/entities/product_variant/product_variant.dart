@@ -9,11 +9,10 @@ import '../product_variant_translation/product_variant_translation.dart';
 import '../tax_category/tax_category.dart';
 
 part 'product_variant.zorphy.dart';
-part 'product_variant.g.dart';
 
 /// Vendure `ProductVariant` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $ProductVariant {
   List<Asset> get assets;
   DateTime get createdAt;

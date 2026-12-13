@@ -1,134 +1,239 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'success.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class Success {
-  Success({required bool this.success});
-
-  factory Success.fromJson(Map<String, dynamic> json) =>
-      _$SuccessFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class Success implements ZorphyValueBase {
+  const Success.fromTrusted({required this.success});
 
   final bool success;
 
-  Success copyWith({bool? success}) {
-    return Success(success: success ?? this.success);
-  }
+  static const SuccessLenses lenses = SuccessLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  Success copyWithField<T>(Field<Success, T> field, T value) {
-    switch (field.name) {
-      case 'success':
-        return copyWith(success: value as bool);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'Success has no settable field with this name',
-        );
-    }
-  }
+  static const String successPointer = '/success';
 
-  Success copyWithSuccess({bool? success}) {
-    return copyWith(success: success);
-  }
-
-  Success patchWithSuccess([SuccessPatch? patchInput]) {
-    final _patcher = patchInput ?? SuccessPatch();
-    final _patchMap = _patcher.patchMap;
-    return Success(
-      success: _patchMap.containsKey(Success$.success)
-          ? ((_patchMap[Success$.success] is Function)
-                    ? _patchMap[Success$.success](this.success)
-                    : (_patchMap[Success$.success] is Patch)
-                    ? _patchMap[Success$.success].applyTo(this.success)
-                    : _patchMap[Success$.success])
-                as bool
-          : this.success,
-    );
-  }
+  SuccessCopyWith get copyWith => _SuccessCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-    return other is Success && success == other.success;
+    return other is Success && this.success == other.success;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(success, 0);
-  }
+  int get hashCode => Object.hashAll([success]);
 
   @override
-  String toString() {
-    return 'Success(' + 'success: ${success})';
-  }
+  String toString() => 'Success(success: ${success})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$SuccessToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<Success> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<Success>(
+        targetType: 'Success',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'success'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_success = rawMap['success'];
+    final bool? _success = _boundaryAs<bool>(
+      raw_success,
+      successPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<Success>(
+        targetType: 'Success',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<Success>(Success.fromTrusted(success: _success!));
   }
-}
 
-extension SuccessPropertyHelpers on Success {}
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding Success',
+      );
+    }
+    final map = <String, Object?>{};
+    map['success'] = this.success;
+    return map;
+  }
 
-extension SuccessSerialization on Success {
+  static ZorphyBoundaryResult<Success> fromJson(Map<String, dynamic> json) {
+    return Success.fromWire(json);
+  }
+
   Map<String, dynamic> toJson() {
-    return _$SuccessToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [Success].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<Success, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      successPointer => ZorphyLens<Success, Object?>(
+        path: successPointer,
+        get: (root) => root.success,
+        set: (root, value) => root.copyWith(success: value as bool),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum Success$ { success }
+abstract interface class SuccessCopyWith {
+  Success call({bool? success});
+}
 
-class SuccessPatch extends PatchBase<Success, Success$> {
-  Success applyTo(Success entity) {
-    return entity.patchWithSuccess(this);
-  }
+final class _SuccessCopyWith implements SuccessCopyWith {
+  const _SuccessCopyWith(this._value);
 
-  SuccessPatch withSuccess(bool? value) {
-    patchMap[Success$.success] = value;
-    return this;
+  final Success _value;
+
+  @override
+  Success call({Object? success}) {
+    _value;
+    return Success.fromTrusted(
+      success: success == null ? _value.success : success as bool,
+    );
   }
 }
 
-/// Field descriptors for [Success] query construction
-abstract final class SuccessFields {
-  static const success = Field<Success, bool>('success', _$success);
+class SuccessMockData {
+  SuccessMockData._();
 
-  static bool _$success(Success e) {
-    return e.success;
+  static Success single({int seed = 0, int depth = 0}) {
+    return Success.fromTrusted(success: (seed + 611) % 2 == 0);
   }
-}
 
-extension SuccessCompareE on Success {
-  Map<String, dynamic> compareToSuccess(Success other) {
-    final Map<String, dynamic> diff = {};
-
-    if (success != other.success) {
-      diff['success'] = () => other.success;
+  static Success? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
     }
-    return diff;
   }
+
+  static List<Success> list({int count = 10}) {
+    return List<Success>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [Success] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `Success.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class SuccessLenses {
+  const SuccessLenses();
+
+  ZorphyLens<Success, bool> get success => const ZorphyLens<Success, bool>(
+    path: Success.successPointer,
+    get: _getSuccess,
+    set: _setSuccess,
+  );
+
+  static bool _getSuccess(Success root) => root.success;
+
+  static Success _setSuccess(Success root, bool value) =>
+      root.copyWith(success: value);
+}
+
+/// Typed field descriptors over [Success] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `SuccessFields.all`.
+abstract final class SuccessFields {
+  static const ZorphyField<Success, bool> success = ZorphyField<Success, bool>(
+    name: 'success',
+    jsonKey: 'success',
+    pointer: Success.successPointer,
+    get: _getSuccess,
+    set: _setSuccess,
+  );
+
+  static final List<ZorphyField<Success, Object?>> all = List.unmodifiable([
+    success.asObject,
+  ]);
+
+  static bool _getSuccess(Success root) => root.success;
+
+  static Success _setSuccess(Success root, bool value) =>
+      root.copyWith(success: value);
 }

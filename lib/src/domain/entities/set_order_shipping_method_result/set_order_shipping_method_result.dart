@@ -1,5 +1,3 @@
-import 'package:json_annotation/json_annotation.dart';
-
 import '../discount/discount.dart';
 import '../fulfillment/fulfillment.dart';
 import '../history_entry_list/history_entry_list.dart';
@@ -13,8 +11,8 @@ import '../surcharge/surcharge.dart';
 import '../enums/currency_code.dart';
 import '../enums/error_code.dart';
 import '../enums/order_type.dart';
-
-part 'set_order_shipping_method_result.g.dart';
+import '../enum_wire.dart';
+part 'set_order_shipping_method_result.json.dart';
 
 sealed class SetOrderShippingMethodResult {
   const SetOrderShippingMethodResult._();
@@ -23,12 +21,16 @@ sealed class SetOrderShippingMethodResult {
     final runtimeType = json['runtimeType'] as String?;
     switch (runtimeType) {
       case 'ineligibleShippingMethodError':
+        // TODO(trust-boundary): handle BoundaryErr
         return IneligibleShippingMethodError.fromJson(json);
       case 'noActiveOrderError':
+        // TODO(trust-boundary): handle BoundaryErr
         return NoActiveOrderError.fromJson(json);
       case 'order':
+        // TODO(trust-boundary): handle BoundaryErr
         return Order.fromJson(json);
       case 'orderModificationError':
+        // TODO(trust-boundary): handle BoundaryErr
         return OrderModificationError.fromJson(json);
       default:
         throw ArgumentError(
@@ -40,7 +42,6 @@ sealed class SetOrderShippingMethodResult {
   Map<String, dynamic> toJson();
 }
 
-@JsonSerializable(explicitToJson: true)
 class IneligibleShippingMethodError extends SetOrderShippingMethodResult {
   ErrorCode? errorCode;
   String? message;
@@ -53,7 +54,6 @@ class IneligibleShippingMethodError extends SetOrderShippingMethodResult {
   Map<String, dynamic> toJson() => _$IneligibleShippingMethodErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class NoActiveOrderError extends SetOrderShippingMethodResult {
   ErrorCode? errorCode;
   String? message;
@@ -66,7 +66,6 @@ class NoActiveOrderError extends SetOrderShippingMethodResult {
   Map<String, dynamic> toJson() => _$NoActiveOrderErrorToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class Order extends SetOrderShippingMethodResult {
   bool? active;
   OrderAddress? billingAddress;
@@ -135,7 +134,6 @@ class Order extends SetOrderShippingMethodResult {
   Map<String, dynamic> toJson() => _$OrderToJson(this);
 }
 
-@JsonSerializable(explicitToJson: true)
 class OrderModificationError extends SetOrderShippingMethodResult {
   ErrorCode? errorCode;
   String? message;

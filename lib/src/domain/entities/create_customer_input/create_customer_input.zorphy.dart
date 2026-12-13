@@ -1,26 +1,28 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'create_customer_input.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class CreateCustomerInput {
-  CreateCustomerInput({
-    Map<String, dynamic>? this.customFields,
-    required String this.emailAddress,
-    required String this.firstName,
-    required String this.lastName,
-    String? this.phoneNumber,
-    String? this.title,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory CreateCustomerInput.fromJson(Map<String, dynamic> json) =>
-      _$CreateCustomerInputFromJson(json);
+final class CreateCustomerInput implements ZorphyValueBase {
+  CreateCustomerInput.fromTrusted({
+    Map<String, dynamic>? customFields,
+    required this.emailAddress,
+    required this.firstName,
+    required this.lastName,
+    this.phoneNumber,
+    this.title,
+  }) : customFields = customFields == null
+           ? null
+           : Map<String, dynamic>.of(customFields);
 
   final Map<String, dynamic>? customFields;
 
@@ -34,401 +36,590 @@ class CreateCustomerInput {
 
   final String? title;
 
-  CreateCustomerInput copyWith({
-    Map<String, dynamic>? customFields,
-    String? emailAddress,
-    String? firstName,
-    String? lastName,
-    String? phoneNumber,
-    String? title,
-  }) {
-    return CreateCustomerInput(
-      customFields: customFields ?? this.customFields,
-      emailAddress: emailAddress ?? this.emailAddress,
-      firstName: firstName ?? this.firstName,
-      lastName: lastName ?? this.lastName,
-      phoneNumber: phoneNumber ?? this.phoneNumber,
-      title: title ?? this.title,
-    );
-  }
+  static const CreateCustomerInputLenses lenses = CreateCustomerInputLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  CreateCustomerInput copyWithField<T>(
-    Field<CreateCustomerInput, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'customFields':
-        return copyWith(customFields: value as Map<String, dynamic>?);
-      case 'emailAddress':
-        return copyWith(emailAddress: value as String);
-      case 'firstName':
-        return copyWith(firstName: value as String);
-      case 'lastName':
-        return copyWith(lastName: value as String);
-      case 'phoneNumber':
-        return copyWith(phoneNumber: value as String?);
-      case 'title':
-        return copyWith(title: value as String?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'CreateCustomerInput has no settable field with this name',
-        );
-    }
-  }
+  static const String customFieldsPointer = '/customFields';
 
-  CreateCustomerInput copyWithCreateCustomerInput({
-    Map<String, dynamic>? customFields,
-    String? emailAddress,
-    String? firstName,
-    String? lastName,
-    String? phoneNumber,
-    String? title,
-  }) {
-    return copyWith(
-      customFields: customFields,
-      emailAddress: emailAddress,
-      firstName: firstName,
-      lastName: lastName,
-      phoneNumber: phoneNumber,
-      title: title,
-    );
-  }
+  static const String emailAddressPointer = '/emailAddress';
 
-  CreateCustomerInput patchWithCreateCustomerInput([
-    CreateCustomerInputPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? CreateCustomerInputPatch();
-    final _patchMap = _patcher.patchMap;
-    return CreateCustomerInput(
-      customFields: _patchMap.containsKey(CreateCustomerInput$.customFields)
-          ? ((_patchMap[CreateCustomerInput$.customFields] is Function)
-                    ? _patchMap[CreateCustomerInput$.customFields](
-                        this.customFields,
-                      )
-                    : (_patchMap[CreateCustomerInput$.customFields] is Patch)
-                    ? _patchMap[CreateCustomerInput$.customFields].applyTo(
-                        this.customFields,
-                      )
-                    : _patchMap[CreateCustomerInput$.customFields])
-                as Map<String, dynamic>?
-          : this.customFields,
-      emailAddress: _patchMap.containsKey(CreateCustomerInput$.emailAddress)
-          ? ((_patchMap[CreateCustomerInput$.emailAddress] is Function)
-                    ? _patchMap[CreateCustomerInput$.emailAddress](
-                        this.emailAddress,
-                      )
-                    : (_patchMap[CreateCustomerInput$.emailAddress] is Patch)
-                    ? _patchMap[CreateCustomerInput$.emailAddress].applyTo(
-                        this.emailAddress,
-                      )
-                    : _patchMap[CreateCustomerInput$.emailAddress])
-                as String
-          : this.emailAddress,
-      firstName: _patchMap.containsKey(CreateCustomerInput$.firstName)
-          ? ((_patchMap[CreateCustomerInput$.firstName] is Function)
-                    ? _patchMap[CreateCustomerInput$.firstName](this.firstName)
-                    : (_patchMap[CreateCustomerInput$.firstName] is Patch)
-                    ? _patchMap[CreateCustomerInput$.firstName].applyTo(
-                        this.firstName,
-                      )
-                    : _patchMap[CreateCustomerInput$.firstName])
-                as String
-          : this.firstName,
-      lastName: _patchMap.containsKey(CreateCustomerInput$.lastName)
-          ? ((_patchMap[CreateCustomerInput$.lastName] is Function)
-                    ? _patchMap[CreateCustomerInput$.lastName](this.lastName)
-                    : (_patchMap[CreateCustomerInput$.lastName] is Patch)
-                    ? _patchMap[CreateCustomerInput$.lastName].applyTo(
-                        this.lastName,
-                      )
-                    : _patchMap[CreateCustomerInput$.lastName])
-                as String
-          : this.lastName,
-      phoneNumber: _patchMap.containsKey(CreateCustomerInput$.phoneNumber)
-          ? ((_patchMap[CreateCustomerInput$.phoneNumber] is Function)
-                    ? _patchMap[CreateCustomerInput$.phoneNumber](
-                        this.phoneNumber,
-                      )
-                    : (_patchMap[CreateCustomerInput$.phoneNumber] is Patch)
-                    ? _patchMap[CreateCustomerInput$.phoneNumber].applyTo(
-                        this.phoneNumber,
-                      )
-                    : _patchMap[CreateCustomerInput$.phoneNumber])
-                as String?
-          : this.phoneNumber,
-      title: _patchMap.containsKey(CreateCustomerInput$.title)
-          ? ((_patchMap[CreateCustomerInput$.title] is Function)
-                    ? _patchMap[CreateCustomerInput$.title](this.title)
-                    : (_patchMap[CreateCustomerInput$.title] is Patch)
-                    ? _patchMap[CreateCustomerInput$.title].applyTo(this.title)
-                    : _patchMap[CreateCustomerInput$.title])
-                as String?
-          : this.title,
-    );
-  }
+  static const String firstNamePointer = '/firstName';
+
+  static const String lastNamePointer = '/lastName';
+
+  static const String phoneNumberPointer = '/phoneNumber';
+
+  static const String titlePointer = '/title';
+
+  CreateCustomerInputCopyWith get copyWith =>
+      _CreateCustomerInputCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is CreateCustomerInput &&
-        customFields == other.customFields &&
-        emailAddress == other.emailAddress &&
-        firstName == other.firstName &&
-        lastName == other.lastName &&
-        phoneNumber == other.phoneNumber &&
-        title == other.title;
+        ZorphyCollections.equals(this.customFields, other.customFields) &&
+        this.emailAddress == other.emailAddress &&
+        this.firstName == other.firstName &&
+        this.lastName == other.lastName &&
+        this.phoneNumber == other.phoneNumber &&
+        this.title == other.title;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.customFields,
-      this.emailAddress,
-      this.firstName,
-      this.lastName,
-      this.phoneNumber,
-      this.title,
+  int get hashCode => Object.hashAll([
+    ZorphyCollections.hash(customFields),
+    emailAddress,
+    firstName,
+    lastName,
+    phoneNumber,
+    title,
+  ]);
+
+  @override
+  String toString() =>
+      'CreateCustomerInput(customFields: ${customFields}, emailAddress: ${emailAddress}, firstName: ${firstName}, lastName: ${lastName}, phoneNumber: ${phoneNumber}, title: ${title})';
+
+  static ZorphyBoundaryResult<CreateCustomerInput> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<CreateCustomerInput>(
+        targetType: 'CreateCustomerInput',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'customFields',
+          'emailAddress',
+          'firstName',
+          'lastName',
+          'phoneNumber',
+          'title',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_customFields = rawMap['customFields'];
+    Map<String, dynamic>? _customFields;
+    if (raw_customFields != null) {
+      final map_customFields = _boundaryObject(
+        raw_customFields,
+        customFieldsPointer,
+        violations,
+      );
+      if (map_customFields != null) {
+        final decoded_customFields = <String, dynamic>{};
+        for (final entry in map_customFields.entries) {
+          final path_customFields =
+              customFieldsPointer +
+              '/' +
+              ZorphyPatchWire.pointerToken(entry.key);
+          if (map_customFields[entry.key] == null) {
+            decoded_customFields[entry.key] = null;
+          } else {
+            final element_customFields = _boundaryAs<dynamic>(
+              map_customFields[entry.key],
+              path_customFields,
+              violations,
+            );
+            if (element_customFields != null) {
+              decoded_customFields[entry.key] = element_customFields;
+            }
+          }
+        }
+        _customFields = decoded_customFields;
+      }
+    }
+    final Object? raw_emailAddress = rawMap['emailAddress'];
+    final String? _emailAddress = _boundaryAs<String>(
+      raw_emailAddress,
+      emailAddressPointer,
+      violations,
+    );
+    final Object? raw_firstName = rawMap['firstName'];
+    final String? _firstName = _boundaryAs<String>(
+      raw_firstName,
+      firstNamePointer,
+      violations,
+    );
+    final Object? raw_lastName = rawMap['lastName'];
+    final String? _lastName = _boundaryAs<String>(
+      raw_lastName,
+      lastNamePointer,
+      violations,
+    );
+    final Object? raw_phoneNumber = rawMap['phoneNumber'];
+    String? _phoneNumber;
+    if (raw_phoneNumber != null) {
+      _phoneNumber = _boundaryAs<String>(
+        raw_phoneNumber,
+        phoneNumberPointer,
+        violations,
+      );
+    }
+    final Object? raw_title = rawMap['title'];
+    String? _title;
+    if (raw_title != null) {
+      _title = _boundaryAs<String>(raw_title, titlePointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<CreateCustomerInput>(
+        targetType: 'CreateCustomerInput',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<CreateCustomerInput>(
+      CreateCustomerInput.fromTrusted(
+        customFields: _customFields,
+        emailAddress: _emailAddress!,
+        firstName: _firstName!,
+        lastName: _lastName!,
+        phoneNumber: _phoneNumber,
+        title: _title,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'CreateCustomerInput(' +
-        'customFields: ${customFields}' +
-        ', ' +
-        'emailAddress: ${emailAddress}' +
-        ', ' +
-        'firstName: ${firstName}' +
-        ', ' +
-        'lastName: ${lastName}' +
-        ', ' +
-        'phoneNumber: ${phoneNumber}' +
-        ', ' +
-        'title: ${title})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$CreateCustomerInputToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding CreateCustomerInput',
+      );
     }
-    return json;
-  }
-}
-
-extension CreateCustomerInputPropertyHelpers on CreateCustomerInput {
-  Map<String, dynamic> get customFieldsRequired {
-    return this.customFields ??
-        (throw StateError('customFields is required but was null'));
-  }
-
-  bool get hasCustomFields {
-    return this.customFields?.isNotEmpty ?? false;
-  }
-
-  bool get noCustomFields {
-    return this.customFields?.isEmpty ?? true;
-  }
-
-  bool get hasEmailAddress {
-    return this.emailAddress.isNotEmpty;
+    final map = <String, Object?>{};
+    final _customFields = this.customFields;
+    if (_customFields != null) {
+      map['customFields'] = _customFields;
+    }
+    map['emailAddress'] = this.emailAddress;
+    map['firstName'] = this.firstName;
+    map['lastName'] = this.lastName;
+    final _phoneNumber = this.phoneNumber;
+    if (_phoneNumber != null) {
+      map['phoneNumber'] = _phoneNumber;
+    }
+    final _title = this.title;
+    if (_title != null) {
+      map['title'] = _title;
+    }
+    return map;
   }
 
-  bool get noEmailAddress {
-    return this.emailAddress.isEmpty;
+  static ZorphyBoundaryResult<CreateCustomerInput> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return CreateCustomerInput.fromWire(json);
   }
 
-  bool get hasFirstName {
-    return this.firstName.isNotEmpty;
-  }
-
-  bool get noFirstName {
-    return this.firstName.isEmpty;
-  }
-
-  bool get hasLastName {
-    return this.lastName.isNotEmpty;
-  }
-
-  bool get noLastName {
-    return this.lastName.isEmpty;
-  }
-
-  bool get hasPhoneNumber {
-    return this.phoneNumber?.isNotEmpty == true;
-  }
-
-  bool get noPhoneNumber {
-    return this.phoneNumber?.isEmpty ?? true;
-  }
-
-  String get phoneNumberRequired {
-    return this.phoneNumber ??
-        (throw StateError('phoneNumber is required but was null'));
-  }
-
-  bool get hasTitle {
-    return this.title?.isNotEmpty == true;
-  }
-
-  bool get noTitle {
-    return this.title?.isEmpty ?? true;
-  }
-
-  String get titleRequired {
-    return this.title ?? (throw StateError('title is required but was null'));
-  }
-}
-
-extension CreateCustomerInputSerialization on CreateCustomerInput {
   Map<String, dynamic> toJson() {
-    return _$CreateCustomerInputToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [CreateCustomerInput].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<CreateCustomerInput, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      customFieldsPointer => ZorphyLens<CreateCustomerInput, Object?>(
+        path: customFieldsPointer,
+        get: (root) => root.customFields,
+        set: (root, value) =>
+            root.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      emailAddressPointer => ZorphyLens<CreateCustomerInput, Object?>(
+        path: emailAddressPointer,
+        get: (root) => root.emailAddress,
+        set: (root, value) => root.copyWith(emailAddress: value as String),
+      ),
+      firstNamePointer => ZorphyLens<CreateCustomerInput, Object?>(
+        path: firstNamePointer,
+        get: (root) => root.firstName,
+        set: (root, value) => root.copyWith(firstName: value as String),
+      ),
+      lastNamePointer => ZorphyLens<CreateCustomerInput, Object?>(
+        path: lastNamePointer,
+        get: (root) => root.lastName,
+        set: (root, value) => root.copyWith(lastName: value as String),
+      ),
+      phoneNumberPointer => ZorphyLens<CreateCustomerInput, Object?>(
+        path: phoneNumberPointer,
+        get: (root) => root.phoneNumber,
+        set: (root, value) => root.copyWith(phoneNumber: value as String?),
+      ),
+      titlePointer => ZorphyLens<CreateCustomerInput, Object?>(
+        path: titlePointer,
+        get: (root) => root.title,
+        set: (root, value) => root.copyWith(title: value as String?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum CreateCustomerInput$ {
-  customFields,
-  emailAddress,
-  firstName,
-  lastName,
-  phoneNumber,
-  title,
+abstract interface class CreateCustomerInputCopyWith {
+  CreateCustomerInput call({
+    Map<String, dynamic>? customFields,
+    String? emailAddress,
+    String? firstName,
+    String? lastName,
+    String? phoneNumber,
+    String? title,
+  });
 }
 
-class CreateCustomerInputPatch
-    extends PatchBase<CreateCustomerInput, CreateCustomerInput$> {
-  CreateCustomerInput applyTo(CreateCustomerInput entity) {
-    return entity.patchWithCreateCustomerInput(this);
-  }
+final class _CreateCustomerInputCopyWith
+    implements CreateCustomerInputCopyWith {
+  const _CreateCustomerInputCopyWith(this._value);
 
-  CreateCustomerInputPatch withCustomFields(Map<String, dynamic>? value) {
-    patchMap[CreateCustomerInput$.customFields] = value;
-    return this;
-  }
+  final CreateCustomerInput _value;
 
-  CreateCustomerInputPatch withEmailAddress(String? value) {
-    patchMap[CreateCustomerInput$.emailAddress] = value;
-    return this;
-  }
-
-  CreateCustomerInputPatch withFirstName(String? value) {
-    patchMap[CreateCustomerInput$.firstName] = value;
-    return this;
-  }
-
-  CreateCustomerInputPatch withLastName(String? value) {
-    patchMap[CreateCustomerInput$.lastName] = value;
-    return this;
-  }
-
-  CreateCustomerInputPatch withPhoneNumber(String? value) {
-    patchMap[CreateCustomerInput$.phoneNumber] = value;
-    return this;
-  }
-
-  CreateCustomerInputPatch withTitle(String? value) {
-    patchMap[CreateCustomerInput$.title] = value;
-    return this;
+  @override
+  CreateCustomerInput call({
+    Object? customFields = _sentinel,
+    Object? emailAddress,
+    Object? firstName,
+    Object? lastName,
+    Object? phoneNumber = _sentinel,
+    Object? title = _sentinel,
+  }) {
+    _value;
+    return CreateCustomerInput.fromTrusted(
+      customFields: _zorphyCopyWithIdentical(customFields, _sentinel)
+          ? _value.customFields
+          : customFields as Map<String, dynamic>?,
+      emailAddress: emailAddress == null
+          ? _value.emailAddress
+          : emailAddress as String,
+      firstName: firstName == null ? _value.firstName : firstName as String,
+      lastName: lastName == null ? _value.lastName : lastName as String,
+      phoneNumber: _zorphyCopyWithIdentical(phoneNumber, _sentinel)
+          ? _value.phoneNumber
+          : phoneNumber as String?,
+      title: _zorphyCopyWithIdentical(title, _sentinel)
+          ? _value.title
+          : title as String?,
+    );
   }
 }
 
-/// Field descriptors for [CreateCustomerInput] query construction
+class CreateCustomerInputMockData {
+  CreateCustomerInputMockData._();
+
+  static CreateCustomerInput single({int seed = 0, int depth = 0}) {
+    return CreateCustomerInput.fromTrusted(
+      customFields: {},
+      emailAddress: 'emailaddress-${seed}',
+      firstName: 'firstname-${seed}',
+      lastName: 'lastname-${seed}',
+      phoneNumber: 'phonenumber-${seed}',
+      title: 'title-${seed}',
+    );
+  }
+
+  static CreateCustomerInput? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<CreateCustomerInput> list({int count = 10}) {
+    return List<CreateCustomerInput>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [CreateCustomerInput] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `CreateCustomerInput.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class CreateCustomerInputLenses {
+  const CreateCustomerInputLenses();
+
+  ZorphyLens<CreateCustomerInput, Map<String, dynamic>?> get customFields =>
+      const ZorphyLens<CreateCustomerInput, Map<String, dynamic>?>(
+        path: CreateCustomerInput.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
+
+  static Map<String, dynamic>? _getCustomFields(CreateCustomerInput root) =>
+      root.customFields;
+
+  static CreateCustomerInput _setCustomFields(
+    CreateCustomerInput root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(customFields: value);
+
+  ZorphyLens<CreateCustomerInput, String> get emailAddress =>
+      const ZorphyLens<CreateCustomerInput, String>(
+        path: CreateCustomerInput.emailAddressPointer,
+        get: _getEmailAddress,
+        set: _setEmailAddress,
+      );
+
+  static String _getEmailAddress(CreateCustomerInput root) => root.emailAddress;
+
+  static CreateCustomerInput _setEmailAddress(
+    CreateCustomerInput root,
+    String value,
+  ) => root.copyWith(emailAddress: value);
+
+  ZorphyLens<CreateCustomerInput, String> get firstName =>
+      const ZorphyLens<CreateCustomerInput, String>(
+        path: CreateCustomerInput.firstNamePointer,
+        get: _getFirstName,
+        set: _setFirstName,
+      );
+
+  static String _getFirstName(CreateCustomerInput root) => root.firstName;
+
+  static CreateCustomerInput _setFirstName(
+    CreateCustomerInput root,
+    String value,
+  ) => root.copyWith(firstName: value);
+
+  ZorphyLens<CreateCustomerInput, String> get lastName =>
+      const ZorphyLens<CreateCustomerInput, String>(
+        path: CreateCustomerInput.lastNamePointer,
+        get: _getLastName,
+        set: _setLastName,
+      );
+
+  static String _getLastName(CreateCustomerInput root) => root.lastName;
+
+  static CreateCustomerInput _setLastName(
+    CreateCustomerInput root,
+    String value,
+  ) => root.copyWith(lastName: value);
+
+  ZorphyLens<CreateCustomerInput, String?> get phoneNumber =>
+      const ZorphyLens<CreateCustomerInput, String?>(
+        path: CreateCustomerInput.phoneNumberPointer,
+        get: _getPhoneNumber,
+        set: _setPhoneNumber,
+      );
+
+  static String? _getPhoneNumber(CreateCustomerInput root) => root.phoneNumber;
+
+  static CreateCustomerInput _setPhoneNumber(
+    CreateCustomerInput root,
+    String? value,
+  ) => root.copyWith(phoneNumber: value);
+
+  ZorphyLens<CreateCustomerInput, String?> get title =>
+      const ZorphyLens<CreateCustomerInput, String?>(
+        path: CreateCustomerInput.titlePointer,
+        get: _getTitle,
+        set: _setTitle,
+      );
+
+  static String? _getTitle(CreateCustomerInput root) => root.title;
+
+  static CreateCustomerInput _setTitle(
+    CreateCustomerInput root,
+    String? value,
+  ) => root.copyWith(title: value);
+}
+
+/// Typed field descriptors over [CreateCustomerInput] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `CreateCustomerInputFields.all`.
 abstract final class CreateCustomerInputFields {
-  static const customFields = Field<CreateCustomerInput, Map<String, dynamic>?>(
-    'customFields',
-    _$customFields,
+  static const ZorphyField<CreateCustomerInput, Map<String, dynamic>?>
+  customFields = ZorphyField<CreateCustomerInput, Map<String, dynamic>?>(
+    name: 'customFields',
+    jsonKey: 'customFields',
+    pointer: CreateCustomerInput.customFieldsPointer,
+    get: _getCustomFields,
+    set: _setCustomFields,
   );
 
-  static const emailAddress = Field<CreateCustomerInput, String>(
-    'emailAddress',
-    _$emailAddress,
-  );
+  static const ZorphyField<CreateCustomerInput, String> emailAddress =
+      ZorphyField<CreateCustomerInput, String>(
+        name: 'emailAddress',
+        jsonKey: 'emailAddress',
+        pointer: CreateCustomerInput.emailAddressPointer,
+        get: _getEmailAddress,
+        set: _setEmailAddress,
+      );
 
-  static const firstName = Field<CreateCustomerInput, String>(
-    'firstName',
-    _$firstName,
-  );
+  static const ZorphyField<CreateCustomerInput, String> firstName =
+      ZorphyField<CreateCustomerInput, String>(
+        name: 'firstName',
+        jsonKey: 'firstName',
+        pointer: CreateCustomerInput.firstNamePointer,
+        get: _getFirstName,
+        set: _setFirstName,
+      );
 
-  static const lastName = Field<CreateCustomerInput, String>(
-    'lastName',
-    _$lastName,
-  );
+  static const ZorphyField<CreateCustomerInput, String> lastName =
+      ZorphyField<CreateCustomerInput, String>(
+        name: 'lastName',
+        jsonKey: 'lastName',
+        pointer: CreateCustomerInput.lastNamePointer,
+        get: _getLastName,
+        set: _setLastName,
+      );
 
-  static const phoneNumber = Field<CreateCustomerInput, String?>(
-    'phoneNumber',
-    _$phoneNumber,
-  );
+  static const ZorphyField<CreateCustomerInput, String?> phoneNumber =
+      ZorphyField<CreateCustomerInput, String?>(
+        name: 'phoneNumber',
+        jsonKey: 'phoneNumber',
+        pointer: CreateCustomerInput.phoneNumberPointer,
+        get: _getPhoneNumber,
+        set: _setPhoneNumber,
+      );
 
-  static const title = Field<CreateCustomerInput, String?>('title', _$title);
+  static const ZorphyField<CreateCustomerInput, String?> title =
+      ZorphyField<CreateCustomerInput, String?>(
+        name: 'title',
+        jsonKey: 'title',
+        pointer: CreateCustomerInput.titlePointer,
+        get: _getTitle,
+        set: _setTitle,
+      );
 
-  static Map<String, dynamic>? _$customFields(CreateCustomerInput e) {
-    return e.customFields;
-  }
+  static final List<ZorphyField<CreateCustomerInput, Object?>> all =
+      List.unmodifiable([
+        customFields.asObject,
+        emailAddress.asObject,
+        firstName.asObject,
+        lastName.asObject,
+        phoneNumber.asObject,
+        title.asObject,
+      ]);
 
-  static String _$emailAddress(CreateCustomerInput e) {
-    return e.emailAddress;
-  }
+  static Map<String, dynamic>? _getCustomFields(CreateCustomerInput root) =>
+      root.customFields;
 
-  static String _$firstName(CreateCustomerInput e) {
-    return e.firstName;
-  }
+  static CreateCustomerInput _setCustomFields(
+    CreateCustomerInput root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(customFields: value);
 
-  static String _$lastName(CreateCustomerInput e) {
-    return e.lastName;
-  }
+  static String _getEmailAddress(CreateCustomerInput root) => root.emailAddress;
 
-  static String? _$phoneNumber(CreateCustomerInput e) {
-    return e.phoneNumber;
-  }
+  static CreateCustomerInput _setEmailAddress(
+    CreateCustomerInput root,
+    String value,
+  ) => root.copyWith(emailAddress: value);
 
-  static String? _$title(CreateCustomerInput e) {
-    return e.title;
-  }
-}
+  static String _getFirstName(CreateCustomerInput root) => root.firstName;
 
-extension CreateCustomerInputCompareE on CreateCustomerInput {
-  Map<String, dynamic> compareToCreateCustomerInput(CreateCustomerInput other) {
-    final Map<String, dynamic> diff = {};
+  static CreateCustomerInput _setFirstName(
+    CreateCustomerInput root,
+    String value,
+  ) => root.copyWith(firstName: value);
 
-    if (customFields != other.customFields) {
-      diff['customFields'] = () => other.customFields;
-    }
+  static String _getLastName(CreateCustomerInput root) => root.lastName;
 
-    if (emailAddress != other.emailAddress) {
-      diff['emailAddress'] = () => other.emailAddress;
-    }
+  static CreateCustomerInput _setLastName(
+    CreateCustomerInput root,
+    String value,
+  ) => root.copyWith(lastName: value);
 
-    if (firstName != other.firstName) {
-      diff['firstName'] = () => other.firstName;
-    }
+  static String? _getPhoneNumber(CreateCustomerInput root) => root.phoneNumber;
 
-    if (lastName != other.lastName) {
-      diff['lastName'] = () => other.lastName;
-    }
+  static CreateCustomerInput _setPhoneNumber(
+    CreateCustomerInput root,
+    String? value,
+  ) => root.copyWith(phoneNumber: value);
 
-    if (phoneNumber != other.phoneNumber) {
-      diff['phoneNumber'] = () => other.phoneNumber;
-    }
+  static String? _getTitle(CreateCustomerInput root) => root.title;
 
-    if (title != other.title) {
-      diff['title'] = () => other.title;
-    }
-    return diff;
-  }
+  static CreateCustomerInput _setTitle(
+    CreateCustomerInput root,
+    String? value,
+  ) => root.copyWith(title: value);
 }

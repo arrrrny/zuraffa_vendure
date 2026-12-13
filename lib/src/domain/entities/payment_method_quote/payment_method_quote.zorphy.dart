@@ -1,27 +1,29 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'payment_method_quote.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class PaymentMethodQuote {
-  PaymentMethodQuote({
-    required String this.code,
-    Map<String, dynamic>? this.customFields,
-    required String this.description,
-    String? this.eligibilityMessage,
-    required String this.id,
-    required bool this.isEligible,
-    required String this.name,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory PaymentMethodQuote.fromJson(Map<String, dynamic> json) =>
-      _$PaymentMethodQuoteFromJson(json);
+final class PaymentMethodQuote implements ZorphyEntityBase<String> {
+  PaymentMethodQuote.fromTrusted({
+    required this.code,
+    Map<String, dynamic>? customFields,
+    required this.description,
+    this.eligibilityMessage,
+    required this.id,
+    required this.isEligible,
+    required this.name,
+  }) : customFields = customFields == null
+           ? null
+           : Map<String, dynamic>.of(customFields);
 
   final String code;
 
@@ -37,428 +39,1348 @@ class PaymentMethodQuote {
 
   final String name;
 
-  PaymentMethodQuote copyWith({
-    String? code,
-    Map<String, dynamic>? customFields,
-    String? description,
-    String? eligibilityMessage,
-    String? id,
-    bool? isEligible,
-    String? name,
-  }) {
-    return PaymentMethodQuote(
-      code: code ?? this.code,
-      customFields: customFields ?? this.customFields,
-      description: description ?? this.description,
-      eligibilityMessage: eligibilityMessage ?? this.eligibilityMessage,
-      id: id ?? this.id,
-      isEligible: isEligible ?? this.isEligible,
-      name: name ?? this.name,
-    );
-  }
+  static const PaymentMethodQuoteLenses lenses = PaymentMethodQuoteLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  PaymentMethodQuote copyWithField<T>(
-    Field<PaymentMethodQuote, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'code':
-        return copyWith(code: value as String);
-      case 'customFields':
-        return copyWith(customFields: value as Map<String, dynamic>?);
-      case 'description':
-        return copyWith(description: value as String);
-      case 'eligibilityMessage':
-        return copyWith(eligibilityMessage: value as String?);
-      case 'id':
-        return copyWith(id: value as String);
-      case 'isEligible':
-        return copyWith(isEligible: value as bool);
-      case 'name':
-        return copyWith(name: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'PaymentMethodQuote has no settable field with this name',
-        );
-    }
-  }
+  static const ZorphySingleKeyDescriptor<PaymentMethodQuote> descriptor =
+      _PaymentMethodQuoteDescriptor._();
 
-  PaymentMethodQuote copyWithPaymentMethodQuote({
-    String? code,
-    Map<String, dynamic>? customFields,
-    String? description,
-    String? eligibilityMessage,
-    String? id,
-    bool? isEligible,
-    String? name,
-  }) {
-    return copyWith(
-      code: code,
-      customFields: customFields,
-      description: description,
-      eligibilityMessage: eligibilityMessage,
-      id: id,
-      isEligible: isEligible,
-      name: name,
-    );
-  }
+  static const String codePointer = '/code';
 
-  PaymentMethodQuote patchWithPaymentMethodQuote([
-    PaymentMethodQuotePatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? PaymentMethodQuotePatch();
-    final _patchMap = _patcher.patchMap;
-    return PaymentMethodQuote(
-      code: _patchMap.containsKey(PaymentMethodQuote$.code)
-          ? ((_patchMap[PaymentMethodQuote$.code] is Function)
-                    ? _patchMap[PaymentMethodQuote$.code](this.code)
-                    : (_patchMap[PaymentMethodQuote$.code] is Patch)
-                    ? _patchMap[PaymentMethodQuote$.code].applyTo(this.code)
-                    : _patchMap[PaymentMethodQuote$.code])
-                as String
-          : this.code,
-      customFields: _patchMap.containsKey(PaymentMethodQuote$.customFields)
-          ? ((_patchMap[PaymentMethodQuote$.customFields] is Function)
-                    ? _patchMap[PaymentMethodQuote$.customFields](
-                        this.customFields,
-                      )
-                    : (_patchMap[PaymentMethodQuote$.customFields] is Patch)
-                    ? _patchMap[PaymentMethodQuote$.customFields].applyTo(
-                        this.customFields,
-                      )
-                    : _patchMap[PaymentMethodQuote$.customFields])
-                as Map<String, dynamic>?
-          : this.customFields,
-      description: _patchMap.containsKey(PaymentMethodQuote$.description)
-          ? ((_patchMap[PaymentMethodQuote$.description] is Function)
-                    ? _patchMap[PaymentMethodQuote$.description](
-                        this.description,
-                      )
-                    : (_patchMap[PaymentMethodQuote$.description] is Patch)
-                    ? _patchMap[PaymentMethodQuote$.description].applyTo(
-                        this.description,
-                      )
-                    : _patchMap[PaymentMethodQuote$.description])
-                as String
-          : this.description,
-      eligibilityMessage:
-          _patchMap.containsKey(PaymentMethodQuote$.eligibilityMessage)
-          ? ((_patchMap[PaymentMethodQuote$.eligibilityMessage] is Function)
-                    ? _patchMap[PaymentMethodQuote$.eligibilityMessage](
-                        this.eligibilityMessage,
-                      )
-                    : (_patchMap[PaymentMethodQuote$.eligibilityMessage]
-                          is Patch)
-                    ? _patchMap[PaymentMethodQuote$.eligibilityMessage].applyTo(
-                        this.eligibilityMessage,
-                      )
-                    : _patchMap[PaymentMethodQuote$.eligibilityMessage])
-                as String?
-          : this.eligibilityMessage,
-      id: _patchMap.containsKey(PaymentMethodQuote$.id)
-          ? ((_patchMap[PaymentMethodQuote$.id] is Function)
-                    ? _patchMap[PaymentMethodQuote$.id](this.id)
-                    : (_patchMap[PaymentMethodQuote$.id] is Patch)
-                    ? _patchMap[PaymentMethodQuote$.id].applyTo(this.id)
-                    : _patchMap[PaymentMethodQuote$.id])
-                as String
-          : this.id,
-      isEligible: _patchMap.containsKey(PaymentMethodQuote$.isEligible)
-          ? ((_patchMap[PaymentMethodQuote$.isEligible] is Function)
-                    ? _patchMap[PaymentMethodQuote$.isEligible](this.isEligible)
-                    : (_patchMap[PaymentMethodQuote$.isEligible] is Patch)
-                    ? _patchMap[PaymentMethodQuote$.isEligible].applyTo(
-                        this.isEligible,
-                      )
-                    : _patchMap[PaymentMethodQuote$.isEligible])
-                as bool
-          : this.isEligible,
-      name: _patchMap.containsKey(PaymentMethodQuote$.name_)
-          ? ((_patchMap[PaymentMethodQuote$.name_] is Function)
-                    ? _patchMap[PaymentMethodQuote$.name_](this.name)
-                    : (_patchMap[PaymentMethodQuote$.name_] is Patch)
-                    ? _patchMap[PaymentMethodQuote$.name_].applyTo(this.name)
-                    : _patchMap[PaymentMethodQuote$.name_])
-                as String
-          : this.name,
-    );
-  }
+  static const String customFieldsPointer = '/customFields';
+
+  static const String descriptionPointer = '/description';
+
+  static const String eligibilityMessagePointer = '/eligibilityMessage';
+
+  static const String idPointer = '/id';
+
+  static const String isEligiblePointer = '/isEligible';
+
+  static const String namePointer = '/name';
+
+  PaymentMethodQuoteCopyWith get copyWith => _PaymentMethodQuoteCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is PaymentMethodQuote &&
-        code == other.code &&
-        customFields == other.customFields &&
-        description == other.description &&
-        eligibilityMessage == other.eligibilityMessage &&
-        id == other.id &&
-        isEligible == other.isEligible &&
-        name == other.name;
+        this.code == other.code &&
+        ZorphyCollections.equals(this.customFields, other.customFields) &&
+        this.description == other.description &&
+        this.eligibilityMessage == other.eligibilityMessage &&
+        this.id == other.id &&
+        this.isEligible == other.isEligible &&
+        this.name == other.name;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.code,
-      this.customFields,
-      this.description,
-      this.eligibilityMessage,
-      this.id,
-      this.isEligible,
-      this.name,
+  int get hashCode => Object.hashAll([
+    code,
+    ZorphyCollections.hash(customFields),
+    description,
+    eligibilityMessage,
+    id,
+    isEligible,
+    name,
+  ]);
+
+  @override
+  String toString() =>
+      'PaymentMethodQuote(code: ${code}, customFields: ${customFields}, description: ${description}, eligibilityMessage: ${eligibilityMessage}, id: ${id}, isEligible: ${isEligible}, name: ${name})';
+
+  String get principalKey => id;
+
+  static ZorphyBoundaryResult<PaymentMethodQuote> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<PaymentMethodQuote>(
+        targetType: 'PaymentMethodQuote',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'code',
+          'customFields',
+          'description',
+          'eligibilityMessage',
+          'id',
+          'isEligible',
+          'name',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_code = rawMap['code'];
+    final String? _code = _boundaryAs<String>(
+      raw_code,
+      codePointer,
+      violations,
+    );
+    final Object? raw_customFields = rawMap['customFields'];
+    Map<String, dynamic>? _customFields;
+    if (raw_customFields != null) {
+      final map_customFields = _boundaryObject(
+        raw_customFields,
+        customFieldsPointer,
+        violations,
+      );
+      if (map_customFields != null) {
+        final decoded_customFields = <String, dynamic>{};
+        for (final entry in map_customFields.entries) {
+          final path_customFields =
+              customFieldsPointer +
+              '/' +
+              ZorphyPatchWire.pointerToken(entry.key);
+          if (map_customFields[entry.key] == null) {
+            decoded_customFields[entry.key] = null;
+          } else {
+            final element_customFields = _boundaryAs<dynamic>(
+              map_customFields[entry.key],
+              path_customFields,
+              violations,
+            );
+            if (element_customFields != null) {
+              decoded_customFields[entry.key] = element_customFields;
+            }
+          }
+        }
+        _customFields = decoded_customFields;
+      }
+    }
+    final Object? raw_description = rawMap['description'];
+    final String? _description = _boundaryAs<String>(
+      raw_description,
+      descriptionPointer,
+      violations,
+    );
+    final Object? raw_eligibilityMessage = rawMap['eligibilityMessage'];
+    String? _eligibilityMessage;
+    if (raw_eligibilityMessage != null) {
+      _eligibilityMessage = _boundaryAs<String>(
+        raw_eligibilityMessage,
+        eligibilityMessagePointer,
+        violations,
+      );
+    }
+    final Object? raw_id = rawMap['id'];
+    final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
+    final Object? raw_isEligible = rawMap['isEligible'];
+    final bool? _isEligible = _boundaryAs<bool>(
+      raw_isEligible,
+      isEligiblePointer,
+      violations,
+    );
+    final Object? raw_name = rawMap['name'];
+    final String? _name = _boundaryAs<String>(
+      raw_name,
+      namePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<PaymentMethodQuote>(
+        targetType: 'PaymentMethodQuote',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<PaymentMethodQuote>(
+      PaymentMethodQuote.fromTrusted(
+        code: _code!,
+        customFields: _customFields,
+        description: _description!,
+        eligibilityMessage: _eligibilityMessage,
+        id: _id!,
+        isEligible: _isEligible!,
+        name: _name!,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding PaymentMethodQuote',
+      );
+    }
+    final map = <String, Object?>{};
+    map['code'] = this.code;
+    final _customFields = this.customFields;
+    if (_customFields != null) {
+      map['customFields'] = _customFields;
+    }
+    map['description'] = this.description;
+    final _eligibilityMessage = this.eligibilityMessage;
+    if (_eligibilityMessage != null) {
+      map['eligibilityMessage'] = _eligibilityMessage;
+    }
+    map['id'] = this.id;
+    map['isEligible'] = this.isEligible;
+    map['name'] = this.name;
+    return map;
+  }
+
+  static ZorphyBoundaryResult<PaymentMethodQuote> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return PaymentMethodQuote.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [PaymentMethodQuote].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<PaymentMethodQuote, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      codePointer => ZorphyLens<PaymentMethodQuote, Object?>(
+        path: codePointer,
+        get: (root) => root.code,
+        set: (root, value) => root.copyWith(code: value as String),
+      ),
+      customFieldsPointer => ZorphyLens<PaymentMethodQuote, Object?>(
+        path: customFieldsPointer,
+        get: (root) => root.customFields,
+        set: (root, value) =>
+            root.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      descriptionPointer => ZorphyLens<PaymentMethodQuote, Object?>(
+        path: descriptionPointer,
+        get: (root) => root.description,
+        set: (root, value) => root.copyWith(description: value as String),
+      ),
+      eligibilityMessagePointer => ZorphyLens<PaymentMethodQuote, Object?>(
+        path: eligibilityMessagePointer,
+        get: (root) => root.eligibilityMessage,
+        set: (root, value) =>
+            root.copyWith(eligibilityMessage: value as String?),
+      ),
+      idPointer => ZorphyLens<PaymentMethodQuote, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String),
+      ),
+      isEligiblePointer => ZorphyLens<PaymentMethodQuote, Object?>(
+        path: isEligiblePointer,
+        get: (root) => root.isEligible,
+        set: (root, value) => root.copyWith(isEligible: value as bool),
+      ),
+      namePointer => ZorphyLens<PaymentMethodQuote, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as String),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class PaymentMethodQuoteCopyWith {
+  PaymentMethodQuote call({
+    String? code,
+    Map<String, dynamic>? customFields,
+    String? description,
+    String? eligibilityMessage,
+    String? id,
+    bool? isEligible,
+    String? name,
+  });
+}
+
+final class _PaymentMethodQuoteCopyWith implements PaymentMethodQuoteCopyWith {
+  const _PaymentMethodQuoteCopyWith(this._value);
+
+  final PaymentMethodQuote _value;
+
+  @override
+  PaymentMethodQuote call({
+    Object? code,
+    Object? customFields = _sentinel,
+    Object? description,
+    Object? eligibilityMessage = _sentinel,
+    Object? id,
+    Object? isEligible,
+    Object? name,
+  }) {
+    _value;
+    return PaymentMethodQuote.fromTrusted(
+      code: code == null ? _value.code : code as String,
+      customFields: _zorphyCopyWithIdentical(customFields, _sentinel)
+          ? _value.customFields
+          : customFields as Map<String, dynamic>?,
+      description: description == null
+          ? _value.description
+          : description as String,
+      eligibilityMessage:
+          _zorphyCopyWithIdentical(eligibilityMessage, _sentinel)
+          ? _value.eligibilityMessage
+          : eligibilityMessage as String?,
+      id: id == null ? _value.id : id as String,
+      isEligible: isEligible == null ? _value.isEligible : isEligible as bool,
+      name: name == null ? _value.name : name as String,
+    );
+  }
+}
+
+final class PaymentMethodQuotePatch implements ZorphyPatch<PaymentMethodQuote> {
+  PaymentMethodQuotePatch({
+    PatchValue<String> code = const PatchValue.unchanged(),
+    PatchValue<Map<String, dynamic>?> customFields =
+        const PatchValue.unchanged(),
+    PatchValue<String> description = const PatchValue.unchanged(),
+    PatchValue<String?> eligibilityMessage = const PatchValue.unchanged(),
+    PatchValue<String> id = const PatchValue.unchanged(),
+    PatchValue<bool> isEligible = const PatchValue.unchanged(),
+    PatchValue<String> name = const PatchValue.unchanged(),
+  }) : code = code,
+       customFields = customFields,
+       description = description,
+       eligibilityMessage = eligibilityMessage,
+       id = id,
+       isEligible = isEligible,
+       name = name;
+
+  final PatchValue<String> code;
+
+  final PatchValue<Map<String, dynamic>?> customFields;
+
+  final PatchValue<String> description;
+
+  final PatchValue<String?> eligibilityMessage;
+
+  final PatchValue<String> id;
+
+  final PatchValue<bool> isEligible;
+
+  final PatchValue<String> name;
+
+  PaymentMethodQuotePatch withCode(String value) {
+    return PaymentMethodQuotePatch(
+      code: PatchValue.set(value),
+      customFields: this.customFields,
+      description: this.description,
+      eligibilityMessage: this.eligibilityMessage,
+      id: this.id,
+      isEligible: this.isEligible,
+      name: this.name,
+    );
+  }
+
+  PaymentMethodQuotePatch withCustomFields(Map<String, dynamic>? value) {
+    return PaymentMethodQuotePatch(
+      code: this.code,
+      customFields: PatchValue.set(value),
+      description: this.description,
+      eligibilityMessage: this.eligibilityMessage,
+      id: this.id,
+      isEligible: this.isEligible,
+      name: this.name,
+    );
+  }
+
+  PaymentMethodQuotePatch withDescription(String value) {
+    return PaymentMethodQuotePatch(
+      code: this.code,
+      customFields: this.customFields,
+      description: PatchValue.set(value),
+      eligibilityMessage: this.eligibilityMessage,
+      id: this.id,
+      isEligible: this.isEligible,
+      name: this.name,
+    );
+  }
+
+  PaymentMethodQuotePatch withEligibilityMessage(String? value) {
+    return PaymentMethodQuotePatch(
+      code: this.code,
+      customFields: this.customFields,
+      description: this.description,
+      eligibilityMessage: PatchValue.set(value),
+      id: this.id,
+      isEligible: this.isEligible,
+      name: this.name,
+    );
+  }
+
+  PaymentMethodQuotePatch withId(String value) {
+    return PaymentMethodQuotePatch(
+      code: this.code,
+      customFields: this.customFields,
+      description: this.description,
+      eligibilityMessage: this.eligibilityMessage,
+      id: PatchValue.set(value),
+      isEligible: this.isEligible,
+      name: this.name,
+    );
+  }
+
+  PaymentMethodQuotePatch withIsEligible(bool value) {
+    return PaymentMethodQuotePatch(
+      code: this.code,
+      customFields: this.customFields,
+      description: this.description,
+      eligibilityMessage: this.eligibilityMessage,
+      id: this.id,
+      isEligible: PatchValue.set(value),
+      name: this.name,
+    );
+  }
+
+  PaymentMethodQuotePatch withName(String value) {
+    return PaymentMethodQuotePatch(
+      code: this.code,
+      customFields: this.customFields,
+      description: this.description,
+      eligibilityMessage: this.eligibilityMessage,
+      id: this.id,
+      isEligible: this.isEligible,
+      name: PatchValue.set(value),
     );
   }
 
   @override
-  String toString() {
-    return 'PaymentMethodQuote(' +
-        'code: ${code}' +
-        ', ' +
-        'customFields: ${customFields}' +
-        ', ' +
-        'description: ${description}' +
-        ', ' +
-        'eligibilityMessage: ${eligibilityMessage}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'isEligible: ${isEligible}' +
-        ', ' +
-        'name: ${name})';
+  bool get isEmpty {
+    return code.isUnchanged &&
+        customFields.isUnchanged &&
+        description.isUnchanged &&
+        eligibilityMessage.isUnchanged &&
+        id.isUnchanged &&
+        isEligible.isUnchanged &&
+        name.isUnchanged;
   }
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$PaymentMethodQuoteToJson(this);
-    _sanitizeJson(data);
-    return data;
+  @override
+  bool get isNotEmpty {
+    return !isEmpty;
   }
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  @override
+  Set<String> get changedPaths {
+    final paths = <String>{};
+    for (final pointer in this.code.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? PaymentMethodQuote.codePointer
+            : '${PaymentMethodQuote.codePointer}$pointer',
+      );
     }
-    return json;
+    for (final pointer in this.customFields.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? PaymentMethodQuote.customFieldsPointer
+            : '${PaymentMethodQuote.customFieldsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.description.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? PaymentMethodQuote.descriptionPointer
+            : '${PaymentMethodQuote.descriptionPointer}$pointer',
+      );
+    }
+    for (final pointer in this.eligibilityMessage.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? PaymentMethodQuote.eligibilityMessagePointer
+            : '${PaymentMethodQuote.eligibilityMessagePointer}$pointer',
+      );
+    }
+    for (final pointer in this.id.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? PaymentMethodQuote.idPointer
+            : '${PaymentMethodQuote.idPointer}$pointer',
+      );
+    }
+    for (final pointer in this.isEligible.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? PaymentMethodQuote.isEligiblePointer
+            : '${PaymentMethodQuote.isEligiblePointer}$pointer',
+      );
+    }
+    for (final pointer in this.name.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? PaymentMethodQuote.namePointer
+            : '${PaymentMethodQuote.namePointer}$pointer',
+      );
+    }
+    return paths;
+  }
+
+  @override
+  PaymentMethodQuote apply(covariant PaymentMethodQuote target) {
+    if (isEmpty) return target;
+    return target.copyWith(
+      code: this.code.isUnchanged ? target.code : this.code.valueOrNull,
+      customFields: this.customFields.isUnchanged
+          ? target.customFields
+          : this.customFields.valueOrNull,
+      description: this.description.isUnchanged
+          ? target.description
+          : this.description.valueOrNull,
+      eligibilityMessage: this.eligibilityMessage.isUnchanged
+          ? target.eligibilityMessage
+          : this.eligibilityMessage.valueOrNull,
+      id: this.id.isUnchanged ? target.id : this.id.valueOrNull,
+      isEligible: this.isEligible.isUnchanged
+          ? target.isEligible
+          : this.isEligible.valueOrNull,
+      name: this.name.isUnchanged ? target.name : this.name.valueOrNull,
+    );
+  }
+
+  @override
+  PaymentMethodQuotePatch compose(ZorphyPatch<PaymentMethodQuote> next) {
+    if (next.isEmpty) return this;
+    if (next is! PaymentMethodQuotePatch) {
+      throw ArgumentError.value(
+        next,
+        'next',
+        'PaymentMethodQuotePatch cannot compose ${next.runtimeType}',
+      );
+    }
+    if (isEmpty) return next;
+    return PaymentMethodQuotePatch(
+      code: next.code.isUnchanged ? this.code : next.code,
+      customFields: next.customFields.isUnchanged
+          ? this.customFields
+          : next.customFields,
+      description: next.description.isUnchanged
+          ? this.description
+          : next.description,
+      eligibilityMessage: next.eligibilityMessage.isUnchanged
+          ? this.eligibilityMessage
+          : next.eligibilityMessage,
+      id: next.id.isUnchanged ? this.id : next.id,
+      isEligible: next.isEligible.isUnchanged
+          ? this.isEligible
+          : next.isEligible,
+      name: next.name.isUnchanged ? this.name : next.name,
+    );
+  }
+
+  @override
+  PaymentMethodQuotePatch invert(PaymentMethodQuote before) {
+    return PaymentMethodQuotePatch(
+      code: this.code.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.code),
+      customFields: this.customFields.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.customFields),
+      description: this.description.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.description),
+      eligibilityMessage: this.eligibilityMessage.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.eligibilityMessage),
+      id: this.id.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.id),
+      isEligible: this.isEligible.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.isEligible),
+      name: this.name.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.name),
+    );
+  }
+
+  @override
+  Map<String, Object?> toWire() {
+    final wire = <String, Object?>{};
+    if (this.code.isSet) wire['code'] = this.code.valueOrNull;
+    if (this.customFields.isSet)
+      wire['customFields'] = this.customFields.valueOrNull?.map(
+        (key, value) => MapEntry(key, value),
+      );
+    if (this.description.isSet)
+      wire['description'] = this.description.valueOrNull;
+    if (this.eligibilityMessage.isSet)
+      wire['eligibilityMessage'] = this.eligibilityMessage.valueOrNull;
+    if (this.id.isSet) wire['id'] = this.id.valueOrNull;
+    if (this.isEligible.isSet) wire['isEligible'] = this.isEligible.valueOrNull;
+    if (this.name.isSet) wire['name'] = this.name.valueOrNull;
+    return wire;
+  }
+
+  Map<String, Object?> toEnvelope({Object? principalKey}) {
+    return <String, Object?>{
+      'entityType': 'PaymentMethodQuote',
+      'patchKind': 'PaymentMethodQuote',
+      'principalKey': principalKey,
+      'ops': toWire(),
+    };
+  }
+
+  static PaymentMethodQuotePatch diff(
+    PaymentMethodQuote previous,
+    PaymentMethodQuote next,
+  ) {
+    if (identical(previous, next)) return PaymentMethodQuotePatch();
+    final patch_code = previous.code != next.code
+        ? PatchValue<String>.set(next.code)
+        : const PatchValue<String>.unchanged();
+    final patch_customFields =
+        !zorphyCollectionEquals(previous.customFields, next.customFields)
+        ? PatchValue<Map<String, dynamic>?>.set(next.customFields)
+        : const PatchValue<Map<String, dynamic>?>.unchanged();
+    final patch_description = previous.description != next.description
+        ? PatchValue<String>.set(next.description)
+        : const PatchValue<String>.unchanged();
+    final patch_eligibilityMessage =
+        previous.eligibilityMessage != next.eligibilityMessage
+        ? PatchValue<String?>.set(next.eligibilityMessage)
+        : const PatchValue<String?>.unchanged();
+    final patch_id = previous.id != next.id
+        ? PatchValue<String>.set(next.id)
+        : const PatchValue<String>.unchanged();
+    final patch_isEligible = previous.isEligible != next.isEligible
+        ? PatchValue<bool>.set(next.isEligible)
+        : const PatchValue<bool>.unchanged();
+    final patch_name = previous.name != next.name
+        ? PatchValue<String>.set(next.name)
+        : const PatchValue<String>.unchanged();
+    return PaymentMethodQuotePatch(
+      code: patch_code,
+      customFields: patch_customFields,
+      description: patch_description,
+      eligibilityMessage: patch_eligibilityMessage,
+      id: patch_id,
+      isEligible: patch_isEligible,
+      name: patch_name,
+    );
+  }
+
+  static ZorphyBoundaryResult<PaymentMethodQuotePatch> fromWire(
+    Map<String, Object?> raw,
+  ) {
+    final violations = <FieldViolation>[];
+    final ops = ZorphyPatchWire.opsOf(raw, '', violations);
+    final prefix = ZorphyPatchWire.opsPathOf(raw);
+    PatchValue<String>? codeValue;
+    if (ops != null && ops.containsKey('code')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['code'],
+        '$prefix/code',
+        violations,
+      );
+      codeValue = (() {
+        final codeDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/code',
+          violations,
+        );
+        return codeDecoded == null ? null : PatchValue<String>.set(codeDecoded);
+      })();
+    }
+    PatchValue<Map<String, dynamic>?>? customFieldsValue;
+    if (ops != null && ops.containsKey('customFields')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['customFields'],
+        '$prefix/customFields',
+        violations,
+      );
+      customFieldsValue = (() {
+        if (rawValue == null)
+          return PatchValue<Map<String, dynamic>?>.set(null);
+        final customFieldsDecoded = ZorphyPatchWire.mapValue<String, dynamic>(
+          rawValue,
+          '$prefix/customFields',
+          violations,
+          decodeKey: (key, keyPath, violations) =>
+              ZorphyPatchWire.as<String>(key, keyPath, violations),
+          decodeValue: (entry, entryPath, violations) =>
+              ZorphyPatchWire.as<dynamic>(
+                entry,
+                entryPath,
+                violations,
+                nullable: true,
+              ),
+        );
+        return customFieldsDecoded == null
+            ? null
+            : PatchValue<Map<String, dynamic>?>.set(customFieldsDecoded);
+      })();
+    }
+    PatchValue<String>? descriptionValue;
+    if (ops != null && ops.containsKey('description')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['description'],
+        '$prefix/description',
+        violations,
+      );
+      descriptionValue = (() {
+        final descriptionDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/description',
+          violations,
+        );
+        return descriptionDecoded == null
+            ? null
+            : PatchValue<String>.set(descriptionDecoded);
+      })();
+    }
+    PatchValue<String?>? eligibilityMessageValue;
+    if (ops != null && ops.containsKey('eligibilityMessage')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['eligibilityMessage'],
+        '$prefix/eligibilityMessage',
+        violations,
+      );
+      eligibilityMessageValue = (() {
+        if (rawValue == null) return PatchValue<String?>.set(null);
+        final eligibilityMessageDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/eligibilityMessage',
+          violations,
+        );
+        return eligibilityMessageDecoded == null
+            ? null
+            : PatchValue<String?>.set(eligibilityMessageDecoded);
+      })();
+    }
+    PatchValue<String>? idValue;
+    if (ops != null && ops.containsKey('id')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['id'],
+        '$prefix/id',
+        violations,
+      );
+      idValue = (() {
+        final idDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/id',
+          violations,
+        );
+        return idDecoded == null ? null : PatchValue<String>.set(idDecoded);
+      })();
+    }
+    PatchValue<bool>? isEligibleValue;
+    if (ops != null && ops.containsKey('isEligible')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['isEligible'],
+        '$prefix/isEligible',
+        violations,
+      );
+      isEligibleValue = (() {
+        final isEligibleDecoded = ZorphyPatchWire.as<bool>(
+          rawValue,
+          '$prefix/isEligible',
+          violations,
+        );
+        return isEligibleDecoded == null
+            ? null
+            : PatchValue<bool>.set(isEligibleDecoded);
+      })();
+    }
+    PatchValue<String>? nameValue;
+    if (ops != null && ops.containsKey('name')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['name'],
+        '$prefix/name',
+        violations,
+      );
+      nameValue = (() {
+        final nameDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/name',
+          violations,
+        );
+        return nameDecoded == null ? null : PatchValue<String>.set(nameDecoded);
+      })();
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<PaymentMethodQuotePatch>(
+        targetType: 'PaymentMethodQuotePatch',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<PaymentMethodQuotePatch>(
+      PaymentMethodQuotePatch(
+        code: codeValue ?? const PatchValue<String>.unchanged(),
+        customFields:
+            customFieldsValue ??
+            const PatchValue<Map<String, dynamic>?>.unchanged(),
+        description: descriptionValue ?? const PatchValue<String>.unchanged(),
+        eligibilityMessage:
+            eligibilityMessageValue ?? const PatchValue<String?>.unchanged(),
+        id: idValue ?? const PatchValue<String>.unchanged(),
+        isEligible: isEligibleValue ?? const PatchValue<bool>.unchanged(),
+        name: nameValue ?? const PatchValue<String>.unchanged(),
+      ),
+    );
   }
 }
 
-extension PaymentMethodQuotePropertyHelpers on PaymentMethodQuote {
-  bool get hasCode {
-    return this.code.isNotEmpty;
+class PaymentMethodQuoteMockData {
+  PaymentMethodQuoteMockData._();
+
+  static PaymentMethodQuote single({int seed = 0, int depth = 0}) {
+    return PaymentMethodQuote.fromTrusted(
+      code: 'code-${seed}',
+      customFields: {},
+      description: 'description-${seed}',
+      eligibilityMessage: 'eligibilitymessage-${seed}',
+      id: 'id-${seed}',
+      isEligible: (seed + 577) % 2 == 0,
+      name: 'name-${seed}',
+    );
   }
 
-  bool get noCode {
-    return this.code.isEmpty;
+  static PaymentMethodQuote? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
   }
 
-  Map<String, dynamic> get customFieldsRequired {
-    return this.customFields ??
-        (throw StateError('customFields is required but was null'));
+  static List<PaymentMethodQuote> list({int count = 10}) {
+    return List<PaymentMethodQuote>.generate(
+      count,
+      (index) => single(seed: index),
+    );
   }
 
-  bool get hasCustomFields {
-    return this.customFields?.isNotEmpty ?? false;
-  }
-
-  bool get noCustomFields {
-    return this.customFields?.isEmpty ?? true;
-  }
-
-  bool get hasDescription {
-    return this.description.isNotEmpty;
-  }
-
-  bool get noDescription {
-    return this.description.isEmpty;
-  }
-
-  bool get hasEligibilityMessage {
-    return this.eligibilityMessage?.isNotEmpty == true;
-  }
-
-  bool get noEligibilityMessage {
-    return this.eligibilityMessage?.isEmpty ?? true;
-  }
-
-  String get eligibilityMessageRequired {
-    return this.eligibilityMessage ??
-        (throw StateError('eligibilityMessage is required but was null'));
-  }
-
-  bool get hasId {
-    return this.id.isNotEmpty;
-  }
-
-  bool get noId {
-    return this.id.isEmpty;
-  }
-
-  bool get hasName {
-    return this.name.isNotEmpty;
-  }
-
-  bool get noName {
-    return this.name.isEmpty;
+  static PaymentMethodQuotePatch samplePatch() {
+    var patch = PaymentMethodQuotePatch();
+    patch = patch.withCode('code-${0}');
+    patch = patch.withCustomFields({});
+    patch = patch.withDescription('description-${0}');
+    patch = patch.withEligibilityMessage('eligibilitymessage-${0}');
+    patch = patch.withId('id-${0}');
+    patch = patch.withIsEligible((0 + 577) % 2 == 0);
+    patch = patch.withName('name-${0}');
+    return patch;
   }
 }
 
-extension PaymentMethodQuoteSerialization on PaymentMethodQuote {
-  Map<String, dynamic> toJson() {
-    return _$PaymentMethodQuoteToJson(this);
+class PaymentMethodQuoteWireFixtures {
+  PaymentMethodQuoteWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return PaymentMethodQuoteMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..remove('code'));
+    maps.add(Map<String, Object?>.of(base)..['code'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['customFields'] = 'not-a-map');
+    maps.add(Map<String, Object?>.of(base)..remove('description'));
+    maps.add(Map<String, Object?>.of(base)..['description'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['eligibilityMessage'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('id'));
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('isEligible'));
+    maps.add(Map<String, Object?>.of(base)..['isEligible'] = 'not-a-bool');
+    maps.add(Map<String, Object?>.of(base)..remove('name'));
+    maps.add(Map<String, Object?>.of(base)..['name'] = 12345);
+    return maps;
   }
 }
 
-enum PaymentMethodQuote$ {
-  code,
-  customFields,
-  description,
-  eligibilityMessage,
-  id,
-  isEligible,
-  name_,
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
 }
 
-class PaymentMethodQuotePatch
-    extends PatchBase<PaymentMethodQuote, PaymentMethodQuote$> {
-  PaymentMethodQuote applyTo(PaymentMethodQuote entity) {
-    return entity.patchWithPaymentMethodQuote(this);
-  }
-
-  PaymentMethodQuotePatch withCode(String? value) {
-    patchMap[PaymentMethodQuote$.code] = value;
-    return this;
-  }
-
-  PaymentMethodQuotePatch withCustomFields(Map<String, dynamic>? value) {
-    patchMap[PaymentMethodQuote$.customFields] = value;
-    return this;
-  }
-
-  PaymentMethodQuotePatch withDescription(String? value) {
-    patchMap[PaymentMethodQuote$.description] = value;
-    return this;
-  }
-
-  PaymentMethodQuotePatch withEligibilityMessage(String? value) {
-    patchMap[PaymentMethodQuote$.eligibilityMessage] = value;
-    return this;
-  }
-
-  PaymentMethodQuotePatch withId(String? value) {
-    patchMap[PaymentMethodQuote$.id] = value;
-    return this;
-  }
-
-  PaymentMethodQuotePatch withIsEligible(bool? value) {
-    patchMap[PaymentMethodQuote$.isEligible] = value;
-    return this;
-  }
-
-  PaymentMethodQuotePatch withName(String? value) {
-    patchMap[PaymentMethodQuote$.name_] = value;
-    return this;
-  }
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
 }
 
-/// Field descriptors for [PaymentMethodQuote] query construction
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [PaymentMethodQuote] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `PaymentMethodQuote.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class PaymentMethodQuoteLenses {
+  const PaymentMethodQuoteLenses();
+
+  ZorphyLens<PaymentMethodQuote, String> get code =>
+      const ZorphyLens<PaymentMethodQuote, String>(
+        path: PaymentMethodQuote.codePointer,
+        get: _getCode,
+        set: _setCode,
+      );
+
+  static String _getCode(PaymentMethodQuote root) => root.code;
+
+  static PaymentMethodQuote _setCode(PaymentMethodQuote root, String value) =>
+      root.copyWith(code: value);
+
+  ZorphyLens<PaymentMethodQuote, Map<String, dynamic>?> get customFields =>
+      const ZorphyLens<PaymentMethodQuote, Map<String, dynamic>?>(
+        path: PaymentMethodQuote.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
+
+  static Map<String, dynamic>? _getCustomFields(PaymentMethodQuote root) =>
+      root.customFields;
+
+  static PaymentMethodQuote _setCustomFields(
+    PaymentMethodQuote root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(customFields: value);
+
+  ZorphyLens<PaymentMethodQuote, String> get description =>
+      const ZorphyLens<PaymentMethodQuote, String>(
+        path: PaymentMethodQuote.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
+      );
+
+  static String _getDescription(PaymentMethodQuote root) => root.description;
+
+  static PaymentMethodQuote _setDescription(
+    PaymentMethodQuote root,
+    String value,
+  ) => root.copyWith(description: value);
+
+  ZorphyLens<PaymentMethodQuote, String?> get eligibilityMessage =>
+      const ZorphyLens<PaymentMethodQuote, String?>(
+        path: PaymentMethodQuote.eligibilityMessagePointer,
+        get: _getEligibilityMessage,
+        set: _setEligibilityMessage,
+      );
+
+  static String? _getEligibilityMessage(PaymentMethodQuote root) =>
+      root.eligibilityMessage;
+
+  static PaymentMethodQuote _setEligibilityMessage(
+    PaymentMethodQuote root,
+    String? value,
+  ) => root.copyWith(eligibilityMessage: value);
+
+  ZorphyLens<PaymentMethodQuote, String> get id =>
+      const ZorphyLens<PaymentMethodQuote, String>(
+        path: PaymentMethodQuote.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static String _getId(PaymentMethodQuote root) => root.id;
+
+  static PaymentMethodQuote _setId(PaymentMethodQuote root, String value) =>
+      root.copyWith(id: value);
+
+  ZorphyLens<PaymentMethodQuote, bool> get isEligible =>
+      const ZorphyLens<PaymentMethodQuote, bool>(
+        path: PaymentMethodQuote.isEligiblePointer,
+        get: _getIsEligible,
+        set: _setIsEligible,
+      );
+
+  static bool _getIsEligible(PaymentMethodQuote root) => root.isEligible;
+
+  static PaymentMethodQuote _setIsEligible(
+    PaymentMethodQuote root,
+    bool value,
+  ) => root.copyWith(isEligible: value);
+
+  ZorphyLens<PaymentMethodQuote, String> get name =>
+      const ZorphyLens<PaymentMethodQuote, String>(
+        path: PaymentMethodQuote.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static String _getName(PaymentMethodQuote root) => root.name;
+
+  static PaymentMethodQuote _setName(PaymentMethodQuote root, String value) =>
+      root.copyWith(name: value);
+}
+
+/// Typed field descriptors over [PaymentMethodQuote] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `PaymentMethodQuoteFields.all`.
 abstract final class PaymentMethodQuoteFields {
-  static const code = Field<PaymentMethodQuote, String>('code', _$code);
+  static const ZorphyField<PaymentMethodQuote, String> code =
+      ZorphyField<PaymentMethodQuote, String>(
+        name: 'code',
+        jsonKey: 'code',
+        pointer: PaymentMethodQuote.codePointer,
+        get: _getCode,
+        set: _setCode,
+      );
 
-  static const customFields = Field<PaymentMethodQuote, Map<String, dynamic>?>(
-    'customFields',
-    _$customFields,
+  static const ZorphyField<PaymentMethodQuote, Map<String, dynamic>?>
+  customFields = ZorphyField<PaymentMethodQuote, Map<String, dynamic>?>(
+    name: 'customFields',
+    jsonKey: 'customFields',
+    pointer: PaymentMethodQuote.customFieldsPointer,
+    get: _getCustomFields,
+    set: _setCustomFields,
   );
 
-  static const description = Field<PaymentMethodQuote, String>(
-    'description',
-    _$description,
-  );
+  static const ZorphyField<PaymentMethodQuote, String> description =
+      ZorphyField<PaymentMethodQuote, String>(
+        name: 'description',
+        jsonKey: 'description',
+        pointer: PaymentMethodQuote.descriptionPointer,
+        get: _getDescription,
+        set: _setDescription,
+      );
 
-  static const eligibilityMessage = Field<PaymentMethodQuote, String?>(
-    'eligibilityMessage',
-    _$eligibilityMessage,
-  );
+  static const ZorphyField<PaymentMethodQuote, String?> eligibilityMessage =
+      ZorphyField<PaymentMethodQuote, String?>(
+        name: 'eligibilityMessage',
+        jsonKey: 'eligibilityMessage',
+        pointer: PaymentMethodQuote.eligibilityMessagePointer,
+        get: _getEligibilityMessage,
+        set: _setEligibilityMessage,
+      );
 
-  static const id = Field<PaymentMethodQuote, String>('id', _$id);
+  static const ZorphyField<PaymentMethodQuote, String> id =
+      ZorphyField<PaymentMethodQuote, String>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: PaymentMethodQuote.idPointer,
+        get: _getId,
+        set: _setId,
+      );
 
-  static const isEligible = Field<PaymentMethodQuote, bool>(
-    'isEligible',
-    _$isEligible,
-  );
+  static const ZorphyField<PaymentMethodQuote, bool> isEligible =
+      ZorphyField<PaymentMethodQuote, bool>(
+        name: 'isEligible',
+        jsonKey: 'isEligible',
+        pointer: PaymentMethodQuote.isEligiblePointer,
+        get: _getIsEligible,
+        set: _setIsEligible,
+      );
 
-  static const name = Field<PaymentMethodQuote, String>('name', _$name);
+  static const ZorphyField<PaymentMethodQuote, String> name =
+      ZorphyField<PaymentMethodQuote, String>(
+        name: 'name',
+        jsonKey: 'name',
+        pointer: PaymentMethodQuote.namePointer,
+        get: _getName,
+        set: _setName,
+      );
 
-  static String _$code(PaymentMethodQuote e) {
-    return e.code;
-  }
+  static final List<ZorphyField<PaymentMethodQuote, Object?>> all =
+      List.unmodifiable([
+        code.asObject,
+        customFields.asObject,
+        description.asObject,
+        eligibilityMessage.asObject,
+        id.asObject,
+        isEligible.asObject,
+        name.asObject,
+      ]);
 
-  static Map<String, dynamic>? _$customFields(PaymentMethodQuote e) {
-    return e.customFields;
-  }
+  static String _getCode(PaymentMethodQuote root) => root.code;
 
-  static String _$description(PaymentMethodQuote e) {
-    return e.description;
-  }
+  static PaymentMethodQuote _setCode(PaymentMethodQuote root, String value) =>
+      root.copyWith(code: value);
 
-  static String? _$eligibilityMessage(PaymentMethodQuote e) {
-    return e.eligibilityMessage;
-  }
+  static Map<String, dynamic>? _getCustomFields(PaymentMethodQuote root) =>
+      root.customFields;
 
-  static String _$id(PaymentMethodQuote e) {
-    return e.id;
-  }
+  static PaymentMethodQuote _setCustomFields(
+    PaymentMethodQuote root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(customFields: value);
 
-  static bool _$isEligible(PaymentMethodQuote e) {
-    return e.isEligible;
-  }
+  static String _getDescription(PaymentMethodQuote root) => root.description;
 
-  static String _$name(PaymentMethodQuote e) {
-    return e.name;
-  }
+  static PaymentMethodQuote _setDescription(
+    PaymentMethodQuote root,
+    String value,
+  ) => root.copyWith(description: value);
+
+  static String? _getEligibilityMessage(PaymentMethodQuote root) =>
+      root.eligibilityMessage;
+
+  static PaymentMethodQuote _setEligibilityMessage(
+    PaymentMethodQuote root,
+    String? value,
+  ) => root.copyWith(eligibilityMessage: value);
+
+  static String _getId(PaymentMethodQuote root) => root.id;
+
+  static PaymentMethodQuote _setId(PaymentMethodQuote root, String value) =>
+      root.copyWith(id: value);
+
+  static bool _getIsEligible(PaymentMethodQuote root) => root.isEligible;
+
+  static PaymentMethodQuote _setIsEligible(
+    PaymentMethodQuote root,
+    bool value,
+  ) => root.copyWith(isEligible: value);
+
+  static String _getName(PaymentMethodQuote root) => root.name;
+
+  static PaymentMethodQuote _setName(PaymentMethodQuote root, String value) =>
+      root.copyWith(name: value);
 }
 
-extension PaymentMethodQuoteCompareE on PaymentMethodQuote {
-  Map<String, dynamic> compareToPaymentMethodQuote(PaymentMethodQuote other) {
-    final Map<String, dynamic> diff = {};
+/// The reflection-free descriptor for [PaymentMethodQuote] (issue #251).
+final class _PaymentMethodQuoteDescriptor
+    implements ZorphySingleKeyDescriptor<PaymentMethodQuote> {
+  const _PaymentMethodQuoteDescriptor._();
 
-    if (code != other.code) {
-      diff['code'] = () => other.code;
-    }
+  String get typeName {
+    return 'PaymentMethodQuote';
+  }
 
-    if (customFields != other.customFields) {
-      diff['customFields'] = () => other.customFields;
-    }
+  int get schemaVersion {
+    return 1;
+  }
 
-    if (description != other.description) {
-      diff['description'] = () => other.description;
-    }
+  Map<String, Object?> Function(Map<String, Object?> raw, int fromVersion)?
+  get migrateWire {
+    return null;
+  }
 
-    if (eligibilityMessage != other.eligibilityMessage) {
-      diff['eligibilityMessage'] = () => other.eligibilityMessage;
-    }
+  List<Field<PaymentMethodQuote, Object?>> get principalKeyFields {
+    return [
+      Field<PaymentMethodQuote, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+    ];
+  }
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  Field<PaymentMethodQuote, Object?> get principalKeyField {
+    return principalKeyFields.single;
+  }
 
-    if (isEligible != other.isEligible) {
-      diff['isEligible'] = () => other.isEligible;
-    }
+  Map<String, Object?> encodeKey(PaymentMethodQuote entity) {
+    return <String, Object?>{'id': entity.id};
+  }
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
+  ZorphyBoundaryResult<void> validateKey(PaymentMethodQuote entity) {
+    final violations = <FieldViolation>[];
+    if (violations.isEmpty) return const BoundaryOk<void>(null);
+    return BoundaryErr<void>(
+      targetType: 'PaymentMethodQuote',
+      violations: List<FieldViolation>.unmodifiable(violations),
+    );
+  }
+
+  String keyDigest(PaymentMethodQuote entity) {
+    return _keySegment('id', entity.id);
+  }
+
+  static String _keySegment(String field, Object? value) {
+    final text = value == null ? '' : value.toString();
+    final tag = value == null ? '~' : '=';
+    return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  Object? keyComponent(PaymentMethodQuote entity, String field) {
+    switch (field) {
+      case 'id':
+        return entity.id;
     }
-    return diff;
+    return null;
+  }
+
+  ZorphyBoundaryResult<String> decodeKey(Map<String, Object?> key) {
+    final violations = <FieldViolation>[];
+    final c0 = key['id'];
+    if (c0 is! String) {
+      violations.add(
+        FieldViolation(
+          path: PaymentMethodQuote.idPointer,
+          expected: 'String',
+          actual: c0 == null ? 'null' : c0.runtimeType.toString(),
+          code: c0 == null ? 'missing_principal_key' : 'invalid_principal_key',
+        ),
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr(
+        targetType: 'PaymentMethodQuote',
+        violations: List<FieldViolation>.unmodifiable(violations),
+      );
+    }
+    return BoundaryOk(c0 as String);
+  }
+
+  List<Field<PaymentMethodQuote, Object?>> get fields {
+    return [
+      Field<PaymentMethodQuote, Object?>(
+        'code',
+        (entity) => entity.code,
+        (entity, value) => entity.copyWith(code: value as String),
+      ),
+      Field<PaymentMethodQuote, Object?>(
+        'customFields',
+        (entity) => entity.customFields,
+        (entity, value) =>
+            entity.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      Field<PaymentMethodQuote, Object?>(
+        'description',
+        (entity) => entity.description,
+        (entity, value) => entity.copyWith(description: value as String),
+      ),
+      Field<PaymentMethodQuote, Object?>(
+        'eligibilityMessage',
+        (entity) => entity.eligibilityMessage,
+        (entity, value) =>
+            entity.copyWith(eligibilityMessage: value as String?),
+      ),
+      Field<PaymentMethodQuote, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+      Field<PaymentMethodQuote, Object?>(
+        'isEligible',
+        (entity) => entity.isEligible,
+        (entity, value) => entity.copyWith(isEligible: value as bool),
+      ),
+      Field<PaymentMethodQuote, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as String),
+      ),
+    ];
+  }
+
+  List<ZorphyIndex<PaymentMethodQuote>> get indexes {
+    return const <ZorphyIndex<PaymentMethodQuote>>[];
+  }
+
+  ZorphyPatch<PaymentMethodQuote> diff(
+    PaymentMethodQuote previous,
+    PaymentMethodQuote next,
+  ) {
+    return PaymentMethodQuotePatch.diff(previous, next);
+  }
+
+  PaymentMethodQuote applyPatch(
+    PaymentMethodQuote entity,
+    ZorphyPatch<PaymentMethodQuote> patch,
+  ) {
+    return patch.apply(entity);
+  }
+
+  Map<String, Object?> toWire(PaymentMethodQuote entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<PaymentMethodQuote> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return PaymentMethodQuote.fromWire(raw, mode: mode);
+  }
+
+  Object principalKeyOf(PaymentMethodQuote entity) {
+    return entity.id;
+  }
+
+  Field<PaymentMethodQuote, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+
+  Set<String> conflictingPaths(
+    ZorphyPatch<PaymentMethodQuote> a,
+    ZorphyPatch<PaymentMethodQuote> b,
+  ) {
+    final mine = a.toWire().keys.toSet();
+    final theirs = b.toWire().keys.toSet();
+    return <String>{for (final key in mine.intersection(theirs)) '/$key'};
+  }
+
+  ZorphyPatch<PaymentMethodQuote> composePatches(
+    ZorphyPatch<PaymentMethodQuote> base,
+    ZorphyPatch<PaymentMethodQuote> next,
+  ) {
+    return base.compose(next);
   }
 }

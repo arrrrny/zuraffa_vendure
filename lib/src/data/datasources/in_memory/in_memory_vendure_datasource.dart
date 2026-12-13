@@ -1,4 +1,5 @@
 import '../../../domain/datasources/vendure_datasource.dart';
+import '../../../domain/entities/enum_wire.dart';
 import '../../../vendure/vendure_utils.dart';
 
 /// One recorded Vendure request — the document, variables, headers, and
@@ -132,7 +133,7 @@ class InMemoryVendureDataSource implements VendureDataSource {
       Map<String, dynamic>.from(payload),
       convertEnums: false,
     );
-    return decode(normalized as Map<String, dynamic>);
+    return decode(normalizeEnumWireValues(normalized) as Map<String, dynamic>);
   }
 
   @override
@@ -222,7 +223,7 @@ class InMemoryVendureDataSource implements VendureDataSource {
       convertEnums: false,
     );
     return VendureResponse<T>(
-      fromJson(normalized as Map<String, dynamic>),
+      fromJson(normalizeEnumWireValues(normalized) as Map<String, dynamic>),
       Map<String, String>.of(responseHeaders),
     );
   }

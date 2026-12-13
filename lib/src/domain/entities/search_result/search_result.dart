@@ -5,11 +5,10 @@ import '../search_result_asset/search_result_asset.dart';
 import '../search_result_price/search_result_price.dart';
 
 part 'search_result.zorphy.dart';
-part 'search_result.g.dart';
 
 /// Vendure `SearchResult` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyValue()
 abstract class $SearchResult {
   List<String> get collectionIds;
   CurrencyCode get currencyCode;

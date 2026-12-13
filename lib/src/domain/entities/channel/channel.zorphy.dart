@@ -1,37 +1,43 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'channel.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class Channel {
-  Channel({
-    required List<CurrencyCode> this.availableCurrencyCodes,
-    List<LanguageCode>? this.availableLanguageCodes,
-    required String this.code,
-    required DateTime this.createdAt,
-    required CurrencyCode this.currencyCode,
-    Map<String, dynamic>? this.customFields,
-    required CurrencyCode this.defaultCurrencyCode,
-    required LanguageCode this.defaultLanguageCode,
-    Zone? this.defaultShippingZone,
-    Zone? this.defaultTaxZone,
-    required String this.id,
-    int? this.outOfStockThreshold,
-    required bool this.pricesIncludeTax,
-    Seller? this.seller,
-    required String this.token,
-    bool? this.trackInventory,
-    required DateTime this.updatedAt,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory Channel.fromJson(Map<String, dynamic> json) =>
-      _$ChannelFromJson(json);
+final class Channel implements ZorphyEntityBase<String> {
+  Channel.fromTrusted({
+    required List<CurrencyCode> availableCurrencyCodes,
+    List<LanguageCode>? availableLanguageCodes,
+    required this.code,
+    required this.createdAt,
+    required this.currencyCode,
+    Map<String, dynamic>? customFields,
+    required this.defaultCurrencyCode,
+    required this.defaultLanguageCode,
+    this.defaultShippingZone,
+    this.defaultTaxZone,
+    required this.id,
+    this.outOfStockThreshold,
+    required this.pricesIncludeTax,
+    this.seller,
+    required this.token,
+    this.trackInventory,
+    required this.updatedAt,
+  }) : availableCurrencyCodes = List<CurrencyCode>.of(availableCurrencyCodes),
+       availableLanguageCodes = availableLanguageCodes == null
+           ? null
+           : List<LanguageCode>.of(availableLanguageCodes),
+       customFields = customFields == null
+           ? null
+           : Map<String, dynamic>.of(customFields);
 
   final List<CurrencyCode> availableCurrencyCodes;
 
@@ -67,2798 +73,2912 @@ class Channel {
 
   final DateTime updatedAt;
 
-  Channel copyWith({
-    List<CurrencyCode>? availableCurrencyCodes,
-    List<LanguageCode>? availableLanguageCodes,
-    String? code,
-    DateTime? createdAt,
-    CurrencyCode? currencyCode,
-    Map<String, dynamic>? customFields,
-    CurrencyCode? defaultCurrencyCode,
-    LanguageCode? defaultLanguageCode,
-    Zone? defaultShippingZone,
-    Zone? defaultTaxZone,
-    String? id,
-    int? outOfStockThreshold,
-    bool? pricesIncludeTax,
-    Seller? seller,
-    String? token,
-    bool? trackInventory,
-    DateTime? updatedAt,
-  }) {
-    return Channel(
-      availableCurrencyCodes:
-          availableCurrencyCodes ?? this.availableCurrencyCodes,
-      availableLanguageCodes:
-          availableLanguageCodes ?? this.availableLanguageCodes,
-      code: code ?? this.code,
-      createdAt: createdAt ?? this.createdAt,
-      currencyCode: currencyCode ?? this.currencyCode,
-      customFields: customFields ?? this.customFields,
-      defaultCurrencyCode: defaultCurrencyCode ?? this.defaultCurrencyCode,
-      defaultLanguageCode: defaultLanguageCode ?? this.defaultLanguageCode,
-      defaultShippingZone: defaultShippingZone ?? this.defaultShippingZone,
-      defaultTaxZone: defaultTaxZone ?? this.defaultTaxZone,
-      id: id ?? this.id,
-      outOfStockThreshold: outOfStockThreshold ?? this.outOfStockThreshold,
-      pricesIncludeTax: pricesIncludeTax ?? this.pricesIncludeTax,
-      seller: seller ?? this.seller,
-      token: token ?? this.token,
-      trackInventory: trackInventory ?? this.trackInventory,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
+  static const ChannelLenses lenses = ChannelLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  Channel copyWithField<T>(Field<Channel, T> field, T value) {
-    switch (field.name) {
-      case 'availableCurrencyCodes':
-        return copyWith(availableCurrencyCodes: value as List<CurrencyCode>);
-      case 'availableLanguageCodes':
-        return copyWith(availableLanguageCodes: value as List<LanguageCode>?);
-      case 'code':
-        return copyWith(code: value as String);
-      case 'createdAt':
-        return copyWith(createdAt: value as DateTime);
-      case 'currencyCode':
-        return copyWith(currencyCode: value as CurrencyCode);
-      case 'customFields':
-        return copyWith(customFields: value as Map<String, dynamic>?);
-      case 'defaultCurrencyCode':
-        return copyWith(defaultCurrencyCode: value as CurrencyCode);
-      case 'defaultLanguageCode':
-        return copyWith(defaultLanguageCode: value as LanguageCode);
-      case 'defaultShippingZone':
-        return copyWith(defaultShippingZone: value as Zone?);
-      case 'defaultTaxZone':
-        return copyWith(defaultTaxZone: value as Zone?);
-      case 'id':
-        return copyWith(id: value as String);
-      case 'outOfStockThreshold':
-        return copyWith(outOfStockThreshold: value as int?);
-      case 'pricesIncludeTax':
-        return copyWith(pricesIncludeTax: value as bool);
-      case 'seller':
-        return copyWith(seller: value as Seller?);
-      case 'token':
-        return copyWith(token: value as String);
-      case 'trackInventory':
-        return copyWith(trackInventory: value as bool?);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as DateTime);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'Channel has no settable field with this name',
-        );
-    }
-  }
+  static const ZorphySingleKeyDescriptor<Channel> descriptor =
+      _ChannelDescriptor._();
 
-  Channel copyWithChannel({
-    List<CurrencyCode>? availableCurrencyCodes,
-    List<LanguageCode>? availableLanguageCodes,
-    String? code,
-    DateTime? createdAt,
-    CurrencyCode? currencyCode,
-    Map<String, dynamic>? customFields,
-    CurrencyCode? defaultCurrencyCode,
-    LanguageCode? defaultLanguageCode,
-    Zone? defaultShippingZone,
-    Zone? defaultTaxZone,
-    String? id,
-    int? outOfStockThreshold,
-    bool? pricesIncludeTax,
-    Seller? seller,
-    String? token,
-    bool? trackInventory,
-    DateTime? updatedAt,
-  }) {
-    return copyWith(
-      availableCurrencyCodes: availableCurrencyCodes,
-      availableLanguageCodes: availableLanguageCodes,
-      code: code,
-      createdAt: createdAt,
-      currencyCode: currencyCode,
-      customFields: customFields,
-      defaultCurrencyCode: defaultCurrencyCode,
-      defaultLanguageCode: defaultLanguageCode,
-      defaultShippingZone: defaultShippingZone,
-      defaultTaxZone: defaultTaxZone,
-      id: id,
-      outOfStockThreshold: outOfStockThreshold,
-      pricesIncludeTax: pricesIncludeTax,
-      seller: seller,
-      token: token,
-      trackInventory: trackInventory,
-      updatedAt: updatedAt,
-    );
-  }
+  static const String availableCurrencyCodesPointer = '/availableCurrencyCodes';
 
-  Channel patchWithChannel([ChannelPatch? patchInput]) {
-    final _patcher = patchInput ?? ChannelPatch();
-    final _patchMap = _patcher.patchMap;
-    return Channel(
-      availableCurrencyCodes:
-          _patchMap.containsKey(Channel$.availableCurrencyCodes)
-          ? ((_patchMap[Channel$.availableCurrencyCodes] is Function)
-                    ? _patchMap[Channel$.availableCurrencyCodes](
-                        this.availableCurrencyCodes,
-                      )
-                    : (_patchMap[Channel$.availableCurrencyCodes] is Patch)
-                    ? _patchMap[Channel$.availableCurrencyCodes].applyTo(
-                        this.availableCurrencyCodes,
-                      )
-                    : _patchMap[Channel$.availableCurrencyCodes])
-                as List<CurrencyCode>
-          : this.availableCurrencyCodes,
-      availableLanguageCodes:
-          _patchMap.containsKey(Channel$.availableLanguageCodes)
-          ? ((_patchMap[Channel$.availableLanguageCodes] is Function)
-                    ? _patchMap[Channel$.availableLanguageCodes](
-                        this.availableLanguageCodes,
-                      )
-                    : (_patchMap[Channel$.availableLanguageCodes] is Patch)
-                    ? _patchMap[Channel$.availableLanguageCodes].applyTo(
-                        this.availableLanguageCodes,
-                      )
-                    : _patchMap[Channel$.availableLanguageCodes])
-                as List<LanguageCode>?
-          : this.availableLanguageCodes,
-      code: _patchMap.containsKey(Channel$.code)
-          ? ((_patchMap[Channel$.code] is Function)
-                    ? _patchMap[Channel$.code](this.code)
-                    : (_patchMap[Channel$.code] is Patch)
-                    ? _patchMap[Channel$.code].applyTo(this.code)
-                    : _patchMap[Channel$.code])
-                as String
-          : this.code,
-      createdAt: _patchMap.containsKey(Channel$.createdAt)
-          ? ((_patchMap[Channel$.createdAt] is Function)
-                    ? _patchMap[Channel$.createdAt](this.createdAt)
-                    : (_patchMap[Channel$.createdAt] is Patch)
-                    ? _patchMap[Channel$.createdAt].applyTo(this.createdAt)
-                    : _patchMap[Channel$.createdAt])
-                as DateTime
-          : this.createdAt,
-      currencyCode: _patchMap.containsKey(Channel$.currencyCode)
-          ? ((_patchMap[Channel$.currencyCode] is Function)
-                    ? _patchMap[Channel$.currencyCode](this.currencyCode)
-                    : (_patchMap[Channel$.currencyCode] is Patch)
-                    ? _patchMap[Channel$.currencyCode].applyTo(
-                        this.currencyCode,
-                      )
-                    : _patchMap[Channel$.currencyCode])
-                as CurrencyCode
-          : this.currencyCode,
-      customFields: _patchMap.containsKey(Channel$.customFields)
-          ? ((_patchMap[Channel$.customFields] is Function)
-                    ? _patchMap[Channel$.customFields](this.customFields)
-                    : (_patchMap[Channel$.customFields] is Patch)
-                    ? _patchMap[Channel$.customFields].applyTo(
-                        this.customFields,
-                      )
-                    : _patchMap[Channel$.customFields])
-                as Map<String, dynamic>?
-          : this.customFields,
-      defaultCurrencyCode: _patchMap.containsKey(Channel$.defaultCurrencyCode)
-          ? ((_patchMap[Channel$.defaultCurrencyCode] is Function)
-                    ? _patchMap[Channel$.defaultCurrencyCode](
-                        this.defaultCurrencyCode,
-                      )
-                    : (_patchMap[Channel$.defaultCurrencyCode] is Patch)
-                    ? _patchMap[Channel$.defaultCurrencyCode].applyTo(
-                        this.defaultCurrencyCode,
-                      )
-                    : _patchMap[Channel$.defaultCurrencyCode])
-                as CurrencyCode
-          : this.defaultCurrencyCode,
-      defaultLanguageCode: _patchMap.containsKey(Channel$.defaultLanguageCode)
-          ? ((_patchMap[Channel$.defaultLanguageCode] is Function)
-                    ? _patchMap[Channel$.defaultLanguageCode](
-                        this.defaultLanguageCode,
-                      )
-                    : (_patchMap[Channel$.defaultLanguageCode] is Patch)
-                    ? _patchMap[Channel$.defaultLanguageCode].applyTo(
-                        this.defaultLanguageCode,
-                      )
-                    : _patchMap[Channel$.defaultLanguageCode])
-                as LanguageCode
-          : this.defaultLanguageCode,
-      defaultShippingZone: _patchMap.containsKey(Channel$.defaultShippingZone)
-          ? ((_patchMap[Channel$.defaultShippingZone] is Function)
-                    ? _patchMap[Channel$.defaultShippingZone](
-                        this.defaultShippingZone,
-                      )
-                    : (_patchMap[Channel$.defaultShippingZone] is Patch)
-                    ? _patchMap[Channel$.defaultShippingZone].applyTo(
-                        this.defaultShippingZone,
-                      )
-                    : _patchMap[Channel$.defaultShippingZone])
-                as Zone?
-          : this.defaultShippingZone,
-      defaultTaxZone: _patchMap.containsKey(Channel$.defaultTaxZone)
-          ? ((_patchMap[Channel$.defaultTaxZone] is Function)
-                    ? _patchMap[Channel$.defaultTaxZone](this.defaultTaxZone)
-                    : (_patchMap[Channel$.defaultTaxZone] is Patch)
-                    ? _patchMap[Channel$.defaultTaxZone].applyTo(
-                        this.defaultTaxZone,
-                      )
-                    : _patchMap[Channel$.defaultTaxZone])
-                as Zone?
-          : this.defaultTaxZone,
-      id: _patchMap.containsKey(Channel$.id)
-          ? ((_patchMap[Channel$.id] is Function)
-                    ? _patchMap[Channel$.id](this.id)
-                    : (_patchMap[Channel$.id] is Patch)
-                    ? _patchMap[Channel$.id].applyTo(this.id)
-                    : _patchMap[Channel$.id])
-                as String
-          : this.id,
-      outOfStockThreshold: _patchMap.containsKey(Channel$.outOfStockThreshold)
-          ? ((_patchMap[Channel$.outOfStockThreshold] is Function)
-                    ? _patchMap[Channel$.outOfStockThreshold](
-                        this.outOfStockThreshold,
-                      )
-                    : (_patchMap[Channel$.outOfStockThreshold] is Patch)
-                    ? _patchMap[Channel$.outOfStockThreshold].applyTo(
-                        this.outOfStockThreshold,
-                      )
-                    : _patchMap[Channel$.outOfStockThreshold])
-                as int?
-          : this.outOfStockThreshold,
-      pricesIncludeTax: _patchMap.containsKey(Channel$.pricesIncludeTax)
-          ? ((_patchMap[Channel$.pricesIncludeTax] is Function)
-                    ? _patchMap[Channel$.pricesIncludeTax](
-                        this.pricesIncludeTax,
-                      )
-                    : (_patchMap[Channel$.pricesIncludeTax] is Patch)
-                    ? _patchMap[Channel$.pricesIncludeTax].applyTo(
-                        this.pricesIncludeTax,
-                      )
-                    : _patchMap[Channel$.pricesIncludeTax])
-                as bool
-          : this.pricesIncludeTax,
-      seller: _patchMap.containsKey(Channel$.seller)
-          ? ((_patchMap[Channel$.seller] is Function)
-                    ? _patchMap[Channel$.seller](this.seller)
-                    : (_patchMap[Channel$.seller] is Patch)
-                    ? _patchMap[Channel$.seller].applyTo(this.seller)
-                    : _patchMap[Channel$.seller])
-                as Seller?
-          : this.seller,
-      token: _patchMap.containsKey(Channel$.token)
-          ? ((_patchMap[Channel$.token] is Function)
-                    ? _patchMap[Channel$.token](this.token)
-                    : (_patchMap[Channel$.token] is Patch)
-                    ? _patchMap[Channel$.token].applyTo(this.token)
-                    : _patchMap[Channel$.token])
-                as String
-          : this.token,
-      trackInventory: _patchMap.containsKey(Channel$.trackInventory)
-          ? ((_patchMap[Channel$.trackInventory] is Function)
-                    ? _patchMap[Channel$.trackInventory](this.trackInventory)
-                    : (_patchMap[Channel$.trackInventory] is Patch)
-                    ? _patchMap[Channel$.trackInventory].applyTo(
-                        this.trackInventory,
-                      )
-                    : _patchMap[Channel$.trackInventory])
-                as bool?
-          : this.trackInventory,
-      updatedAt: _patchMap.containsKey(Channel$.updatedAt)
-          ? ((_patchMap[Channel$.updatedAt] is Function)
-                    ? _patchMap[Channel$.updatedAt](this.updatedAt)
-                    : (_patchMap[Channel$.updatedAt] is Patch)
-                    ? _patchMap[Channel$.updatedAt].applyTo(this.updatedAt)
-                    : _patchMap[Channel$.updatedAt])
-                as DateTime
-          : this.updatedAt,
-    );
-  }
+  static const String availableLanguageCodesPointer = '/availableLanguageCodes';
+
+  static const String codePointer = '/code';
+
+  static const String createdAtPointer = '/createdAt';
+
+  static const String currencyCodePointer = '/currencyCode';
+
+  static const String customFieldsPointer = '/customFields';
+
+  static const String defaultCurrencyCodePointer = '/defaultCurrencyCode';
+
+  static const String defaultLanguageCodePointer = '/defaultLanguageCode';
+
+  static const String defaultShippingZonePointer = '/defaultShippingZone';
+
+  static const String defaultTaxZonePointer = '/defaultTaxZone';
+
+  static const String idPointer = '/id';
+
+  static const String outOfStockThresholdPointer = '/outOfStockThreshold';
+
+  static const String pricesIncludeTaxPointer = '/pricesIncludeTax';
+
+  static const String sellerPointer = '/seller';
+
+  static const String tokenPointer = '/token';
+
+  static const String trackInventoryPointer = '/trackInventory';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  ChannelCopyWith get copyWith => _ChannelCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is Channel &&
-        availableCurrencyCodes == other.availableCurrencyCodes &&
-        availableLanguageCodes == other.availableLanguageCodes &&
-        code == other.code &&
-        createdAt == other.createdAt &&
-        currencyCode == other.currencyCode &&
-        customFields == other.customFields &&
-        defaultCurrencyCode == other.defaultCurrencyCode &&
-        defaultLanguageCode == other.defaultLanguageCode &&
-        defaultShippingZone == other.defaultShippingZone &&
-        defaultTaxZone == other.defaultTaxZone &&
-        id == other.id &&
-        outOfStockThreshold == other.outOfStockThreshold &&
-        pricesIncludeTax == other.pricesIncludeTax &&
-        seller == other.seller &&
-        token == other.token &&
-        trackInventory == other.trackInventory &&
-        updatedAt == other.updatedAt;
+        ZorphyCollections.equals(
+          this.availableCurrencyCodes,
+          other.availableCurrencyCodes,
+        ) &&
+        ZorphyCollections.equals(
+          this.availableLanguageCodes,
+          other.availableLanguageCodes,
+        ) &&
+        this.code == other.code &&
+        this.createdAt == other.createdAt &&
+        this.currencyCode == other.currencyCode &&
+        ZorphyCollections.equals(this.customFields, other.customFields) &&
+        this.defaultCurrencyCode == other.defaultCurrencyCode &&
+        this.defaultLanguageCode == other.defaultLanguageCode &&
+        this.defaultShippingZone == other.defaultShippingZone &&
+        this.defaultTaxZone == other.defaultTaxZone &&
+        this.id == other.id &&
+        this.outOfStockThreshold == other.outOfStockThreshold &&
+        this.pricesIncludeTax == other.pricesIncludeTax &&
+        this.seller == other.seller &&
+        this.token == other.token &&
+        this.trackInventory == other.trackInventory &&
+        this.updatedAt == other.updatedAt;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.availableCurrencyCodes,
-      this.availableLanguageCodes,
-      this.code,
-      this.createdAt,
-      this.currencyCode,
-      this.customFields,
-      this.defaultCurrencyCode,
-      this.defaultLanguageCode,
-      this.defaultShippingZone,
-      this.defaultTaxZone,
-      this.id,
-      this.outOfStockThreshold,
-      this.pricesIncludeTax,
-      this.seller,
-      this.token,
-      this.trackInventory,
-      this.updatedAt,
+  int get hashCode => Object.hashAll([
+    ZorphyCollections.hash(availableCurrencyCodes),
+    ZorphyCollections.hash(availableLanguageCodes),
+    code,
+    createdAt,
+    currencyCode,
+    ZorphyCollections.hash(customFields),
+    defaultCurrencyCode,
+    defaultLanguageCode,
+    defaultShippingZone,
+    defaultTaxZone,
+    id,
+    outOfStockThreshold,
+    pricesIncludeTax,
+    seller,
+    token,
+    trackInventory,
+    updatedAt,
+  ]);
+
+  @override
+  String toString() =>
+      'Channel(availableCurrencyCodes: ${availableCurrencyCodes}, availableLanguageCodes: ${availableLanguageCodes}, code: ${code}, createdAt: ${createdAt}, currencyCode: ${currencyCode}, customFields: ${customFields}, defaultCurrencyCode: ${defaultCurrencyCode}, defaultLanguageCode: ${defaultLanguageCode}, defaultShippingZone: ${defaultShippingZone}, defaultTaxZone: ${defaultTaxZone}, id: ${id}, outOfStockThreshold: ${outOfStockThreshold}, pricesIncludeTax: ${pricesIncludeTax}, seller: ${seller}, token: ${token}, trackInventory: ${trackInventory}, updatedAt: ${updatedAt})';
+
+  String get principalKey => id;
+
+  static ZorphyBoundaryResult<Channel> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<Channel>(
+        targetType: 'Channel',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'availableCurrencyCodes',
+          'availableLanguageCodes',
+          'code',
+          'createdAt',
+          'currencyCode',
+          'customFields',
+          'defaultCurrencyCode',
+          'defaultLanguageCode',
+          'defaultShippingZone',
+          'defaultTaxZone',
+          'id',
+          'outOfStockThreshold',
+          'pricesIncludeTax',
+          'seller',
+          'token',
+          'trackInventory',
+          'updatedAt',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_availableCurrencyCodes = rawMap['availableCurrencyCodes'];
+    List<CurrencyCode>? _availableCurrencyCodes;
+    final list_availableCurrencyCodes = _boundaryList(
+      raw_availableCurrencyCodes,
+      availableCurrencyCodesPointer,
+      violations,
+    );
+    if (list_availableCurrencyCodes != null) {
+      final decoded_availableCurrencyCodes = <CurrencyCode>[];
+      for (var i = 0; i < list_availableCurrencyCodes.length; i++) {
+        final path_availableCurrencyCodes =
+            availableCurrencyCodesPointer + '[$i]';
+        final element_availableCurrencyCodes =
+            ZorphyPatchWire.enumByName<CurrencyCode>(
+              CurrencyCode.values,
+              list_availableCurrencyCodes[i],
+              path_availableCurrencyCodes,
+              violations,
+            );
+        if (element_availableCurrencyCodes != null) {
+          decoded_availableCurrencyCodes.add(element_availableCurrencyCodes);
+        }
+      }
+      _availableCurrencyCodes = decoded_availableCurrencyCodes;
+    }
+    final Object? raw_availableLanguageCodes = rawMap['availableLanguageCodes'];
+    List<LanguageCode>? _availableLanguageCodes;
+    if (raw_availableLanguageCodes != null) {
+      final list_availableLanguageCodes = _boundaryList(
+        raw_availableLanguageCodes,
+        availableLanguageCodesPointer,
+        violations,
+      );
+      if (list_availableLanguageCodes != null) {
+        final decoded_availableLanguageCodes = <LanguageCode>[];
+        for (var i = 0; i < list_availableLanguageCodes.length; i++) {
+          final path_availableLanguageCodes =
+              availableLanguageCodesPointer + '[$i]';
+          final element_availableLanguageCodes =
+              ZorphyPatchWire.enumByName<LanguageCode>(
+                LanguageCode.values,
+                list_availableLanguageCodes[i],
+                path_availableLanguageCodes,
+                violations,
+              );
+          if (element_availableLanguageCodes != null) {
+            decoded_availableLanguageCodes.add(element_availableLanguageCodes);
+          }
+        }
+        _availableLanguageCodes = decoded_availableLanguageCodes;
+      }
+    }
+    final Object? raw_code = rawMap['code'];
+    final String? _code = _boundaryAs<String>(
+      raw_code,
+      codePointer,
+      violations,
+    );
+    final Object? raw_createdAt = rawMap['createdAt'];
+    final DateTime? _createdAt = _boundaryDateTime(
+      raw_createdAt,
+      createdAtPointer,
+      violations,
+    );
+    final Object? raw_currencyCode = rawMap['currencyCode'];
+    final CurrencyCode? _currencyCode =
+        ZorphyPatchWire.enumByName<CurrencyCode>(
+          CurrencyCode.values,
+          raw_currencyCode,
+          currencyCodePointer,
+          violations,
+        );
+    final Object? raw_customFields = rawMap['customFields'];
+    Map<String, dynamic>? _customFields;
+    if (raw_customFields != null) {
+      final map_customFields = _boundaryObject(
+        raw_customFields,
+        customFieldsPointer,
+        violations,
+      );
+      if (map_customFields != null) {
+        final decoded_customFields = <String, dynamic>{};
+        for (final entry in map_customFields.entries) {
+          final path_customFields =
+              customFieldsPointer +
+              '/' +
+              ZorphyPatchWire.pointerToken(entry.key);
+          if (map_customFields[entry.key] == null) {
+            decoded_customFields[entry.key] = null;
+          } else {
+            final element_customFields = _boundaryAs<dynamic>(
+              map_customFields[entry.key],
+              path_customFields,
+              violations,
+            );
+            if (element_customFields != null) {
+              decoded_customFields[entry.key] = element_customFields;
+            }
+          }
+        }
+        _customFields = decoded_customFields;
+      }
+    }
+    final Object? raw_defaultCurrencyCode = rawMap['defaultCurrencyCode'];
+    final CurrencyCode? _defaultCurrencyCode =
+        ZorphyPatchWire.enumByName<CurrencyCode>(
+          CurrencyCode.values,
+          raw_defaultCurrencyCode,
+          defaultCurrencyCodePointer,
+          violations,
+        );
+    final Object? raw_defaultLanguageCode = rawMap['defaultLanguageCode'];
+    final LanguageCode? _defaultLanguageCode =
+        ZorphyPatchWire.enumByName<LanguageCode>(
+          LanguageCode.values,
+          raw_defaultLanguageCode,
+          defaultLanguageCodePointer,
+          violations,
+        );
+    final Object? raw_defaultShippingZone = rawMap['defaultShippingZone'];
+    Zone? _defaultShippingZone;
+    if (raw_defaultShippingZone != null) {
+      final map_defaultShippingZone = _boundaryObject(
+        raw_defaultShippingZone,
+        defaultShippingZonePointer,
+        violations,
+      );
+      if (map_defaultShippingZone != null) {
+        Zone.fromWire(
+          map_defaultShippingZone,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _defaultShippingZone = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, defaultShippingZonePointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_defaultTaxZone = rawMap['defaultTaxZone'];
+    Zone? _defaultTaxZone;
+    if (raw_defaultTaxZone != null) {
+      final map_defaultTaxZone = _boundaryObject(
+        raw_defaultTaxZone,
+        defaultTaxZonePointer,
+        violations,
+      );
+      if (map_defaultTaxZone != null) {
+        Zone.fromWire(
+          map_defaultTaxZone,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _defaultTaxZone = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, defaultTaxZonePointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_id = rawMap['id'];
+    final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
+    final Object? raw_outOfStockThreshold = rawMap['outOfStockThreshold'];
+    int? _outOfStockThreshold;
+    if (raw_outOfStockThreshold != null) {
+      _outOfStockThreshold = _boundaryAs<int>(
+        raw_outOfStockThreshold,
+        outOfStockThresholdPointer,
+        violations,
+      );
+    }
+    final Object? raw_pricesIncludeTax = rawMap['pricesIncludeTax'];
+    final bool? _pricesIncludeTax = _boundaryAs<bool>(
+      raw_pricesIncludeTax,
+      pricesIncludeTaxPointer,
+      violations,
+    );
+    final Object? raw_seller = rawMap['seller'];
+    Seller? _seller;
+    if (raw_seller != null) {
+      final map_seller = _boundaryObject(raw_seller, sellerPointer, violations);
+      if (map_seller != null) {
+        Seller.fromWire(
+          map_seller,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _seller = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, sellerPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_token = rawMap['token'];
+    final String? _token = _boundaryAs<String>(
+      raw_token,
+      tokenPointer,
+      violations,
+    );
+    final Object? raw_trackInventory = rawMap['trackInventory'];
+    bool? _trackInventory;
+    if (raw_trackInventory != null) {
+      _trackInventory = _boundaryAs<bool>(
+        raw_trackInventory,
+        trackInventoryPointer,
+        violations,
+      );
+    }
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    final DateTime? _updatedAt = _boundaryDateTime(
+      raw_updatedAt,
+      updatedAtPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<Channel>(
+        targetType: 'Channel',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<Channel>(
+      Channel.fromTrusted(
+        availableCurrencyCodes: _availableCurrencyCodes!,
+        availableLanguageCodes: _availableLanguageCodes,
+        code: _code!,
+        createdAt: _createdAt!,
+        currencyCode: _currencyCode!,
+        customFields: _customFields,
+        defaultCurrencyCode: _defaultCurrencyCode!,
+        defaultLanguageCode: _defaultLanguageCode!,
+        defaultShippingZone: _defaultShippingZone,
+        defaultTaxZone: _defaultTaxZone,
+        id: _id!,
+        outOfStockThreshold: _outOfStockThreshold,
+        pricesIncludeTax: _pricesIncludeTax!,
+        seller: _seller,
+        token: _token!,
+        trackInventory: _trackInventory,
+        updatedAt: _updatedAt!,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding Channel',
+      );
+    }
+    final map = <String, Object?>{};
+    map['availableCurrencyCodes'] = this.availableCurrencyCodes
+        .map((e) => e.name)
+        .toList();
+    final _availableLanguageCodes = this.availableLanguageCodes;
+    if (_availableLanguageCodes != null) {
+      map['availableLanguageCodes'] = _availableLanguageCodes
+          .map((e) => e.name)
+          .toList();
+    }
+    map['code'] = this.code;
+    map['createdAt'] = this.createdAt.toIso8601String();
+    map['currencyCode'] = this.currencyCode.name;
+    final _customFields = this.customFields;
+    if (_customFields != null) {
+      map['customFields'] = _customFields;
+    }
+    map['defaultCurrencyCode'] = this.defaultCurrencyCode.name;
+    map['defaultLanguageCode'] = this.defaultLanguageCode.name;
+    final _defaultShippingZone = this.defaultShippingZone;
+    if (_defaultShippingZone != null) {
+      map['defaultShippingZone'] = _defaultShippingZone.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _defaultTaxZone = this.defaultTaxZone;
+    if (_defaultTaxZone != null) {
+      map['defaultTaxZone'] = _defaultTaxZone.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    map['id'] = this.id;
+    final _outOfStockThreshold = this.outOfStockThreshold;
+    if (_outOfStockThreshold != null) {
+      map['outOfStockThreshold'] = _outOfStockThreshold;
+    }
+    map['pricesIncludeTax'] = this.pricesIncludeTax;
+    final _seller = this.seller;
+    if (_seller != null) {
+      map['seller'] = _seller.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    map['token'] = this.token;
+    final _trackInventory = this.trackInventory;
+    if (_trackInventory != null) {
+      map['trackInventory'] = _trackInventory;
+    }
+    map['updatedAt'] = this.updatedAt.toIso8601String();
+    return map;
+  }
+
+  static ZorphyBoundaryResult<Channel> fromJson(Map<String, dynamic> json) {
+    return Channel.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [Channel].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<Channel, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      availableCurrencyCodesPointer => ZorphyLens<Channel, Object?>(
+        path: availableCurrencyCodesPointer,
+        get: (root) => root.availableCurrencyCodes,
+        set: (root, value) =>
+            root.copyWith(availableCurrencyCodes: value as List<CurrencyCode>),
+      ),
+      availableLanguageCodesPointer => ZorphyLens<Channel, Object?>(
+        path: availableLanguageCodesPointer,
+        get: (root) => root.availableLanguageCodes,
+        set: (root, value) =>
+            root.copyWith(availableLanguageCodes: value as List<LanguageCode>?),
+      ),
+      codePointer => ZorphyLens<Channel, Object?>(
+        path: codePointer,
+        get: (root) => root.code,
+        set: (root, value) => root.copyWith(code: value as String),
+      ),
+      createdAtPointer => ZorphyLens<Channel, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as DateTime),
+      ),
+      currencyCodePointer => ZorphyLens<Channel, Object?>(
+        path: currencyCodePointer,
+        get: (root) => root.currencyCode,
+        set: (root, value) =>
+            root.copyWith(currencyCode: value as CurrencyCode),
+      ),
+      customFieldsPointer => ZorphyLens<Channel, Object?>(
+        path: customFieldsPointer,
+        get: (root) => root.customFields,
+        set: (root, value) =>
+            root.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      defaultCurrencyCodePointer => ZorphyLens<Channel, Object?>(
+        path: defaultCurrencyCodePointer,
+        get: (root) => root.defaultCurrencyCode,
+        set: (root, value) =>
+            root.copyWith(defaultCurrencyCode: value as CurrencyCode),
+      ),
+      defaultLanguageCodePointer => ZorphyLens<Channel, Object?>(
+        path: defaultLanguageCodePointer,
+        get: (root) => root.defaultLanguageCode,
+        set: (root, value) =>
+            root.copyWith(defaultLanguageCode: value as LanguageCode),
+      ),
+      defaultShippingZonePointer => ZorphyLens<Channel, Object?>(
+        path: defaultShippingZonePointer,
+        get: (root) => root.defaultShippingZone,
+        set: (root, value) =>
+            root.copyWith(defaultShippingZone: value as Zone?),
+      ),
+      defaultTaxZonePointer => ZorphyLens<Channel, Object?>(
+        path: defaultTaxZonePointer,
+        get: (root) => root.defaultTaxZone,
+        set: (root, value) => root.copyWith(defaultTaxZone: value as Zone?),
+      ),
+      idPointer => ZorphyLens<Channel, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String),
+      ),
+      outOfStockThresholdPointer => ZorphyLens<Channel, Object?>(
+        path: outOfStockThresholdPointer,
+        get: (root) => root.outOfStockThreshold,
+        set: (root, value) => root.copyWith(outOfStockThreshold: value as int?),
+      ),
+      pricesIncludeTaxPointer => ZorphyLens<Channel, Object?>(
+        path: pricesIncludeTaxPointer,
+        get: (root) => root.pricesIncludeTax,
+        set: (root, value) => root.copyWith(pricesIncludeTax: value as bool),
+      ),
+      sellerPointer => ZorphyLens<Channel, Object?>(
+        path: sellerPointer,
+        get: (root) => root.seller,
+        set: (root, value) => root.copyWith(seller: value as Seller?),
+      ),
+      tokenPointer => ZorphyLens<Channel, Object?>(
+        path: tokenPointer,
+        get: (root) => root.token,
+        set: (root, value) => root.copyWith(token: value as String),
+      ),
+      trackInventoryPointer => ZorphyLens<Channel, Object?>(
+        path: trackInventoryPointer,
+        get: (root) => root.trackInventory,
+        set: (root, value) => root.copyWith(trackInventory: value as bool?),
+      ),
+      updatedAtPointer => ZorphyLens<Channel, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as DateTime),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class ChannelCopyWith {
+  Channel call({
+    List<CurrencyCode>? availableCurrencyCodes,
+    List<LanguageCode>? availableLanguageCodes,
+    String? code,
+    DateTime? createdAt,
+    CurrencyCode? currencyCode,
+    Map<String, dynamic>? customFields,
+    CurrencyCode? defaultCurrencyCode,
+    LanguageCode? defaultLanguageCode,
+    Zone? defaultShippingZone,
+    Zone? defaultTaxZone,
+    String? id,
+    int? outOfStockThreshold,
+    bool? pricesIncludeTax,
+    Seller? seller,
+    String? token,
+    bool? trackInventory,
+    DateTime? updatedAt,
+  });
+}
+
+final class _ChannelCopyWith implements ChannelCopyWith {
+  const _ChannelCopyWith(this._value);
+
+  final Channel _value;
+
+  @override
+  Channel call({
+    Object? availableCurrencyCodes,
+    Object? availableLanguageCodes = _sentinel,
+    Object? code,
+    Object? createdAt,
+    Object? currencyCode,
+    Object? customFields = _sentinel,
+    Object? defaultCurrencyCode,
+    Object? defaultLanguageCode,
+    Object? defaultShippingZone = _sentinel,
+    Object? defaultTaxZone = _sentinel,
+    Object? id,
+    Object? outOfStockThreshold = _sentinel,
+    Object? pricesIncludeTax,
+    Object? seller = _sentinel,
+    Object? token,
+    Object? trackInventory = _sentinel,
+    Object? updatedAt,
+  }) {
+    _value;
+    return Channel.fromTrusted(
+      availableCurrencyCodes: availableCurrencyCodes == null
+          ? _value.availableCurrencyCodes
+          : availableCurrencyCodes as List<CurrencyCode>,
+      availableLanguageCodes:
+          _zorphyCopyWithIdentical(availableLanguageCodes, _sentinel)
+          ? _value.availableLanguageCodes
+          : availableLanguageCodes as List<LanguageCode>?,
+      code: code == null ? _value.code : code as String,
+      createdAt: createdAt == null ? _value.createdAt : createdAt as DateTime,
+      currencyCode: currencyCode == null
+          ? _value.currencyCode
+          : currencyCode as CurrencyCode,
+      customFields: _zorphyCopyWithIdentical(customFields, _sentinel)
+          ? _value.customFields
+          : customFields as Map<String, dynamic>?,
+      defaultCurrencyCode: defaultCurrencyCode == null
+          ? _value.defaultCurrencyCode
+          : defaultCurrencyCode as CurrencyCode,
+      defaultLanguageCode: defaultLanguageCode == null
+          ? _value.defaultLanguageCode
+          : defaultLanguageCode as LanguageCode,
+      defaultShippingZone:
+          _zorphyCopyWithIdentical(defaultShippingZone, _sentinel)
+          ? _value.defaultShippingZone
+          : defaultShippingZone as Zone?,
+      defaultTaxZone: _zorphyCopyWithIdentical(defaultTaxZone, _sentinel)
+          ? _value.defaultTaxZone
+          : defaultTaxZone as Zone?,
+      id: id == null ? _value.id : id as String,
+      outOfStockThreshold:
+          _zorphyCopyWithIdentical(outOfStockThreshold, _sentinel)
+          ? _value.outOfStockThreshold
+          : outOfStockThreshold as int?,
+      pricesIncludeTax: pricesIncludeTax == null
+          ? _value.pricesIncludeTax
+          : pricesIncludeTax as bool,
+      seller: _zorphyCopyWithIdentical(seller, _sentinel)
+          ? _value.seller
+          : seller as Seller?,
+      token: token == null ? _value.token : token as String,
+      trackInventory: _zorphyCopyWithIdentical(trackInventory, _sentinel)
+          ? _value.trackInventory
+          : trackInventory as bool?,
+      updatedAt: updatedAt == null ? _value.updatedAt : updatedAt as DateTime,
+    );
+  }
+}
+
+final class ChannelPatch implements ZorphyPatch<Channel> {
+  ChannelPatch({
+    PatchValue<List<CurrencyCode>> availableCurrencyCodes =
+        const PatchValue.unchanged(),
+    PatchValue<List<LanguageCode>?> availableLanguageCodes =
+        const PatchValue.unchanged(),
+    PatchValue<String> code = const PatchValue.unchanged(),
+    PatchValue<DateTime> createdAt = const PatchValue.unchanged(),
+    PatchValue<CurrencyCode> currencyCode = const PatchValue.unchanged(),
+    PatchValue<Map<String, dynamic>?> customFields =
+        const PatchValue.unchanged(),
+    PatchValue<CurrencyCode> defaultCurrencyCode = const PatchValue.unchanged(),
+    PatchValue<LanguageCode> defaultLanguageCode = const PatchValue.unchanged(),
+    PatchValue<Zone?> defaultShippingZone = const PatchValue.unchanged(),
+    PatchValue<Zone?> defaultTaxZone = const PatchValue.unchanged(),
+    PatchValue<String> id = const PatchValue.unchanged(),
+    PatchValue<int?> outOfStockThreshold = const PatchValue.unchanged(),
+    PatchValue<bool> pricesIncludeTax = const PatchValue.unchanged(),
+    PatchValue<Seller?> seller = const PatchValue.unchanged(),
+    PatchValue<String> token = const PatchValue.unchanged(),
+    PatchValue<bool?> trackInventory = const PatchValue.unchanged(),
+    PatchValue<DateTime> updatedAt = const PatchValue.unchanged(),
+  }) : availableCurrencyCodes = availableCurrencyCodes,
+       availableLanguageCodes = availableLanguageCodes,
+       code = code,
+       createdAt = createdAt,
+       currencyCode = currencyCode,
+       customFields = customFields,
+       defaultCurrencyCode = defaultCurrencyCode,
+       defaultLanguageCode = defaultLanguageCode,
+       defaultShippingZone = defaultShippingZone,
+       defaultTaxZone = defaultTaxZone,
+       id = id,
+       outOfStockThreshold = outOfStockThreshold,
+       pricesIncludeTax = pricesIncludeTax,
+       seller = seller,
+       token = token,
+       trackInventory = trackInventory,
+       updatedAt = updatedAt;
+
+  final PatchValue<List<CurrencyCode>> availableCurrencyCodes;
+
+  final PatchValue<List<LanguageCode>?> availableLanguageCodes;
+
+  final PatchValue<String> code;
+
+  final PatchValue<DateTime> createdAt;
+
+  final PatchValue<CurrencyCode> currencyCode;
+
+  final PatchValue<Map<String, dynamic>?> customFields;
+
+  final PatchValue<CurrencyCode> defaultCurrencyCode;
+
+  final PatchValue<LanguageCode> defaultLanguageCode;
+
+  final PatchValue<Zone?> defaultShippingZone;
+
+  final PatchValue<Zone?> defaultTaxZone;
+
+  final PatchValue<String> id;
+
+  final PatchValue<int?> outOfStockThreshold;
+
+  final PatchValue<bool> pricesIncludeTax;
+
+  final PatchValue<Seller?> seller;
+
+  final PatchValue<String> token;
+
+  final PatchValue<bool?> trackInventory;
+
+  final PatchValue<DateTime> updatedAt;
+
+  ChannelPatch withAvailableCurrencyCodes(List<CurrencyCode> value) {
+    return ChannelPatch(
+      availableCurrencyCodes: PatchValue.set(value),
+      availableLanguageCodes: this.availableLanguageCodes,
+      code: this.code,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      defaultCurrencyCode: this.defaultCurrencyCode,
+      defaultLanguageCode: this.defaultLanguageCode,
+      defaultShippingZone: this.defaultShippingZone,
+      defaultTaxZone: this.defaultTaxZone,
+      id: this.id,
+      outOfStockThreshold: this.outOfStockThreshold,
+      pricesIncludeTax: this.pricesIncludeTax,
+      seller: this.seller,
+      token: this.token,
+      trackInventory: this.trackInventory,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ChannelPatch withAvailableLanguageCodes(List<LanguageCode>? value) {
+    return ChannelPatch(
+      availableCurrencyCodes: this.availableCurrencyCodes,
+      availableLanguageCodes: PatchValue.set(value),
+      code: this.code,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      defaultCurrencyCode: this.defaultCurrencyCode,
+      defaultLanguageCode: this.defaultLanguageCode,
+      defaultShippingZone: this.defaultShippingZone,
+      defaultTaxZone: this.defaultTaxZone,
+      id: this.id,
+      outOfStockThreshold: this.outOfStockThreshold,
+      pricesIncludeTax: this.pricesIncludeTax,
+      seller: this.seller,
+      token: this.token,
+      trackInventory: this.trackInventory,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ChannelPatch withCode(String value) {
+    return ChannelPatch(
+      availableCurrencyCodes: this.availableCurrencyCodes,
+      availableLanguageCodes: this.availableLanguageCodes,
+      code: PatchValue.set(value),
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      defaultCurrencyCode: this.defaultCurrencyCode,
+      defaultLanguageCode: this.defaultLanguageCode,
+      defaultShippingZone: this.defaultShippingZone,
+      defaultTaxZone: this.defaultTaxZone,
+      id: this.id,
+      outOfStockThreshold: this.outOfStockThreshold,
+      pricesIncludeTax: this.pricesIncludeTax,
+      seller: this.seller,
+      token: this.token,
+      trackInventory: this.trackInventory,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ChannelPatch withCreatedAt(DateTime value) {
+    return ChannelPatch(
+      availableCurrencyCodes: this.availableCurrencyCodes,
+      availableLanguageCodes: this.availableLanguageCodes,
+      code: this.code,
+      createdAt: PatchValue.set(value),
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      defaultCurrencyCode: this.defaultCurrencyCode,
+      defaultLanguageCode: this.defaultLanguageCode,
+      defaultShippingZone: this.defaultShippingZone,
+      defaultTaxZone: this.defaultTaxZone,
+      id: this.id,
+      outOfStockThreshold: this.outOfStockThreshold,
+      pricesIncludeTax: this.pricesIncludeTax,
+      seller: this.seller,
+      token: this.token,
+      trackInventory: this.trackInventory,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ChannelPatch withCurrencyCode(CurrencyCode value) {
+    return ChannelPatch(
+      availableCurrencyCodes: this.availableCurrencyCodes,
+      availableLanguageCodes: this.availableLanguageCodes,
+      code: this.code,
+      createdAt: this.createdAt,
+      currencyCode: PatchValue.set(value),
+      customFields: this.customFields,
+      defaultCurrencyCode: this.defaultCurrencyCode,
+      defaultLanguageCode: this.defaultLanguageCode,
+      defaultShippingZone: this.defaultShippingZone,
+      defaultTaxZone: this.defaultTaxZone,
+      id: this.id,
+      outOfStockThreshold: this.outOfStockThreshold,
+      pricesIncludeTax: this.pricesIncludeTax,
+      seller: this.seller,
+      token: this.token,
+      trackInventory: this.trackInventory,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ChannelPatch withCustomFields(Map<String, dynamic>? value) {
+    return ChannelPatch(
+      availableCurrencyCodes: this.availableCurrencyCodes,
+      availableLanguageCodes: this.availableLanguageCodes,
+      code: this.code,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: PatchValue.set(value),
+      defaultCurrencyCode: this.defaultCurrencyCode,
+      defaultLanguageCode: this.defaultLanguageCode,
+      defaultShippingZone: this.defaultShippingZone,
+      defaultTaxZone: this.defaultTaxZone,
+      id: this.id,
+      outOfStockThreshold: this.outOfStockThreshold,
+      pricesIncludeTax: this.pricesIncludeTax,
+      seller: this.seller,
+      token: this.token,
+      trackInventory: this.trackInventory,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ChannelPatch withDefaultCurrencyCode(CurrencyCode value) {
+    return ChannelPatch(
+      availableCurrencyCodes: this.availableCurrencyCodes,
+      availableLanguageCodes: this.availableLanguageCodes,
+      code: this.code,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      defaultCurrencyCode: PatchValue.set(value),
+      defaultLanguageCode: this.defaultLanguageCode,
+      defaultShippingZone: this.defaultShippingZone,
+      defaultTaxZone: this.defaultTaxZone,
+      id: this.id,
+      outOfStockThreshold: this.outOfStockThreshold,
+      pricesIncludeTax: this.pricesIncludeTax,
+      seller: this.seller,
+      token: this.token,
+      trackInventory: this.trackInventory,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ChannelPatch withDefaultLanguageCode(LanguageCode value) {
+    return ChannelPatch(
+      availableCurrencyCodes: this.availableCurrencyCodes,
+      availableLanguageCodes: this.availableLanguageCodes,
+      code: this.code,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      defaultCurrencyCode: this.defaultCurrencyCode,
+      defaultLanguageCode: PatchValue.set(value),
+      defaultShippingZone: this.defaultShippingZone,
+      defaultTaxZone: this.defaultTaxZone,
+      id: this.id,
+      outOfStockThreshold: this.outOfStockThreshold,
+      pricesIncludeTax: this.pricesIncludeTax,
+      seller: this.seller,
+      token: this.token,
+      trackInventory: this.trackInventory,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ChannelPatch withDefaultShippingZone(Zone? value) {
+    return ChannelPatch(
+      availableCurrencyCodes: this.availableCurrencyCodes,
+      availableLanguageCodes: this.availableLanguageCodes,
+      code: this.code,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      defaultCurrencyCode: this.defaultCurrencyCode,
+      defaultLanguageCode: this.defaultLanguageCode,
+      defaultShippingZone: PatchValue.set(value),
+      defaultTaxZone: this.defaultTaxZone,
+      id: this.id,
+      outOfStockThreshold: this.outOfStockThreshold,
+      pricesIncludeTax: this.pricesIncludeTax,
+      seller: this.seller,
+      token: this.token,
+      trackInventory: this.trackInventory,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ChannelPatch withDefaultTaxZone(Zone? value) {
+    return ChannelPatch(
+      availableCurrencyCodes: this.availableCurrencyCodes,
+      availableLanguageCodes: this.availableLanguageCodes,
+      code: this.code,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      defaultCurrencyCode: this.defaultCurrencyCode,
+      defaultLanguageCode: this.defaultLanguageCode,
+      defaultShippingZone: this.defaultShippingZone,
+      defaultTaxZone: PatchValue.set(value),
+      id: this.id,
+      outOfStockThreshold: this.outOfStockThreshold,
+      pricesIncludeTax: this.pricesIncludeTax,
+      seller: this.seller,
+      token: this.token,
+      trackInventory: this.trackInventory,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ChannelPatch withId(String value) {
+    return ChannelPatch(
+      availableCurrencyCodes: this.availableCurrencyCodes,
+      availableLanguageCodes: this.availableLanguageCodes,
+      code: this.code,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      defaultCurrencyCode: this.defaultCurrencyCode,
+      defaultLanguageCode: this.defaultLanguageCode,
+      defaultShippingZone: this.defaultShippingZone,
+      defaultTaxZone: this.defaultTaxZone,
+      id: PatchValue.set(value),
+      outOfStockThreshold: this.outOfStockThreshold,
+      pricesIncludeTax: this.pricesIncludeTax,
+      seller: this.seller,
+      token: this.token,
+      trackInventory: this.trackInventory,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ChannelPatch withOutOfStockThreshold(int? value) {
+    return ChannelPatch(
+      availableCurrencyCodes: this.availableCurrencyCodes,
+      availableLanguageCodes: this.availableLanguageCodes,
+      code: this.code,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      defaultCurrencyCode: this.defaultCurrencyCode,
+      defaultLanguageCode: this.defaultLanguageCode,
+      defaultShippingZone: this.defaultShippingZone,
+      defaultTaxZone: this.defaultTaxZone,
+      id: this.id,
+      outOfStockThreshold: PatchValue.set(value),
+      pricesIncludeTax: this.pricesIncludeTax,
+      seller: this.seller,
+      token: this.token,
+      trackInventory: this.trackInventory,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ChannelPatch withPricesIncludeTax(bool value) {
+    return ChannelPatch(
+      availableCurrencyCodes: this.availableCurrencyCodes,
+      availableLanguageCodes: this.availableLanguageCodes,
+      code: this.code,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      defaultCurrencyCode: this.defaultCurrencyCode,
+      defaultLanguageCode: this.defaultLanguageCode,
+      defaultShippingZone: this.defaultShippingZone,
+      defaultTaxZone: this.defaultTaxZone,
+      id: this.id,
+      outOfStockThreshold: this.outOfStockThreshold,
+      pricesIncludeTax: PatchValue.set(value),
+      seller: this.seller,
+      token: this.token,
+      trackInventory: this.trackInventory,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ChannelPatch withSeller(Seller? value) {
+    return ChannelPatch(
+      availableCurrencyCodes: this.availableCurrencyCodes,
+      availableLanguageCodes: this.availableLanguageCodes,
+      code: this.code,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      defaultCurrencyCode: this.defaultCurrencyCode,
+      defaultLanguageCode: this.defaultLanguageCode,
+      defaultShippingZone: this.defaultShippingZone,
+      defaultTaxZone: this.defaultTaxZone,
+      id: this.id,
+      outOfStockThreshold: this.outOfStockThreshold,
+      pricesIncludeTax: this.pricesIncludeTax,
+      seller: PatchValue.set(value),
+      token: this.token,
+      trackInventory: this.trackInventory,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ChannelPatch withToken(String value) {
+    return ChannelPatch(
+      availableCurrencyCodes: this.availableCurrencyCodes,
+      availableLanguageCodes: this.availableLanguageCodes,
+      code: this.code,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      defaultCurrencyCode: this.defaultCurrencyCode,
+      defaultLanguageCode: this.defaultLanguageCode,
+      defaultShippingZone: this.defaultShippingZone,
+      defaultTaxZone: this.defaultTaxZone,
+      id: this.id,
+      outOfStockThreshold: this.outOfStockThreshold,
+      pricesIncludeTax: this.pricesIncludeTax,
+      seller: this.seller,
+      token: PatchValue.set(value),
+      trackInventory: this.trackInventory,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ChannelPatch withTrackInventory(bool? value) {
+    return ChannelPatch(
+      availableCurrencyCodes: this.availableCurrencyCodes,
+      availableLanguageCodes: this.availableLanguageCodes,
+      code: this.code,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      defaultCurrencyCode: this.defaultCurrencyCode,
+      defaultLanguageCode: this.defaultLanguageCode,
+      defaultShippingZone: this.defaultShippingZone,
+      defaultTaxZone: this.defaultTaxZone,
+      id: this.id,
+      outOfStockThreshold: this.outOfStockThreshold,
+      pricesIncludeTax: this.pricesIncludeTax,
+      seller: this.seller,
+      token: this.token,
+      trackInventory: PatchValue.set(value),
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ChannelPatch withUpdatedAt(DateTime value) {
+    return ChannelPatch(
+      availableCurrencyCodes: this.availableCurrencyCodes,
+      availableLanguageCodes: this.availableLanguageCodes,
+      code: this.code,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      defaultCurrencyCode: this.defaultCurrencyCode,
+      defaultLanguageCode: this.defaultLanguageCode,
+      defaultShippingZone: this.defaultShippingZone,
+      defaultTaxZone: this.defaultTaxZone,
+      id: this.id,
+      outOfStockThreshold: this.outOfStockThreshold,
+      pricesIncludeTax: this.pricesIncludeTax,
+      seller: this.seller,
+      token: this.token,
+      trackInventory: this.trackInventory,
+      updatedAt: PatchValue.set(value),
     );
   }
 
   @override
-  String toString() {
-    return 'Channel(' +
-        'availableCurrencyCodes: ${availableCurrencyCodes}' +
-        ', ' +
-        'availableLanguageCodes: ${availableLanguageCodes}' +
-        ', ' +
-        'code: ${code}' +
-        ', ' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'currencyCode: ${currencyCode}' +
-        ', ' +
-        'customFields: ${customFields}' +
-        ', ' +
-        'defaultCurrencyCode: ${defaultCurrencyCode}' +
-        ', ' +
-        'defaultLanguageCode: ${defaultLanguageCode}' +
-        ', ' +
-        'defaultShippingZone: ${defaultShippingZone}' +
-        ', ' +
-        'defaultTaxZone: ${defaultTaxZone}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'outOfStockThreshold: ${outOfStockThreshold}' +
-        ', ' +
-        'pricesIncludeTax: ${pricesIncludeTax}' +
-        ', ' +
-        'seller: ${seller}' +
-        ', ' +
-        'token: ${token}' +
-        ', ' +
-        'trackInventory: ${trackInventory}' +
-        ', ' +
-        'updatedAt: ${updatedAt})';
+  bool get isEmpty {
+    return availableCurrencyCodes.isUnchanged &&
+        availableLanguageCodes.isUnchanged &&
+        code.isUnchanged &&
+        createdAt.isUnchanged &&
+        currencyCode.isUnchanged &&
+        customFields.isUnchanged &&
+        defaultCurrencyCode.isUnchanged &&
+        defaultLanguageCode.isUnchanged &&
+        defaultShippingZone.isUnchanged &&
+        defaultTaxZone.isUnchanged &&
+        id.isUnchanged &&
+        outOfStockThreshold.isUnchanged &&
+        pricesIncludeTax.isUnchanged &&
+        seller.isUnchanged &&
+        token.isUnchanged &&
+        trackInventory.isUnchanged &&
+        updatedAt.isUnchanged;
   }
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$ChannelToJson(this);
-    _sanitizeJson(data);
-    return data;
+  @override
+  bool get isNotEmpty {
+    return !isEmpty;
   }
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  @override
+  Set<String> get changedPaths {
+    final paths = <String>{};
+    for (final pointer in this.availableCurrencyCodes.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Channel.availableCurrencyCodesPointer
+            : '${Channel.availableCurrencyCodesPointer}$pointer',
+      );
     }
-    return json;
-  }
-}
-
-extension ChannelPropertyHelpers on Channel {
-  bool get hasAvailableCurrencyCodes {
-    return this.availableCurrencyCodes.isNotEmpty;
-  }
-
-  bool get noAvailableCurrencyCodes {
-    return this.availableCurrencyCodes.isEmpty;
-  }
-
-  List<LanguageCode> get availableLanguageCodesRequired {
-    return this.availableLanguageCodes ??
-        (throw StateError('availableLanguageCodes is required but was null'));
-  }
-
-  bool get hasAvailableLanguageCodes {
-    return this.availableLanguageCodes?.isNotEmpty ?? false;
-  }
-
-  bool get noAvailableLanguageCodes {
-    return this.availableLanguageCodes?.isEmpty ?? true;
-  }
-
-  bool get hasCode {
-    return this.code.isNotEmpty;
-  }
-
-  bool get noCode {
-    return this.code.isEmpty;
-  }
-
-  bool get isCurrencyCodeAed {
-    return this.currencyCode == CurrencyCode.aed;
-  }
-
-  bool get isCurrencyCodeAfn {
-    return this.currencyCode == CurrencyCode.afn;
-  }
-
-  bool get isCurrencyCodeAll {
-    return this.currencyCode == CurrencyCode.all;
-  }
-
-  bool get isCurrencyCodeAmd {
-    return this.currencyCode == CurrencyCode.amd;
-  }
-
-  bool get isCurrencyCodeAng {
-    return this.currencyCode == CurrencyCode.ang;
-  }
-
-  bool get isCurrencyCodeAoa {
-    return this.currencyCode == CurrencyCode.aoa;
-  }
-
-  bool get isCurrencyCodeArs {
-    return this.currencyCode == CurrencyCode.ars;
-  }
-
-  bool get isCurrencyCodeAud {
-    return this.currencyCode == CurrencyCode.aud;
-  }
-
-  bool get isCurrencyCodeAwg {
-    return this.currencyCode == CurrencyCode.awg;
-  }
-
-  bool get isCurrencyCodeAzn {
-    return this.currencyCode == CurrencyCode.azn;
-  }
-
-  bool get isCurrencyCodeBam {
-    return this.currencyCode == CurrencyCode.bam;
-  }
-
-  bool get isCurrencyCodeBbd {
-    return this.currencyCode == CurrencyCode.bbd;
-  }
-
-  bool get isCurrencyCodeBdt {
-    return this.currencyCode == CurrencyCode.bdt;
-  }
-
-  bool get isCurrencyCodeBgn {
-    return this.currencyCode == CurrencyCode.bgn;
-  }
-
-  bool get isCurrencyCodeBhd {
-    return this.currencyCode == CurrencyCode.bhd;
-  }
-
-  bool get isCurrencyCodeBif {
-    return this.currencyCode == CurrencyCode.bif;
-  }
-
-  bool get isCurrencyCodeBmd {
-    return this.currencyCode == CurrencyCode.bmd;
-  }
-
-  bool get isCurrencyCodeBnd {
-    return this.currencyCode == CurrencyCode.bnd;
-  }
-
-  bool get isCurrencyCodeBob {
-    return this.currencyCode == CurrencyCode.bob;
-  }
-
-  bool get isCurrencyCodeBrl {
-    return this.currencyCode == CurrencyCode.brl;
-  }
-
-  bool get isCurrencyCodeBsd {
-    return this.currencyCode == CurrencyCode.bsd;
-  }
-
-  bool get isCurrencyCodeBtn {
-    return this.currencyCode == CurrencyCode.btn;
-  }
-
-  bool get isCurrencyCodeBwp {
-    return this.currencyCode == CurrencyCode.bwp;
-  }
-
-  bool get isCurrencyCodeByn {
-    return this.currencyCode == CurrencyCode.byn;
-  }
-
-  bool get isCurrencyCodeBzd {
-    return this.currencyCode == CurrencyCode.bzd;
-  }
-
-  bool get isCurrencyCodeCad {
-    return this.currencyCode == CurrencyCode.cad;
-  }
-
-  bool get isCurrencyCodeCdf {
-    return this.currencyCode == CurrencyCode.cdf;
-  }
-
-  bool get isCurrencyCodeChf {
-    return this.currencyCode == CurrencyCode.chf;
-  }
-
-  bool get isCurrencyCodeClp {
-    return this.currencyCode == CurrencyCode.clp;
-  }
-
-  bool get isCurrencyCodeCny {
-    return this.currencyCode == CurrencyCode.cny;
-  }
-
-  bool get isCurrencyCodeCop {
-    return this.currencyCode == CurrencyCode.cop;
-  }
-
-  bool get isCurrencyCodeCrc {
-    return this.currencyCode == CurrencyCode.crc;
-  }
-
-  bool get isCurrencyCodeCuc {
-    return this.currencyCode == CurrencyCode.cuc;
-  }
-
-  bool get isCurrencyCodeCup {
-    return this.currencyCode == CurrencyCode.cup;
-  }
-
-  bool get isCurrencyCodeCve {
-    return this.currencyCode == CurrencyCode.cve;
-  }
-
-  bool get isCurrencyCodeCzk {
-    return this.currencyCode == CurrencyCode.czk;
-  }
-
-  bool get isCurrencyCodeDjf {
-    return this.currencyCode == CurrencyCode.djf;
-  }
-
-  bool get isCurrencyCodeDkk {
-    return this.currencyCode == CurrencyCode.dkk;
-  }
-
-  bool get isCurrencyCodeDop {
-    return this.currencyCode == CurrencyCode.dop;
-  }
-
-  bool get isCurrencyCodeDzd {
-    return this.currencyCode == CurrencyCode.dzd;
-  }
-
-  bool get isCurrencyCodeEgp {
-    return this.currencyCode == CurrencyCode.egp;
-  }
-
-  bool get isCurrencyCodeErn {
-    return this.currencyCode == CurrencyCode.ern;
-  }
-
-  bool get isCurrencyCodeEtb {
-    return this.currencyCode == CurrencyCode.etb;
-  }
-
-  bool get isCurrencyCodeEur {
-    return this.currencyCode == CurrencyCode.eur;
-  }
-
-  bool get isCurrencyCodeFjd {
-    return this.currencyCode == CurrencyCode.fjd;
-  }
-
-  bool get isCurrencyCodeFkp {
-    return this.currencyCode == CurrencyCode.fkp;
-  }
-
-  bool get isCurrencyCodeGbp {
-    return this.currencyCode == CurrencyCode.gbp;
-  }
-
-  bool get isCurrencyCodeGel {
-    return this.currencyCode == CurrencyCode.gel;
-  }
-
-  bool get isCurrencyCodeGhs {
-    return this.currencyCode == CurrencyCode.ghs;
-  }
-
-  bool get isCurrencyCodeGip {
-    return this.currencyCode == CurrencyCode.gip;
-  }
-
-  bool get isCurrencyCodeGmd {
-    return this.currencyCode == CurrencyCode.gmd;
-  }
-
-  bool get isCurrencyCodeGnf {
-    return this.currencyCode == CurrencyCode.gnf;
-  }
-
-  bool get isCurrencyCodeGtq {
-    return this.currencyCode == CurrencyCode.gtq;
-  }
-
-  bool get isCurrencyCodeGyd {
-    return this.currencyCode == CurrencyCode.gyd;
-  }
-
-  bool get isCurrencyCodeHkd {
-    return this.currencyCode == CurrencyCode.hkd;
-  }
-
-  bool get isCurrencyCodeHnl {
-    return this.currencyCode == CurrencyCode.hnl;
-  }
-
-  bool get isCurrencyCodeHrk {
-    return this.currencyCode == CurrencyCode.hrk;
-  }
-
-  bool get isCurrencyCodeHtg {
-    return this.currencyCode == CurrencyCode.htg;
-  }
-
-  bool get isCurrencyCodeHuf {
-    return this.currencyCode == CurrencyCode.huf;
-  }
-
-  bool get isCurrencyCodeIdr {
-    return this.currencyCode == CurrencyCode.idr;
-  }
-
-  bool get isCurrencyCodeIls {
-    return this.currencyCode == CurrencyCode.ils;
-  }
-
-  bool get isCurrencyCodeInr {
-    return this.currencyCode == CurrencyCode.inr;
-  }
-
-  bool get isCurrencyCodeIqd {
-    return this.currencyCode == CurrencyCode.iqd;
-  }
-
-  bool get isCurrencyCodeIrr {
-    return this.currencyCode == CurrencyCode.irr;
-  }
-
-  bool get isCurrencyCodeIsk {
-    return this.currencyCode == CurrencyCode.isk;
-  }
-
-  bool get isCurrencyCodeJmd {
-    return this.currencyCode == CurrencyCode.jmd;
-  }
-
-  bool get isCurrencyCodeJod {
-    return this.currencyCode == CurrencyCode.jod;
-  }
-
-  bool get isCurrencyCodeJpy {
-    return this.currencyCode == CurrencyCode.jpy;
-  }
-
-  bool get isCurrencyCodeKes {
-    return this.currencyCode == CurrencyCode.kes;
-  }
-
-  bool get isCurrencyCodeKgs {
-    return this.currencyCode == CurrencyCode.kgs;
-  }
-
-  bool get isCurrencyCodeKhr {
-    return this.currencyCode == CurrencyCode.khr;
-  }
-
-  bool get isCurrencyCodeKmf {
-    return this.currencyCode == CurrencyCode.kmf;
-  }
-
-  bool get isCurrencyCodeKpw {
-    return this.currencyCode == CurrencyCode.kpw;
-  }
-
-  bool get isCurrencyCodeKrw {
-    return this.currencyCode == CurrencyCode.krw;
-  }
-
-  bool get isCurrencyCodeKwd {
-    return this.currencyCode == CurrencyCode.kwd;
-  }
-
-  bool get isCurrencyCodeKyd {
-    return this.currencyCode == CurrencyCode.kyd;
-  }
-
-  bool get isCurrencyCodeKzt {
-    return this.currencyCode == CurrencyCode.kzt;
-  }
-
-  bool get isCurrencyCodeLak {
-    return this.currencyCode == CurrencyCode.lak;
-  }
-
-  bool get isCurrencyCodeLbp {
-    return this.currencyCode == CurrencyCode.lbp;
-  }
-
-  bool get isCurrencyCodeLkr {
-    return this.currencyCode == CurrencyCode.lkr;
-  }
-
-  bool get isCurrencyCodeLrd {
-    return this.currencyCode == CurrencyCode.lrd;
-  }
-
-  bool get isCurrencyCodeLsl {
-    return this.currencyCode == CurrencyCode.lsl;
-  }
-
-  bool get isCurrencyCodeLyd {
-    return this.currencyCode == CurrencyCode.lyd;
-  }
-
-  bool get isCurrencyCodeMad {
-    return this.currencyCode == CurrencyCode.mad;
-  }
-
-  bool get isCurrencyCodeMdl {
-    return this.currencyCode == CurrencyCode.mdl;
-  }
-
-  bool get isCurrencyCodeMga {
-    return this.currencyCode == CurrencyCode.mga;
-  }
-
-  bool get isCurrencyCodeMkd {
-    return this.currencyCode == CurrencyCode.mkd;
-  }
-
-  bool get isCurrencyCodeMmk {
-    return this.currencyCode == CurrencyCode.mmk;
-  }
-
-  bool get isCurrencyCodeMnt {
-    return this.currencyCode == CurrencyCode.mnt;
-  }
-
-  bool get isCurrencyCodeMop {
-    return this.currencyCode == CurrencyCode.mop;
-  }
-
-  bool get isCurrencyCodeMru {
-    return this.currencyCode == CurrencyCode.mru;
-  }
-
-  bool get isCurrencyCodeMur {
-    return this.currencyCode == CurrencyCode.mur;
-  }
-
-  bool get isCurrencyCodeMvr {
-    return this.currencyCode == CurrencyCode.mvr;
-  }
-
-  bool get isCurrencyCodeMwk {
-    return this.currencyCode == CurrencyCode.mwk;
-  }
-
-  bool get isCurrencyCodeMxn {
-    return this.currencyCode == CurrencyCode.mxn;
-  }
-
-  bool get isCurrencyCodeMyr {
-    return this.currencyCode == CurrencyCode.myr;
-  }
-
-  bool get isCurrencyCodeMzn {
-    return this.currencyCode == CurrencyCode.mzn;
-  }
-
-  bool get isCurrencyCodeNad {
-    return this.currencyCode == CurrencyCode.nad;
-  }
-
-  bool get isCurrencyCodeNgn {
-    return this.currencyCode == CurrencyCode.ngn;
-  }
-
-  bool get isCurrencyCodeNio {
-    return this.currencyCode == CurrencyCode.nio;
-  }
-
-  bool get isCurrencyCodeNok {
-    return this.currencyCode == CurrencyCode.nok;
-  }
-
-  bool get isCurrencyCodeNpr {
-    return this.currencyCode == CurrencyCode.npr;
-  }
-
-  bool get isCurrencyCodeNzd {
-    return this.currencyCode == CurrencyCode.nzd;
-  }
-
-  bool get isCurrencyCodeOmr {
-    return this.currencyCode == CurrencyCode.omr;
-  }
-
-  bool get isCurrencyCodePab {
-    return this.currencyCode == CurrencyCode.pab;
-  }
-
-  bool get isCurrencyCodePen {
-    return this.currencyCode == CurrencyCode.pen;
-  }
-
-  bool get isCurrencyCodePgk {
-    return this.currencyCode == CurrencyCode.pgk;
-  }
-
-  bool get isCurrencyCodePhp {
-    return this.currencyCode == CurrencyCode.php;
-  }
-
-  bool get isCurrencyCodePkr {
-    return this.currencyCode == CurrencyCode.pkr;
-  }
-
-  bool get isCurrencyCodePln {
-    return this.currencyCode == CurrencyCode.pln;
-  }
-
-  bool get isCurrencyCodePyg {
-    return this.currencyCode == CurrencyCode.pyg;
-  }
-
-  bool get isCurrencyCodeQar {
-    return this.currencyCode == CurrencyCode.qar;
-  }
-
-  bool get isCurrencyCodeRon {
-    return this.currencyCode == CurrencyCode.ron;
-  }
-
-  bool get isCurrencyCodeRsd {
-    return this.currencyCode == CurrencyCode.rsd;
-  }
-
-  bool get isCurrencyCodeRub {
-    return this.currencyCode == CurrencyCode.rub;
-  }
-
-  bool get isCurrencyCodeRwf {
-    return this.currencyCode == CurrencyCode.rwf;
-  }
-
-  bool get isCurrencyCodeSar {
-    return this.currencyCode == CurrencyCode.sar;
-  }
-
-  bool get isCurrencyCodeSbd {
-    return this.currencyCode == CurrencyCode.sbd;
-  }
-
-  bool get isCurrencyCodeScr {
-    return this.currencyCode == CurrencyCode.scr;
-  }
-
-  bool get isCurrencyCodeSdg {
-    return this.currencyCode == CurrencyCode.sdg;
-  }
-
-  bool get isCurrencyCodeSek {
-    return this.currencyCode == CurrencyCode.sek;
-  }
-
-  bool get isCurrencyCodeSgd {
-    return this.currencyCode == CurrencyCode.sgd;
-  }
-
-  bool get isCurrencyCodeShp {
-    return this.currencyCode == CurrencyCode.shp;
-  }
-
-  bool get isCurrencyCodeSll {
-    return this.currencyCode == CurrencyCode.sll;
-  }
-
-  bool get isCurrencyCodeSos {
-    return this.currencyCode == CurrencyCode.sos;
-  }
-
-  bool get isCurrencyCodeSrd {
-    return this.currencyCode == CurrencyCode.srd;
-  }
-
-  bool get isCurrencyCodeSsp {
-    return this.currencyCode == CurrencyCode.ssp;
-  }
-
-  bool get isCurrencyCodeStn {
-    return this.currencyCode == CurrencyCode.stn;
-  }
-
-  bool get isCurrencyCodeSvc {
-    return this.currencyCode == CurrencyCode.svc;
-  }
-
-  bool get isCurrencyCodeSyp {
-    return this.currencyCode == CurrencyCode.syp;
-  }
-
-  bool get isCurrencyCodeSzl {
-    return this.currencyCode == CurrencyCode.szl;
-  }
-
-  bool get isCurrencyCodeThb {
-    return this.currencyCode == CurrencyCode.thb;
-  }
-
-  bool get isCurrencyCodeTjs {
-    return this.currencyCode == CurrencyCode.tjs;
-  }
-
-  bool get isCurrencyCodeTmt {
-    return this.currencyCode == CurrencyCode.tmt;
-  }
-
-  bool get isCurrencyCodeTnd {
-    return this.currencyCode == CurrencyCode.tnd;
-  }
-
-  bool get isCurrencyCodeTop {
-    return this.currencyCode == CurrencyCode.top;
-  }
-
-  bool get isCurrencyCodeTry_ {
-    return this.currencyCode == CurrencyCode.try_;
-  }
-
-  bool get isCurrencyCodeTtd {
-    return this.currencyCode == CurrencyCode.ttd;
-  }
-
-  bool get isCurrencyCodeTwd {
-    return this.currencyCode == CurrencyCode.twd;
-  }
-
-  bool get isCurrencyCodeTzs {
-    return this.currencyCode == CurrencyCode.tzs;
-  }
-
-  bool get isCurrencyCodeUah {
-    return this.currencyCode == CurrencyCode.uah;
-  }
-
-  bool get isCurrencyCodeUgx {
-    return this.currencyCode == CurrencyCode.ugx;
-  }
-
-  bool get isCurrencyCodeUsd {
-    return this.currencyCode == CurrencyCode.usd;
-  }
-
-  bool get isCurrencyCodeUyu {
-    return this.currencyCode == CurrencyCode.uyu;
-  }
-
-  bool get isCurrencyCodeUzs {
-    return this.currencyCode == CurrencyCode.uzs;
-  }
-
-  bool get isCurrencyCodeVes {
-    return this.currencyCode == CurrencyCode.ves;
-  }
-
-  bool get isCurrencyCodeVnd {
-    return this.currencyCode == CurrencyCode.vnd;
-  }
-
-  bool get isCurrencyCodeVuv {
-    return this.currencyCode == CurrencyCode.vuv;
-  }
-
-  bool get isCurrencyCodeWst {
-    return this.currencyCode == CurrencyCode.wst;
-  }
-
-  bool get isCurrencyCodeXaf {
-    return this.currencyCode == CurrencyCode.xaf;
-  }
-
-  bool get isCurrencyCodeXcd {
-    return this.currencyCode == CurrencyCode.xcd;
-  }
-
-  bool get isCurrencyCodeXof {
-    return this.currencyCode == CurrencyCode.xof;
-  }
-
-  bool get isCurrencyCodeXpf {
-    return this.currencyCode == CurrencyCode.xpf;
-  }
-
-  bool get isCurrencyCodeYer {
-    return this.currencyCode == CurrencyCode.yer;
-  }
-
-  bool get isCurrencyCodeZar {
-    return this.currencyCode == CurrencyCode.zar;
-  }
-
-  bool get isCurrencyCodeZmw {
-    return this.currencyCode == CurrencyCode.zmw;
-  }
-
-  bool get isCurrencyCodeZwl {
-    return this.currencyCode == CurrencyCode.zwl;
-  }
-
-  Map<String, dynamic> get customFieldsRequired {
-    return this.customFields ??
-        (throw StateError('customFields is required but was null'));
-  }
-
-  bool get hasCustomFields {
-    return this.customFields?.isNotEmpty ?? false;
-  }
-
-  bool get noCustomFields {
-    return this.customFields?.isEmpty ?? true;
-  }
-
-  bool get isDefaultCurrencyCodeAed {
-    return this.defaultCurrencyCode == CurrencyCode.aed;
-  }
-
-  bool get isDefaultCurrencyCodeAfn {
-    return this.defaultCurrencyCode == CurrencyCode.afn;
-  }
-
-  bool get isDefaultCurrencyCodeAll {
-    return this.defaultCurrencyCode == CurrencyCode.all;
-  }
-
-  bool get isDefaultCurrencyCodeAmd {
-    return this.defaultCurrencyCode == CurrencyCode.amd;
-  }
-
-  bool get isDefaultCurrencyCodeAng {
-    return this.defaultCurrencyCode == CurrencyCode.ang;
-  }
-
-  bool get isDefaultCurrencyCodeAoa {
-    return this.defaultCurrencyCode == CurrencyCode.aoa;
-  }
-
-  bool get isDefaultCurrencyCodeArs {
-    return this.defaultCurrencyCode == CurrencyCode.ars;
-  }
-
-  bool get isDefaultCurrencyCodeAud {
-    return this.defaultCurrencyCode == CurrencyCode.aud;
-  }
-
-  bool get isDefaultCurrencyCodeAwg {
-    return this.defaultCurrencyCode == CurrencyCode.awg;
-  }
-
-  bool get isDefaultCurrencyCodeAzn {
-    return this.defaultCurrencyCode == CurrencyCode.azn;
-  }
-
-  bool get isDefaultCurrencyCodeBam {
-    return this.defaultCurrencyCode == CurrencyCode.bam;
-  }
-
-  bool get isDefaultCurrencyCodeBbd {
-    return this.defaultCurrencyCode == CurrencyCode.bbd;
-  }
-
-  bool get isDefaultCurrencyCodeBdt {
-    return this.defaultCurrencyCode == CurrencyCode.bdt;
-  }
-
-  bool get isDefaultCurrencyCodeBgn {
-    return this.defaultCurrencyCode == CurrencyCode.bgn;
-  }
-
-  bool get isDefaultCurrencyCodeBhd {
-    return this.defaultCurrencyCode == CurrencyCode.bhd;
-  }
-
-  bool get isDefaultCurrencyCodeBif {
-    return this.defaultCurrencyCode == CurrencyCode.bif;
-  }
-
-  bool get isDefaultCurrencyCodeBmd {
-    return this.defaultCurrencyCode == CurrencyCode.bmd;
-  }
-
-  bool get isDefaultCurrencyCodeBnd {
-    return this.defaultCurrencyCode == CurrencyCode.bnd;
-  }
-
-  bool get isDefaultCurrencyCodeBob {
-    return this.defaultCurrencyCode == CurrencyCode.bob;
-  }
-
-  bool get isDefaultCurrencyCodeBrl {
-    return this.defaultCurrencyCode == CurrencyCode.brl;
-  }
-
-  bool get isDefaultCurrencyCodeBsd {
-    return this.defaultCurrencyCode == CurrencyCode.bsd;
-  }
-
-  bool get isDefaultCurrencyCodeBtn {
-    return this.defaultCurrencyCode == CurrencyCode.btn;
-  }
-
-  bool get isDefaultCurrencyCodeBwp {
-    return this.defaultCurrencyCode == CurrencyCode.bwp;
-  }
-
-  bool get isDefaultCurrencyCodeByn {
-    return this.defaultCurrencyCode == CurrencyCode.byn;
-  }
-
-  bool get isDefaultCurrencyCodeBzd {
-    return this.defaultCurrencyCode == CurrencyCode.bzd;
-  }
-
-  bool get isDefaultCurrencyCodeCad {
-    return this.defaultCurrencyCode == CurrencyCode.cad;
-  }
-
-  bool get isDefaultCurrencyCodeCdf {
-    return this.defaultCurrencyCode == CurrencyCode.cdf;
-  }
-
-  bool get isDefaultCurrencyCodeChf {
-    return this.defaultCurrencyCode == CurrencyCode.chf;
-  }
-
-  bool get isDefaultCurrencyCodeClp {
-    return this.defaultCurrencyCode == CurrencyCode.clp;
-  }
-
-  bool get isDefaultCurrencyCodeCny {
-    return this.defaultCurrencyCode == CurrencyCode.cny;
-  }
-
-  bool get isDefaultCurrencyCodeCop {
-    return this.defaultCurrencyCode == CurrencyCode.cop;
-  }
-
-  bool get isDefaultCurrencyCodeCrc {
-    return this.defaultCurrencyCode == CurrencyCode.crc;
-  }
-
-  bool get isDefaultCurrencyCodeCuc {
-    return this.defaultCurrencyCode == CurrencyCode.cuc;
-  }
-
-  bool get isDefaultCurrencyCodeCup {
-    return this.defaultCurrencyCode == CurrencyCode.cup;
-  }
-
-  bool get isDefaultCurrencyCodeCve {
-    return this.defaultCurrencyCode == CurrencyCode.cve;
-  }
-
-  bool get isDefaultCurrencyCodeCzk {
-    return this.defaultCurrencyCode == CurrencyCode.czk;
-  }
-
-  bool get isDefaultCurrencyCodeDjf {
-    return this.defaultCurrencyCode == CurrencyCode.djf;
-  }
-
-  bool get isDefaultCurrencyCodeDkk {
-    return this.defaultCurrencyCode == CurrencyCode.dkk;
-  }
-
-  bool get isDefaultCurrencyCodeDop {
-    return this.defaultCurrencyCode == CurrencyCode.dop;
-  }
-
-  bool get isDefaultCurrencyCodeDzd {
-    return this.defaultCurrencyCode == CurrencyCode.dzd;
-  }
-
-  bool get isDefaultCurrencyCodeEgp {
-    return this.defaultCurrencyCode == CurrencyCode.egp;
-  }
-
-  bool get isDefaultCurrencyCodeErn {
-    return this.defaultCurrencyCode == CurrencyCode.ern;
-  }
-
-  bool get isDefaultCurrencyCodeEtb {
-    return this.defaultCurrencyCode == CurrencyCode.etb;
-  }
-
-  bool get isDefaultCurrencyCodeEur {
-    return this.defaultCurrencyCode == CurrencyCode.eur;
-  }
-
-  bool get isDefaultCurrencyCodeFjd {
-    return this.defaultCurrencyCode == CurrencyCode.fjd;
-  }
-
-  bool get isDefaultCurrencyCodeFkp {
-    return this.defaultCurrencyCode == CurrencyCode.fkp;
-  }
-
-  bool get isDefaultCurrencyCodeGbp {
-    return this.defaultCurrencyCode == CurrencyCode.gbp;
-  }
-
-  bool get isDefaultCurrencyCodeGel {
-    return this.defaultCurrencyCode == CurrencyCode.gel;
-  }
-
-  bool get isDefaultCurrencyCodeGhs {
-    return this.defaultCurrencyCode == CurrencyCode.ghs;
-  }
-
-  bool get isDefaultCurrencyCodeGip {
-    return this.defaultCurrencyCode == CurrencyCode.gip;
-  }
-
-  bool get isDefaultCurrencyCodeGmd {
-    return this.defaultCurrencyCode == CurrencyCode.gmd;
-  }
-
-  bool get isDefaultCurrencyCodeGnf {
-    return this.defaultCurrencyCode == CurrencyCode.gnf;
-  }
-
-  bool get isDefaultCurrencyCodeGtq {
-    return this.defaultCurrencyCode == CurrencyCode.gtq;
-  }
-
-  bool get isDefaultCurrencyCodeGyd {
-    return this.defaultCurrencyCode == CurrencyCode.gyd;
-  }
-
-  bool get isDefaultCurrencyCodeHkd {
-    return this.defaultCurrencyCode == CurrencyCode.hkd;
-  }
-
-  bool get isDefaultCurrencyCodeHnl {
-    return this.defaultCurrencyCode == CurrencyCode.hnl;
-  }
-
-  bool get isDefaultCurrencyCodeHrk {
-    return this.defaultCurrencyCode == CurrencyCode.hrk;
-  }
-
-  bool get isDefaultCurrencyCodeHtg {
-    return this.defaultCurrencyCode == CurrencyCode.htg;
-  }
-
-  bool get isDefaultCurrencyCodeHuf {
-    return this.defaultCurrencyCode == CurrencyCode.huf;
-  }
-
-  bool get isDefaultCurrencyCodeIdr {
-    return this.defaultCurrencyCode == CurrencyCode.idr;
-  }
-
-  bool get isDefaultCurrencyCodeIls {
-    return this.defaultCurrencyCode == CurrencyCode.ils;
-  }
-
-  bool get isDefaultCurrencyCodeInr {
-    return this.defaultCurrencyCode == CurrencyCode.inr;
-  }
-
-  bool get isDefaultCurrencyCodeIqd {
-    return this.defaultCurrencyCode == CurrencyCode.iqd;
-  }
-
-  bool get isDefaultCurrencyCodeIrr {
-    return this.defaultCurrencyCode == CurrencyCode.irr;
-  }
-
-  bool get isDefaultCurrencyCodeIsk {
-    return this.defaultCurrencyCode == CurrencyCode.isk;
-  }
-
-  bool get isDefaultCurrencyCodeJmd {
-    return this.defaultCurrencyCode == CurrencyCode.jmd;
-  }
-
-  bool get isDefaultCurrencyCodeJod {
-    return this.defaultCurrencyCode == CurrencyCode.jod;
-  }
-
-  bool get isDefaultCurrencyCodeJpy {
-    return this.defaultCurrencyCode == CurrencyCode.jpy;
-  }
-
-  bool get isDefaultCurrencyCodeKes {
-    return this.defaultCurrencyCode == CurrencyCode.kes;
-  }
-
-  bool get isDefaultCurrencyCodeKgs {
-    return this.defaultCurrencyCode == CurrencyCode.kgs;
-  }
-
-  bool get isDefaultCurrencyCodeKhr {
-    return this.defaultCurrencyCode == CurrencyCode.khr;
-  }
-
-  bool get isDefaultCurrencyCodeKmf {
-    return this.defaultCurrencyCode == CurrencyCode.kmf;
-  }
-
-  bool get isDefaultCurrencyCodeKpw {
-    return this.defaultCurrencyCode == CurrencyCode.kpw;
-  }
-
-  bool get isDefaultCurrencyCodeKrw {
-    return this.defaultCurrencyCode == CurrencyCode.krw;
-  }
-
-  bool get isDefaultCurrencyCodeKwd {
-    return this.defaultCurrencyCode == CurrencyCode.kwd;
-  }
-
-  bool get isDefaultCurrencyCodeKyd {
-    return this.defaultCurrencyCode == CurrencyCode.kyd;
-  }
-
-  bool get isDefaultCurrencyCodeKzt {
-    return this.defaultCurrencyCode == CurrencyCode.kzt;
-  }
-
-  bool get isDefaultCurrencyCodeLak {
-    return this.defaultCurrencyCode == CurrencyCode.lak;
-  }
-
-  bool get isDefaultCurrencyCodeLbp {
-    return this.defaultCurrencyCode == CurrencyCode.lbp;
-  }
-
-  bool get isDefaultCurrencyCodeLkr {
-    return this.defaultCurrencyCode == CurrencyCode.lkr;
-  }
-
-  bool get isDefaultCurrencyCodeLrd {
-    return this.defaultCurrencyCode == CurrencyCode.lrd;
-  }
-
-  bool get isDefaultCurrencyCodeLsl {
-    return this.defaultCurrencyCode == CurrencyCode.lsl;
-  }
-
-  bool get isDefaultCurrencyCodeLyd {
-    return this.defaultCurrencyCode == CurrencyCode.lyd;
-  }
-
-  bool get isDefaultCurrencyCodeMad {
-    return this.defaultCurrencyCode == CurrencyCode.mad;
-  }
-
-  bool get isDefaultCurrencyCodeMdl {
-    return this.defaultCurrencyCode == CurrencyCode.mdl;
-  }
-
-  bool get isDefaultCurrencyCodeMga {
-    return this.defaultCurrencyCode == CurrencyCode.mga;
-  }
-
-  bool get isDefaultCurrencyCodeMkd {
-    return this.defaultCurrencyCode == CurrencyCode.mkd;
-  }
-
-  bool get isDefaultCurrencyCodeMmk {
-    return this.defaultCurrencyCode == CurrencyCode.mmk;
-  }
-
-  bool get isDefaultCurrencyCodeMnt {
-    return this.defaultCurrencyCode == CurrencyCode.mnt;
-  }
-
-  bool get isDefaultCurrencyCodeMop {
-    return this.defaultCurrencyCode == CurrencyCode.mop;
-  }
-
-  bool get isDefaultCurrencyCodeMru {
-    return this.defaultCurrencyCode == CurrencyCode.mru;
-  }
-
-  bool get isDefaultCurrencyCodeMur {
-    return this.defaultCurrencyCode == CurrencyCode.mur;
-  }
-
-  bool get isDefaultCurrencyCodeMvr {
-    return this.defaultCurrencyCode == CurrencyCode.mvr;
-  }
-
-  bool get isDefaultCurrencyCodeMwk {
-    return this.defaultCurrencyCode == CurrencyCode.mwk;
-  }
-
-  bool get isDefaultCurrencyCodeMxn {
-    return this.defaultCurrencyCode == CurrencyCode.mxn;
-  }
-
-  bool get isDefaultCurrencyCodeMyr {
-    return this.defaultCurrencyCode == CurrencyCode.myr;
-  }
-
-  bool get isDefaultCurrencyCodeMzn {
-    return this.defaultCurrencyCode == CurrencyCode.mzn;
-  }
-
-  bool get isDefaultCurrencyCodeNad {
-    return this.defaultCurrencyCode == CurrencyCode.nad;
-  }
-
-  bool get isDefaultCurrencyCodeNgn {
-    return this.defaultCurrencyCode == CurrencyCode.ngn;
-  }
-
-  bool get isDefaultCurrencyCodeNio {
-    return this.defaultCurrencyCode == CurrencyCode.nio;
-  }
-
-  bool get isDefaultCurrencyCodeNok {
-    return this.defaultCurrencyCode == CurrencyCode.nok;
-  }
-
-  bool get isDefaultCurrencyCodeNpr {
-    return this.defaultCurrencyCode == CurrencyCode.npr;
-  }
-
-  bool get isDefaultCurrencyCodeNzd {
-    return this.defaultCurrencyCode == CurrencyCode.nzd;
-  }
-
-  bool get isDefaultCurrencyCodeOmr {
-    return this.defaultCurrencyCode == CurrencyCode.omr;
-  }
-
-  bool get isDefaultCurrencyCodePab {
-    return this.defaultCurrencyCode == CurrencyCode.pab;
-  }
-
-  bool get isDefaultCurrencyCodePen {
-    return this.defaultCurrencyCode == CurrencyCode.pen;
-  }
-
-  bool get isDefaultCurrencyCodePgk {
-    return this.defaultCurrencyCode == CurrencyCode.pgk;
-  }
-
-  bool get isDefaultCurrencyCodePhp {
-    return this.defaultCurrencyCode == CurrencyCode.php;
-  }
-
-  bool get isDefaultCurrencyCodePkr {
-    return this.defaultCurrencyCode == CurrencyCode.pkr;
-  }
-
-  bool get isDefaultCurrencyCodePln {
-    return this.defaultCurrencyCode == CurrencyCode.pln;
-  }
-
-  bool get isDefaultCurrencyCodePyg {
-    return this.defaultCurrencyCode == CurrencyCode.pyg;
-  }
-
-  bool get isDefaultCurrencyCodeQar {
-    return this.defaultCurrencyCode == CurrencyCode.qar;
-  }
-
-  bool get isDefaultCurrencyCodeRon {
-    return this.defaultCurrencyCode == CurrencyCode.ron;
-  }
-
-  bool get isDefaultCurrencyCodeRsd {
-    return this.defaultCurrencyCode == CurrencyCode.rsd;
-  }
-
-  bool get isDefaultCurrencyCodeRub {
-    return this.defaultCurrencyCode == CurrencyCode.rub;
-  }
-
-  bool get isDefaultCurrencyCodeRwf {
-    return this.defaultCurrencyCode == CurrencyCode.rwf;
-  }
-
-  bool get isDefaultCurrencyCodeSar {
-    return this.defaultCurrencyCode == CurrencyCode.sar;
-  }
-
-  bool get isDefaultCurrencyCodeSbd {
-    return this.defaultCurrencyCode == CurrencyCode.sbd;
-  }
-
-  bool get isDefaultCurrencyCodeScr {
-    return this.defaultCurrencyCode == CurrencyCode.scr;
-  }
-
-  bool get isDefaultCurrencyCodeSdg {
-    return this.defaultCurrencyCode == CurrencyCode.sdg;
-  }
-
-  bool get isDefaultCurrencyCodeSek {
-    return this.defaultCurrencyCode == CurrencyCode.sek;
-  }
-
-  bool get isDefaultCurrencyCodeSgd {
-    return this.defaultCurrencyCode == CurrencyCode.sgd;
-  }
-
-  bool get isDefaultCurrencyCodeShp {
-    return this.defaultCurrencyCode == CurrencyCode.shp;
-  }
-
-  bool get isDefaultCurrencyCodeSll {
-    return this.defaultCurrencyCode == CurrencyCode.sll;
-  }
-
-  bool get isDefaultCurrencyCodeSos {
-    return this.defaultCurrencyCode == CurrencyCode.sos;
-  }
-
-  bool get isDefaultCurrencyCodeSrd {
-    return this.defaultCurrencyCode == CurrencyCode.srd;
-  }
-
-  bool get isDefaultCurrencyCodeSsp {
-    return this.defaultCurrencyCode == CurrencyCode.ssp;
-  }
-
-  bool get isDefaultCurrencyCodeStn {
-    return this.defaultCurrencyCode == CurrencyCode.stn;
-  }
-
-  bool get isDefaultCurrencyCodeSvc {
-    return this.defaultCurrencyCode == CurrencyCode.svc;
-  }
-
-  bool get isDefaultCurrencyCodeSyp {
-    return this.defaultCurrencyCode == CurrencyCode.syp;
-  }
-
-  bool get isDefaultCurrencyCodeSzl {
-    return this.defaultCurrencyCode == CurrencyCode.szl;
-  }
-
-  bool get isDefaultCurrencyCodeThb {
-    return this.defaultCurrencyCode == CurrencyCode.thb;
-  }
-
-  bool get isDefaultCurrencyCodeTjs {
-    return this.defaultCurrencyCode == CurrencyCode.tjs;
-  }
-
-  bool get isDefaultCurrencyCodeTmt {
-    return this.defaultCurrencyCode == CurrencyCode.tmt;
-  }
-
-  bool get isDefaultCurrencyCodeTnd {
-    return this.defaultCurrencyCode == CurrencyCode.tnd;
-  }
-
-  bool get isDefaultCurrencyCodeTop {
-    return this.defaultCurrencyCode == CurrencyCode.top;
-  }
-
-  bool get isDefaultCurrencyCodeTry_ {
-    return this.defaultCurrencyCode == CurrencyCode.try_;
-  }
-
-  bool get isDefaultCurrencyCodeTtd {
-    return this.defaultCurrencyCode == CurrencyCode.ttd;
-  }
-
-  bool get isDefaultCurrencyCodeTwd {
-    return this.defaultCurrencyCode == CurrencyCode.twd;
-  }
-
-  bool get isDefaultCurrencyCodeTzs {
-    return this.defaultCurrencyCode == CurrencyCode.tzs;
-  }
-
-  bool get isDefaultCurrencyCodeUah {
-    return this.defaultCurrencyCode == CurrencyCode.uah;
-  }
-
-  bool get isDefaultCurrencyCodeUgx {
-    return this.defaultCurrencyCode == CurrencyCode.ugx;
-  }
-
-  bool get isDefaultCurrencyCodeUsd {
-    return this.defaultCurrencyCode == CurrencyCode.usd;
-  }
-
-  bool get isDefaultCurrencyCodeUyu {
-    return this.defaultCurrencyCode == CurrencyCode.uyu;
-  }
-
-  bool get isDefaultCurrencyCodeUzs {
-    return this.defaultCurrencyCode == CurrencyCode.uzs;
-  }
-
-  bool get isDefaultCurrencyCodeVes {
-    return this.defaultCurrencyCode == CurrencyCode.ves;
-  }
-
-  bool get isDefaultCurrencyCodeVnd {
-    return this.defaultCurrencyCode == CurrencyCode.vnd;
-  }
-
-  bool get isDefaultCurrencyCodeVuv {
-    return this.defaultCurrencyCode == CurrencyCode.vuv;
-  }
-
-  bool get isDefaultCurrencyCodeWst {
-    return this.defaultCurrencyCode == CurrencyCode.wst;
-  }
-
-  bool get isDefaultCurrencyCodeXaf {
-    return this.defaultCurrencyCode == CurrencyCode.xaf;
-  }
-
-  bool get isDefaultCurrencyCodeXcd {
-    return this.defaultCurrencyCode == CurrencyCode.xcd;
-  }
-
-  bool get isDefaultCurrencyCodeXof {
-    return this.defaultCurrencyCode == CurrencyCode.xof;
-  }
-
-  bool get isDefaultCurrencyCodeXpf {
-    return this.defaultCurrencyCode == CurrencyCode.xpf;
-  }
-
-  bool get isDefaultCurrencyCodeYer {
-    return this.defaultCurrencyCode == CurrencyCode.yer;
-  }
-
-  bool get isDefaultCurrencyCodeZar {
-    return this.defaultCurrencyCode == CurrencyCode.zar;
-  }
-
-  bool get isDefaultCurrencyCodeZmw {
-    return this.defaultCurrencyCode == CurrencyCode.zmw;
-  }
-
-  bool get isDefaultCurrencyCodeZwl {
-    return this.defaultCurrencyCode == CurrencyCode.zwl;
-  }
-
-  bool get isDefaultLanguageCodeAf {
-    return this.defaultLanguageCode == LanguageCode.af;
-  }
-
-  bool get isDefaultLanguageCodeAk {
-    return this.defaultLanguageCode == LanguageCode.ak;
-  }
-
-  bool get isDefaultLanguageCodeAm {
-    return this.defaultLanguageCode == LanguageCode.am;
-  }
-
-  bool get isDefaultLanguageCodeAr {
-    return this.defaultLanguageCode == LanguageCode.ar;
-  }
-
-  bool get isDefaultLanguageCodeAs_ {
-    return this.defaultLanguageCode == LanguageCode.as_;
-  }
-
-  bool get isDefaultLanguageCodeAz {
-    return this.defaultLanguageCode == LanguageCode.az;
-  }
-
-  bool get isDefaultLanguageCodeBe {
-    return this.defaultLanguageCode == LanguageCode.be;
-  }
-
-  bool get isDefaultLanguageCodeBg {
-    return this.defaultLanguageCode == LanguageCode.bg;
-  }
-
-  bool get isDefaultLanguageCodeBm {
-    return this.defaultLanguageCode == LanguageCode.bm;
-  }
-
-  bool get isDefaultLanguageCodeBn {
-    return this.defaultLanguageCode == LanguageCode.bn;
-  }
-
-  bool get isDefaultLanguageCodeBo {
-    return this.defaultLanguageCode == LanguageCode.bo;
-  }
-
-  bool get isDefaultLanguageCodeBr {
-    return this.defaultLanguageCode == LanguageCode.br;
-  }
-
-  bool get isDefaultLanguageCodeBs {
-    return this.defaultLanguageCode == LanguageCode.bs;
-  }
-
-  bool get isDefaultLanguageCodeCa {
-    return this.defaultLanguageCode == LanguageCode.ca;
-  }
-
-  bool get isDefaultLanguageCodeCe {
-    return this.defaultLanguageCode == LanguageCode.ce;
-  }
-
-  bool get isDefaultLanguageCodeCo {
-    return this.defaultLanguageCode == LanguageCode.co;
-  }
-
-  bool get isDefaultLanguageCodeCs {
-    return this.defaultLanguageCode == LanguageCode.cs;
-  }
-
-  bool get isDefaultLanguageCodeCu {
-    return this.defaultLanguageCode == LanguageCode.cu;
-  }
-
-  bool get isDefaultLanguageCodeCy {
-    return this.defaultLanguageCode == LanguageCode.cy;
-  }
-
-  bool get isDefaultLanguageCodeDa {
-    return this.defaultLanguageCode == LanguageCode.da;
-  }
-
-  bool get isDefaultLanguageCodeDe {
-    return this.defaultLanguageCode == LanguageCode.de;
-  }
-
-  bool get isDefaultLanguageCodeDeAt {
-    return this.defaultLanguageCode == LanguageCode.deAt;
-  }
-
-  bool get isDefaultLanguageCodeDeCh {
-    return this.defaultLanguageCode == LanguageCode.deCh;
-  }
-
-  bool get isDefaultLanguageCodeDz {
-    return this.defaultLanguageCode == LanguageCode.dz;
-  }
-
-  bool get isDefaultLanguageCodeEe {
-    return this.defaultLanguageCode == LanguageCode.ee;
-  }
-
-  bool get isDefaultLanguageCodeEl {
-    return this.defaultLanguageCode == LanguageCode.el;
-  }
-
-  bool get isDefaultLanguageCodeEn {
-    return this.defaultLanguageCode == LanguageCode.en;
-  }
-
-  bool get isDefaultLanguageCodeEnAu {
-    return this.defaultLanguageCode == LanguageCode.enAu;
-  }
-
-  bool get isDefaultLanguageCodeEnCa {
-    return this.defaultLanguageCode == LanguageCode.enCa;
-  }
-
-  bool get isDefaultLanguageCodeEnGb {
-    return this.defaultLanguageCode == LanguageCode.enGb;
-  }
-
-  bool get isDefaultLanguageCodeEnUs {
-    return this.defaultLanguageCode == LanguageCode.enUs;
-  }
-
-  bool get isDefaultLanguageCodeEo {
-    return this.defaultLanguageCode == LanguageCode.eo;
-  }
-
-  bool get isDefaultLanguageCodeEs {
-    return this.defaultLanguageCode == LanguageCode.es;
-  }
-
-  bool get isDefaultLanguageCodeEsEs {
-    return this.defaultLanguageCode == LanguageCode.esEs;
-  }
-
-  bool get isDefaultLanguageCodeEsMx {
-    return this.defaultLanguageCode == LanguageCode.esMx;
-  }
-
-  bool get isDefaultLanguageCodeEt {
-    return this.defaultLanguageCode == LanguageCode.et;
-  }
-
-  bool get isDefaultLanguageCodeEu {
-    return this.defaultLanguageCode == LanguageCode.eu;
-  }
-
-  bool get isDefaultLanguageCodeFa {
-    return this.defaultLanguageCode == LanguageCode.fa;
-  }
-
-  bool get isDefaultLanguageCodeFaAf {
-    return this.defaultLanguageCode == LanguageCode.faAf;
-  }
-
-  bool get isDefaultLanguageCodeFf {
-    return this.defaultLanguageCode == LanguageCode.ff;
-  }
-
-  bool get isDefaultLanguageCodeFi {
-    return this.defaultLanguageCode == LanguageCode.fi;
-  }
-
-  bool get isDefaultLanguageCodeFo {
-    return this.defaultLanguageCode == LanguageCode.fo;
-  }
-
-  bool get isDefaultLanguageCodeFr {
-    return this.defaultLanguageCode == LanguageCode.fr;
-  }
-
-  bool get isDefaultLanguageCodeFrCa {
-    return this.defaultLanguageCode == LanguageCode.frCa;
-  }
-
-  bool get isDefaultLanguageCodeFrCh {
-    return this.defaultLanguageCode == LanguageCode.frCh;
-  }
-
-  bool get isDefaultLanguageCodeFy {
-    return this.defaultLanguageCode == LanguageCode.fy;
-  }
-
-  bool get isDefaultLanguageCodeGa {
-    return this.defaultLanguageCode == LanguageCode.ga;
-  }
-
-  bool get isDefaultLanguageCodeGd {
-    return this.defaultLanguageCode == LanguageCode.gd;
-  }
-
-  bool get isDefaultLanguageCodeGl {
-    return this.defaultLanguageCode == LanguageCode.gl;
-  }
-
-  bool get isDefaultLanguageCodeGu {
-    return this.defaultLanguageCode == LanguageCode.gu;
-  }
-
-  bool get isDefaultLanguageCodeGv {
-    return this.defaultLanguageCode == LanguageCode.gv;
-  }
-
-  bool get isDefaultLanguageCodeHa {
-    return this.defaultLanguageCode == LanguageCode.ha;
-  }
-
-  bool get isDefaultLanguageCodeHe {
-    return this.defaultLanguageCode == LanguageCode.he;
-  }
-
-  bool get isDefaultLanguageCodeHi {
-    return this.defaultLanguageCode == LanguageCode.hi;
-  }
-
-  bool get isDefaultLanguageCodeHr {
-    return this.defaultLanguageCode == LanguageCode.hr;
-  }
-
-  bool get isDefaultLanguageCodeHt {
-    return this.defaultLanguageCode == LanguageCode.ht;
-  }
-
-  bool get isDefaultLanguageCodeHu {
-    return this.defaultLanguageCode == LanguageCode.hu;
-  }
-
-  bool get isDefaultLanguageCodeHy {
-    return this.defaultLanguageCode == LanguageCode.hy;
-  }
-
-  bool get isDefaultLanguageCodeIa {
-    return this.defaultLanguageCode == LanguageCode.ia;
-  }
-
-  bool get isDefaultLanguageCodeId {
-    return this.defaultLanguageCode == LanguageCode.id;
-  }
-
-  bool get isDefaultLanguageCodeIg {
-    return this.defaultLanguageCode == LanguageCode.ig;
-  }
-
-  bool get isDefaultLanguageCodeIi {
-    return this.defaultLanguageCode == LanguageCode.ii;
-  }
-
-  bool get isDefaultLanguageCodeIs_ {
-    return this.defaultLanguageCode == LanguageCode.is_;
-  }
-
-  bool get isDefaultLanguageCodeIt {
-    return this.defaultLanguageCode == LanguageCode.it;
-  }
-
-  bool get isDefaultLanguageCodeJa {
-    return this.defaultLanguageCode == LanguageCode.ja;
-  }
-
-  bool get isDefaultLanguageCodeJv {
-    return this.defaultLanguageCode == LanguageCode.jv;
-  }
-
-  bool get isDefaultLanguageCodeKa {
-    return this.defaultLanguageCode == LanguageCode.ka;
-  }
-
-  bool get isDefaultLanguageCodeKi {
-    return this.defaultLanguageCode == LanguageCode.ki;
-  }
-
-  bool get isDefaultLanguageCodeKk {
-    return this.defaultLanguageCode == LanguageCode.kk;
-  }
-
-  bool get isDefaultLanguageCodeKl {
-    return this.defaultLanguageCode == LanguageCode.kl;
-  }
-
-  bool get isDefaultLanguageCodeKm {
-    return this.defaultLanguageCode == LanguageCode.km;
-  }
-
-  bool get isDefaultLanguageCodeKn {
-    return this.defaultLanguageCode == LanguageCode.kn;
-  }
-
-  bool get isDefaultLanguageCodeKo {
-    return this.defaultLanguageCode == LanguageCode.ko;
-  }
-
-  bool get isDefaultLanguageCodeKs {
-    return this.defaultLanguageCode == LanguageCode.ks;
-  }
-
-  bool get isDefaultLanguageCodeKu {
-    return this.defaultLanguageCode == LanguageCode.ku;
-  }
-
-  bool get isDefaultLanguageCodeKw {
-    return this.defaultLanguageCode == LanguageCode.kw;
-  }
-
-  bool get isDefaultLanguageCodeKy {
-    return this.defaultLanguageCode == LanguageCode.ky;
-  }
-
-  bool get isDefaultLanguageCodeLa {
-    return this.defaultLanguageCode == LanguageCode.la;
-  }
-
-  bool get isDefaultLanguageCodeLb {
-    return this.defaultLanguageCode == LanguageCode.lb;
-  }
-
-  bool get isDefaultLanguageCodeLg {
-    return this.defaultLanguageCode == LanguageCode.lg;
-  }
-
-  bool get isDefaultLanguageCodeLn {
-    return this.defaultLanguageCode == LanguageCode.ln;
-  }
-
-  bool get isDefaultLanguageCodeLo {
-    return this.defaultLanguageCode == LanguageCode.lo;
-  }
-
-  bool get isDefaultLanguageCodeLt {
-    return this.defaultLanguageCode == LanguageCode.lt;
-  }
-
-  bool get isDefaultLanguageCodeLu {
-    return this.defaultLanguageCode == LanguageCode.lu;
-  }
-
-  bool get isDefaultLanguageCodeLv {
-    return this.defaultLanguageCode == LanguageCode.lv;
-  }
-
-  bool get isDefaultLanguageCodeMg {
-    return this.defaultLanguageCode == LanguageCode.mg;
-  }
-
-  bool get isDefaultLanguageCodeMi {
-    return this.defaultLanguageCode == LanguageCode.mi;
-  }
-
-  bool get isDefaultLanguageCodeMk {
-    return this.defaultLanguageCode == LanguageCode.mk;
-  }
-
-  bool get isDefaultLanguageCodeMl {
-    return this.defaultLanguageCode == LanguageCode.ml;
-  }
-
-  bool get isDefaultLanguageCodeMn {
-    return this.defaultLanguageCode == LanguageCode.mn;
-  }
-
-  bool get isDefaultLanguageCodeMr {
-    return this.defaultLanguageCode == LanguageCode.mr;
-  }
-
-  bool get isDefaultLanguageCodeMs {
-    return this.defaultLanguageCode == LanguageCode.ms;
-  }
-
-  bool get isDefaultLanguageCodeMt {
-    return this.defaultLanguageCode == LanguageCode.mt;
-  }
-
-  bool get isDefaultLanguageCodeMy {
-    return this.defaultLanguageCode == LanguageCode.my;
-  }
-
-  bool get isDefaultLanguageCodeNb {
-    return this.defaultLanguageCode == LanguageCode.nb;
-  }
-
-  bool get isDefaultLanguageCodeNd {
-    return this.defaultLanguageCode == LanguageCode.nd;
-  }
-
-  bool get isDefaultLanguageCodeNe {
-    return this.defaultLanguageCode == LanguageCode.ne;
-  }
-
-  bool get isDefaultLanguageCodeNl {
-    return this.defaultLanguageCode == LanguageCode.nl;
-  }
-
-  bool get isDefaultLanguageCodeNlBe {
-    return this.defaultLanguageCode == LanguageCode.nlBe;
-  }
-
-  bool get isDefaultLanguageCodeNn {
-    return this.defaultLanguageCode == LanguageCode.nn;
-  }
-
-  bool get isDefaultLanguageCodeNy {
-    return this.defaultLanguageCode == LanguageCode.ny;
-  }
-
-  bool get isDefaultLanguageCodeOm {
-    return this.defaultLanguageCode == LanguageCode.om;
-  }
-
-  bool get isDefaultLanguageCodeOr {
-    return this.defaultLanguageCode == LanguageCode.or;
-  }
-
-  bool get isDefaultLanguageCodeOs {
-    return this.defaultLanguageCode == LanguageCode.os;
-  }
-
-  bool get isDefaultLanguageCodePa {
-    return this.defaultLanguageCode == LanguageCode.pa;
-  }
-
-  bool get isDefaultLanguageCodePl {
-    return this.defaultLanguageCode == LanguageCode.pl;
-  }
-
-  bool get isDefaultLanguageCodePs {
-    return this.defaultLanguageCode == LanguageCode.ps;
-  }
-
-  bool get isDefaultLanguageCodePt {
-    return this.defaultLanguageCode == LanguageCode.pt;
-  }
-
-  bool get isDefaultLanguageCodePtBr {
-    return this.defaultLanguageCode == LanguageCode.ptBr;
-  }
-
-  bool get isDefaultLanguageCodePtPt {
-    return this.defaultLanguageCode == LanguageCode.ptPt;
-  }
-
-  bool get isDefaultLanguageCodeQu {
-    return this.defaultLanguageCode == LanguageCode.qu;
-  }
-
-  bool get isDefaultLanguageCodeRm {
-    return this.defaultLanguageCode == LanguageCode.rm;
-  }
-
-  bool get isDefaultLanguageCodeRn {
-    return this.defaultLanguageCode == LanguageCode.rn;
-  }
-
-  bool get isDefaultLanguageCodeRo {
-    return this.defaultLanguageCode == LanguageCode.ro;
-  }
-
-  bool get isDefaultLanguageCodeRoMd {
-    return this.defaultLanguageCode == LanguageCode.roMd;
-  }
-
-  bool get isDefaultLanguageCodeRu {
-    return this.defaultLanguageCode == LanguageCode.ru;
-  }
-
-  bool get isDefaultLanguageCodeRw {
-    return this.defaultLanguageCode == LanguageCode.rw;
-  }
-
-  bool get isDefaultLanguageCodeSa {
-    return this.defaultLanguageCode == LanguageCode.sa;
-  }
-
-  bool get isDefaultLanguageCodeSd {
-    return this.defaultLanguageCode == LanguageCode.sd;
-  }
-
-  bool get isDefaultLanguageCodeSe {
-    return this.defaultLanguageCode == LanguageCode.se;
-  }
-
-  bool get isDefaultLanguageCodeSg {
-    return this.defaultLanguageCode == LanguageCode.sg;
-  }
-
-  bool get isDefaultLanguageCodeSi {
-    return this.defaultLanguageCode == LanguageCode.si;
-  }
-
-  bool get isDefaultLanguageCodeSk {
-    return this.defaultLanguageCode == LanguageCode.sk;
-  }
-
-  bool get isDefaultLanguageCodeSl {
-    return this.defaultLanguageCode == LanguageCode.sl;
-  }
-
-  bool get isDefaultLanguageCodeSm {
-    return this.defaultLanguageCode == LanguageCode.sm;
-  }
-
-  bool get isDefaultLanguageCodeSn {
-    return this.defaultLanguageCode == LanguageCode.sn;
-  }
-
-  bool get isDefaultLanguageCodeSo {
-    return this.defaultLanguageCode == LanguageCode.so;
-  }
-
-  bool get isDefaultLanguageCodeSq {
-    return this.defaultLanguageCode == LanguageCode.sq;
-  }
-
-  bool get isDefaultLanguageCodeSr {
-    return this.defaultLanguageCode == LanguageCode.sr;
-  }
-
-  bool get isDefaultLanguageCodeSt {
-    return this.defaultLanguageCode == LanguageCode.st;
-  }
-
-  bool get isDefaultLanguageCodeSu {
-    return this.defaultLanguageCode == LanguageCode.su;
-  }
-
-  bool get isDefaultLanguageCodeSv {
-    return this.defaultLanguageCode == LanguageCode.sv;
-  }
-
-  bool get isDefaultLanguageCodeSw {
-    return this.defaultLanguageCode == LanguageCode.sw;
-  }
-
-  bool get isDefaultLanguageCodeSwCd {
-    return this.defaultLanguageCode == LanguageCode.swCd;
-  }
-
-  bool get isDefaultLanguageCodeTa {
-    return this.defaultLanguageCode == LanguageCode.ta;
-  }
-
-  bool get isDefaultLanguageCodeTe {
-    return this.defaultLanguageCode == LanguageCode.te;
-  }
-
-  bool get isDefaultLanguageCodeTg {
-    return this.defaultLanguageCode == LanguageCode.tg;
-  }
-
-  bool get isDefaultLanguageCodeTh {
-    return this.defaultLanguageCode == LanguageCode.th;
-  }
-
-  bool get isDefaultLanguageCodeTi {
-    return this.defaultLanguageCode == LanguageCode.ti;
-  }
-
-  bool get isDefaultLanguageCodeTk {
-    return this.defaultLanguageCode == LanguageCode.tk;
-  }
-
-  bool get isDefaultLanguageCodeTo {
-    return this.defaultLanguageCode == LanguageCode.to;
-  }
-
-  bool get isDefaultLanguageCodeTr {
-    return this.defaultLanguageCode == LanguageCode.tr;
-  }
-
-  bool get isDefaultLanguageCodeTt {
-    return this.defaultLanguageCode == LanguageCode.tt;
-  }
-
-  bool get isDefaultLanguageCodeUg {
-    return this.defaultLanguageCode == LanguageCode.ug;
-  }
-
-  bool get isDefaultLanguageCodeUk {
-    return this.defaultLanguageCode == LanguageCode.uk;
-  }
-
-  bool get isDefaultLanguageCodeUr {
-    return this.defaultLanguageCode == LanguageCode.ur;
-  }
-
-  bool get isDefaultLanguageCodeUz {
-    return this.defaultLanguageCode == LanguageCode.uz;
-  }
-
-  bool get isDefaultLanguageCodeVi {
-    return this.defaultLanguageCode == LanguageCode.vi;
-  }
-
-  bool get isDefaultLanguageCodeVo {
-    return this.defaultLanguageCode == LanguageCode.vo;
-  }
-
-  bool get isDefaultLanguageCodeWo {
-    return this.defaultLanguageCode == LanguageCode.wo;
-  }
-
-  bool get isDefaultLanguageCodeXh {
-    return this.defaultLanguageCode == LanguageCode.xh;
-  }
-
-  bool get isDefaultLanguageCodeYi {
-    return this.defaultLanguageCode == LanguageCode.yi;
-  }
-
-  bool get isDefaultLanguageCodeYo {
-    return this.defaultLanguageCode == LanguageCode.yo;
-  }
-
-  bool get isDefaultLanguageCodeZh {
-    return this.defaultLanguageCode == LanguageCode.zh;
-  }
-
-  bool get isDefaultLanguageCodeZhHans {
-    return this.defaultLanguageCode == LanguageCode.zhHans;
-  }
-
-  bool get isDefaultLanguageCodeZhHant {
-    return this.defaultLanguageCode == LanguageCode.zhHant;
-  }
-
-  bool get isDefaultLanguageCodeZu {
-    return this.defaultLanguageCode == LanguageCode.zu;
-  }
-
-  bool get hasDefaultShippingZone {
-    return this.defaultShippingZone != null;
-  }
-
-  bool get noDefaultShippingZone {
-    return this.defaultShippingZone == null;
-  }
-
-  Zone get defaultShippingZoneRequired {
-    return this.defaultShippingZone ??
-        (throw StateError('defaultShippingZone is required but was null'));
-  }
-
-  bool get hasDefaultTaxZone {
-    return this.defaultTaxZone != null;
-  }
-
-  bool get noDefaultTaxZone {
-    return this.defaultTaxZone == null;
-  }
-
-  Zone get defaultTaxZoneRequired {
-    return this.defaultTaxZone ??
-        (throw StateError('defaultTaxZone is required but was null'));
-  }
-
-  bool get hasId {
-    return this.id.isNotEmpty;
-  }
-
-  bool get noId {
-    return this.id.isEmpty;
-  }
-
-  bool get hasOutOfStockThreshold {
-    return this.outOfStockThreshold != null;
-  }
-
-  bool get noOutOfStockThreshold {
-    return this.outOfStockThreshold == null;
-  }
-
-  int get outOfStockThresholdRequired {
-    return this.outOfStockThreshold ??
-        (throw StateError('outOfStockThreshold is required but was null'));
-  }
-
-  bool get hasSeller {
-    return this.seller != null;
-  }
-
-  bool get noSeller {
-    return this.seller == null;
-  }
-
-  Seller get sellerRequired {
-    return this.seller ?? (throw StateError('seller is required but was null'));
-  }
-
-  bool get hasToken {
-    return this.token.isNotEmpty;
-  }
-
-  bool get noToken {
-    return this.token.isEmpty;
-  }
-
-  bool get hasTrackInventory {
-    return this.trackInventory != null;
-  }
-
-  bool get noTrackInventory {
-    return this.trackInventory == null;
-  }
-
-  bool get trackInventoryRequired {
-    return this.trackInventory ??
-        (throw StateError('trackInventory is required but was null'));
-  }
-}
-
-extension ChannelSerialization on Channel {
-  Map<String, dynamic> toJson() {
-    return _$ChannelToJson(this);
-  }
-}
-
-enum Channel$ {
-  availableCurrencyCodes,
-  availableLanguageCodes,
-  code,
-  createdAt,
-  currencyCode,
-  customFields,
-  defaultCurrencyCode,
-  defaultLanguageCode,
-  defaultShippingZone,
-  defaultTaxZone,
-  id,
-  outOfStockThreshold,
-  pricesIncludeTax,
-  seller,
-  token,
-  trackInventory,
-  updatedAt,
-}
-
-class ChannelPatch extends PatchBase<Channel, Channel$> {
-  Channel applyTo(Channel entity) {
-    return entity.patchWithChannel(this);
-  }
-
-  ChannelPatch withAvailableCurrencyCodes(List<CurrencyCode>? value) {
-    patchMap[Channel$.availableCurrencyCodes] = value;
-    return this;
-  }
-
-  ChannelPatch withAvailableLanguageCodes(List<LanguageCode>? value) {
-    patchMap[Channel$.availableLanguageCodes] = value;
-    return this;
-  }
-
-  ChannelPatch withCode(String? value) {
-    patchMap[Channel$.code] = value;
-    return this;
-  }
-
-  ChannelPatch withCreatedAt(DateTime? value) {
-    patchMap[Channel$.createdAt] = value;
-    return this;
-  }
-
-  ChannelPatch withCurrencyCode(CurrencyCode? value) {
-    patchMap[Channel$.currencyCode] = value;
-    return this;
-  }
-
-  ChannelPatch withCustomFields(Map<String, dynamic>? value) {
-    patchMap[Channel$.customFields] = value;
-    return this;
-  }
-
-  ChannelPatch withDefaultCurrencyCode(CurrencyCode? value) {
-    patchMap[Channel$.defaultCurrencyCode] = value;
-    return this;
-  }
-
-  ChannelPatch withDefaultLanguageCode(LanguageCode? value) {
-    patchMap[Channel$.defaultLanguageCode] = value;
-    return this;
-  }
-
-  ChannelPatch withDefaultShippingZone(Zone? value) {
-    patchMap[Channel$.defaultShippingZone] = value;
-    return this;
-  }
-
-  ChannelPatch withDefaultShippingZonePatch(ZonePatch patch) {
-    patchMap[Channel$.defaultShippingZone] = patch;
-    return this;
-  }
-
-  ChannelPatch withDefaultShippingZonePatchFunc(
-    ZonePatch Function(ZonePatch) patch,
-  ) {
-    patchMap[Channel$.defaultShippingZone] = (dynamic current) {
-      var currentPatch = ZonePatch();
-      return patch(currentPatch).applyTo(current as Zone);
+    for (final pointer in this.availableLanguageCodes.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Channel.availableLanguageCodesPointer
+            : '${Channel.availableLanguageCodesPointer}$pointer',
+      );
+    }
+    for (final pointer in this.code.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Channel.codePointer
+            : '${Channel.codePointer}$pointer',
+      );
+    }
+    for (final pointer in this.createdAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Channel.createdAtPointer
+            : '${Channel.createdAtPointer}$pointer',
+      );
+    }
+    for (final pointer in this.currencyCode.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Channel.currencyCodePointer
+            : '${Channel.currencyCodePointer}$pointer',
+      );
+    }
+    for (final pointer in this.customFields.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Channel.customFieldsPointer
+            : '${Channel.customFieldsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.defaultCurrencyCode.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Channel.defaultCurrencyCodePointer
+            : '${Channel.defaultCurrencyCodePointer}$pointer',
+      );
+    }
+    for (final pointer in this.defaultLanguageCode.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Channel.defaultLanguageCodePointer
+            : '${Channel.defaultLanguageCodePointer}$pointer',
+      );
+    }
+    for (final pointer in this.defaultShippingZone.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Channel.defaultShippingZonePointer
+            : '${Channel.defaultShippingZonePointer}$pointer',
+      );
+    }
+    for (final pointer in this.defaultTaxZone.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Channel.defaultTaxZonePointer
+            : '${Channel.defaultTaxZonePointer}$pointer',
+      );
+    }
+    for (final pointer in this.id.changedPaths) {
+      paths.add(
+        pointer.isEmpty ? Channel.idPointer : '${Channel.idPointer}$pointer',
+      );
+    }
+    for (final pointer in this.outOfStockThreshold.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Channel.outOfStockThresholdPointer
+            : '${Channel.outOfStockThresholdPointer}$pointer',
+      );
+    }
+    for (final pointer in this.pricesIncludeTax.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Channel.pricesIncludeTaxPointer
+            : '${Channel.pricesIncludeTaxPointer}$pointer',
+      );
+    }
+    for (final pointer in this.seller.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Channel.sellerPointer
+            : '${Channel.sellerPointer}$pointer',
+      );
+    }
+    for (final pointer in this.token.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Channel.tokenPointer
+            : '${Channel.tokenPointer}$pointer',
+      );
+    }
+    for (final pointer in this.trackInventory.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Channel.trackInventoryPointer
+            : '${Channel.trackInventoryPointer}$pointer',
+      );
+    }
+    for (final pointer in this.updatedAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? Channel.updatedAtPointer
+            : '${Channel.updatedAtPointer}$pointer',
+      );
+    }
+    return paths;
+  }
+
+  @override
+  Channel apply(covariant Channel target) {
+    if (isEmpty) return target;
+    return target.copyWith(
+      availableCurrencyCodes: this.availableCurrencyCodes.isUnchanged
+          ? target.availableCurrencyCodes
+          : this.availableCurrencyCodes.valueOrNull,
+      availableLanguageCodes: this.availableLanguageCodes.isUnchanged
+          ? target.availableLanguageCodes
+          : this.availableLanguageCodes.valueOrNull,
+      code: this.code.isUnchanged ? target.code : this.code.valueOrNull,
+      createdAt: this.createdAt.isUnchanged
+          ? target.createdAt
+          : this.createdAt.valueOrNull,
+      currencyCode: this.currencyCode.isUnchanged
+          ? target.currencyCode
+          : this.currencyCode.valueOrNull,
+      customFields: this.customFields.isUnchanged
+          ? target.customFields
+          : this.customFields.valueOrNull,
+      defaultCurrencyCode: this.defaultCurrencyCode.isUnchanged
+          ? target.defaultCurrencyCode
+          : this.defaultCurrencyCode.valueOrNull,
+      defaultLanguageCode: this.defaultLanguageCode.isUnchanged
+          ? target.defaultLanguageCode
+          : this.defaultLanguageCode.valueOrNull,
+      defaultShippingZone: this.defaultShippingZone.isUnchanged
+          ? target.defaultShippingZone
+          : this.defaultShippingZone.valueOrNull,
+      defaultTaxZone: this.defaultTaxZone.isUnchanged
+          ? target.defaultTaxZone
+          : this.defaultTaxZone.valueOrNull,
+      id: this.id.isUnchanged ? target.id : this.id.valueOrNull,
+      outOfStockThreshold: this.outOfStockThreshold.isUnchanged
+          ? target.outOfStockThreshold
+          : this.outOfStockThreshold.valueOrNull,
+      pricesIncludeTax: this.pricesIncludeTax.isUnchanged
+          ? target.pricesIncludeTax
+          : this.pricesIncludeTax.valueOrNull,
+      seller: this.seller.isUnchanged ? target.seller : this.seller.valueOrNull,
+      token: this.token.isUnchanged ? target.token : this.token.valueOrNull,
+      trackInventory: this.trackInventory.isUnchanged
+          ? target.trackInventory
+          : this.trackInventory.valueOrNull,
+      updatedAt: this.updatedAt.isUnchanged
+          ? target.updatedAt
+          : this.updatedAt.valueOrNull,
+    );
+  }
+
+  @override
+  ChannelPatch compose(ZorphyPatch<Channel> next) {
+    if (next.isEmpty) return this;
+    if (next is! ChannelPatch) {
+      throw ArgumentError.value(
+        next,
+        'next',
+        'ChannelPatch cannot compose ${next.runtimeType}',
+      );
+    }
+    if (isEmpty) return next;
+    return ChannelPatch(
+      availableCurrencyCodes: next.availableCurrencyCodes.isUnchanged
+          ? this.availableCurrencyCodes
+          : next.availableCurrencyCodes,
+      availableLanguageCodes: next.availableLanguageCodes.isUnchanged
+          ? this.availableLanguageCodes
+          : next.availableLanguageCodes,
+      code: next.code.isUnchanged ? this.code : next.code,
+      createdAt: next.createdAt.isUnchanged ? this.createdAt : next.createdAt,
+      currencyCode: next.currencyCode.isUnchanged
+          ? this.currencyCode
+          : next.currencyCode,
+      customFields: next.customFields.isUnchanged
+          ? this.customFields
+          : next.customFields,
+      defaultCurrencyCode: next.defaultCurrencyCode.isUnchanged
+          ? this.defaultCurrencyCode
+          : next.defaultCurrencyCode,
+      defaultLanguageCode: next.defaultLanguageCode.isUnchanged
+          ? this.defaultLanguageCode
+          : next.defaultLanguageCode,
+      defaultShippingZone: next.defaultShippingZone.isUnchanged
+          ? this.defaultShippingZone
+          : next.defaultShippingZone,
+      defaultTaxZone: next.defaultTaxZone.isUnchanged
+          ? this.defaultTaxZone
+          : next.defaultTaxZone,
+      id: next.id.isUnchanged ? this.id : next.id,
+      outOfStockThreshold: next.outOfStockThreshold.isUnchanged
+          ? this.outOfStockThreshold
+          : next.outOfStockThreshold,
+      pricesIncludeTax: next.pricesIncludeTax.isUnchanged
+          ? this.pricesIncludeTax
+          : next.pricesIncludeTax,
+      seller: next.seller.isUnchanged ? this.seller : next.seller,
+      token: next.token.isUnchanged ? this.token : next.token,
+      trackInventory: next.trackInventory.isUnchanged
+          ? this.trackInventory
+          : next.trackInventory,
+      updatedAt: next.updatedAt.isUnchanged ? this.updatedAt : next.updatedAt,
+    );
+  }
+
+  @override
+  ChannelPatch invert(Channel before) {
+    return ChannelPatch(
+      availableCurrencyCodes: this.availableCurrencyCodes.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.availableCurrencyCodes),
+      availableLanguageCodes: this.availableLanguageCodes.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.availableLanguageCodes),
+      code: this.code.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.code),
+      createdAt: this.createdAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.createdAt),
+      currencyCode: this.currencyCode.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.currencyCode),
+      customFields: this.customFields.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.customFields),
+      defaultCurrencyCode: this.defaultCurrencyCode.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.defaultCurrencyCode),
+      defaultLanguageCode: this.defaultLanguageCode.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.defaultLanguageCode),
+      defaultShippingZone: this.defaultShippingZone.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.defaultShippingZone),
+      defaultTaxZone: this.defaultTaxZone.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.defaultTaxZone),
+      id: this.id.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.id),
+      outOfStockThreshold: this.outOfStockThreshold.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.outOfStockThreshold),
+      pricesIncludeTax: this.pricesIncludeTax.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.pricesIncludeTax),
+      seller: this.seller.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.seller),
+      token: this.token.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.token),
+      trackInventory: this.trackInventory.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.trackInventory),
+      updatedAt: this.updatedAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.updatedAt),
+    );
+  }
+
+  @override
+  Map<String, Object?> toWire() {
+    final wire = <String, Object?>{};
+    if (this.availableCurrencyCodes.isSet)
+      wire['availableCurrencyCodes'] = this.availableCurrencyCodes.valueOrNull
+          ?.map((element) => EnumName(element).name)
+          .toList();
+    if (this.availableLanguageCodes.isSet)
+      wire['availableLanguageCodes'] = this.availableLanguageCodes.valueOrNull
+          ?.map((element) => EnumName(element).name)
+          .toList();
+    if (this.code.isSet) wire['code'] = this.code.valueOrNull;
+    if (this.createdAt.isSet)
+      wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
+    if (this.currencyCode.isSet)
+      wire['currencyCode'] = this.currencyCode.valueOrNull == null
+          ? null
+          : EnumName(this.currencyCode.valueOrNull!).name;
+    if (this.customFields.isSet)
+      wire['customFields'] = this.customFields.valueOrNull?.map(
+        (key, value) => MapEntry(key, value),
+      );
+    if (this.defaultCurrencyCode.isSet)
+      wire['defaultCurrencyCode'] = this.defaultCurrencyCode.valueOrNull == null
+          ? null
+          : EnumName(this.defaultCurrencyCode.valueOrNull!).name;
+    if (this.defaultLanguageCode.isSet)
+      wire['defaultLanguageCode'] = this.defaultLanguageCode.valueOrNull == null
+          ? null
+          : EnumName(this.defaultLanguageCode.valueOrNull!).name;
+    if (this.defaultShippingZone.isSet)
+      wire['defaultShippingZone'] = this.defaultShippingZone.valueOrNull;
+    if (this.defaultTaxZone.isSet)
+      wire['defaultTaxZone'] = this.defaultTaxZone.valueOrNull;
+    if (this.id.isSet) wire['id'] = this.id.valueOrNull;
+    if (this.outOfStockThreshold.isSet)
+      wire['outOfStockThreshold'] = this.outOfStockThreshold.valueOrNull;
+    if (this.pricesIncludeTax.isSet)
+      wire['pricesIncludeTax'] = this.pricesIncludeTax.valueOrNull;
+    if (this.seller.isSet) wire['seller'] = this.seller.valueOrNull;
+    if (this.token.isSet) wire['token'] = this.token.valueOrNull;
+    if (this.trackInventory.isSet)
+      wire['trackInventory'] = this.trackInventory.valueOrNull;
+    if (this.updatedAt.isSet)
+      wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
+    return wire;
+  }
+
+  Map<String, Object?> toEnvelope({Object? principalKey}) {
+    return <String, Object?>{
+      'entityType': 'Channel',
+      'patchKind': 'Channel',
+      'principalKey': principalKey,
+      'ops': toWire(),
     };
-    return this;
   }
 
-  ChannelPatch withDefaultTaxZone(Zone? value) {
-    patchMap[Channel$.defaultTaxZone] = value;
-    return this;
+  static ChannelPatch diff(Channel previous, Channel next) {
+    if (identical(previous, next)) return ChannelPatch();
+    final patch_availableCurrencyCodes =
+        !zorphyCollectionEquals(
+          previous.availableCurrencyCodes,
+          next.availableCurrencyCodes,
+        )
+        ? PatchValue<List<CurrencyCode>>.set(next.availableCurrencyCodes)
+        : const PatchValue<List<CurrencyCode>>.unchanged();
+    final patch_availableLanguageCodes =
+        !zorphyCollectionEquals(
+          previous.availableLanguageCodes,
+          next.availableLanguageCodes,
+        )
+        ? PatchValue<List<LanguageCode>?>.set(next.availableLanguageCodes)
+        : const PatchValue<List<LanguageCode>?>.unchanged();
+    final patch_code = previous.code != next.code
+        ? PatchValue<String>.set(next.code)
+        : const PatchValue<String>.unchanged();
+    final patch_createdAt = previous.createdAt != next.createdAt
+        ? PatchValue<DateTime>.set(next.createdAt)
+        : const PatchValue<DateTime>.unchanged();
+    final patch_currencyCode = previous.currencyCode != next.currencyCode
+        ? PatchValue<CurrencyCode>.set(next.currencyCode)
+        : const PatchValue<CurrencyCode>.unchanged();
+    final patch_customFields =
+        !zorphyCollectionEquals(previous.customFields, next.customFields)
+        ? PatchValue<Map<String, dynamic>?>.set(next.customFields)
+        : const PatchValue<Map<String, dynamic>?>.unchanged();
+    final patch_defaultCurrencyCode =
+        previous.defaultCurrencyCode != next.defaultCurrencyCode
+        ? PatchValue<CurrencyCode>.set(next.defaultCurrencyCode)
+        : const PatchValue<CurrencyCode>.unchanged();
+    final patch_defaultLanguageCode =
+        previous.defaultLanguageCode != next.defaultLanguageCode
+        ? PatchValue<LanguageCode>.set(next.defaultLanguageCode)
+        : const PatchValue<LanguageCode>.unchanged();
+    final patch_defaultShippingZone =
+        previous.defaultShippingZone != next.defaultShippingZone
+        ? PatchValue<Zone?>.set(next.defaultShippingZone)
+        : const PatchValue<Zone?>.unchanged();
+    final patch_defaultTaxZone = previous.defaultTaxZone != next.defaultTaxZone
+        ? PatchValue<Zone?>.set(next.defaultTaxZone)
+        : const PatchValue<Zone?>.unchanged();
+    final patch_id = previous.id != next.id
+        ? PatchValue<String>.set(next.id)
+        : const PatchValue<String>.unchanged();
+    final patch_outOfStockThreshold =
+        previous.outOfStockThreshold != next.outOfStockThreshold
+        ? PatchValue<int?>.set(next.outOfStockThreshold)
+        : const PatchValue<int?>.unchanged();
+    final patch_pricesIncludeTax =
+        previous.pricesIncludeTax != next.pricesIncludeTax
+        ? PatchValue<bool>.set(next.pricesIncludeTax)
+        : const PatchValue<bool>.unchanged();
+    final patch_seller = previous.seller != next.seller
+        ? PatchValue<Seller?>.set(next.seller)
+        : const PatchValue<Seller?>.unchanged();
+    final patch_token = previous.token != next.token
+        ? PatchValue<String>.set(next.token)
+        : const PatchValue<String>.unchanged();
+    final patch_trackInventory = previous.trackInventory != next.trackInventory
+        ? PatchValue<bool?>.set(next.trackInventory)
+        : const PatchValue<bool?>.unchanged();
+    final patch_updatedAt = previous.updatedAt != next.updatedAt
+        ? PatchValue<DateTime>.set(next.updatedAt)
+        : const PatchValue<DateTime>.unchanged();
+    return ChannelPatch(
+      availableCurrencyCodes: patch_availableCurrencyCodes,
+      availableLanguageCodes: patch_availableLanguageCodes,
+      code: patch_code,
+      createdAt: patch_createdAt,
+      currencyCode: patch_currencyCode,
+      customFields: patch_customFields,
+      defaultCurrencyCode: patch_defaultCurrencyCode,
+      defaultLanguageCode: patch_defaultLanguageCode,
+      defaultShippingZone: patch_defaultShippingZone,
+      defaultTaxZone: patch_defaultTaxZone,
+      id: patch_id,
+      outOfStockThreshold: patch_outOfStockThreshold,
+      pricesIncludeTax: patch_pricesIncludeTax,
+      seller: patch_seller,
+      token: patch_token,
+      trackInventory: patch_trackInventory,
+      updatedAt: patch_updatedAt,
+    );
   }
 
-  ChannelPatch withDefaultTaxZonePatch(ZonePatch patch) {
-    patchMap[Channel$.defaultTaxZone] = patch;
-    return this;
-  }
-
-  ChannelPatch withDefaultTaxZonePatchFunc(
-    ZonePatch Function(ZonePatch) patch,
-  ) {
-    patchMap[Channel$.defaultTaxZone] = (dynamic current) {
-      var currentPatch = ZonePatch();
-      return patch(currentPatch).applyTo(current as Zone);
-    };
-    return this;
-  }
-
-  ChannelPatch withId(String? value) {
-    patchMap[Channel$.id] = value;
-    return this;
-  }
-
-  ChannelPatch withOutOfStockThreshold(int? value) {
-    patchMap[Channel$.outOfStockThreshold] = value;
-    return this;
-  }
-
-  ChannelPatch withPricesIncludeTax(bool? value) {
-    patchMap[Channel$.pricesIncludeTax] = value;
-    return this;
-  }
-
-  ChannelPatch withSeller(Seller? value) {
-    patchMap[Channel$.seller] = value;
-    return this;
-  }
-
-  ChannelPatch withSellerPatch(SellerPatch patch) {
-    patchMap[Channel$.seller] = patch;
-    return this;
-  }
-
-  ChannelPatch withSellerPatchFunc(SellerPatch Function(SellerPatch) patch) {
-    patchMap[Channel$.seller] = (dynamic current) {
-      var currentPatch = SellerPatch();
-      return patch(currentPatch).applyTo(current as Seller);
-    };
-    return this;
-  }
-
-  ChannelPatch withToken(String? value) {
-    patchMap[Channel$.token] = value;
-    return this;
-  }
-
-  ChannelPatch withTrackInventory(bool? value) {
-    patchMap[Channel$.trackInventory] = value;
-    return this;
-  }
-
-  ChannelPatch withUpdatedAt(DateTime? value) {
-    patchMap[Channel$.updatedAt] = value;
-    return this;
+  static ZorphyBoundaryResult<ChannelPatch> fromWire(Map<String, Object?> raw) {
+    final violations = <FieldViolation>[];
+    final ops = ZorphyPatchWire.opsOf(raw, '', violations);
+    final prefix = ZorphyPatchWire.opsPathOf(raw);
+    PatchValue<List<CurrencyCode>>? availableCurrencyCodesValue;
+    if (ops != null && ops.containsKey('availableCurrencyCodes')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['availableCurrencyCodes'],
+        '$prefix/availableCurrencyCodes',
+        violations,
+      );
+      availableCurrencyCodesValue = (() {
+        final availableCurrencyCodesDecoded =
+            ZorphyPatchWire.listValue<CurrencyCode>(
+              rawValue,
+              '$prefix/availableCurrencyCodes',
+              violations,
+              (element, elementPath, violations) =>
+                  ZorphyPatchWire.enumByName<CurrencyCode>(
+                    CurrencyCode.values,
+                    element,
+                    elementPath,
+                    violations,
+                  ),
+            );
+        return availableCurrencyCodesDecoded == null
+            ? null
+            : PatchValue<List<CurrencyCode>>.set(availableCurrencyCodesDecoded);
+      })();
+    }
+    PatchValue<List<LanguageCode>?>? availableLanguageCodesValue;
+    if (ops != null && ops.containsKey('availableLanguageCodes')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['availableLanguageCodes'],
+        '$prefix/availableLanguageCodes',
+        violations,
+      );
+      availableLanguageCodesValue = (() {
+        if (rawValue == null) return PatchValue<List<LanguageCode>?>.set(null);
+        final availableLanguageCodesDecoded =
+            ZorphyPatchWire.listValue<LanguageCode>(
+              rawValue,
+              '$prefix/availableLanguageCodes',
+              violations,
+              (element, elementPath, violations) =>
+                  ZorphyPatchWire.enumByName<LanguageCode>(
+                    LanguageCode.values,
+                    element,
+                    elementPath,
+                    violations,
+                  ),
+            );
+        return availableLanguageCodesDecoded == null
+            ? null
+            : PatchValue<List<LanguageCode>?>.set(
+                availableLanguageCodesDecoded,
+              );
+      })();
+    }
+    PatchValue<String>? codeValue;
+    if (ops != null && ops.containsKey('code')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['code'],
+        '$prefix/code',
+        violations,
+      );
+      codeValue = (() {
+        final codeDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/code',
+          violations,
+        );
+        return codeDecoded == null ? null : PatchValue<String>.set(codeDecoded);
+      })();
+    }
+    PatchValue<DateTime>? createdAtValue;
+    if (ops != null && ops.containsKey('createdAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['createdAt'],
+        '$prefix/createdAt',
+        violations,
+      );
+      createdAtValue = (() {
+        final createdAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/createdAt',
+          violations,
+        );
+        return createdAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(createdAtDecoded);
+      })();
+    }
+    PatchValue<CurrencyCode>? currencyCodeValue;
+    if (ops != null && ops.containsKey('currencyCode')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['currencyCode'],
+        '$prefix/currencyCode',
+        violations,
+      );
+      currencyCodeValue = (() {
+        final currencyCodeDecoded = ZorphyPatchWire.enumByName<CurrencyCode>(
+          CurrencyCode.values,
+          rawValue,
+          '$prefix/currencyCode',
+          violations,
+        );
+        return currencyCodeDecoded == null
+            ? null
+            : PatchValue<CurrencyCode>.set(currencyCodeDecoded);
+      })();
+    }
+    PatchValue<Map<String, dynamic>?>? customFieldsValue;
+    if (ops != null && ops.containsKey('customFields')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['customFields'],
+        '$prefix/customFields',
+        violations,
+      );
+      customFieldsValue = (() {
+        if (rawValue == null)
+          return PatchValue<Map<String, dynamic>?>.set(null);
+        final customFieldsDecoded = ZorphyPatchWire.mapValue<String, dynamic>(
+          rawValue,
+          '$prefix/customFields',
+          violations,
+          decodeKey: (key, keyPath, violations) =>
+              ZorphyPatchWire.as<String>(key, keyPath, violations),
+          decodeValue: (entry, entryPath, violations) =>
+              ZorphyPatchWire.as<dynamic>(
+                entry,
+                entryPath,
+                violations,
+                nullable: true,
+              ),
+        );
+        return customFieldsDecoded == null
+            ? null
+            : PatchValue<Map<String, dynamic>?>.set(customFieldsDecoded);
+      })();
+    }
+    PatchValue<CurrencyCode>? defaultCurrencyCodeValue;
+    if (ops != null && ops.containsKey('defaultCurrencyCode')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['defaultCurrencyCode'],
+        '$prefix/defaultCurrencyCode',
+        violations,
+      );
+      defaultCurrencyCodeValue = (() {
+        final defaultCurrencyCodeDecoded =
+            ZorphyPatchWire.enumByName<CurrencyCode>(
+              CurrencyCode.values,
+              rawValue,
+              '$prefix/defaultCurrencyCode',
+              violations,
+            );
+        return defaultCurrencyCodeDecoded == null
+            ? null
+            : PatchValue<CurrencyCode>.set(defaultCurrencyCodeDecoded);
+      })();
+    }
+    PatchValue<LanguageCode>? defaultLanguageCodeValue;
+    if (ops != null && ops.containsKey('defaultLanguageCode')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['defaultLanguageCode'],
+        '$prefix/defaultLanguageCode',
+        violations,
+      );
+      defaultLanguageCodeValue = (() {
+        final defaultLanguageCodeDecoded =
+            ZorphyPatchWire.enumByName<LanguageCode>(
+              LanguageCode.values,
+              rawValue,
+              '$prefix/defaultLanguageCode',
+              violations,
+            );
+        return defaultLanguageCodeDecoded == null
+            ? null
+            : PatchValue<LanguageCode>.set(defaultLanguageCodeDecoded);
+      })();
+    }
+    PatchValue<Zone?>? defaultShippingZoneValue;
+    if (ops != null && ops.containsKey('defaultShippingZone')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['defaultShippingZone'],
+        '$prefix/defaultShippingZone',
+        violations,
+      );
+      defaultShippingZoneValue = (() {
+        if (rawValue == null) return PatchValue<Zone?>.set(null);
+        final defaultShippingZoneDecoded = ZorphyPatchWire.as<Zone>(
+          rawValue,
+          '$prefix/defaultShippingZone',
+          violations,
+        );
+        return defaultShippingZoneDecoded == null
+            ? null
+            : PatchValue<Zone?>.set(defaultShippingZoneDecoded);
+      })();
+    }
+    PatchValue<Zone?>? defaultTaxZoneValue;
+    if (ops != null && ops.containsKey('defaultTaxZone')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['defaultTaxZone'],
+        '$prefix/defaultTaxZone',
+        violations,
+      );
+      defaultTaxZoneValue = (() {
+        if (rawValue == null) return PatchValue<Zone?>.set(null);
+        final defaultTaxZoneDecoded = ZorphyPatchWire.as<Zone>(
+          rawValue,
+          '$prefix/defaultTaxZone',
+          violations,
+        );
+        return defaultTaxZoneDecoded == null
+            ? null
+            : PatchValue<Zone?>.set(defaultTaxZoneDecoded);
+      })();
+    }
+    PatchValue<String>? idValue;
+    if (ops != null && ops.containsKey('id')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['id'],
+        '$prefix/id',
+        violations,
+      );
+      idValue = (() {
+        final idDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/id',
+          violations,
+        );
+        return idDecoded == null ? null : PatchValue<String>.set(idDecoded);
+      })();
+    }
+    PatchValue<int?>? outOfStockThresholdValue;
+    if (ops != null && ops.containsKey('outOfStockThreshold')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['outOfStockThreshold'],
+        '$prefix/outOfStockThreshold',
+        violations,
+      );
+      outOfStockThresholdValue = (() {
+        if (rawValue == null) return PatchValue<int?>.set(null);
+        final outOfStockThresholdDecoded = ZorphyPatchWire.as<int>(
+          rawValue,
+          '$prefix/outOfStockThreshold',
+          violations,
+        );
+        return outOfStockThresholdDecoded == null
+            ? null
+            : PatchValue<int?>.set(outOfStockThresholdDecoded);
+      })();
+    }
+    PatchValue<bool>? pricesIncludeTaxValue;
+    if (ops != null && ops.containsKey('pricesIncludeTax')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['pricesIncludeTax'],
+        '$prefix/pricesIncludeTax',
+        violations,
+      );
+      pricesIncludeTaxValue = (() {
+        final pricesIncludeTaxDecoded = ZorphyPatchWire.as<bool>(
+          rawValue,
+          '$prefix/pricesIncludeTax',
+          violations,
+        );
+        return pricesIncludeTaxDecoded == null
+            ? null
+            : PatchValue<bool>.set(pricesIncludeTaxDecoded);
+      })();
+    }
+    PatchValue<Seller?>? sellerValue;
+    if (ops != null && ops.containsKey('seller')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['seller'],
+        '$prefix/seller',
+        violations,
+      );
+      sellerValue = (() {
+        if (rawValue == null) return PatchValue<Seller?>.set(null);
+        final sellerDecoded = ZorphyPatchWire.as<Seller>(
+          rawValue,
+          '$prefix/seller',
+          violations,
+        );
+        return sellerDecoded == null
+            ? null
+            : PatchValue<Seller?>.set(sellerDecoded);
+      })();
+    }
+    PatchValue<String>? tokenValue;
+    if (ops != null && ops.containsKey('token')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['token'],
+        '$prefix/token',
+        violations,
+      );
+      tokenValue = (() {
+        final tokenDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/token',
+          violations,
+        );
+        return tokenDecoded == null
+            ? null
+            : PatchValue<String>.set(tokenDecoded);
+      })();
+    }
+    PatchValue<bool?>? trackInventoryValue;
+    if (ops != null && ops.containsKey('trackInventory')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['trackInventory'],
+        '$prefix/trackInventory',
+        violations,
+      );
+      trackInventoryValue = (() {
+        if (rawValue == null) return PatchValue<bool?>.set(null);
+        final trackInventoryDecoded = ZorphyPatchWire.as<bool>(
+          rawValue,
+          '$prefix/trackInventory',
+          violations,
+        );
+        return trackInventoryDecoded == null
+            ? null
+            : PatchValue<bool?>.set(trackInventoryDecoded);
+      })();
+    }
+    PatchValue<DateTime>? updatedAtValue;
+    if (ops != null && ops.containsKey('updatedAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['updatedAt'],
+        '$prefix/updatedAt',
+        violations,
+      );
+      updatedAtValue = (() {
+        final updatedAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/updatedAt',
+          violations,
+        );
+        return updatedAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(updatedAtDecoded);
+      })();
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ChannelPatch>(
+        targetType: 'ChannelPatch',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ChannelPatch>(
+      ChannelPatch(
+        availableCurrencyCodes:
+            availableCurrencyCodesValue ??
+            const PatchValue<List<CurrencyCode>>.unchanged(),
+        availableLanguageCodes:
+            availableLanguageCodesValue ??
+            const PatchValue<List<LanguageCode>?>.unchanged(),
+        code: codeValue ?? const PatchValue<String>.unchanged(),
+        createdAt: createdAtValue ?? const PatchValue<DateTime>.unchanged(),
+        currencyCode:
+            currencyCodeValue ?? const PatchValue<CurrencyCode>.unchanged(),
+        customFields:
+            customFieldsValue ??
+            const PatchValue<Map<String, dynamic>?>.unchanged(),
+        defaultCurrencyCode:
+            defaultCurrencyCodeValue ??
+            const PatchValue<CurrencyCode>.unchanged(),
+        defaultLanguageCode:
+            defaultLanguageCodeValue ??
+            const PatchValue<LanguageCode>.unchanged(),
+        defaultShippingZone:
+            defaultShippingZoneValue ?? const PatchValue<Zone?>.unchanged(),
+        defaultTaxZone:
+            defaultTaxZoneValue ?? const PatchValue<Zone?>.unchanged(),
+        id: idValue ?? const PatchValue<String>.unchanged(),
+        outOfStockThreshold:
+            outOfStockThresholdValue ?? const PatchValue<int?>.unchanged(),
+        pricesIncludeTax:
+            pricesIncludeTaxValue ?? const PatchValue<bool>.unchanged(),
+        seller: sellerValue ?? const PatchValue<Seller?>.unchanged(),
+        token: tokenValue ?? const PatchValue<String>.unchanged(),
+        trackInventory:
+            trackInventoryValue ?? const PatchValue<bool?>.unchanged(),
+        updatedAt: updatedAtValue ?? const PatchValue<DateTime>.unchanged(),
+      ),
+    );
   }
 }
 
-/// Field descriptors for [Channel] query construction
+class ChannelMockData {
+  ChannelMockData._();
+
+  static Channel single({int seed = 0, int depth = 0}) {
+    return Channel.fromTrusted(
+      availableCurrencyCodes: [],
+      availableLanguageCodes: [],
+      code: 'code-${seed}',
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      currencyCode: CurrencyCode.values[seed % CurrencyCode.values.length],
+      customFields: {},
+      defaultCurrencyCode:
+          CurrencyCode.values[seed % CurrencyCode.values.length],
+      defaultLanguageCode:
+          LanguageCode.values[seed % LanguageCode.values.length],
+      id: 'id-${seed}',
+      outOfStockThreshold: seed % 97 + 442,
+      pricesIncludeTax: (seed + 85) % 2 == 0,
+      token: 'token-${seed}',
+      trackInventory: (seed + 417) % 2 == 0,
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
+    );
+  }
+
+  static Channel? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<Channel> list({int count = 10}) {
+    return List<Channel>.generate(count, (index) => single(seed: index));
+  }
+
+  static ChannelPatch samplePatch() {
+    var patch = ChannelPatch();
+    patch = patch.withAvailableCurrencyCodes([]);
+    patch = patch.withAvailableLanguageCodes([]);
+    patch = patch.withCode('code-${0}');
+    patch = patch.withCreatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
+    );
+    patch = patch.withCurrencyCode(
+      CurrencyCode.values[0 % CurrencyCode.values.length],
+    );
+    patch = patch.withCustomFields({});
+    patch = patch.withDefaultCurrencyCode(
+      CurrencyCode.values[0 % CurrencyCode.values.length],
+    );
+    patch = patch.withDefaultLanguageCode(
+      LanguageCode.values[0 % LanguageCode.values.length],
+    );
+    patch = patch.withId('id-${0}');
+    patch = patch.withOutOfStockThreshold(0 % 97 + 442);
+    patch = patch.withPricesIncludeTax((0 + 85) % 2 == 0);
+    patch = patch.withToken('token-${0}');
+    patch = patch.withTrackInventory((0 + 417) % 2 == 0);
+    patch = patch.withUpdatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
+    );
+    return patch;
+  }
+}
+
+class ChannelWireFixtures {
+  ChannelWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ChannelMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..remove('availableCurrencyCodes'));
+    maps.add(
+      Map<String, Object?>.of(base)..['availableCurrencyCodes'] = 'not-a-list',
+    );
+    maps.add(
+      Map<String, Object?>.of(base)..['availableLanguageCodes'] = 'not-a-list',
+    );
+    maps.add(Map<String, Object?>.of(base)..remove('code'));
+    maps.add(Map<String, Object?>.of(base)..['code'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('createdAt'));
+    maps.add(Map<String, Object?>.of(base)..['createdAt'] = 'not-a-datetime');
+    maps.add(Map<String, Object?>.of(base)..remove('currencyCode'));
+    maps.add(Map<String, Object?>.of(base)..['customFields'] = 'not-a-map');
+    maps.add(Map<String, Object?>.of(base)..remove('defaultCurrencyCode'));
+    maps.add(Map<String, Object?>.of(base)..remove('defaultLanguageCode'));
+    maps.add(Map<String, Object?>.of(base)..remove('id'));
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(
+      Map<String, Object?>.of(base)..['outOfStockThreshold'] = 'not-an-int',
+    );
+    maps.add(Map<String, Object?>.of(base)..remove('pricesIncludeTax'));
+    maps.add(
+      Map<String, Object?>.of(base)..['pricesIncludeTax'] = 'not-a-bool',
+    );
+    maps.add(Map<String, Object?>.of(base)..remove('token'));
+    maps.add(Map<String, Object?>.of(base)..['token'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['trackInventory'] = 'not-a-bool');
+    maps.add(Map<String, Object?>.of(base)..remove('updatedAt'));
+    maps.add(Map<String, Object?>.of(base)..['updatedAt'] = 'not-a-datetime');
+    return maps;
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+DateTime? _boundaryDateTime(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is DateTime) return value;
+  if (value is String) {
+    final parsed = DateTime.tryParse(value);
+    if (parsed != null) return parsed;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'DateTime (ISO-8601 String)',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [Channel] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `Channel.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ChannelLenses {
+  const ChannelLenses();
+
+  ZorphyLens<Channel, List<CurrencyCode>> get availableCurrencyCodes =>
+      const ZorphyLens<Channel, List<CurrencyCode>>(
+        path: Channel.availableCurrencyCodesPointer,
+        get: _getAvailableCurrencyCodes,
+        set: _setAvailableCurrencyCodes,
+      );
+
+  static List<CurrencyCode> _getAvailableCurrencyCodes(Channel root) =>
+      root.availableCurrencyCodes;
+
+  static Channel _setAvailableCurrencyCodes(
+    Channel root,
+    List<CurrencyCode> value,
+  ) => root.copyWith(availableCurrencyCodes: value);
+
+  ZorphyLens<Channel, List<LanguageCode>?> get availableLanguageCodes =>
+      const ZorphyLens<Channel, List<LanguageCode>?>(
+        path: Channel.availableLanguageCodesPointer,
+        get: _getAvailableLanguageCodes,
+        set: _setAvailableLanguageCodes,
+      );
+
+  static List<LanguageCode>? _getAvailableLanguageCodes(Channel root) =>
+      root.availableLanguageCodes;
+
+  static Channel _setAvailableLanguageCodes(
+    Channel root,
+    List<LanguageCode>? value,
+  ) => root.copyWith(availableLanguageCodes: value);
+
+  ZorphyLens<Channel, String> get code => const ZorphyLens<Channel, String>(
+    path: Channel.codePointer,
+    get: _getCode,
+    set: _setCode,
+  );
+
+  static String _getCode(Channel root) => root.code;
+
+  static Channel _setCode(Channel root, String value) =>
+      root.copyWith(code: value);
+
+  ZorphyLens<Channel, DateTime> get createdAt =>
+      const ZorphyLens<Channel, DateTime>(
+        path: Channel.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static DateTime _getCreatedAt(Channel root) => root.createdAt;
+
+  static Channel _setCreatedAt(Channel root, DateTime value) =>
+      root.copyWith(createdAt: value);
+
+  ZorphyLens<Channel, CurrencyCode> get currencyCode =>
+      const ZorphyLens<Channel, CurrencyCode>(
+        path: Channel.currencyCodePointer,
+        get: _getCurrencyCode,
+        set: _setCurrencyCode,
+      );
+
+  static CurrencyCode _getCurrencyCode(Channel root) => root.currencyCode;
+
+  static Channel _setCurrencyCode(Channel root, CurrencyCode value) =>
+      root.copyWith(currencyCode: value);
+
+  ZorphyLens<Channel, Map<String, dynamic>?> get customFields =>
+      const ZorphyLens<Channel, Map<String, dynamic>?>(
+        path: Channel.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
+
+  static Map<String, dynamic>? _getCustomFields(Channel root) =>
+      root.customFields;
+
+  static Channel _setCustomFields(Channel root, Map<String, dynamic>? value) =>
+      root.copyWith(customFields: value);
+
+  ZorphyLens<Channel, CurrencyCode> get defaultCurrencyCode =>
+      const ZorphyLens<Channel, CurrencyCode>(
+        path: Channel.defaultCurrencyCodePointer,
+        get: _getDefaultCurrencyCode,
+        set: _setDefaultCurrencyCode,
+      );
+
+  static CurrencyCode _getDefaultCurrencyCode(Channel root) =>
+      root.defaultCurrencyCode;
+
+  static Channel _setDefaultCurrencyCode(Channel root, CurrencyCode value) =>
+      root.copyWith(defaultCurrencyCode: value);
+
+  ZorphyLens<Channel, LanguageCode> get defaultLanguageCode =>
+      const ZorphyLens<Channel, LanguageCode>(
+        path: Channel.defaultLanguageCodePointer,
+        get: _getDefaultLanguageCode,
+        set: _setDefaultLanguageCode,
+      );
+
+  static LanguageCode _getDefaultLanguageCode(Channel root) =>
+      root.defaultLanguageCode;
+
+  static Channel _setDefaultLanguageCode(Channel root, LanguageCode value) =>
+      root.copyWith(defaultLanguageCode: value);
+
+  ZorphyLens<Channel, Zone?> get defaultShippingZone =>
+      const ZorphyLens<Channel, Zone?>(
+        path: Channel.defaultShippingZonePointer,
+        get: _getDefaultShippingZone,
+        set: _setDefaultShippingZone,
+      );
+
+  static Zone? _getDefaultShippingZone(Channel root) =>
+      root.defaultShippingZone;
+
+  static Channel _setDefaultShippingZone(Channel root, Zone? value) =>
+      root.copyWith(defaultShippingZone: value);
+
+  ZorphyLens<Channel, Zone?> get defaultTaxZone =>
+      const ZorphyLens<Channel, Zone?>(
+        path: Channel.defaultTaxZonePointer,
+        get: _getDefaultTaxZone,
+        set: _setDefaultTaxZone,
+      );
+
+  static Zone? _getDefaultTaxZone(Channel root) => root.defaultTaxZone;
+
+  static Channel _setDefaultTaxZone(Channel root, Zone? value) =>
+      root.copyWith(defaultTaxZone: value);
+
+  ZorphyLens<Channel, String> get id => const ZorphyLens<Channel, String>(
+    path: Channel.idPointer,
+    get: _getId,
+    set: _setId,
+  );
+
+  static String _getId(Channel root) => root.id;
+
+  static Channel _setId(Channel root, String value) => root.copyWith(id: value);
+
+  ZorphyLens<Channel, int?> get outOfStockThreshold =>
+      const ZorphyLens<Channel, int?>(
+        path: Channel.outOfStockThresholdPointer,
+        get: _getOutOfStockThreshold,
+        set: _setOutOfStockThreshold,
+      );
+
+  static int? _getOutOfStockThreshold(Channel root) => root.outOfStockThreshold;
+
+  static Channel _setOutOfStockThreshold(Channel root, int? value) =>
+      root.copyWith(outOfStockThreshold: value);
+
+  ZorphyLens<Channel, bool> get pricesIncludeTax =>
+      const ZorphyLens<Channel, bool>(
+        path: Channel.pricesIncludeTaxPointer,
+        get: _getPricesIncludeTax,
+        set: _setPricesIncludeTax,
+      );
+
+  static bool _getPricesIncludeTax(Channel root) => root.pricesIncludeTax;
+
+  static Channel _setPricesIncludeTax(Channel root, bool value) =>
+      root.copyWith(pricesIncludeTax: value);
+
+  ZorphyLens<Channel, Seller?> get seller => const ZorphyLens<Channel, Seller?>(
+    path: Channel.sellerPointer,
+    get: _getSeller,
+    set: _setSeller,
+  );
+
+  static Seller? _getSeller(Channel root) => root.seller;
+
+  static Channel _setSeller(Channel root, Seller? value) =>
+      root.copyWith(seller: value);
+
+  ZorphyLens<Channel, String> get token => const ZorphyLens<Channel, String>(
+    path: Channel.tokenPointer,
+    get: _getToken,
+    set: _setToken,
+  );
+
+  static String _getToken(Channel root) => root.token;
+
+  static Channel _setToken(Channel root, String value) =>
+      root.copyWith(token: value);
+
+  ZorphyLens<Channel, bool?> get trackInventory =>
+      const ZorphyLens<Channel, bool?>(
+        path: Channel.trackInventoryPointer,
+        get: _getTrackInventory,
+        set: _setTrackInventory,
+      );
+
+  static bool? _getTrackInventory(Channel root) => root.trackInventory;
+
+  static Channel _setTrackInventory(Channel root, bool? value) =>
+      root.copyWith(trackInventory: value);
+
+  ZorphyLens<Channel, DateTime> get updatedAt =>
+      const ZorphyLens<Channel, DateTime>(
+        path: Channel.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static DateTime _getUpdatedAt(Channel root) => root.updatedAt;
+
+  static Channel _setUpdatedAt(Channel root, DateTime value) =>
+      root.copyWith(updatedAt: value);
+}
+
+/// Typed field descriptors over [Channel] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `ChannelFields.all`.
 abstract final class ChannelFields {
-  static const availableCurrencyCodes = Field<Channel, List<CurrencyCode>>(
-    'availableCurrencyCodes',
-    _$availableCurrencyCodes,
+  static const ZorphyField<Channel, List<CurrencyCode>> availableCurrencyCodes =
+      ZorphyField<Channel, List<CurrencyCode>>(
+        name: 'availableCurrencyCodes',
+        jsonKey: 'availableCurrencyCodes',
+        pointer: Channel.availableCurrencyCodesPointer,
+        get: _getAvailableCurrencyCodes,
+        set: _setAvailableCurrencyCodes,
+      );
+
+  static const ZorphyField<Channel, List<LanguageCode>?>
+  availableLanguageCodes = ZorphyField<Channel, List<LanguageCode>?>(
+    name: 'availableLanguageCodes',
+    jsonKey: 'availableLanguageCodes',
+    pointer: Channel.availableLanguageCodesPointer,
+    get: _getAvailableLanguageCodes,
+    set: _setAvailableLanguageCodes,
   );
 
-  static const availableLanguageCodes = Field<Channel, List<LanguageCode>?>(
-    'availableLanguageCodes',
-    _$availableLanguageCodes,
+  static const ZorphyField<Channel, String> code = ZorphyField<Channel, String>(
+    name: 'code',
+    jsonKey: 'code',
+    pointer: Channel.codePointer,
+    get: _getCode,
+    set: _setCode,
   );
 
-  static const code = Field<Channel, String>('code', _$code);
+  static const ZorphyField<Channel, DateTime> createdAt =
+      ZorphyField<Channel, DateTime>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: Channel.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
 
-  static const createdAt = Field<Channel, DateTime>('createdAt', _$createdAt);
+  static const ZorphyField<Channel, CurrencyCode> currencyCode =
+      ZorphyField<Channel, CurrencyCode>(
+        name: 'currencyCode',
+        jsonKey: 'currencyCode',
+        pointer: Channel.currencyCodePointer,
+        get: _getCurrencyCode,
+        set: _setCurrencyCode,
+      );
 
-  static const currencyCode = Field<Channel, CurrencyCode>(
-    'currencyCode',
-    _$currencyCode,
+  static const ZorphyField<Channel, Map<String, dynamic>?> customFields =
+      ZorphyField<Channel, Map<String, dynamic>?>(
+        name: 'customFields',
+        jsonKey: 'customFields',
+        pointer: Channel.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
+
+  static const ZorphyField<Channel, CurrencyCode> defaultCurrencyCode =
+      ZorphyField<Channel, CurrencyCode>(
+        name: 'defaultCurrencyCode',
+        jsonKey: 'defaultCurrencyCode',
+        pointer: Channel.defaultCurrencyCodePointer,
+        get: _getDefaultCurrencyCode,
+        set: _setDefaultCurrencyCode,
+      );
+
+  static const ZorphyField<Channel, LanguageCode> defaultLanguageCode =
+      ZorphyField<Channel, LanguageCode>(
+        name: 'defaultLanguageCode',
+        jsonKey: 'defaultLanguageCode',
+        pointer: Channel.defaultLanguageCodePointer,
+        get: _getDefaultLanguageCode,
+        set: _setDefaultLanguageCode,
+      );
+
+  static const ZorphyField<Channel, Zone?> defaultShippingZone =
+      ZorphyField<Channel, Zone?>(
+        name: 'defaultShippingZone',
+        jsonKey: 'defaultShippingZone',
+        pointer: Channel.defaultShippingZonePointer,
+        get: _getDefaultShippingZone,
+        set: _setDefaultShippingZone,
+      );
+
+  static const ZorphyField<Channel, Zone?> defaultTaxZone =
+      ZorphyField<Channel, Zone?>(
+        name: 'defaultTaxZone',
+        jsonKey: 'defaultTaxZone',
+        pointer: Channel.defaultTaxZonePointer,
+        get: _getDefaultTaxZone,
+        set: _setDefaultTaxZone,
+      );
+
+  static const ZorphyField<Channel, String> id = ZorphyField<Channel, String>(
+    name: 'id',
+    jsonKey: 'id',
+    pointer: Channel.idPointer,
+    get: _getId,
+    set: _setId,
   );
 
-  static const customFields = Field<Channel, Map<String, dynamic>?>(
-    'customFields',
-    _$customFields,
-  );
+  static const ZorphyField<Channel, int?> outOfStockThreshold =
+      ZorphyField<Channel, int?>(
+        name: 'outOfStockThreshold',
+        jsonKey: 'outOfStockThreshold',
+        pointer: Channel.outOfStockThresholdPointer,
+        get: _getOutOfStockThreshold,
+        set: _setOutOfStockThreshold,
+      );
 
-  static const defaultCurrencyCode = Field<Channel, CurrencyCode>(
-    'defaultCurrencyCode',
-    _$defaultCurrencyCode,
-  );
+  static const ZorphyField<Channel, bool> pricesIncludeTax =
+      ZorphyField<Channel, bool>(
+        name: 'pricesIncludeTax',
+        jsonKey: 'pricesIncludeTax',
+        pointer: Channel.pricesIncludeTaxPointer,
+        get: _getPricesIncludeTax,
+        set: _setPricesIncludeTax,
+      );
 
-  static const defaultLanguageCode = Field<Channel, LanguageCode>(
-    'defaultLanguageCode',
-    _$defaultLanguageCode,
-  );
+  static const ZorphyField<Channel, Seller?> seller =
+      ZorphyField<Channel, Seller?>(
+        name: 'seller',
+        jsonKey: 'seller',
+        pointer: Channel.sellerPointer,
+        get: _getSeller,
+        set: _setSeller,
+      );
 
-  static const defaultShippingZone = Field<Channel, Zone?>(
-    'defaultShippingZone',
-    _$defaultShippingZone,
-  );
+  static const ZorphyField<Channel, String> token =
+      ZorphyField<Channel, String>(
+        name: 'token',
+        jsonKey: 'token',
+        pointer: Channel.tokenPointer,
+        get: _getToken,
+        set: _setToken,
+      );
 
-  static const defaultTaxZone = Field<Channel, Zone?>(
-    'defaultTaxZone',
-    _$defaultTaxZone,
-  );
+  static const ZorphyField<Channel, bool?> trackInventory =
+      ZorphyField<Channel, bool?>(
+        name: 'trackInventory',
+        jsonKey: 'trackInventory',
+        pointer: Channel.trackInventoryPointer,
+        get: _getTrackInventory,
+        set: _setTrackInventory,
+      );
 
-  static const id = Field<Channel, String>('id', _$id);
+  static const ZorphyField<Channel, DateTime> updatedAt =
+      ZorphyField<Channel, DateTime>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: Channel.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
 
-  static const outOfStockThreshold = Field<Channel, int?>(
-    'outOfStockThreshold',
-    _$outOfStockThreshold,
-  );
+  static final List<ZorphyField<Channel, Object?>> all = List.unmodifiable([
+    availableCurrencyCodes.asObject,
+    availableLanguageCodes.asObject,
+    code.asObject,
+    createdAt.asObject,
+    currencyCode.asObject,
+    customFields.asObject,
+    defaultCurrencyCode.asObject,
+    defaultLanguageCode.asObject,
+    defaultShippingZone.asObject,
+    defaultTaxZone.asObject,
+    id.asObject,
+    outOfStockThreshold.asObject,
+    pricesIncludeTax.asObject,
+    seller.asObject,
+    token.asObject,
+    trackInventory.asObject,
+    updatedAt.asObject,
+  ]);
 
-  static const pricesIncludeTax = Field<Channel, bool>(
-    'pricesIncludeTax',
-    _$pricesIncludeTax,
-  );
+  static List<CurrencyCode> _getAvailableCurrencyCodes(Channel root) =>
+      root.availableCurrencyCodes;
 
-  static const seller = Field<Channel, Seller?>('seller', _$seller);
+  static Channel _setAvailableCurrencyCodes(
+    Channel root,
+    List<CurrencyCode> value,
+  ) => root.copyWith(availableCurrencyCodes: value);
 
-  static const token = Field<Channel, String>('token', _$token);
+  static List<LanguageCode>? _getAvailableLanguageCodes(Channel root) =>
+      root.availableLanguageCodes;
 
-  static const trackInventory = Field<Channel, bool?>(
-    'trackInventory',
-    _$trackInventory,
-  );
+  static Channel _setAvailableLanguageCodes(
+    Channel root,
+    List<LanguageCode>? value,
+  ) => root.copyWith(availableLanguageCodes: value);
 
-  static const updatedAt = Field<Channel, DateTime>('updatedAt', _$updatedAt);
+  static String _getCode(Channel root) => root.code;
 
-  static List<CurrencyCode> _$availableCurrencyCodes(Channel e) {
-    return e.availableCurrencyCodes;
-  }
+  static Channel _setCode(Channel root, String value) =>
+      root.copyWith(code: value);
 
-  static List<LanguageCode>? _$availableLanguageCodes(Channel e) {
-    return e.availableLanguageCodes;
-  }
+  static DateTime _getCreatedAt(Channel root) => root.createdAt;
 
-  static String _$code(Channel e) {
-    return e.code;
-  }
+  static Channel _setCreatedAt(Channel root, DateTime value) =>
+      root.copyWith(createdAt: value);
 
-  static DateTime _$createdAt(Channel e) {
-    return e.createdAt;
-  }
+  static CurrencyCode _getCurrencyCode(Channel root) => root.currencyCode;
 
-  static CurrencyCode _$currencyCode(Channel e) {
-    return e.currencyCode;
-  }
+  static Channel _setCurrencyCode(Channel root, CurrencyCode value) =>
+      root.copyWith(currencyCode: value);
 
-  static Map<String, dynamic>? _$customFields(Channel e) {
-    return e.customFields;
-  }
+  static Map<String, dynamic>? _getCustomFields(Channel root) =>
+      root.customFields;
 
-  static CurrencyCode _$defaultCurrencyCode(Channel e) {
-    return e.defaultCurrencyCode;
-  }
+  static Channel _setCustomFields(Channel root, Map<String, dynamic>? value) =>
+      root.copyWith(customFields: value);
 
-  static LanguageCode _$defaultLanguageCode(Channel e) {
-    return e.defaultLanguageCode;
-  }
+  static CurrencyCode _getDefaultCurrencyCode(Channel root) =>
+      root.defaultCurrencyCode;
 
-  static Zone? _$defaultShippingZone(Channel e) {
-    return e.defaultShippingZone;
-  }
+  static Channel _setDefaultCurrencyCode(Channel root, CurrencyCode value) =>
+      root.copyWith(defaultCurrencyCode: value);
 
-  static Zone? _$defaultTaxZone(Channel e) {
-    return e.defaultTaxZone;
-  }
+  static LanguageCode _getDefaultLanguageCode(Channel root) =>
+      root.defaultLanguageCode;
 
-  static String _$id(Channel e) {
-    return e.id;
-  }
+  static Channel _setDefaultLanguageCode(Channel root, LanguageCode value) =>
+      root.copyWith(defaultLanguageCode: value);
 
-  static int? _$outOfStockThreshold(Channel e) {
-    return e.outOfStockThreshold;
-  }
+  static Zone? _getDefaultShippingZone(Channel root) =>
+      root.defaultShippingZone;
 
-  static bool _$pricesIncludeTax(Channel e) {
-    return e.pricesIncludeTax;
-  }
+  static Channel _setDefaultShippingZone(Channel root, Zone? value) =>
+      root.copyWith(defaultShippingZone: value);
 
-  static Seller? _$seller(Channel e) {
-    return e.seller;
-  }
+  static Zone? _getDefaultTaxZone(Channel root) => root.defaultTaxZone;
 
-  static String _$token(Channel e) {
-    return e.token;
-  }
+  static Channel _setDefaultTaxZone(Channel root, Zone? value) =>
+      root.copyWith(defaultTaxZone: value);
 
-  static bool? _$trackInventory(Channel e) {
-    return e.trackInventory;
-  }
+  static String _getId(Channel root) => root.id;
 
-  static DateTime _$updatedAt(Channel e) {
-    return e.updatedAt;
-  }
+  static Channel _setId(Channel root, String value) => root.copyWith(id: value);
+
+  static int? _getOutOfStockThreshold(Channel root) => root.outOfStockThreshold;
+
+  static Channel _setOutOfStockThreshold(Channel root, int? value) =>
+      root.copyWith(outOfStockThreshold: value);
+
+  static bool _getPricesIncludeTax(Channel root) => root.pricesIncludeTax;
+
+  static Channel _setPricesIncludeTax(Channel root, bool value) =>
+      root.copyWith(pricesIncludeTax: value);
+
+  static Seller? _getSeller(Channel root) => root.seller;
+
+  static Channel _setSeller(Channel root, Seller? value) =>
+      root.copyWith(seller: value);
+
+  static String _getToken(Channel root) => root.token;
+
+  static Channel _setToken(Channel root, String value) =>
+      root.copyWith(token: value);
+
+  static bool? _getTrackInventory(Channel root) => root.trackInventory;
+
+  static Channel _setTrackInventory(Channel root, bool? value) =>
+      root.copyWith(trackInventory: value);
+
+  static DateTime _getUpdatedAt(Channel root) => root.updatedAt;
+
+  static Channel _setUpdatedAt(Channel root, DateTime value) =>
+      root.copyWith(updatedAt: value);
 }
 
-extension ChannelCompareE on Channel {
-  Map<String, dynamic> compareToChannel(Channel other) {
-    final Map<String, dynamic> diff = {};
+/// The reflection-free descriptor for [Channel] (issue #251).
+final class _ChannelDescriptor implements ZorphySingleKeyDescriptor<Channel> {
+  const _ChannelDescriptor._();
 
-    if (availableCurrencyCodes != other.availableCurrencyCodes) {
-      diff['availableCurrencyCodes'] = () => other.availableCurrencyCodes;
-    }
+  String get typeName {
+    return 'Channel';
+  }
 
-    if (availableLanguageCodes != other.availableLanguageCodes) {
-      diff['availableLanguageCodes'] = () => other.availableLanguageCodes;
-    }
+  int get schemaVersion {
+    return 1;
+  }
 
-    if (code != other.code) {
-      diff['code'] = () => other.code;
-    }
+  Map<String, Object?> Function(Map<String, Object?> raw, int fromVersion)?
+  get migrateWire {
+    return null;
+  }
 
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
+  List<Field<Channel, Object?>> get principalKeyFields {
+    return [
+      Field<Channel, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+    ];
+  }
 
-    if (currencyCode != other.currencyCode) {
-      diff['currencyCode'] = () => other.currencyCode;
-    }
+  Field<Channel, Object?> get principalKeyField {
+    return principalKeyFields.single;
+  }
 
-    if (customFields != other.customFields) {
-      diff['customFields'] = () => other.customFields;
-    }
+  Map<String, Object?> encodeKey(Channel entity) {
+    return <String, Object?>{'id': entity.id};
+  }
 
-    if (defaultCurrencyCode != other.defaultCurrencyCode) {
-      diff['defaultCurrencyCode'] = () => other.defaultCurrencyCode;
-    }
+  ZorphyBoundaryResult<void> validateKey(Channel entity) {
+    final violations = <FieldViolation>[];
+    if (violations.isEmpty) return const BoundaryOk<void>(null);
+    return BoundaryErr<void>(
+      targetType: 'Channel',
+      violations: List<FieldViolation>.unmodifiable(violations),
+    );
+  }
 
-    if (defaultLanguageCode != other.defaultLanguageCode) {
-      diff['defaultLanguageCode'] = () => other.defaultLanguageCode;
-    }
+  String keyDigest(Channel entity) {
+    return _keySegment('id', entity.id);
+  }
 
-    if (defaultShippingZone != other.defaultShippingZone) {
-      diff['defaultShippingZone'] = () => other.defaultShippingZone;
-    }
+  static String _keySegment(String field, Object? value) {
+    final text = value == null ? '' : value.toString();
+    final tag = value == null ? '~' : '=';
+    return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
 
-    if (defaultTaxZone != other.defaultTaxZone) {
-      diff['defaultTaxZone'] = () => other.defaultTaxZone;
+  Object? keyComponent(Channel entity, String field) {
+    switch (field) {
+      case 'id':
+        return entity.id;
     }
+    return null;
+  }
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
+  ZorphyBoundaryResult<String> decodeKey(Map<String, Object?> key) {
+    final violations = <FieldViolation>[];
+    final c0 = key['id'];
+    if (c0 is! String) {
+      violations.add(
+        FieldViolation(
+          path: Channel.idPointer,
+          expected: 'String',
+          actual: c0 == null ? 'null' : c0.runtimeType.toString(),
+          code: c0 == null ? 'missing_principal_key' : 'invalid_principal_key',
+        ),
+      );
     }
+    if (violations.isNotEmpty) {
+      return BoundaryErr(
+        targetType: 'Channel',
+        violations: List<FieldViolation>.unmodifiable(violations),
+      );
+    }
+    return BoundaryOk(c0 as String);
+  }
 
-    if (outOfStockThreshold != other.outOfStockThreshold) {
-      diff['outOfStockThreshold'] = () => other.outOfStockThreshold;
-    }
+  List<Field<Channel, Object?>> get fields {
+    return [
+      Field<Channel, Object?>(
+        'availableCurrencyCodes',
+        (entity) => entity.availableCurrencyCodes,
+        (entity, value) => entity.copyWith(
+          availableCurrencyCodes: value as List<CurrencyCode>,
+        ),
+      ),
+      Field<Channel, Object?>(
+        'availableLanguageCodes',
+        (entity) => entity.availableLanguageCodes,
+        (entity, value) => entity.copyWith(
+          availableLanguageCodes: value as List<LanguageCode>?,
+        ),
+      ),
+      Field<Channel, Object?>(
+        'code',
+        (entity) => entity.code,
+        (entity, value) => entity.copyWith(code: value as String),
+      ),
+      Field<Channel, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as DateTime),
+      ),
+      Field<Channel, Object?>(
+        'currencyCode',
+        (entity) => entity.currencyCode,
+        (entity, value) => entity.copyWith(currencyCode: value as CurrencyCode),
+      ),
+      Field<Channel, Object?>(
+        'customFields',
+        (entity) => entity.customFields,
+        (entity, value) =>
+            entity.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      Field<Channel, Object?>(
+        'defaultCurrencyCode',
+        (entity) => entity.defaultCurrencyCode,
+        (entity, value) =>
+            entity.copyWith(defaultCurrencyCode: value as CurrencyCode),
+      ),
+      Field<Channel, Object?>(
+        'defaultLanguageCode',
+        (entity) => entity.defaultLanguageCode,
+        (entity, value) =>
+            entity.copyWith(defaultLanguageCode: value as LanguageCode),
+      ),
+      Field<Channel, Object?>(
+        'defaultShippingZone',
+        (entity) => entity.defaultShippingZone,
+        (entity, value) => entity.copyWith(defaultShippingZone: value as Zone?),
+      ),
+      Field<Channel, Object?>(
+        'defaultTaxZone',
+        (entity) => entity.defaultTaxZone,
+        (entity, value) => entity.copyWith(defaultTaxZone: value as Zone?),
+      ),
+      Field<Channel, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+      Field<Channel, Object?>(
+        'outOfStockThreshold',
+        (entity) => entity.outOfStockThreshold,
+        (entity, value) => entity.copyWith(outOfStockThreshold: value as int?),
+      ),
+      Field<Channel, Object?>(
+        'pricesIncludeTax',
+        (entity) => entity.pricesIncludeTax,
+        (entity, value) => entity.copyWith(pricesIncludeTax: value as bool),
+      ),
+      Field<Channel, Object?>(
+        'seller',
+        (entity) => entity.seller,
+        (entity, value) => entity.copyWith(seller: value as Seller?),
+      ),
+      Field<Channel, Object?>(
+        'token',
+        (entity) => entity.token,
+        (entity, value) => entity.copyWith(token: value as String),
+      ),
+      Field<Channel, Object?>(
+        'trackInventory',
+        (entity) => entity.trackInventory,
+        (entity, value) => entity.copyWith(trackInventory: value as bool?),
+      ),
+      Field<Channel, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as DateTime),
+      ),
+    ];
+  }
 
-    if (pricesIncludeTax != other.pricesIncludeTax) {
-      diff['pricesIncludeTax'] = () => other.pricesIncludeTax;
-    }
+  List<ZorphyIndex<Channel>> get indexes {
+    return const <ZorphyIndex<Channel>>[];
+  }
 
-    if (seller != other.seller) {
-      diff['seller'] = () => other.seller;
-    }
+  ZorphyPatch<Channel> diff(Channel previous, Channel next) {
+    return ChannelPatch.diff(previous, next);
+  }
 
-    if (token != other.token) {
-      diff['token'] = () => other.token;
-    }
+  Channel applyPatch(Channel entity, ZorphyPatch<Channel> patch) {
+    return patch.apply(entity);
+  }
 
-    if (trackInventory != other.trackInventory) {
-      diff['trackInventory'] = () => other.trackInventory;
-    }
+  Map<String, Object?> toWire(Channel entity) {
+    return entity.toWire();
+  }
 
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
+  ZorphyBoundaryResult<Channel> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return Channel.fromWire(raw, mode: mode);
+  }
+
+  Object principalKeyOf(Channel entity) {
+    return entity.id;
+  }
+
+  Field<Channel, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
     }
-    return diff;
+    return null;
+  }
+
+  Set<String> conflictingPaths(ZorphyPatch<Channel> a, ZorphyPatch<Channel> b) {
+    final mine = a.toWire().keys.toSet();
+    final theirs = b.toWire().keys.toSet();
+    return <String>{for (final key in mine.intersection(theirs)) '/$key'};
+  }
+
+  ZorphyPatch<Channel> composePatches(
+    ZorphyPatch<Channel> base,
+    ZorphyPatch<Channel> next,
+  ) {
+    return base.compose(next);
   }
 }

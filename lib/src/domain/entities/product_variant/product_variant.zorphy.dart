@@ -1,38 +1,44 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'product_variant.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class ProductVariant {
-  ProductVariant({
-    required List<Asset> this.assets,
-    required DateTime this.createdAt,
-    required CurrencyCode this.currencyCode,
-    Map<String, dynamic>? this.customFields,
-    required List<FacetValue> this.facetValues,
-    Asset? this.featuredAsset,
-    required String this.id,
-    required LanguageCode this.languageCode,
-    required String this.name,
-    required List<ProductOption> this.options,
-    required double this.price,
-    required double this.priceWithTax,
-    required String this.productId,
-    required String this.sku,
-    required String this.stockLevel,
-    required TaxCategory this.taxCategory,
-    required List<ProductVariantTranslation> this.translations,
-    required DateTime this.updatedAt,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory ProductVariant.fromJson(Map<String, dynamic> json) =>
-      _$ProductVariantFromJson(json);
+final class ProductVariant implements ZorphyEntityBase<String> {
+  ProductVariant.fromTrusted({
+    required List<Asset> assets,
+    required this.createdAt,
+    required this.currencyCode,
+    Map<String, dynamic>? customFields,
+    required List<FacetValue> facetValues,
+    this.featuredAsset,
+    required this.id,
+    required this.languageCode,
+    required this.name,
+    required List<ProductOption> options,
+    required this.price,
+    required this.priceWithTax,
+    required this.productId,
+    required this.sku,
+    required this.stockLevel,
+    required this.taxCategory,
+    required List<ProductVariantTranslation> translations,
+    required this.updatedAt,
+  }) : assets = List<Asset>.of(assets),
+       customFields = customFields == null
+           ? null
+           : Map<String, dynamic>.of(customFields),
+       facetValues = List<FacetValue>.of(facetValues),
+       options = List<ProductOption>.of(options),
+       translations = List<ProductVariantTranslation>.of(translations);
 
   final List<Asset> assets;
 
@@ -70,2221 +76,3079 @@ class ProductVariant {
 
   final DateTime updatedAt;
 
-  ProductVariant copyWith({
-    List<Asset>? assets,
-    DateTime? createdAt,
-    CurrencyCode? currencyCode,
-    Map<String, dynamic>? customFields,
-    List<FacetValue>? facetValues,
-    Asset? featuredAsset,
-    String? id,
-    LanguageCode? languageCode,
-    String? name,
-    List<ProductOption>? options,
-    double? price,
-    double? priceWithTax,
-    String? productId,
-    String? sku,
-    String? stockLevel,
-    TaxCategory? taxCategory,
-    List<ProductVariantTranslation>? translations,
-    DateTime? updatedAt,
-  }) {
-    return ProductVariant(
-      assets: assets ?? this.assets,
-      createdAt: createdAt ?? this.createdAt,
-      currencyCode: currencyCode ?? this.currencyCode,
-      customFields: customFields ?? this.customFields,
-      facetValues: facetValues ?? this.facetValues,
-      featuredAsset: featuredAsset ?? this.featuredAsset,
-      id: id ?? this.id,
-      languageCode: languageCode ?? this.languageCode,
-      name: name ?? this.name,
-      options: options ?? this.options,
-      price: price ?? this.price,
-      priceWithTax: priceWithTax ?? this.priceWithTax,
-      productId: productId ?? this.productId,
-      sku: sku ?? this.sku,
-      stockLevel: stockLevel ?? this.stockLevel,
-      taxCategory: taxCategory ?? this.taxCategory,
-      translations: translations ?? this.translations,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
-  }
+  static const ProductVariantLenses lenses = ProductVariantLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  ProductVariant copyWithField<T>(Field<ProductVariant, T> field, T value) {
-    switch (field.name) {
-      case 'assets':
-        return copyWith(assets: value as List<Asset>);
-      case 'createdAt':
-        return copyWith(createdAt: value as DateTime);
-      case 'currencyCode':
-        return copyWith(currencyCode: value as CurrencyCode);
-      case 'customFields':
-        return copyWith(customFields: value as Map<String, dynamic>?);
-      case 'facetValues':
-        return copyWith(facetValues: value as List<FacetValue>);
-      case 'featuredAsset':
-        return copyWith(featuredAsset: value as Asset?);
-      case 'id':
-        return copyWith(id: value as String);
-      case 'languageCode':
-        return copyWith(languageCode: value as LanguageCode);
-      case 'name':
-        return copyWith(name: value as String);
-      case 'options':
-        return copyWith(options: value as List<ProductOption>);
-      case 'price':
-        return copyWith(price: value as double);
-      case 'priceWithTax':
-        return copyWith(priceWithTax: value as double);
-      case 'productId':
-        return copyWith(productId: value as String);
-      case 'sku':
-        return copyWith(sku: value as String);
-      case 'stockLevel':
-        return copyWith(stockLevel: value as String);
-      case 'taxCategory':
-        return copyWith(taxCategory: value as TaxCategory);
-      case 'translations':
-        return copyWith(translations: value as List<ProductVariantTranslation>);
-      case 'updatedAt':
-        return copyWith(updatedAt: value as DateTime);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'ProductVariant has no settable field with this name',
-        );
-    }
-  }
+  static const ZorphySingleKeyDescriptor<ProductVariant> descriptor =
+      _ProductVariantDescriptor._();
 
-  ProductVariant copyWithProductVariant({
-    List<Asset>? assets,
-    DateTime? createdAt,
-    CurrencyCode? currencyCode,
-    Map<String, dynamic>? customFields,
-    List<FacetValue>? facetValues,
-    Asset? featuredAsset,
-    String? id,
-    LanguageCode? languageCode,
-    String? name,
-    List<ProductOption>? options,
-    double? price,
-    double? priceWithTax,
-    String? productId,
-    String? sku,
-    String? stockLevel,
-    TaxCategory? taxCategory,
-    List<ProductVariantTranslation>? translations,
-    DateTime? updatedAt,
-  }) {
-    return copyWith(
-      assets: assets,
-      createdAt: createdAt,
-      currencyCode: currencyCode,
-      customFields: customFields,
-      facetValues: facetValues,
-      featuredAsset: featuredAsset,
-      id: id,
-      languageCode: languageCode,
-      name: name,
-      options: options,
-      price: price,
-      priceWithTax: priceWithTax,
-      productId: productId,
-      sku: sku,
-      stockLevel: stockLevel,
-      taxCategory: taxCategory,
-      translations: translations,
-      updatedAt: updatedAt,
-    );
-  }
+  static const String assetsPointer = '/assets';
 
-  ProductVariant patchWithProductVariant([ProductVariantPatch? patchInput]) {
-    final _patcher = patchInput ?? ProductVariantPatch();
-    final _patchMap = _patcher.patchMap;
-    return ProductVariant(
-      assets: _patchMap.containsKey(ProductVariant$.assets)
-          ? ((_patchMap[ProductVariant$.assets] is Function)
-                    ? _patchMap[ProductVariant$.assets](this.assets)
-                    : (_patchMap[ProductVariant$.assets] is Patch)
-                    ? _patchMap[ProductVariant$.assets].applyTo(this.assets)
-                    : _patchMap[ProductVariant$.assets])
-                as List<Asset>
-          : this.assets,
-      createdAt: _patchMap.containsKey(ProductVariant$.createdAt)
-          ? ((_patchMap[ProductVariant$.createdAt] is Function)
-                    ? _patchMap[ProductVariant$.createdAt](this.createdAt)
-                    : (_patchMap[ProductVariant$.createdAt] is Patch)
-                    ? _patchMap[ProductVariant$.createdAt].applyTo(
-                        this.createdAt,
-                      )
-                    : _patchMap[ProductVariant$.createdAt])
-                as DateTime
-          : this.createdAt,
-      currencyCode: _patchMap.containsKey(ProductVariant$.currencyCode)
-          ? ((_patchMap[ProductVariant$.currencyCode] is Function)
-                    ? _patchMap[ProductVariant$.currencyCode](this.currencyCode)
-                    : (_patchMap[ProductVariant$.currencyCode] is Patch)
-                    ? _patchMap[ProductVariant$.currencyCode].applyTo(
-                        this.currencyCode,
-                      )
-                    : _patchMap[ProductVariant$.currencyCode])
-                as CurrencyCode
-          : this.currencyCode,
-      customFields: _patchMap.containsKey(ProductVariant$.customFields)
-          ? ((_patchMap[ProductVariant$.customFields] is Function)
-                    ? _patchMap[ProductVariant$.customFields](this.customFields)
-                    : (_patchMap[ProductVariant$.customFields] is Patch)
-                    ? _patchMap[ProductVariant$.customFields].applyTo(
-                        this.customFields,
-                      )
-                    : _patchMap[ProductVariant$.customFields])
-                as Map<String, dynamic>?
-          : this.customFields,
-      facetValues: _patchMap.containsKey(ProductVariant$.facetValues)
-          ? ((_patchMap[ProductVariant$.facetValues] is Function)
-                    ? _patchMap[ProductVariant$.facetValues](this.facetValues)
-                    : (_patchMap[ProductVariant$.facetValues] is Patch)
-                    ? _patchMap[ProductVariant$.facetValues].applyTo(
-                        this.facetValues,
-                      )
-                    : _patchMap[ProductVariant$.facetValues])
-                as List<FacetValue>
-          : this.facetValues,
-      featuredAsset: _patchMap.containsKey(ProductVariant$.featuredAsset)
-          ? ((_patchMap[ProductVariant$.featuredAsset] is Function)
-                    ? _patchMap[ProductVariant$.featuredAsset](
-                        this.featuredAsset,
-                      )
-                    : (_patchMap[ProductVariant$.featuredAsset] is Patch)
-                    ? _patchMap[ProductVariant$.featuredAsset].applyTo(
-                        this.featuredAsset,
-                      )
-                    : _patchMap[ProductVariant$.featuredAsset])
-                as Asset?
-          : this.featuredAsset,
-      id: _patchMap.containsKey(ProductVariant$.id)
-          ? ((_patchMap[ProductVariant$.id] is Function)
-                    ? _patchMap[ProductVariant$.id](this.id)
-                    : (_patchMap[ProductVariant$.id] is Patch)
-                    ? _patchMap[ProductVariant$.id].applyTo(this.id)
-                    : _patchMap[ProductVariant$.id])
-                as String
-          : this.id,
-      languageCode: _patchMap.containsKey(ProductVariant$.languageCode)
-          ? ((_patchMap[ProductVariant$.languageCode] is Function)
-                    ? _patchMap[ProductVariant$.languageCode](this.languageCode)
-                    : (_patchMap[ProductVariant$.languageCode] is Patch)
-                    ? _patchMap[ProductVariant$.languageCode].applyTo(
-                        this.languageCode,
-                      )
-                    : _patchMap[ProductVariant$.languageCode])
-                as LanguageCode
-          : this.languageCode,
-      name: _patchMap.containsKey(ProductVariant$.name_)
-          ? ((_patchMap[ProductVariant$.name_] is Function)
-                    ? _patchMap[ProductVariant$.name_](this.name)
-                    : (_patchMap[ProductVariant$.name_] is Patch)
-                    ? _patchMap[ProductVariant$.name_].applyTo(this.name)
-                    : _patchMap[ProductVariant$.name_])
-                as String
-          : this.name,
-      options: _patchMap.containsKey(ProductVariant$.options)
-          ? ((_patchMap[ProductVariant$.options] is Function)
-                    ? _patchMap[ProductVariant$.options](this.options)
-                    : (_patchMap[ProductVariant$.options] is Patch)
-                    ? _patchMap[ProductVariant$.options].applyTo(this.options)
-                    : _patchMap[ProductVariant$.options])
-                as List<ProductOption>
-          : this.options,
-      price: _patchMap.containsKey(ProductVariant$.price)
-          ? ((_patchMap[ProductVariant$.price] is Function)
-                    ? _patchMap[ProductVariant$.price](this.price)
-                    : (_patchMap[ProductVariant$.price] is Patch)
-                    ? _patchMap[ProductVariant$.price].applyTo(this.price)
-                    : _patchMap[ProductVariant$.price])
-                as double
-          : this.price,
-      priceWithTax: _patchMap.containsKey(ProductVariant$.priceWithTax)
-          ? ((_patchMap[ProductVariant$.priceWithTax] is Function)
-                    ? _patchMap[ProductVariant$.priceWithTax](this.priceWithTax)
-                    : (_patchMap[ProductVariant$.priceWithTax] is Patch)
-                    ? _patchMap[ProductVariant$.priceWithTax].applyTo(
-                        this.priceWithTax,
-                      )
-                    : _patchMap[ProductVariant$.priceWithTax])
-                as double
-          : this.priceWithTax,
-      productId: _patchMap.containsKey(ProductVariant$.productId)
-          ? ((_patchMap[ProductVariant$.productId] is Function)
-                    ? _patchMap[ProductVariant$.productId](this.productId)
-                    : (_patchMap[ProductVariant$.productId] is Patch)
-                    ? _patchMap[ProductVariant$.productId].applyTo(
-                        this.productId,
-                      )
-                    : _patchMap[ProductVariant$.productId])
-                as String
-          : this.productId,
-      sku: _patchMap.containsKey(ProductVariant$.sku)
-          ? ((_patchMap[ProductVariant$.sku] is Function)
-                    ? _patchMap[ProductVariant$.sku](this.sku)
-                    : (_patchMap[ProductVariant$.sku] is Patch)
-                    ? _patchMap[ProductVariant$.sku].applyTo(this.sku)
-                    : _patchMap[ProductVariant$.sku])
-                as String
-          : this.sku,
-      stockLevel: _patchMap.containsKey(ProductVariant$.stockLevel)
-          ? ((_patchMap[ProductVariant$.stockLevel] is Function)
-                    ? _patchMap[ProductVariant$.stockLevel](this.stockLevel)
-                    : (_patchMap[ProductVariant$.stockLevel] is Patch)
-                    ? _patchMap[ProductVariant$.stockLevel].applyTo(
-                        this.stockLevel,
-                      )
-                    : _patchMap[ProductVariant$.stockLevel])
-                as String
-          : this.stockLevel,
-      taxCategory: _patchMap.containsKey(ProductVariant$.taxCategory)
-          ? ((_patchMap[ProductVariant$.taxCategory] is Function)
-                    ? _patchMap[ProductVariant$.taxCategory](this.taxCategory)
-                    : (_patchMap[ProductVariant$.taxCategory] is Patch)
-                    ? _patchMap[ProductVariant$.taxCategory].applyTo(
-                        this.taxCategory,
-                      )
-                    : _patchMap[ProductVariant$.taxCategory])
-                as TaxCategory
-          : this.taxCategory,
-      translations: _patchMap.containsKey(ProductVariant$.translations)
-          ? ((_patchMap[ProductVariant$.translations] is Function)
-                    ? _patchMap[ProductVariant$.translations](this.translations)
-                    : (_patchMap[ProductVariant$.translations] is Patch)
-                    ? _patchMap[ProductVariant$.translations].applyTo(
-                        this.translations,
-                      )
-                    : _patchMap[ProductVariant$.translations])
-                as List<ProductVariantTranslation>
-          : this.translations,
-      updatedAt: _patchMap.containsKey(ProductVariant$.updatedAt)
-          ? ((_patchMap[ProductVariant$.updatedAt] is Function)
-                    ? _patchMap[ProductVariant$.updatedAt](this.updatedAt)
-                    : (_patchMap[ProductVariant$.updatedAt] is Patch)
-                    ? _patchMap[ProductVariant$.updatedAt].applyTo(
-                        this.updatedAt,
-                      )
-                    : _patchMap[ProductVariant$.updatedAt])
-                as DateTime
-          : this.updatedAt,
-    );
-  }
+  static const String createdAtPointer = '/createdAt';
+
+  static const String currencyCodePointer = '/currencyCode';
+
+  static const String customFieldsPointer = '/customFields';
+
+  static const String facetValuesPointer = '/facetValues';
+
+  static const String featuredAssetPointer = '/featuredAsset';
+
+  static const String idPointer = '/id';
+
+  static const String languageCodePointer = '/languageCode';
+
+  static const String namePointer = '/name';
+
+  static const String optionsPointer = '/options';
+
+  static const String pricePointer = '/price';
+
+  static const String priceWithTaxPointer = '/priceWithTax';
+
+  static const String productIdPointer = '/productId';
+
+  static const String skuPointer = '/sku';
+
+  static const String stockLevelPointer = '/stockLevel';
+
+  static const String taxCategoryPointer = '/taxCategory';
+
+  static const String translationsPointer = '/translations';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  ProductVariantCopyWith get copyWith => _ProductVariantCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ProductVariant &&
-        assets == other.assets &&
-        createdAt == other.createdAt &&
-        currencyCode == other.currencyCode &&
-        customFields == other.customFields &&
-        facetValues == other.facetValues &&
-        featuredAsset == other.featuredAsset &&
-        id == other.id &&
-        languageCode == other.languageCode &&
-        name == other.name &&
-        options == other.options &&
-        price == other.price &&
-        priceWithTax == other.priceWithTax &&
-        productId == other.productId &&
-        sku == other.sku &&
-        stockLevel == other.stockLevel &&
-        taxCategory == other.taxCategory &&
-        translations == other.translations &&
-        updatedAt == other.updatedAt;
+        ZorphyCollections.equals(this.assets, other.assets) &&
+        this.createdAt == other.createdAt &&
+        this.currencyCode == other.currencyCode &&
+        ZorphyCollections.equals(this.customFields, other.customFields) &&
+        ZorphyCollections.equals(this.facetValues, other.facetValues) &&
+        this.featuredAsset == other.featuredAsset &&
+        this.id == other.id &&
+        this.languageCode == other.languageCode &&
+        this.name == other.name &&
+        ZorphyCollections.equals(this.options, other.options) &&
+        this.price == other.price &&
+        this.priceWithTax == other.priceWithTax &&
+        this.productId == other.productId &&
+        this.sku == other.sku &&
+        this.stockLevel == other.stockLevel &&
+        this.taxCategory == other.taxCategory &&
+        ZorphyCollections.equals(this.translations, other.translations) &&
+        this.updatedAt == other.updatedAt;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.assets,
-      this.createdAt,
-      this.currencyCode,
-      this.customFields,
-      this.facetValues,
-      this.featuredAsset,
-      this.id,
-      this.languageCode,
-      this.name,
-      this.options,
-      this.price,
-      this.priceWithTax,
-      this.productId,
-      this.sku,
-      this.stockLevel,
-      this.taxCategory,
-      this.translations,
-      this.updatedAt,
+  int get hashCode => Object.hashAll([
+    ZorphyCollections.hash(assets),
+    createdAt,
+    currencyCode,
+    ZorphyCollections.hash(customFields),
+    ZorphyCollections.hash(facetValues),
+    featuredAsset,
+    id,
+    languageCode,
+    name,
+    ZorphyCollections.hash(options),
+    price,
+    priceWithTax,
+    productId,
+    sku,
+    stockLevel,
+    taxCategory,
+    ZorphyCollections.hash(translations),
+    updatedAt,
+  ]);
+
+  @override
+  String toString() =>
+      'ProductVariant(assets: ${assets}, createdAt: ${createdAt}, currencyCode: ${currencyCode}, customFields: ${customFields}, facetValues: ${facetValues}, featuredAsset: ${featuredAsset}, id: ${id}, languageCode: ${languageCode}, name: ${name}, options: ${options}, price: ${price}, priceWithTax: ${priceWithTax}, productId: ${productId}, sku: ${sku}, stockLevel: ${stockLevel}, taxCategory: ${taxCategory}, translations: ${translations}, updatedAt: ${updatedAt})';
+
+  String get principalKey => id;
+
+  static ZorphyBoundaryResult<ProductVariant> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<ProductVariant>(
+        targetType: 'ProductVariant',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'assets',
+          'createdAt',
+          'currencyCode',
+          'customFields',
+          'facetValues',
+          'featuredAsset',
+          'id',
+          'languageCode',
+          'name',
+          'options',
+          'price',
+          'priceWithTax',
+          'productId',
+          'sku',
+          'stockLevel',
+          'taxCategory',
+          'translations',
+          'updatedAt',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_assets = rawMap['assets'];
+    List<Asset>? _assets;
+    final list_assets = _boundaryList(raw_assets, assetsPointer, violations);
+    if (list_assets != null) {
+      final decoded_assets = <Asset>[];
+      for (var i = 0; i < list_assets.length; i++) {
+        final path_assets = assetsPointer + '[$i]';
+        final element_assets = _boundaryObject(
+          list_assets[i],
+          path_assets,
+          violations,
+        );
+        if (element_assets != null) {
+          Asset.fromWire(
+            element_assets,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_assets.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_assets),
+            ),
+          );
+        }
+      }
+      _assets = decoded_assets;
+    }
+    final Object? raw_createdAt = rawMap['createdAt'];
+    final DateTime? _createdAt = _boundaryDateTime(
+      raw_createdAt,
+      createdAtPointer,
+      violations,
+    );
+    final Object? raw_currencyCode = rawMap['currencyCode'];
+    final CurrencyCode? _currencyCode =
+        ZorphyPatchWire.enumByName<CurrencyCode>(
+          CurrencyCode.values,
+          raw_currencyCode,
+          currencyCodePointer,
+          violations,
+        );
+    final Object? raw_customFields = rawMap['customFields'];
+    Map<String, dynamic>? _customFields;
+    if (raw_customFields != null) {
+      final map_customFields = _boundaryObject(
+        raw_customFields,
+        customFieldsPointer,
+        violations,
+      );
+      if (map_customFields != null) {
+        final decoded_customFields = <String, dynamic>{};
+        for (final entry in map_customFields.entries) {
+          final path_customFields =
+              customFieldsPointer +
+              '/' +
+              ZorphyPatchWire.pointerToken(entry.key);
+          if (map_customFields[entry.key] == null) {
+            decoded_customFields[entry.key] = null;
+          } else {
+            final element_customFields = _boundaryAs<dynamic>(
+              map_customFields[entry.key],
+              path_customFields,
+              violations,
+            );
+            if (element_customFields != null) {
+              decoded_customFields[entry.key] = element_customFields;
+            }
+          }
+        }
+        _customFields = decoded_customFields;
+      }
+    }
+    final Object? raw_facetValues = rawMap['facetValues'];
+    List<FacetValue>? _facetValues;
+    final list_facetValues = _boundaryList(
+      raw_facetValues,
+      facetValuesPointer,
+      violations,
+    );
+    if (list_facetValues != null) {
+      final decoded_facetValues = <FacetValue>[];
+      for (var i = 0; i < list_facetValues.length; i++) {
+        final path_facetValues = facetValuesPointer + '[$i]';
+        final element_facetValues = _boundaryObject(
+          list_facetValues[i],
+          path_facetValues,
+          violations,
+        );
+        if (element_facetValues != null) {
+          FacetValue.fromWire(
+            element_facetValues,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_facetValues.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_facetValues),
+            ),
+          );
+        }
+      }
+      _facetValues = decoded_facetValues;
+    }
+    final Object? raw_featuredAsset = rawMap['featuredAsset'];
+    Asset? _featuredAsset;
+    if (raw_featuredAsset != null) {
+      final map_featuredAsset = _boundaryObject(
+        raw_featuredAsset,
+        featuredAssetPointer,
+        violations,
+      );
+      if (map_featuredAsset != null) {
+        Asset.fromWire(
+          map_featuredAsset,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _featuredAsset = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, featuredAssetPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_id = rawMap['id'];
+    final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
+    final Object? raw_languageCode = rawMap['languageCode'];
+    final LanguageCode? _languageCode =
+        ZorphyPatchWire.enumByName<LanguageCode>(
+          LanguageCode.values,
+          raw_languageCode,
+          languageCodePointer,
+          violations,
+        );
+    final Object? raw_name = rawMap['name'];
+    final String? _name = _boundaryAs<String>(
+      raw_name,
+      namePointer,
+      violations,
+    );
+    final Object? raw_options = rawMap['options'];
+    List<ProductOption>? _options;
+    final list_options = _boundaryList(raw_options, optionsPointer, violations);
+    if (list_options != null) {
+      final decoded_options = <ProductOption>[];
+      for (var i = 0; i < list_options.length; i++) {
+        final path_options = optionsPointer + '[$i]';
+        final element_options = _boundaryObject(
+          list_options[i],
+          path_options,
+          violations,
+        );
+        if (element_options != null) {
+          ProductOption.fromWire(
+            element_options,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_options.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_options),
+            ),
+          );
+        }
+      }
+      _options = decoded_options;
+    }
+    final Object? raw_price = rawMap['price'];
+    final double? _price = _boundaryDouble(raw_price, pricePointer, violations);
+    final Object? raw_priceWithTax = rawMap['priceWithTax'];
+    final double? _priceWithTax = _boundaryDouble(
+      raw_priceWithTax,
+      priceWithTaxPointer,
+      violations,
+    );
+    final Object? raw_productId = rawMap['productId'];
+    final String? _productId = _boundaryAs<String>(
+      raw_productId,
+      productIdPointer,
+      violations,
+    );
+    final Object? raw_sku = rawMap['sku'];
+    final String? _sku = _boundaryAs<String>(raw_sku, skuPointer, violations);
+    final Object? raw_stockLevel = rawMap['stockLevel'];
+    final String? _stockLevel = _boundaryAs<String>(
+      raw_stockLevel,
+      stockLevelPointer,
+      violations,
+    );
+    final Object? raw_taxCategory = rawMap['taxCategory'];
+    TaxCategory? _taxCategory;
+    final map_taxCategory = _boundaryObject(
+      raw_taxCategory,
+      taxCategoryPointer,
+      violations,
+    );
+    if (map_taxCategory != null) {
+      TaxCategory.fromWire(
+        map_taxCategory,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _taxCategory = value;
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, taxCategoryPointer),
+        ),
+      );
+    }
+    final Object? raw_translations = rawMap['translations'];
+    List<ProductVariantTranslation>? _translations;
+    final list_translations = _boundaryList(
+      raw_translations,
+      translationsPointer,
+      violations,
+    );
+    if (list_translations != null) {
+      final decoded_translations = <ProductVariantTranslation>[];
+      for (var i = 0; i < list_translations.length; i++) {
+        final path_translations = translationsPointer + '[$i]';
+        final element_translations = _boundaryObject(
+          list_translations[i],
+          path_translations,
+          violations,
+        );
+        if (element_translations != null) {
+          ProductVariantTranslation.fromWire(
+            element_translations,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_translations.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_translations),
+            ),
+          );
+        }
+      }
+      _translations = decoded_translations;
+    }
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    final DateTime? _updatedAt = _boundaryDateTime(
+      raw_updatedAt,
+      updatedAtPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ProductVariant>(
+        targetType: 'ProductVariant',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ProductVariant>(
+      ProductVariant.fromTrusted(
+        assets: _assets!,
+        createdAt: _createdAt!,
+        currencyCode: _currencyCode!,
+        customFields: _customFields,
+        facetValues: _facetValues!,
+        featuredAsset: _featuredAsset,
+        id: _id!,
+        languageCode: _languageCode!,
+        name: _name!,
+        options: _options!,
+        price: _price!,
+        priceWithTax: _priceWithTax!,
+        productId: _productId!,
+        sku: _sku!,
+        stockLevel: _stockLevel!,
+        taxCategory: _taxCategory!,
+        translations: _translations!,
+        updatedAt: _updatedAt!,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding ProductVariant',
+      );
+    }
+    final map = <String, Object?>{};
+    map['assets'] = this.assets
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['createdAt'] = this.createdAt.toIso8601String();
+    map['currencyCode'] = this.currencyCode.name;
+    final _customFields = this.customFields;
+    if (_customFields != null) {
+      map['customFields'] = _customFields;
+    }
+    map['facetValues'] = this.facetValues
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    final _featuredAsset = this.featuredAsset;
+    if (_featuredAsset != null) {
+      map['featuredAsset'] = _featuredAsset.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    map['id'] = this.id;
+    map['languageCode'] = this.languageCode.name;
+    map['name'] = this.name;
+    map['options'] = this.options
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['price'] = this.price;
+    map['priceWithTax'] = this.priceWithTax;
+    map['productId'] = this.productId;
+    map['sku'] = this.sku;
+    map['stockLevel'] = this.stockLevel;
+    map['taxCategory'] = this.taxCategory.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
+    map['translations'] = this.translations
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['updatedAt'] = this.updatedAt.toIso8601String();
+    return map;
+  }
+
+  static ZorphyBoundaryResult<ProductVariant> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return ProductVariant.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [ProductVariant].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<ProductVariant, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/taxCategory/')) {
+        final nested = TaxCategory.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ProductVariant, TaxCategory>(
+          path: taxCategoryPointer,
+          get: (root) => root.taxCategory,
+          set: (root, value) =>
+              root.copyWith(taxCategory: value as TaxCategory),
+        ).then(nested);
+      }
+    }
+    return switch (pointer) {
+      assetsPointer => ZorphyLens<ProductVariant, Object?>(
+        path: assetsPointer,
+        get: (root) => root.assets,
+        set: (root, value) => root.copyWith(assets: value as List<Asset>),
+      ),
+      createdAtPointer => ZorphyLens<ProductVariant, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as DateTime),
+      ),
+      currencyCodePointer => ZorphyLens<ProductVariant, Object?>(
+        path: currencyCodePointer,
+        get: (root) => root.currencyCode,
+        set: (root, value) =>
+            root.copyWith(currencyCode: value as CurrencyCode),
+      ),
+      customFieldsPointer => ZorphyLens<ProductVariant, Object?>(
+        path: customFieldsPointer,
+        get: (root) => root.customFields,
+        set: (root, value) =>
+            root.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      facetValuesPointer => ZorphyLens<ProductVariant, Object?>(
+        path: facetValuesPointer,
+        get: (root) => root.facetValues,
+        set: (root, value) =>
+            root.copyWith(facetValues: value as List<FacetValue>),
+      ),
+      featuredAssetPointer => ZorphyLens<ProductVariant, Object?>(
+        path: featuredAssetPointer,
+        get: (root) => root.featuredAsset,
+        set: (root, value) => root.copyWith(featuredAsset: value as Asset?),
+      ),
+      idPointer => ZorphyLens<ProductVariant, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String),
+      ),
+      languageCodePointer => ZorphyLens<ProductVariant, Object?>(
+        path: languageCodePointer,
+        get: (root) => root.languageCode,
+        set: (root, value) =>
+            root.copyWith(languageCode: value as LanguageCode),
+      ),
+      namePointer => ZorphyLens<ProductVariant, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as String),
+      ),
+      optionsPointer => ZorphyLens<ProductVariant, Object?>(
+        path: optionsPointer,
+        get: (root) => root.options,
+        set: (root, value) =>
+            root.copyWith(options: value as List<ProductOption>),
+      ),
+      pricePointer => ZorphyLens<ProductVariant, Object?>(
+        path: pricePointer,
+        get: (root) => root.price,
+        set: (root, value) => root.copyWith(price: value as double),
+      ),
+      priceWithTaxPointer => ZorphyLens<ProductVariant, Object?>(
+        path: priceWithTaxPointer,
+        get: (root) => root.priceWithTax,
+        set: (root, value) => root.copyWith(priceWithTax: value as double),
+      ),
+      productIdPointer => ZorphyLens<ProductVariant, Object?>(
+        path: productIdPointer,
+        get: (root) => root.productId,
+        set: (root, value) => root.copyWith(productId: value as String),
+      ),
+      skuPointer => ZorphyLens<ProductVariant, Object?>(
+        path: skuPointer,
+        get: (root) => root.sku,
+        set: (root, value) => root.copyWith(sku: value as String),
+      ),
+      stockLevelPointer => ZorphyLens<ProductVariant, Object?>(
+        path: stockLevelPointer,
+        get: (root) => root.stockLevel,
+        set: (root, value) => root.copyWith(stockLevel: value as String),
+      ),
+      taxCategoryPointer => ZorphyLens<ProductVariant, Object?>(
+        path: taxCategoryPointer,
+        get: (root) => root.taxCategory,
+        set: (root, value) => root.copyWith(taxCategory: value as TaxCategory),
+      ),
+      translationsPointer => ZorphyLens<ProductVariant, Object?>(
+        path: translationsPointer,
+        get: (root) => root.translations,
+        set: (root, value) => root.copyWith(
+          translations: value as List<ProductVariantTranslation>,
+        ),
+      ),
+      updatedAtPointer => ZorphyLens<ProductVariant, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as DateTime),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class ProductVariantCopyWith {
+  ProductVariant call({
+    List<Asset>? assets,
+    DateTime? createdAt,
+    CurrencyCode? currencyCode,
+    Map<String, dynamic>? customFields,
+    List<FacetValue>? facetValues,
+    Asset? featuredAsset,
+    String? id,
+    LanguageCode? languageCode,
+    String? name,
+    List<ProductOption>? options,
+    double? price,
+    double? priceWithTax,
+    String? productId,
+    String? sku,
+    String? stockLevel,
+    TaxCategory? taxCategory,
+    List<ProductVariantTranslation>? translations,
+    DateTime? updatedAt,
+  });
+}
+
+final class _ProductVariantCopyWith implements ProductVariantCopyWith {
+  const _ProductVariantCopyWith(this._value);
+
+  final ProductVariant _value;
+
+  @override
+  ProductVariant call({
+    Object? assets,
+    Object? createdAt,
+    Object? currencyCode,
+    Object? customFields = _sentinel,
+    Object? facetValues,
+    Object? featuredAsset = _sentinel,
+    Object? id,
+    Object? languageCode,
+    Object? name,
+    Object? options,
+    Object? price,
+    Object? priceWithTax,
+    Object? productId,
+    Object? sku,
+    Object? stockLevel,
+    Object? taxCategory,
+    Object? translations,
+    Object? updatedAt,
+  }) {
+    _value;
+    return ProductVariant.fromTrusted(
+      assets: assets == null ? _value.assets : assets as List<Asset>,
+      createdAt: createdAt == null ? _value.createdAt : createdAt as DateTime,
+      currencyCode: currencyCode == null
+          ? _value.currencyCode
+          : currencyCode as CurrencyCode,
+      customFields: _zorphyCopyWithIdentical(customFields, _sentinel)
+          ? _value.customFields
+          : customFields as Map<String, dynamic>?,
+      facetValues: facetValues == null
+          ? _value.facetValues
+          : facetValues as List<FacetValue>,
+      featuredAsset: _zorphyCopyWithIdentical(featuredAsset, _sentinel)
+          ? _value.featuredAsset
+          : featuredAsset as Asset?,
+      id: id == null ? _value.id : id as String,
+      languageCode: languageCode == null
+          ? _value.languageCode
+          : languageCode as LanguageCode,
+      name: name == null ? _value.name : name as String,
+      options: options == null
+          ? _value.options
+          : options as List<ProductOption>,
+      price: price == null ? _value.price : price as double,
+      priceWithTax: priceWithTax == null
+          ? _value.priceWithTax
+          : priceWithTax as double,
+      productId: productId == null ? _value.productId : productId as String,
+      sku: sku == null ? _value.sku : sku as String,
+      stockLevel: stockLevel == null ? _value.stockLevel : stockLevel as String,
+      taxCategory: taxCategory == null
+          ? _value.taxCategory
+          : taxCategory as TaxCategory,
+      translations: translations == null
+          ? _value.translations
+          : translations as List<ProductVariantTranslation>,
+      updatedAt: updatedAt == null ? _value.updatedAt : updatedAt as DateTime,
+    );
+  }
+}
+
+final class ProductVariantPatch implements ZorphyPatch<ProductVariant> {
+  ProductVariantPatch({
+    PatchValue<List<Asset>> assets = const PatchValue.unchanged(),
+    PatchValue<DateTime> createdAt = const PatchValue.unchanged(),
+    PatchValue<CurrencyCode> currencyCode = const PatchValue.unchanged(),
+    PatchValue<Map<String, dynamic>?> customFields =
+        const PatchValue.unchanged(),
+    PatchValue<List<FacetValue>> facetValues = const PatchValue.unchanged(),
+    PatchValue<Asset?> featuredAsset = const PatchValue.unchanged(),
+    PatchValue<String> id = const PatchValue.unchanged(),
+    PatchValue<LanguageCode> languageCode = const PatchValue.unchanged(),
+    PatchValue<String> name = const PatchValue.unchanged(),
+    PatchValue<List<ProductOption>> options = const PatchValue.unchanged(),
+    PatchValue<double> price = const PatchValue.unchanged(),
+    PatchValue<double> priceWithTax = const PatchValue.unchanged(),
+    PatchValue<String> productId = const PatchValue.unchanged(),
+    PatchValue<String> sku = const PatchValue.unchanged(),
+    PatchValue<String> stockLevel = const PatchValue.unchanged(),
+    PatchValue<TaxCategory> taxCategory = const PatchValue.unchanged(),
+    PatchValue<List<ProductVariantTranslation>> translations =
+        const PatchValue.unchanged(),
+    PatchValue<DateTime> updatedAt = const PatchValue.unchanged(),
+  }) : assets = assets,
+       createdAt = createdAt,
+       currencyCode = currencyCode,
+       customFields = customFields,
+       facetValues = facetValues,
+       featuredAsset = featuredAsset,
+       id = id,
+       languageCode = languageCode,
+       name = name,
+       options = options,
+       price = price,
+       priceWithTax = priceWithTax,
+       productId = productId,
+       sku = sku,
+       stockLevel = stockLevel,
+       taxCategory = taxCategory,
+       translations = translations,
+       updatedAt = updatedAt;
+
+  final PatchValue<List<Asset>> assets;
+
+  final PatchValue<DateTime> createdAt;
+
+  final PatchValue<CurrencyCode> currencyCode;
+
+  final PatchValue<Map<String, dynamic>?> customFields;
+
+  final PatchValue<List<FacetValue>> facetValues;
+
+  final PatchValue<Asset?> featuredAsset;
+
+  final PatchValue<String> id;
+
+  final PatchValue<LanguageCode> languageCode;
+
+  final PatchValue<String> name;
+
+  final PatchValue<List<ProductOption>> options;
+
+  final PatchValue<double> price;
+
+  final PatchValue<double> priceWithTax;
+
+  final PatchValue<String> productId;
+
+  final PatchValue<String> sku;
+
+  final PatchValue<String> stockLevel;
+
+  final PatchValue<TaxCategory> taxCategory;
+
+  final PatchValue<List<ProductVariantTranslation>> translations;
+
+  final PatchValue<DateTime> updatedAt;
+
+  ProductVariantPatch withAssets(List<Asset> value) {
+    return ProductVariantPatch(
+      assets: PatchValue.set(value),
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      facetValues: this.facetValues,
+      featuredAsset: this.featuredAsset,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      options: this.options,
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      productId: this.productId,
+      sku: this.sku,
+      stockLevel: this.stockLevel,
+      taxCategory: this.taxCategory,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductVariantPatch withCreatedAt(DateTime value) {
+    return ProductVariantPatch(
+      assets: this.assets,
+      createdAt: PatchValue.set(value),
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      facetValues: this.facetValues,
+      featuredAsset: this.featuredAsset,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      options: this.options,
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      productId: this.productId,
+      sku: this.sku,
+      stockLevel: this.stockLevel,
+      taxCategory: this.taxCategory,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductVariantPatch withCurrencyCode(CurrencyCode value) {
+    return ProductVariantPatch(
+      assets: this.assets,
+      createdAt: this.createdAt,
+      currencyCode: PatchValue.set(value),
+      customFields: this.customFields,
+      facetValues: this.facetValues,
+      featuredAsset: this.featuredAsset,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      options: this.options,
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      productId: this.productId,
+      sku: this.sku,
+      stockLevel: this.stockLevel,
+      taxCategory: this.taxCategory,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductVariantPatch withCustomFields(Map<String, dynamic>? value) {
+    return ProductVariantPatch(
+      assets: this.assets,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: PatchValue.set(value),
+      facetValues: this.facetValues,
+      featuredAsset: this.featuredAsset,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      options: this.options,
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      productId: this.productId,
+      sku: this.sku,
+      stockLevel: this.stockLevel,
+      taxCategory: this.taxCategory,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductVariantPatch withFacetValues(List<FacetValue> value) {
+    return ProductVariantPatch(
+      assets: this.assets,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      facetValues: PatchValue.set(value),
+      featuredAsset: this.featuredAsset,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      options: this.options,
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      productId: this.productId,
+      sku: this.sku,
+      stockLevel: this.stockLevel,
+      taxCategory: this.taxCategory,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductVariantPatch withFeaturedAsset(Asset? value) {
+    return ProductVariantPatch(
+      assets: this.assets,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      facetValues: this.facetValues,
+      featuredAsset: PatchValue.set(value),
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      options: this.options,
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      productId: this.productId,
+      sku: this.sku,
+      stockLevel: this.stockLevel,
+      taxCategory: this.taxCategory,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductVariantPatch withId(String value) {
+    return ProductVariantPatch(
+      assets: this.assets,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      facetValues: this.facetValues,
+      featuredAsset: this.featuredAsset,
+      id: PatchValue.set(value),
+      languageCode: this.languageCode,
+      name: this.name,
+      options: this.options,
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      productId: this.productId,
+      sku: this.sku,
+      stockLevel: this.stockLevel,
+      taxCategory: this.taxCategory,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductVariantPatch withLanguageCode(LanguageCode value) {
+    return ProductVariantPatch(
+      assets: this.assets,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      facetValues: this.facetValues,
+      featuredAsset: this.featuredAsset,
+      id: this.id,
+      languageCode: PatchValue.set(value),
+      name: this.name,
+      options: this.options,
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      productId: this.productId,
+      sku: this.sku,
+      stockLevel: this.stockLevel,
+      taxCategory: this.taxCategory,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductVariantPatch withName(String value) {
+    return ProductVariantPatch(
+      assets: this.assets,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      facetValues: this.facetValues,
+      featuredAsset: this.featuredAsset,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: PatchValue.set(value),
+      options: this.options,
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      productId: this.productId,
+      sku: this.sku,
+      stockLevel: this.stockLevel,
+      taxCategory: this.taxCategory,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductVariantPatch withOptions(List<ProductOption> value) {
+    return ProductVariantPatch(
+      assets: this.assets,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      facetValues: this.facetValues,
+      featuredAsset: this.featuredAsset,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      options: PatchValue.set(value),
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      productId: this.productId,
+      sku: this.sku,
+      stockLevel: this.stockLevel,
+      taxCategory: this.taxCategory,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductVariantPatch withPrice(double value) {
+    return ProductVariantPatch(
+      assets: this.assets,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      facetValues: this.facetValues,
+      featuredAsset: this.featuredAsset,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      options: this.options,
+      price: PatchValue.set(value),
+      priceWithTax: this.priceWithTax,
+      productId: this.productId,
+      sku: this.sku,
+      stockLevel: this.stockLevel,
+      taxCategory: this.taxCategory,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductVariantPatch withPriceWithTax(double value) {
+    return ProductVariantPatch(
+      assets: this.assets,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      facetValues: this.facetValues,
+      featuredAsset: this.featuredAsset,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      options: this.options,
+      price: this.price,
+      priceWithTax: PatchValue.set(value),
+      productId: this.productId,
+      sku: this.sku,
+      stockLevel: this.stockLevel,
+      taxCategory: this.taxCategory,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductVariantPatch withProductId(String value) {
+    return ProductVariantPatch(
+      assets: this.assets,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      facetValues: this.facetValues,
+      featuredAsset: this.featuredAsset,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      options: this.options,
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      productId: PatchValue.set(value),
+      sku: this.sku,
+      stockLevel: this.stockLevel,
+      taxCategory: this.taxCategory,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductVariantPatch withSku(String value) {
+    return ProductVariantPatch(
+      assets: this.assets,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      facetValues: this.facetValues,
+      featuredAsset: this.featuredAsset,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      options: this.options,
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      productId: this.productId,
+      sku: PatchValue.set(value),
+      stockLevel: this.stockLevel,
+      taxCategory: this.taxCategory,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductVariantPatch withStockLevel(String value) {
+    return ProductVariantPatch(
+      assets: this.assets,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      facetValues: this.facetValues,
+      featuredAsset: this.featuredAsset,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      options: this.options,
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      productId: this.productId,
+      sku: this.sku,
+      stockLevel: PatchValue.set(value),
+      taxCategory: this.taxCategory,
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductVariantPatch withTaxCategory(TaxCategory value) {
+    return ProductVariantPatch(
+      assets: this.assets,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      facetValues: this.facetValues,
+      featuredAsset: this.featuredAsset,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      options: this.options,
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      productId: this.productId,
+      sku: this.sku,
+      stockLevel: this.stockLevel,
+      taxCategory: PatchValue.set(value),
+      translations: this.translations,
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductVariantPatch withTranslations(List<ProductVariantTranslation> value) {
+    return ProductVariantPatch(
+      assets: this.assets,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      facetValues: this.facetValues,
+      featuredAsset: this.featuredAsset,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      options: this.options,
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      productId: this.productId,
+      sku: this.sku,
+      stockLevel: this.stockLevel,
+      taxCategory: this.taxCategory,
+      translations: PatchValue.set(value),
+      updatedAt: this.updatedAt,
+    );
+  }
+
+  ProductVariantPatch withUpdatedAt(DateTime value) {
+    return ProductVariantPatch(
+      assets: this.assets,
+      createdAt: this.createdAt,
+      currencyCode: this.currencyCode,
+      customFields: this.customFields,
+      facetValues: this.facetValues,
+      featuredAsset: this.featuredAsset,
+      id: this.id,
+      languageCode: this.languageCode,
+      name: this.name,
+      options: this.options,
+      price: this.price,
+      priceWithTax: this.priceWithTax,
+      productId: this.productId,
+      sku: this.sku,
+      stockLevel: this.stockLevel,
+      taxCategory: this.taxCategory,
+      translations: this.translations,
+      updatedAt: PatchValue.set(value),
     );
   }
 
   @override
-  String toString() {
-    return 'ProductVariant(' +
-        'assets: ${assets}' +
-        ', ' +
-        'createdAt: ${createdAt}' +
-        ', ' +
-        'currencyCode: ${currencyCode}' +
-        ', ' +
-        'customFields: ${customFields}' +
-        ', ' +
-        'facetValues: ${facetValues}' +
-        ', ' +
-        'featuredAsset: ${featuredAsset}' +
-        ', ' +
-        'id: ${id}' +
-        ', ' +
-        'languageCode: ${languageCode}' +
-        ', ' +
-        'name: ${name}' +
-        ', ' +
-        'options: ${options}' +
-        ', ' +
-        'price: ${price}' +
-        ', ' +
-        'priceWithTax: ${priceWithTax}' +
-        ', ' +
-        'productId: ${productId}' +
-        ', ' +
-        'sku: ${sku}' +
-        ', ' +
-        'stockLevel: ${stockLevel}' +
-        ', ' +
-        'taxCategory: ${taxCategory}' +
-        ', ' +
-        'translations: ${translations}' +
-        ', ' +
-        'updatedAt: ${updatedAt})';
+  bool get isEmpty {
+    return assets.isUnchanged &&
+        createdAt.isUnchanged &&
+        currencyCode.isUnchanged &&
+        customFields.isUnchanged &&
+        facetValues.isUnchanged &&
+        featuredAsset.isUnchanged &&
+        id.isUnchanged &&
+        languageCode.isUnchanged &&
+        name.isUnchanged &&
+        options.isUnchanged &&
+        price.isUnchanged &&
+        priceWithTax.isUnchanged &&
+        productId.isUnchanged &&
+        sku.isUnchanged &&
+        stockLevel.isUnchanged &&
+        taxCategory.isUnchanged &&
+        translations.isUnchanged &&
+        updatedAt.isUnchanged;
   }
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$ProductVariantToJson(this);
-    _sanitizeJson(data);
-    return data;
+  @override
+  bool get isNotEmpty {
+    return !isEmpty;
   }
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  @override
+  Set<String> get changedPaths {
+    final paths = <String>{};
+    for (final pointer in this.assets.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductVariant.assetsPointer
+            : '${ProductVariant.assetsPointer}$pointer',
+      );
     }
-    return json;
+    for (final pointer in this.createdAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductVariant.createdAtPointer
+            : '${ProductVariant.createdAtPointer}$pointer',
+      );
+    }
+    for (final pointer in this.currencyCode.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductVariant.currencyCodePointer
+            : '${ProductVariant.currencyCodePointer}$pointer',
+      );
+    }
+    for (final pointer in this.customFields.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductVariant.customFieldsPointer
+            : '${ProductVariant.customFieldsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.facetValues.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductVariant.facetValuesPointer
+            : '${ProductVariant.facetValuesPointer}$pointer',
+      );
+    }
+    for (final pointer in this.featuredAsset.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductVariant.featuredAssetPointer
+            : '${ProductVariant.featuredAssetPointer}$pointer',
+      );
+    }
+    for (final pointer in this.id.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductVariant.idPointer
+            : '${ProductVariant.idPointer}$pointer',
+      );
+    }
+    for (final pointer in this.languageCode.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductVariant.languageCodePointer
+            : '${ProductVariant.languageCodePointer}$pointer',
+      );
+    }
+    for (final pointer in this.name.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductVariant.namePointer
+            : '${ProductVariant.namePointer}$pointer',
+      );
+    }
+    for (final pointer in this.options.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductVariant.optionsPointer
+            : '${ProductVariant.optionsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.price.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductVariant.pricePointer
+            : '${ProductVariant.pricePointer}$pointer',
+      );
+    }
+    for (final pointer in this.priceWithTax.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductVariant.priceWithTaxPointer
+            : '${ProductVariant.priceWithTaxPointer}$pointer',
+      );
+    }
+    for (final pointer in this.productId.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductVariant.productIdPointer
+            : '${ProductVariant.productIdPointer}$pointer',
+      );
+    }
+    for (final pointer in this.sku.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductVariant.skuPointer
+            : '${ProductVariant.skuPointer}$pointer',
+      );
+    }
+    for (final pointer in this.stockLevel.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductVariant.stockLevelPointer
+            : '${ProductVariant.stockLevelPointer}$pointer',
+      );
+    }
+    for (final pointer in this.taxCategory.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductVariant.taxCategoryPointer
+            : '${ProductVariant.taxCategoryPointer}$pointer',
+      );
+    }
+    for (final pointer in this.translations.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductVariant.translationsPointer
+            : '${ProductVariant.translationsPointer}$pointer',
+      );
+    }
+    for (final pointer in this.updatedAt.changedPaths) {
+      paths.add(
+        pointer.isEmpty
+            ? ProductVariant.updatedAtPointer
+            : '${ProductVariant.updatedAtPointer}$pointer',
+      );
+    }
+    return paths;
+  }
+
+  @override
+  ProductVariant apply(covariant ProductVariant target) {
+    if (isEmpty) return target;
+    return target.copyWith(
+      assets: this.assets.isUnchanged ? target.assets : this.assets.valueOrNull,
+      createdAt: this.createdAt.isUnchanged
+          ? target.createdAt
+          : this.createdAt.valueOrNull,
+      currencyCode: this.currencyCode.isUnchanged
+          ? target.currencyCode
+          : this.currencyCode.valueOrNull,
+      customFields: this.customFields.isUnchanged
+          ? target.customFields
+          : this.customFields.valueOrNull,
+      facetValues: this.facetValues.isUnchanged
+          ? target.facetValues
+          : this.facetValues.valueOrNull,
+      featuredAsset: this.featuredAsset.isUnchanged
+          ? target.featuredAsset
+          : this.featuredAsset.valueOrNull,
+      id: this.id.isUnchanged ? target.id : this.id.valueOrNull,
+      languageCode: this.languageCode.isUnchanged
+          ? target.languageCode
+          : this.languageCode.valueOrNull,
+      name: this.name.isUnchanged ? target.name : this.name.valueOrNull,
+      options: this.options.isUnchanged
+          ? target.options
+          : this.options.valueOrNull,
+      price: this.price.isUnchanged ? target.price : this.price.valueOrNull,
+      priceWithTax: this.priceWithTax.isUnchanged
+          ? target.priceWithTax
+          : this.priceWithTax.valueOrNull,
+      productId: this.productId.isUnchanged
+          ? target.productId
+          : this.productId.valueOrNull,
+      sku: this.sku.isUnchanged ? target.sku : this.sku.valueOrNull,
+      stockLevel: this.stockLevel.isUnchanged
+          ? target.stockLevel
+          : this.stockLevel.valueOrNull,
+      taxCategory: this.taxCategory.isUnchanged
+          ? target.taxCategory
+          : this.taxCategory.valueOrNull,
+      translations: this.translations.isUnchanged
+          ? target.translations
+          : this.translations.valueOrNull,
+      updatedAt: this.updatedAt.isUnchanged
+          ? target.updatedAt
+          : this.updatedAt.valueOrNull,
+    );
+  }
+
+  @override
+  ProductVariantPatch compose(ZorphyPatch<ProductVariant> next) {
+    if (next.isEmpty) return this;
+    if (next is! ProductVariantPatch) {
+      throw ArgumentError.value(
+        next,
+        'next',
+        'ProductVariantPatch cannot compose ${next.runtimeType}',
+      );
+    }
+    if (isEmpty) return next;
+    return ProductVariantPatch(
+      assets: next.assets.isUnchanged ? this.assets : next.assets,
+      createdAt: next.createdAt.isUnchanged ? this.createdAt : next.createdAt,
+      currencyCode: next.currencyCode.isUnchanged
+          ? this.currencyCode
+          : next.currencyCode,
+      customFields: next.customFields.isUnchanged
+          ? this.customFields
+          : next.customFields,
+      facetValues: next.facetValues.isUnchanged
+          ? this.facetValues
+          : next.facetValues,
+      featuredAsset: next.featuredAsset.isUnchanged
+          ? this.featuredAsset
+          : next.featuredAsset,
+      id: next.id.isUnchanged ? this.id : next.id,
+      languageCode: next.languageCode.isUnchanged
+          ? this.languageCode
+          : next.languageCode,
+      name: next.name.isUnchanged ? this.name : next.name,
+      options: next.options.isUnchanged ? this.options : next.options,
+      price: next.price.isUnchanged ? this.price : next.price,
+      priceWithTax: next.priceWithTax.isUnchanged
+          ? this.priceWithTax
+          : next.priceWithTax,
+      productId: next.productId.isUnchanged ? this.productId : next.productId,
+      sku: next.sku.isUnchanged ? this.sku : next.sku,
+      stockLevel: next.stockLevel.isUnchanged
+          ? this.stockLevel
+          : next.stockLevel,
+      taxCategory: next.taxCategory.isUnchanged
+          ? this.taxCategory
+          : next.taxCategory,
+      translations: next.translations.isUnchanged
+          ? this.translations
+          : next.translations,
+      updatedAt: next.updatedAt.isUnchanged ? this.updatedAt : next.updatedAt,
+    );
+  }
+
+  @override
+  ProductVariantPatch invert(ProductVariant before) {
+    return ProductVariantPatch(
+      assets: this.assets.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.assets),
+      createdAt: this.createdAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.createdAt),
+      currencyCode: this.currencyCode.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.currencyCode),
+      customFields: this.customFields.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.customFields),
+      facetValues: this.facetValues.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.facetValues),
+      featuredAsset: this.featuredAsset.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.featuredAsset),
+      id: this.id.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.id),
+      languageCode: this.languageCode.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.languageCode),
+      name: this.name.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.name),
+      options: this.options.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.options),
+      price: this.price.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.price),
+      priceWithTax: this.priceWithTax.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.priceWithTax),
+      productId: this.productId.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.productId),
+      sku: this.sku.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.sku),
+      stockLevel: this.stockLevel.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.stockLevel),
+      taxCategory: this.taxCategory.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.taxCategory),
+      translations: this.translations.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.translations),
+      updatedAt: this.updatedAt.isUnchanged
+          ? const PatchValue.unchanged()
+          : PatchValue.set(before.updatedAt),
+    );
+  }
+
+  @override
+  Map<String, Object?> toWire() {
+    final wire = <String, Object?>{};
+    if (this.assets.isSet)
+      wire['assets'] = this.assets.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.createdAt.isSet)
+      wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
+    if (this.currencyCode.isSet)
+      wire['currencyCode'] = this.currencyCode.valueOrNull == null
+          ? null
+          : EnumName(this.currencyCode.valueOrNull!).name;
+    if (this.customFields.isSet)
+      wire['customFields'] = this.customFields.valueOrNull?.map(
+        (key, value) => MapEntry(key, value),
+      );
+    if (this.facetValues.isSet)
+      wire['facetValues'] = this.facetValues.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.featuredAsset.isSet)
+      wire['featuredAsset'] = this.featuredAsset.valueOrNull;
+    if (this.id.isSet) wire['id'] = this.id.valueOrNull;
+    if (this.languageCode.isSet)
+      wire['languageCode'] = this.languageCode.valueOrNull == null
+          ? null
+          : EnumName(this.languageCode.valueOrNull!).name;
+    if (this.name.isSet) wire['name'] = this.name.valueOrNull;
+    if (this.options.isSet)
+      wire['options'] = this.options.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.price.isSet) wire['price'] = this.price.valueOrNull;
+    if (this.priceWithTax.isSet)
+      wire['priceWithTax'] = this.priceWithTax.valueOrNull;
+    if (this.productId.isSet) wire['productId'] = this.productId.valueOrNull;
+    if (this.sku.isSet) wire['sku'] = this.sku.valueOrNull;
+    if (this.stockLevel.isSet) wire['stockLevel'] = this.stockLevel.valueOrNull;
+    if (this.taxCategory.isSet)
+      wire['taxCategory'] = this.taxCategory.valueOrNull;
+    if (this.translations.isSet)
+      wire['translations'] = this.translations.valueOrNull
+          ?.map((element) => element)
+          .toList();
+    if (this.updatedAt.isSet)
+      wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
+    return wire;
+  }
+
+  Map<String, Object?> toEnvelope({Object? principalKey}) {
+    return <String, Object?>{
+      'entityType': 'ProductVariant',
+      'patchKind': 'ProductVariant',
+      'principalKey': principalKey,
+      'ops': toWire(),
+    };
+  }
+
+  static ProductVariantPatch diff(
+    ProductVariant previous,
+    ProductVariant next,
+  ) {
+    if (identical(previous, next)) return ProductVariantPatch();
+    final patch_assets = !zorphyCollectionEquals(previous.assets, next.assets)
+        ? PatchValue<List<Asset>>.set(next.assets)
+        : const PatchValue<List<Asset>>.unchanged();
+    final patch_createdAt = previous.createdAt != next.createdAt
+        ? PatchValue<DateTime>.set(next.createdAt)
+        : const PatchValue<DateTime>.unchanged();
+    final patch_currencyCode = previous.currencyCode != next.currencyCode
+        ? PatchValue<CurrencyCode>.set(next.currencyCode)
+        : const PatchValue<CurrencyCode>.unchanged();
+    final patch_customFields =
+        !zorphyCollectionEquals(previous.customFields, next.customFields)
+        ? PatchValue<Map<String, dynamic>?>.set(next.customFields)
+        : const PatchValue<Map<String, dynamic>?>.unchanged();
+    final patch_facetValues =
+        !zorphyCollectionEquals(previous.facetValues, next.facetValues)
+        ? PatchValue<List<FacetValue>>.set(next.facetValues)
+        : const PatchValue<List<FacetValue>>.unchanged();
+    final patch_featuredAsset = previous.featuredAsset != next.featuredAsset
+        ? PatchValue<Asset?>.set(next.featuredAsset)
+        : const PatchValue<Asset?>.unchanged();
+    final patch_id = previous.id != next.id
+        ? PatchValue<String>.set(next.id)
+        : const PatchValue<String>.unchanged();
+    final patch_languageCode = previous.languageCode != next.languageCode
+        ? PatchValue<LanguageCode>.set(next.languageCode)
+        : const PatchValue<LanguageCode>.unchanged();
+    final patch_name = previous.name != next.name
+        ? PatchValue<String>.set(next.name)
+        : const PatchValue<String>.unchanged();
+    final patch_options =
+        !zorphyCollectionEquals(previous.options, next.options)
+        ? PatchValue<List<ProductOption>>.set(next.options)
+        : const PatchValue<List<ProductOption>>.unchanged();
+    final patch_price = previous.price != next.price
+        ? PatchValue<double>.set(next.price)
+        : const PatchValue<double>.unchanged();
+    final patch_priceWithTax = previous.priceWithTax != next.priceWithTax
+        ? PatchValue<double>.set(next.priceWithTax)
+        : const PatchValue<double>.unchanged();
+    final patch_productId = previous.productId != next.productId
+        ? PatchValue<String>.set(next.productId)
+        : const PatchValue<String>.unchanged();
+    final patch_sku = previous.sku != next.sku
+        ? PatchValue<String>.set(next.sku)
+        : const PatchValue<String>.unchanged();
+    final patch_stockLevel = previous.stockLevel != next.stockLevel
+        ? PatchValue<String>.set(next.stockLevel)
+        : const PatchValue<String>.unchanged();
+    final patch_taxCategory = previous.taxCategory != next.taxCategory
+        ? PatchValue<TaxCategory>.set(next.taxCategory)
+        : const PatchValue<TaxCategory>.unchanged();
+    final patch_translations =
+        !zorphyCollectionEquals(previous.translations, next.translations)
+        ? PatchValue<List<ProductVariantTranslation>>.set(next.translations)
+        : const PatchValue<List<ProductVariantTranslation>>.unchanged();
+    final patch_updatedAt = previous.updatedAt != next.updatedAt
+        ? PatchValue<DateTime>.set(next.updatedAt)
+        : const PatchValue<DateTime>.unchanged();
+    return ProductVariantPatch(
+      assets: patch_assets,
+      createdAt: patch_createdAt,
+      currencyCode: patch_currencyCode,
+      customFields: patch_customFields,
+      facetValues: patch_facetValues,
+      featuredAsset: patch_featuredAsset,
+      id: patch_id,
+      languageCode: patch_languageCode,
+      name: patch_name,
+      options: patch_options,
+      price: patch_price,
+      priceWithTax: patch_priceWithTax,
+      productId: patch_productId,
+      sku: patch_sku,
+      stockLevel: patch_stockLevel,
+      taxCategory: patch_taxCategory,
+      translations: patch_translations,
+      updatedAt: patch_updatedAt,
+    );
+  }
+
+  static ZorphyBoundaryResult<ProductVariantPatch> fromWire(
+    Map<String, Object?> raw,
+  ) {
+    final violations = <FieldViolation>[];
+    final ops = ZorphyPatchWire.opsOf(raw, '', violations);
+    final prefix = ZorphyPatchWire.opsPathOf(raw);
+    PatchValue<List<Asset>>? assetsValue;
+    if (ops != null && ops.containsKey('assets')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['assets'],
+        '$prefix/assets',
+        violations,
+      );
+      assetsValue = (() {
+        final assetsDecoded = ZorphyPatchWire.listValue<Asset>(
+          rawValue,
+          '$prefix/assets',
+          violations,
+          (element, elementPath, violations) =>
+              ZorphyPatchWire.as<Asset>(element, elementPath, violations),
+        );
+        return assetsDecoded == null
+            ? null
+            : PatchValue<List<Asset>>.set(assetsDecoded);
+      })();
+    }
+    PatchValue<DateTime>? createdAtValue;
+    if (ops != null && ops.containsKey('createdAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['createdAt'],
+        '$prefix/createdAt',
+        violations,
+      );
+      createdAtValue = (() {
+        final createdAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/createdAt',
+          violations,
+        );
+        return createdAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(createdAtDecoded);
+      })();
+    }
+    PatchValue<CurrencyCode>? currencyCodeValue;
+    if (ops != null && ops.containsKey('currencyCode')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['currencyCode'],
+        '$prefix/currencyCode',
+        violations,
+      );
+      currencyCodeValue = (() {
+        final currencyCodeDecoded = ZorphyPatchWire.enumByName<CurrencyCode>(
+          CurrencyCode.values,
+          rawValue,
+          '$prefix/currencyCode',
+          violations,
+        );
+        return currencyCodeDecoded == null
+            ? null
+            : PatchValue<CurrencyCode>.set(currencyCodeDecoded);
+      })();
+    }
+    PatchValue<Map<String, dynamic>?>? customFieldsValue;
+    if (ops != null && ops.containsKey('customFields')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['customFields'],
+        '$prefix/customFields',
+        violations,
+      );
+      customFieldsValue = (() {
+        if (rawValue == null)
+          return PatchValue<Map<String, dynamic>?>.set(null);
+        final customFieldsDecoded = ZorphyPatchWire.mapValue<String, dynamic>(
+          rawValue,
+          '$prefix/customFields',
+          violations,
+          decodeKey: (key, keyPath, violations) =>
+              ZorphyPatchWire.as<String>(key, keyPath, violations),
+          decodeValue: (entry, entryPath, violations) =>
+              ZorphyPatchWire.as<dynamic>(
+                entry,
+                entryPath,
+                violations,
+                nullable: true,
+              ),
+        );
+        return customFieldsDecoded == null
+            ? null
+            : PatchValue<Map<String, dynamic>?>.set(customFieldsDecoded);
+      })();
+    }
+    PatchValue<List<FacetValue>>? facetValuesValue;
+    if (ops != null && ops.containsKey('facetValues')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['facetValues'],
+        '$prefix/facetValues',
+        violations,
+      );
+      facetValuesValue = (() {
+        final facetValuesDecoded = ZorphyPatchWire.listValue<FacetValue>(
+          rawValue,
+          '$prefix/facetValues',
+          violations,
+          (element, elementPath, violations) =>
+              ZorphyPatchWire.as<FacetValue>(element, elementPath, violations),
+        );
+        return facetValuesDecoded == null
+            ? null
+            : PatchValue<List<FacetValue>>.set(facetValuesDecoded);
+      })();
+    }
+    PatchValue<Asset?>? featuredAssetValue;
+    if (ops != null && ops.containsKey('featuredAsset')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['featuredAsset'],
+        '$prefix/featuredAsset',
+        violations,
+      );
+      featuredAssetValue = (() {
+        if (rawValue == null) return PatchValue<Asset?>.set(null);
+        final featuredAssetDecoded = ZorphyPatchWire.as<Asset>(
+          rawValue,
+          '$prefix/featuredAsset',
+          violations,
+        );
+        return featuredAssetDecoded == null
+            ? null
+            : PatchValue<Asset?>.set(featuredAssetDecoded);
+      })();
+    }
+    PatchValue<String>? idValue;
+    if (ops != null && ops.containsKey('id')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['id'],
+        '$prefix/id',
+        violations,
+      );
+      idValue = (() {
+        final idDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/id',
+          violations,
+        );
+        return idDecoded == null ? null : PatchValue<String>.set(idDecoded);
+      })();
+    }
+    PatchValue<LanguageCode>? languageCodeValue;
+    if (ops != null && ops.containsKey('languageCode')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['languageCode'],
+        '$prefix/languageCode',
+        violations,
+      );
+      languageCodeValue = (() {
+        final languageCodeDecoded = ZorphyPatchWire.enumByName<LanguageCode>(
+          LanguageCode.values,
+          rawValue,
+          '$prefix/languageCode',
+          violations,
+        );
+        return languageCodeDecoded == null
+            ? null
+            : PatchValue<LanguageCode>.set(languageCodeDecoded);
+      })();
+    }
+    PatchValue<String>? nameValue;
+    if (ops != null && ops.containsKey('name')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['name'],
+        '$prefix/name',
+        violations,
+      );
+      nameValue = (() {
+        final nameDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/name',
+          violations,
+        );
+        return nameDecoded == null ? null : PatchValue<String>.set(nameDecoded);
+      })();
+    }
+    PatchValue<List<ProductOption>>? optionsValue;
+    if (ops != null && ops.containsKey('options')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['options'],
+        '$prefix/options',
+        violations,
+      );
+      optionsValue = (() {
+        final optionsDecoded = ZorphyPatchWire.listValue<ProductOption>(
+          rawValue,
+          '$prefix/options',
+          violations,
+          (element, elementPath, violations) =>
+              ZorphyPatchWire.as<ProductOption>(
+                element,
+                elementPath,
+                violations,
+              ),
+        );
+        return optionsDecoded == null
+            ? null
+            : PatchValue<List<ProductOption>>.set(optionsDecoded);
+      })();
+    }
+    PatchValue<double>? priceValue;
+    if (ops != null && ops.containsKey('price')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['price'],
+        '$prefix/price',
+        violations,
+      );
+      priceValue = (() {
+        final priceDecoded = ZorphyPatchWire.asDouble(
+          rawValue,
+          '$prefix/price',
+          violations,
+        );
+        return priceDecoded == null
+            ? null
+            : PatchValue<double>.set(priceDecoded);
+      })();
+    }
+    PatchValue<double>? priceWithTaxValue;
+    if (ops != null && ops.containsKey('priceWithTax')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['priceWithTax'],
+        '$prefix/priceWithTax',
+        violations,
+      );
+      priceWithTaxValue = (() {
+        final priceWithTaxDecoded = ZorphyPatchWire.asDouble(
+          rawValue,
+          '$prefix/priceWithTax',
+          violations,
+        );
+        return priceWithTaxDecoded == null
+            ? null
+            : PatchValue<double>.set(priceWithTaxDecoded);
+      })();
+    }
+    PatchValue<String>? productIdValue;
+    if (ops != null && ops.containsKey('productId')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['productId'],
+        '$prefix/productId',
+        violations,
+      );
+      productIdValue = (() {
+        final productIdDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/productId',
+          violations,
+        );
+        return productIdDecoded == null
+            ? null
+            : PatchValue<String>.set(productIdDecoded);
+      })();
+    }
+    PatchValue<String>? skuValue;
+    if (ops != null && ops.containsKey('sku')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['sku'],
+        '$prefix/sku',
+        violations,
+      );
+      skuValue = (() {
+        final skuDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/sku',
+          violations,
+        );
+        return skuDecoded == null ? null : PatchValue<String>.set(skuDecoded);
+      })();
+    }
+    PatchValue<String>? stockLevelValue;
+    if (ops != null && ops.containsKey('stockLevel')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['stockLevel'],
+        '$prefix/stockLevel',
+        violations,
+      );
+      stockLevelValue = (() {
+        final stockLevelDecoded = ZorphyPatchWire.as<String>(
+          rawValue,
+          '$prefix/stockLevel',
+          violations,
+        );
+        return stockLevelDecoded == null
+            ? null
+            : PatchValue<String>.set(stockLevelDecoded);
+      })();
+    }
+    PatchValue<TaxCategory>? taxCategoryValue;
+    if (ops != null && ops.containsKey('taxCategory')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['taxCategory'],
+        '$prefix/taxCategory',
+        violations,
+      );
+      taxCategoryValue = (() {
+        final taxCategoryDecoded = ZorphyPatchWire.as<TaxCategory>(
+          rawValue,
+          '$prefix/taxCategory',
+          violations,
+        );
+        return taxCategoryDecoded == null
+            ? null
+            : PatchValue<TaxCategory>.set(taxCategoryDecoded);
+      })();
+    }
+    PatchValue<List<ProductVariantTranslation>>? translationsValue;
+    if (ops != null && ops.containsKey('translations')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['translations'],
+        '$prefix/translations',
+        violations,
+      );
+      translationsValue = (() {
+        final translationsDecoded =
+            ZorphyPatchWire.listValue<ProductVariantTranslation>(
+              rawValue,
+              '$prefix/translations',
+              violations,
+              (element, elementPath, violations) =>
+                  ZorphyPatchWire.as<ProductVariantTranslation>(
+                    element,
+                    elementPath,
+                    violations,
+                  ),
+            );
+        return translationsDecoded == null
+            ? null
+            : PatchValue<List<ProductVariantTranslation>>.set(
+                translationsDecoded,
+              );
+      })();
+    }
+    PatchValue<DateTime>? updatedAtValue;
+    if (ops != null && ops.containsKey('updatedAt')) {
+      final Object? rawValue = ZorphyPatchWire.fieldValue(
+        ops['updatedAt'],
+        '$prefix/updatedAt',
+        violations,
+      );
+      updatedAtValue = (() {
+        final updatedAtDecoded = ZorphyPatchWire.asDateTime(
+          rawValue,
+          '$prefix/updatedAt',
+          violations,
+        );
+        return updatedAtDecoded == null
+            ? null
+            : PatchValue<DateTime>.set(updatedAtDecoded);
+      })();
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ProductVariantPatch>(
+        targetType: 'ProductVariantPatch',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ProductVariantPatch>(
+      ProductVariantPatch(
+        assets: assetsValue ?? const PatchValue<List<Asset>>.unchanged(),
+        createdAt: createdAtValue ?? const PatchValue<DateTime>.unchanged(),
+        currencyCode:
+            currencyCodeValue ?? const PatchValue<CurrencyCode>.unchanged(),
+        customFields:
+            customFieldsValue ??
+            const PatchValue<Map<String, dynamic>?>.unchanged(),
+        facetValues:
+            facetValuesValue ?? const PatchValue<List<FacetValue>>.unchanged(),
+        featuredAsset:
+            featuredAssetValue ?? const PatchValue<Asset?>.unchanged(),
+        id: idValue ?? const PatchValue<String>.unchanged(),
+        languageCode:
+            languageCodeValue ?? const PatchValue<LanguageCode>.unchanged(),
+        name: nameValue ?? const PatchValue<String>.unchanged(),
+        options:
+            optionsValue ?? const PatchValue<List<ProductOption>>.unchanged(),
+        price: priceValue ?? const PatchValue<double>.unchanged(),
+        priceWithTax: priceWithTaxValue ?? const PatchValue<double>.unchanged(),
+        productId: productIdValue ?? const PatchValue<String>.unchanged(),
+        sku: skuValue ?? const PatchValue<String>.unchanged(),
+        stockLevel: stockLevelValue ?? const PatchValue<String>.unchanged(),
+        taxCategory:
+            taxCategoryValue ?? const PatchValue<TaxCategory>.unchanged(),
+        translations:
+            translationsValue ??
+            const PatchValue<List<ProductVariantTranslation>>.unchanged(),
+        updatedAt: updatedAtValue ?? const PatchValue<DateTime>.unchanged(),
+      ),
+    );
   }
 }
 
-extension ProductVariantPropertyHelpers on ProductVariant {
-  bool get hasAssets {
-    return this.assets.isNotEmpty;
-  }
-
-  bool get noAssets {
-    return this.assets.isEmpty;
-  }
-
-  bool get isCurrencyCodeAed {
-    return this.currencyCode == CurrencyCode.aed;
-  }
-
-  bool get isCurrencyCodeAfn {
-    return this.currencyCode == CurrencyCode.afn;
-  }
-
-  bool get isCurrencyCodeAll {
-    return this.currencyCode == CurrencyCode.all;
-  }
-
-  bool get isCurrencyCodeAmd {
-    return this.currencyCode == CurrencyCode.amd;
-  }
-
-  bool get isCurrencyCodeAng {
-    return this.currencyCode == CurrencyCode.ang;
-  }
-
-  bool get isCurrencyCodeAoa {
-    return this.currencyCode == CurrencyCode.aoa;
-  }
-
-  bool get isCurrencyCodeArs {
-    return this.currencyCode == CurrencyCode.ars;
-  }
-
-  bool get isCurrencyCodeAud {
-    return this.currencyCode == CurrencyCode.aud;
-  }
-
-  bool get isCurrencyCodeAwg {
-    return this.currencyCode == CurrencyCode.awg;
-  }
-
-  bool get isCurrencyCodeAzn {
-    return this.currencyCode == CurrencyCode.azn;
-  }
-
-  bool get isCurrencyCodeBam {
-    return this.currencyCode == CurrencyCode.bam;
-  }
-
-  bool get isCurrencyCodeBbd {
-    return this.currencyCode == CurrencyCode.bbd;
-  }
-
-  bool get isCurrencyCodeBdt {
-    return this.currencyCode == CurrencyCode.bdt;
-  }
-
-  bool get isCurrencyCodeBgn {
-    return this.currencyCode == CurrencyCode.bgn;
-  }
-
-  bool get isCurrencyCodeBhd {
-    return this.currencyCode == CurrencyCode.bhd;
-  }
-
-  bool get isCurrencyCodeBif {
-    return this.currencyCode == CurrencyCode.bif;
-  }
-
-  bool get isCurrencyCodeBmd {
-    return this.currencyCode == CurrencyCode.bmd;
-  }
-
-  bool get isCurrencyCodeBnd {
-    return this.currencyCode == CurrencyCode.bnd;
-  }
-
-  bool get isCurrencyCodeBob {
-    return this.currencyCode == CurrencyCode.bob;
-  }
-
-  bool get isCurrencyCodeBrl {
-    return this.currencyCode == CurrencyCode.brl;
-  }
-
-  bool get isCurrencyCodeBsd {
-    return this.currencyCode == CurrencyCode.bsd;
-  }
-
-  bool get isCurrencyCodeBtn {
-    return this.currencyCode == CurrencyCode.btn;
-  }
-
-  bool get isCurrencyCodeBwp {
-    return this.currencyCode == CurrencyCode.bwp;
-  }
-
-  bool get isCurrencyCodeByn {
-    return this.currencyCode == CurrencyCode.byn;
-  }
-
-  bool get isCurrencyCodeBzd {
-    return this.currencyCode == CurrencyCode.bzd;
-  }
-
-  bool get isCurrencyCodeCad {
-    return this.currencyCode == CurrencyCode.cad;
-  }
-
-  bool get isCurrencyCodeCdf {
-    return this.currencyCode == CurrencyCode.cdf;
-  }
-
-  bool get isCurrencyCodeChf {
-    return this.currencyCode == CurrencyCode.chf;
-  }
-
-  bool get isCurrencyCodeClp {
-    return this.currencyCode == CurrencyCode.clp;
-  }
-
-  bool get isCurrencyCodeCny {
-    return this.currencyCode == CurrencyCode.cny;
-  }
-
-  bool get isCurrencyCodeCop {
-    return this.currencyCode == CurrencyCode.cop;
-  }
-
-  bool get isCurrencyCodeCrc {
-    return this.currencyCode == CurrencyCode.crc;
-  }
-
-  bool get isCurrencyCodeCuc {
-    return this.currencyCode == CurrencyCode.cuc;
-  }
-
-  bool get isCurrencyCodeCup {
-    return this.currencyCode == CurrencyCode.cup;
-  }
-
-  bool get isCurrencyCodeCve {
-    return this.currencyCode == CurrencyCode.cve;
-  }
-
-  bool get isCurrencyCodeCzk {
-    return this.currencyCode == CurrencyCode.czk;
-  }
-
-  bool get isCurrencyCodeDjf {
-    return this.currencyCode == CurrencyCode.djf;
-  }
-
-  bool get isCurrencyCodeDkk {
-    return this.currencyCode == CurrencyCode.dkk;
-  }
-
-  bool get isCurrencyCodeDop {
-    return this.currencyCode == CurrencyCode.dop;
-  }
-
-  bool get isCurrencyCodeDzd {
-    return this.currencyCode == CurrencyCode.dzd;
-  }
-
-  bool get isCurrencyCodeEgp {
-    return this.currencyCode == CurrencyCode.egp;
-  }
-
-  bool get isCurrencyCodeErn {
-    return this.currencyCode == CurrencyCode.ern;
-  }
-
-  bool get isCurrencyCodeEtb {
-    return this.currencyCode == CurrencyCode.etb;
-  }
-
-  bool get isCurrencyCodeEur {
-    return this.currencyCode == CurrencyCode.eur;
-  }
-
-  bool get isCurrencyCodeFjd {
-    return this.currencyCode == CurrencyCode.fjd;
-  }
-
-  bool get isCurrencyCodeFkp {
-    return this.currencyCode == CurrencyCode.fkp;
-  }
-
-  bool get isCurrencyCodeGbp {
-    return this.currencyCode == CurrencyCode.gbp;
-  }
-
-  bool get isCurrencyCodeGel {
-    return this.currencyCode == CurrencyCode.gel;
-  }
-
-  bool get isCurrencyCodeGhs {
-    return this.currencyCode == CurrencyCode.ghs;
-  }
-
-  bool get isCurrencyCodeGip {
-    return this.currencyCode == CurrencyCode.gip;
-  }
-
-  bool get isCurrencyCodeGmd {
-    return this.currencyCode == CurrencyCode.gmd;
-  }
-
-  bool get isCurrencyCodeGnf {
-    return this.currencyCode == CurrencyCode.gnf;
-  }
-
-  bool get isCurrencyCodeGtq {
-    return this.currencyCode == CurrencyCode.gtq;
-  }
-
-  bool get isCurrencyCodeGyd {
-    return this.currencyCode == CurrencyCode.gyd;
-  }
-
-  bool get isCurrencyCodeHkd {
-    return this.currencyCode == CurrencyCode.hkd;
-  }
-
-  bool get isCurrencyCodeHnl {
-    return this.currencyCode == CurrencyCode.hnl;
-  }
-
-  bool get isCurrencyCodeHrk {
-    return this.currencyCode == CurrencyCode.hrk;
-  }
-
-  bool get isCurrencyCodeHtg {
-    return this.currencyCode == CurrencyCode.htg;
-  }
-
-  bool get isCurrencyCodeHuf {
-    return this.currencyCode == CurrencyCode.huf;
-  }
-
-  bool get isCurrencyCodeIdr {
-    return this.currencyCode == CurrencyCode.idr;
-  }
-
-  bool get isCurrencyCodeIls {
-    return this.currencyCode == CurrencyCode.ils;
-  }
-
-  bool get isCurrencyCodeInr {
-    return this.currencyCode == CurrencyCode.inr;
-  }
-
-  bool get isCurrencyCodeIqd {
-    return this.currencyCode == CurrencyCode.iqd;
-  }
-
-  bool get isCurrencyCodeIrr {
-    return this.currencyCode == CurrencyCode.irr;
-  }
-
-  bool get isCurrencyCodeIsk {
-    return this.currencyCode == CurrencyCode.isk;
-  }
-
-  bool get isCurrencyCodeJmd {
-    return this.currencyCode == CurrencyCode.jmd;
-  }
-
-  bool get isCurrencyCodeJod {
-    return this.currencyCode == CurrencyCode.jod;
-  }
-
-  bool get isCurrencyCodeJpy {
-    return this.currencyCode == CurrencyCode.jpy;
-  }
-
-  bool get isCurrencyCodeKes {
-    return this.currencyCode == CurrencyCode.kes;
-  }
-
-  bool get isCurrencyCodeKgs {
-    return this.currencyCode == CurrencyCode.kgs;
-  }
-
-  bool get isCurrencyCodeKhr {
-    return this.currencyCode == CurrencyCode.khr;
-  }
-
-  bool get isCurrencyCodeKmf {
-    return this.currencyCode == CurrencyCode.kmf;
-  }
-
-  bool get isCurrencyCodeKpw {
-    return this.currencyCode == CurrencyCode.kpw;
-  }
-
-  bool get isCurrencyCodeKrw {
-    return this.currencyCode == CurrencyCode.krw;
-  }
-
-  bool get isCurrencyCodeKwd {
-    return this.currencyCode == CurrencyCode.kwd;
-  }
-
-  bool get isCurrencyCodeKyd {
-    return this.currencyCode == CurrencyCode.kyd;
-  }
-
-  bool get isCurrencyCodeKzt {
-    return this.currencyCode == CurrencyCode.kzt;
-  }
-
-  bool get isCurrencyCodeLak {
-    return this.currencyCode == CurrencyCode.lak;
-  }
-
-  bool get isCurrencyCodeLbp {
-    return this.currencyCode == CurrencyCode.lbp;
-  }
-
-  bool get isCurrencyCodeLkr {
-    return this.currencyCode == CurrencyCode.lkr;
-  }
-
-  bool get isCurrencyCodeLrd {
-    return this.currencyCode == CurrencyCode.lrd;
-  }
-
-  bool get isCurrencyCodeLsl {
-    return this.currencyCode == CurrencyCode.lsl;
-  }
-
-  bool get isCurrencyCodeLyd {
-    return this.currencyCode == CurrencyCode.lyd;
-  }
-
-  bool get isCurrencyCodeMad {
-    return this.currencyCode == CurrencyCode.mad;
-  }
-
-  bool get isCurrencyCodeMdl {
-    return this.currencyCode == CurrencyCode.mdl;
-  }
-
-  bool get isCurrencyCodeMga {
-    return this.currencyCode == CurrencyCode.mga;
-  }
-
-  bool get isCurrencyCodeMkd {
-    return this.currencyCode == CurrencyCode.mkd;
-  }
-
-  bool get isCurrencyCodeMmk {
-    return this.currencyCode == CurrencyCode.mmk;
-  }
-
-  bool get isCurrencyCodeMnt {
-    return this.currencyCode == CurrencyCode.mnt;
-  }
-
-  bool get isCurrencyCodeMop {
-    return this.currencyCode == CurrencyCode.mop;
-  }
-
-  bool get isCurrencyCodeMru {
-    return this.currencyCode == CurrencyCode.mru;
-  }
-
-  bool get isCurrencyCodeMur {
-    return this.currencyCode == CurrencyCode.mur;
-  }
-
-  bool get isCurrencyCodeMvr {
-    return this.currencyCode == CurrencyCode.mvr;
-  }
-
-  bool get isCurrencyCodeMwk {
-    return this.currencyCode == CurrencyCode.mwk;
-  }
-
-  bool get isCurrencyCodeMxn {
-    return this.currencyCode == CurrencyCode.mxn;
-  }
-
-  bool get isCurrencyCodeMyr {
-    return this.currencyCode == CurrencyCode.myr;
-  }
-
-  bool get isCurrencyCodeMzn {
-    return this.currencyCode == CurrencyCode.mzn;
-  }
-
-  bool get isCurrencyCodeNad {
-    return this.currencyCode == CurrencyCode.nad;
-  }
-
-  bool get isCurrencyCodeNgn {
-    return this.currencyCode == CurrencyCode.ngn;
-  }
-
-  bool get isCurrencyCodeNio {
-    return this.currencyCode == CurrencyCode.nio;
-  }
-
-  bool get isCurrencyCodeNok {
-    return this.currencyCode == CurrencyCode.nok;
-  }
-
-  bool get isCurrencyCodeNpr {
-    return this.currencyCode == CurrencyCode.npr;
-  }
-
-  bool get isCurrencyCodeNzd {
-    return this.currencyCode == CurrencyCode.nzd;
-  }
-
-  bool get isCurrencyCodeOmr {
-    return this.currencyCode == CurrencyCode.omr;
-  }
-
-  bool get isCurrencyCodePab {
-    return this.currencyCode == CurrencyCode.pab;
-  }
-
-  bool get isCurrencyCodePen {
-    return this.currencyCode == CurrencyCode.pen;
-  }
-
-  bool get isCurrencyCodePgk {
-    return this.currencyCode == CurrencyCode.pgk;
-  }
-
-  bool get isCurrencyCodePhp {
-    return this.currencyCode == CurrencyCode.php;
-  }
-
-  bool get isCurrencyCodePkr {
-    return this.currencyCode == CurrencyCode.pkr;
-  }
-
-  bool get isCurrencyCodePln {
-    return this.currencyCode == CurrencyCode.pln;
-  }
-
-  bool get isCurrencyCodePyg {
-    return this.currencyCode == CurrencyCode.pyg;
-  }
-
-  bool get isCurrencyCodeQar {
-    return this.currencyCode == CurrencyCode.qar;
-  }
-
-  bool get isCurrencyCodeRon {
-    return this.currencyCode == CurrencyCode.ron;
-  }
-
-  bool get isCurrencyCodeRsd {
-    return this.currencyCode == CurrencyCode.rsd;
-  }
-
-  bool get isCurrencyCodeRub {
-    return this.currencyCode == CurrencyCode.rub;
-  }
-
-  bool get isCurrencyCodeRwf {
-    return this.currencyCode == CurrencyCode.rwf;
-  }
-
-  bool get isCurrencyCodeSar {
-    return this.currencyCode == CurrencyCode.sar;
-  }
-
-  bool get isCurrencyCodeSbd {
-    return this.currencyCode == CurrencyCode.sbd;
-  }
-
-  bool get isCurrencyCodeScr {
-    return this.currencyCode == CurrencyCode.scr;
-  }
-
-  bool get isCurrencyCodeSdg {
-    return this.currencyCode == CurrencyCode.sdg;
-  }
-
-  bool get isCurrencyCodeSek {
-    return this.currencyCode == CurrencyCode.sek;
-  }
-
-  bool get isCurrencyCodeSgd {
-    return this.currencyCode == CurrencyCode.sgd;
-  }
-
-  bool get isCurrencyCodeShp {
-    return this.currencyCode == CurrencyCode.shp;
-  }
-
-  bool get isCurrencyCodeSll {
-    return this.currencyCode == CurrencyCode.sll;
-  }
-
-  bool get isCurrencyCodeSos {
-    return this.currencyCode == CurrencyCode.sos;
-  }
-
-  bool get isCurrencyCodeSrd {
-    return this.currencyCode == CurrencyCode.srd;
-  }
-
-  bool get isCurrencyCodeSsp {
-    return this.currencyCode == CurrencyCode.ssp;
-  }
-
-  bool get isCurrencyCodeStn {
-    return this.currencyCode == CurrencyCode.stn;
-  }
-
-  bool get isCurrencyCodeSvc {
-    return this.currencyCode == CurrencyCode.svc;
-  }
-
-  bool get isCurrencyCodeSyp {
-    return this.currencyCode == CurrencyCode.syp;
-  }
-
-  bool get isCurrencyCodeSzl {
-    return this.currencyCode == CurrencyCode.szl;
-  }
-
-  bool get isCurrencyCodeThb {
-    return this.currencyCode == CurrencyCode.thb;
-  }
-
-  bool get isCurrencyCodeTjs {
-    return this.currencyCode == CurrencyCode.tjs;
-  }
-
-  bool get isCurrencyCodeTmt {
-    return this.currencyCode == CurrencyCode.tmt;
-  }
-
-  bool get isCurrencyCodeTnd {
-    return this.currencyCode == CurrencyCode.tnd;
-  }
-
-  bool get isCurrencyCodeTop {
-    return this.currencyCode == CurrencyCode.top;
-  }
-
-  bool get isCurrencyCodeTry_ {
-    return this.currencyCode == CurrencyCode.try_;
-  }
-
-  bool get isCurrencyCodeTtd {
-    return this.currencyCode == CurrencyCode.ttd;
-  }
-
-  bool get isCurrencyCodeTwd {
-    return this.currencyCode == CurrencyCode.twd;
-  }
-
-  bool get isCurrencyCodeTzs {
-    return this.currencyCode == CurrencyCode.tzs;
-  }
-
-  bool get isCurrencyCodeUah {
-    return this.currencyCode == CurrencyCode.uah;
-  }
-
-  bool get isCurrencyCodeUgx {
-    return this.currencyCode == CurrencyCode.ugx;
-  }
-
-  bool get isCurrencyCodeUsd {
-    return this.currencyCode == CurrencyCode.usd;
-  }
-
-  bool get isCurrencyCodeUyu {
-    return this.currencyCode == CurrencyCode.uyu;
-  }
-
-  bool get isCurrencyCodeUzs {
-    return this.currencyCode == CurrencyCode.uzs;
-  }
-
-  bool get isCurrencyCodeVes {
-    return this.currencyCode == CurrencyCode.ves;
-  }
-
-  bool get isCurrencyCodeVnd {
-    return this.currencyCode == CurrencyCode.vnd;
-  }
-
-  bool get isCurrencyCodeVuv {
-    return this.currencyCode == CurrencyCode.vuv;
-  }
-
-  bool get isCurrencyCodeWst {
-    return this.currencyCode == CurrencyCode.wst;
-  }
-
-  bool get isCurrencyCodeXaf {
-    return this.currencyCode == CurrencyCode.xaf;
-  }
-
-  bool get isCurrencyCodeXcd {
-    return this.currencyCode == CurrencyCode.xcd;
-  }
-
-  bool get isCurrencyCodeXof {
-    return this.currencyCode == CurrencyCode.xof;
-  }
-
-  bool get isCurrencyCodeXpf {
-    return this.currencyCode == CurrencyCode.xpf;
-  }
-
-  bool get isCurrencyCodeYer {
-    return this.currencyCode == CurrencyCode.yer;
-  }
-
-  bool get isCurrencyCodeZar {
-    return this.currencyCode == CurrencyCode.zar;
-  }
-
-  bool get isCurrencyCodeZmw {
-    return this.currencyCode == CurrencyCode.zmw;
-  }
-
-  bool get isCurrencyCodeZwl {
-    return this.currencyCode == CurrencyCode.zwl;
-  }
-
-  Map<String, dynamic> get customFieldsRequired {
-    return this.customFields ??
-        (throw StateError('customFields is required but was null'));
-  }
-
-  bool get hasCustomFields {
-    return this.customFields?.isNotEmpty ?? false;
-  }
-
-  bool get noCustomFields {
-    return this.customFields?.isEmpty ?? true;
-  }
-
-  bool get hasFacetValues {
-    return this.facetValues.isNotEmpty;
-  }
-
-  bool get noFacetValues {
-    return this.facetValues.isEmpty;
-  }
-
-  bool get hasFeaturedAsset {
-    return this.featuredAsset != null;
-  }
-
-  bool get noFeaturedAsset {
-    return this.featuredAsset == null;
-  }
-
-  Asset get featuredAssetRequired {
-    return this.featuredAsset ??
-        (throw StateError('featuredAsset is required but was null'));
-  }
-
-  bool get hasId {
-    return this.id.isNotEmpty;
-  }
-
-  bool get noId {
-    return this.id.isEmpty;
-  }
-
-  bool get isLanguageCodeAf {
-    return this.languageCode == LanguageCode.af;
-  }
-
-  bool get isLanguageCodeAk {
-    return this.languageCode == LanguageCode.ak;
-  }
-
-  bool get isLanguageCodeAm {
-    return this.languageCode == LanguageCode.am;
-  }
-
-  bool get isLanguageCodeAr {
-    return this.languageCode == LanguageCode.ar;
-  }
-
-  bool get isLanguageCodeAs_ {
-    return this.languageCode == LanguageCode.as_;
-  }
-
-  bool get isLanguageCodeAz {
-    return this.languageCode == LanguageCode.az;
-  }
-
-  bool get isLanguageCodeBe {
-    return this.languageCode == LanguageCode.be;
-  }
-
-  bool get isLanguageCodeBg {
-    return this.languageCode == LanguageCode.bg;
-  }
-
-  bool get isLanguageCodeBm {
-    return this.languageCode == LanguageCode.bm;
-  }
-
-  bool get isLanguageCodeBn {
-    return this.languageCode == LanguageCode.bn;
-  }
-
-  bool get isLanguageCodeBo {
-    return this.languageCode == LanguageCode.bo;
-  }
-
-  bool get isLanguageCodeBr {
-    return this.languageCode == LanguageCode.br;
-  }
-
-  bool get isLanguageCodeBs {
-    return this.languageCode == LanguageCode.bs;
-  }
-
-  bool get isLanguageCodeCa {
-    return this.languageCode == LanguageCode.ca;
-  }
-
-  bool get isLanguageCodeCe {
-    return this.languageCode == LanguageCode.ce;
-  }
-
-  bool get isLanguageCodeCo {
-    return this.languageCode == LanguageCode.co;
-  }
-
-  bool get isLanguageCodeCs {
-    return this.languageCode == LanguageCode.cs;
-  }
-
-  bool get isLanguageCodeCu {
-    return this.languageCode == LanguageCode.cu;
-  }
-
-  bool get isLanguageCodeCy {
-    return this.languageCode == LanguageCode.cy;
-  }
-
-  bool get isLanguageCodeDa {
-    return this.languageCode == LanguageCode.da;
-  }
-
-  bool get isLanguageCodeDe {
-    return this.languageCode == LanguageCode.de;
-  }
-
-  bool get isLanguageCodeDeAt {
-    return this.languageCode == LanguageCode.deAt;
-  }
-
-  bool get isLanguageCodeDeCh {
-    return this.languageCode == LanguageCode.deCh;
-  }
-
-  bool get isLanguageCodeDz {
-    return this.languageCode == LanguageCode.dz;
-  }
-
-  bool get isLanguageCodeEe {
-    return this.languageCode == LanguageCode.ee;
-  }
-
-  bool get isLanguageCodeEl {
-    return this.languageCode == LanguageCode.el;
-  }
-
-  bool get isLanguageCodeEn {
-    return this.languageCode == LanguageCode.en;
-  }
-
-  bool get isLanguageCodeEnAu {
-    return this.languageCode == LanguageCode.enAu;
-  }
-
-  bool get isLanguageCodeEnCa {
-    return this.languageCode == LanguageCode.enCa;
-  }
-
-  bool get isLanguageCodeEnGb {
-    return this.languageCode == LanguageCode.enGb;
-  }
-
-  bool get isLanguageCodeEnUs {
-    return this.languageCode == LanguageCode.enUs;
-  }
-
-  bool get isLanguageCodeEo {
-    return this.languageCode == LanguageCode.eo;
-  }
-
-  bool get isLanguageCodeEs {
-    return this.languageCode == LanguageCode.es;
-  }
-
-  bool get isLanguageCodeEsEs {
-    return this.languageCode == LanguageCode.esEs;
-  }
-
-  bool get isLanguageCodeEsMx {
-    return this.languageCode == LanguageCode.esMx;
-  }
-
-  bool get isLanguageCodeEt {
-    return this.languageCode == LanguageCode.et;
-  }
-
-  bool get isLanguageCodeEu {
-    return this.languageCode == LanguageCode.eu;
-  }
-
-  bool get isLanguageCodeFa {
-    return this.languageCode == LanguageCode.fa;
-  }
-
-  bool get isLanguageCodeFaAf {
-    return this.languageCode == LanguageCode.faAf;
-  }
-
-  bool get isLanguageCodeFf {
-    return this.languageCode == LanguageCode.ff;
-  }
-
-  bool get isLanguageCodeFi {
-    return this.languageCode == LanguageCode.fi;
-  }
-
-  bool get isLanguageCodeFo {
-    return this.languageCode == LanguageCode.fo;
-  }
-
-  bool get isLanguageCodeFr {
-    return this.languageCode == LanguageCode.fr;
-  }
-
-  bool get isLanguageCodeFrCa {
-    return this.languageCode == LanguageCode.frCa;
-  }
-
-  bool get isLanguageCodeFrCh {
-    return this.languageCode == LanguageCode.frCh;
-  }
-
-  bool get isLanguageCodeFy {
-    return this.languageCode == LanguageCode.fy;
-  }
-
-  bool get isLanguageCodeGa {
-    return this.languageCode == LanguageCode.ga;
-  }
-
-  bool get isLanguageCodeGd {
-    return this.languageCode == LanguageCode.gd;
-  }
-
-  bool get isLanguageCodeGl {
-    return this.languageCode == LanguageCode.gl;
-  }
-
-  bool get isLanguageCodeGu {
-    return this.languageCode == LanguageCode.gu;
-  }
-
-  bool get isLanguageCodeGv {
-    return this.languageCode == LanguageCode.gv;
-  }
-
-  bool get isLanguageCodeHa {
-    return this.languageCode == LanguageCode.ha;
-  }
-
-  bool get isLanguageCodeHe {
-    return this.languageCode == LanguageCode.he;
-  }
-
-  bool get isLanguageCodeHi {
-    return this.languageCode == LanguageCode.hi;
-  }
-
-  bool get isLanguageCodeHr {
-    return this.languageCode == LanguageCode.hr;
-  }
-
-  bool get isLanguageCodeHt {
-    return this.languageCode == LanguageCode.ht;
-  }
-
-  bool get isLanguageCodeHu {
-    return this.languageCode == LanguageCode.hu;
-  }
-
-  bool get isLanguageCodeHy {
-    return this.languageCode == LanguageCode.hy;
-  }
-
-  bool get isLanguageCodeIa {
-    return this.languageCode == LanguageCode.ia;
-  }
-
-  bool get isLanguageCodeId {
-    return this.languageCode == LanguageCode.id;
-  }
-
-  bool get isLanguageCodeIg {
-    return this.languageCode == LanguageCode.ig;
-  }
-
-  bool get isLanguageCodeIi {
-    return this.languageCode == LanguageCode.ii;
-  }
-
-  bool get isLanguageCodeIs_ {
-    return this.languageCode == LanguageCode.is_;
-  }
-
-  bool get isLanguageCodeIt {
-    return this.languageCode == LanguageCode.it;
-  }
-
-  bool get isLanguageCodeJa {
-    return this.languageCode == LanguageCode.ja;
-  }
-
-  bool get isLanguageCodeJv {
-    return this.languageCode == LanguageCode.jv;
-  }
-
-  bool get isLanguageCodeKa {
-    return this.languageCode == LanguageCode.ka;
-  }
-
-  bool get isLanguageCodeKi {
-    return this.languageCode == LanguageCode.ki;
-  }
-
-  bool get isLanguageCodeKk {
-    return this.languageCode == LanguageCode.kk;
-  }
-
-  bool get isLanguageCodeKl {
-    return this.languageCode == LanguageCode.kl;
-  }
-
-  bool get isLanguageCodeKm {
-    return this.languageCode == LanguageCode.km;
-  }
-
-  bool get isLanguageCodeKn {
-    return this.languageCode == LanguageCode.kn;
-  }
-
-  bool get isLanguageCodeKo {
-    return this.languageCode == LanguageCode.ko;
-  }
-
-  bool get isLanguageCodeKs {
-    return this.languageCode == LanguageCode.ks;
-  }
-
-  bool get isLanguageCodeKu {
-    return this.languageCode == LanguageCode.ku;
-  }
-
-  bool get isLanguageCodeKw {
-    return this.languageCode == LanguageCode.kw;
-  }
-
-  bool get isLanguageCodeKy {
-    return this.languageCode == LanguageCode.ky;
-  }
-
-  bool get isLanguageCodeLa {
-    return this.languageCode == LanguageCode.la;
-  }
-
-  bool get isLanguageCodeLb {
-    return this.languageCode == LanguageCode.lb;
-  }
-
-  bool get isLanguageCodeLg {
-    return this.languageCode == LanguageCode.lg;
-  }
-
-  bool get isLanguageCodeLn {
-    return this.languageCode == LanguageCode.ln;
-  }
-
-  bool get isLanguageCodeLo {
-    return this.languageCode == LanguageCode.lo;
-  }
-
-  bool get isLanguageCodeLt {
-    return this.languageCode == LanguageCode.lt;
-  }
-
-  bool get isLanguageCodeLu {
-    return this.languageCode == LanguageCode.lu;
-  }
-
-  bool get isLanguageCodeLv {
-    return this.languageCode == LanguageCode.lv;
-  }
-
-  bool get isLanguageCodeMg {
-    return this.languageCode == LanguageCode.mg;
-  }
-
-  bool get isLanguageCodeMi {
-    return this.languageCode == LanguageCode.mi;
-  }
-
-  bool get isLanguageCodeMk {
-    return this.languageCode == LanguageCode.mk;
-  }
-
-  bool get isLanguageCodeMl {
-    return this.languageCode == LanguageCode.ml;
-  }
-
-  bool get isLanguageCodeMn {
-    return this.languageCode == LanguageCode.mn;
-  }
-
-  bool get isLanguageCodeMr {
-    return this.languageCode == LanguageCode.mr;
-  }
-
-  bool get isLanguageCodeMs {
-    return this.languageCode == LanguageCode.ms;
-  }
-
-  bool get isLanguageCodeMt {
-    return this.languageCode == LanguageCode.mt;
-  }
-
-  bool get isLanguageCodeMy {
-    return this.languageCode == LanguageCode.my;
-  }
-
-  bool get isLanguageCodeNb {
-    return this.languageCode == LanguageCode.nb;
-  }
-
-  bool get isLanguageCodeNd {
-    return this.languageCode == LanguageCode.nd;
-  }
-
-  bool get isLanguageCodeNe {
-    return this.languageCode == LanguageCode.ne;
-  }
-
-  bool get isLanguageCodeNl {
-    return this.languageCode == LanguageCode.nl;
-  }
-
-  bool get isLanguageCodeNlBe {
-    return this.languageCode == LanguageCode.nlBe;
-  }
-
-  bool get isLanguageCodeNn {
-    return this.languageCode == LanguageCode.nn;
-  }
-
-  bool get isLanguageCodeNy {
-    return this.languageCode == LanguageCode.ny;
-  }
-
-  bool get isLanguageCodeOm {
-    return this.languageCode == LanguageCode.om;
-  }
-
-  bool get isLanguageCodeOr {
-    return this.languageCode == LanguageCode.or;
-  }
-
-  bool get isLanguageCodeOs {
-    return this.languageCode == LanguageCode.os;
-  }
-
-  bool get isLanguageCodePa {
-    return this.languageCode == LanguageCode.pa;
-  }
-
-  bool get isLanguageCodePl {
-    return this.languageCode == LanguageCode.pl;
-  }
-
-  bool get isLanguageCodePs {
-    return this.languageCode == LanguageCode.ps;
-  }
-
-  bool get isLanguageCodePt {
-    return this.languageCode == LanguageCode.pt;
-  }
-
-  bool get isLanguageCodePtBr {
-    return this.languageCode == LanguageCode.ptBr;
-  }
-
-  bool get isLanguageCodePtPt {
-    return this.languageCode == LanguageCode.ptPt;
-  }
-
-  bool get isLanguageCodeQu {
-    return this.languageCode == LanguageCode.qu;
-  }
-
-  bool get isLanguageCodeRm {
-    return this.languageCode == LanguageCode.rm;
-  }
-
-  bool get isLanguageCodeRn {
-    return this.languageCode == LanguageCode.rn;
-  }
-
-  bool get isLanguageCodeRo {
-    return this.languageCode == LanguageCode.ro;
-  }
-
-  bool get isLanguageCodeRoMd {
-    return this.languageCode == LanguageCode.roMd;
-  }
-
-  bool get isLanguageCodeRu {
-    return this.languageCode == LanguageCode.ru;
-  }
-
-  bool get isLanguageCodeRw {
-    return this.languageCode == LanguageCode.rw;
-  }
-
-  bool get isLanguageCodeSa {
-    return this.languageCode == LanguageCode.sa;
-  }
-
-  bool get isLanguageCodeSd {
-    return this.languageCode == LanguageCode.sd;
-  }
-
-  bool get isLanguageCodeSe {
-    return this.languageCode == LanguageCode.se;
-  }
-
-  bool get isLanguageCodeSg {
-    return this.languageCode == LanguageCode.sg;
-  }
-
-  bool get isLanguageCodeSi {
-    return this.languageCode == LanguageCode.si;
-  }
-
-  bool get isLanguageCodeSk {
-    return this.languageCode == LanguageCode.sk;
-  }
-
-  bool get isLanguageCodeSl {
-    return this.languageCode == LanguageCode.sl;
-  }
-
-  bool get isLanguageCodeSm {
-    return this.languageCode == LanguageCode.sm;
-  }
-
-  bool get isLanguageCodeSn {
-    return this.languageCode == LanguageCode.sn;
-  }
-
-  bool get isLanguageCodeSo {
-    return this.languageCode == LanguageCode.so;
-  }
-
-  bool get isLanguageCodeSq {
-    return this.languageCode == LanguageCode.sq;
-  }
-
-  bool get isLanguageCodeSr {
-    return this.languageCode == LanguageCode.sr;
-  }
-
-  bool get isLanguageCodeSt {
-    return this.languageCode == LanguageCode.st;
-  }
-
-  bool get isLanguageCodeSu {
-    return this.languageCode == LanguageCode.su;
-  }
-
-  bool get isLanguageCodeSv {
-    return this.languageCode == LanguageCode.sv;
-  }
-
-  bool get isLanguageCodeSw {
-    return this.languageCode == LanguageCode.sw;
-  }
-
-  bool get isLanguageCodeSwCd {
-    return this.languageCode == LanguageCode.swCd;
-  }
-
-  bool get isLanguageCodeTa {
-    return this.languageCode == LanguageCode.ta;
-  }
-
-  bool get isLanguageCodeTe {
-    return this.languageCode == LanguageCode.te;
-  }
-
-  bool get isLanguageCodeTg {
-    return this.languageCode == LanguageCode.tg;
-  }
-
-  bool get isLanguageCodeTh {
-    return this.languageCode == LanguageCode.th;
-  }
-
-  bool get isLanguageCodeTi {
-    return this.languageCode == LanguageCode.ti;
-  }
-
-  bool get isLanguageCodeTk {
-    return this.languageCode == LanguageCode.tk;
-  }
-
-  bool get isLanguageCodeTo {
-    return this.languageCode == LanguageCode.to;
-  }
-
-  bool get isLanguageCodeTr {
-    return this.languageCode == LanguageCode.tr;
-  }
-
-  bool get isLanguageCodeTt {
-    return this.languageCode == LanguageCode.tt;
-  }
-
-  bool get isLanguageCodeUg {
-    return this.languageCode == LanguageCode.ug;
-  }
-
-  bool get isLanguageCodeUk {
-    return this.languageCode == LanguageCode.uk;
-  }
-
-  bool get isLanguageCodeUr {
-    return this.languageCode == LanguageCode.ur;
-  }
-
-  bool get isLanguageCodeUz {
-    return this.languageCode == LanguageCode.uz;
-  }
-
-  bool get isLanguageCodeVi {
-    return this.languageCode == LanguageCode.vi;
-  }
-
-  bool get isLanguageCodeVo {
-    return this.languageCode == LanguageCode.vo;
-  }
-
-  bool get isLanguageCodeWo {
-    return this.languageCode == LanguageCode.wo;
-  }
-
-  bool get isLanguageCodeXh {
-    return this.languageCode == LanguageCode.xh;
-  }
-
-  bool get isLanguageCodeYi {
-    return this.languageCode == LanguageCode.yi;
-  }
-
-  bool get isLanguageCodeYo {
-    return this.languageCode == LanguageCode.yo;
-  }
-
-  bool get isLanguageCodeZh {
-    return this.languageCode == LanguageCode.zh;
-  }
-
-  bool get isLanguageCodeZhHans {
-    return this.languageCode == LanguageCode.zhHans;
-  }
-
-  bool get isLanguageCodeZhHant {
-    return this.languageCode == LanguageCode.zhHant;
-  }
-
-  bool get isLanguageCodeZu {
-    return this.languageCode == LanguageCode.zu;
-  }
-
-  bool get hasName {
-    return this.name.isNotEmpty;
-  }
-
-  bool get noName {
-    return this.name.isEmpty;
-  }
-
-  bool get hasOptions {
-    return this.options.isNotEmpty;
-  }
-
-  bool get noOptions {
-    return this.options.isEmpty;
-  }
-
-  bool get hasProductId {
-    return this.productId.isNotEmpty;
-  }
-
-  bool get noProductId {
-    return this.productId.isEmpty;
-  }
-
-  bool get hasSku {
-    return this.sku.isNotEmpty;
-  }
-
-  bool get noSku {
-    return this.sku.isEmpty;
-  }
-
-  bool get hasStockLevel {
-    return this.stockLevel.isNotEmpty;
-  }
-
-  bool get noStockLevel {
-    return this.stockLevel.isEmpty;
-  }
-
-  bool get hasTranslations {
-    return this.translations.isNotEmpty;
-  }
-
-  bool get noTranslations {
-    return this.translations.isEmpty;
+class ProductVariantMockData {
+  ProductVariantMockData._();
+
+  static ProductVariant single({int seed = 0, int depth = 0}) {
+    throw UnsupportedError(
+      'ProductVariantMockData has no seedable value: taxCategory is TaxCategory, which this emitter cannot seed',
+    );
+  }
+
+  static ProductVariant? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<ProductVariant> list({int count = 10}) {
+    return List<ProductVariant>.generate(count, (index) => single(seed: index));
+  }
+
+  static ProductVariantPatch samplePatch() {
+    var patch = ProductVariantPatch();
+    patch = patch.withAssets([]);
+    patch = patch.withCreatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
+    );
+    patch = patch.withCurrencyCode(
+      CurrencyCode.values[0 % CurrencyCode.values.length],
+    );
+    patch = patch.withCustomFields({});
+    patch = patch.withFacetValues([]);
+    patch = patch.withId('id-${0}');
+    patch = patch.withLanguageCode(
+      LanguageCode.values[0 % LanguageCode.values.length],
+    );
+    patch = patch.withName('name-${0}');
+    patch = patch.withOptions([]);
+    patch = patch.withPrice((0 % 97 + 601).toDouble() + 0.5);
+    patch = patch.withPriceWithTax((0 % 97 + 364).toDouble() + 0.5);
+    patch = patch.withProductId('productid-${0}');
+    patch = patch.withSku('sku-${0}');
+    patch = patch.withStockLevel('stocklevel-${0}');
+    patch = patch.withTranslations([]);
+    patch = patch.withUpdatedAt(
+      DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
+    );
+    return patch;
   }
 }
 
-extension ProductVariantSerialization on ProductVariant {
-  Map<String, dynamic> toJson() {
-    return _$ProductVariantToJson(this);
+class ProductVariantWireFixtures {
+  ProductVariantWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ProductVariantMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..remove('assets'));
+    maps.add(Map<String, Object?>.of(base)..['assets'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('createdAt'));
+    maps.add(Map<String, Object?>.of(base)..['createdAt'] = 'not-a-datetime');
+    maps.add(Map<String, Object?>.of(base)..remove('currencyCode'));
+    maps.add(Map<String, Object?>.of(base)..['customFields'] = 'not-a-map');
+    maps.add(Map<String, Object?>.of(base)..remove('facetValues'));
+    maps.add(Map<String, Object?>.of(base)..['facetValues'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('id'));
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('languageCode'));
+    maps.add(Map<String, Object?>.of(base)..remove('name'));
+    maps.add(Map<String, Object?>.of(base)..['name'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('options'));
+    maps.add(Map<String, Object?>.of(base)..['options'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('price'));
+    maps.add(Map<String, Object?>.of(base)..['price'] = 'not-a-number');
+    maps.add(Map<String, Object?>.of(base)..remove('priceWithTax'));
+    maps.add(Map<String, Object?>.of(base)..['priceWithTax'] = 'not-a-number');
+    maps.add(Map<String, Object?>.of(base)..remove('productId'));
+    maps.add(Map<String, Object?>.of(base)..['productId'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('sku'));
+    maps.add(Map<String, Object?>.of(base)..['sku'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('stockLevel'));
+    maps.add(Map<String, Object?>.of(base)..['stockLevel'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('taxCategory'));
+    maps.add(Map<String, Object?>.of(base)..remove('translations'));
+    maps.add(Map<String, Object?>.of(base)..['translations'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('updatedAt'));
+    maps.add(Map<String, Object?>.of(base)..['updatedAt'] = 'not-a-datetime');
+    return maps;
   }
 }
 
-enum ProductVariant$ {
-  assets,
-  createdAt,
-  currencyCode,
-  customFields,
-  facetValues,
-  featuredAsset,
-  id,
-  languageCode,
-  name_,
-  options,
-  price,
-  priceWithTax,
-  productId,
-  sku,
-  stockLevel,
-  taxCategory,
-  translations,
-  updatedAt,
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
 }
 
-class ProductVariantPatch extends PatchBase<ProductVariant, ProductVariant$> {
-  ProductVariant applyTo(ProductVariant entity) {
-    return entity.patchWithProductVariant(this);
-  }
-
-  ProductVariantPatch withAssets(List<Asset>? value) {
-    patchMap[ProductVariant$.assets] = value;
-    return this;
-  }
-
-  ProductVariantPatch updateAssetsAt(
-    int index,
-    AssetPatch Function(AssetPatch) patch,
-  ) {
-    patchMap[ProductVariant$.assets] = (List<dynamic> list) {
-      var updatedList = List<Asset>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(AssetPatch())
-            .applyTo(updatedList[index] as Asset);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  ProductVariantPatch withCreatedAt(DateTime? value) {
-    patchMap[ProductVariant$.createdAt] = value;
-    return this;
-  }
-
-  ProductVariantPatch withCurrencyCode(CurrencyCode? value) {
-    patchMap[ProductVariant$.currencyCode] = value;
-    return this;
-  }
-
-  ProductVariantPatch withCustomFields(Map<String, dynamic>? value) {
-    patchMap[ProductVariant$.customFields] = value;
-    return this;
-  }
-
-  ProductVariantPatch withFacetValues(List<FacetValue>? value) {
-    patchMap[ProductVariant$.facetValues] = value;
-    return this;
-  }
-
-  ProductVariantPatch updateFacetValuesAt(
-    int index,
-    FacetValuePatch Function(FacetValuePatch) patch,
-  ) {
-    patchMap[ProductVariant$.facetValues] = (List<dynamic> list) {
-      var updatedList = List<FacetValue>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(FacetValuePatch())
-            .applyTo(updatedList[index] as FacetValue);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  ProductVariantPatch withFeaturedAsset(Asset? value) {
-    patchMap[ProductVariant$.featuredAsset] = value;
-    return this;
-  }
-
-  ProductVariantPatch withFeaturedAssetPatch(AssetPatch patch) {
-    patchMap[ProductVariant$.featuredAsset] = patch;
-    return this;
-  }
-
-  ProductVariantPatch withFeaturedAssetPatchFunc(
-    AssetPatch Function(AssetPatch) patch,
-  ) {
-    patchMap[ProductVariant$.featuredAsset] = (dynamic current) {
-      var currentPatch = AssetPatch();
-      return patch(currentPatch).applyTo(current as Asset);
-    };
-    return this;
-  }
-
-  ProductVariantPatch withId(String? value) {
-    patchMap[ProductVariant$.id] = value;
-    return this;
-  }
-
-  ProductVariantPatch withLanguageCode(LanguageCode? value) {
-    patchMap[ProductVariant$.languageCode] = value;
-    return this;
-  }
-
-  ProductVariantPatch withName(String? value) {
-    patchMap[ProductVariant$.name_] = value;
-    return this;
-  }
-
-  ProductVariantPatch withOptions(List<ProductOption>? value) {
-    patchMap[ProductVariant$.options] = value;
-    return this;
-  }
-
-  ProductVariantPatch updateOptionsAt(
-    int index,
-    ProductOptionPatch Function(ProductOptionPatch) patch,
-  ) {
-    patchMap[ProductVariant$.options] = (List<dynamic> list) {
-      var updatedList = List<ProductOption>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(ProductOptionPatch())
-            .applyTo(updatedList[index] as ProductOption);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  ProductVariantPatch withPrice(double? value) {
-    patchMap[ProductVariant$.price] = value;
-    return this;
-  }
-
-  ProductVariantPatch withPriceWithTax(double? value) {
-    patchMap[ProductVariant$.priceWithTax] = value;
-    return this;
-  }
-
-  ProductVariantPatch withProductId(String? value) {
-    patchMap[ProductVariant$.productId] = value;
-    return this;
-  }
-
-  ProductVariantPatch withSku(String? value) {
-    patchMap[ProductVariant$.sku] = value;
-    return this;
-  }
-
-  ProductVariantPatch withStockLevel(String? value) {
-    patchMap[ProductVariant$.stockLevel] = value;
-    return this;
-  }
-
-  ProductVariantPatch withTaxCategory(TaxCategory? value) {
-    patchMap[ProductVariant$.taxCategory] = value;
-    return this;
-  }
-
-  ProductVariantPatch withTaxCategoryPatch(TaxCategoryPatch patch) {
-    patchMap[ProductVariant$.taxCategory] = patch;
-    return this;
-  }
-
-  ProductVariantPatch withTaxCategoryPatchFunc(
-    TaxCategoryPatch Function(TaxCategoryPatch) patch,
-  ) {
-    patchMap[ProductVariant$.taxCategory] = (dynamic current) {
-      var currentPatch = TaxCategoryPatch();
-      return patch(currentPatch).applyTo(current as TaxCategory);
-    };
-    return this;
-  }
-
-  ProductVariantPatch withTranslations(List<ProductVariantTranslation>? value) {
-    patchMap[ProductVariant$.translations] = value;
-    return this;
-  }
-
-  ProductVariantPatch updateTranslationsAt(
-    int index,
-    ProductVariantTranslationPatch Function(ProductVariantTranslationPatch)
-    patch,
-  ) {
-    patchMap[ProductVariant$.translations] = (List<dynamic> list) {
-      var updatedList = List<ProductVariantTranslation>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(ProductVariantTranslationPatch())
-            .applyTo(updatedList[index] as ProductVariantTranslation);
-      }
-      return updatedList;
-    };
-    return this;
-  }
-
-  ProductVariantPatch withUpdatedAt(DateTime? value) {
-    patchMap[ProductVariant$.updatedAt] = value;
-    return this;
-  }
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
 }
 
-/// Field descriptors for [ProductVariant] query construction
-abstract final class ProductVariantFields {
-  static const assets = Field<ProductVariant, List<Asset>>('assets', _$assets);
-
-  static const createdAt = Field<ProductVariant, DateTime>(
-    'createdAt',
-    _$createdAt,
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
+  return null;
+}
 
-  static const currencyCode = Field<ProductVariant, CurrencyCode>(
-    'currencyCode',
-    _$currencyCode,
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
   );
+  return null;
+}
 
-  static const customFields = Field<ProductVariant, Map<String, dynamic>?>(
-    'customFields',
-    _$customFields,
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
   );
+  return null;
+}
 
-  static const facetValues = Field<ProductVariant, List<FacetValue>>(
-    'facetValues',
-    _$facetValues,
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) return value;
+  if (value is num) return value.toDouble();
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
+      actual: _boundaryDescribe(value),
+    ),
   );
+  return null;
+}
 
-  static const featuredAsset = Field<ProductVariant, Asset?>(
-    'featuredAsset',
-    _$featuredAsset,
+DateTime? _boundaryDateTime(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is DateTime) return value;
+  if (value is String) {
+    final parsed = DateTime.tryParse(value);
+    if (parsed != null) return parsed;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'DateTime (ISO-8601 String)',
+      actual: _boundaryDescribe(value),
+    ),
   );
+  return null;
+}
 
-  static const id = Field<ProductVariant, String>('id', _$id);
+/// Typed lenses over [ProductVariant] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `ProductVariant.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ProductVariantLenses {
+  const ProductVariantLenses();
 
-  static const languageCode = Field<ProductVariant, LanguageCode>(
-    'languageCode',
-    _$languageCode,
-  );
-
-  static const name = Field<ProductVariant, String>('name', _$name);
-
-  static const options = Field<ProductVariant, List<ProductOption>>(
-    'options',
-    _$options,
-  );
-
-  static const price = Field<ProductVariant, double>('price', _$price);
-
-  static const priceWithTax = Field<ProductVariant, double>(
-    'priceWithTax',
-    _$priceWithTax,
-  );
-
-  static const productId = Field<ProductVariant, String>(
-    'productId',
-    _$productId,
-  );
-
-  static const sku = Field<ProductVariant, String>('sku', _$sku);
-
-  static const stockLevel = Field<ProductVariant, String>(
-    'stockLevel',
-    _$stockLevel,
-  );
-
-  static const taxCategory = Field<ProductVariant, TaxCategory>(
-    'taxCategory',
-    _$taxCategory,
-  );
-
-  static const translations =
-      Field<ProductVariant, List<ProductVariantTranslation>>(
-        'translations',
-        _$translations,
+  ZorphyLens<ProductVariant, List<Asset>> get assets =>
+      const ZorphyLens<ProductVariant, List<Asset>>(
+        path: ProductVariant.assetsPointer,
+        get: _getAssets,
+        set: _setAssets,
       );
 
-  static const updatedAt = Field<ProductVariant, DateTime>(
-    'updatedAt',
-    _$updatedAt,
-  );
+  static List<Asset> _getAssets(ProductVariant root) => root.assets;
 
-  static List<Asset> _$assets(ProductVariant e) {
-    return e.assets;
-  }
+  static ProductVariant _setAssets(ProductVariant root, List<Asset> value) =>
+      root.copyWith(assets: value);
 
-  static DateTime _$createdAt(ProductVariant e) {
-    return e.createdAt;
-  }
+  ZorphyLens<ProductVariant, DateTime> get createdAt =>
+      const ZorphyLens<ProductVariant, DateTime>(
+        path: ProductVariant.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
 
-  static CurrencyCode _$currencyCode(ProductVariant e) {
-    return e.currencyCode;
-  }
+  static DateTime _getCreatedAt(ProductVariant root) => root.createdAt;
 
-  static Map<String, dynamic>? _$customFields(ProductVariant e) {
-    return e.customFields;
-  }
+  static ProductVariant _setCreatedAt(ProductVariant root, DateTime value) =>
+      root.copyWith(createdAt: value);
 
-  static List<FacetValue> _$facetValues(ProductVariant e) {
-    return e.facetValues;
-  }
+  ZorphyLens<ProductVariant, CurrencyCode> get currencyCode =>
+      const ZorphyLens<ProductVariant, CurrencyCode>(
+        path: ProductVariant.currencyCodePointer,
+        get: _getCurrencyCode,
+        set: _setCurrencyCode,
+      );
 
-  static Asset? _$featuredAsset(ProductVariant e) {
-    return e.featuredAsset;
-  }
+  static CurrencyCode _getCurrencyCode(ProductVariant root) =>
+      root.currencyCode;
 
-  static String _$id(ProductVariant e) {
-    return e.id;
-  }
+  static ProductVariant _setCurrencyCode(
+    ProductVariant root,
+    CurrencyCode value,
+  ) => root.copyWith(currencyCode: value);
 
-  static LanguageCode _$languageCode(ProductVariant e) {
-    return e.languageCode;
-  }
+  ZorphyLens<ProductVariant, Map<String, dynamic>?> get customFields =>
+      const ZorphyLens<ProductVariant, Map<String, dynamic>?>(
+        path: ProductVariant.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
 
-  static String _$name(ProductVariant e) {
-    return e.name;
-  }
+  static Map<String, dynamic>? _getCustomFields(ProductVariant root) =>
+      root.customFields;
 
-  static List<ProductOption> _$options(ProductVariant e) {
-    return e.options;
-  }
+  static ProductVariant _setCustomFields(
+    ProductVariant root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(customFields: value);
 
-  static double _$price(ProductVariant e) {
-    return e.price;
-  }
+  ZorphyLens<ProductVariant, List<FacetValue>> get facetValues =>
+      const ZorphyLens<ProductVariant, List<FacetValue>>(
+        path: ProductVariant.facetValuesPointer,
+        get: _getFacetValues,
+        set: _setFacetValues,
+      );
 
-  static double _$priceWithTax(ProductVariant e) {
-    return e.priceWithTax;
-  }
+  static List<FacetValue> _getFacetValues(ProductVariant root) =>
+      root.facetValues;
 
-  static String _$productId(ProductVariant e) {
-    return e.productId;
-  }
+  static ProductVariant _setFacetValues(
+    ProductVariant root,
+    List<FacetValue> value,
+  ) => root.copyWith(facetValues: value);
 
-  static String _$sku(ProductVariant e) {
-    return e.sku;
-  }
+  ZorphyLens<ProductVariant, Asset?> get featuredAsset =>
+      const ZorphyLens<ProductVariant, Asset?>(
+        path: ProductVariant.featuredAssetPointer,
+        get: _getFeaturedAsset,
+        set: _setFeaturedAsset,
+      );
 
-  static String _$stockLevel(ProductVariant e) {
-    return e.stockLevel;
-  }
+  static Asset? _getFeaturedAsset(ProductVariant root) => root.featuredAsset;
 
-  static TaxCategory _$taxCategory(ProductVariant e) {
-    return e.taxCategory;
-  }
+  static ProductVariant _setFeaturedAsset(ProductVariant root, Asset? value) =>
+      root.copyWith(featuredAsset: value);
 
-  static List<ProductVariantTranslation> _$translations(ProductVariant e) {
-    return e.translations;
-  }
+  ZorphyLens<ProductVariant, String> get id =>
+      const ZorphyLens<ProductVariant, String>(
+        path: ProductVariant.idPointer,
+        get: _getId,
+        set: _setId,
+      );
 
-  static DateTime _$updatedAt(ProductVariant e) {
-    return e.updatedAt;
-  }
+  static String _getId(ProductVariant root) => root.id;
+
+  static ProductVariant _setId(ProductVariant root, String value) =>
+      root.copyWith(id: value);
+
+  ZorphyLens<ProductVariant, LanguageCode> get languageCode =>
+      const ZorphyLens<ProductVariant, LanguageCode>(
+        path: ProductVariant.languageCodePointer,
+        get: _getLanguageCode,
+        set: _setLanguageCode,
+      );
+
+  static LanguageCode _getLanguageCode(ProductVariant root) =>
+      root.languageCode;
+
+  static ProductVariant _setLanguageCode(
+    ProductVariant root,
+    LanguageCode value,
+  ) => root.copyWith(languageCode: value);
+
+  ZorphyLens<ProductVariant, String> get name =>
+      const ZorphyLens<ProductVariant, String>(
+        path: ProductVariant.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static String _getName(ProductVariant root) => root.name;
+
+  static ProductVariant _setName(ProductVariant root, String value) =>
+      root.copyWith(name: value);
+
+  ZorphyLens<ProductVariant, List<ProductOption>> get options =>
+      const ZorphyLens<ProductVariant, List<ProductOption>>(
+        path: ProductVariant.optionsPointer,
+        get: _getOptions,
+        set: _setOptions,
+      );
+
+  static List<ProductOption> _getOptions(ProductVariant root) => root.options;
+
+  static ProductVariant _setOptions(
+    ProductVariant root,
+    List<ProductOption> value,
+  ) => root.copyWith(options: value);
+
+  ZorphyLens<ProductVariant, double> get price =>
+      const ZorphyLens<ProductVariant, double>(
+        path: ProductVariant.pricePointer,
+        get: _getPrice,
+        set: _setPrice,
+      );
+
+  static double _getPrice(ProductVariant root) => root.price;
+
+  static ProductVariant _setPrice(ProductVariant root, double value) =>
+      root.copyWith(price: value);
+
+  ZorphyLens<ProductVariant, double> get priceWithTax =>
+      const ZorphyLens<ProductVariant, double>(
+        path: ProductVariant.priceWithTaxPointer,
+        get: _getPriceWithTax,
+        set: _setPriceWithTax,
+      );
+
+  static double _getPriceWithTax(ProductVariant root) => root.priceWithTax;
+
+  static ProductVariant _setPriceWithTax(ProductVariant root, double value) =>
+      root.copyWith(priceWithTax: value);
+
+  ZorphyLens<ProductVariant, String> get productId =>
+      const ZorphyLens<ProductVariant, String>(
+        path: ProductVariant.productIdPointer,
+        get: _getProductId,
+        set: _setProductId,
+      );
+
+  static String _getProductId(ProductVariant root) => root.productId;
+
+  static ProductVariant _setProductId(ProductVariant root, String value) =>
+      root.copyWith(productId: value);
+
+  ZorphyLens<ProductVariant, String> get sku =>
+      const ZorphyLens<ProductVariant, String>(
+        path: ProductVariant.skuPointer,
+        get: _getSku,
+        set: _setSku,
+      );
+
+  static String _getSku(ProductVariant root) => root.sku;
+
+  static ProductVariant _setSku(ProductVariant root, String value) =>
+      root.copyWith(sku: value);
+
+  ZorphyLens<ProductVariant, String> get stockLevel =>
+      const ZorphyLens<ProductVariant, String>(
+        path: ProductVariant.stockLevelPointer,
+        get: _getStockLevel,
+        set: _setStockLevel,
+      );
+
+  static String _getStockLevel(ProductVariant root) => root.stockLevel;
+
+  static ProductVariant _setStockLevel(ProductVariant root, String value) =>
+      root.copyWith(stockLevel: value);
+
+  ZorphyLens<ProductVariant, TaxCategory> get taxCategory =>
+      const ZorphyLens<ProductVariant, TaxCategory>(
+        path: ProductVariant.taxCategoryPointer,
+        get: _getTaxCategory,
+        set: _setTaxCategory,
+      );
+
+  static TaxCategory _getTaxCategory(ProductVariant root) => root.taxCategory;
+
+  static ProductVariant _setTaxCategory(
+    ProductVariant root,
+    TaxCategory value,
+  ) => root.copyWith(taxCategory: value);
+
+  ZorphyLens<ProductVariant, List<ProductVariantTranslation>>
+  get translations =>
+      const ZorphyLens<ProductVariant, List<ProductVariantTranslation>>(
+        path: ProductVariant.translationsPointer,
+        get: _getTranslations,
+        set: _setTranslations,
+      );
+
+  static List<ProductVariantTranslation> _getTranslations(
+    ProductVariant root,
+  ) => root.translations;
+
+  static ProductVariant _setTranslations(
+    ProductVariant root,
+    List<ProductVariantTranslation> value,
+  ) => root.copyWith(translations: value);
+
+  ZorphyLens<ProductVariant, DateTime> get updatedAt =>
+      const ZorphyLens<ProductVariant, DateTime>(
+        path: ProductVariant.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static DateTime _getUpdatedAt(ProductVariant root) => root.updatedAt;
+
+  static ProductVariant _setUpdatedAt(ProductVariant root, DateTime value) =>
+      root.copyWith(updatedAt: value);
 }
 
-extension ProductVariantCompareE on ProductVariant {
-  Map<String, dynamic> compareToProductVariant(ProductVariant other) {
-    final Map<String, dynamic> diff = {};
+/// Typed field descriptors over [ProductVariant] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `ProductVariantFields.all`.
+abstract final class ProductVariantFields {
+  static const ZorphyField<ProductVariant, List<Asset>> assets =
+      ZorphyField<ProductVariant, List<Asset>>(
+        name: 'assets',
+        jsonKey: 'assets',
+        pointer: ProductVariant.assetsPointer,
+        get: _getAssets,
+        set: _setAssets,
+      );
 
-    if (assets != other.assets) {
-      diff['assets'] = () => other.assets;
-    }
+  static const ZorphyField<ProductVariant, DateTime> createdAt =
+      ZorphyField<ProductVariant, DateTime>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: ProductVariant.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
 
-    if (createdAt != other.createdAt) {
-      diff['createdAt'] = () => other.createdAt;
-    }
+  static const ZorphyField<ProductVariant, CurrencyCode> currencyCode =
+      ZorphyField<ProductVariant, CurrencyCode>(
+        name: 'currencyCode',
+        jsonKey: 'currencyCode',
+        pointer: ProductVariant.currencyCodePointer,
+        get: _getCurrencyCode,
+        set: _setCurrencyCode,
+      );
 
-    if (currencyCode != other.currencyCode) {
-      diff['currencyCode'] = () => other.currencyCode;
-    }
+  static const ZorphyField<ProductVariant, Map<String, dynamic>?> customFields =
+      ZorphyField<ProductVariant, Map<String, dynamic>?>(
+        name: 'customFields',
+        jsonKey: 'customFields',
+        pointer: ProductVariant.customFieldsPointer,
+        get: _getCustomFields,
+        set: _setCustomFields,
+      );
 
-    if (customFields != other.customFields) {
-      diff['customFields'] = () => other.customFields;
-    }
+  static const ZorphyField<ProductVariant, List<FacetValue>> facetValues =
+      ZorphyField<ProductVariant, List<FacetValue>>(
+        name: 'facetValues',
+        jsonKey: 'facetValues',
+        pointer: ProductVariant.facetValuesPointer,
+        get: _getFacetValues,
+        set: _setFacetValues,
+      );
 
-    if (facetValues != other.facetValues) {
-      diff['facetValues'] = () => other.facetValues;
-    }
+  static const ZorphyField<ProductVariant, Asset?> featuredAsset =
+      ZorphyField<ProductVariant, Asset?>(
+        name: 'featuredAsset',
+        jsonKey: 'featuredAsset',
+        pointer: ProductVariant.featuredAssetPointer,
+        get: _getFeaturedAsset,
+        set: _setFeaturedAsset,
+      );
 
-    if (featuredAsset != other.featuredAsset) {
-      diff['featuredAsset'] = () => other.featuredAsset;
-    }
+  static const ZorphyField<ProductVariant, String> id =
+      ZorphyField<ProductVariant, String>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: ProductVariant.idPointer,
+        get: _getId,
+        set: _setId,
+      );
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  static const ZorphyField<ProductVariant, LanguageCode> languageCode =
+      ZorphyField<ProductVariant, LanguageCode>(
+        name: 'languageCode',
+        jsonKey: 'languageCode',
+        pointer: ProductVariant.languageCodePointer,
+        get: _getLanguageCode,
+        set: _setLanguageCode,
+      );
 
-    if (languageCode != other.languageCode) {
-      diff['languageCode'] = () => other.languageCode;
-    }
+  static const ZorphyField<ProductVariant, String> name =
+      ZorphyField<ProductVariant, String>(
+        name: 'name',
+        jsonKey: 'name',
+        pointer: ProductVariant.namePointer,
+        get: _getName,
+        set: _setName,
+      );
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
+  static const ZorphyField<ProductVariant, List<ProductOption>> options =
+      ZorphyField<ProductVariant, List<ProductOption>>(
+        name: 'options',
+        jsonKey: 'options',
+        pointer: ProductVariant.optionsPointer,
+        get: _getOptions,
+        set: _setOptions,
+      );
 
-    if (options != other.options) {
-      diff['options'] = () => other.options;
-    }
+  static const ZorphyField<ProductVariant, double> price =
+      ZorphyField<ProductVariant, double>(
+        name: 'price',
+        jsonKey: 'price',
+        pointer: ProductVariant.pricePointer,
+        get: _getPrice,
+        set: _setPrice,
+      );
 
-    if (price != other.price) {
-      diff['price'] = () => other.price;
-    }
+  static const ZorphyField<ProductVariant, double> priceWithTax =
+      ZorphyField<ProductVariant, double>(
+        name: 'priceWithTax',
+        jsonKey: 'priceWithTax',
+        pointer: ProductVariant.priceWithTaxPointer,
+        get: _getPriceWithTax,
+        set: _setPriceWithTax,
+      );
 
-    if (priceWithTax != other.priceWithTax) {
-      diff['priceWithTax'] = () => other.priceWithTax;
-    }
+  static const ZorphyField<ProductVariant, String> productId =
+      ZorphyField<ProductVariant, String>(
+        name: 'productId',
+        jsonKey: 'productId',
+        pointer: ProductVariant.productIdPointer,
+        get: _getProductId,
+        set: _setProductId,
+      );
 
-    if (productId != other.productId) {
-      diff['productId'] = () => other.productId;
-    }
+  static const ZorphyField<ProductVariant, String> sku =
+      ZorphyField<ProductVariant, String>(
+        name: 'sku',
+        jsonKey: 'sku',
+        pointer: ProductVariant.skuPointer,
+        get: _getSku,
+        set: _setSku,
+      );
 
-    if (sku != other.sku) {
-      diff['sku'] = () => other.sku;
-    }
+  static const ZorphyField<ProductVariant, String> stockLevel =
+      ZorphyField<ProductVariant, String>(
+        name: 'stockLevel',
+        jsonKey: 'stockLevel',
+        pointer: ProductVariant.stockLevelPointer,
+        get: _getStockLevel,
+        set: _setStockLevel,
+      );
 
-    if (stockLevel != other.stockLevel) {
-      diff['stockLevel'] = () => other.stockLevel;
-    }
+  static const ZorphyField<ProductVariant, TaxCategory> taxCategory =
+      ZorphyField<ProductVariant, TaxCategory>(
+        name: 'taxCategory',
+        jsonKey: 'taxCategory',
+        pointer: ProductVariant.taxCategoryPointer,
+        get: _getTaxCategory,
+        set: _setTaxCategory,
+      );
 
-    if (taxCategory != other.taxCategory) {
-      diff['taxCategory'] = () => other.taxCategory;
-    }
+  static const ZorphyField<ProductVariant, List<ProductVariantTranslation>>
+  translations = ZorphyField<ProductVariant, List<ProductVariantTranslation>>(
+    name: 'translations',
+    jsonKey: 'translations',
+    pointer: ProductVariant.translationsPointer,
+    get: _getTranslations,
+    set: _setTranslations,
+  );
 
-    if (translations != other.translations) {
-      diff['translations'] = () => other.translations;
-    }
+  static const ZorphyField<ProductVariant, DateTime> updatedAt =
+      ZorphyField<ProductVariant, DateTime>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: ProductVariant.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
 
-    if (updatedAt != other.updatedAt) {
-      diff['updatedAt'] = () => other.updatedAt;
+  static final List<ZorphyField<ProductVariant, Object?>> all =
+      List.unmodifiable([
+        assets.asObject,
+        createdAt.asObject,
+        currencyCode.asObject,
+        customFields.asObject,
+        facetValues.asObject,
+        featuredAsset.asObject,
+        id.asObject,
+        languageCode.asObject,
+        name.asObject,
+        options.asObject,
+        price.asObject,
+        priceWithTax.asObject,
+        productId.asObject,
+        sku.asObject,
+        stockLevel.asObject,
+        taxCategory.asObject,
+        translations.asObject,
+        updatedAt.asObject,
+      ]);
+
+  static List<Asset> _getAssets(ProductVariant root) => root.assets;
+
+  static ProductVariant _setAssets(ProductVariant root, List<Asset> value) =>
+      root.copyWith(assets: value);
+
+  static DateTime _getCreatedAt(ProductVariant root) => root.createdAt;
+
+  static ProductVariant _setCreatedAt(ProductVariant root, DateTime value) =>
+      root.copyWith(createdAt: value);
+
+  static CurrencyCode _getCurrencyCode(ProductVariant root) =>
+      root.currencyCode;
+
+  static ProductVariant _setCurrencyCode(
+    ProductVariant root,
+    CurrencyCode value,
+  ) => root.copyWith(currencyCode: value);
+
+  static Map<String, dynamic>? _getCustomFields(ProductVariant root) =>
+      root.customFields;
+
+  static ProductVariant _setCustomFields(
+    ProductVariant root,
+    Map<String, dynamic>? value,
+  ) => root.copyWith(customFields: value);
+
+  static List<FacetValue> _getFacetValues(ProductVariant root) =>
+      root.facetValues;
+
+  static ProductVariant _setFacetValues(
+    ProductVariant root,
+    List<FacetValue> value,
+  ) => root.copyWith(facetValues: value);
+
+  static Asset? _getFeaturedAsset(ProductVariant root) => root.featuredAsset;
+
+  static ProductVariant _setFeaturedAsset(ProductVariant root, Asset? value) =>
+      root.copyWith(featuredAsset: value);
+
+  static String _getId(ProductVariant root) => root.id;
+
+  static ProductVariant _setId(ProductVariant root, String value) =>
+      root.copyWith(id: value);
+
+  static LanguageCode _getLanguageCode(ProductVariant root) =>
+      root.languageCode;
+
+  static ProductVariant _setLanguageCode(
+    ProductVariant root,
+    LanguageCode value,
+  ) => root.copyWith(languageCode: value);
+
+  static String _getName(ProductVariant root) => root.name;
+
+  static ProductVariant _setName(ProductVariant root, String value) =>
+      root.copyWith(name: value);
+
+  static List<ProductOption> _getOptions(ProductVariant root) => root.options;
+
+  static ProductVariant _setOptions(
+    ProductVariant root,
+    List<ProductOption> value,
+  ) => root.copyWith(options: value);
+
+  static double _getPrice(ProductVariant root) => root.price;
+
+  static ProductVariant _setPrice(ProductVariant root, double value) =>
+      root.copyWith(price: value);
+
+  static double _getPriceWithTax(ProductVariant root) => root.priceWithTax;
+
+  static ProductVariant _setPriceWithTax(ProductVariant root, double value) =>
+      root.copyWith(priceWithTax: value);
+
+  static String _getProductId(ProductVariant root) => root.productId;
+
+  static ProductVariant _setProductId(ProductVariant root, String value) =>
+      root.copyWith(productId: value);
+
+  static String _getSku(ProductVariant root) => root.sku;
+
+  static ProductVariant _setSku(ProductVariant root, String value) =>
+      root.copyWith(sku: value);
+
+  static String _getStockLevel(ProductVariant root) => root.stockLevel;
+
+  static ProductVariant _setStockLevel(ProductVariant root, String value) =>
+      root.copyWith(stockLevel: value);
+
+  static TaxCategory _getTaxCategory(ProductVariant root) => root.taxCategory;
+
+  static ProductVariant _setTaxCategory(
+    ProductVariant root,
+    TaxCategory value,
+  ) => root.copyWith(taxCategory: value);
+
+  static List<ProductVariantTranslation> _getTranslations(
+    ProductVariant root,
+  ) => root.translations;
+
+  static ProductVariant _setTranslations(
+    ProductVariant root,
+    List<ProductVariantTranslation> value,
+  ) => root.copyWith(translations: value);
+
+  static DateTime _getUpdatedAt(ProductVariant root) => root.updatedAt;
+
+  static ProductVariant _setUpdatedAt(ProductVariant root, DateTime value) =>
+      root.copyWith(updatedAt: value);
+}
+
+/// The reflection-free descriptor for [ProductVariant] (issue #251).
+final class _ProductVariantDescriptor
+    implements ZorphySingleKeyDescriptor<ProductVariant> {
+  const _ProductVariantDescriptor._();
+
+  String get typeName {
+    return 'ProductVariant';
+  }
+
+  int get schemaVersion {
+    return 1;
+  }
+
+  Map<String, Object?> Function(Map<String, Object?> raw, int fromVersion)?
+  get migrateWire {
+    return null;
+  }
+
+  List<Field<ProductVariant, Object?>> get principalKeyFields {
+    return [
+      Field<ProductVariant, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+    ];
+  }
+
+  Field<ProductVariant, Object?> get principalKeyField {
+    return principalKeyFields.single;
+  }
+
+  Map<String, Object?> encodeKey(ProductVariant entity) {
+    return <String, Object?>{'id': entity.id};
+  }
+
+  ZorphyBoundaryResult<void> validateKey(ProductVariant entity) {
+    final violations = <FieldViolation>[];
+    if (violations.isEmpty) return const BoundaryOk<void>(null);
+    return BoundaryErr<void>(
+      targetType: 'ProductVariant',
+      violations: List<FieldViolation>.unmodifiable(violations),
+    );
+  }
+
+  String keyDigest(ProductVariant entity) {
+    return _keySegment('id', entity.id);
+  }
+
+  static String _keySegment(String field, Object? value) {
+    final text = value == null ? '' : value.toString();
+    final tag = value == null ? '~' : '=';
+    return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  Object? keyComponent(ProductVariant entity, String field) {
+    switch (field) {
+      case 'id':
+        return entity.id;
     }
-    return diff;
+    return null;
+  }
+
+  ZorphyBoundaryResult<String> decodeKey(Map<String, Object?> key) {
+    final violations = <FieldViolation>[];
+    final c0 = key['id'];
+    if (c0 is! String) {
+      violations.add(
+        FieldViolation(
+          path: ProductVariant.idPointer,
+          expected: 'String',
+          actual: c0 == null ? 'null' : c0.runtimeType.toString(),
+          code: c0 == null ? 'missing_principal_key' : 'invalid_principal_key',
+        ),
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr(
+        targetType: 'ProductVariant',
+        violations: List<FieldViolation>.unmodifiable(violations),
+      );
+    }
+    return BoundaryOk(c0 as String);
+  }
+
+  List<Field<ProductVariant, Object?>> get fields {
+    return [
+      Field<ProductVariant, Object?>(
+        'assets',
+        (entity) => entity.assets,
+        (entity, value) => entity.copyWith(assets: value as List<Asset>),
+      ),
+      Field<ProductVariant, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as DateTime),
+      ),
+      Field<ProductVariant, Object?>(
+        'currencyCode',
+        (entity) => entity.currencyCode,
+        (entity, value) => entity.copyWith(currencyCode: value as CurrencyCode),
+      ),
+      Field<ProductVariant, Object?>(
+        'customFields',
+        (entity) => entity.customFields,
+        (entity, value) =>
+            entity.copyWith(customFields: value as Map<String, dynamic>?),
+      ),
+      Field<ProductVariant, Object?>(
+        'facetValues',
+        (entity) => entity.facetValues,
+        (entity, value) =>
+            entity.copyWith(facetValues: value as List<FacetValue>),
+      ),
+      Field<ProductVariant, Object?>(
+        'featuredAsset',
+        (entity) => entity.featuredAsset,
+        (entity, value) => entity.copyWith(featuredAsset: value as Asset?),
+      ),
+      Field<ProductVariant, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+      Field<ProductVariant, Object?>(
+        'languageCode',
+        (entity) => entity.languageCode,
+        (entity, value) => entity.copyWith(languageCode: value as LanguageCode),
+      ),
+      Field<ProductVariant, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as String),
+      ),
+      Field<ProductVariant, Object?>(
+        'options',
+        (entity) => entity.options,
+        (entity, value) =>
+            entity.copyWith(options: value as List<ProductOption>),
+      ),
+      Field<ProductVariant, Object?>(
+        'price',
+        (entity) => entity.price,
+        (entity, value) => entity.copyWith(price: value as double),
+      ),
+      Field<ProductVariant, Object?>(
+        'priceWithTax',
+        (entity) => entity.priceWithTax,
+        (entity, value) => entity.copyWith(priceWithTax: value as double),
+      ),
+      Field<ProductVariant, Object?>(
+        'productId',
+        (entity) => entity.productId,
+        (entity, value) => entity.copyWith(productId: value as String),
+      ),
+      Field<ProductVariant, Object?>(
+        'sku',
+        (entity) => entity.sku,
+        (entity, value) => entity.copyWith(sku: value as String),
+      ),
+      Field<ProductVariant, Object?>(
+        'stockLevel',
+        (entity) => entity.stockLevel,
+        (entity, value) => entity.copyWith(stockLevel: value as String),
+      ),
+      Field<ProductVariant, Object?>(
+        'taxCategory',
+        (entity) => entity.taxCategory,
+        (entity, value) => entity.copyWith(taxCategory: value as TaxCategory),
+      ),
+      Field<ProductVariant, Object?>(
+        'translations',
+        (entity) => entity.translations,
+        (entity, value) => entity.copyWith(
+          translations: value as List<ProductVariantTranslation>,
+        ),
+      ),
+      Field<ProductVariant, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as DateTime),
+      ),
+    ];
+  }
+
+  List<ZorphyIndex<ProductVariant>> get indexes {
+    return const <ZorphyIndex<ProductVariant>>[];
+  }
+
+  ZorphyPatch<ProductVariant> diff(
+    ProductVariant previous,
+    ProductVariant next,
+  ) {
+    return ProductVariantPatch.diff(previous, next);
+  }
+
+  ProductVariant applyPatch(
+    ProductVariant entity,
+    ZorphyPatch<ProductVariant> patch,
+  ) {
+    return patch.apply(entity);
+  }
+
+  Map<String, Object?> toWire(ProductVariant entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ProductVariant> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ProductVariant.fromWire(raw, mode: mode);
+  }
+
+  Object principalKeyOf(ProductVariant entity) {
+    return entity.id;
+  }
+
+  Field<ProductVariant, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+
+  Set<String> conflictingPaths(
+    ZorphyPatch<ProductVariant> a,
+    ZorphyPatch<ProductVariant> b,
+  ) {
+    final mine = a.toWire().keys.toSet();
+    final theirs = b.toWire().keys.toSet();
+    return <String>{for (final key in mine.intersection(theirs)) '/$key'};
+  }
+
+  ZorphyPatch<ProductVariant> composePatches(
+    ZorphyPatch<ProductVariant> base,
+    ZorphyPatch<ProductVariant> next,
+  ) {
+    return base.compose(next);
   }
 }

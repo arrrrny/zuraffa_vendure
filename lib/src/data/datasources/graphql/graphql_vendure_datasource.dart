@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:meta/meta.dart';
 
 import '../../../domain/datasources/vendure_datasource.dart';
+import '../../../domain/entities/enum_wire.dart';
 import '../../../vendure/app_check_provider.dart';
 import '../../../vendure/vendure_utils.dart';
 
@@ -349,7 +350,7 @@ class GraphQLVendureDataSource implements VendureDataSource {
       convertEnums: false,
     );
     return VendureResponse<T>(
-      fromJson(normalized as Map<String, dynamic>),
+      fromJson(normalizeEnumWireValues(normalized) as Map<String, dynamic>),
       responseHeaders,
     );
   }
@@ -388,7 +389,7 @@ class GraphQLVendureDataSource implements VendureDataSource {
           '${_describeExpectedType(expectedDataType)}, got ${data.runtimeType}',
         );
       }
-      return fromJson(data);
+      return fromJson(normalizeEnumWireValues(data) as Map<String, dynamic>);
     });
   }
 
@@ -478,7 +479,7 @@ class GraphQLVendureDataSource implements VendureDataSource {
       Map<String, dynamic>.from(data),
       convertEnums: false,
     );
-    return fromJson(normalized as Map<String, dynamic>);
+    return fromJson(normalizeEnumWireValues(normalized) as Map<String, dynamic>);
   }
 
   /// The raw transport step the source SDK's [_executeGraphQLOperation]

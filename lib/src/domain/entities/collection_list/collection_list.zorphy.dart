@@ -1,206 +1,371 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'collection_list.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class CollectionList {
-  CollectionList({
-    required List<Collection> this.items,
-    required int this.totalItems,
-  });
-
-  factory CollectionList.fromJson(Map<String, dynamic> json) =>
-      _$CollectionListFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class CollectionList implements ZorphyValueBase {
+  CollectionList.fromTrusted({
+    required List<Collection> items,
+    required this.totalItems,
+  }) : items = List<Collection>.of(items);
 
   final List<Collection> items;
 
   final int totalItems;
 
-  CollectionList copyWith({List<Collection>? items, int? totalItems}) {
-    return CollectionList(
-      items: items ?? this.items,
-      totalItems: totalItems ?? this.totalItems,
-    );
-  }
+  static const CollectionListLenses lenses = CollectionListLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  CollectionList copyWithField<T>(Field<CollectionList, T> field, T value) {
-    switch (field.name) {
-      case 'items':
-        return copyWith(items: value as List<Collection>);
-      case 'totalItems':
-        return copyWith(totalItems: value as int);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'CollectionList has no settable field with this name',
-        );
-    }
-  }
+  static const String itemsPointer = '/items';
 
-  CollectionList copyWithCollectionList({
-    List<Collection>? items,
-    int? totalItems,
-  }) {
-    return copyWith(items: items, totalItems: totalItems);
-  }
+  static const String totalItemsPointer = '/totalItems';
 
-  CollectionList patchWithCollectionList([CollectionListPatch? patchInput]) {
-    final _patcher = patchInput ?? CollectionListPatch();
-    final _patchMap = _patcher.patchMap;
-    return CollectionList(
-      items: _patchMap.containsKey(CollectionList$.items)
-          ? ((_patchMap[CollectionList$.items] is Function)
-                    ? _patchMap[CollectionList$.items](this.items)
-                    : (_patchMap[CollectionList$.items] is Patch)
-                    ? _patchMap[CollectionList$.items].applyTo(this.items)
-                    : _patchMap[CollectionList$.items])
-                as List<Collection>
-          : this.items,
-      totalItems: _patchMap.containsKey(CollectionList$.totalItems)
-          ? ((_patchMap[CollectionList$.totalItems] is Function)
-                    ? _patchMap[CollectionList$.totalItems](this.totalItems)
-                    : (_patchMap[CollectionList$.totalItems] is Patch)
-                    ? _patchMap[CollectionList$.totalItems].applyTo(
-                        this.totalItems,
-                      )
-                    : _patchMap[CollectionList$.totalItems])
-                as int
-          : this.totalItems,
-    );
-  }
+  CollectionListCopyWith get copyWith => _CollectionListCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is CollectionList &&
-        items == other.items &&
-        totalItems == other.totalItems;
+        ZorphyCollections.equals(this.items, other.items) &&
+        this.totalItems == other.totalItems;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.items, this.totalItems);
-  }
+  int get hashCode =>
+      Object.hashAll([ZorphyCollections.hash(items), totalItems]);
 
   @override
-  String toString() {
-    return 'CollectionList(' +
-        'items: ${items}' +
-        ', ' +
-        'totalItems: ${totalItems})';
-  }
+  String toString() =>
+      'CollectionList(items: ${items}, totalItems: ${totalItems})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$CollectionListToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<CollectionList> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension CollectionListPropertyHelpers on CollectionList {
-  bool get hasItems {
-    return this.items.isNotEmpty;
-  }
-
-  bool get noItems {
-    return this.items.isEmpty;
-  }
-}
-
-extension CollectionListSerialization on CollectionList {
-  Map<String, dynamic> toJson() {
-    return _$CollectionListToJson(this);
-  }
-}
-
-enum CollectionList$ { items, totalItems }
-
-class CollectionListPatch extends PatchBase<CollectionList, CollectionList$> {
-  CollectionList applyTo(CollectionList entity) {
-    return entity.patchWithCollectionList(this);
-  }
-
-  CollectionListPatch withItems(List<Collection>? value) {
-    patchMap[CollectionList$.items] = value;
-    return this;
-  }
-
-  CollectionListPatch updateItemsAt(
-    int index,
-    CollectionPatch Function(CollectionPatch) patch,
-  ) {
-    patchMap[CollectionList$.items] = (List<dynamic> list) {
-      var updatedList = List<Collection>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(CollectionPatch())
-            .applyTo(updatedList[index] as Collection);
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<CollectionList>(
+        targetType: 'CollectionList',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'items', 'totalItems'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
       }
-      return updatedList;
+    }
+    final Object? raw_items = rawMap['items'];
+    List<Collection>? _items;
+    final list_items = _boundaryList(raw_items, itemsPointer, violations);
+    if (list_items != null) {
+      final decoded_items = <Collection>[];
+      for (var i = 0; i < list_items.length; i++) {
+        final path_items = itemsPointer + '[$i]';
+        final element_items = _boundaryObject(
+          list_items[i],
+          path_items,
+          violations,
+        );
+        if (element_items != null) {
+          Collection.fromWire(
+            element_items,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_items.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_items),
+            ),
+          );
+        }
+      }
+      _items = decoded_items;
+    }
+    final Object? raw_totalItems = rawMap['totalItems'];
+    final int? _totalItems = _boundaryAs<int>(
+      raw_totalItems,
+      totalItemsPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<CollectionList>(
+        targetType: 'CollectionList',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<CollectionList>(
+      CollectionList.fromTrusted(items: _items!, totalItems: _totalItems!),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding CollectionList',
+      );
+    }
+    final map = <String, Object?>{};
+    map['items'] = this.items
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['totalItems'] = this.totalItems;
+    return map;
+  }
+
+  static ZorphyBoundaryResult<CollectionList> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return CollectionList.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [CollectionList].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<CollectionList, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      itemsPointer => ZorphyLens<CollectionList, Object?>(
+        path: itemsPointer,
+        get: (root) => root.items,
+        set: (root, value) => root.copyWith(items: value as List<Collection>),
+      ),
+      totalItemsPointer => ZorphyLens<CollectionList, Object?>(
+        path: totalItemsPointer,
+        get: (root) => root.totalItems,
+        set: (root, value) => root.copyWith(totalItems: value as int),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  CollectionListPatch withTotalItems(int? value) {
-    patchMap[CollectionList$.totalItems] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [CollectionList] query construction
+abstract interface class CollectionListCopyWith {
+  CollectionList call({List<Collection>? items, int? totalItems});
+}
+
+final class _CollectionListCopyWith implements CollectionListCopyWith {
+  const _CollectionListCopyWith(this._value);
+
+  final CollectionList _value;
+
+  @override
+  CollectionList call({Object? items, Object? totalItems}) {
+    _value;
+    return CollectionList.fromTrusted(
+      items: items == null ? _value.items : items as List<Collection>,
+      totalItems: totalItems == null ? _value.totalItems : totalItems as int,
+    );
+  }
+}
+
+class CollectionListMockData {
+  CollectionListMockData._();
+
+  static CollectionList single({int seed = 0, int depth = 0}) {
+    return CollectionList.fromTrusted(items: [], totalItems: seed % 97 + 372);
+  }
+
+  static CollectionList? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<CollectionList> list({int count = 10}) {
+    return List<CollectionList>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [CollectionList] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `CollectionList.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class CollectionListLenses {
+  const CollectionListLenses();
+
+  ZorphyLens<CollectionList, List<Collection>> get items =>
+      const ZorphyLens<CollectionList, List<Collection>>(
+        path: CollectionList.itemsPointer,
+        get: _getItems,
+        set: _setItems,
+      );
+
+  static List<Collection> _getItems(CollectionList root) => root.items;
+
+  static CollectionList _setItems(
+    CollectionList root,
+    List<Collection> value,
+  ) => root.copyWith(items: value);
+
+  ZorphyLens<CollectionList, int> get totalItems =>
+      const ZorphyLens<CollectionList, int>(
+        path: CollectionList.totalItemsPointer,
+        get: _getTotalItems,
+        set: _setTotalItems,
+      );
+
+  static int _getTotalItems(CollectionList root) => root.totalItems;
+
+  static CollectionList _setTotalItems(CollectionList root, int value) =>
+      root.copyWith(totalItems: value);
+}
+
+/// Typed field descriptors over [CollectionList] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `CollectionListFields.all`.
 abstract final class CollectionListFields {
-  static const items = Field<CollectionList, List<Collection>>(
-    'items',
-    _$items,
-  );
+  static const ZorphyField<CollectionList, List<Collection>> items =
+      ZorphyField<CollectionList, List<Collection>>(
+        name: 'items',
+        jsonKey: 'items',
+        pointer: CollectionList.itemsPointer,
+        get: _getItems,
+        set: _setItems,
+      );
 
-  static const totalItems = Field<CollectionList, int>(
-    'totalItems',
-    _$totalItems,
-  );
+  static const ZorphyField<CollectionList, int> totalItems =
+      ZorphyField<CollectionList, int>(
+        name: 'totalItems',
+        jsonKey: 'totalItems',
+        pointer: CollectionList.totalItemsPointer,
+        get: _getTotalItems,
+        set: _setTotalItems,
+      );
 
-  static List<Collection> _$items(CollectionList e) {
-    return e.items;
-  }
+  static final List<ZorphyField<CollectionList, Object?>> all =
+      List.unmodifiable([items.asObject, totalItems.asObject]);
 
-  static int _$totalItems(CollectionList e) {
-    return e.totalItems;
-  }
-}
+  static List<Collection> _getItems(CollectionList root) => root.items;
 
-extension CollectionListCompareE on CollectionList {
-  Map<String, dynamic> compareToCollectionList(CollectionList other) {
-    final Map<String, dynamic> diff = {};
+  static CollectionList _setItems(
+    CollectionList root,
+    List<Collection> value,
+  ) => root.copyWith(items: value);
 
-    if (items != other.items) {
-      diff['items'] = () => other.items;
-    }
+  static int _getTotalItems(CollectionList root) => root.totalItems;
 
-    if (totalItems != other.totalItems) {
-      diff['totalItems'] = () => other.totalItems;
-    }
-    return diff;
-  }
+  static CollectionList _setTotalItems(CollectionList root, int value) =>
+      root.copyWith(totalItems: value);
 }

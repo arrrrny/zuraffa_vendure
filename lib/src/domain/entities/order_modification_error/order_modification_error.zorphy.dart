@@ -1,323 +1,316 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'order_modification_error.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class OrderModificationError {
-  OrderModificationError({
-    required ErrorCode this.errorCode,
-    required String this.message,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class OrderModificationError implements ZorphyValueBase {
+  const OrderModificationError.fromTrusted({
+    required this.errorCode,
+    required this.message,
   });
-
-  factory OrderModificationError.fromJson(Map<String, dynamic> json) =>
-      _$OrderModificationErrorFromJson(json);
 
   final ErrorCode errorCode;
 
   final String message;
 
-  OrderModificationError copyWith({ErrorCode? errorCode, String? message}) {
-    return OrderModificationError(
-      errorCode: errorCode ?? this.errorCode,
-      message: message ?? this.message,
-    );
-  }
+  static const OrderModificationErrorLenses lenses =
+      OrderModificationErrorLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  OrderModificationError copyWithField<T>(
-    Field<OrderModificationError, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'errorCode':
-        return copyWith(errorCode: value as ErrorCode);
-      case 'message':
-        return copyWith(message: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'OrderModificationError has no settable field with this name',
-        );
-    }
-  }
+  static const String errorCodePointer = '/errorCode';
 
-  OrderModificationError copyWithOrderModificationError({
-    ErrorCode? errorCode,
-    String? message,
-  }) {
-    return copyWith(errorCode: errorCode, message: message);
-  }
+  static const String messagePointer = '/message';
 
-  OrderModificationError patchWithOrderModificationError([
-    OrderModificationErrorPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? OrderModificationErrorPatch();
-    final _patchMap = _patcher.patchMap;
-    return OrderModificationError(
-      errorCode: _patchMap.containsKey(OrderModificationError$.errorCode)
-          ? ((_patchMap[OrderModificationError$.errorCode] is Function)
-                    ? _patchMap[OrderModificationError$.errorCode](
-                        this.errorCode,
-                      )
-                    : (_patchMap[OrderModificationError$.errorCode] is Patch)
-                    ? _patchMap[OrderModificationError$.errorCode].applyTo(
-                        this.errorCode,
-                      )
-                    : _patchMap[OrderModificationError$.errorCode])
-                as ErrorCode
-          : this.errorCode,
-      message: _patchMap.containsKey(OrderModificationError$.message)
-          ? ((_patchMap[OrderModificationError$.message] is Function)
-                    ? _patchMap[OrderModificationError$.message](this.message)
-                    : (_patchMap[OrderModificationError$.message] is Patch)
-                    ? _patchMap[OrderModificationError$.message].applyTo(
-                        this.message,
-                      )
-                    : _patchMap[OrderModificationError$.message])
-                as String
-          : this.message,
-    );
-  }
+  OrderModificationErrorCopyWith get copyWith =>
+      _OrderModificationErrorCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is OrderModificationError &&
-        errorCode == other.errorCode &&
-        message == other.message;
+        this.errorCode == other.errorCode &&
+        this.message == other.message;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.errorCode, this.message);
-  }
+  int get hashCode => Object.hashAll([errorCode, message]);
 
   @override
-  String toString() {
-    return 'OrderModificationError(' +
-        'errorCode: ${errorCode}' +
-        ', ' +
-        'message: ${message})';
-  }
+  String toString() =>
+      'OrderModificationError(errorCode: ${errorCode}, message: ${message})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$OrderModificationErrorToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<OrderModificationError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension OrderModificationErrorPropertyHelpers on OrderModificationError {
-  bool get isErrorCodeAlreadyLoggedInError {
-    return this.errorCode == ErrorCode.alreadyLoggedInError;
-  }
-
-  bool get isErrorCodeCouponCodeExpiredError {
-    return this.errorCode == ErrorCode.couponCodeExpiredError;
-  }
-
-  bool get isErrorCodeCouponCodeInvalidError {
-    return this.errorCode == ErrorCode.couponCodeInvalidError;
-  }
-
-  bool get isErrorCodeCouponCodeLimitError {
-    return this.errorCode == ErrorCode.couponCodeLimitError;
-  }
-
-  bool get isErrorCodeEmailAddressConflictError {
-    return this.errorCode == ErrorCode.emailAddressConflictError;
-  }
-
-  bool get isErrorCodeGuestCheckoutError {
-    return this.errorCode == ErrorCode.guestCheckoutError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenExpiredError {
-    return this.errorCode == ErrorCode.identifierChangeTokenExpiredError;
-  }
-
-  bool get isErrorCodeIdentifierChangeTokenInvalidError {
-    return this.errorCode == ErrorCode.identifierChangeTokenInvalidError;
-  }
-
-  bool get isErrorCodeIneligiblePaymentMethodError {
-    return this.errorCode == ErrorCode.ineligiblePaymentMethodError;
-  }
-
-  bool get isErrorCodeIneligibleShippingMethodError {
-    return this.errorCode == ErrorCode.ineligibleShippingMethodError;
-  }
-
-  bool get isErrorCodeInsufficientStockError {
-    return this.errorCode == ErrorCode.insufficientStockError;
-  }
-
-  bool get isErrorCodeInvalidCredentialsError {
-    return this.errorCode == ErrorCode.invalidCredentialsError;
-  }
-
-  bool get isErrorCodeMissingPasswordError {
-    return this.errorCode == ErrorCode.missingPasswordError;
-  }
-
-  bool get isErrorCodeNativeAuthStrategyError {
-    return this.errorCode == ErrorCode.nativeAuthStrategyError;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<OrderModificationError>(
+        targetType: 'OrderModificationError',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'errorCode', 'message'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_errorCode = rawMap['errorCode'];
+    final ErrorCode? _errorCode = ZorphyPatchWire.enumByName<ErrorCode>(
+      ErrorCode.values,
+      raw_errorCode,
+      errorCodePointer,
+      violations,
+    );
+    final Object? raw_message = rawMap['message'];
+    final String? _message = _boundaryAs<String>(
+      raw_message,
+      messagePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<OrderModificationError>(
+        targetType: 'OrderModificationError',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<OrderModificationError>(
+      OrderModificationError.fromTrusted(
+        errorCode: _errorCode!,
+        message: _message!,
+      ),
+    );
   }
 
-  bool get isErrorCodeNegativeQuantityError {
-    return this.errorCode == ErrorCode.negativeQuantityError;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding OrderModificationError',
+      );
+    }
+    final map = <String, Object?>{};
+    map['errorCode'] = this.errorCode.name;
+    map['message'] = this.message;
+    return map;
   }
 
-  bool get isErrorCodeNotVerifiedError {
-    return this.errorCode == ErrorCode.notVerifiedError;
-  }
-
-  bool get isErrorCodeNoActiveOrderError {
-    return this.errorCode == ErrorCode.noActiveOrderError;
-  }
-
-  bool get isErrorCodeOrderLimitError {
-    return this.errorCode == ErrorCode.orderLimitError;
-  }
-
-  bool get isErrorCodeOrderModificationError {
-    return this.errorCode == ErrorCode.orderModificationError;
-  }
-
-  bool get isErrorCodeOrderPaymentStateError {
-    return this.errorCode == ErrorCode.orderPaymentStateError;
-  }
-
-  bool get isErrorCodeOrderStateTransitionError {
-    return this.errorCode == ErrorCode.orderStateTransitionError;
-  }
-
-  bool get isErrorCodePasswordAlreadySetError {
-    return this.errorCode == ErrorCode.passwordAlreadySetError;
-  }
-
-  bool get isErrorCodePasswordResetTokenExpiredError {
-    return this.errorCode == ErrorCode.passwordResetTokenExpiredError;
-  }
-
-  bool get isErrorCodePasswordResetTokenInvalidError {
-    return this.errorCode == ErrorCode.passwordResetTokenInvalidError;
-  }
-
-  bool get isErrorCodePasswordValidationError {
-    return this.errorCode == ErrorCode.passwordValidationError;
-  }
-
-  bool get isErrorCodePaymentDeclinedError {
-    return this.errorCode == ErrorCode.paymentDeclinedError;
-  }
-
-  bool get isErrorCodePaymentFailedError {
-    return this.errorCode == ErrorCode.paymentFailedError;
-  }
-
-  bool get isErrorCodeUnknownError {
-    return this.errorCode == ErrorCode.unknownError;
-  }
-
-  bool get isErrorCodeVerificationTokenExpiredError {
-    return this.errorCode == ErrorCode.verificationTokenExpiredError;
-  }
-
-  bool get isErrorCodeVerificationTokenInvalidError {
-    return this.errorCode == ErrorCode.verificationTokenInvalidError;
-  }
-
-  bool get hasMessage {
-    return this.message.isNotEmpty;
-  }
-
-  bool get noMessage {
-    return this.message.isEmpty;
-  }
-}
-
-extension OrderModificationErrorSerialization on OrderModificationError {
-  Map<String, dynamic> toJson() {
-    return _$OrderModificationErrorToJson(this);
-  }
-}
-
-enum OrderModificationError$ { errorCode, message }
-
-class OrderModificationErrorPatch
-    extends PatchBase<OrderModificationError, OrderModificationError$> {
-  OrderModificationError applyTo(OrderModificationError entity) {
-    return entity.patchWithOrderModificationError(this);
-  }
-
-  OrderModificationErrorPatch withErrorCode(ErrorCode? value) {
-    patchMap[OrderModificationError$.errorCode] = value;
-    return this;
-  }
-
-  OrderModificationErrorPatch withMessage(String? value) {
-    patchMap[OrderModificationError$.message] = value;
-    return this;
-  }
-}
-
-/// Field descriptors for [OrderModificationError] query construction
-abstract final class OrderModificationErrorFields {
-  static const errorCode = Field<OrderModificationError, ErrorCode>(
-    'errorCode',
-    _$errorCode,
-  );
-
-  static const message = Field<OrderModificationError, String>(
-    'message',
-    _$message,
-  );
-
-  static ErrorCode _$errorCode(OrderModificationError e) {
-    return e.errorCode;
-  }
-
-  static String _$message(OrderModificationError e) {
-    return e.message;
-  }
-}
-
-extension OrderModificationErrorCompareE on OrderModificationError {
-  Map<String, dynamic> compareToOrderModificationError(
-    OrderModificationError other,
+  static ZorphyBoundaryResult<OrderModificationError> fromJson(
+    Map<String, dynamic> json,
   ) {
-    final Map<String, dynamic> diff = {};
-
-    if (errorCode != other.errorCode) {
-      diff['errorCode'] = () => other.errorCode;
-    }
-
-    if (message != other.message) {
-      diff['message'] = () => other.message;
-    }
-    return diff;
+    return OrderModificationError.fromWire(json);
   }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [OrderModificationError].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<OrderModificationError, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      errorCodePointer => ZorphyLens<OrderModificationError, Object?>(
+        path: errorCodePointer,
+        get: (root) => root.errorCode,
+        set: (root, value) => root.copyWith(errorCode: value as ErrorCode),
+      ),
+      messagePointer => ZorphyLens<OrderModificationError, Object?>(
+        path: messagePointer,
+        get: (root) => root.message,
+        set: (root, value) => root.copyWith(message: value as String),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class OrderModificationErrorCopyWith {
+  OrderModificationError call({ErrorCode? errorCode, String? message});
+}
+
+final class _OrderModificationErrorCopyWith
+    implements OrderModificationErrorCopyWith {
+  const _OrderModificationErrorCopyWith(this._value);
+
+  final OrderModificationError _value;
+
+  @override
+  OrderModificationError call({Object? errorCode, Object? message}) {
+    _value;
+    return OrderModificationError.fromTrusted(
+      errorCode: errorCode == null ? _value.errorCode : errorCode as ErrorCode,
+      message: message == null ? _value.message : message as String,
+    );
+  }
+}
+
+class OrderModificationErrorMockData {
+  OrderModificationErrorMockData._();
+
+  static OrderModificationError single({int seed = 0, int depth = 0}) {
+    return OrderModificationError.fromTrusted(
+      errorCode: ErrorCode.values[seed % ErrorCode.values.length],
+      message: 'message-${seed}',
+    );
+  }
+
+  static OrderModificationError? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<OrderModificationError> list({int count = 10}) {
+    return List<OrderModificationError>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [OrderModificationError] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `OrderModificationError.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class OrderModificationErrorLenses {
+  const OrderModificationErrorLenses();
+
+  ZorphyLens<OrderModificationError, ErrorCode> get errorCode =>
+      const ZorphyLens<OrderModificationError, ErrorCode>(
+        path: OrderModificationError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
+
+  static ErrorCode _getErrorCode(OrderModificationError root) => root.errorCode;
+
+  static OrderModificationError _setErrorCode(
+    OrderModificationError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
+
+  ZorphyLens<OrderModificationError, String> get message =>
+      const ZorphyLens<OrderModificationError, String>(
+        path: OrderModificationError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static String _getMessage(OrderModificationError root) => root.message;
+
+  static OrderModificationError _setMessage(
+    OrderModificationError root,
+    String value,
+  ) => root.copyWith(message: value);
+}
+
+/// Typed field descriptors over [OrderModificationError] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `OrderModificationErrorFields.all`.
+abstract final class OrderModificationErrorFields {
+  static const ZorphyField<OrderModificationError, ErrorCode> errorCode =
+      ZorphyField<OrderModificationError, ErrorCode>(
+        name: 'errorCode',
+        jsonKey: 'errorCode',
+        pointer: OrderModificationError.errorCodePointer,
+        get: _getErrorCode,
+        set: _setErrorCode,
+      );
+
+  static const ZorphyField<OrderModificationError, String> message =
+      ZorphyField<OrderModificationError, String>(
+        name: 'message',
+        jsonKey: 'message',
+        pointer: OrderModificationError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static final List<ZorphyField<OrderModificationError, Object?>> all =
+      List.unmodifiable([errorCode.asObject, message.asObject]);
+
+  static ErrorCode _getErrorCode(OrderModificationError root) => root.errorCode;
+
+  static OrderModificationError _setErrorCode(
+    OrderModificationError root,
+    ErrorCode value,
+  ) => root.copyWith(errorCode: value);
+
+  static String _getMessage(OrderModificationError root) => root.message;
+
+  static OrderModificationError _setMessage(
+    OrderModificationError root,
+    String value,
+  ) => root.copyWith(message: value);
 }

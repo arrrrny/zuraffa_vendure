@@ -1,197 +1,367 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'product_list.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class ProductList {
-  ProductList({
-    required List<Product> this.items,
-    required int this.totalItems,
-  });
-
-  factory ProductList.fromJson(Map<String, dynamic> json) =>
-      _$ProductListFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class ProductList implements ZorphyValueBase {
+  ProductList.fromTrusted({
+    required List<Product> items,
+    required this.totalItems,
+  }) : items = List<Product>.of(items);
 
   final List<Product> items;
 
   final int totalItems;
 
-  ProductList copyWith({List<Product>? items, int? totalItems}) {
-    return ProductList(
-      items: items ?? this.items,
-      totalItems: totalItems ?? this.totalItems,
-    );
-  }
+  static const ProductListLenses lenses = ProductListLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  ProductList copyWithField<T>(Field<ProductList, T> field, T value) {
-    switch (field.name) {
-      case 'items':
-        return copyWith(items: value as List<Product>);
-      case 'totalItems':
-        return copyWith(totalItems: value as int);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'ProductList has no settable field with this name',
-        );
-    }
-  }
+  static const String itemsPointer = '/items';
 
-  ProductList copyWithProductList({List<Product>? items, int? totalItems}) {
-    return copyWith(items: items, totalItems: totalItems);
-  }
+  static const String totalItemsPointer = '/totalItems';
 
-  ProductList patchWithProductList([ProductListPatch? patchInput]) {
-    final _patcher = patchInput ?? ProductListPatch();
-    final _patchMap = _patcher.patchMap;
-    return ProductList(
-      items: _patchMap.containsKey(ProductList$.items)
-          ? ((_patchMap[ProductList$.items] is Function)
-                    ? _patchMap[ProductList$.items](this.items)
-                    : (_patchMap[ProductList$.items] is Patch)
-                    ? _patchMap[ProductList$.items].applyTo(this.items)
-                    : _patchMap[ProductList$.items])
-                as List<Product>
-          : this.items,
-      totalItems: _patchMap.containsKey(ProductList$.totalItems)
-          ? ((_patchMap[ProductList$.totalItems] is Function)
-                    ? _patchMap[ProductList$.totalItems](this.totalItems)
-                    : (_patchMap[ProductList$.totalItems] is Patch)
-                    ? _patchMap[ProductList$.totalItems].applyTo(
-                        this.totalItems,
-                      )
-                    : _patchMap[ProductList$.totalItems])
-                as int
-          : this.totalItems,
-    );
-  }
+  ProductListCopyWith get copyWith => _ProductListCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ProductList &&
-        items == other.items &&
-        totalItems == other.totalItems;
+        ZorphyCollections.equals(this.items, other.items) &&
+        this.totalItems == other.totalItems;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.items, this.totalItems);
-  }
+  int get hashCode =>
+      Object.hashAll([ZorphyCollections.hash(items), totalItems]);
 
   @override
-  String toString() {
-    return 'ProductList(' +
-        'items: ${items}' +
-        ', ' +
-        'totalItems: ${totalItems})';
-  }
+  String toString() =>
+      'ProductList(items: ${items}, totalItems: ${totalItems})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$ProductListToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<ProductList> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension ProductListPropertyHelpers on ProductList {
-  bool get hasItems {
-    return this.items.isNotEmpty;
-  }
-
-  bool get noItems {
-    return this.items.isEmpty;
-  }
-}
-
-extension ProductListSerialization on ProductList {
-  Map<String, dynamic> toJson() {
-    return _$ProductListToJson(this);
-  }
-}
-
-enum ProductList$ { items, totalItems }
-
-class ProductListPatch extends PatchBase<ProductList, ProductList$> {
-  ProductList applyTo(ProductList entity) {
-    return entity.patchWithProductList(this);
-  }
-
-  ProductListPatch withItems(List<Product>? value) {
-    patchMap[ProductList$.items] = value;
-    return this;
-  }
-
-  ProductListPatch updateItemsAt(
-    int index,
-    ProductPatch Function(ProductPatch) patch,
-  ) {
-    patchMap[ProductList$.items] = (List<dynamic> list) {
-      var updatedList = List<Product>.from(list);
-      if (index >= 0 && index < updatedList.length) {
-        updatedList[index] = patch(ProductPatch())
-            .applyTo(updatedList[index] as Product);
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<ProductList>(
+        targetType: 'ProductList',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'items', 'totalItems'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
       }
-      return updatedList;
+    }
+    final Object? raw_items = rawMap['items'];
+    List<Product>? _items;
+    final list_items = _boundaryList(raw_items, itemsPointer, violations);
+    if (list_items != null) {
+      final decoded_items = <Product>[];
+      for (var i = 0; i < list_items.length; i++) {
+        final path_items = itemsPointer + '[$i]';
+        final element_items = _boundaryObject(
+          list_items[i],
+          path_items,
+          violations,
+        );
+        if (element_items != null) {
+          Product.fromWire(
+            element_items,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_items.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_items),
+            ),
+          );
+        }
+      }
+      _items = decoded_items;
+    }
+    final Object? raw_totalItems = rawMap['totalItems'];
+    final int? _totalItems = _boundaryAs<int>(
+      raw_totalItems,
+      totalItemsPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ProductList>(
+        targetType: 'ProductList',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ProductList>(
+      ProductList.fromTrusted(items: _items!, totalItems: _totalItems!),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding ProductList',
+      );
+    }
+    final map = <String, Object?>{};
+    map['items'] = this.items
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['totalItems'] = this.totalItems;
+    return map;
+  }
+
+  static ZorphyBoundaryResult<ProductList> fromJson(Map<String, dynamic> json) {
+    return ProductList.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [ProductList].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<ProductList, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      itemsPointer => ZorphyLens<ProductList, Object?>(
+        path: itemsPointer,
+        get: (root) => root.items,
+        set: (root, value) => root.copyWith(items: value as List<Product>),
+      ),
+      totalItemsPointer => ZorphyLens<ProductList, Object?>(
+        path: totalItemsPointer,
+        get: (root) => root.totalItems,
+        set: (root, value) => root.copyWith(totalItems: value as int),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  ProductListPatch withTotalItems(int? value) {
-    patchMap[ProductList$.totalItems] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [ProductList] query construction
+abstract interface class ProductListCopyWith {
+  ProductList call({List<Product>? items, int? totalItems});
+}
+
+final class _ProductListCopyWith implements ProductListCopyWith {
+  const _ProductListCopyWith(this._value);
+
+  final ProductList _value;
+
+  @override
+  ProductList call({Object? items, Object? totalItems}) {
+    _value;
+    return ProductList.fromTrusted(
+      items: items == null ? _value.items : items as List<Product>,
+      totalItems: totalItems == null ? _value.totalItems : totalItems as int,
+    );
+  }
+}
+
+class ProductListMockData {
+  ProductListMockData._();
+
+  static ProductList single({int seed = 0, int depth = 0}) {
+    return ProductList.fromTrusted(items: [], totalItems: seed % 97 + 372);
+  }
+
+  static ProductList? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<ProductList> list({int count = 10}) {
+    return List<ProductList>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+List<Object?>? _boundaryList(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is List<Object?>) return value;
+  if (value is List) return List<Object?>.of(value);
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [ProductList] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `ProductList.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ProductListLenses {
+  const ProductListLenses();
+
+  ZorphyLens<ProductList, List<Product>> get items =>
+      const ZorphyLens<ProductList, List<Product>>(
+        path: ProductList.itemsPointer,
+        get: _getItems,
+        set: _setItems,
+      );
+
+  static List<Product> _getItems(ProductList root) => root.items;
+
+  static ProductList _setItems(ProductList root, List<Product> value) =>
+      root.copyWith(items: value);
+
+  ZorphyLens<ProductList, int> get totalItems =>
+      const ZorphyLens<ProductList, int>(
+        path: ProductList.totalItemsPointer,
+        get: _getTotalItems,
+        set: _setTotalItems,
+      );
+
+  static int _getTotalItems(ProductList root) => root.totalItems;
+
+  static ProductList _setTotalItems(ProductList root, int value) =>
+      root.copyWith(totalItems: value);
+}
+
+/// Typed field descriptors over [ProductList] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `ProductListFields.all`.
 abstract final class ProductListFields {
-  static const items = Field<ProductList, List<Product>>('items', _$items);
+  static const ZorphyField<ProductList, List<Product>> items =
+      ZorphyField<ProductList, List<Product>>(
+        name: 'items',
+        jsonKey: 'items',
+        pointer: ProductList.itemsPointer,
+        get: _getItems,
+        set: _setItems,
+      );
 
-  static const totalItems = Field<ProductList, int>('totalItems', _$totalItems);
+  static const ZorphyField<ProductList, int> totalItems =
+      ZorphyField<ProductList, int>(
+        name: 'totalItems',
+        jsonKey: 'totalItems',
+        pointer: ProductList.totalItemsPointer,
+        get: _getTotalItems,
+        set: _setTotalItems,
+      );
 
-  static List<Product> _$items(ProductList e) {
-    return e.items;
-  }
+  static final List<ZorphyField<ProductList, Object?>> all = List.unmodifiable([
+    items.asObject,
+    totalItems.asObject,
+  ]);
 
-  static int _$totalItems(ProductList e) {
-    return e.totalItems;
-  }
-}
+  static List<Product> _getItems(ProductList root) => root.items;
 
-extension ProductListCompareE on ProductList {
-  Map<String, dynamic> compareToProductList(ProductList other) {
-    final Map<String, dynamic> diff = {};
+  static ProductList _setItems(ProductList root, List<Product> value) =>
+      root.copyWith(items: value);
 
-    if (items != other.items) {
-      diff['items'] = () => other.items;
-    }
+  static int _getTotalItems(ProductList root) => root.totalItems;
 
-    if (totalItems != other.totalItems) {
-      diff['totalItems'] = () => other.totalItems;
-    }
-    return diff;
-  }
+  static ProductList _setTotalItems(ProductList root, int value) =>
+      root.copyWith(totalItems: value);
 }

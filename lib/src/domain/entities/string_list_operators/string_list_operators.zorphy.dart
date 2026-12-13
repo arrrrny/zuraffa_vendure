@@ -1,150 +1,253 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'string_list_operators.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class StringListOperators {
-  StringListOperators({required String this.inList});
-
-  factory StringListOperators.fromJson(Map<String, dynamic> json) =>
-      _$StringListOperatorsFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class StringListOperators implements ZorphyValueBase {
+  const StringListOperators.fromTrusted({required this.inList});
 
   final String inList;
 
-  StringListOperators copyWith({String? inList}) {
-    return StringListOperators(inList: inList ?? this.inList);
-  }
+  static const StringListOperatorsLenses lenses = StringListOperatorsLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  StringListOperators copyWithField<T>(
-    Field<StringListOperators, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'inList':
-        return copyWith(inList: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'StringListOperators has no settable field with this name',
-        );
-    }
-  }
+  static const String inListPointer = '/inList';
 
-  StringListOperators copyWithStringListOperators({String? inList}) {
-    return copyWith(inList: inList);
-  }
-
-  StringListOperators patchWithStringListOperators([
-    StringListOperatorsPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? StringListOperatorsPatch();
-    final _patchMap = _patcher.patchMap;
-    return StringListOperators(
-      inList: _patchMap.containsKey(StringListOperators$.inList)
-          ? ((_patchMap[StringListOperators$.inList] is Function)
-                    ? _patchMap[StringListOperators$.inList](this.inList)
-                    : (_patchMap[StringListOperators$.inList] is Patch)
-                    ? _patchMap[StringListOperators$.inList].applyTo(
-                        this.inList,
-                      )
-                    : _patchMap[StringListOperators$.inList])
-                as String
-          : this.inList,
-    );
-  }
+  StringListOperatorsCopyWith get copyWith =>
+      _StringListOperatorsCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-    return other is StringListOperators && inList == other.inList;
+    return other is StringListOperators && this.inList == other.inList;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(inList, 0);
-  }
+  int get hashCode => Object.hashAll([inList]);
 
   @override
-  String toString() {
-    return 'StringListOperators(' + 'inList: ${inList})';
-  }
+  String toString() => 'StringListOperators(inList: ${inList})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$StringListOperatorsToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<StringListOperators> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<StringListOperators>(
+        targetType: 'StringListOperators',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'inList'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_inList = rawMap['inList'];
+    final String? _inList = _boundaryAs<String>(
+      raw_inList,
+      inListPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<StringListOperators>(
+        targetType: 'StringListOperators',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<StringListOperators>(
+      StringListOperators.fromTrusted(inList: _inList!),
+    );
   }
-}
 
-extension StringListOperatorsPropertyHelpers on StringListOperators {
-  bool get hasInList {
-    return this.inList.isNotEmpty;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding StringListOperators',
+      );
+    }
+    final map = <String, Object?>{};
+    map['inList'] = this.inList;
+    return map;
   }
 
-  bool get noInList {
-    return this.inList.isEmpty;
+  static ZorphyBoundaryResult<StringListOperators> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return StringListOperators.fromWire(json);
   }
-}
 
-extension StringListOperatorsSerialization on StringListOperators {
   Map<String, dynamic> toJson() {
-    return _$StringListOperatorsToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [StringListOperators].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<StringListOperators, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      inListPointer => ZorphyLens<StringListOperators, Object?>(
+        path: inListPointer,
+        get: (root) => root.inList,
+        set: (root, value) => root.copyWith(inList: value as String),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum StringListOperators$ { inList }
+abstract interface class StringListOperatorsCopyWith {
+  StringListOperators call({String? inList});
+}
 
-class StringListOperatorsPatch
-    extends PatchBase<StringListOperators, StringListOperators$> {
-  StringListOperators applyTo(StringListOperators entity) {
-    return entity.patchWithStringListOperators(this);
-  }
+final class _StringListOperatorsCopyWith
+    implements StringListOperatorsCopyWith {
+  const _StringListOperatorsCopyWith(this._value);
 
-  StringListOperatorsPatch withInList(String? value) {
-    patchMap[StringListOperators$.inList] = value;
-    return this;
+  final StringListOperators _value;
+
+  @override
+  StringListOperators call({Object? inList}) {
+    _value;
+    return StringListOperators.fromTrusted(
+      inList: inList == null ? _value.inList : inList as String,
+    );
   }
 }
 
-/// Field descriptors for [StringListOperators] query construction
-abstract final class StringListOperatorsFields {
-  static const inList = Field<StringListOperators, String>('inList', _$inList);
+class StringListOperatorsMockData {
+  StringListOperatorsMockData._();
 
-  static String _$inList(StringListOperators e) {
-    return e.inList;
+  static StringListOperators single({int seed = 0, int depth = 0}) {
+    return StringListOperators.fromTrusted(inList: 'inlist-${seed}');
   }
-}
 
-extension StringListOperatorsCompareE on StringListOperators {
-  Map<String, dynamic> compareToStringListOperators(StringListOperators other) {
-    final Map<String, dynamic> diff = {};
-
-    if (inList != other.inList) {
-      diff['inList'] = () => other.inList;
+  static StringListOperators? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
     }
-    return diff;
   }
+
+  static List<StringListOperators> list({int count = 10}) {
+    return List<StringListOperators>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [StringListOperators] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `StringListOperators.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class StringListOperatorsLenses {
+  const StringListOperatorsLenses();
+
+  ZorphyLens<StringListOperators, String> get inList =>
+      const ZorphyLens<StringListOperators, String>(
+        path: StringListOperators.inListPointer,
+        get: _getInList,
+        set: _setInList,
+      );
+
+  static String _getInList(StringListOperators root) => root.inList;
+
+  static StringListOperators _setInList(
+    StringListOperators root,
+    String value,
+  ) => root.copyWith(inList: value);
+}
+
+/// Typed field descriptors over [StringListOperators] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `StringListOperatorsFields.all`.
+abstract final class StringListOperatorsFields {
+  static const ZorphyField<StringListOperators, String> inList =
+      ZorphyField<StringListOperators, String>(
+        name: 'inList',
+        jsonKey: 'inList',
+        pointer: StringListOperators.inListPointer,
+        get: _getInList,
+        set: _setInList,
+      );
+
+  static final List<ZorphyField<StringListOperators, Object?>> all =
+      List.unmodifiable([inList.asObject]);
+
+  static String _getInList(StringListOperators root) => root.inList;
+
+  static StringListOperators _setInList(
+    StringListOperators root,
+    String value,
+  ) => root.copyWith(inList: value);
 }

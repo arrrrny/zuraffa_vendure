@@ -1,198 +1,364 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'collection_result.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class CollectionResult {
-  CollectionResult({
-    required Collection this.collection,
-    required int this.count,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class CollectionResult implements ZorphyValueBase {
+  const CollectionResult.fromTrusted({
+    required this.collection,
+    required this.count,
   });
-
-  factory CollectionResult.fromJson(Map<String, dynamic> json) =>
-      _$CollectionResultFromJson(json);
 
   final Collection collection;
 
   final int count;
 
-  CollectionResult copyWith({Collection? collection, int? count}) {
-    return CollectionResult(
-      collection: collection ?? this.collection,
-      count: count ?? this.count,
-    );
-  }
+  static const CollectionResultLenses lenses = CollectionResultLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  CollectionResult copyWithField<T>(Field<CollectionResult, T> field, T value) {
-    switch (field.name) {
-      case 'collection':
-        return copyWith(collection: value as Collection);
-      case 'count':
-        return copyWith(count: value as int);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'CollectionResult has no settable field with this name',
-        );
-    }
-  }
+  static const String collectionPointer = '/collection';
 
-  CollectionResult copyWithCollectionResult({
-    Collection? collection,
-    int? count,
-  }) {
-    return copyWith(collection: collection, count: count);
-  }
+  static const String countPointer = '/count';
 
-  CollectionResult patchWithCollectionResult([
-    CollectionResultPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? CollectionResultPatch();
-    final _patchMap = _patcher.patchMap;
-    return CollectionResult(
-      collection: _patchMap.containsKey(CollectionResult$.collection)
-          ? ((_patchMap[CollectionResult$.collection] is Function)
-                    ? _patchMap[CollectionResult$.collection](this.collection)
-                    : (_patchMap[CollectionResult$.collection] is Patch)
-                    ? _patchMap[CollectionResult$.collection].applyTo(
-                        this.collection,
-                      )
-                    : _patchMap[CollectionResult$.collection])
-                as Collection
-          : this.collection,
-      count: _patchMap.containsKey(CollectionResult$.count)
-          ? ((_patchMap[CollectionResult$.count] is Function)
-                    ? _patchMap[CollectionResult$.count](this.count)
-                    : (_patchMap[CollectionResult$.count] is Patch)
-                    ? _patchMap[CollectionResult$.count].applyTo(this.count)
-                    : _patchMap[CollectionResult$.count])
-                as int
-          : this.count,
-    );
-  }
+  CollectionResultCopyWith get copyWith => _CollectionResultCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is CollectionResult &&
-        collection == other.collection &&
-        count == other.count;
+        this.collection == other.collection &&
+        this.count == other.count;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.collection, this.count);
-  }
+  int get hashCode => Object.hashAll([collection, count]);
 
   @override
-  String toString() {
-    return 'CollectionResult(' +
-        'collection: ${collection}' +
-        ', ' +
-        'count: ${count})';
-  }
+  String toString() =>
+      'CollectionResult(collection: ${collection}, count: ${count})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$CollectionResultToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<CollectionResult> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<CollectionResult>(
+        targetType: 'CollectionResult',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'collection', 'count'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_collection = rawMap['collection'];
+    Collection? _collection;
+    final map_collection = _boundaryObject(
+      raw_collection,
+      collectionPointer,
+      violations,
+    );
+    if (map_collection != null) {
+      Collection.fromWire(
+        map_collection,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _collection = value;
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, collectionPointer),
+        ),
+      );
+    }
+    final Object? raw_count = rawMap['count'];
+    final int? _count = _boundaryAs<int>(raw_count, countPointer, violations);
+    if (violations.isNotEmpty) {
+      return BoundaryErr<CollectionResult>(
+        targetType: 'CollectionResult',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<CollectionResult>(
+      CollectionResult.fromTrusted(collection: _collection!, count: _count!),
+    );
   }
-}
 
-extension CollectionResultPropertyHelpers on CollectionResult {}
-
-extension CollectionResultSerialization on CollectionResult {
-  Map<String, dynamic> toJson() {
-    return _$CollectionResultToJson(this);
-  }
-}
-
-enum CollectionResult$ { collection, count }
-
-class CollectionResultPatch
-    extends PatchBase<CollectionResult, CollectionResult$> {
-  CollectionResult applyTo(CollectionResult entity) {
-    return entity.patchWithCollectionResult(this);
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding CollectionResult',
+      );
+    }
+    final map = <String, Object?>{};
+    map['collection'] = this.collection.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
+    map['count'] = this.count;
+    return map;
   }
 
-  CollectionResultPatch withCollection(Collection? value) {
-    patchMap[CollectionResult$.collection] = value;
-    return this;
-  }
-
-  CollectionResultPatch withCollectionPatch(CollectionPatch patch) {
-    patchMap[CollectionResult$.collection] = patch;
-    return this;
-  }
-
-  CollectionResultPatch withCollectionPatchFunc(
-    CollectionPatch Function(CollectionPatch) patch,
+  static ZorphyBoundaryResult<CollectionResult> fromJson(
+    Map<String, dynamic> json,
   ) {
-    patchMap[CollectionResult$.collection] = (dynamic current) {
-      var currentPatch = CollectionPatch();
-      return patch(currentPatch).applyTo(current as Collection);
+    return CollectionResult.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [CollectionResult].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<CollectionResult, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/collection/')) {
+        final nested = Collection.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<CollectionResult, Collection>(
+          path: collectionPointer,
+          get: (root) => root.collection,
+          set: (root, value) => root.copyWith(collection: value as Collection),
+        ).then(nested);
+      }
+    }
+    return switch (pointer) {
+      collectionPointer => ZorphyLens<CollectionResult, Object?>(
+        path: collectionPointer,
+        get: (root) => root.collection,
+        set: (root, value) => root.copyWith(collection: value as Collection),
+      ),
+      countPointer => ZorphyLens<CollectionResult, Object?>(
+        path: countPointer,
+        get: (root) => root.count,
+        set: (root, value) => root.copyWith(count: value as int),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  CollectionResultPatch withCount(int? value) {
-    patchMap[CollectionResult$.count] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [CollectionResult] query construction
-abstract final class CollectionResultFields {
-  static const collection = Field<CollectionResult, Collection>(
-    'collection',
-    _$collection,
+abstract interface class CollectionResultCopyWith {
+  CollectionResult call({Collection? collection, int? count});
+}
+
+final class _CollectionResultCopyWith implements CollectionResultCopyWith {
+  const _CollectionResultCopyWith(this._value);
+
+  final CollectionResult _value;
+
+  @override
+  CollectionResult call({Object? collection, Object? count}) {
+    _value;
+    return CollectionResult.fromTrusted(
+      collection: collection == null
+          ? _value.collection
+          : collection as Collection,
+      count: count == null ? _value.count : count as int,
+    );
+  }
+}
+
+class CollectionResultMockData {
+  CollectionResultMockData._();
+
+  static CollectionResult single({int seed = 0, int depth = 0}) {
+    throw UnsupportedError(
+      'CollectionResultMockData has no seedable value: collection is Collection, which this emitter cannot seed',
+    );
+  }
+
+  static CollectionResult? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<CollectionResult> list({int count = 10}) {
+    return List<CollectionResult>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
-
-  static const count = Field<CollectionResult, int>('count', _$count);
-
-  static Collection _$collection(CollectionResult e) {
-    return e.collection;
-  }
-
-  static int _$count(CollectionResult e) {
-    return e.count;
-  }
+  return null;
 }
 
-extension CollectionResultCompareE on CollectionResult {
-  Map<String, dynamic> compareToCollectionResult(CollectionResult other) {
-    final Map<String, dynamic> diff = {};
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
 
-    if (collection != other.collection) {
-      diff['collection'] = () => other.collection;
-    }
+/// Typed lenses over [CollectionResult] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `CollectionResult.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class CollectionResultLenses {
+  const CollectionResultLenses();
 
-    if (count != other.count) {
-      diff['count'] = () => other.count;
-    }
-    return diff;
-  }
+  ZorphyLens<CollectionResult, Collection> get collection =>
+      const ZorphyLens<CollectionResult, Collection>(
+        path: CollectionResult.collectionPointer,
+        get: _getCollection,
+        set: _setCollection,
+      );
+
+  static Collection _getCollection(CollectionResult root) => root.collection;
+
+  static CollectionResult _setCollection(
+    CollectionResult root,
+    Collection value,
+  ) => root.copyWith(collection: value);
+
+  ZorphyLens<CollectionResult, int> get count =>
+      const ZorphyLens<CollectionResult, int>(
+        path: CollectionResult.countPointer,
+        get: _getCount,
+        set: _setCount,
+      );
+
+  static int _getCount(CollectionResult root) => root.count;
+
+  static CollectionResult _setCount(CollectionResult root, int value) =>
+      root.copyWith(count: value);
+}
+
+/// Typed field descriptors over [CollectionResult] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `CollectionResultFields.all`.
+abstract final class CollectionResultFields {
+  static const ZorphyField<CollectionResult, Collection> collection =
+      ZorphyField<CollectionResult, Collection>(
+        name: 'collection',
+        jsonKey: 'collection',
+        pointer: CollectionResult.collectionPointer,
+        get: _getCollection,
+        set: _setCollection,
+      );
+
+  static const ZorphyField<CollectionResult, int> count =
+      ZorphyField<CollectionResult, int>(
+        name: 'count',
+        jsonKey: 'count',
+        pointer: CollectionResult.countPointer,
+        get: _getCount,
+        set: _setCount,
+      );
+
+  static final List<ZorphyField<CollectionResult, Object?>> all =
+      List.unmodifiable([collection.asObject, count.asObject]);
+
+  static Collection _getCollection(CollectionResult root) => root.collection;
+
+  static CollectionResult _setCollection(
+    CollectionResult root,
+    Collection value,
+  ) => root.copyWith(collection: value);
+
+  static int _getCount(CollectionResult root) => root.count;
+
+  static CollectionResult _setCount(CollectionResult root, int value) =>
+      root.copyWith(count: value);
 }

@@ -8,11 +8,10 @@ import '../enums/language_code.dart';
 import '../product_variant_list/product_variant_list.dart';
 
 part 'collection.zorphy.dart';
-part 'collection.g.dart';
 
 /// Vendure `Collection` entity — zorphy-generated from the schema
 /// manifest (spec 001, entity-manifest.json).
-@Zorphy(generateJson: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $Collection {
   List<Asset> get assets;
   List<CollectionBreadcrumb> get breadcrumbs;

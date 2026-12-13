@@ -1,143 +1,247 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'id_list_operators.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class IdListOperators {
-  IdListOperators({required String this.inList});
-
-  factory IdListOperators.fromJson(Map<String, dynamic> json) =>
-      _$IdListOperatorsFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class IdListOperators implements ZorphyValueBase {
+  const IdListOperators.fromTrusted({required this.inList});
 
   final String inList;
 
-  IdListOperators copyWith({String? inList}) {
-    return IdListOperators(inList: inList ?? this.inList);
-  }
+  static const IdListOperatorsLenses lenses = IdListOperatorsLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  IdListOperators copyWithField<T>(Field<IdListOperators, T> field, T value) {
-    switch (field.name) {
-      case 'inList':
-        return copyWith(inList: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'IdListOperators has no settable field with this name',
-        );
-    }
-  }
+  static const String inListPointer = '/inList';
 
-  IdListOperators copyWithIdListOperators({String? inList}) {
-    return copyWith(inList: inList);
-  }
-
-  IdListOperators patchWithIdListOperators([IdListOperatorsPatch? patchInput]) {
-    final _patcher = patchInput ?? IdListOperatorsPatch();
-    final _patchMap = _patcher.patchMap;
-    return IdListOperators(
-      inList: _patchMap.containsKey(IdListOperators$.inList)
-          ? ((_patchMap[IdListOperators$.inList] is Function)
-                    ? _patchMap[IdListOperators$.inList](this.inList)
-                    : (_patchMap[IdListOperators$.inList] is Patch)
-                    ? _patchMap[IdListOperators$.inList].applyTo(this.inList)
-                    : _patchMap[IdListOperators$.inList])
-                as String
-          : this.inList,
-    );
-  }
+  IdListOperatorsCopyWith get copyWith => _IdListOperatorsCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-    return other is IdListOperators && inList == other.inList;
+    return other is IdListOperators && this.inList == other.inList;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(inList, 0);
-  }
+  int get hashCode => Object.hashAll([inList]);
 
   @override
-  String toString() {
-    return 'IdListOperators(' + 'inList: ${inList})';
-  }
+  String toString() => 'IdListOperators(inList: ${inList})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$IdListOperatorsToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<IdListOperators> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<IdListOperators>(
+        targetType: 'IdListOperators',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'inList'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_inList = rawMap['inList'];
+    final String? _inList = _boundaryAs<String>(
+      raw_inList,
+      inListPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<IdListOperators>(
+        targetType: 'IdListOperators',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<IdListOperators>(
+      IdListOperators.fromTrusted(inList: _inList!),
+    );
   }
-}
 
-extension IdListOperatorsPropertyHelpers on IdListOperators {
-  bool get hasInList {
-    return this.inList.isNotEmpty;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding IdListOperators',
+      );
+    }
+    final map = <String, Object?>{};
+    map['inList'] = this.inList;
+    return map;
   }
 
-  bool get noInList {
-    return this.inList.isEmpty;
+  static ZorphyBoundaryResult<IdListOperators> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return IdListOperators.fromWire(json);
   }
-}
 
-extension IdListOperatorsSerialization on IdListOperators {
   Map<String, dynamic> toJson() {
-    return _$IdListOperatorsToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [IdListOperators].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<IdListOperators, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      inListPointer => ZorphyLens<IdListOperators, Object?>(
+        path: inListPointer,
+        get: (root) => root.inList,
+        set: (root, value) => root.copyWith(inList: value as String),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum IdListOperators$ { inList }
+abstract interface class IdListOperatorsCopyWith {
+  IdListOperators call({String? inList});
+}
 
-class IdListOperatorsPatch
-    extends PatchBase<IdListOperators, IdListOperators$> {
-  IdListOperators applyTo(IdListOperators entity) {
-    return entity.patchWithIdListOperators(this);
-  }
+final class _IdListOperatorsCopyWith implements IdListOperatorsCopyWith {
+  const _IdListOperatorsCopyWith(this._value);
 
-  IdListOperatorsPatch withInList(String? value) {
-    patchMap[IdListOperators$.inList] = value;
-    return this;
+  final IdListOperators _value;
+
+  @override
+  IdListOperators call({Object? inList}) {
+    _value;
+    return IdListOperators.fromTrusted(
+      inList: inList == null ? _value.inList : inList as String,
+    );
   }
 }
 
-/// Field descriptors for [IdListOperators] query construction
-abstract final class IdListOperatorsFields {
-  static const inList = Field<IdListOperators, String>('inList', _$inList);
+class IdListOperatorsMockData {
+  IdListOperatorsMockData._();
 
-  static String _$inList(IdListOperators e) {
-    return e.inList;
+  static IdListOperators single({int seed = 0, int depth = 0}) {
+    return IdListOperators.fromTrusted(inList: 'inlist-${seed}');
   }
-}
 
-extension IdListOperatorsCompareE on IdListOperators {
-  Map<String, dynamic> compareToIdListOperators(IdListOperators other) {
-    final Map<String, dynamic> diff = {};
-
-    if (inList != other.inList) {
-      diff['inList'] = () => other.inList;
+  static IdListOperators? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
     }
-    return diff;
   }
+
+  static List<IdListOperators> list({int count = 10}) {
+    return List<IdListOperators>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [IdListOperators] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `IdListOperators.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class IdListOperatorsLenses {
+  const IdListOperatorsLenses();
+
+  ZorphyLens<IdListOperators, String> get inList =>
+      const ZorphyLens<IdListOperators, String>(
+        path: IdListOperators.inListPointer,
+        get: _getInList,
+        set: _setInList,
+      );
+
+  static String _getInList(IdListOperators root) => root.inList;
+
+  static IdListOperators _setInList(IdListOperators root, String value) =>
+      root.copyWith(inList: value);
+}
+
+/// Typed field descriptors over [IdListOperators] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `IdListOperatorsFields.all`.
+abstract final class IdListOperatorsFields {
+  static const ZorphyField<IdListOperators, String> inList =
+      ZorphyField<IdListOperators, String>(
+        name: 'inList',
+        jsonKey: 'inList',
+        pointer: IdListOperators.inListPointer,
+        get: _getInList,
+        set: _setInList,
+      );
+
+  static final List<ZorphyField<IdListOperators, Object?>> all =
+      List.unmodifiable([inList.asObject]);
+
+  static String _getInList(IdListOperators root) => root.inList;
+
+  static IdListOperators _setInList(IdListOperators root, String value) =>
+      root.copyWith(inList: value);
 }

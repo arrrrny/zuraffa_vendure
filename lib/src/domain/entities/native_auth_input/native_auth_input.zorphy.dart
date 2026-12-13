@@ -1,202 +1,299 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'native_auth_input.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class NativeAuthInput {
-  NativeAuthInput({
-    required String this.password,
-    required String this.username,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class NativeAuthInput implements ZorphyValueBase {
+  const NativeAuthInput.fromTrusted({
+    required this.password,
+    required this.username,
   });
-
-  factory NativeAuthInput.fromJson(Map<String, dynamic> json) =>
-      _$NativeAuthInputFromJson(json);
 
   final String password;
 
   final String username;
 
-  NativeAuthInput copyWith({String? password, String? username}) {
-    return NativeAuthInput(
-      password: password ?? this.password,
-      username: username ?? this.username,
-    );
-  }
+  static const NativeAuthInputLenses lenses = NativeAuthInputLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  NativeAuthInput copyWithField<T>(Field<NativeAuthInput, T> field, T value) {
-    switch (field.name) {
-      case 'password':
-        return copyWith(password: value as String);
-      case 'username':
-        return copyWith(username: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'NativeAuthInput has no settable field with this name',
-        );
-    }
-  }
+  static const String passwordPointer = '/password';
 
-  NativeAuthInput copyWithNativeAuthInput({
-    String? password,
-    String? username,
-  }) {
-    return copyWith(password: password, username: username);
-  }
+  static const String usernamePointer = '/username';
 
-  NativeAuthInput patchWithNativeAuthInput([NativeAuthInputPatch? patchInput]) {
-    final _patcher = patchInput ?? NativeAuthInputPatch();
-    final _patchMap = _patcher.patchMap;
-    return NativeAuthInput(
-      password: _patchMap.containsKey(NativeAuthInput$.password)
-          ? ((_patchMap[NativeAuthInput$.password] is Function)
-                    ? _patchMap[NativeAuthInput$.password](this.password)
-                    : (_patchMap[NativeAuthInput$.password] is Patch)
-                    ? _patchMap[NativeAuthInput$.password].applyTo(
-                        this.password,
-                      )
-                    : _patchMap[NativeAuthInput$.password])
-                as String
-          : this.password,
-      username: _patchMap.containsKey(NativeAuthInput$.username)
-          ? ((_patchMap[NativeAuthInput$.username] is Function)
-                    ? _patchMap[NativeAuthInput$.username](this.username)
-                    : (_patchMap[NativeAuthInput$.username] is Patch)
-                    ? _patchMap[NativeAuthInput$.username].applyTo(
-                        this.username,
-                      )
-                    : _patchMap[NativeAuthInput$.username])
-                as String
-          : this.username,
-    );
-  }
+  NativeAuthInputCopyWith get copyWith => _NativeAuthInputCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is NativeAuthInput &&
-        password == other.password &&
-        username == other.username;
+        this.password == other.password &&
+        this.username == other.username;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.password, this.username);
-  }
+  int get hashCode => Object.hashAll([password, username]);
 
   @override
-  String toString() {
-    return 'NativeAuthInput(' +
-        'password: ${password}' +
-        ', ' +
-        'username: ${username})';
-  }
+  String toString() =>
+      'NativeAuthInput(password: ${password}, username: ${username})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$NativeAuthInputToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<NativeAuthInput> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<NativeAuthInput>(
+        targetType: 'NativeAuthInput',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'password', 'username'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_password = rawMap['password'];
+    final String? _password = _boundaryAs<String>(
+      raw_password,
+      passwordPointer,
+      violations,
+    );
+    final Object? raw_username = rawMap['username'];
+    final String? _username = _boundaryAs<String>(
+      raw_username,
+      usernamePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<NativeAuthInput>(
+        targetType: 'NativeAuthInput',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<NativeAuthInput>(
+      NativeAuthInput.fromTrusted(password: _password!, username: _username!),
+    );
   }
-}
 
-extension NativeAuthInputPropertyHelpers on NativeAuthInput {
-  bool get hasPassword {
-    return this.password.isNotEmpty;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding NativeAuthInput',
+      );
+    }
+    final map = <String, Object?>{};
+    map['password'] = this.password;
+    map['username'] = this.username;
+    return map;
   }
 
-  bool get noPassword {
-    return this.password.isEmpty;
+  static ZorphyBoundaryResult<NativeAuthInput> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return NativeAuthInput.fromWire(json);
   }
 
-  bool get hasUsername {
-    return this.username.isNotEmpty;
-  }
-
-  bool get noUsername {
-    return this.username.isEmpty;
-  }
-}
-
-extension NativeAuthInputSerialization on NativeAuthInput {
   Map<String, dynamic> toJson() {
-    return _$NativeAuthInputToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [NativeAuthInput].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<NativeAuthInput, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      passwordPointer => ZorphyLens<NativeAuthInput, Object?>(
+        path: passwordPointer,
+        get: (root) => root.password,
+        set: (root, value) => root.copyWith(password: value as String),
+      ),
+      usernamePointer => ZorphyLens<NativeAuthInput, Object?>(
+        path: usernamePointer,
+        get: (root) => root.username,
+        set: (root, value) => root.copyWith(username: value as String),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum NativeAuthInput$ { password, username }
+abstract interface class NativeAuthInputCopyWith {
+  NativeAuthInput call({String? password, String? username});
+}
 
-class NativeAuthInputPatch
-    extends PatchBase<NativeAuthInput, NativeAuthInput$> {
-  NativeAuthInput applyTo(NativeAuthInput entity) {
-    return entity.patchWithNativeAuthInput(this);
-  }
+final class _NativeAuthInputCopyWith implements NativeAuthInputCopyWith {
+  const _NativeAuthInputCopyWith(this._value);
 
-  NativeAuthInputPatch withPassword(String? value) {
-    patchMap[NativeAuthInput$.password] = value;
-    return this;
-  }
+  final NativeAuthInput _value;
 
-  NativeAuthInputPatch withUsername(String? value) {
-    patchMap[NativeAuthInput$.username] = value;
-    return this;
+  @override
+  NativeAuthInput call({Object? password, Object? username}) {
+    _value;
+    return NativeAuthInput.fromTrusted(
+      password: password == null ? _value.password : password as String,
+      username: username == null ? _value.username : username as String,
+    );
   }
 }
 
-/// Field descriptors for [NativeAuthInput] query construction
+class NativeAuthInputMockData {
+  NativeAuthInputMockData._();
+
+  static NativeAuthInput single({int seed = 0, int depth = 0}) {
+    return NativeAuthInput.fromTrusted(
+      password: 'password-${seed}',
+      username: 'username-${seed}',
+    );
+  }
+
+  static NativeAuthInput? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<NativeAuthInput> list({int count = 10}) {
+    return List<NativeAuthInput>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [NativeAuthInput] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `NativeAuthInput.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class NativeAuthInputLenses {
+  const NativeAuthInputLenses();
+
+  ZorphyLens<NativeAuthInput, String> get password =>
+      const ZorphyLens<NativeAuthInput, String>(
+        path: NativeAuthInput.passwordPointer,
+        get: _getPassword,
+        set: _setPassword,
+      );
+
+  static String _getPassword(NativeAuthInput root) => root.password;
+
+  static NativeAuthInput _setPassword(NativeAuthInput root, String value) =>
+      root.copyWith(password: value);
+
+  ZorphyLens<NativeAuthInput, String> get username =>
+      const ZorphyLens<NativeAuthInput, String>(
+        path: NativeAuthInput.usernamePointer,
+        get: _getUsername,
+        set: _setUsername,
+      );
+
+  static String _getUsername(NativeAuthInput root) => root.username;
+
+  static NativeAuthInput _setUsername(NativeAuthInput root, String value) =>
+      root.copyWith(username: value);
+}
+
+/// Typed field descriptors over [NativeAuthInput] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `NativeAuthInputFields.all`.
 abstract final class NativeAuthInputFields {
-  static const password = Field<NativeAuthInput, String>(
-    'password',
-    _$password,
-  );
+  static const ZorphyField<NativeAuthInput, String> password =
+      ZorphyField<NativeAuthInput, String>(
+        name: 'password',
+        jsonKey: 'password',
+        pointer: NativeAuthInput.passwordPointer,
+        get: _getPassword,
+        set: _setPassword,
+      );
 
-  static const username = Field<NativeAuthInput, String>(
-    'username',
-    _$username,
-  );
+  static const ZorphyField<NativeAuthInput, String> username =
+      ZorphyField<NativeAuthInput, String>(
+        name: 'username',
+        jsonKey: 'username',
+        pointer: NativeAuthInput.usernamePointer,
+        get: _getUsername,
+        set: _setUsername,
+      );
 
-  static String _$password(NativeAuthInput e) {
-    return e.password;
-  }
+  static final List<ZorphyField<NativeAuthInput, Object?>> all =
+      List.unmodifiable([password.asObject, username.asObject]);
 
-  static String _$username(NativeAuthInput e) {
-    return e.username;
-  }
-}
+  static String _getPassword(NativeAuthInput root) => root.password;
 
-extension NativeAuthInputCompareE on NativeAuthInput {
-  Map<String, dynamic> compareToNativeAuthInput(NativeAuthInput other) {
-    final Map<String, dynamic> diff = {};
+  static NativeAuthInput _setPassword(NativeAuthInput root, String value) =>
+      root.copyWith(password: value);
 
-    if (password != other.password) {
-      diff['password'] = () => other.password;
-    }
+  static String _getUsername(NativeAuthInput root) => root.username;
 
-    if (username != other.username) {
-      diff['username'] = () => other.username;
-    }
-    return diff;
-  }
+  static NativeAuthInput _setUsername(NativeAuthInput root, String value) =>
+      root.copyWith(username: value);
 }
