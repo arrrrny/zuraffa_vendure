@@ -27,3 +27,4 @@ export 'src/v8/vendure_config.dart';
 export 'src/v8/vendure_exchange.dart';
 export 'src/v8/vendure_module.dart';
 export 'src/v8/vendure_session_interceptor.dart';
+export 'src/v8/commerce/vendure_commerce.dart';

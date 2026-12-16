@@ -1,0 +1,393 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+import 'package:zuraffa_core/runtime.dart';
+
+import '../../domain/entities/order/order.dart';
+import '../../domain/entities/payment_method/payment_method.dart';
+import '../../domain/entities/shipping_method/shipping_method.dart';
+import 'vendure_commerce_decode.dart';
+import 'vendure_commerce_gateway.dart';
+import 'vendure_commerce_intent.dart';
+import 'vendure_commerce_operation.dart';
+import 'vendure_commerce_usecase.dart';
+import 'vendure_order_outbox.dart';
+import 'vendure_store_repository.dart';
+
+/// What a queued-capable order mutation ended as.
+sealed class VendureOrderOutcome<T> {
+  const VendureOrderOutcome();
+}
+
+/// The mutation reached the server and answered [value].
+final class VendureApplied<T> extends VendureOrderOutcome<T> {
+  const VendureApplied(this.value);
+  final T value;
+}
+
+/// The network was unavailable; the mutation is queued under [requestId].
+final class VendureQueued<T> extends VendureOrderOutcome<T> {
+  const VendureQueued(this.requestId);
+  final String requestId;
+}
+
+/// The mutation was refused by the server (or by the client) with [failure].
+final class VendureRejected<T> extends VendureOrderOutcome<T> {
+  const VendureRejected(this.failure);
+  final AppFailure failure;
+}
+
+/// The order domain: the active cart, its line/coupon/shipping/payment
+/// mutations, and the offline write-behind queue that keeps cart edits alive
+/// across a flaky network.
+///
+/// Every mutation carries an optional idempotency key into the gateway (which
+/// deduplicates a keyed mutation when the app wires a
+/// [ZfaIdempotencyStore]) and writes the resulting [Order] back into the
+/// [ZfaStore], so the cart UI watches one normalized entity.
+final class VendureOrder {
+  /// Wires the order use cases over [gateway].
+  VendureOrder({required this.gateway, required this.orderStore, this.outbox})
+    : getActiveOrder = VendureCachedUseCase<Order>(
+        gateway: gateway,
+        operation: VendureCommerceOperation.activeOrder,
+        repository: orderStore,
+        keyOf: (_) => activeOrderKey,
+        singleton: true,
+        decode: (payload) => _decodeNullableOrder(payload, 'activeOrder'),
+      ),
+      getOrderByCode = VendureCommerceUseCase<Order>(
+        gateway: gateway,
+        operation: VendureCommerceOperation.orderByCode,
+        decode: (payload) => _decodeNullableOrder(payload, 'orderByCode'),
+      ),
+      getShippingMethods = VendureCommerceUseCase<List<ShippingMethod>>(
+        gateway: gateway,
+        operation: VendureCommerceOperation.eligibleShippingMethods,
+        decode: (payload) => _decodeList<ShippingMethod>(
+          payload,
+          'eligibleShippingMethods',
+          ShippingMethod.fromWire,
+        ),
+      ),
+      getPaymentMethods = VendureCommerceUseCase<List<PaymentMethod>>(
+        gateway: gateway,
+        operation: VendureCommerceOperation.eligiblePaymentMethods,
+        decode: (payload) => _decodeList<PaymentMethod>(
+          payload,
+          'eligiblePaymentMethods',
+          PaymentMethod.fromWire,
+        ),
+      ),
+      getNextOrderStates = VendureCommerceUseCase<List<String>>(
+        gateway: gateway,
+        operation: VendureCommerceOperation.nextOrderStates,
+        decode: (payload) => commerceFieldList(
+          payload,
+          'nextOrderStates',
+        ).map((state) => '$state').toList(growable: false),
+      ),
+      addItem = _orderMutation(
+        gateway,
+        orderStore,
+        VendureCommerceOperation.addItem,
+      ),
+      adjustOrderLine = _orderMutation(
+        gateway,
+        orderStore,
+        VendureCommerceOperation.adjustOrderLine,
+      ),
+      removeOrderLine = _orderMutation(
+        gateway,
+        orderStore,
+        VendureCommerceOperation.removeOrderLine,
+      ),
+      removeAllOrderLines = _orderMutation(
+        gateway,
+        orderStore,
+        VendureCommerceOperation.removeAllOrderLines,
+      ),
+      applyCoupon = _orderMutation(
+        gateway,
+        orderStore,
+        VendureCommerceOperation.applyCoupon,
+      ),
+      removeCoupon = _orderMutation(
+        gateway,
+        orderStore,
+        VendureCommerceOperation.removeCoupon,
+      ),
+      setShippingMethod = _orderMutation(
+        gateway,
+        orderStore,
+        VendureCommerceOperation.setShippingMethod,
+      ),
+      setShippingAddress = _orderMutation(
+        gateway,
+        orderStore,
+        VendureCommerceOperation.setShippingAddress,
+      ),
+      setBillingAddress = _orderMutation(
+        gateway,
+        orderStore,
+        VendureCommerceOperation.setBillingAddress,
+      ),
+      addPayment = _orderMutation(
+        gateway,
+        orderStore,
+        VendureCommerceOperation.addPayment,
+      ),
+      transitionOrderState = _orderMutation(
+        gateway,
+        orderStore,
+        VendureCommerceOperation.transitionOrderState,
+      );
+
+  /// The stable store key the active order is cached under.
+  static const String activeOrderKey = 'active-order';
+
+  /// The network path every order use case was built over.
+  final VendureCommerceGateway gateway;
+
+  /// The store-backed order cache.
+  final VendureStoreRepository<Order> orderStore;
+
+  /// The offline write-behind queue, when the app wires one.
+  final VendureOrderOutbox? outbox;
+
+  /// The active cart, read through the store.
+  final VendureCachedUseCase<Order> getActiveOrder;
+
+  /// One order by its human code.
+  final VendureCommerceUseCase<Order> getOrderByCode;
+
+  /// Eligible shipping methods.
+  final VendureCommerceUseCase<List<ShippingMethod>> getShippingMethods;
+
+  /// Eligible payment methods.
+  final VendureCommerceUseCase<List<PaymentMethod>> getPaymentMethods;
+
+  /// The states the active order may transition to.
+  final VendureCommerceUseCase<List<String>> getNextOrderStates;
+
+  /// Adds a variant to the cart.
+  final VendureCommerceUseCase<Order> addItem;
+
+  /// Adjusts a line's quantity (`0` removes it).
+  final VendureCommerceUseCase<Order> adjustOrderLine;
+
+  /// Removes one line.
+  final VendureCommerceUseCase<Order> removeOrderLine;
+
+  /// Empties the cart.
+  final VendureCommerceUseCase<Order> removeAllOrderLines;
+
+  /// Applies a coupon code.
+  final VendureCommerceUseCase<Order> applyCoupon;
+
+  /// Removes a coupon code.
+  final VendureCommerceUseCase<Order> removeCoupon;
+
+  /// Selects a shipping method.
+  final VendureCommerceUseCase<Order> setShippingMethod;
+
+  /// Sets the shipping address.
+  final VendureCommerceUseCase<Order> setShippingAddress;
+
+  /// Sets the billing address.
+  final VendureCommerceUseCase<Order> setBillingAddress;
+
+  /// Attaches a payment to the order.
+  final VendureCommerceUseCase<Order> addPayment;
+
+  /// Transitions the order to a new state.
+  final VendureCommerceUseCase<Order> transitionOrderState;
+
+  /// Reads the active order (cache-first).
+  Future<Result<Order?, AppFailure>> activeOrder({
+    bool refresh = false,
+    ZfaContext? context,
+  }) async => emptyAsNull(
+    await getActiveOrder(
+      VendureCommerceIntent(
+        VendureCommerceOperation.activeOrder,
+        refresh: refresh,
+      ),
+      context ?? ZfaContext.root(),
+    ),
+  );
+
+  /// Adds [quantity] of [variantId], queueing the edit when offline.
+  Future<VendureOrderOutcome<Order>> addVariant(
+    String variantId,
+    int quantity, {
+    required ZfaContext context,
+    String? idempotencyKey,
+    bool queueWhenOffline = true,
+  }) {
+    final intent = VendureCommerceIntent(
+      VendureCommerceOperation.addItem,
+      variables: <String, Object?>{
+        'productVariantId': variantId,
+        'quantity': quantity,
+      },
+      idempotencyKey: idempotencyKey,
+    );
+    return _settle(
+      addItem(intent, context),
+      intent: intent,
+      context: context,
+      queueWhenOffline: queueWhenOffline,
+    );
+  }
+
+  /// Applies [couponCode], queueing the edit when offline.
+  Future<VendureOrderOutcome<Order>> applyCouponCode(
+    String couponCode, {
+    required ZfaContext context,
+    String? idempotencyKey,
+    bool queueWhenOffline = true,
+  }) {
+    final intent = VendureCommerceIntent(
+      VendureCommerceOperation.applyCoupon,
+      variables: <String, Object?>{'couponCode': couponCode},
+      idempotencyKey: idempotencyKey,
+    );
+    return _settle(
+      applyCoupon(intent, context),
+      intent: intent,
+      context: context,
+      queueWhenOffline: queueWhenOffline,
+    );
+  }
+
+  /// Sets the shipping method, queueing the edit when offline.
+  Future<VendureOrderOutcome<Order>> selectShippingMethod(
+    String shippingMethodId, {
+    required ZfaContext context,
+    String? idempotencyKey,
+    bool queueWhenOffline = true,
+  }) {
+    final intent = VendureCommerceIntent(
+      VendureCommerceOperation.setShippingMethod,
+      variables: <String, Object?>{
+        'shippingMethodId': <String>[shippingMethodId],
+      },
+      idempotencyKey: idempotencyKey,
+    );
+    return _settle(
+      setShippingMethod(intent, context),
+      intent: intent,
+      context: context,
+      queueWhenOffline: queueWhenOffline,
+    );
+  }
+
+  /// Replays the offline queue through the gateway.
+  Future<Result<int, AppFailure>> drainOutbox({
+    required ZfaContext context,
+    Duration retryBackoff = const Duration(seconds: 30),
+  }) {
+    final queue = outbox;
+    if (queue == null) {
+      return Future<Result<int, AppFailure>>.value(Ok<int, AppFailure>(0));
+    }
+    return queue.drain(
+      context: context,
+      retryBackoff: retryBackoff,
+      push: (intent) async {
+        final outcome = await gateway.dispatch<VendureCommercePayload>(
+          intent,
+          context,
+          decode: (payload) => payload,
+        );
+        return switch (outcome) {
+          Ok<VendureCommercePayload, AppFailure>() =>
+            const Ok<void, AppFailure>(null),
+          Err<VendureCommercePayload, AppFailure>(:final failure) =>
+            Err<void, AppFailure>(failure),
+        };
+      },
+    );
+  }
+
+  Future<VendureOrderOutcome<Order>> _settle(
+    Future<Result<Order, AppFailure>> pending, {
+    required VendureCommerceIntent intent,
+    required ZfaContext context,
+    required bool queueWhenOffline,
+  }) async {
+    final result = await pending;
+    switch (result) {
+      case Ok<Order, AppFailure>(:final value):
+        return VendureApplied<Order>(value);
+      case Err<Order, AppFailure>(:final failure):
+        final queue = outbox;
+        // A transport can report "offline" as a timeout or a rate limit as
+        // well as a connection failure; all three are worth replaying.
+        final offline =
+            failure is NetworkFailure ||
+            failure is TimeoutFailure ||
+            failure is RateLimitFailure;
+        if (queueWhenOffline && queue != null && offline) {
+          final requestId = await queue.enqueue(intent, context: context);
+          return VendureQueued<Order>(requestId);
+        }
+        return VendureRejected<Order>(failure);
+    }
+  }
+}
+
+VendureCommerceUseCase<Order> _orderMutation(
+  VendureCommerceGateway gateway,
+  VendureStoreRepository<Order> store,
+  VendureCommerceOperation operation,
+) => VendureCommerceUseCase<Order>(
+  gateway: gateway,
+  operation: operation,
+  decode: (payload) {
+    final order = commerceUnion(
+      commerceField(payload, operation.rootField),
+      operation: operation.name,
+      decode: (success) => commerceEntity(
+        Order.fromWire(success),
+        path: '/${operation.rootField}',
+      ),
+    );
+    store.put(order);
+    return order;
+  },
+);
+
+Order _decodeNullableOrder(VendureCommercePayload payload, String field) {
+  if (!payload.containsKey(field)) {
+    throw AppFailure.unexpected(
+      message: 'The response carries no $field envelope key',
+      code: 'vendure.boundary',
+    );
+  }
+  final raw = payload[field];
+  if (raw == null) {
+    throw AppFailure.notFound(
+      message: 'The server answered no $field',
+      code: 'vendure.empty',
+    );
+  }
+  return commerceEntity(
+    Order.fromWire(commerceObject(raw, path: '/$field')),
+    path: '/$field',
+  );
+}
+
+List<T> _decodeList<T>(
+  VendureCommercePayload payload,
+  String field,
+  ZorphyBoundaryResult<T> Function(Map<String, Object?> wire) decode,
+) {
+  final raw = commerceFieldList(payload, field);
+  return <T>[
+    for (var index = 0; index < raw.length; index++)
+      commerceEntity(
+        decode(commerceObject(raw[index], path: '/$field[$index]')),
+        path: '/$field[$index]',
+      ),
+  ];
+}
