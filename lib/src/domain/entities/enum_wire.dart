@@ -10,8 +10,8 @@ import 'enums/order_type.dart';
 import 'enums/permission.dart';
 import 'enums/sort_order.dart';
 
-/// Decodes an enum from either its Vendure GraphQL wire value (`@JsonValue`,
-/// e.g. `USD`) or its Dart name (`usd`).
+/// Decodes an enum from either its Vendure GraphQL wire value (e.g. `USD`)
+/// or its Dart name (`usd`).
 ///
 /// zorphy 3 encodes enums by [Enum.name], while the Vendure schema and the
 /// hand-written union codecs use the SCREAMING_SNAKE wire values. Accepting

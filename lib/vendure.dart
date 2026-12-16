@@ -1,40 +1,25 @@
 /// vendure — the Zuraffa reimplementation of the Vendure Flutter SDK.
 ///
-/// The GraphQL commerce seam for the Zuraffa ecosystem: authenticate,
-/// manage orders, browse the catalog, and run custom operations against a
-/// Vendure shop-api — over the registered [VendureDataSource] port, with
-/// the schema's 179 entities as zorphy types.
+/// The GraphQL commerce seam for the Zuraffa ecosystem: the instance-scoped
+/// [VendureClient] (with its channel and session interceptors) runs over
+/// `zuraffa_graphql`'s [GraphqlPort] with the `zuraffa_core` kernel, and the
+/// Vendure schema's entities are Zorphy v3 types decoded at the wire boundary.
 ///
 /// ```dart
-/// final vendure = await Vendure.initialize(
-///   endpoint: 'https://shop.example.com/shop-api',
-///   languageCode: 'en',
+/// final module = VendureModule(
+///   config: const VendureConfig(
+///     endpoint: 'https://shop.example.com/shop-api',
+///     channelToken: 'channel-eu',
+///   ),
 /// );
-/// final order = await vendure.order.getActiveOrder();
+/// await module.start(ZfaContext.root(market: market));
+/// final order = await module.client.query(
+///   'query { activeOrder { id } }',
+///   context: context,
+///   parse: (data) => data['activeOrder'],
+/// );
 /// ```
 library;
 
-export 'graphql.dart';
 export 'v8.dart';
-export 'src/data/datasources/graphql/graphql_vendure_datasource.dart';
-export 'src/data/datasources/in_memory/in_memory_vendure_datasource.dart';
-export 'src/domain/datasources/vendure_datasource.dart';
-export 'src/domain/operations/auth_operations.dart';
-export 'src/domain/operations/catalog_operations.dart';
-export 'src/domain/operations/custom_operations.dart';
-export 'src/domain/operations/customer_operations.dart';
-export 'src/domain/operations/order_operations.dart';
-export 'src/domain/operations/system_operations.dart';
 export 'src/domain/entities/exports.dart';
-export 'src/domain/repositories/auth_repository.dart';
-export 'src/domain/repositories/catalog_repository.dart';
-export 'src/domain/repositories/customer_repository.dart';
-export 'src/domain/repositories/order_repository.dart';
-export 'src/domain/repositories/system_repository.dart';
-export 'src/subscriptions/active_customer_stream_subscription.dart';
-export 'src/vendure/app_check_provider.dart';
-export 'src/vendure/operation_type_enum.dart';
-export 'src/vendure/token_manager.dart';
-export 'src/vendure/vendure.dart';
-export 'src/vendure/vendure_module.dart';
-export 'src/vendure/vendure_utils.dart';

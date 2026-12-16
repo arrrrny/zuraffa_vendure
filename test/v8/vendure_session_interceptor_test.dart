@@ -1,0 +1,137 @@
+import 'package:test/test.dart';
+import 'package:vendure/v8.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
+
+/// A store that counts writes, to prove a no-op capture writes nothing.
+final class _CountingStore implements SecureCredentialService {
+  final Map<String, String> secrets = <String, String>{};
+  int writes = 0;
+
+  @override
+  Future<Result<String?, AppFailure>> read(String key) async =>
+      Ok<String?, AppFailure>(secrets[key]);
+
+  @override
+  Future<Result<void, AppFailure>> write(String key, String secret) async {
+    writes += 1;
+    secrets[key] = secret;
+    return const Ok<void, AppFailure>(null);
+  }
+
+  @override
+  Future<Result<void, AppFailure>> delete(String key) async {
+    secrets.remove(key);
+    return const Ok<void, AppFailure>(null);
+  }
+}
+
+void main() {
+  group('VendureSessionInterceptor', () {
+    late _CountingStore store;
+    late VendureSessionInterceptor interceptor;
+
+    setUp(() {
+      store = _CountingStore();
+      interceptor = VendureSessionInterceptor(
+        credentialStore: store,
+        owner: Object(),
+      );
+    });
+
+    test('S1: starts as a guest and restores a persisted token', () async {
+      expect(interceptor.state.value.isAuthenticated, isFalse);
+
+      store.secrets['vendure.authToken'] = 'persisted';
+      final restored = await interceptor.restore();
+
+      expect(restored.isOk, isTrue);
+      expect(interceptor.state.value.authToken, 'persisted');
+      expect(interceptor.state.value.isAuthenticated, isTrue);
+    });
+
+    test(
+      'S2: captures the rotating header into the store and the signal',
+      () async {
+        final captured = await interceptor.capture(<String, String>{
+          'vendure-auth-token': 'rotated',
+        });
+
+        expect(captured.isOk, isTrue);
+        expect(store.secrets['vendure.authToken'], 'rotated');
+        expect(interceptor.state.value.authToken, 'rotated');
+      },
+    );
+
+    test('S3: the header key is matched case-insensitively', () async {
+      await interceptor.capture(<String, String>{
+        'Vendure-Auth-Token': 'cased',
+      });
+
+      expect(interceptor.state.value.authToken, 'cased');
+    });
+
+    test('S4: an unchanged token writes nothing', () async {
+      await interceptor.capture(<String, String>{'vendure-auth-token': 'same'});
+      await interceptor.capture(<String, String>{'vendure-auth-token': 'same'});
+
+      expect(store.writes, 1);
+    });
+
+    test('S5: clear deletes the token and publishes guest', () async {
+      await interceptor.capture(<String, String>{
+        'vendure-auth-token': 'rotated',
+      });
+
+      final cleared = await interceptor.clear();
+
+      expect(cleared.isOk, isTrue);
+      expect(store.secrets.containsKey('vendure.authToken'), isFalse);
+      expect(interceptor.state.value.isAuthenticated, isFalse);
+    });
+
+    test('S6: a request with a token carries the Bearer header', () async {
+      await interceptor.capture(<String, String>{
+        'vendure-auth-token': 'rotated',
+      });
+      VendureRequest? sent;
+      final result = await interceptor.intercept(
+        const VendureRequest(kind: VendureOperationKind.query, document: 'q'),
+        ZfaContext.root(),
+        (request, context) async {
+          sent = request;
+          return const Ok<VendureResponse, AppFailure>(VendureResponse());
+        },
+      );
+
+      expect(result.isOk, isTrue);
+      expect(sent!.headers['Authorization'], 'Bearer rotated');
+    });
+
+    test('S7: a response rotates the token through the chain', () async {
+      final result = await interceptor.intercept(
+        const VendureRequest(kind: VendureOperationKind.query, document: 'q'),
+        ZfaContext.root(),
+        (request, context) async => const Ok<VendureResponse, AppFailure>(
+          VendureResponse(
+            headers: <String, String>{'vendure-auth-token': 'from-response'},
+          ),
+        ),
+      );
+
+      expect(result.isOk, isTrue);
+      expect(interceptor.state.value.authToken, 'from-response');
+    });
+  });
+
+  group('VendureMemoryCredentialStore', () {
+    test('S8: reads, writes and deletes a secret', () async {
+      final store = VendureMemoryCredentialStore(<String, String>{'k': 'v'});
+
+      expect((await store.read('k')).valueOrNull, 'v');
+      await store.write('k', 'v2');
+      expect((await store.read('k')).valueOrNull, 'v2');
+      await store.delete('k');
+      expect((await store.read('k')).valueOrNull, isNull);
+    });
+  });
+}
