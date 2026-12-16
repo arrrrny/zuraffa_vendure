@@ -1,0 +1,396 @@
+// ignore_for_file: prefer_initializing_formals
+// (named parameters cannot be initializing formals for private fields)
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+import 'package:zuraffa_core/zuraffa_core.dart';
+import 'package:zuraffa_graphql/zuraffa_graphql.dart' show GraphqlPort;
+
+import 'vendure_channel_interceptor.dart';
+import 'vendure_config.dart';
+import 'vendure_exchange.dart';
+import 'vendure_session_interceptor.dart';
+
+/// The instance-scoped Vendure GraphQL client.
+///
+/// It is the [GraphqlPort] of the `zuraffa_graphql` runtime, implemented over
+/// the two interceptors: [VendureChannelInterceptor] stamps the channel/market
+/// context of each call's [ZfaContext], [VendureSessionInterceptor] replays and
+/// captures the rotating session token. There is no static state: two clients
+/// (two channels, two markets, two profiles) never see each other's headers,
+/// tokens or signal.
+///
+/// Every failure crosses the port as a typed [AppFailure] in an [Err] — a
+/// transport exception never escapes raw.
+final class VendureClient implements GraphqlPort {
+  VendureClient({
+    required this.config,
+    required http.Client httpClient,
+    required VendureChannelInterceptor channelInterceptor,
+    required VendureSessionInterceptor sessionInterceptor,
+    GraphqlPort? subscriptionPort,
+  }) : _httpClient = httpClient,
+       _channelInterceptor = channelInterceptor,
+       _sessionInterceptor = sessionInterceptor,
+       _subscriptionPort = subscriptionPort,
+       _pipeline = ZfaPipeline<VendureRequest, VendureResponse>(
+         middlewares: <ZfaMiddleware<VendureRequest, VendureResponse>>[
+           channelInterceptor,
+           sessionInterceptor,
+         ],
+       );
+
+  /// The channel this client talks to.
+  final VendureConfig config;
+
+  final http.Client _httpClient;
+  final VendureChannelInterceptor _channelInterceptor;
+  final VendureSessionInterceptor _sessionInterceptor;
+  final GraphqlPort? _subscriptionPort;
+  final ZfaPipeline<VendureRequest, VendureResponse> _pipeline;
+
+  /// The channel interceptor this client runs.
+  VendureChannelInterceptor get channelInterceptor => _channelInterceptor;
+
+  /// The session interceptor this client runs.
+  VendureSessionInterceptor get sessionInterceptor => _sessionInterceptor;
+
+  /// The reactive session state (a UI listens; a test reads `.value`).
+  ZfaSignal<VendureSessionState> get session => _sessionInterceptor.state;
+
+  /// The current session snapshot.
+  VendureSessionState get sessionState => _sessionInterceptor.state.value;
+
+  /// Loads the persisted session token.
+  Future<Result<void, AppFailure>> restoreSession() =>
+      _sessionInterceptor.restore();
+
+  /// Forgets the persisted session token.
+  Future<Result<void, AppFailure>> clearSession() =>
+      _sessionInterceptor.clear();
+
+  @override
+  Future<Result<T, AppFailure>> query<T>(
+    String document, {
+    Map<String, dynamic> variables = const <String, dynamic>{},
+    required ZfaContext context,
+    required T Function(Map<String, dynamic> data) parse,
+  }) =>
+      _execute(VendureOperationKind.query, document, variables, context, parse);
+
+  @override
+  Future<Result<T, AppFailure>> mutate<T>(
+    String document, {
+    Map<String, dynamic> variables = const <String, dynamic>{},
+    required ZfaContext context,
+    required T Function(Map<String, dynamic> data) parse,
+  }) => _execute(
+    VendureOperationKind.mutation,
+    document,
+    variables,
+    context,
+    parse,
+  );
+
+  /// Runs [document] as a subscription through the WebSocket transport.
+  ///
+  /// The channel's market variables (`languageCode` / `currencyCode`) are
+  /// applied exactly as they are for a query. The subscription connection is
+  /// opened by [VendureModule] when the module starts, so the rotating session
+  /// token and the per-call headers do NOT cross this port: a subscription
+  /// runs as a guest, while queries and mutations carry the session. A
+  /// subscription that needs the authenticated identity must establish it on
+  /// the connection itself.
+  @override
+  Stream<Result<T, AppFailure>> subscribe<T>(
+    String document, {
+    Map<String, dynamic> variables = const <String, dynamic>{},
+    required ZfaContext context,
+    required T Function(Map<String, dynamic> data) parse,
+  }) {
+    final port = _subscriptionPort;
+    if (port == null) {
+      return Stream<Result<T, AppFailure>>.value(
+        Err<T, AppFailure>(
+          AppFailure.unexpected(
+            message:
+                'Subscriptions need a WebSocket transport: construct '
+                'VendureClient with a subscriptionPort (VendureModule does '
+                'when wsEndpoint is configured).',
+            code: 'subscriptions_unconfigured',
+          ),
+        ),
+      );
+    }
+    return port.subscribe(
+      document,
+      variables: _channelInterceptor.variablesFor(context, document, variables),
+      context: context,
+      parse: parse,
+    );
+  }
+
+  Future<Result<T, AppFailure>> _execute<T>(
+    VendureOperationKind kind,
+    String document,
+    Map<String, dynamic> variables,
+    ZfaContext context,
+    T Function(Map<String, dynamic> data) parse,
+  ) async {
+    final request = VendureRequest(
+      kind: kind,
+      document: document,
+      variables: variables,
+    );
+    final result = await _pipeline.run(request, context, handler: _send);
+    return result.flatMap((response) {
+      if (response.data.isEmpty && response.errors.isNotEmpty) {
+        return Err<T, AppFailure>(_failureFor(response));
+      }
+      try {
+        return Ok<T, AppFailure>(
+          parse(Map<String, dynamic>.from(response.data)),
+        );
+      } catch (error) {
+        return Err<T, AppFailure>(
+          AppFailure.boundaryViolation(
+            message:
+                'Vendure response did not match the requested shape: $error',
+            violations: <FieldViolation>[
+              FieldViolation(
+                path: '/',
+                expected: 'a decodable GraphQL payload',
+                actual: error.runtimeType.toString(),
+              ),
+            ],
+          ),
+        );
+      }
+    });
+  }
+
+  /// Maps a GraphQL error envelope onto the v8 failure vocabulary.
+  AppFailure _failureFor(VendureResponse response) {
+    final first = response.errors.first;
+    final message = response.errors.map((error) => error.message).join('; ');
+    return switch (first.code) {
+      'UNAUTHENTICATED' => AppFailure.unauthenticated(
+        message: message,
+        code: first.code,
+      ),
+      'FORBIDDEN' => AppFailure.policyDenied(
+        message: message,
+        code: first.code,
+      ),
+      _ => AppFailure.unexpected(message: message, code: first.code),
+    };
+  }
+
+  /// The pipeline's terminal step: send one request over HTTP.
+  Future<Result<VendureResponse, AppFailure>> _send(
+    VendureRequest request,
+    ZfaContext context,
+  ) async {
+    final abort = context.abortFailure;
+    if (abort != null) {
+      return Err<VendureResponse, AppFailure>(abort);
+    }
+    final uri = config.endpointFor(context);
+    final body = jsonEncode(<String, Object?>{
+      'query': request.document,
+      'variables': request.variables,
+    });
+    final http.Response response;
+    try {
+      final pending = _httpClient
+          .post(
+            uri,
+            headers: <String, String>{
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+              ...request.headers,
+            },
+            body: body,
+          )
+          .timeout(config.timeout);
+      response = await _raceWithCancellation(pending, context);
+    } on TimeoutException {
+      return Err<VendureResponse, AppFailure>(
+        AppFailure.timeout(
+          message: 'Vendure did not answer within ${config.timeout.inSeconds}s',
+        ),
+      );
+    } on _VendureAbort catch (aborted) {
+      return Err<VendureResponse, AppFailure>(aborted.failure);
+    } on http.ClientException catch (error) {
+      return Err<VendureResponse, AppFailure>(
+        AppFailure.network(message: error.message, requestUri: uri),
+      );
+    } catch (error) {
+      return Err<VendureResponse, AppFailure>(
+        AppFailure.network(message: '$error', requestUri: uri),
+      );
+    }
+    return _read(response);
+  }
+
+  /// Races the in-flight request against [context]'s cancellation.
+  Future<http.Response> _raceWithCancellation(
+    Future<http.Response> pending,
+    ZfaContext context,
+  ) {
+    if (context.cancellation.isCancelled) {
+      return Future<http.Response>.error(
+        _VendureAbort(
+          context.abortFailure ??
+              AppFailure.cancelled(message: 'Vendure request cancelled'),
+        ),
+      );
+    }
+    final cancelled = context.cancellation.onCancel.then<http.Response>((_) {
+      throw _VendureAbort(
+        context.abortFailure ??
+            AppFailure.cancelled(message: 'Vendure request cancelled'),
+      );
+    });
+    return Future.any(<Future<http.Response>>[pending, cancelled]);
+  }
+
+  /// Reads one HTTP answer into the typed response or a typed failure.
+  Result<VendureResponse, AppFailure> _read(http.Response response) {
+    final status = response.statusCode;
+    final headers = <String, String>{
+      for (final entry in response.headers.entries)
+        entry.key.toLowerCase(): entry.value,
+    };
+    final Object? decoded;
+    try {
+      decoded = jsonDecode(response.body);
+    } on FormatException {
+      final nonJson =
+          'Vendure answered a non-JSON body'
+          ' (HTTP $status): ${_excerpt(response.body)}';
+      final byStatus = _statusFailure(status, nonJson, response);
+      if (byStatus != null) {
+        return Err<VendureResponse, AppFailure>(byStatus);
+      }
+      return Err<VendureResponse, AppFailure>(
+        AppFailure.boundaryViolation(
+          message: 'Vendure answered a non-JSON body (HTTP $status)',
+          violations: <FieldViolation>[
+            FieldViolation(
+              path: '/',
+              expected: 'a GraphQL JSON envelope',
+              actual: _excerpt(response.body),
+            ),
+          ],
+          code: '$status',
+        ),
+      );
+    }
+    if (decoded is! Map) {
+      final nonObject =
+          'Vendure answered a non-object JSON body'
+          ' (HTTP $status)';
+      final byStatus = _statusFailure(status, nonObject, response);
+      if (byStatus != null) {
+        return Err<VendureResponse, AppFailure>(byStatus);
+      }
+      return Err<VendureResponse, AppFailure>(
+        AppFailure.boundaryViolation(
+          message: 'Vendure answered a non-object JSON body (HTTP $status)',
+          violations: <FieldViolation>[
+            FieldViolation(
+              path: '/',
+              expected: 'a GraphQL JSON envelope object',
+              actual: decoded.runtimeType.toString(),
+            ),
+          ],
+          code: '$status',
+        ),
+      );
+    }
+    final envelope = <String, Object?>{
+      for (final entry in decoded.entries) entry.key.toString(): entry.value,
+    };
+    final errors = <VendureGraphqlError>[
+      for (final error in (envelope['errors'] as List?) ?? const <Object?>[])
+        if (error is Map)
+          VendureGraphqlError(
+            error['message']?.toString() ?? 'unknown GraphQL error',
+            path:
+                (error['path'] as List?)?.cast<Object?>() ?? const <Object?>[],
+            extensions: error['extensions'] is Map
+                ? <String, Object?>{
+                    for (final entry in (error['extensions'] as Map).entries)
+                      entry.key.toString(): entry.value,
+                  }
+                : const <String, Object?>{},
+          ),
+    ];
+    final rawData = envelope['data'];
+    final data = rawData is Map
+        ? <String, Object?>{
+            for (final entry in rawData.entries)
+              entry.key.toString(): entry.value,
+          }
+        : const <String, Object?>{};
+    final message = errors.isEmpty
+        ? 'Vendure answered HTTP $status'
+        : errors.map((error) => error.message).join('; ');
+    final byStatus = _statusFailure(status, message, response);
+    if (byStatus != null) {
+      return Err<VendureResponse, AppFailure>(byStatus);
+    }
+    return Ok<VendureResponse, AppFailure>(
+      VendureResponse(
+        data: data,
+        errors: errors,
+        headers: headers,
+        statusCode: status,
+      ),
+    );
+  }
+
+  /// The typed failure an HTTP [status] alone decides, or `null` when the
+  /// status is not one of the transport/auth statuses.
+  ///
+  /// It runs before and after JSON decoding on purpose: a 401/403/429/5xx
+  /// answer is classified by its status even when its body is empty, HTML or
+  /// otherwise undecodable, so retry and re-auth decisions never depend on
+  /// the body being a GraphQL envelope.
+  static AppFailure? _statusFailure(
+    int status,
+    String message,
+    http.Response response,
+  ) {
+    if (status == 401) {
+      return AppFailure.unauthenticated(message: message, code: '401');
+    }
+    if (status == 403) {
+      return AppFailure.policyDenied(message: message, code: '403');
+    }
+    if (status == 429) {
+      return AppFailure.rateLimit(message: message);
+    }
+    if (status >= 500) {
+      return AppFailure.network(
+        message: message,
+        statusCode: status,
+        requestUri: response.request?.url,
+      );
+    }
+    return null;
+  }
+
+  static String _excerpt(String body) =>
+      body.length <= 200 ? body : '${body.substring(0, 200)}…';
+}
+
+/// An internal abort raised when the context's cancellation wins the race.
+final class _VendureAbort implements Exception {
+  const _VendureAbort(this.failure);
+
+  final AppFailure failure;
+}

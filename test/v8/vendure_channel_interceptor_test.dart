@@ -1,0 +1,127 @@
+import 'package:test/test.dart';
+import 'package:vendure/v8.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
+
+const ZfaMarketContext _europe = ZfaMarketContext(
+  languageTag: 'de_AT',
+  countryCode: 'AT',
+  currencyCode: 'EUR',
+  timeZoneId: 'Europe/Vienna',
+  isRtl: false,
+);
+
+const VendureConfig _config = VendureConfig(
+  endpoint: 'https://shop.example.com/shop-api',
+  channelToken: 'channel-eu',
+  apiKey: 'key-1',
+  appCheckTokenProvider: _appCheck,
+);
+
+Future<String?> _appCheck(ZfaContext context) async => 'appcheck-1';
+
+void main() {
+  group('VendureChannelInterceptor', () {
+    final interceptor = VendureChannelInterceptor(config: _config);
+    final context = ZfaContext.root(market: _europe);
+
+    test(
+      'C1: stamps the channel, language, api-key and App Check headers',
+      () async {
+        final headers = await interceptor.headersFor(context);
+
+        expect(headers['vendure-token'], 'channel-eu');
+        expect(headers['Accept-Language'], 'de_AT');
+        expect(headers['vendure-api-key'], 'key-1');
+        expect(headers['X-Firebase-AppCheck'], 'appcheck-1');
+      },
+    );
+
+    test(
+      'C2: a context without a market still gets the channel headers',
+      () async {
+        final headers = await interceptor.headersFor(ZfaContext.root());
+
+        expect(headers['vendure-token'], 'channel-eu');
+        expect(headers.containsKey('Accept-Language'), isFalse);
+      },
+    );
+
+    test('C3: injects languageCode/currencyCode only when declared', () {
+      final declared = interceptor.variablesFor(
+        context,
+        r'query X($languageCode: LanguageCode, $currencyCode: String) { x }',
+        const <String, Object?>{'id': '1'},
+      );
+      expect(declared, <String, Object?>{
+        'id': '1',
+        'languageCode': 'de_AT',
+        'currencyCode': 'EUR',
+      });
+
+      final undeclared = interceptor.variablesFor(
+        context,
+        'query X { x }',
+        const <String, Object?>{'id': '1'},
+      );
+      expect(undeclared, <String, Object?>{'id': '1'});
+    });
+
+    test('C4: an explicit caller variable wins over the market', () {
+      final variables = interceptor.variablesFor(
+        context,
+        r'query X($languageCode: LanguageCode) { x }',
+        const <String, Object?>{'languageCode': 'en'},
+      );
+
+      expect(variables['languageCode'], 'en');
+    });
+
+    test('C5: the endpoint carries the market language', () {
+      final uri = _config.endpointFor(context);
+
+      expect(uri.queryParameters['languageCode'], 'de_AT');
+      expect(uri.path, '/shop-api');
+    });
+
+    test('C6: the market is read per call, never stored', () async {
+      final first = await interceptor.headersFor(context);
+      final second = await interceptor.headersFor(
+        ZfaContext.root(
+          market: const ZfaMarketContext(
+            languageTag: 'fr_FR',
+            countryCode: 'FR',
+            currencyCode: 'EUR',
+            timeZoneId: 'Europe/Paris',
+            isRtl: false,
+          ),
+        ),
+      );
+
+      expect(first['Accept-Language'], 'de_AT');
+      expect(second['Accept-Language'], 'fr_FR');
+    });
+
+    test('C7: a throwing App Check provider is a typed failure', () async {
+      final throwing = VendureChannelInterceptor(
+        config: VendureConfig(
+          endpoint: 'https://shop.example.com/shop-api',
+          appCheckTokenProvider: (context) async =>
+              throw StateError('app check unavailable'),
+        ),
+      );
+
+      final result = await throwing.intercept(
+        const VendureRequest(
+          kind: VendureOperationKind.query,
+          document: 'query { x }',
+        ),
+        context,
+        (input, ctx) async =>
+            const Ok<VendureResponse, AppFailure>(VendureResponse()),
+      );
+
+      expect(result.errorOrNull, isA<UnexpectedFailure>());
+      expect(result.errorOrNull!.message, contains('app check unavailable'));
+    });
+  });
+}

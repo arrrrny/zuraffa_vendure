@@ -1,12 +1,10 @@
 // Merged enum — superset of types/ and input_types/ variants
-import 'package:json_annotation/json_annotation.dart';
 
 enum LanguageCode {
   af,
   ak,
   am,
   ar,
-  @JsonValue('as')
   as_,
   az,
   be,
@@ -24,40 +22,29 @@ enum LanguageCode {
   cy,
   da,
   de,
-  @JsonValue('de_AT')
   deAt,
-  @JsonValue('de_CH')
   deCh,
   dz,
   ee,
   el,
   en,
-  @JsonValue('en_AU')
   enAu,
-  @JsonValue('en_CA')
   enCa,
-  @JsonValue('en_GB')
   enGb,
-  @JsonValue('en_US')
   enUs,
   eo,
   es,
-  @JsonValue('es_ES')
   esEs,
-  @JsonValue('es_MX')
   esMx,
   et,
   eu,
   fa,
-  @JsonValue('fa_AF')
   faAf,
   ff,
   fi,
   fo,
   fr,
-  @JsonValue('fr_CA')
   frCa,
-  @JsonValue('fr_CH')
   frCh,
   fy,
   ga,
@@ -76,7 +63,6 @@ enum LanguageCode {
   id,
   ig,
   ii,
-  @JsonValue('is')
   is_,
   it,
   ja,
@@ -113,7 +99,6 @@ enum LanguageCode {
   nd,
   ne,
   nl,
-  @JsonValue('nl_BE')
   nlBe,
   nn,
   ny,
@@ -124,15 +109,12 @@ enum LanguageCode {
   pl,
   ps,
   pt,
-  @JsonValue('pt_BR')
   ptBr,
-  @JsonValue('pt_PT')
   ptPt,
   qu,
   rm,
   rn,
   ro,
-  @JsonValue('ro_MD')
   roMd,
   ru,
   rw,
@@ -152,7 +134,6 @@ enum LanguageCode {
   su,
   sv,
   sw,
-  @JsonValue('sw_CD')
   swCd,
   ta,
   te,
@@ -174,9 +155,7 @@ enum LanguageCode {
   yi,
   yo,
   zh,
-  @JsonValue('zh_Hans')
   zhHans,
-  @JsonValue('zh_Hant')
   zhHant,
   zu,
 }
