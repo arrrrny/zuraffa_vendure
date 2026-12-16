@@ -70,17 +70,17 @@ class AuthOperations {
 
   TokenFetcher get getTokenFetcher => (params) {
     return getToken(
-      username: params['username'],
-      password: params['password'],
-      tokenName: params['tokenName'] ?? 'vendure-auth-token',
+      username: params['username'] as String,
+      password: params['password'] as String,
+      tokenName: params['tokenName'] as String? ?? 'vendure-auth-token',
     );
   };
 
   TokenFetcher get getTokenFirebaseFetcher => (params) {
     return getTokenFirebase(
-      uid: params['uid'],
-      jwt: params['jwt'],
-      tokenName: params['tokenName'] ?? 'vendure-auth-token',
+      uid: params['uid'] as String,
+      jwt: params['jwt'] as String,
+      tokenName: params['tokenName'] as String? ?? 'vendure-auth-token',
     );
   };
 

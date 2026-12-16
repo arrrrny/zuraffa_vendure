@@ -32,7 +32,7 @@ void main() {
       expect(adapter.requests, hasLength(1));
       final rec = adapter.requests.single;
       expect(rec.document, 'query getActiveOrder { activeOrder { id } }');
-      expect(rec.variables, const {});
+      expect(rec.variables, const <String, Object?>{});
       expect(rec.headers, const {'languageCode': 'en'});
       expect(rec.isMutation, isFalse);
       expect(rec.expectedDataType, 'activeOrder');

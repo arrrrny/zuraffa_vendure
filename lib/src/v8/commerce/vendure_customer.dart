@@ -1,0 +1,230 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+import 'package:zuraffa_core/runtime.dart';
+
+import '../../domain/entities/address/address.dart';
+import '../../domain/entities/current_user/current_user.dart';
+import '../../domain/entities/customer/customer.dart';
+import '../../domain/entities/order/order.dart';
+import 'vendure_commerce_decode.dart';
+import 'vendure_commerce_gateway.dart';
+import 'vendure_commerce_intent.dart';
+import 'vendure_commerce_operation.dart';
+import 'vendure_commerce_usecase.dart';
+import 'vendure_store_repository.dart';
+
+/// The customer domain: the signed-in customer, addresses and order history.
+///
+/// `activeCustomer` and `me` are store-backed (a cached entity answers
+/// without a request) and [watchActiveCustomer] is the reactive view over the
+/// same [ZfaStore]: it emits the cached customer, then one value per store
+/// change. A `WsGraphqlTransport`-driven push is the transport's job; this
+/// stream is transport-agnostic and works over the HTTP port too.
+final class VendureCustomer {
+  /// Wires the customer use cases over [gateway].
+  VendureCustomer({
+    required VendureCommerceGateway gateway,
+    required this.customerStore,
+    required this.currentUserStore,
+  }) : getActiveCustomer = VendureCachedUseCase<Customer>(
+         gateway: gateway,
+         operation: VendureCommerceOperation.activeCustomer,
+         repository: customerStore,
+         keyOf: (_) => activeCustomerKey,
+         decode: (payload) => _decodeNullable<Customer>(
+           payload,
+           'activeCustomer',
+           Customer.fromWire,
+         ),
+       ),
+       getCurrentUser = VendureCachedUseCase<CurrentUser>(
+         gateway: gateway,
+         operation: VendureCommerceOperation.currentUser,
+         repository: currentUserStore,
+         keyOf: (_) => currentUserKey,
+         decode: (payload) =>
+             _decodeNullable<CurrentUser>(payload, 'me', CurrentUser.fromWire),
+       ),
+       updateCustomer = VendureCommerceUseCase<Customer>(
+         gateway: gateway,
+         operation: VendureCommerceOperation.updateCustomer,
+         decode: (payload) {
+           final customer = commerceUnion(
+             commerceField(payload, 'updateCustomer'),
+             operation: 'updateCustomer',
+             decode: (success) => commerceEntity(
+               Customer.fromWire(success),
+               path: '/updateCustomer',
+             ),
+           );
+           customerStore.put(customer);
+           return customer;
+         },
+       ),
+       createAddress = VendureCommerceUseCase<Address>(
+         gateway: gateway,
+         operation: VendureCommerceOperation.createAddress,
+         decode: (payload) => commerceEntity(
+           Address.fromWire(commerceField(payload, 'createCustomerAddress')),
+           path: '/createCustomerAddress',
+         ),
+       ),
+       updateAddress = VendureCommerceUseCase<Address>(
+         gateway: gateway,
+         operation: VendureCommerceOperation.updateAddress,
+         decode: (payload) => commerceEntity(
+           Address.fromWire(commerceField(payload, 'updateCustomerAddress')),
+           path: '/updateCustomerAddress',
+         ),
+       ),
+       deleteAddress = VendureCommerceUseCase<bool>(
+         gateway: gateway,
+         operation: VendureCommerceOperation.deleteAddress,
+         decode: (payload) => payload['deleteCustomerAddress'] == true,
+       ),
+       getOrderHistory = VendureCommerceUseCase<List<Order>>(
+         gateway: gateway,
+         operation: VendureCommerceOperation.customerOrderHistory,
+         decode: (payload) {
+           final customer = commerceField(payload, 'activeCustomer');
+           final orders = commerceObject(
+             customer['orders'],
+             path: '/activeCustomer/orders',
+           );
+           final items = commerceList(
+             orders['items'],
+             path: '/activeCustomer/orders/items',
+           );
+           return <Order>[
+             for (var index = 0; index < items.length; index++)
+               commerceEntity(
+                 Order.fromWire(
+                   commerceObject(
+                     items[index],
+                     path: '/activeCustomer/orders/items[$index]',
+                   ),
+                 ),
+                 path: '/activeCustomer/orders/items[$index]',
+               ),
+           ];
+         },
+       ),
+       getAddresses = VendureCommerceUseCase<List<Address>>(
+         gateway: gateway,
+         operation: VendureCommerceOperation.customerAddresses,
+         decode: (payload) {
+           final customer = commerceField(payload, 'activeCustomer');
+           final addresses = commerceList(
+             customer['addresses'],
+             path: '/activeCustomer/addresses',
+           );
+           return <Address>[
+             for (var index = 0; index < addresses.length; index++)
+               commerceEntity(
+                 Address.fromWire(
+                   commerceObject(
+                     addresses[index],
+                     path: '/activeCustomer/addresses[$index]',
+                   ),
+                 ),
+                 path: '/activeCustomer/addresses[$index]',
+               ),
+           ];
+         },
+       ),
+       watchActiveCustomer = VendureCommerceStreamUseCase<Customer?>(
+         operation: VendureCommerceOperation.activeCustomer,
+         source: (_, _) => watchAsStream(
+           customerStore.watchAll(),
+           customerStore.store,
+         ).map((customers) => customers.isEmpty ? null : customers.first),
+       );
+
+  /// The stable store key the active customer is cached under.
+  static const String activeCustomerKey = 'active-customer';
+
+  /// The stable store key the current user is cached under.
+  static const String currentUserKey = 'current-user';
+
+  /// The store-backed customer cache.
+  final VendureStoreRepository<Customer> customerStore;
+
+  /// The store-backed current-user cache.
+  final VendureStoreRepository<CurrentUser> currentUserStore;
+
+  /// The signed-in customer, read through the store.
+  final VendureCachedUseCase<Customer> getActiveCustomer;
+
+  /// The signed-in user, read through the store.
+  final VendureCachedUseCase<CurrentUser> getCurrentUser;
+
+  /// Updates the customer's profile.
+  final VendureCommerceUseCase<Customer> updateCustomer;
+
+  /// Creates an address.
+  final VendureCommerceUseCase<Address> createAddress;
+
+  /// Updates an address.
+  final VendureCommerceUseCase<Address> updateAddress;
+
+  /// Deletes an address.
+  final VendureCommerceUseCase<bool> deleteAddress;
+
+  /// The customer's past orders.
+  final VendureCommerceUseCase<List<Order>> getOrderHistory;
+
+  /// The customer's saved addresses.
+  final VendureCommerceUseCase<List<Address>> getAddresses;
+
+  /// A reactive stream of the active customer, emitted on every store change.
+  final VendureCommerceStreamUseCase<Customer?> watchActiveCustomer;
+
+  /// Fetches the active customer (cache-first).
+  Future<Result<Customer, AppFailure>> activeCustomer({
+    bool refresh = false,
+    ZfaContext? context,
+  }) => getActiveCustomer(
+    const VendureCommerceIntent(VendureCommerceOperation.activeCustomer),
+    context ?? ZfaContext.root(),
+  );
+
+  /// Fetches the current user (cache-first).
+  Future<Result<CurrentUser, AppFailure>> currentUser({
+    bool refresh = false,
+    ZfaContext? context,
+  }) => getCurrentUser(
+    const VendureCommerceIntent(VendureCommerceOperation.currentUser),
+    context ?? ZfaContext.root(),
+  );
+
+  /// Updates the profile fields in [input].
+  Future<Result<Customer, AppFailure>> updateProfile(
+    Map<String, Object?> input, {
+    ZfaContext? context,
+  }) => updateCustomer(
+    VendureCommerceIntent(
+      VendureCommerceOperation.updateCustomer,
+      variables: <String, Object?>{'input': input},
+    ),
+    context ?? ZfaContext.root(),
+  );
+}
+
+/// Decodes the object under [field], or raises `notFound` when the server
+/// answered `null` (an anonymous session has no active customer).
+T _decodeNullable<T>(
+  VendureCommercePayload payload,
+  String field,
+  ZorphyBoundaryResult<T> Function(Map<String, Object?> wire) decode,
+) {
+  final raw = payload[field];
+  if (raw == null) {
+    throw AppFailure.notFound(
+      message: 'No $field in the response',
+      code: 'vendure.not_found',
+    );
+  }
+  return commerceEntity(
+    decode(commerceObject(raw, path: '/$field')),
+    path: '/$field',
+  );
+}

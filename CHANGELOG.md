@@ -1,5 +1,25 @@
 ## Unreleased
 
+- v8 commerce layer (issue #30): six typed domains over one
+  `VendureCommerceGateway` - `VendureAuth`, `VendureCatalog`, `VendureOrder`,
+  `VendureCustomer`, `VendureSystem` and `VendureCustomOperations`. Every
+  operation is a `ZfaUseCase`/`ZfaStreamUseCase` (the intent implements
+  `ZorphyIntentBase` and carries a canonical digest), entity reads go through
+  `ZfaStore`-backed `VendureStoreRepository`, keyed mutations deduplicate via
+  `ZfaIdempotencyStore`, the gateway composes `CircuitBreakerMiddleware` and
+  records to `ZfaFlightRecorder`, and order edits queue offline through
+  `ZfaSyncOutbox`.
+- Deterministic testing harness `package:vendure/testing.dart`:
+  `FakeVendureClient`, `InMemoryVendureServer`, `FakeGraphqlPort`,
+  `ZfaVirtualClock`-driven clocks and `VendureFixtures` (error-union, offline
+  and auth-rotation scenarios).
+- Quality gates: strict `analysis_options.yaml` (`strict-casts`,
+  `strict-inference`, `strict-raw-types`, `unawaited_futures`,
+  `cancel_subscriptions`), the `api.txt` public-surface golden
+  (`tool/extract_api.dart`), the commerce coverage floor
+  (`tool/check_coverage.dart`), the `zuraffa_mutation_gate` scope
+  (`mutation-scope.xml`) and SHA-pinned, least-privilege CI workflows.
+
 - Regenerated zorphy entities (zorphy 3.8.2): several collection fields
   (e.g. `Adjustment.data`) are now exposed as `Map.unmodifiable` instead of a
   mutable `Map.of` copy. Mutating one in place (`entity.data['x'] = …`)

@@ -351,8 +351,8 @@ class VendureUtils {
       'bool': false,
       'int': 0,
       'double': 0.0,
-      'List': [],
-      'Map': {},
+      'List': <Object?>[],
+      'Map': <String, Object?>{},
       'DateTime': DateTime.now().toIso8601String(),
     };
 

@@ -23,6 +23,7 @@
 library;
 
 export 'src/v8/canonical_scraper_config.dart';
+export 'src/v8/commerce/vendure_commerce.dart';
 export 'src/v8/mock_graphql_operations.dart';
 export 'src/v8/normalized_listing.dart';
 export 'src/v8/seller_key.dart';

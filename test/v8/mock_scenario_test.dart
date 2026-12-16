@@ -104,7 +104,7 @@ void main() {
       expect(ok.result.isPartial, isTrue);
       expect(ok.result.partialErrors.single.message, 'Field unavailable');
       expect(ok.result.partialErrors.single.path, ['activeOrder', 'state']);
-      expect(ok.result.value['activeOrder'], isA<Map>());
+      expect(ok.result.value['activeOrder'], isA<Map<Object?, Object?>>());
     });
   });
 

@@ -1,0 +1,447 @@
+import 'package:test/test.dart';
+import 'package:vendure/testing.dart';
+import 'package:vendure/vendure.dart';
+import 'package:zuraffa_core/runtime.dart';
+
+ZfaContext contextOf(FakeVendureClient client) =>
+    ZfaContext.root(clock: client.clock);
+
+T valueOf<T>(Result<T, AppFailure> result) => switch (result) {
+  Ok<T, AppFailure>(:final value) => value,
+  Err<T, AppFailure>(:final failure) => throw TestFailure('$failure'),
+};
+
+AppFailure failureOf<T>(Result<T, AppFailure> result) => switch (result) {
+  Ok<T, AppFailure>(:final value) => throw TestFailure(
+    'expected a failure, got $value',
+  ),
+  Err<T, AppFailure>(:final failure) => failure,
+};
+
+VendureCommerceIntent intentOf(
+  VendureCommerceOperation operation, [
+  Map<String, Object?> variables = const {},
+]) => VendureCommerceIntent(operation, variables: variables);
+
+void main() {
+  group('auth flows', () {
+    test('register, reset and email-change unions decode as success', () async {
+      final client = FakeVendureClient();
+      final auth = client.commerce.auth;
+      final ctx = contextOf(client);
+      const success = <String, Object?>{'__typename': 'Success'};
+      client.server.set('registerCustomerAccount', success);
+      client.server.set('requestPasswordReset', success);
+      client.server.set('updateCustomerPassword', success);
+      client.server.set('requestUpdateCustomerEmailAddress', success);
+      client.server.set('updateCustomerEmailAddress', success);
+      client.server.set('refreshCustomerVerification', success);
+      client.server.set('resetPassword', <String, Object?>{
+        '__typename': 'PasswordReset',
+      });
+      client.server.set('verifyCustomerAccount', VendureFixtures.currentUser());
+      client.server.set('setCustomerForOrder', VendureFixtures.orderWire());
+
+      expect(
+        valueOf(
+          await auth.register('a@b.c', ctx, firstName: 'A', lastName: 'B'),
+        ),
+        isTrue,
+      );
+      expect(
+        valueOf(
+          await auth.requestPasswordReset(
+            intentOf(VendureCommerceOperation.requestPasswordReset),
+            ctx,
+          ),
+        ),
+        isTrue,
+      );
+      expect(
+        valueOf(
+          await auth.resetPassword(
+            intentOf(VendureCommerceOperation.resetPassword),
+            ctx,
+          ),
+        ),
+        isTrue,
+      );
+      expect(
+        valueOf(
+          await auth.updateCustomerPassword(
+            intentOf(VendureCommerceOperation.updateCustomerPassword),
+            ctx,
+          ),
+        ),
+        isTrue,
+      );
+      expect(
+        valueOf(
+          await auth.requestUpdateCustomerEmailAddress(
+            intentOf(
+              VendureCommerceOperation.requestUpdateCustomerEmailAddress,
+            ),
+            ctx,
+          ),
+        ),
+        isTrue,
+      );
+      expect(
+        valueOf(
+          await auth.updateCustomerEmailAddress(
+            intentOf(VendureCommerceOperation.updateCustomerEmailAddress),
+            ctx,
+          ),
+        ),
+        isTrue,
+      );
+      expect(
+        valueOf(
+          await auth.refreshCustomerVerification(
+            intentOf(VendureCommerceOperation.refreshCustomerVerification),
+            ctx,
+          ),
+        ),
+        isTrue,
+      );
+      expect(
+        valueOf(
+          await auth.verifyCustomerAccount(
+            intentOf(VendureCommerceOperation.verifyCustomerAccount),
+            ctx,
+          ),
+        ).id,
+        'user-1',
+      );
+      expect(
+        valueOf(
+          await auth.upgradeGuest(
+            intentOf(VendureCommerceOperation.setCustomerForOrder),
+            ctx,
+          ),
+        ),
+        isNotEmpty,
+      );
+    });
+
+    test('a login union error is typed', () async {
+      final client = FakeVendureClient();
+      client.server.set('login', VendureFixtures.invalidCredentials());
+
+      final failure = failureOf(
+        await client.commerce.auth.loginNative(
+          'a@b.c',
+          'wrong',
+          contextOf(client),
+        ),
+      );
+
+      expect(failure, isA<UnauthenticatedFailure>());
+    });
+  });
+
+  group('catalog flows', () {
+    test('collections and facets pages decode into the store', () async {
+      final client = FakeVendureClient();
+      client.server.set(
+        'collections',
+        VendureFixtures.connection(<Map<String, Object?>>[
+          VendureFixtures.collectionWire(),
+        ]),
+      );
+
+      final page = valueOf(
+        await client.commerce.catalog.getCollections(
+          intentOf(VendureCommerceOperation.collections),
+          contextOf(client),
+        ),
+      );
+
+      expect(page.items, hasLength(1));
+      expect(client.commerce.catalog.collectionStore.cachedAll(), hasLength(1));
+    });
+
+    test('productBySlug writes the product into the store', () async {
+      final client = FakeVendureClient();
+      final product = VendureFixtures.product();
+      client.server.set('product', product.toWire());
+
+      final decoded = valueOf(
+        await client.commerce.catalog.productBySlug(product.slug),
+      );
+
+      expect(decoded.id, product.id);
+      expect(
+        client.commerce.catalog.productStore.cached(product.id),
+        isNotNull,
+      );
+    });
+  });
+
+  group('order flows', () {
+    test('orderByCode decodes the order', () async {
+      final client = FakeVendureClient();
+      final order = VendureFixtures.order();
+      client.server.set('orderByCode', order.toWire());
+
+      final decoded = valueOf(
+        await client.commerce.order.getOrderByCode(
+          intentOf(VendureCommerceOperation.orderByCode, <String, Object?>{
+            'code': order.code,
+          }),
+          contextOf(client),
+        ),
+      );
+
+      expect(decoded.id, order.id);
+    });
+
+    test('next order states decode as strings', () async {
+      final client = FakeVendureClient();
+      client.server.set('nextOrderStates', <String>['ArrangingPayment']);
+
+      final states = valueOf(
+        await client.commerce.order.getNextOrderStates(
+          intentOf(VendureCommerceOperation.nextOrderStates),
+          contextOf(client),
+        ),
+      );
+
+      expect(states, <String>['ArrangingPayment']);
+    });
+
+    test('every order mutation decodes and caches the order', () async {
+      final client = FakeVendureClient();
+      final order = VendureFixtures.order();
+      final order2 = VendureFixtures.order(seed: 1);
+      final wire = order.toWire();
+      final operations =
+          <VendureCommerceOperation, VendureCommerceUseCase<Order>>{
+            VendureCommerceOperation.adjustOrderLine:
+                client.commerce.order.adjustOrderLine,
+            VendureCommerceOperation.removeOrderLine:
+                client.commerce.order.removeOrderLine,
+            VendureCommerceOperation.removeAllOrderLines:
+                client.commerce.order.removeAllOrderLines,
+            VendureCommerceOperation.applyCoupon:
+                client.commerce.order.applyCoupon,
+            VendureCommerceOperation.removeCoupon:
+                client.commerce.order.removeCoupon,
+            VendureCommerceOperation.setShippingMethod:
+                client.commerce.order.setShippingMethod,
+            VendureCommerceOperation.setShippingAddress:
+                client.commerce.order.setShippingAddress,
+            VendureCommerceOperation.setBillingAddress:
+                client.commerce.order.setBillingAddress,
+            VendureCommerceOperation.addPayment:
+                client.commerce.order.addPayment,
+            VendureCommerceOperation.transitionOrderState:
+                client.commerce.order.transitionOrderState,
+          };
+      var seed = 0;
+      for (final entry in operations.entries) {
+        client.server.set(entry.key.rootField, wire);
+        final decoded = valueOf(
+          await entry.value(intentOf(entry.key), contextOf(client)),
+        );
+        expect(decoded.id, order.id, reason: entry.key.name);
+        seed++;
+      }
+      expect(seed, operations.length);
+      expect(client.commerce.order.orderStore.cachedAll(), isNotEmpty);
+      expect(order2.id, isNot(order.id));
+    });
+
+    registerErrorUnionTests();
+  });
+
+  group('customer flows', () {
+    test('updateProfile decodes the customer union', () async {
+      final client = FakeVendureClient();
+      final customer = VendureFixtures.customerWire();
+      client.server.set('updateCustomer', customer);
+
+      final decoded = valueOf(
+        await client.commerce.customer.updateProfile(<String, Object?>{
+          'firstName': 'A',
+        }),
+      );
+
+      expect(decoded.id, '${customer['id']}');
+      expect(client.commerce.customer.customerStore.cachedAll(), hasLength(1));
+    });
+
+    test('addresses decode from the creation and update mutations', () async {
+      final client = FakeVendureClient();
+      final address = VendureFixtures.address();
+      client.server.set('createCustomerAddress', address.toWire());
+      client.server.set('updateCustomerAddress', address.toWire());
+      client.server.set('deleteCustomerAddress', true);
+
+      final created = valueOf(
+        await client.commerce.customer.createAddress(
+          intentOf(VendureCommerceOperation.createAddress),
+          contextOf(client),
+        ),
+      );
+      final updated = valueOf(
+        await client.commerce.customer.updateAddress(
+          intentOf(VendureCommerceOperation.updateAddress),
+          contextOf(client),
+        ),
+      );
+      final deleted = valueOf(
+        await client.commerce.customer.deleteAddress(
+          intentOf(VendureCommerceOperation.deleteAddress),
+          contextOf(client),
+        ),
+      );
+
+      expect(created.id, address.id);
+      expect(updated.id, address.id);
+      expect(deleted, isTrue);
+    });
+
+    test('order history and addresses decode from activeCustomer', () async {
+      final client = FakeVendureClient();
+      client.server.set('activeCustomer', <String, Object?>{
+        'id': 'customer-1',
+        'orders': VendureFixtures.connection(<Map<String, Object?>>[
+          VendureFixtures.orderWire(),
+        ]),
+        'addresses': <Map<String, Object?>>[VendureFixtures.addressWire()],
+      });
+
+      final orders = valueOf(
+        await client.commerce.customer.getOrderHistory(
+          intentOf(VendureCommerceOperation.customerOrderHistory),
+          contextOf(client),
+        ),
+      );
+      final addresses = valueOf(
+        await client.commerce.customer.getAddresses(
+          intentOf(VendureCommerceOperation.customerAddresses),
+          contextOf(client),
+        ),
+      );
+
+      expect(orders, hasLength(1));
+      expect(addresses, hasLength(1));
+    });
+
+    test('currentUser decodes and caches the user', () async {
+      final client = FakeVendureClient();
+      client.server.set('me', VendureFixtures.currentUser());
+
+      final user = valueOf(await client.commerce.customer.currentUser());
+
+      expect(user.id, 'user-1');
+      expect(
+        client.commerce.customer.currentUserStore.cached('user-1'),
+        isNotNull,
+      );
+    });
+  });
+
+  group('system flows', () {
+    test('activeChannel decodes and caches the channel', () async {
+      final client = FakeVendureClient();
+      final channel = ChannelMockData.single(seed: 0);
+      client.server.set('activeChannel', channel.toWire());
+
+      final decoded = valueOf(
+        await client.commerce.system.activeChannel(refresh: true),
+      );
+
+      expect(decoded.id, channel.id);
+      expect(client.commerce.system.channelStore.cachedAll(), hasLength(1));
+    });
+
+    test('availableCountries decodes the country list', () async {
+      final client = FakeVendureClient();
+      final country = CountryMockData.single(seed: 0);
+      client.server.set('availableCountries', <Map<String, Object?>>[
+        country.toWire(),
+      ]);
+
+      final countries = valueOf(
+        await client.commerce.system.getAvailableCountries(
+          intentOf(VendureCommerceOperation.availableCountries),
+          contextOf(client),
+        ),
+      );
+
+      expect(countries.single.code, country.code);
+    });
+  });
+
+  group('fake port', () {
+    test('scripts responses and failures per operation', () async {
+      final port = FakeGraphqlPort();
+      const intent = VendureQueryIntent(operation: 'probe', document: '');
+      port.enqueue(
+        'probe',
+        const VendureRawResponse(data: <String, Object?>{'probe': 1}),
+      );
+
+      final answer = await port.send(intent);
+      expect(answer.data, <String, Object?>{'probe': 1});
+
+      port.enqueueFailure(
+        'probe',
+        const VendureTransportException('boom', isRetryable: false),
+      );
+      await expectLater(
+        port.send(intent),
+        throwsA(isA<VendureTransportException>()),
+      );
+      expect(port.count('probe'), 2);
+
+      port.clearScript();
+      final fallback = await port.send(intent);
+      expect(fallback.isWellFormed, isFalse);
+    });
+  });
+}
+
+void registerErrorUnionTests() {
+  test('an order modification error is a typed conflict', () async {
+    final client = FakeVendureClient();
+    client.server.set(
+      'adjustOrderLine',
+      VendureFixtures.errorUnion(
+        'OrderModificationError',
+        errorCode: 'ORDER_MODIFICATION_ERROR',
+      ),
+    );
+
+    final failure = failureOf(
+      await client.commerce.order.adjustOrderLine(
+        intentOf(VendureCommerceOperation.adjustOrderLine),
+        contextOf(client),
+      ),
+    );
+
+    expect(failure, isA<ConflictFailure>());
+  });
+
+  test('a forbidden union error is policy denied', () async {
+    final client = FakeVendureClient();
+    client.server.set(
+      'adjustOrderLine',
+      VendureFixtures.errorUnion(
+        'ForbiddenError',
+        errorCode: 'FORBIDDEN_ERROR',
+      ),
+    );
+
+    final failure = failureOf(
+      await client.commerce.order.adjustOrderLine(
+        intentOf(VendureCommerceOperation.adjustOrderLine),
+        contextOf(client),
+      ),
+    );
+
+    expect(failure, isA<PolicyDeniedFailure>());
+  });
+}

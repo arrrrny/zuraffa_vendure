@@ -197,7 +197,7 @@ void main() {
             'runtimeType': 'currentUser',
             'id': 'u-1',
             'identifier': 'me@zuzu.dev',
-            'channels': [],
+            'channels': <Object?>[],
           },
         },
       );

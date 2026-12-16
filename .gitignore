@@ -14,3 +14,7 @@ pubspec_overrides.yaml
 
 # Flutter build output
 build/
+
+# Mutation gate and coverage artifacts (local evidence, never committed)
+mutation-out/
+coverage/
