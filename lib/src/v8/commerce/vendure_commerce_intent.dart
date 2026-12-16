@@ -79,8 +79,15 @@ final class VendureCommerceIntent
   /// What kind of operation this intent is.
   VendureCommerceKind get effectiveKind => kind ?? operation.kind;
 
-  /// The envelope key the payload rides.
-  String get effectiveRootField => rootField ?? operation.rootField;
+  /// The envelope key the payload rides, or `null` when the whole `data`
+  /// object is the payload (a custom document that names no root field).
+  String? get effectiveRootField {
+    final override = rootField;
+    if (override != null) {
+      return override.isEmpty ? null : override;
+    }
+    return operation.rootField.isEmpty ? null : operation.rootField;
+  }
 
   /// Whether this request is a mutation.
   bool get isMutation => effectiveKind == VendureCommerceKind.mutation;

@@ -12063,7 +12063,7 @@ class VendureCommerceIntent
   constructor VendureCommerceIntent.new(VendureCommerceOperation operation, {String? customDocument, String? idempotencyKey, VendureCommerceKind? kind, String? operationName, bool refresh = false, String? rootField, Map<String, Object?> variables = const {}})
   field String document
   field String effectiveOperationName
-  field String effectiveRootField
+  field String? effectiveRootField
   field VendureCommerceKind effectiveKind
   field bool isMutation
   field bool isOfflineQueueable
