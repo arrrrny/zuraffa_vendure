@@ -113,7 +113,18 @@ final class VendureModule extends ZfaModule {
       sessionInterceptor: session,
       subscriptionPort: subscriptionPort,
     );
-    return session.restore();
+    final restored = await session.restore();
+    if (restored.errorOrNull != null) {
+      // A failed start must leave nothing running: otherwise the next
+      // start() short-circuits to Ok with no restored session and the
+      // transport stays open until stop().
+      _client = null;
+      final subscriptionModule = _subscriptionModule;
+      _subscriptionModule = null;
+      await subscriptionModule?.stop();
+      await _releaseTransport();
+    }
+    return restored;
   }
 
   @override

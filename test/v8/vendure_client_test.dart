@@ -6,6 +6,7 @@ import 'package:http/testing.dart';
 import 'package:test/test.dart';
 import 'package:vendure/v8.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
+import 'package:zuraffa_graphql/zuraffa_graphql.dart';
 
 const ZfaMarketContext _europe = ZfaMarketContext(
   languageTag: 'de_AT',
@@ -22,12 +23,51 @@ const VendureConfig _config = VendureConfig(
 
 final ZfaContext _context = ZfaContext.root(market: _europe);
 
+/// A subscription port that records what the client handed it.
+final class _RecordingSubscriptionPort implements GraphqlPort {
+  String? document;
+  Map<String, dynamic>? variables;
+  ZfaContext? context;
+
+  @override
+  Stream<Result<T, AppFailure>> subscribe<T>(
+    String document, {
+    Map<String, dynamic> variables = const <String, dynamic>{},
+    required ZfaContext context,
+    required T Function(Map<String, dynamic> data) parse,
+  }) {
+    this.document = document;
+    this.variables = variables;
+    this.context = context;
+    return Stream<Result<T, AppFailure>>.value(
+      Ok<T, AppFailure>(parse(<String, dynamic>{'ok': true})),
+    );
+  }
+
+  @override
+  Future<Result<T, AppFailure>> query<T>(
+    String document, {
+    Map<String, dynamic> variables = const <String, dynamic>{},
+    required ZfaContext context,
+    required T Function(Map<String, dynamic> data) parse,
+  }) => throw UnsupportedError('query is not the port under test');
+
+  @override
+  Future<Result<T, AppFailure>> mutate<T>(
+    String document, {
+    Map<String, dynamic> variables = const <String, dynamic>{},
+    required ZfaContext context,
+    required T Function(Map<String, dynamic> data) parse,
+  }) => throw UnsupportedError('mutate is not the port under test');
+}
+
 /// A client plus the session interceptor it runs, so a test can seed or read
 /// the session.
 ({VendureClient client, VendureSessionInterceptor session}) _build(
   MockClient httpClient, {
   VendureConfig config = _config,
   VendureMemoryCredentialStore? store,
+  GraphqlPort? subscriptionPort,
 }) {
   final session = VendureSessionInterceptor(
     credentialStore: store ?? VendureMemoryCredentialStore(),
@@ -39,6 +79,7 @@ final ZfaContext _context = ZfaContext.root(market: _europe);
       httpClient: httpClient,
       channelInterceptor: VendureChannelInterceptor(config: config),
       sessionInterceptor: session,
+      subscriptionPort: subscriptionPort,
     ),
     session: session,
   );
@@ -284,6 +325,95 @@ void main() {
 
       expect(first.client.session.value.authToken, 'first-token');
       expect(second.client.session.value.authToken, isNull);
+    });
+
+    test(
+      'K13: a subscription reaches the port with the market variables',
+      () async {
+        var httpCalled = false;
+        final port = _RecordingSubscriptionPort();
+        final built = _build(
+          MockClient((request) async {
+            httpCalled = true;
+            return http.Response('{"data": {"ok": true}}', 200);
+          }),
+          store: VendureMemoryCredentialStore(<String, String>{
+            'vendure.authToken': 'persisted',
+          }),
+          subscriptionPort: port,
+        );
+        await built.session.restore();
+
+        final results = await built.client
+            .subscribe<bool>(
+              r'subscription Watch($languageCode: LanguageCode) { ok }',
+              context: _context,
+              parse: (data) => data['ok'] as bool,
+            )
+            .toList();
+
+        expect(results.single.valueOrNull, isTrue);
+        expect(port.document, contains('Watch'));
+        expect(port.variables, <String, dynamic>{'languageCode': 'de_AT'});
+        expect(port.context, same(_context));
+        // The documented guest-only contract: a subscription never borrows
+        // the HTTP pipeline, so the session token cannot ride it.
+        expect(httpCalled, isFalse);
+      },
+    );
+
+    test(
+      'K14: a non-JSON 401 is unauthenticated, not a boundary violation',
+      () async {
+        final built = _build(
+          MockClient(
+            (request) async => http.Response('<html>login</html>', 401),
+          ),
+        );
+
+        final result = await built.client.query<bool>(
+          'query { ok }',
+          context: _context,
+          parse: (data) => data['ok'] as bool,
+        );
+
+        expect(result.errorOrNull, isA<UnauthenticatedFailure>());
+        expect(result.errorOrNull!.code, '401');
+        expect(result.errorOrNull!.isRetryable, isFalse);
+      },
+    );
+
+    test('K15: a non-JSON 429 is a rate-limit failure', () async {
+      final built = _build(
+        MockClient(
+          (request) async => http.Response('<html>slow down</html>', 429),
+        ),
+      );
+
+      final result = await built.client.query<bool>(
+        'query { ok }',
+        context: _context,
+        parse: (data) => data['ok'] as bool,
+      );
+
+      expect(result.errorOrNull, isA<RateLimitFailure>());
+    });
+
+    test('K16: a non-JSON 502 is a network failure', () async {
+      final built = _build(
+        MockClient(
+          (request) async => http.Response('<html>bad gateway</html>', 502),
+        ),
+      );
+
+      final result = await built.client.query<bool>(
+        'query { ok }',
+        context: _context,
+        parse: (data) => data['ok'] as bool,
+      );
+
+      expect(result.errorOrNull, isA<NetworkFailure>());
+      expect(result.errorOrNull!.isRetryable, isTrue);
     });
   });
 }

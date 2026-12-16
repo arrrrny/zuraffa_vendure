@@ -93,6 +93,15 @@ final class VendureClient implements GraphqlPort {
     parse,
   );
 
+  /// Runs [document] as a subscription through the WebSocket transport.
+  ///
+  /// The channel's market variables (`languageCode` / `currencyCode`) are
+  /// applied exactly as they are for a query. The subscription connection is
+  /// opened by [VendureModule] when the module starts, so the rotating session
+  /// token and the per-call headers do NOT cross this port: a subscription
+  /// runs as a guest, while queries and mutations carry the session. A
+  /// subscription that needs the authenticated identity must establish it on
+  /// the connection itself.
   @override
   Stream<Result<T, AppFailure>> subscribe<T>(
     String document, {
@@ -116,7 +125,7 @@ final class VendureClient implements GraphqlPort {
     }
     return port.subscribe(
       document,
-      variables: variables,
+      variables: _channelInterceptor.variablesFor(context, document, variables),
       context: context,
       parse: parse,
     );
@@ -259,6 +268,13 @@ final class VendureClient implements GraphqlPort {
     try {
       decoded = jsonDecode(response.body);
     } on FormatException {
+      final nonJson =
+          'Vendure answered a non-JSON body'
+          ' (HTTP $status): ${_excerpt(response.body)}';
+      final byStatus = _statusFailure(status, nonJson, response);
+      if (byStatus != null) {
+        return Err<VendureResponse, AppFailure>(byStatus);
+      }
       return Err<VendureResponse, AppFailure>(
         AppFailure.boundaryViolation(
           message: 'Vendure answered a non-JSON body (HTTP $status)',
@@ -274,6 +290,13 @@ final class VendureClient implements GraphqlPort {
       );
     }
     if (decoded is! Map) {
+      final nonObject =
+          'Vendure answered a non-object JSON body'
+          ' (HTTP $status)';
+      final byStatus = _statusFailure(status, nonObject, response);
+      if (byStatus != null) {
+        return Err<VendureResponse, AppFailure>(byStatus);
+      }
       return Err<VendureResponse, AppFailure>(
         AppFailure.boundaryViolation(
           message: 'Vendure answered a non-object JSON body (HTTP $status)',
@@ -316,29 +339,9 @@ final class VendureClient implements GraphqlPort {
     final message = errors.isEmpty
         ? 'Vendure answered HTTP $status'
         : errors.map((error) => error.message).join('; ');
-    if (status == 401) {
-      return Err<VendureResponse, AppFailure>(
-        AppFailure.unauthenticated(message: message, code: '401'),
-      );
-    }
-    if (status == 403) {
-      return Err<VendureResponse, AppFailure>(
-        AppFailure.policyDenied(message: message, code: '403'),
-      );
-    }
-    if (status == 429) {
-      return Err<VendureResponse, AppFailure>(
-        AppFailure.rateLimit(message: message),
-      );
-    }
-    if (status >= 500) {
-      return Err<VendureResponse, AppFailure>(
-        AppFailure.network(
-          message: message,
-          statusCode: status,
-          requestUri: response.request?.url,
-        ),
-      );
+    final byStatus = _statusFailure(status, message, response);
+    if (byStatus != null) {
+      return Err<VendureResponse, AppFailure>(byStatus);
     }
     return Ok<VendureResponse, AppFailure>(
       VendureResponse(
@@ -348,6 +351,37 @@ final class VendureClient implements GraphqlPort {
         statusCode: status,
       ),
     );
+  }
+
+  /// The typed failure an HTTP [status] alone decides, or `null` when the
+  /// status is not one of the transport/auth statuses.
+  ///
+  /// It runs before and after JSON decoding on purpose: a 401/403/429/5xx
+  /// answer is classified by its status even when its body is empty, HTML or
+  /// otherwise undecodable, so retry and re-auth decisions never depend on
+  /// the body being a GraphQL envelope.
+  static AppFailure? _statusFailure(
+    int status,
+    String message,
+    http.Response response,
+  ) {
+    if (status == 401) {
+      return AppFailure.unauthenticated(message: message, code: '401');
+    }
+    if (status == 403) {
+      return AppFailure.policyDenied(message: message, code: '403');
+    }
+    if (status == 429) {
+      return AppFailure.rateLimit(message: message);
+    }
+    if (status >= 500) {
+      return AppFailure.network(
+        message: message,
+        statusCode: status,
+        requestUri: response.request?.url,
+      );
+    }
+    return null;
   }
 
   static String _excerpt(String body) =>

@@ -71,7 +71,16 @@ final class VendureChannelInterceptor
     ZfaContext context,
     ZfaNext<VendureRequest, VendureResponse> next,
   ) async {
-    final headers = await headersFor(context);
+    final Map<String, String> headers;
+    try {
+      headers = await headersFor(context);
+    } catch (error, stackTrace) {
+      // A throwing App Check provider must not escape the port raw: the
+      // pipeline only converts aborts and AppFailures, so normalize it here.
+      return Err<VendureResponse, AppFailure>(
+        AppFailure.from(error, stackTrace),
+      );
+    }
     final enriched = input.copyWith(
       headers: headers,
       variables: variablesFor(context, input.document, input.variables),

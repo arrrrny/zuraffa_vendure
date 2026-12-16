@@ -9,6 +9,23 @@ const VendureConfig _config = VendureConfig(
   channelToken: 'channel-eu',
 );
 
+/// A credential store whose read fails, as a locked keychain does.
+final class _FailingReadCredentialStore implements SecureCredentialService {
+  @override
+  Future<Result<String?, AppFailure>> read(String key) async =>
+      Err<String?, AppFailure>(
+        AppFailure.unexpected(message: 'keychain locked', code: 'locked'),
+      );
+
+  @override
+  Future<Result<void, AppFailure>> write(String key, String secret) async =>
+      const Ok<void, AppFailure>(null);
+
+  @override
+  Future<Result<void, AppFailure>> delete(String key) async =>
+      const Ok<void, AppFailure>(null);
+}
+
 void main() {
   group('VendureModule', () {
     test('M1: start builds the client and restores the session', () async {
@@ -104,6 +121,27 @@ void main() {
       expect(second.client.config.channelToken, 'channel-us');
       await first.stop();
       await second.stop();
+    });
+
+    test('M6: a failed restore leaves the module stopped', () async {
+      final module = VendureModule(
+        config: _config,
+        httpClient: MockClient(
+          (request) async => http.Response('{"data": {}}', 200),
+        ),
+        credentialStore: _FailingReadCredentialStore(),
+      );
+
+      final first = await module.start(ZfaContext.root());
+
+      expect(first.errorOrNull, isNotNull);
+      expect(() => module.client, throwsStateError);
+      // The next start must rebuild instead of short-circuiting to Ok with no
+      // restored session.
+      final second = await module.start(ZfaContext.root());
+      expect(second.errorOrNull, isNotNull);
+      expect(() => module.client, throwsStateError);
+      await module.stop();
     });
   });
 }
