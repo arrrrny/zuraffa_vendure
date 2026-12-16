@@ -1,5 +1,13 @@
 ## Unreleased
 
+- v8 runtime rewrite (issue #29): the static `Vendure` facade, the legacy
+  datasource/repository/operation tree and the duplicated `Vendure*` kernel
+  clones are gone. The public surface is the instance-scoped `VendureClient`
+  owned by `VendureModule`, with `VendureChannelInterceptor` and
+  `VendureSessionInterceptor` running on `zuraffa_core`'s
+  `ZfaContext`/`ZfaMarketContext`/`Result`/`AppFailure`/`ZfaSignal` and
+  `zuraffa_graphql`'s `GraphqlPort`. `graphql_plus` and `json_annotation` are
+  no longer direct dependencies. The Zorphy v3 entity vocabulary is kept.
 - Regenerated zorphy entities (zorphy 3.8.2): several collection fields
   (e.g. `Adjustment.data`) are now exposed as `Map.unmodifiable` instead of a
   mutable `Map.of` copy. Mutating one in place (`entity.data['x'] = …`)
