@@ -1,6 +1,7 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/durable.dart';
 import 'package:zuraffa_core/runtime.dart';
+import 'package:zuraffa_graphql/zuraffa_graphql.dart' show GraphqlPort;
 
 import '../../domain/entities/channel/channel.dart';
 import '../../domain/entities/collection/collection.dart';
@@ -9,10 +10,6 @@ import '../../domain/entities/customer/customer.dart';
 import '../../domain/entities/facet/facet.dart';
 import '../../domain/entities/order/order.dart';
 import '../../domain/entities/product/product.dart';
-import '../seller_key.dart';
-import '../vendure_transport.dart';
-import '../vendure_v8_datasource.dart';
-import '../vendure_wire.dart' show maxSupportedScraperConfigSchemaVersion;
 import 'vendure_auth.dart';
 import 'vendure_auth_session.dart';
 import 'vendure_catalog.dart';
@@ -61,18 +58,13 @@ final class VendureCommerce {
     required this.custom,
   });
 
-  /// Builds the commerce layer over [transport].
+  /// Builds the commerce layer over [port].
   ///
   /// Pass [store] only when it was built over a registry carrying the
   /// descriptors of [defaultCommerceDescriptors]; otherwise the composition
   /// root mints the store itself.
   factory VendureCommerce.create({
-    required VendureTransport transport,
-    required SellerKey sellerKey,
-    required String currency,
-    int schemaVersion = maxSupportedScraperConfigSchemaVersion,
-    VendureRetryPolicy retry = const VendureRetryPolicy(),
-    VendureClock clock = const VendureClock.system(),
+    required GraphqlPort port,
     ZfaClock kernelClock = const ZfaSystemClock(),
     ZfaStore? store,
     VendureAuthSession? session,
@@ -86,19 +78,23 @@ final class VendureCommerce {
     final resolvedStore =
         store ??
         ZfaStore(registry: ZfaTypeRegistry(defaultCommerceDescriptors));
+    for (final descriptor in defaultCommerceDescriptors) {
+      if (!resolvedStore.registry.contains(descriptor.typeName)) {
+        throw ArgumentError.value(
+          store,
+          'store',
+          'The store registry has no descriptor for "${descriptor.typeName}"; '
+              'build it over defaultCommerceDescriptors.',
+        );
+      }
+    }
     final resolvedSession = session ?? VendureAuthSession();
     final gateway = VendureCommerceGateway(
-      transport: transport,
-      sellerKey: sellerKey,
-      currency: currency,
-      schemaVersion: schemaVersion,
-      retry: retry,
-      clock: clock,
+      port: port,
       kernelClock: kernelClock,
       middlewares: middlewares,
       flightRecorder: flightRecorder,
       idempotency: idempotency,
-      session: resolvedSession,
     );
     final products = VendureStoreRepository<Product>(
       store: resolvedStore,

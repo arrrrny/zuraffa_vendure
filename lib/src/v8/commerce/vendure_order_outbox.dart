@@ -121,6 +121,11 @@ final class VendureOrderOutbox {
                 as Ok<ZfaOutboxDrain<QueuedOrderMutation, String>, AppFailure>)
             .value;
     var pushed = 0;
+    final pushedPatches = <String, ZorphyPatch<QueuedOrderMutation>>{};
+    final pushedEntries = <ZfaOutboxEntry>[];
+    final entryByRequestId = <String, ZfaOutboxEntry>{
+      for (final entry in drain.entries) entry.requestId: entry,
+    };
     for (final entry in drain.patches.entries) {
       final mutation = entry.value.apply(_base);
       final operation = VendureCommerceOperation.values
@@ -142,10 +147,24 @@ final class VendureOrderOutbox {
       final intent = VendureCommerceIntent(
         operation,
         variables: mutation.variables?.cast<String, Object?>() ?? const {},
-        idempotencyKey: mutation.idempotencyKey,
+        // An entry queued without an explicit key is identified by the queue's
+        // request id: carrying it makes a re-send deduplicable instead of a
+        // second side effect.
+        idempotencyKey: mutation.idempotencyKey ?? entry.key,
       );
       final outcome = await push(intent);
       if (outcome case Err<void, AppFailure>(:final failure)) {
+        // Retire the subset that already landed BEFORE stamping the retry:
+        // recordAttempt touches every pending entry, so an un-retired pushed
+        // entry would be re-sent on the next drain.
+        if (pushedEntries.isNotEmpty) {
+          await outbox.retire(
+            ZfaOutboxDrain<QueuedOrderMutation, String>(
+              patches: pushedPatches,
+              entries: pushedEntries,
+            ),
+          );
+        }
         await outbox.recordAttempt(
           failure: failure,
           nextRetryAtMillis:
@@ -153,6 +172,9 @@ final class VendureOrderOutbox {
         );
         return Err<int, AppFailure>(failure);
       }
+      pushedPatches[entry.key] = entry.value;
+      final drained = entryByRequestId[entry.key];
+      if (drained != null) pushedEntries.add(drained);
       pushed++;
     }
     await outbox.retire(drain);

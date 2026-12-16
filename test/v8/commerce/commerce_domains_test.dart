@@ -111,7 +111,7 @@ void main() {
             ctx,
           ),
         ).id,
-        'user-1',
+        'id-0',
       );
       expect(
         valueOf(
@@ -119,7 +119,7 @@ void main() {
             intentOf(VendureCommerceOperation.setCustomerForOrder),
             ctx,
           ),
-        ),
+        ).id,
         isNotEmpty,
       );
     });
@@ -213,7 +213,6 @@ void main() {
     test('every order mutation decodes and caches the order', () async {
       final client = FakeVendureClient();
       final order = VendureFixtures.order();
-      final order2 = VendureFixtures.order(seed: 1);
       final wire = order.toWire();
       final operations =
           <VendureCommerceOperation, VendureCommerceUseCase<Order>>{
@@ -238,18 +237,14 @@ void main() {
             VendureCommerceOperation.transitionOrderState:
                 client.commerce.order.transitionOrderState,
           };
-      var seed = 0;
       for (final entry in operations.entries) {
         client.server.set(entry.key.rootField, wire);
         final decoded = valueOf(
           await entry.value(intentOf(entry.key), contextOf(client)),
         );
         expect(decoded.id, order.id, reason: entry.key.name);
-        seed++;
       }
-      expect(seed, operations.length);
       expect(client.commerce.order.orderStore.cachedAll(), isNotEmpty);
-      expect(order2.id, isNot(order.id));
     });
 
     registerErrorUnionTests();
@@ -335,26 +330,30 @@ void main() {
 
       final user = valueOf(await client.commerce.customer.currentUser());
 
-      expect(user.id, 'user-1');
+      expect(user?.id, 'id-0');
       expect(
-        client.commerce.customer.currentUserStore.cached('user-1'),
+        client.commerce.customer.currentUserStore.cached('id-0'),
         isNotNull,
       );
     });
   });
 
   group('system flows', () {
-    test('activeChannel decodes and caches the channel', () async {
+    test('activeChannel decodes, caches and refreshes the channel', () async {
       final client = FakeVendureClient();
       final channel = ChannelMockData.single(seed: 0);
       client.server.set('activeChannel', channel.toWire());
 
-      final decoded = valueOf(
-        await client.commerce.system.activeChannel(refresh: true),
-      );
+      final decoded = valueOf(await client.commerce.system.activeChannel());
 
       expect(decoded.id, channel.id);
       expect(client.commerce.system.channelStore.cachedAll(), hasLength(1));
+
+      valueOf(await client.commerce.system.activeChannel());
+      expect(client.port.count('activeChannel'), 1);
+
+      valueOf(await client.commerce.system.activeChannel(refresh: true));
+      expect(client.port.count('activeChannel'), 2);
     });
 
     test('availableCountries decodes the country list', () async {
@@ -376,30 +375,34 @@ void main() {
   });
 
   group('fake port', () {
-    test('scripts responses and failures per operation', () async {
+    test('scripts responses and failures per root field', () async {
       final port = FakeGraphqlPort();
-      const intent = VendureQueryIntent(operation: 'probe', document: '');
-      port.enqueue(
-        'probe',
-        const VendureRawResponse(data: <String, Object?>{'probe': 1}),
-      );
+      final context = ZfaContext.root();
+      port.enqueue('probe', const <String, Object?>{'probe': 1});
 
-      final answer = await port.send(intent);
-      expect(answer.data, <String, Object?>{'probe': 1});
+      final answer = await port.query<Map<String, Object?>>(
+        'query Probe { probe }',
+        context: context,
+        parse: (data) => data,
+      );
+      expect(answer.valueOrNull, <String, Object?>{'probe': 1});
 
-      port.enqueueFailure(
-        'probe',
-        const VendureTransportException('boom', isRetryable: false),
+      port.enqueueFailure('probe', AppFailure.network(message: 'boom'));
+      final failure = await port.query<Map<String, Object?>>(
+        'query Probe { probe }',
+        context: context,
+        parse: (data) => data,
       );
-      await expectLater(
-        port.send(intent),
-        throwsA(isA<VendureTransportException>()),
-      );
+      expect(failure.errorOrNull, isA<NetworkFailure>());
       expect(port.count('probe'), 2);
 
       port.clearScript();
-      final fallback = await port.send(intent);
-      expect(fallback.isWellFormed, isFalse);
+      final fallback = await port.query<Map<String, Object?>>(
+        'query Probe { probe }',
+        context: context,
+        parse: (data) => data,
+      );
+      expect(fallback.errorOrNull, isA<NotFoundFailure>());
     });
   });
 }

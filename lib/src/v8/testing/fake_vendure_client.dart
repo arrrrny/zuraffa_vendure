@@ -1,10 +1,8 @@
 import 'package:zuraffa_core/durable.dart';
+import 'package:zuraffa_core/runtime.dart';
 import 'package:zuraffa_core/testing.dart';
 
 import '../commerce/vendure_commerce.dart';
-import '../seller_key.dart';
-import '../vendure_transport.dart';
-import '../vendure_v8_datasource.dart' show VendureClock;
 import 'fake_graphql_port.dart';
 import 'in_memory_vendure_server.dart';
 
@@ -12,7 +10,7 @@ import 'in_memory_vendure_server.dart';
 ///
 /// One [FakeVendureClient] is one app: a scriptable [FakeGraphqlPort] in
 /// front of an [InMemoryVendureServer], a [ZfaVirtualClock] driving both the
-/// kernel and the v8 dispatch clock, a [ZfaStore] for the repositories, an
+/// kernel and the port's latency, a [ZfaStore] for the repositories, an
 /// offline queue and an idempotency store. Nothing here opens a socket or
 /// reads the wall clock, so a checkout or retry test is deterministic.
 final class FakeVendureClient {
@@ -28,11 +26,6 @@ final class FakeVendureClient {
 
   /// Builds the client.
   factory FakeVendureClient({
-    SellerKey sellerKey = const SellerKey(
-      channelId: 'ch-test',
-      sellerId: 'test-seller',
-    ),
-    String currency = 'USD',
     ZfaVirtualClock? clock,
     ZfaStore? store,
     InMemoryOutboxStorage? outboxStorage,
@@ -41,8 +34,12 @@ final class FakeVendureClient {
   }) {
     final resolvedClock = clock ?? ZfaVirtualClock(0);
     final server = InMemoryVendureServer();
-    final port = FakeGraphqlPort(handler: server.handle);
     final session = VendureAuthSession();
+    final port = FakeGraphqlPort(
+      handler: server.handle,
+      clock: resolvedClock,
+      tokenProvider: () => session.token,
+    );
     final resolvedStore =
         store ??
         ZfaStore(registry: ZfaTypeRegistry(defaultCommerceDescriptors));
@@ -54,10 +51,7 @@ final class FakeVendureClient {
       ),
     );
     final commerce = VendureCommerce.create(
-      transport: port,
-      sellerKey: sellerKey,
-      currency: currency,
-      clock: VendureClock.fixed(resolvedClock.now),
+      port: port,
       kernelClock: resolvedClock,
       store: resolvedStore,
       session: session,
@@ -93,7 +87,7 @@ final class FakeVendureClient {
   /// The in-memory shop.
   final InMemoryVendureServer server;
 
-  /// The scriptable transport.
+  /// The scriptable GraphQL port.
   final FakeGraphqlPort port;
 
   /// The rotating credential.
@@ -108,11 +102,11 @@ final class FakeVendureClient {
   /// The six domains wired together.
   final VendureCommerce commerce;
 
-  /// Makes every send fail with a retryable transport error.
+  /// Makes every call fail with a retryable network failure.
   void goOffline() {
-    port.offlineError = const VendureTransportException(
-      'Network is unreachable',
-      isRetryable: true,
+    port.offlineError = AppFailure.network(
+      message: 'Network is unreachable',
+      code: 'vendure.offline',
     );
   }
 

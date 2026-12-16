@@ -2,6 +2,7 @@ import '../../domain/entities/address/address.dart';
 import '../../domain/entities/collection/collection.dart';
 import '../../domain/entities/country/country.dart';
 import '../../domain/entities/customer/customer.dart';
+import '../../domain/entities/current_user/current_user.dart';
 import '../../domain/entities/enums/currency_code.dart';
 import '../../domain/entities/enums/order_type.dart';
 import '../../domain/entities/history_entry_list/history_entry_list.dart';
@@ -115,17 +116,6 @@ final class VendureFixtures {
   );
 
   /// A `CurrentUser` auth success branch.
-  static Map<String, Object?> currentUser({String id = 'user-1'}) =>
-      <String, Object?>{
-        '__typename': 'CurrentUser',
-        'id': id,
-        'identifier': 'shopper@example.com',
-        'channels': <Map<String, Object?>>[
-          <String, Object?>{
-            'id': 'channel-1',
-            'token': 'channel-token',
-            'code': 'default',
-          },
-        ],
-      };
+  static Map<String, Object?> currentUser({int seed = 0}) =>
+      CurrentUserMockData.single(seed: seed).toWire();
 }

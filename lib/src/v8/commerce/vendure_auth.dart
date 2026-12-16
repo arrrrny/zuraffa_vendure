@@ -1,6 +1,7 @@
 import 'package:zuraffa_core/runtime.dart';
 
 import '../../domain/entities/current_user/current_user.dart';
+import '../../domain/entities/order/order.dart';
 import 'vendure_auth_session.dart';
 import 'vendure_commerce_decode.dart';
 import 'vendure_commerce_gateway.dart';
@@ -135,13 +136,16 @@ final class VendureAuth {
            'refreshCustomerVerification',
          ),
        ),
-       upgradeGuest = VendureCommerceUseCase<Map<String, Object?>>(
+       upgradeGuest = VendureCommerceUseCase<Order>(
          gateway: gateway,
          operation: VendureCommerceOperation.setCustomerForOrder,
          decode: (payload) => commerceUnion(
            commerceField(payload, 'setCustomerForOrder'),
            operation: 'setCustomerForOrder',
-           decode: (success) => success,
+           decode: (success) => commerceEntity(
+             Order.fromWire(success),
+             path: '/setCustomerForOrder',
+           ),
          ),
        );
 
@@ -185,7 +189,7 @@ final class VendureAuth {
   final VendureCommerceUseCase<bool> refreshCustomerVerification;
 
   /// Assigns the signed-in customer to the active order (the guest upgrade).
-  final VendureCommerceUseCase<Map<String, Object?>> upgradeGuest;
+  final VendureCommerceUseCase<Order> upgradeGuest;
 
   /// Authenticates with native credentials, caches the user and rotates the
   /// session token supplied by [renewToken].

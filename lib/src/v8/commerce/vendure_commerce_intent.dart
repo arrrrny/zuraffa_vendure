@@ -18,6 +18,8 @@ final class VendureCommerceIntent
     this.rootField,
     this.customDocument,
     this.kind,
+    this.operationName,
+    this.refresh = false,
   });
 
   /// An intent for a caller-supplied document (the custom-operations escape
@@ -28,6 +30,7 @@ final class VendureCommerceIntent
     Map<String, Object?> variables = const {},
     String? idempotencyKey,
     VendureCommerceKind kind = VendureCommerceKind.query,
+    String? operationName,
   }) : this(
          VendureCommerceOperation.custom,
          variables: variables,
@@ -35,6 +38,7 @@ final class VendureCommerceIntent
          rootField: rootField,
          customDocument: document,
          kind: kind,
+         operationName: operationName,
        );
 
   /// The operation this intent asks for.
@@ -60,6 +64,15 @@ final class VendureCommerceIntent
   /// [VendureCommerceOperation.custom] with this set).
   final VendureCommerceKind? kind;
 
+  /// The GraphQL operation name for a custom document.
+  ///
+  /// Two custom documents share [VendureCommerceOperation.custom], so without
+  /// this name logs and flight records cannot tell them apart.
+  final String? operationName;
+
+  /// Whether a cache-first use case must bypass its cache for this request.
+  final bool refresh;
+
   /// The GraphQL document to execute.
   String get document => customDocument ?? operation.document;
 
@@ -70,7 +83,10 @@ final class VendureCommerceIntent
   String get effectiveRootField => rootField ?? operation.rootField;
 
   /// Whether this request is a mutation.
-  bool get isMutation => operation.isMutation;
+  bool get isMutation => effectiveKind == VendureCommerceKind.mutation;
+
+  /// The operation name as logs and flight records should read it.
+  String get effectiveOperationName => operationName ?? operation.name;
 
   /// Whether the intent can be queued while offline.
   bool get isOfflineQueueable => operation.offlineQueueable;
@@ -82,22 +98,26 @@ final class VendureCommerceIntent
 
   @override
   String toString() =>
-      'VendureCommerceIntent(${operation.name}'
+      'VendureCommerceIntent($effectiveOperationName'
       '${idempotencyKey == null ? '' : ', key: $idempotencyKey'})';
 
   /// The wire form the flight recorder redacts and stores.
   @override
   Map<String, Object?> toWire() => <String, Object?>{
     'operation': operation.name,
+    'operationName': effectiveOperationName,
+    'kind': effectiveKind.name,
     'rootField': effectiveRootField,
     'variables': variables,
+    if (customDocument != null) 'customDocument': customDocument,
     if (idempotencyKey != null) 'idempotencyKey': idempotencyKey,
   };
 
   /// The canonical digest of this intent's meaning.
   ///
-  /// Two intents for the same operation with the same variables digest
-  /// identically, so a replay is recognized by meaning, never by identity.
+  /// Two intents for the same operation, root field, variables and
+  /// idempotency key digest identically, so a replay is recognized by what the
+  /// request means, never by the object's identity.
   @override
   String intentDigest() => zfaCanonicalDigest(<String, Object?>{
     'operation': operation.name,

@@ -24,6 +24,17 @@ Map<String, Object?> pruneNulls(Map<String, Object?> values) =>
     };
 
 /// Decodes a `{items, totalItems}` connection into a [VendurePage].
+Object _principalId(VendureCommerceIntent intent) {
+  final id = intent.variables['id'];
+  if (id == null) {
+    throw AppFailure.unexpected(
+      message: 'The ${intent.operation.name} intent carries no id variable',
+      code: 'vendure.missing_id',
+    );
+  }
+  return id;
+}
+
 VendurePage<T> decodeConnection<T>(
   Map<String, Object?> connection, {
   required String path,
@@ -76,7 +87,7 @@ final class VendureCatalog {
          gateway: gateway,
          operation: VendureCommerceOperation.productById,
          repository: productStore,
-         keyOf: (intent) => intent.variables['id']!,
+         keyOf: (intent) => _principalId(intent),
          decode: (payload) =>
              _decodeOne<Product>(payload, 'product', Product.fromWire),
        ),
@@ -125,7 +136,7 @@ final class VendureCatalog {
          gateway: gateway,
          operation: VendureCommerceOperation.facet,
          repository: facetStore,
-         keyOf: (intent) => intent.variables['id']!,
+         keyOf: (intent) => _principalId(intent),
          decode: (payload) =>
              _decodeOne<Facet>(payload, 'facet', Facet.fromWire),
        ),

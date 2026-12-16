@@ -36,6 +36,7 @@ final class VendureSystem {
          operation: VendureCommerceOperation.activeChannel,
          repository: channelStore,
          keyOf: (_) => activeChannelKey,
+         singleton: true,
          decode: (payload) => commerceEntity(
            Channel.fromWire(commerceField(payload, 'activeChannel')),
            path: '/activeChannel',
@@ -119,7 +120,10 @@ final class VendureSystem {
     bool refresh = false,
     ZfaContext? context,
   }) => getActiveChannel(
-    const VendureCommerceIntent(VendureCommerceOperation.activeChannel),
+    VendureCommerceIntent(
+      VendureCommerceOperation.activeChannel,
+      refresh: refresh,
+    ),
     context ?? ZfaContext.root(),
   );
 }

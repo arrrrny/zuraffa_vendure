@@ -67,6 +67,7 @@ final class VendureCustomOperations {
         variables: operation.encodeVariables(operation.variables),
         idempotencyKey: idempotencyKey,
         kind: kind,
+        operationName: operation.operationName,
       ),
       context,
     );

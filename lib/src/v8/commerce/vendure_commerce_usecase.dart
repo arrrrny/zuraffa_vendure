@@ -18,6 +18,19 @@ T unwrapCommerceResult<T>(Result<T, AppFailure> result) => switch (result) {
   Err<T, AppFailure>(:final failure) => throw failure,
 };
 
+/// Maps an `empty` answer (a legitimate null resource) to a nullable success.
+///
+/// The use case stays non-nullable so it can read through a typed store
+/// repository; the domain method is where "signed out" becomes `null` instead
+/// of an error.
+Result<T?, AppFailure> emptyAsNull<T>(Result<T, AppFailure> result) =>
+    switch (result) {
+      Err<T, AppFailure>(:final failure) when failure.code == 'vendure.empty' =>
+        Ok<T?, AppFailure>(null),
+      Ok<T, AppFailure>(:final value) => Ok<T?, AppFailure>(value),
+      Err<T, AppFailure>(:final failure) => Err<T?, AppFailure>(failure),
+    };
+
 /// Refuses an intent that does not name the operation this use case owns.
 void checkCommerceOperation(
   VendureCommerceIntent intent,
@@ -78,6 +91,7 @@ final class VendureCachedUseCase<T extends ZorphyEntityBase<Object?>>
     required this.repository,
     required this.keyOf,
     this.refresh = false,
+    this.singleton = false,
   });
 
   /// The network path this use case dispatches through.
@@ -98,6 +112,10 @@ final class VendureCachedUseCase<T extends ZorphyEntityBase<Object?>>
   /// Whether to bypass the cache and replace it with a fresh answer.
   final bool refresh;
 
+  /// Whether [keyOf] names a singleton slot (the active cart, the signed-in
+  /// customer) rather than a principal key.
+  final bool singleton;
+
   @override
   Future<T> execute(VendureCommerceIntent intent, ZfaContext ctx) async {
     checkCommerceOperation(intent, operation);
@@ -105,14 +123,19 @@ final class VendureCachedUseCase<T extends ZorphyEntityBase<Object?>>
       await repository.readThrough(
         keyOf(intent),
         () => gateway.dispatch(intent, ctx, decode: decode),
-        refresh: refresh,
+        refresh: refresh || intent.refresh,
+        singleton: singleton,
       ),
     );
   }
 }
 
 /// The gateway-backed [ZfaStreamUseCase]: a stream of decoded commerce
-/// values, re-checked against the context before every emission.
+/// values.
+///
+/// It validates the intent's operation and forwards the source; the base
+/// class's cooperative checkpoint (before the source is produced and again
+/// before every emission) is what re-checks the context.
 final class VendureCommerceStreamUseCase<O>
     extends ZfaStreamUseCase<VendureCommerceIntent, O> {
   /// Creates a stream use case for [operation] fed by [source].

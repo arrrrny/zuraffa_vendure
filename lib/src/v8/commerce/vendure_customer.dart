@@ -30,6 +30,7 @@ final class VendureCustomer {
          operation: VendureCommerceOperation.activeCustomer,
          repository: customerStore,
          keyOf: (_) => activeCustomerKey,
+         singleton: true,
          decode: (payload) => _decodeNullable<Customer>(
            payload,
            'activeCustomer',
@@ -41,6 +42,7 @@ final class VendureCustomer {
          operation: VendureCommerceOperation.currentUser,
          repository: currentUserStore,
          keyOf: (_) => currentUserKey,
+         singleton: true,
          decode: (payload) =>
              _decodeNullable<CurrentUser>(payload, 'me', CurrentUser.fromWire),
        ),
@@ -179,21 +181,31 @@ final class VendureCustomer {
   final VendureCommerceStreamUseCase<Customer?> watchActiveCustomer;
 
   /// Fetches the active customer (cache-first).
-  Future<Result<Customer, AppFailure>> activeCustomer({
+  Future<Result<Customer?, AppFailure>> activeCustomer({
     bool refresh = false,
     ZfaContext? context,
-  }) => getActiveCustomer(
-    const VendureCommerceIntent(VendureCommerceOperation.activeCustomer),
-    context ?? ZfaContext.root(),
+  }) async => emptyAsNull(
+    await getActiveCustomer(
+      VendureCommerceIntent(
+        VendureCommerceOperation.activeCustomer,
+        refresh: refresh,
+      ),
+      context ?? ZfaContext.root(),
+    ),
   );
 
   /// Fetches the current user (cache-first).
-  Future<Result<CurrentUser, AppFailure>> currentUser({
+  Future<Result<CurrentUser?, AppFailure>> currentUser({
     bool refresh = false,
     ZfaContext? context,
-  }) => getCurrentUser(
-    const VendureCommerceIntent(VendureCommerceOperation.currentUser),
-    context ?? ZfaContext.root(),
+  }) async => emptyAsNull(
+    await getCurrentUser(
+      VendureCommerceIntent(
+        VendureCommerceOperation.currentUser,
+        refresh: refresh,
+      ),
+      context ?? ZfaContext.root(),
+    ),
   );
 
   /// Updates the profile fields in [input].
@@ -209,18 +221,28 @@ final class VendureCustomer {
   );
 }
 
-/// Decodes the object under [field], or raises `notFound` when the server
-/// answered `null` (an anonymous session has no active customer).
+/// Decodes the object under [field], or raises an `empty` failure when the
+/// server answered an explicit `null` (an anonymous session has no active
+/// customer, an empty cart has no active order).
+///
+/// An absent envelope key is a boundary violation, not an empty answer: the
+/// two are different server facts and callers act on them differently.
 T _decodeNullable<T>(
   VendureCommercePayload payload,
   String field,
   ZorphyBoundaryResult<T> Function(Map<String, Object?> wire) decode,
 ) {
+  if (!payload.containsKey(field)) {
+    throw AppFailure.unexpected(
+      message: 'The response carries no $field envelope key',
+      code: 'vendure.boundary',
+    );
+  }
   final raw = payload[field];
   if (raw == null) {
     throw AppFailure.notFound(
-      message: 'No $field in the response',
-      code: 'vendure.not_found',
+      message: 'The server answered no $field',
+      code: 'vendure.empty',
     );
   }
   return commerceEntity(

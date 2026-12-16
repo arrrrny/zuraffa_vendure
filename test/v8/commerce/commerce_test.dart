@@ -59,12 +59,16 @@ void main() {
 
       expect(keyed.toWire(), <String, Object?>{
         'operation': 'addItem',
+        'operationName': 'addItem',
+        'kind': 'mutation',
         'rootField': 'addItemToOrder',
         'variables': <String, Object?>{'productVariantId': 'v1'},
         'idempotencyKey': 'k',
       });
       expect(plain.toWire(), <String, Object?>{
         'operation': 'products',
+        'operationName': 'products',
+        'kind': 'list',
         'rootField': 'products',
         'variables': <String, Object?>{},
       });
@@ -122,7 +126,7 @@ void main() {
 
         expect(first.id, product.id);
         expect(second.id, product.id);
-        expect(client.port.count('productById'), 1);
+        expect(client.port.count('product'), 1);
       },
     );
 
@@ -154,9 +158,9 @@ void main() {
           ),
         );
 
-        expect(user.id, 'user-1');
+        expect(user.id, 'id-0');
         expect(client.session.token, 'token-1');
-        expect(client.commerce.auth.currentUsers.cached('user-1'), isNotNull);
+        expect(client.commerce.auth.currentUsers.cached('id-0'), isNotNull);
       },
     );
 
@@ -202,8 +206,8 @@ void main() {
       final first = valueOf(await client.commerce.order.activeOrder());
       final second = valueOf(await client.commerce.order.activeOrder());
 
-      expect(first.id, order.id);
-      expect(second.id, order.id);
+      expect(first?.id, order.id);
+      expect(second?.id, order.id);
       expect(client.port.count('activeOrder'), 1);
     });
 
@@ -218,7 +222,7 @@ void main() {
       );
 
       expect(outcome, isA<VendureApplied<Order>>());
-      expect(client.port.count('addItem'), 1);
+      expect(client.port.count('addItemToOrder'), 1);
     });
 
     test('an error union is a typed rejection, not a crash', () async {
@@ -261,10 +265,7 @@ void main() {
       client.goOnline();
       client.server.set('addItemToOrder', VendureFixtures.orderWire());
       final pushed = valueOf(
-        await client.commerce.order.drainOutbox(
-          context: contextOf(client),
-          gateway: client.commerce.gateway,
-        ),
+        await client.commerce.order.drainOutbox(context: contextOf(client)),
       );
 
       expect(pushed, 1);
@@ -288,7 +289,7 @@ void main() {
         idempotencyKey: 'checkout-1',
       );
 
-      expect(client.port.count('addItem'), 1);
+      expect(client.port.count('addItemToOrder'), 1);
     });
   });
 
@@ -308,21 +309,35 @@ void main() {
           )
           .first;
 
-      expect(customer.id, isNotEmpty);
-      expect(watched?.id, customer.id);
+      expect(customer?.id, isNotEmpty);
+      expect(watched?.id, customer?.id);
       expect(client.port.count('activeCustomer'), 1);
     });
 
-    test('an anonymous session is a typed notFound', () async {
+    test('an anonymous session is a null success', () async {
       final client = FakeVendureClient();
       client.server.set('activeCustomer', null);
 
-      final failure = failureOf(
+      expect(
         await client.commerce.customer.activeCustomer(),
+        isA<Ok<Customer?, AppFailure>>(),
       );
-
-      expect(failure, isA<NotFoundFailure>());
+      expect(valueOf(await client.commerce.customer.activeCustomer()), isNull);
     });
+
+    test(
+      'an absent envelope key is a boundary failure, not an empty one',
+      () async {
+        final client = FakeVendureClient();
+        client.port.enqueue('activeCustomer', const <String, Object?>{});
+
+        final failure = failureOf(
+          await client.commerce.customer.activeCustomer(),
+        );
+
+        expect(failure.code, 'vendure.boundary');
+      },
+    );
   });
 
   group('system', () {
@@ -485,7 +500,70 @@ void main() {
     });
   });
 
+  group('store repository', () {
+    test('a page write never retargets a singleton slot', () async {
+      final client = FakeVendureClient();
+      final repository = client.commerce.catalog.productStore;
+      final first = ProductMockData.single(seed: 0);
+      final second = ProductMockData.single(seed: 1);
+
+      valueOf(
+        await repository.readThrough(
+          'active-product',
+          () async => Ok<Product, AppFailure>(first),
+          singleton: true,
+        ),
+      );
+      repository.putAll(<Product>[second]);
+
+      expect(repository.cached('active-product')?.id, first.id);
+      expect(repository.cached(second.id)?.id, second.id);
+
+      repository.evict('active-product');
+      expect(repository.cached('active-product'), isNull);
+    });
+  });
+
   group('offline queue', () {
+    test(
+      'a partial drain retires what landed before stamping the retry',
+      () async {
+        final client = FakeVendureClient();
+        client.goOffline();
+        await client.commerce.order.addVariant(
+          'variant-1',
+          1,
+          context: contextOf(client),
+        );
+        await client.commerce.order.addVariant(
+          'variant-2',
+          1,
+          context: contextOf(client),
+          idempotencyKey: 'k-2',
+        );
+        expect(await client.outbox.pendingCount, 2);
+
+        final pushed = <VendureCommerceIntent>[];
+        final result = await client.outbox.drain(
+          context: contextOf(client),
+          push: (intent) async {
+            pushed.add(intent);
+            if (pushed.length == 2) {
+              return Err<void, AppFailure>(
+                AppFailure.network(message: 'flaky'),
+              );
+            }
+            return const Ok<void, AppFailure>(null);
+          },
+        );
+
+        expect(result, isA<Err<int, AppFailure>>());
+        expect(pushed, hasLength(2));
+        expect(pushed.every((intent) => intent.idempotencyKey != null), isTrue);
+        expect(await client.outbox.pendingCount, 1);
+      },
+    );
+
     test(
       'an unkeyed queued edit is identified by its canonical digest',
       () async {

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/durable.dart';
 import 'package:zuraffa_core/runtime.dart';
@@ -24,37 +26,69 @@ final class VendureStoreRepository<T extends ZorphyEntityBase<Object?>> {
   /// The store keys every entity by its principal key, so a resource with no
   /// principal key in the request (the active cart, the signed-in customer,
   /// the active channel) cannot be read back by the logical key it was cached
-  /// under. The slot remembers the latest instance instead; every write of
-  /// this type retargets the slots because these resources are singletons by
-  /// definition.
-  final Map<Object, T> _latest = <Object, T>{};
+  /// under. A slot remembers the latest instance instead. Only keys registered
+  /// by a singleton read-through live here: a list page or a keyed entity write
+  /// never retargets them.
+  final Map<Object, T> _slots = <Object, T>{};
+
+  /// The logical keys registered as singleton slots.
+  final Set<Object> _singletonKeys = <Object>{};
 
   /// The cached entity under [key], or `null`.
-  T? cached(Object key) => _latest[key] ?? store.read(descriptor, key);
+  T? cached(Object key) => _slots[key] ?? store.read(descriptor, key);
 
   /// Every cached entity of this type.
   List<T> cachedAll() => store.readAll(descriptor);
 
-  /// Writes [entity] into the store and retargets every singleton slot.
+  /// Writes [entity] into the store and retargets the registered singleton
+  /// slots.
   void put(T entity) {
     store.upsert(descriptor, entity);
-    for (final key in _latest.keys) {
-      _latest[key] = entity;
+    for (final key in _slots.keys) {
+      _slots[key] = entity;
     }
   }
 
   /// Writes every entity of [entities] into the store.
+  ///
+  /// The singleton slots are left alone: a page of results is not the latest
+  /// instance of the active cart or the signed-in customer.
   void putAll(Iterable<T> entities) {
     for (final entity in entities) {
-      put(entity);
+      store.upsert(descriptor, entity);
     }
   }
 
-  /// Drops the cached entity under [key].
-  bool evict(Object key) => store.delete(descriptor, key);
+  /// Drops the cached entity under [key], slot included.
+  bool evict(Object key) {
+    _slots.remove(key);
+    _singletonKeys.remove(key);
+    return store.delete(descriptor, key);
+  }
 
-  /// A cancellable watch over the entity under [key].
-  ZfaWatch<T?> watch(Object key) => store.watchDocument(descriptor, key);
+  /// A cancellable stream of the entity under [key]: the current value (slot
+  /// or store) first, then one emission per store change.
+  Stream<T?> watch(Object key) {
+    late final StreamController<T?> controller;
+    void Function()? detach;
+
+    controller = StreamController<T?>(
+      onListen: () {
+        controller.add(cached(key));
+        detach = store.onChange(() {
+          if (!controller.isClosed) {
+            controller.add(cached(key));
+          }
+        });
+      },
+      onCancel: () {
+        detach?.call();
+        detach = null;
+        return controller.close();
+      },
+    );
+    return controller.stream;
+  }
 
   /// A cancellable watch over every entity of this type.
   ZfaWatch<List<T>> watchAll() => store.watchAll(descriptor);
@@ -63,12 +97,17 @@ final class VendureStoreRepository<T extends ZorphyEntityBase<Object?>> {
   /// successful answer.
   ///
   /// [refresh] forces the fetch even on a cache hit and replaces the cached
-  /// entity with the fresh one.
+  /// entity with the fresh one. [singleton] registers [key] as a singleton
+  /// slot: only then does a later [put] retarget it.
   Future<Result<T, AppFailure>> readThrough(
     Object key,
     Future<Result<T, AppFailure>> Function() fetch, {
     bool refresh = false,
+    bool singleton = false,
   }) async {
+    if (singleton) {
+      _singletonKeys.add(key);
+    }
     if (!refresh) {
       final hit = cached(key);
       if (hit != null) return Ok<T, AppFailure>(hit);
@@ -77,7 +116,9 @@ final class VendureStoreRepository<T extends ZorphyEntityBase<Object?>> {
     final value = fetched.valueOrNull;
     if (value != null) {
       put(value);
-      _latest[key] = value;
+      if (_singletonKeys.contains(key)) {
+        _slots[key] = value;
+      }
     }
     return fetched;
   }
