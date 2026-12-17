@@ -1,6 +1,6 @@
 name: vendure
 description: Typed Dart and Flutter SDK for Vendure GraphQL APIs - channel-aware catalog, cart, checkout, payment, and admin domain clients.
-version: 8.0.0-dev.45
+version: 8.0.0-dev.46
 homepage: https://zuraffa.com
 repository: https://github.com/arrrrny/zuraffa_vendure
 issue_tracker: https://github.com/arrrrny/zuraffa_vendure/issues
@@ -18,7 +18,7 @@ dependencies:
   meta: ^1.16.0
   zorphy_annotation: ^3.9.5
   zuraffa_core: ^8.0.0-dev.45
-  zuraffa_graphql: ^8.0.0-dev.45
+  zuraffa_graphql: 8.0.0-dev.33
 
 dev_dependencies:
   analyzer: ^14.8.0
@@ -39,3 +39,5 @@ dev_dependencies:
 # dependency_overrides are stripped on publish.
 dependency_overrides:
   xml: 7.1.0
+
+
