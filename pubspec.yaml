@@ -17,7 +17,7 @@ dependencies:
   http: ^1.0.0
   meta: ^1.16.0
   zorphy_annotation: ^3.9.5
-  zuraffa_core: ^8.0.0-dev.41
+  zuraffa_core: ^8.0.0-dev.45
   zuraffa_graphql: ^8.0.0-dev.45
 
 dev_dependencies:
