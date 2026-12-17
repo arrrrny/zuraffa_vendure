@@ -1,0 +1,7 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+part 'single_price.zorphy.dart';
+
+@ZorphyValue()
+abstract class $SinglePrice {
+  double get value;
+}

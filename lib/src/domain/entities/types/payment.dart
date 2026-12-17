@@ -1,0 +1,18 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './refund.dart';
+part 'payment.zorphy.dart';
+
+@ZorphyEntity(principalKey: #id)
+abstract class $Payment {
+  double get amount;
+  DateTime get createdAt;
+  String? get errorMessage;
+  String get id;
+  Object? get metadata;
+  String get method;
+  List<$Refund> get refunds;
+  String get state;
+  String? get transactionId;
+  DateTime get updatedAt;
+}

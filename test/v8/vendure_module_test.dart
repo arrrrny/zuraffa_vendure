@@ -9,6 +9,66 @@ const VendureConfig _config = VendureConfig(
   channelToken: 'channel-eu',
 );
 
+/// The exact entity names [VendureModule.registerDescriptors] must register.
+///
+/// Pinned as names, not a count: a descriptor that silently disappears must
+/// fail this test. `UpdateAddressInput` is absent because zuraffa_codegen emits
+/// it as a `@ZorphyValue` and zorphy emits no descriptor for value nodes
+/// (arrrrny/zorphy#1167).
+const Set<String> _expectedTypeNames = <String>{
+  'Address',
+  'Asset',
+  'AuthenticationMethod',
+  'Channel',
+  'Collection',
+  'CollectionBreadcrumb',
+  'CollectionTranslation',
+  'Country',
+  'CurrentUser',
+  'CurrentUserChannel',
+  'Customer',
+  'CustomerGroup',
+  'Facet',
+  'FacetTranslation',
+  'FacetValue',
+  'FacetValueTranslation',
+  'Fulfillment',
+  'HistoryEntry',
+  'Order',
+  'OrderLine',
+  'Payment',
+  'PaymentMethod',
+  'PaymentMethodQuote',
+  'PaymentMethodTranslation',
+  'Product',
+  'ProductOption',
+  'ProductOptionGroup',
+  'ProductOptionGroupTranslation',
+  'ProductOptionTranslation',
+  'ProductTranslation',
+  'ProductVariant',
+  'ProductVariantTranslation',
+  'Promotion',
+  'PromotionTranslation',
+  'Province',
+  'Refund',
+  'Region',
+  'RegionTranslation',
+  'Role',
+  'SearchResultAsset',
+  'Seller',
+  'ShippingLine',
+  'ShippingMethod',
+  'ShippingMethodQuote',
+  'ShippingMethodTranslation',
+  'Surcharge',
+  'Tag',
+  'TaxCategory',
+  'TaxRate',
+  'User',
+  'Zone',
+};
+
 /// A credential store whose read fails, as a locked keychain does.
 final class _FailingReadCredentialStore implements SecureCredentialService {
   @override
@@ -93,7 +153,7 @@ void main() {
       expect(registry.contains('Address'), isTrue);
       expect(registry.contains('Order'), isTrue);
       expect(registry.contains('Product'), isTrue);
-      expect(registry.typeNames.length, vendureEntityDescriptors.length);
+      expect(registry.typeNames.toSet(), _expectedTypeNames);
     });
 
     test('M5: two modules are isolated instances', () async {

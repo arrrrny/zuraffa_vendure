@@ -1,0 +1,13 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './error_code.dart';
+part 'order_state_transition_error.zorphy.dart';
+
+@ZorphyValue()
+abstract class $OrderStateTransitionError {
+  ErrorCode get errorCode;
+  String get fromState;
+  String get message;
+  String get toState;
+  String get transitionError;
+}

@@ -27,6 +27,10 @@ dev_dependencies:
   lints: ^6.0.0
   mutation_test: ^1.8.1
   zorphy: ^3.9.5
+  # Pinned exactly: tool/generate_shop_api.dart imports zuraffa_codegen's
+  # src/graphql libraries (not exported by its public barrel), so a patch bump
+  # can move them and break the only path that regenerates the entity tree.
+  zuraffa_codegen: 8.0.0-dev.45
   zuraffa_mutation_gate: ^0.11.1
   test: ^1.24.0
 

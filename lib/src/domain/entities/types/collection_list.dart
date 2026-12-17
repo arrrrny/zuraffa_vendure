@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './collection.dart';
+part 'collection_list.zorphy.dart';
+
+@ZorphyValue()
+abstract class $CollectionList {
+  List<$Collection> get items;
+  int get totalItems;
+}

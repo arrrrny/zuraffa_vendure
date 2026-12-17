@@ -1,0 +1,7 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+part 'update_order_input.zorphy.dart';
+
+@ZorphyValue()
+abstract class $UpdateOrderInput {
+  Object? get customFields;
+}

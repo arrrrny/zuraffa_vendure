@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './error_code.dart';
+part 'negative_quantity_error.zorphy.dart';
+
+@ZorphyValue()
+abstract class $NegativeQuantityError {
+  ErrorCode get errorCode;
+  String get message;
+}

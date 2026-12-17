@@ -1,0 +1,18 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './localized_string.dart';
+part 'text_custom_field_config.zorphy.dart';
+
+@ZorphyValue()
+abstract class $TextCustomFieldConfig {
+  List<$LocalizedString>? get description;
+  bool? get internal;
+  List<$LocalizedString>? get label;
+  @ZorphyField(wireName: 'list')
+  bool get list$;
+  String get name;
+  bool? get nullable;
+  bool? get readonly;
+  String get type;
+  Object? get ui;
+}

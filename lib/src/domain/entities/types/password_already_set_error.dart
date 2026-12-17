@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './error_code.dart';
+part 'password_already_set_error.zorphy.dart';
+
+@ZorphyValue()
+abstract class $PasswordAlreadySetError {
+  ErrorCode get errorCode;
+  String get message;
+}

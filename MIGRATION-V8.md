@@ -57,28 +57,55 @@ generic commerce SDK; they belong to the consumer.
 
 ## 3. What did not change
 
-The Zorphy v3 entity vocabulary under `lib/src/domain/entities/` is still
-exported from `package:vendure/vendure.dart`: entities decode at the wire
-boundary with `fromWire`, and `enum_wire.dart` still normalizes Vendure's
-SCREAMING_SNAKE enum values to Dart enum names.
+The Zorphy v3 entity vocabulary under `lib/src/domain/entities/types/` is still
+exported from `package:vendure/vendure.dart`: entities still decode at the wire
+boundary with `fromWire`. What changed is the mapping below it — the enums now
+carry the exact Vendure wire names as members (`CurrencyCode.USD`,
+`OrderType.Regular`, `ErrorCode.ALREADY_LOGGED_IN_ERROR`) with `fromWire` /
+`toWire` on the enum itself, so the hand-rolled `enum_wire.dart` normalization
+layer is gone.
 
 ## 4. The remaining acceptance item
 
 Issue #29's second acceptance criterion asks for the Shop API entity layer,
 error unions and pre-printed `GraphqlOperation<V, D>` descriptors to be
-**generated** by `zuraffa_codegen` over Zorphy v3 and `ZfaMoney`. That is not
-delivered here: the published `zuraffa_graphql` 8.0.0-dev.33 generator emits
-`$Entity` classes with hand-rolled `fromJson`/`toJson`, not Zorphy v3 boundary
-codecs, emits no `GraphqlOperation<V, D>` descriptors at all, and no SDL or
-introspection document is committed to this repo to drive it. The existing
-entity layer is kept unchanged rather than half-regenerated.
+**generated** by `zuraffa_codegen` over Zorphy v3.
+
+The entity and error-union half is delivered: `lib/src/domain/entities/types/`
+is generated from the committed Shop API SDL
+(`tool/fixtures/vendure-shop-api.graphql`) by `tool/generate_shop_api.dart`
+(zuraffa_codegen's GraphQL slice generator), as Zorphy v3 archetypes with
+Vendure's numeric `Money` scalar mapped to `double` and `fromWire` boundary
+codecs. `ZfaMoney` cannot model this wire: Vendure sends a bare number and the
+currency is the channel's, never in the payload.
+
+The SDL fixture is zuraffa_codegen's test fixture with ten members backported
+from this repo's schema manifest. Reduced coverage remains for three error
+typenames the v8 runtime handles by name (`CustomerNotVerifiedError`,
+`OrderInterceptorError`, `OrderTaxModeError`): they have no union variant in
+the fixture.
+
+The descriptor half is still blocked upstream on `zuraffa_codegen`'s operation
+emitter, measured at 8.0.0-dev.44 (and still present on master): the printed
+document constant is emitted as a non-raw Dart string, so `$variable`
+interpolates and every operation with variables fails to compile
+(`undefined_identifier`), and `__typename` is emitted as a data-class field
+which zorphy turns into invalid private named parameters
+(zuraffa_codegen#866 and #867). No
+`GraphqlOperation<V, D>` descriptors are generated here until those are fixed;
+the generated operation files are not committed.
 
 ## 5. Evidence
 
 ```
-$ dart analyze
+$ dart analyze lib/src/domain/entities/types
 No issues found!
 
-$ dart test -j 2
-00:01 +41: All tests passed!
+$ dart test -j 2 test/entity_enum_wire_test.dart test/api_surface_test.dart
+00:09 +6: All tests passed!
 ```
+
+The full `dart test -j 2` suite is red on this branch's base for an unrelated,
+pre-existing reason: the v8 runtime was written against `zuraffa_graphql`
+8.0.0-dev.33 and the repo now resolves 8.0.0-dev.45, whose `GraphqlPort`
+takes `GraphqlOperation` objects (`execute`) instead of raw documents.

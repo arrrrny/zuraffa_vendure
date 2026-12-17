@@ -1,10 +1,10 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/runtime.dart';
 
-import '../../domain/entities/address/address.dart';
-import '../../domain/entities/current_user/current_user.dart';
-import '../../domain/entities/customer/customer.dart';
-import '../../domain/entities/order/order.dart';
+import '../../domain/entities/types/address.dart';
+import '../../domain/entities/types/current_user.dart';
+import '../../domain/entities/types/customer.dart';
+import '../../domain/entities/types/order.dart';
 import 'vendure_commerce_decode.dart';
 import 'vendure_commerce_gateway.dart';
 import 'vendure_commerce_intent.dart';

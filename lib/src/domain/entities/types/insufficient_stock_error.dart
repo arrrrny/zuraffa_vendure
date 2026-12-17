@@ -1,0 +1,13 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './error_code.dart';
+import './order.dart';
+part 'insufficient_stock_error.zorphy.dart';
+
+@ZorphyValue()
+abstract class $InsufficientStockError {
+  ErrorCode get errorCode;
+  String get message;
+  $Order get order;
+  int get quantityAvailable;
+}

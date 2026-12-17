@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './localized_string.dart';
+part 'string_field_option.zorphy.dart';
+
+@ZorphyValue()
+abstract class $StringFieldOption {
+  List<$LocalizedString>? get label;
+  String get value;
+}

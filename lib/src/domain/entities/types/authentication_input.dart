@@ -1,0 +1,9 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './native_auth_input.dart';
+part 'authentication_input.zorphy.dart';
+
+@ZorphyValue()
+abstract class $AuthenticationInput {
+  $NativeAuthInput? get native;
+}

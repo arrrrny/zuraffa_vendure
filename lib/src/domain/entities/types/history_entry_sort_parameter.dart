@@ -1,0 +1,11 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './sort_order.dart';
+part 'history_entry_sort_parameter.zorphy.dart';
+
+@ZorphyValue()
+abstract class $HistoryEntrySortParameter {
+  SortOrder? get createdAt;
+  SortOrder? get id;
+  SortOrder? get updatedAt;
+}

@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './role.dart';
+part 'role_list.zorphy.dart';
+
+@ZorphyValue()
+abstract class $RoleList {
+  List<$Role> get items;
+  int get totalItems;
+}

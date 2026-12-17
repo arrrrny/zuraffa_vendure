@@ -1,0 +1,13 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+part 'payment_method_quote.zorphy.dart';
+
+@ZorphyEntity(principalKey: #id)
+abstract class $PaymentMethodQuote {
+  String get code;
+  Object? get customFields;
+  String get description;
+  String? get eligibilityMessage;
+  String get id;
+  bool get isEligible;
+  String get name;
+}

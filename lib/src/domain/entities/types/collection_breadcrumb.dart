@@ -1,0 +1,9 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+part 'collection_breadcrumb.zorphy.dart';
+
+@ZorphyEntity(principalKey: #id)
+abstract class $CollectionBreadcrumb {
+  String get id;
+  String get name;
+  String get slug;
+}

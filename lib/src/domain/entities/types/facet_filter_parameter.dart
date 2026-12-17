@@ -1,0 +1,16 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './string_operators.dart';
+import './date_operators.dart';
+import './id_operators.dart';
+part 'facet_filter_parameter.zorphy.dart';
+
+@ZorphyValue()
+abstract class $FacetFilterParameter {
+  $StringOperators? get code;
+  $DateOperators? get createdAt;
+  $IDOperators? get id;
+  $StringOperators? get languageCode;
+  $StringOperators? get name;
+  $DateOperators? get updatedAt;
+}

@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './error_code.dart';
+part 'order_payment_state_error.zorphy.dart';
+
+@ZorphyValue()
+abstract class $OrderPaymentStateError {
+  ErrorCode get errorCode;
+  String get message;
+}

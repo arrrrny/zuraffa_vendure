@@ -146,6 +146,12 @@ final class VendureModule extends ZfaModule {
 }
 
 /// Every generated Vendure entity descriptor, in name order.
+///
+/// `UpdateAddressInput` is deliberately absent: zuraffa_codegen emits it as a
+/// `@ZorphyValue`, and zorphy emits `ZorphyEntityDescriptor`s for
+/// `@ZorphyEntity` nodes only, so it has no `descriptor` to register
+/// (arrrrny/zorphy#1167). `test/v8/vendure_module_test.dart` pins the exact
+/// registered names, so another silent drop fails the suite.
 const List<ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>>
 vendureEntityDescriptors = <ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>>[
   Address.descriptor,
@@ -197,7 +203,6 @@ vendureEntityDescriptors = <ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>>[
   Tag.descriptor,
   TaxCategory.descriptor,
   TaxRate.descriptor,
-  UpdateAddressInput.descriptor,
   User.descriptor,
   Zone.descriptor,
 ];

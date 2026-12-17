@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './node.dart';
+part 'paginated_list.zorphy.dart';
+
+@ZorphyValue()
+abstract class $PaginatedList {
+  List<$Node> get items;
+  int get totalItems;
+}

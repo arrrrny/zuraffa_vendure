@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './product.dart';
+part 'product_list.zorphy.dart';
+
+@ZorphyValue()
+abstract class $ProductList {
+  List<$Product> get items;
+  int get totalItems;
+}

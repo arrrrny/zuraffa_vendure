@@ -1,0 +1,8 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+part 'config_arg.zorphy.dart';
+
+@ZorphyValue()
+abstract class $ConfigArg {
+  String get name;
+  String get value;
+}

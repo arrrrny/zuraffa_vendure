@@ -7,6 +7,14 @@ feat(store): ZfaTypeRegistry, ZfaStore & ZorphyField-typed ZfaQuery<T> (#2156)
 Zuraffa 8.0.0-dev.45: zorphy ^3.9.5, zuraffa_core ^8.0.0-dev.45
 
 ## Unreleased
+- Entity vocabulary regenerated from the Vendure Shop API SDL
+  (`tool/generate_shop_api.dart`): `lib/src/domain/entities/types/` is now
+  zuraffa_codegen's GraphQL slice output over Zorphy v3 with `ZfaMoney` money
+  fields and `fromWire` boundary codecs, replacing the hand-maintained
+  `*.json.dart` union codecs and the `enum_wire.dart` normalization layer
+  (enums now carry the exact Vendure wire names). The pre-printed
+  `GraphqlOperation<V, D>` descriptor half of the item stays blocked on
+  zuraffa_codegen's operation emitter. Issue #32.
 
 - v8 commerce layer (issue #30): six typed domains over one
   `VendureCommerceGateway` - `VendureAuth`, `VendureCatalog`, `VendureOrder`,

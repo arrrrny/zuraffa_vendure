@@ -1,0 +1,13 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './adjustment_type.dart';
+part 'discount.zorphy.dart';
+
+@ZorphyValue()
+abstract class $Discount {
+  String get adjustmentSource;
+  double get amount;
+  double get amountWithTax;
+  String get description;
+  AdjustmentType get type;
+}

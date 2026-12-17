@@ -1,10 +1,10 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/runtime.dart';
 
-import '../../domain/entities/collection/collection.dart';
-import '../../domain/entities/facet/facet.dart';
-import '../../domain/entities/product/product.dart';
-import '../../domain/entities/search_response/search_response.dart';
+import '../../domain/entities/types/collection.dart';
+import '../../domain/entities/types/facet.dart';
+import '../../domain/entities/types/product.dart';
+import '../../domain/entities/types/search_response.dart';
 import 'vendure_commerce_decode.dart';
 import 'vendure_commerce_gateway.dart';
 import 'vendure_commerce_intent.dart';

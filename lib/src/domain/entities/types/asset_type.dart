@@ -1,0 +1,24 @@
+enum AssetType {
+  BINARY('BINARY'),
+  IMAGE('IMAGE'),
+  VIDEO('VIDEO');
+
+  const AssetType(this.wire);
+
+  final String wire;
+
+  static const Map<String, AssetType> _byWire = {
+    'BINARY': AssetType.BINARY,
+    'IMAGE': AssetType.IMAGE,
+    'VIDEO': AssetType.VIDEO,
+  };
+
+  static AssetType fromWire(String wire) {
+    return _byWire[wire] ??
+        (throw ArgumentError.value(wire, 'wire', 'Unknown AssetType'));
+  }
+
+  String toWire() {
+    return wire;
+  }
+}

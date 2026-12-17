@@ -1,0 +1,18 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+part 'create_address_input.zorphy.dart';
+
+@ZorphyValue()
+abstract class $CreateAddressInput {
+  String? get city;
+  String? get company;
+  String get countryCode;
+  Object? get customFields;
+  bool? get defaultBillingAddress;
+  bool? get defaultShippingAddress;
+  String? get fullName;
+  String? get phoneNumber;
+  String? get postalCode;
+  String? get province;
+  String get streetLine1;
+  String? get streetLine2;
+}

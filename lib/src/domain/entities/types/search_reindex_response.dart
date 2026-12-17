@@ -1,0 +1,7 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+part 'search_reindex_response.zorphy.dart';
+
+@ZorphyValue()
+abstract class $SearchReindexResponse {
+  bool get success;
+}

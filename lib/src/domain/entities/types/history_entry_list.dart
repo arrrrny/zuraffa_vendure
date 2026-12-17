@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './history_entry.dart';
+part 'history_entry_list.zorphy.dart';
+
+@ZorphyValue()
+abstract class $HistoryEntryList {
+  List<$HistoryEntry> get items;
+  int get totalItems;
+}

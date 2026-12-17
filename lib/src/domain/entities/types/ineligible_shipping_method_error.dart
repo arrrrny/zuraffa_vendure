@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './error_code.dart';
+part 'ineligible_shipping_method_error.zorphy.dart';
+
+@ZorphyValue()
+abstract class $IneligibleShippingMethodError {
+  ErrorCode get errorCode;
+  String get message;
+}

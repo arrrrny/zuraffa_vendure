@@ -1,0 +1,12 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+part 'tax_category.zorphy.dart';
+
+@ZorphyEntity(principalKey: #id)
+abstract class $TaxCategory {
+  DateTime get createdAt;
+  Object? get customFields;
+  String get id;
+  bool get isDefault;
+  String get name;
+  DateTime get updatedAt;
+}

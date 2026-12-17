@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './error_code.dart';
+part 'not_verified_error.zorphy.dart';
+
+@ZorphyValue()
+abstract class $NotVerifiedError {
+  ErrorCode get errorCode;
+  String get message;
+}

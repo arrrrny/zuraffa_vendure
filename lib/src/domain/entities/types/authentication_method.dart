@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+part 'authentication_method.zorphy.dart';
+
+@ZorphyEntity(principalKey: #id)
+abstract class $AuthenticationMethod {
+  DateTime get createdAt;
+  String get id;
+  String get strategy;
+  DateTime get updatedAt;
+}

@@ -1,0 +1,8 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+part 'price_range.zorphy.dart';
+
+@ZorphyValue()
+abstract class $PriceRange {
+  double get max;
+  double get min;
+}

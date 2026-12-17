@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './shipping_method.dart';
+part 'shipping_method_list.zorphy.dart';
+
+@ZorphyValue()
+abstract class $ShippingMethodList {
+  List<$ShippingMethod> get items;
+  int get totalItems;
+}

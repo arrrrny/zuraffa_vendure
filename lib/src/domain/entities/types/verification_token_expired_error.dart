@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './error_code.dart';
+part 'verification_token_expired_error.zorphy.dart';
+
+@ZorphyValue()
+abstract class $VerificationTokenExpiredError {
+  ErrorCode get errorCode;
+  String get message;
+}

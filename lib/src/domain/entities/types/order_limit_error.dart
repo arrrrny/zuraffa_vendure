@@ -1,0 +1,11 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './error_code.dart';
+part 'order_limit_error.zorphy.dart';
+
+@ZorphyValue()
+abstract class $OrderLimitError {
+  ErrorCode get errorCode;
+  int get maxItems;
+  String get message;
+}

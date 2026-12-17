@@ -1,7 +1,7 @@
 import 'package:zuraffa_core/runtime.dart';
 
-import '../../domain/entities/channel/channel.dart';
-import '../../domain/entities/country/country.dart';
+import '../../domain/entities/types/channel.dart';
+import '../../domain/entities/types/country.dart';
 import 'vendure_commerce_decode.dart';
 import 'vendure_commerce_gateway.dart';
 import 'vendure_commerce_intent.dart';

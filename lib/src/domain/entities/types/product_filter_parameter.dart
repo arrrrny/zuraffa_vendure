@@ -1,0 +1,17 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './date_operators.dart';
+import './string_operators.dart';
+import './id_operators.dart';
+part 'product_filter_parameter.zorphy.dart';
+
+@ZorphyValue()
+abstract class $ProductFilterParameter {
+  $DateOperators? get createdAt;
+  $StringOperators? get description;
+  $IDOperators? get id;
+  $StringOperators? get languageCode;
+  $StringOperators? get name;
+  $StringOperators? get slug;
+  $DateOperators? get updatedAt;
+}
