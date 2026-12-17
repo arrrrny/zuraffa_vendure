@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'customer_group.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -23,7 +22,7 @@ final class CustomerGroup
     required this.updatedAt,
   }) : customFields = customFields == null
            ? null
-           : Map<String, dynamic>.of(customFields);
+           : Map<String, dynamic>.unmodifiable(customFields);
 
   final DateTime createdAt;
 
@@ -288,7 +287,7 @@ final class CustomerGroup
         return ZorphyLens<CustomerGroup, CustomerList>(
           path: customersPointer,
           get: (root) => root.customers,
-          set: (root, value) => root.copyWith(customers: value as CustomerList),
+          set: (root, value) => root.copyWith(customers: value),
         ).then(nested);
       }
     }
@@ -813,8 +812,18 @@ class CustomerGroupMockData {
   CustomerGroupMockData._();
 
   static CustomerGroup single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'CustomerGroupMockData has no seedable value: customers is CustomerList, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'CustomerGroupMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return CustomerGroup.fromTrusted(
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      customFields: {},
+      customers: CustomerListMockData.single(seed: seed, depth: depth + 1),
+      id: 'id-${seed}',
+      name: 'name-${seed}',
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
     );
   }
 
@@ -836,6 +845,7 @@ class CustomerGroupMockData {
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
     );
     patch = patch.withCustomFields({});
+    patch = patch.withCustomers(CustomerListMockData.single(seed: 0, depth: 1));
     patch = patch.withId('id-${0}');
     patch = patch.withName('name-${0}');
     patch = patch.withUpdatedAt(
@@ -870,7 +880,9 @@ class CustomerGroupWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -893,7 +905,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -909,7 +923,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -925,10 +941,14 @@ DateTime? _boundaryDateTime(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is DateTime) return value;
+  if (value is DateTime) {
+    return value;
+  }
   if (value is String) {
     final parsed = DateTime.tryParse(value);
-    if (parsed != null) return parsed;
+    if (parsed != null) {
+      return parsed;
+    }
   }
   violations.add(
     FieldViolation(

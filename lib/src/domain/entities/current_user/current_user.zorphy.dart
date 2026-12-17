@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'current_user.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class CurrentUser
     implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
@@ -9,7 +8,7 @@ final class CurrentUser
     required List<CurrentUserChannel> channels,
     required this.id,
     required this.identifier,
-  }) : channels = List<CurrentUserChannel>.of(channels);
+  }) : channels = List<CurrentUserChannel>.unmodifiable(channels);
 
   final List<CurrentUserChannel> channels;
 
@@ -323,6 +322,8 @@ final class CurrentUserPatch implements ZorphyPatch<CurrentUser> {
     return target.copyWith(
       channels: this.channels.isUnchanged
           ? target.channels
+          : this.channels.isDelta
+          ? this.channels.deltaOrNull!.apply(target.channels)
           : this.channels.valueOrNull,
       id: this.id.isUnchanged ? target.id : this.id.valueOrNull,
       identifier: this.identifier.isUnchanged
@@ -343,7 +344,19 @@ final class CurrentUserPatch implements ZorphyPatch<CurrentUser> {
     }
     if (isEmpty) return next;
     return CurrentUserPatch(
-      channels: next.channels.isUnchanged ? this.channels : next.channels,
+      channels: next.channels.isUnchanged
+          ? this.channels
+          : next.channels.isSet
+          ? next.channels
+          : this.channels.isUnchanged
+          ? next.channels
+          : this.channels.isDelta
+          ? PatchValue.delta(
+              this.channels.deltaOrNull!.compose(next.channels.deltaOrNull!),
+            )
+          : PatchValue.set(
+              next.channels.deltaOrNull!.apply(this.channels.valueOrNull!),
+            ),
       id: next.id.isUnchanged ? this.id : next.id,
       identifier: next.identifier.isUnchanged
           ? this.identifier
@@ -356,6 +369,8 @@ final class CurrentUserPatch implements ZorphyPatch<CurrentUser> {
     return CurrentUserPatch(
       channels: this.channels.isUnchanged
           ? const PatchValue.unchanged()
+          : this.channels.isDelta
+          ? PatchValue.delta(this.channels.deltaOrNull!.invert(before.channels))
           : PatchValue.set(before.channels),
       id: this.id.isUnchanged
           ? const PatchValue.unchanged()
@@ -373,6 +388,11 @@ final class CurrentUserPatch implements ZorphyPatch<CurrentUser> {
       wire['channels'] = this.channels.valueOrNull
           ?.map((element) => element.toWire())
           .toList();
+    if (this.channels.isDelta)
+      wire['channels'] =
+          (this.channels.deltaOrNull! as ListPatchDelta<CurrentUserChannel>)
+              .mapElements((element) => element.toWire())
+              .toWire();
     if (this.id.isSet) wire['id'] = this.id.valueOrNull;
     if (this.identifier.isSet) wire['identifier'] = this.identifier.valueOrNull;
     return wire;
@@ -391,7 +411,13 @@ final class CurrentUserPatch implements ZorphyPatch<CurrentUser> {
     if (identical(previous, next)) return CurrentUserPatch();
     final patch_channels =
         !zorphyCollectionEquals(previous.channels, next.channels)
-        ? PatchValue<List<CurrentUserChannel>>.set(next.channels)
+        ? PatchValue<List<CurrentUserChannel>>.delta(
+            ListPatchDelta.diffKeyed(
+              previous.channels,
+              next.channels,
+              keyOf: (element) => element.principalKey,
+            ),
+          )
         : const PatchValue<List<CurrentUserChannel>>.unchanged();
     final patch_id = previous.id != next.id
         ? PatchValue<String>.set(next.id)
@@ -420,30 +446,70 @@ final class CurrentUserPatch implements ZorphyPatch<CurrentUser> {
         violations,
       );
       channelsValue = (() {
-        final channelsDecoded = ZorphyPatchWire.listValue<CurrentUserChannel>(
-          rawValue,
-          '$prefix/channels',
-          violations,
-          (element, elementPath, violations) => (() {
-            final map = ZorphyPatchWire.asObject(
-              element,
-              elementPath,
-              violations,
-            );
-            return map == null
-                ? null
-                : CurrentUserChannel.fromWire(map)
-                      .fold<CurrentUserChannel?>((decoded) => decoded, (error) {
+        if (rawValue is List) {
+          final decoded = ZorphyPatchWire.listValue<CurrentUserChannel>(
+            rawValue,
+            '$prefix/channels',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : CurrentUserChannel.fromWire(map).fold<CurrentUserChannel?>(
+                      (decoded) => decoded,
+                      (error) {
                         violations.addAll(
                           ZorphyPatchWire.prefix(error.violations, elementPath),
                         );
                         return null;
-                      });
-          })(),
+                      },
+                    );
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<CurrentUserChannel>>.set(decoded);
+        }
+        if (rawValue is Map) {
+          final decoded = ZorphyPatchWire.listDelta<CurrentUserChannel>(
+            rawValue,
+            '$prefix/channels',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : CurrentUserChannel.fromWire(map).fold<CurrentUserChannel?>(
+                      (decoded) => decoded,
+                      (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      },
+                    );
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<CurrentUserChannel>>.delta(decoded);
+        }
+        violations.add(
+          FieldViolation(
+            path: '$prefix/channels',
+            expected: 'List<Object?> or a list delta',
+            actual: ZorphyPatchWire.describe(rawValue),
+          ),
         );
-        return channelsDecoded == null
-            ? null
-            : PatchValue<List<CurrentUserChannel>>.set(channelsDecoded);
+        return null;
       })();
     }
     PatchValue<String>? idValue;
@@ -502,8 +568,15 @@ class CurrentUserMockData {
   CurrentUserMockData._();
 
   static CurrentUser single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'CurrentUserMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
     return CurrentUser.fromTrusted(
-      channels: [],
+      channels: [
+        ?CurrentUserChannelMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
       id: 'id-${seed}',
       identifier: 'identifier-${seed}',
     );
@@ -523,7 +596,9 @@ class CurrentUserMockData {
 
   static CurrentUserPatch samplePatch() {
     var patch = CurrentUserPatch();
-    patch = patch.withChannels([]);
+    patch = patch.withChannels([
+      ?CurrentUserChannelMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withId('id-${0}');
     patch = patch.withIdentifier('identifier-${0}');
     return patch;
@@ -551,7 +626,9 @@ class CurrentUserWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -574,7 +651,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -590,7 +669,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -606,8 +687,12 @@ List<Object?>? _boundaryList(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is List<Object?>) return value;
-  if (value is List) return List<Object?>.of(value);
+  if (value is List<Object?>) {
+    return value;
+  }
+  if (value is List) {
+    return List<Object?>.of(value);
+  }
   violations.add(
     FieldViolation(
       path: path,

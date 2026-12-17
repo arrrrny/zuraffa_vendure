@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'product_sort_parameter.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -385,7 +384,9 @@ class ProductSortParameterMockData {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';

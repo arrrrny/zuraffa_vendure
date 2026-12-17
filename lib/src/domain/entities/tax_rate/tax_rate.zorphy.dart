@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'tax_rate.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -27,7 +26,7 @@ final class TaxRate
     required this.zone,
   }) : customFields = customFields == null
            ? null
-           : Map<String, dynamic>.of(customFields);
+           : Map<String, dynamic>.unmodifiable(customFields);
 
   final TaxCategory category;
 
@@ -381,7 +380,7 @@ final class TaxRate
         return ZorphyLens<TaxRate, TaxCategory>(
           path: categoryPointer,
           get: (root) => root.category,
-          set: (root, value) => root.copyWith(category: value as TaxCategory),
+          set: (root, value) => root.copyWith(category: value),
         ).then(nested);
       }
       if (pointer.startsWith('/zone/')) {
@@ -390,7 +389,7 @@ final class TaxRate
         return ZorphyLens<TaxRate, Zone>(
           path: zonePointer,
           get: (root) => root.zone,
-          set: (root, value) => root.copyWith(zone: value as Zone),
+          set: (root, value) => root.copyWith(zone: value),
         ).then(nested);
       }
     }
@@ -1223,8 +1222,25 @@ class TaxRateMockData {
   TaxRateMockData._();
 
   static TaxRate single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'TaxRateMockData has no seedable value: category is TaxCategory, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'TaxRateMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return TaxRate.fromTrusted(
+      category: TaxCategoryMockData.single(seed: seed, depth: depth + 1),
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      customFields: {},
+      customerGroup: CustomerGroupMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      enabled: (seed + 465) % 2 == 0,
+      id: 'id-${seed}',
+      name: 'name-${seed}',
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
+      value: (seed % 97 + 721).toDouble() + 0.5,
+      zone: ZoneMockData.single(seed: seed, depth: depth + 1),
     );
   }
 
@@ -1242,10 +1258,14 @@ class TaxRateMockData {
 
   static TaxRatePatch samplePatch() {
     var patch = TaxRatePatch();
+    patch = patch.withCategory(TaxCategoryMockData.single(seed: 0, depth: 1));
     patch = patch.withCreatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
     );
     patch = patch.withCustomFields({});
+    patch = patch.withCustomerGroup(
+      CustomerGroupMockData.maybeSingle(seed: 0, depth: 1),
+    );
     patch = patch.withEnabled((0 + 465) % 2 == 0);
     patch = patch.withId('id-${0}');
     patch = patch.withName('name-${0}');
@@ -1253,6 +1273,7 @@ class TaxRateMockData {
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
     );
     patch = patch.withValue((0 % 97 + 721).toDouble() + 0.5);
+    patch = patch.withZone(ZoneMockData.single(seed: 0, depth: 1));
     return patch;
   }
 }
@@ -1287,7 +1308,9 @@ class TaxRateWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -1310,7 +1333,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1326,7 +1351,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1342,8 +1369,12 @@ double? _boundaryDouble(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is double) return value;
-  if (value is num) return value.toDouble();
+  if (value is double) {
+    return value;
+  }
+  if (value is num) {
+    return value.toDouble();
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1359,10 +1390,14 @@ DateTime? _boundaryDateTime(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is DateTime) return value;
+  if (value is DateTime) {
+    return value;
+  }
   if (value is String) {
     final parsed = DateTime.tryParse(value);
-    if (parsed != null) return parsed;
+    if (parsed != null) {
+      return parsed;
+    }
   }
   violations.add(
     FieldViolation(

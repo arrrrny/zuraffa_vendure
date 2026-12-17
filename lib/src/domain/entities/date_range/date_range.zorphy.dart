@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'date_range.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class DateRange implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const DateRange.fromTrusted({required this.end, required this.start});
@@ -195,7 +194,9 @@ class DateRangeMockData {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -206,10 +207,14 @@ DateTime? _boundaryDateTime(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is DateTime) return value;
+  if (value is DateTime) {
+    return value;
+  }
   if (value is String) {
     final parsed = DateTime.tryParse(value);
-    if (parsed != null) return parsed;
+    if (parsed != null) {
+      return parsed;
+    }
   }
   violations.add(
     FieldViolation(

@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'number_operators.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -363,7 +362,13 @@ class NumberOperatorsMockData {
   NumberOperatorsMockData._();
 
   static NumberOperators single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'NumberOperatorsMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
     return NumberOperators.fromTrusted(
+      between: NumberRangeMockData.maybeSingle(seed: seed, depth: depth + 1),
       eq: (seed % 97 + 244).toDouble() + 0.5,
       gt: (seed % 97 + 309).toDouble() + 0.5,
       gte: (seed % 97 + 680).toDouble() + 0.5,
@@ -390,7 +395,9 @@ class NumberOperatorsMockData {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -413,7 +420,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -429,7 +438,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -445,8 +456,12 @@ double? _boundaryDouble(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is double) return value;
-  if (value is num) return value.toDouble();
+  if (value is double) {
+    return value;
+  }
+  if (value is num) {
+    return value.toDouble();
+  }
   violations.add(
     FieldViolation(
       path: path,

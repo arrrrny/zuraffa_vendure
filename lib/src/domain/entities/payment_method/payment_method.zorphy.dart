@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'payment_method.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -28,8 +27,8 @@ final class PaymentMethod
     required this.updatedAt,
   }) : customFields = customFields == null
            ? null
-           : Map<String, dynamic>.of(customFields),
-       translations = List<PaymentMethodTranslation>.of(translations);
+           : Map<String, dynamic>.unmodifiable(customFields),
+       translations = List<PaymentMethodTranslation>.unmodifiable(translations);
 
   final ConfigurableOperation? checker;
 
@@ -415,8 +414,7 @@ final class PaymentMethod
         return ZorphyLens<PaymentMethod, ConfigurableOperation>(
           path: handlerPointer,
           get: (root) => root.handler,
-          set: (root, value) =>
-              root.copyWith(handler: value as ConfigurableOperation),
+          set: (root, value) => root.copyWith(handler: value),
         ).then(nested);
       }
     }
@@ -903,6 +901,8 @@ final class PaymentMethodPatch implements ZorphyPatch<PaymentMethod> {
       name: this.name.isUnchanged ? target.name : this.name.valueOrNull,
       translations: this.translations.isUnchanged
           ? target.translations
+          : this.translations.isDelta
+          ? this.translations.deltaOrNull!.apply(target.translations)
           : this.translations.valueOrNull,
       updatedAt: this.updatedAt.isUnchanged
           ? target.updatedAt
@@ -937,7 +937,21 @@ final class PaymentMethodPatch implements ZorphyPatch<PaymentMethod> {
       name: next.name.isUnchanged ? this.name : next.name,
       translations: next.translations.isUnchanged
           ? this.translations
-          : next.translations,
+          : next.translations.isSet
+          ? next.translations
+          : this.translations.isUnchanged
+          ? next.translations
+          : this.translations.isDelta
+          ? PatchValue.delta(
+              this.translations.deltaOrNull!.compose(
+                next.translations.deltaOrNull!,
+              ),
+            )
+          : PatchValue.set(
+              next.translations.deltaOrNull!.apply(
+                this.translations.valueOrNull!,
+              ),
+            ),
       updatedAt: next.updatedAt.isUnchanged ? this.updatedAt : next.updatedAt,
     );
   }
@@ -974,6 +988,10 @@ final class PaymentMethodPatch implements ZorphyPatch<PaymentMethod> {
           : PatchValue.set(before.name),
       translations: this.translations.isUnchanged
           ? const PatchValue.unchanged()
+          : this.translations.isDelta
+          ? PatchValue.delta(
+              this.translations.deltaOrNull!.invert(before.translations),
+            )
           : PatchValue.set(before.translations),
       updatedAt: this.updatedAt.isUnchanged
           ? const PatchValue.unchanged()
@@ -1004,6 +1022,12 @@ final class PaymentMethodPatch implements ZorphyPatch<PaymentMethod> {
       wire['translations'] = this.translations.valueOrNull
           ?.map((element) => element.toWire())
           .toList();
+    if (this.translations.isDelta)
+      wire['translations'] =
+          (this.translations.deltaOrNull!
+                  as ListPatchDelta<PaymentMethodTranslation>)
+              .mapElements((element) => element.toWire())
+              .toWire();
     if (this.updatedAt.isSet)
       wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
     return wire;
@@ -1050,7 +1074,13 @@ final class PaymentMethodPatch implements ZorphyPatch<PaymentMethod> {
         : const PatchValue<String>.unchanged();
     final patch_translations =
         !zorphyCollectionEquals(previous.translations, next.translations)
-        ? PatchValue<List<PaymentMethodTranslation>>.set(next.translations)
+        ? PatchValue<List<PaymentMethodTranslation>>.delta(
+            ListPatchDelta.diffKeyed(
+              previous.translations,
+              next.translations,
+              keyOf: (element) => element.principalKey,
+            ),
+          )
         : const PatchValue<List<PaymentMethodTranslation>>.unchanged();
     final patch_updatedAt = previous.updatedAt != next.updatedAt
         ? PatchValue<DateTime>.set(next.updatedAt)
@@ -1277,36 +1307,72 @@ final class PaymentMethodPatch implements ZorphyPatch<PaymentMethod> {
         violations,
       );
       translationsValue = (() {
-        final translationsDecoded =
-            ZorphyPatchWire.listValue<PaymentMethodTranslation>(
-              rawValue,
-              '$prefix/translations',
-              violations,
-              (element, elementPath, violations) => (() {
-                final map = ZorphyPatchWire.asObject(
-                  element,
-                  elementPath,
-                  violations,
-                );
-                return map == null
-                    ? null
-                    : PaymentMethodTranslation.fromWire(
-                        map,
-                      ).fold<PaymentMethodTranslation?>((decoded) => decoded, (
-                        error,
-                      ) {
-                        violations.addAll(
-                          ZorphyPatchWire.prefix(error.violations, elementPath),
-                        );
-                        return null;
-                      });
-              })(),
-            );
-        return translationsDecoded == null
-            ? null
-            : PatchValue<List<PaymentMethodTranslation>>.set(
-                translationsDecoded,
+        if (rawValue is List) {
+          final decoded = ZorphyPatchWire.listValue<PaymentMethodTranslation>(
+            rawValue,
+            '$prefix/translations',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
               );
+              return map == null
+                  ? null
+                  : PaymentMethodTranslation.fromWire(
+                      map,
+                    ).fold<PaymentMethodTranslation?>((decoded) => decoded, (
+                      error,
+                    ) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<PaymentMethodTranslation>>.set(decoded);
+        }
+        if (rawValue is Map) {
+          final decoded = ZorphyPatchWire.listDelta<PaymentMethodTranslation>(
+            rawValue,
+            '$prefix/translations',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : PaymentMethodTranslation.fromWire(
+                      map,
+                    ).fold<PaymentMethodTranslation?>((decoded) => decoded, (
+                      error,
+                    ) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<PaymentMethodTranslation>>.delta(decoded);
+        }
+        violations.add(
+          FieldViolation(
+            path: '$prefix/translations',
+            expected: 'List<Object?> or a list delta',
+            actual: ZorphyPatchWire.describe(rawValue),
+          ),
+        );
+        return null;
       })();
     }
     PatchValue<DateTime>? updatedAtValue;
@@ -1362,8 +1428,34 @@ class PaymentMethodMockData {
   PaymentMethodMockData._();
 
   static PaymentMethod single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'PaymentMethodMockData has no seedable value: handler is ConfigurableOperation, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'PaymentMethodMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return PaymentMethod.fromTrusted(
+      checker: ConfigurableOperationMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      code: 'code-${seed}',
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      customFields: {},
+      description: 'description-${seed}',
+      enabled: (seed + 465) % 2 == 0,
+      handler: ConfigurableOperationMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      id: 'id-${seed}',
+      name: 'name-${seed}',
+      translations: [
+        ?PaymentMethodTranslationMockData.maybeSingle(
+          seed: seed,
+          depth: depth + 1,
+        ),
+      ],
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
     );
   }
 
@@ -1381,6 +1473,9 @@ class PaymentMethodMockData {
 
   static PaymentMethodPatch samplePatch() {
     var patch = PaymentMethodPatch();
+    patch = patch.withChecker(
+      ConfigurableOperationMockData.maybeSingle(seed: 0, depth: 1),
+    );
     patch = patch.withCode('code-${0}');
     patch = patch.withCreatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
@@ -1388,9 +1483,14 @@ class PaymentMethodMockData {
     patch = patch.withCustomFields({});
     patch = patch.withDescription('description-${0}');
     patch = patch.withEnabled((0 + 465) % 2 == 0);
+    patch = patch.withHandler(
+      ConfigurableOperationMockData.single(seed: 0, depth: 1),
+    );
     patch = patch.withId('id-${0}');
     patch = patch.withName('name-${0}');
-    patch = patch.withTranslations([]);
+    patch = patch.withTranslations([
+      ?PaymentMethodTranslationMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withUpdatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
     );
@@ -1431,7 +1531,9 @@ class PaymentMethodWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -1454,7 +1556,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1470,7 +1574,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1486,8 +1592,12 @@ List<Object?>? _boundaryList(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is List<Object?>) return value;
-  if (value is List) return List<Object?>.of(value);
+  if (value is List<Object?>) {
+    return value;
+  }
+  if (value is List) {
+    return List<Object?>.of(value);
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1503,10 +1613,14 @@ DateTime? _boundaryDateTime(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is DateTime) return value;
+  if (value is DateTime) {
+    return value;
+  }
   if (value is String) {
     final parsed = DateTime.tryParse(value);
-    if (parsed != null) return parsed;
+    if (parsed != null) {
+      return parsed;
+    }
   }
   violations.add(
     FieldViolation(

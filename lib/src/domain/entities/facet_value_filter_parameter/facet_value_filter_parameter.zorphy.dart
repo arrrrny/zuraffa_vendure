@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'facet_value_filter_parameter.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -603,7 +602,41 @@ class FacetValueFilterParameterMockData {
   FacetValueFilterParameterMockData._();
 
   static FacetValueFilterParameter single({int seed = 0, int depth = 0}) {
-    return FacetValueFilterParameter.fromTrusted(and: [], or: []);
+    if (depth > 8) {
+      throw UnsupportedError(
+        'FacetValueFilterParameterMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return FacetValueFilterParameter.fromTrusted(
+      and: [
+        ?FacetValueFilterParameterMockData.maybeSingle(
+          seed: seed,
+          depth: depth + 1,
+        ),
+      ],
+      or: [
+        ?FacetValueFilterParameterMockData.maybeSingle(
+          seed: seed,
+          depth: depth + 1,
+        ),
+      ],
+      code: StringOperatorsMockData.maybeSingle(seed: seed, depth: depth + 1),
+      createdAt: DateOperatorsMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      facetId: IdOperatorsMockData.maybeSingle(seed: seed, depth: depth + 1),
+      id: IdOperatorsMockData.maybeSingle(seed: seed, depth: depth + 1),
+      languageCode: StringOperatorsMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      name: StringOperatorsMockData.maybeSingle(seed: seed, depth: depth + 1),
+      updatedAt: DateOperatorsMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
+    );
   }
 
   static FacetValueFilterParameter? maybeSingle({int seed = 0, int depth = 0}) {
@@ -623,7 +656,9 @@ class FacetValueFilterParameterMockData {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -650,7 +685,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -666,8 +703,12 @@ List<Object?>? _boundaryList(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is List<Object?>) return value;
-  if (value is List) return List<Object?>.of(value);
+  if (value is List<Object?>) {
+    return value;
+  }
+  if (value is List) {
+    return List<Object?>.of(value);
+  }
   violations.add(
     FieldViolation(
       path: path,

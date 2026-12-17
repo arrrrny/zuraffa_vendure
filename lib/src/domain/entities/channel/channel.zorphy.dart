@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'channel.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -32,13 +31,15 @@ final class Channel
     required this.token,
     this.trackInventory,
     required this.updatedAt,
-  }) : availableCurrencyCodes = List<CurrencyCode>.of(availableCurrencyCodes),
+  }) : availableCurrencyCodes = List<CurrencyCode>.unmodifiable(
+         availableCurrencyCodes,
+       ),
        availableLanguageCodes = availableLanguageCodes == null
            ? null
-           : List<LanguageCode>.of(availableLanguageCodes),
+           : List<LanguageCode>.unmodifiable(availableLanguageCodes),
        customFields = customFields == null
            ? null
-           : Map<String, dynamic>.of(customFields);
+           : Map<String, dynamic>.unmodifiable(customFields);
 
   final List<CurrencyCode> availableCurrencyCodes;
 
@@ -2107,6 +2108,11 @@ class ChannelMockData {
   ChannelMockData._();
 
   static Channel single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'ChannelMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
     return Channel.fromTrusted(
       availableCurrencyCodes: [
         CurrencyCode.values[seed % CurrencyCode.values.length],
@@ -2122,9 +2128,15 @@ class ChannelMockData {
           CurrencyCode.values[seed % CurrencyCode.values.length],
       defaultLanguageCode:
           LanguageCode.values[seed % LanguageCode.values.length],
+      defaultShippingZone: ZoneMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      defaultTaxZone: ZoneMockData.maybeSingle(seed: seed, depth: depth + 1),
       id: 'id-${seed}',
       outOfStockThreshold: seed % 97 + 442,
       pricesIncludeTax: (seed + 85) % 2 == 0,
+      seller: SellerMockData.maybeSingle(seed: seed, depth: depth + 1),
       token: 'token-${seed}',
       trackInventory: (seed + 417) % 2 == 0,
       updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
@@ -2165,9 +2177,16 @@ class ChannelMockData {
     patch = patch.withDefaultLanguageCode(
       LanguageCode.values[0 % LanguageCode.values.length],
     );
+    patch = patch.withDefaultShippingZone(
+      ZoneMockData.maybeSingle(seed: 0, depth: 1),
+    );
+    patch = patch.withDefaultTaxZone(
+      ZoneMockData.maybeSingle(seed: 0, depth: 1),
+    );
     patch = patch.withId('id-${0}');
     patch = patch.withOutOfStockThreshold(0 % 97 + 442);
     patch = patch.withPricesIncludeTax((0 + 85) % 2 == 0);
+    patch = patch.withSeller(SellerMockData.maybeSingle(seed: 0, depth: 1));
     patch = patch.withToken('token-${0}');
     patch = patch.withTrackInventory((0 + 417) % 2 == 0);
     patch = patch.withUpdatedAt(
@@ -2221,7 +2240,9 @@ class ChannelWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -2244,7 +2265,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -2260,7 +2283,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -2276,8 +2301,12 @@ List<Object?>? _boundaryList(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is List<Object?>) return value;
-  if (value is List) return List<Object?>.of(value);
+  if (value is List<Object?>) {
+    return value;
+  }
+  if (value is List) {
+    return List<Object?>.of(value);
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -2293,10 +2322,14 @@ DateTime? _boundaryDateTime(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is DateTime) return value;
+  if (value is DateTime) {
+    return value;
+  }
   if (value is String) {
     final parsed = DateTime.tryParse(value);
-    if (parsed != null) return parsed;
+    if (parsed != null) {
+      return parsed;
+    }
   }
   violations.add(
     FieldViolation(

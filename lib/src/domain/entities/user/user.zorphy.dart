@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'user.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -24,10 +23,10 @@ final class User
     List<Role>? roles,
     required this.updatedAt,
     required this.verified,
-  }) : authenticationMethods = List<AuthenticationMethod>.of(
+  }) : authenticationMethods = List<AuthenticationMethod>.unmodifiable(
          authenticationMethods,
        ),
-       roles = roles == null ? null : List<Role>.of(roles);
+       roles = roles == null ? null : List<Role>.unmodifiable(roles);
 
   final List<AuthenticationMethod> authenticationMethods;
 
@@ -727,6 +726,10 @@ final class UserPatch implements ZorphyPatch<User> {
     return target.copyWith(
       authenticationMethods: this.authenticationMethods.isUnchanged
           ? target.authenticationMethods
+          : this.authenticationMethods.isDelta
+          ? this.authenticationMethods.deltaOrNull!.apply(
+              target.authenticationMethods,
+            )
           : this.authenticationMethods.valueOrNull,
       createdAt: this.createdAt.isUnchanged
           ? target.createdAt
@@ -765,7 +768,21 @@ final class UserPatch implements ZorphyPatch<User> {
     return UserPatch(
       authenticationMethods: next.authenticationMethods.isUnchanged
           ? this.authenticationMethods
-          : next.authenticationMethods,
+          : next.authenticationMethods.isSet
+          ? next.authenticationMethods
+          : this.authenticationMethods.isUnchanged
+          ? next.authenticationMethods
+          : this.authenticationMethods.isDelta
+          ? PatchValue.delta(
+              this.authenticationMethods.deltaOrNull!.compose(
+                next.authenticationMethods.deltaOrNull!,
+              ),
+            )
+          : PatchValue.set(
+              next.authenticationMethods.deltaOrNull!.apply(
+                this.authenticationMethods.valueOrNull!,
+              ),
+            ),
       createdAt: next.createdAt.isUnchanged ? this.createdAt : next.createdAt,
       customFields: next.customFields.isUnchanged
           ? this.customFields
@@ -786,6 +803,12 @@ final class UserPatch implements ZorphyPatch<User> {
     return UserPatch(
       authenticationMethods: this.authenticationMethods.isUnchanged
           ? const PatchValue.unchanged()
+          : this.authenticationMethods.isDelta
+          ? PatchValue.delta(
+              this.authenticationMethods.deltaOrNull!.invert(
+                before.authenticationMethods,
+              ),
+            )
           : PatchValue.set(before.authenticationMethods),
       createdAt: this.createdAt.isUnchanged
           ? const PatchValue.unchanged()
@@ -821,6 +844,12 @@ final class UserPatch implements ZorphyPatch<User> {
       wire['authenticationMethods'] = this.authenticationMethods.valueOrNull
           ?.map((element) => element.toWire())
           .toList();
+    if (this.authenticationMethods.isDelta)
+      wire['authenticationMethods'] =
+          (this.authenticationMethods.deltaOrNull!
+                  as ListPatchDelta<AuthenticationMethod>)
+              .mapElements((element) => element.toWire())
+              .toWire();
     if (this.createdAt.isSet)
       wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
     if (this.customFields.isSet)
@@ -855,7 +884,13 @@ final class UserPatch implements ZorphyPatch<User> {
           previous.authenticationMethods,
           next.authenticationMethods,
         )
-        ? PatchValue<List<AuthenticationMethod>>.set(next.authenticationMethods)
+        ? PatchValue<List<AuthenticationMethod>>.delta(
+            ListPatchDelta.diffKeyed(
+              previous.authenticationMethods,
+              next.authenticationMethods,
+              keyOf: (element) => element.principalKey,
+            ),
+          )
         : const PatchValue<List<AuthenticationMethod>>.unchanged();
     final patch_createdAt = previous.createdAt != next.createdAt
         ? PatchValue<DateTime>.set(next.createdAt)
@@ -906,36 +941,72 @@ final class UserPatch implements ZorphyPatch<User> {
         violations,
       );
       authenticationMethodsValue = (() {
-        final authenticationMethodsDecoded =
-            ZorphyPatchWire.listValue<AuthenticationMethod>(
-              rawValue,
-              '$prefix/authenticationMethods',
-              violations,
-              (element, elementPath, violations) => (() {
-                final map = ZorphyPatchWire.asObject(
-                  element,
-                  elementPath,
-                  violations,
-                );
-                return map == null
-                    ? null
-                    : AuthenticationMethod.fromWire(
-                        map,
-                      ).fold<AuthenticationMethod?>((decoded) => decoded, (
-                        error,
-                      ) {
-                        violations.addAll(
-                          ZorphyPatchWire.prefix(error.violations, elementPath),
-                        );
-                        return null;
-                      });
-              })(),
-            );
-        return authenticationMethodsDecoded == null
-            ? null
-            : PatchValue<List<AuthenticationMethod>>.set(
-                authenticationMethodsDecoded,
+        if (rawValue is List) {
+          final decoded = ZorphyPatchWire.listValue<AuthenticationMethod>(
+            rawValue,
+            '$prefix/authenticationMethods',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
               );
+              return map == null
+                  ? null
+                  : AuthenticationMethod.fromWire(
+                      map,
+                    ).fold<AuthenticationMethod?>((decoded) => decoded, (
+                      error,
+                    ) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<AuthenticationMethod>>.set(decoded);
+        }
+        if (rawValue is Map) {
+          final decoded = ZorphyPatchWire.listDelta<AuthenticationMethod>(
+            rawValue,
+            '$prefix/authenticationMethods',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : AuthenticationMethod.fromWire(
+                      map,
+                    ).fold<AuthenticationMethod?>((decoded) => decoded, (
+                      error,
+                    ) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<AuthenticationMethod>>.delta(decoded);
+        }
+        violations.add(
+          FieldViolation(
+            path: '$prefix/authenticationMethods',
+            expected: 'List<Object?> or a list delta',
+            actual: ZorphyPatchWire.describe(rawValue),
+          ),
+        );
+        return null;
       })();
     }
     PatchValue<DateTime>? createdAtValue;
@@ -1142,13 +1213,24 @@ class UserMockData {
   UserMockData._();
 
   static User single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'UserMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
     return User.fromTrusted(
-      authenticationMethods: [],
+      authenticationMethods: [
+        ?AuthenticationMethodMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
       createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      customFields: UserCustomFieldsMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
       id: 'id-${seed}',
       identifier: 'identifier-${seed}',
       lastLogin: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 971)),
-      roles: [],
+      roles: [?RoleMockData.maybeSingle(seed: seed, depth: depth + 1)],
       updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
       verified: seed.isEven,
     );
@@ -1168,16 +1250,21 @@ class UserMockData {
 
   static UserPatch samplePatch() {
     var patch = UserPatch();
-    patch = patch.withAuthenticationMethods([]);
+    patch = patch.withAuthenticationMethods([
+      ?AuthenticationMethodMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withCreatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
+    );
+    patch = patch.withCustomFields(
+      UserCustomFieldsMockData.maybeSingle(seed: 0, depth: 1),
     );
     patch = patch.withId('id-${0}');
     patch = patch.withIdentifier('identifier-${0}');
     patch = patch.withLastLogin(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 971)),
     );
-    patch = patch.withRoles([]);
+    patch = patch.withRoles([?RoleMockData.maybeSingle(seed: 0, depth: 1)]);
     patch = patch.withUpdatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
     );
@@ -1217,7 +1304,9 @@ class UserWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -1240,7 +1329,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1256,7 +1347,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1272,8 +1365,12 @@ List<Object?>? _boundaryList(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is List<Object?>) return value;
-  if (value is List) return List<Object?>.of(value);
+  if (value is List<Object?>) {
+    return value;
+  }
+  if (value is List) {
+    return List<Object?>.of(value);
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1289,10 +1386,14 @@ DateTime? _boundaryDateTime(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is DateTime) return value;
+  if (value is DateTime) {
+    return value;
+  }
   if (value is String) {
     final parsed = DateTime.tryParse(value);
-    if (parsed != null) return parsed;
+    if (parsed != null) {
+      return parsed;
+    }
   }
   violations.add(
     FieldViolation(

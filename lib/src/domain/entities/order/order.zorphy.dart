@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'order.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -45,20 +44,22 @@ final class Order
     required this.totalWithTax,
     required this.type,
     required this.updatedAt,
-  }) : couponCodes = List<String>.of(couponCodes),
+  }) : couponCodes = List<String>.unmodifiable(couponCodes),
        customFields = customFields == null
            ? null
-           : Map<String, dynamic>.of(customFields),
-       discounts = List<Discount>.of(discounts),
+           : Map<String, dynamic>.unmodifiable(customFields),
+       discounts = List<Discount>.unmodifiable(discounts),
        fulfillments = fulfillments == null
            ? null
-           : List<Fulfillment>.of(fulfillments),
-       lines = List<OrderLine>.of(lines),
-       payments = payments == null ? null : List<Payment>.of(payments),
-       promotions = List<Promotion>.of(promotions),
-       shippingLines = List<ShippingLine>.of(shippingLines),
-       surcharges = List<Surcharge>.of(surcharges),
-       taxSummary = List<OrderTaxSummary>.of(taxSummary);
+           : List<Fulfillment>.unmodifiable(fulfillments),
+       lines = List<OrderLine>.unmodifiable(lines),
+       payments = payments == null
+           ? null
+           : List<Payment>.unmodifiable(payments),
+       promotions = List<Promotion>.unmodifiable(promotions),
+       shippingLines = List<ShippingLine>.unmodifiable(shippingLines),
+       surcharges = List<Surcharge>.unmodifiable(surcharges),
+       taxSummary = List<OrderTaxSummary>.unmodifiable(taxSummary);
 
   final bool active;
 
@@ -995,8 +996,7 @@ final class Order
         return ZorphyLens<Order, HistoryEntryList>(
           path: historyPointer,
           get: (root) => root.history,
-          set: (root, value) =>
-              root.copyWith(history: value as HistoryEntryList),
+          set: (root, value) => root.copyWith(history: value),
         ).then(nested);
       }
     }
@@ -2761,7 +2761,11 @@ final class OrderPatch implements ZorphyPatch<Order> {
           ? target.history
           : this.history.valueOrNull,
       id: this.id.isUnchanged ? target.id : this.id.valueOrNull,
-      lines: this.lines.isUnchanged ? target.lines : this.lines.valueOrNull,
+      lines: this.lines.isUnchanged
+          ? target.lines
+          : this.lines.isDelta
+          ? this.lines.deltaOrNull!.apply(target.lines)
+          : this.lines.valueOrNull,
       orderPlacedAt: this.orderPlacedAt.isUnchanged
           ? target.orderPlacedAt
           : this.orderPlacedAt.valueOrNull,
@@ -2770,6 +2774,8 @@ final class OrderPatch implements ZorphyPatch<Order> {
           : this.payments.valueOrNull,
       promotions: this.promotions.isUnchanged
           ? target.promotions
+          : this.promotions.isDelta
+          ? this.promotions.deltaOrNull!.apply(target.promotions)
           : this.promotions.valueOrNull,
       shipping: this.shipping.isUnchanged
           ? target.shipping
@@ -2779,6 +2785,8 @@ final class OrderPatch implements ZorphyPatch<Order> {
           : this.shippingAddress.valueOrNull,
       shippingLines: this.shippingLines.isUnchanged
           ? target.shippingLines
+          : this.shippingLines.isDelta
+          ? this.shippingLines.deltaOrNull!.apply(target.shippingLines)
           : this.shippingLines.valueOrNull,
       shippingWithTax: this.shippingWithTax.isUnchanged
           ? target.shippingWithTax
@@ -2792,6 +2800,8 @@ final class OrderPatch implements ZorphyPatch<Order> {
           : this.subTotalWithTax.valueOrNull,
       surcharges: this.surcharges.isUnchanged
           ? target.surcharges
+          : this.surcharges.isDelta
+          ? this.surcharges.deltaOrNull!.apply(target.surcharges)
           : this.surcharges.valueOrNull,
       taxSummary: this.taxSummary.isUnchanged
           ? target.taxSummary
@@ -2844,21 +2854,59 @@ final class OrderPatch implements ZorphyPatch<Order> {
           : next.fulfillments,
       history: next.history.isUnchanged ? this.history : next.history,
       id: next.id.isUnchanged ? this.id : next.id,
-      lines: next.lines.isUnchanged ? this.lines : next.lines,
+      lines: next.lines.isUnchanged
+          ? this.lines
+          : next.lines.isSet
+          ? next.lines
+          : this.lines.isUnchanged
+          ? next.lines
+          : this.lines.isDelta
+          ? PatchValue.delta(
+              this.lines.deltaOrNull!.compose(next.lines.deltaOrNull!),
+            )
+          : PatchValue.set(
+              next.lines.deltaOrNull!.apply(this.lines.valueOrNull!),
+            ),
       orderPlacedAt: next.orderPlacedAt.isUnchanged
           ? this.orderPlacedAt
           : next.orderPlacedAt,
       payments: next.payments.isUnchanged ? this.payments : next.payments,
       promotions: next.promotions.isUnchanged
           ? this.promotions
-          : next.promotions,
+          : next.promotions.isSet
+          ? next.promotions
+          : this.promotions.isUnchanged
+          ? next.promotions
+          : this.promotions.isDelta
+          ? PatchValue.delta(
+              this.promotions.deltaOrNull!.compose(
+                next.promotions.deltaOrNull!,
+              ),
+            )
+          : PatchValue.set(
+              next.promotions.deltaOrNull!.apply(this.promotions.valueOrNull!),
+            ),
       shipping: next.shipping.isUnchanged ? this.shipping : next.shipping,
       shippingAddress: next.shippingAddress.isUnchanged
           ? this.shippingAddress
           : next.shippingAddress,
       shippingLines: next.shippingLines.isUnchanged
           ? this.shippingLines
-          : next.shippingLines,
+          : next.shippingLines.isSet
+          ? next.shippingLines
+          : this.shippingLines.isUnchanged
+          ? next.shippingLines
+          : this.shippingLines.isDelta
+          ? PatchValue.delta(
+              this.shippingLines.deltaOrNull!.compose(
+                next.shippingLines.deltaOrNull!,
+              ),
+            )
+          : PatchValue.set(
+              next.shippingLines.deltaOrNull!.apply(
+                this.shippingLines.valueOrNull!,
+              ),
+            ),
       shippingWithTax: next.shippingWithTax.isUnchanged
           ? this.shippingWithTax
           : next.shippingWithTax,
@@ -2869,7 +2917,19 @@ final class OrderPatch implements ZorphyPatch<Order> {
           : next.subTotalWithTax,
       surcharges: next.surcharges.isUnchanged
           ? this.surcharges
-          : next.surcharges,
+          : next.surcharges.isSet
+          ? next.surcharges
+          : this.surcharges.isUnchanged
+          ? next.surcharges
+          : this.surcharges.isDelta
+          ? PatchValue.delta(
+              this.surcharges.deltaOrNull!.compose(
+                next.surcharges.deltaOrNull!,
+              ),
+            )
+          : PatchValue.set(
+              next.surcharges.deltaOrNull!.apply(this.surcharges.valueOrNull!),
+            ),
       taxSummary: next.taxSummary.isUnchanged
           ? this.taxSummary
           : next.taxSummary,
@@ -2926,6 +2986,8 @@ final class OrderPatch implements ZorphyPatch<Order> {
           : PatchValue.set(before.id),
       lines: this.lines.isUnchanged
           ? const PatchValue.unchanged()
+          : this.lines.isDelta
+          ? PatchValue.delta(this.lines.deltaOrNull!.invert(before.lines))
           : PatchValue.set(before.lines),
       orderPlacedAt: this.orderPlacedAt.isUnchanged
           ? const PatchValue.unchanged()
@@ -2935,6 +2997,10 @@ final class OrderPatch implements ZorphyPatch<Order> {
           : PatchValue.set(before.payments),
       promotions: this.promotions.isUnchanged
           ? const PatchValue.unchanged()
+          : this.promotions.isDelta
+          ? PatchValue.delta(
+              this.promotions.deltaOrNull!.invert(before.promotions),
+            )
           : PatchValue.set(before.promotions),
       shipping: this.shipping.isUnchanged
           ? const PatchValue.unchanged()
@@ -2944,6 +3010,10 @@ final class OrderPatch implements ZorphyPatch<Order> {
           : PatchValue.set(before.shippingAddress),
       shippingLines: this.shippingLines.isUnchanged
           ? const PatchValue.unchanged()
+          : this.shippingLines.isDelta
+          ? PatchValue.delta(
+              this.shippingLines.deltaOrNull!.invert(before.shippingLines),
+            )
           : PatchValue.set(before.shippingLines),
       shippingWithTax: this.shippingWithTax.isUnchanged
           ? const PatchValue.unchanged()
@@ -2959,6 +3029,10 @@ final class OrderPatch implements ZorphyPatch<Order> {
           : PatchValue.set(before.subTotalWithTax),
       surcharges: this.surcharges.isUnchanged
           ? const PatchValue.unchanged()
+          : this.surcharges.isDelta
+          ? PatchValue.delta(
+              this.surcharges.deltaOrNull!.invert(before.surcharges),
+            )
           : PatchValue.set(before.surcharges),
       taxSummary: this.taxSummary.isUnchanged
           ? const PatchValue.unchanged()
@@ -3019,6 +3093,10 @@ final class OrderPatch implements ZorphyPatch<Order> {
       wire['lines'] = this.lines.valueOrNull
           ?.map((element) => element.toWire())
           .toList();
+    if (this.lines.isDelta)
+      wire['lines'] = (this.lines.deltaOrNull! as ListPatchDelta<OrderLine>)
+          .mapElements((element) => element.toWire())
+          .toWire();
     if (this.orderPlacedAt.isSet)
       wire['orderPlacedAt'] = this.orderPlacedAt.valueOrNull?.toIso8601String();
     if (this.payments.isSet)
@@ -3029,6 +3107,11 @@ final class OrderPatch implements ZorphyPatch<Order> {
       wire['promotions'] = this.promotions.valueOrNull
           ?.map((element) => element.toWire())
           .toList();
+    if (this.promotions.isDelta)
+      wire['promotions'] =
+          (this.promotions.deltaOrNull! as ListPatchDelta<Promotion>)
+              .mapElements((element) => element.toWire())
+              .toWire();
     if (this.shipping.isSet) wire['shipping'] = this.shipping.valueOrNull;
     if (this.shippingAddress.isSet)
       wire['shippingAddress'] = this.shippingAddress.valueOrNull?.toWire();
@@ -3036,6 +3119,11 @@ final class OrderPatch implements ZorphyPatch<Order> {
       wire['shippingLines'] = this.shippingLines.valueOrNull
           ?.map((element) => element.toWire())
           .toList();
+    if (this.shippingLines.isDelta)
+      wire['shippingLines'] =
+          (this.shippingLines.deltaOrNull! as ListPatchDelta<ShippingLine>)
+              .mapElements((element) => element.toWire())
+              .toWire();
     if (this.shippingWithTax.isSet)
       wire['shippingWithTax'] = this.shippingWithTax.valueOrNull;
     if (this.state.isSet) wire['state'] = this.state.valueOrNull;
@@ -3046,6 +3134,11 @@ final class OrderPatch implements ZorphyPatch<Order> {
       wire['surcharges'] = this.surcharges.valueOrNull
           ?.map((element) => element.toWire())
           .toList();
+    if (this.surcharges.isDelta)
+      wire['surcharges'] =
+          (this.surcharges.deltaOrNull! as ListPatchDelta<Surcharge>)
+              .mapElements((element) => element.toWire())
+              .toWire();
     if (this.taxSummary.isSet)
       wire['taxSummary'] = this.taxSummary.valueOrNull
           ?.map((element) => element.toWire())
@@ -3116,7 +3209,13 @@ final class OrderPatch implements ZorphyPatch<Order> {
         ? PatchValue<String>.set(next.id)
         : const PatchValue<String>.unchanged();
     final patch_lines = !zorphyCollectionEquals(previous.lines, next.lines)
-        ? PatchValue<List<OrderLine>>.set(next.lines)
+        ? PatchValue<List<OrderLine>>.delta(
+            ListPatchDelta.diffKeyed(
+              previous.lines,
+              next.lines,
+              keyOf: (element) => element.principalKey,
+            ),
+          )
         : const PatchValue<List<OrderLine>>.unchanged();
     final patch_orderPlacedAt = previous.orderPlacedAt != next.orderPlacedAt
         ? PatchValue<DateTime?>.set(next.orderPlacedAt)
@@ -3127,7 +3226,13 @@ final class OrderPatch implements ZorphyPatch<Order> {
         : const PatchValue<List<Payment>?>.unchanged();
     final patch_promotions =
         !zorphyCollectionEquals(previous.promotions, next.promotions)
-        ? PatchValue<List<Promotion>>.set(next.promotions)
+        ? PatchValue<List<Promotion>>.delta(
+            ListPatchDelta.diffKeyed(
+              previous.promotions,
+              next.promotions,
+              keyOf: (element) => element.principalKey,
+            ),
+          )
         : const PatchValue<List<Promotion>>.unchanged();
     final patch_shipping = previous.shipping != next.shipping
         ? PatchValue<double>.set(next.shipping)
@@ -3138,7 +3243,13 @@ final class OrderPatch implements ZorphyPatch<Order> {
         : const PatchValue<OrderAddress?>.unchanged();
     final patch_shippingLines =
         !zorphyCollectionEquals(previous.shippingLines, next.shippingLines)
-        ? PatchValue<List<ShippingLine>>.set(next.shippingLines)
+        ? PatchValue<List<ShippingLine>>.delta(
+            ListPatchDelta.diffKeyed(
+              previous.shippingLines,
+              next.shippingLines,
+              keyOf: (element) => element.principalKey,
+            ),
+          )
         : const PatchValue<List<ShippingLine>>.unchanged();
     final patch_shippingWithTax =
         previous.shippingWithTax != next.shippingWithTax
@@ -3156,7 +3267,13 @@ final class OrderPatch implements ZorphyPatch<Order> {
         : const PatchValue<double>.unchanged();
     final patch_surcharges =
         !zorphyCollectionEquals(previous.surcharges, next.surcharges)
-        ? PatchValue<List<Surcharge>>.set(next.surcharges)
+        ? PatchValue<List<Surcharge>>.delta(
+            ListPatchDelta.diffKeyed(
+              previous.surcharges,
+              next.surcharges,
+              keyOf: (element) => element.principalKey,
+            ),
+          )
         : const PatchValue<List<Surcharge>>.unchanged();
     final patch_taxSummary =
         !zorphyCollectionEquals(previous.taxSummary, next.taxSummary)
@@ -3524,30 +3641,70 @@ final class OrderPatch implements ZorphyPatch<Order> {
         violations,
       );
       linesValue = (() {
-        final linesDecoded = ZorphyPatchWire.listValue<OrderLine>(
-          rawValue,
-          '$prefix/lines',
-          violations,
-          (element, elementPath, violations) => (() {
-            final map = ZorphyPatchWire.asObject(
-              element,
-              elementPath,
-              violations,
-            );
-            return map == null
-                ? null
-                : OrderLine.fromWire(map)
-                      .fold<OrderLine?>((decoded) => decoded, (error) {
+        if (rawValue is List) {
+          final decoded = ZorphyPatchWire.listValue<OrderLine>(
+            rawValue,
+            '$prefix/lines',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : OrderLine.fromWire(map).fold<OrderLine?>(
+                      (decoded) => decoded,
+                      (error) {
                         violations.addAll(
                           ZorphyPatchWire.prefix(error.violations, elementPath),
                         );
                         return null;
-                      });
-          })(),
+                      },
+                    );
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<OrderLine>>.set(decoded);
+        }
+        if (rawValue is Map) {
+          final decoded = ZorphyPatchWire.listDelta<OrderLine>(
+            rawValue,
+            '$prefix/lines',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : OrderLine.fromWire(map).fold<OrderLine?>(
+                      (decoded) => decoded,
+                      (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      },
+                    );
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<OrderLine>>.delta(decoded);
+        }
+        violations.add(
+          FieldViolation(
+            path: '$prefix/lines',
+            expected: 'List<Object?> or a list delta',
+            actual: ZorphyPatchWire.describe(rawValue),
+          ),
         );
-        return linesDecoded == null
-            ? null
-            : PatchValue<List<OrderLine>>.set(linesDecoded);
+        return null;
       })();
     }
     PatchValue<DateTime?>? orderPlacedAtValue;
@@ -3612,30 +3769,70 @@ final class OrderPatch implements ZorphyPatch<Order> {
         violations,
       );
       promotionsValue = (() {
-        final promotionsDecoded = ZorphyPatchWire.listValue<Promotion>(
-          rawValue,
-          '$prefix/promotions',
-          violations,
-          (element, elementPath, violations) => (() {
-            final map = ZorphyPatchWire.asObject(
-              element,
-              elementPath,
-              violations,
-            );
-            return map == null
-                ? null
-                : Promotion.fromWire(map)
-                      .fold<Promotion?>((decoded) => decoded, (error) {
+        if (rawValue is List) {
+          final decoded = ZorphyPatchWire.listValue<Promotion>(
+            rawValue,
+            '$prefix/promotions',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : Promotion.fromWire(map).fold<Promotion?>(
+                      (decoded) => decoded,
+                      (error) {
                         violations.addAll(
                           ZorphyPatchWire.prefix(error.violations, elementPath),
                         );
                         return null;
-                      });
-          })(),
+                      },
+                    );
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<Promotion>>.set(decoded);
+        }
+        if (rawValue is Map) {
+          final decoded = ZorphyPatchWire.listDelta<Promotion>(
+            rawValue,
+            '$prefix/promotions',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : Promotion.fromWire(map).fold<Promotion?>(
+                      (decoded) => decoded,
+                      (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      },
+                    );
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<Promotion>>.delta(decoded);
+        }
+        violations.add(
+          FieldViolation(
+            path: '$prefix/promotions',
+            expected: 'List<Object?> or a list delta',
+            actual: ZorphyPatchWire.describe(rawValue),
+          ),
         );
-        return promotionsDecoded == null
-            ? null
-            : PatchValue<List<Promotion>>.set(promotionsDecoded);
+        return null;
       })();
     }
     PatchValue<double>? shippingValue;
@@ -3697,30 +3894,70 @@ final class OrderPatch implements ZorphyPatch<Order> {
         violations,
       );
       shippingLinesValue = (() {
-        final shippingLinesDecoded = ZorphyPatchWire.listValue<ShippingLine>(
-          rawValue,
-          '$prefix/shippingLines',
-          violations,
-          (element, elementPath, violations) => (() {
-            final map = ZorphyPatchWire.asObject(
-              element,
-              elementPath,
-              violations,
-            );
-            return map == null
-                ? null
-                : ShippingLine.fromWire(map)
-                      .fold<ShippingLine?>((decoded) => decoded, (error) {
+        if (rawValue is List) {
+          final decoded = ZorphyPatchWire.listValue<ShippingLine>(
+            rawValue,
+            '$prefix/shippingLines',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : ShippingLine.fromWire(map).fold<ShippingLine?>(
+                      (decoded) => decoded,
+                      (error) {
                         violations.addAll(
                           ZorphyPatchWire.prefix(error.violations, elementPath),
                         );
                         return null;
-                      });
-          })(),
+                      },
+                    );
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<ShippingLine>>.set(decoded);
+        }
+        if (rawValue is Map) {
+          final decoded = ZorphyPatchWire.listDelta<ShippingLine>(
+            rawValue,
+            '$prefix/shippingLines',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : ShippingLine.fromWire(map).fold<ShippingLine?>(
+                      (decoded) => decoded,
+                      (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      },
+                    );
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<ShippingLine>>.delta(decoded);
+        }
+        violations.add(
+          FieldViolation(
+            path: '$prefix/shippingLines',
+            expected: 'List<Object?> or a list delta',
+            actual: ZorphyPatchWire.describe(rawValue),
+          ),
         );
-        return shippingLinesDecoded == null
-            ? null
-            : PatchValue<List<ShippingLine>>.set(shippingLinesDecoded);
+        return null;
       })();
     }
     PatchValue<double>? shippingWithTaxValue;
@@ -3803,30 +4040,70 @@ final class OrderPatch implements ZorphyPatch<Order> {
         violations,
       );
       surchargesValue = (() {
-        final surchargesDecoded = ZorphyPatchWire.listValue<Surcharge>(
-          rawValue,
-          '$prefix/surcharges',
-          violations,
-          (element, elementPath, violations) => (() {
-            final map = ZorphyPatchWire.asObject(
-              element,
-              elementPath,
-              violations,
-            );
-            return map == null
-                ? null
-                : Surcharge.fromWire(map)
-                      .fold<Surcharge?>((decoded) => decoded, (error) {
+        if (rawValue is List) {
+          final decoded = ZorphyPatchWire.listValue<Surcharge>(
+            rawValue,
+            '$prefix/surcharges',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : Surcharge.fromWire(map).fold<Surcharge?>(
+                      (decoded) => decoded,
+                      (error) {
                         violations.addAll(
                           ZorphyPatchWire.prefix(error.violations, elementPath),
                         );
                         return null;
-                      });
-          })(),
+                      },
+                    );
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<Surcharge>>.set(decoded);
+        }
+        if (rawValue is Map) {
+          final decoded = ZorphyPatchWire.listDelta<Surcharge>(
+            rawValue,
+            '$prefix/surcharges',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : Surcharge.fromWire(map).fold<Surcharge?>(
+                      (decoded) => decoded,
+                      (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      },
+                    );
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<Surcharge>>.delta(decoded);
+        }
+        violations.add(
+          FieldViolation(
+            path: '$prefix/surcharges',
+            expected: 'List<Object?> or a list delta',
+            actual: ZorphyPatchWire.describe(rawValue),
+          ),
         );
-        return surchargesDecoded == null
-            ? null
-            : PatchValue<List<Surcharge>>.set(surchargesDecoded);
+        return null;
       })();
     }
     PatchValue<List<OrderTaxSummary>>? taxSummaryValue;
@@ -4019,8 +4296,58 @@ class OrderMockData {
   OrderMockData._();
 
   static Order single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'OrderMockData has no seedable value: history is HistoryEntryList, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'OrderMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return Order.fromTrusted(
+      active: seed.isEven,
+      billingAddress: OrderAddressMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      code: 'code-${seed}',
+      couponCodes: ['couponcodes-${seed}'],
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      currencyCode: CurrencyCode.values[seed % CurrencyCode.values.length],
+      customFields: {},
+      customer: CustomerMockData.maybeSingle(seed: seed, depth: depth + 1),
+      discounts: [?DiscountMockData.maybeSingle(seed: seed, depth: depth + 1)],
+      fulfillments: [
+        ?FulfillmentMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
+      history: HistoryEntryListMockData.single(seed: seed, depth: depth + 1),
+      id: 'id-${seed}',
+      lines: [?OrderLineMockData.maybeSingle(seed: seed, depth: depth + 1)],
+      orderPlacedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 126)),
+      payments: [?PaymentMockData.maybeSingle(seed: seed, depth: depth + 1)],
+      promotions: [
+        ?PromotionMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
+      shipping: (seed % 97 + 806).toDouble() + 0.5,
+      shippingAddress: OrderAddressMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      shippingLines: [
+        ?ShippingLineMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
+      shippingWithTax: (seed % 97 + 119).toDouble() + 0.5,
+      state: 'state-${seed}',
+      subTotal: (seed % 97 + 396).toDouble() + 0.5,
+      subTotalWithTax: (seed % 97 + 609).toDouble() + 0.5,
+      surcharges: [
+        ?SurchargeMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
+      taxSummary: [
+        ?OrderTaxSummaryMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
+      total: (seed % 97 + 828).toDouble() + 0.5,
+      totalQuantity: seed % 97 + 151,
+      totalWithTax: (seed % 97 + 561).toDouble() + 0.5,
+      type: OrderType.values[seed % OrderType.values.length],
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
     );
   }
 
@@ -4039,6 +4366,9 @@ class OrderMockData {
   static OrderPatch samplePatch() {
     var patch = OrderPatch();
     patch = patch.withActive(0.isEven);
+    patch = patch.withBillingAddress(
+      OrderAddressMockData.maybeSingle(seed: 0, depth: 1),
+    );
     patch = patch.withCode('code-${0}');
     patch = patch.withCouponCodes(['couponcodes-${0}']);
     patch = patch.withCreatedAt(
@@ -4048,23 +4378,46 @@ class OrderMockData {
       CurrencyCode.values[0 % CurrencyCode.values.length],
     );
     patch = patch.withCustomFields({});
-    patch = patch.withDiscounts([]);
-    patch = patch.withFulfillments([]);
+    patch = patch.withCustomer(CustomerMockData.maybeSingle(seed: 0, depth: 1));
+    patch = patch.withDiscounts([
+      ?DiscountMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
+    patch = patch.withFulfillments([
+      ?FulfillmentMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
+    patch = patch.withHistory(
+      HistoryEntryListMockData.single(seed: 0, depth: 1),
+    );
     patch = patch.withId('id-${0}');
-    patch = patch.withLines([]);
+    patch = patch.withLines([
+      ?OrderLineMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withOrderPlacedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 126)),
     );
-    patch = patch.withPayments([]);
-    patch = patch.withPromotions([]);
+    patch = patch.withPayments([
+      ?PaymentMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
+    patch = patch.withPromotions([
+      ?PromotionMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withShipping((0 % 97 + 806).toDouble() + 0.5);
-    patch = patch.withShippingLines([]);
+    patch = patch.withShippingAddress(
+      OrderAddressMockData.maybeSingle(seed: 0, depth: 1),
+    );
+    patch = patch.withShippingLines([
+      ?ShippingLineMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withShippingWithTax((0 % 97 + 119).toDouble() + 0.5);
     patch = patch.withState('state-${0}');
     patch = patch.withSubTotal((0 % 97 + 396).toDouble() + 0.5);
     patch = patch.withSubTotalWithTax((0 % 97 + 609).toDouble() + 0.5);
-    patch = patch.withSurcharges([]);
-    patch = patch.withTaxSummary([]);
+    patch = patch.withSurcharges([
+      ?SurchargeMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
+    patch = patch.withTaxSummary([
+      ?OrderTaxSummaryMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withTotal((0 % 97 + 828).toDouble() + 0.5);
     patch = patch.withTotalQuantity(0 % 97 + 151);
     patch = patch.withTotalWithTax((0 % 97 + 561).toDouble() + 0.5);
@@ -4144,7 +4497,9 @@ class OrderWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -4167,7 +4522,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -4183,7 +4540,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -4199,8 +4558,12 @@ List<Object?>? _boundaryList(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is List<Object?>) return value;
-  if (value is List) return List<Object?>.of(value);
+  if (value is List<Object?>) {
+    return value;
+  }
+  if (value is List) {
+    return List<Object?>.of(value);
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -4216,8 +4579,12 @@ double? _boundaryDouble(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is double) return value;
-  if (value is num) return value.toDouble();
+  if (value is double) {
+    return value;
+  }
+  if (value is num) {
+    return value.toDouble();
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -4233,10 +4600,14 @@ DateTime? _boundaryDateTime(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is DateTime) return value;
+  if (value is DateTime) {
+    return value;
+  }
   if (value is String) {
     final parsed = DateTime.tryParse(value);
-    if (parsed != null) return parsed;
+    if (parsed != null) {
+      return parsed;
+    }
   }
   violations.add(
     FieldViolation(

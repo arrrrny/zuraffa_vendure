@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'search_result_asset.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -504,7 +503,13 @@ class SearchResultAssetMockData {
   SearchResultAssetMockData._();
 
   static SearchResultAsset single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'SearchResultAssetMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
     return SearchResultAsset.fromTrusted(
+      focalPoint: CoordinateMockData.maybeSingle(seed: seed, depth: depth + 1),
       id: 'id-${seed}',
       preview: 'preview-${seed}',
     );
@@ -527,6 +532,9 @@ class SearchResultAssetMockData {
 
   static SearchResultAssetPatch samplePatch() {
     var patch = SearchResultAssetPatch();
+    patch = patch.withFocalPoint(
+      CoordinateMockData.maybeSingle(seed: 0, depth: 1),
+    );
     patch = patch.withId('id-${0}');
     patch = patch.withPreview('preview-${0}');
     return patch;
@@ -552,7 +560,9 @@ class SearchResultAssetWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -575,7 +585,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -591,7 +603,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,

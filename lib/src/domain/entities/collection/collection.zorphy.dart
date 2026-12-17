@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'collection.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -33,14 +32,16 @@ final class Collection
     required this.slug,
     required List<CollectionTranslation> translations,
     required this.updatedAt,
-  }) : assets = List<Asset>.of(assets),
-       breadcrumbs = List<CollectionBreadcrumb>.of(breadcrumbs),
-       children = children == null ? null : List<Collection>.of(children),
+  }) : assets = List<Asset>.unmodifiable(assets),
+       breadcrumbs = List<CollectionBreadcrumb>.unmodifiable(breadcrumbs),
+       children = children == null
+           ? null
+           : List<Collection>.unmodifiable(children),
        customFields = customFields == null
            ? null
-           : Map<String, dynamic>.of(customFields),
-       filters = List<ConfigurableOperation>.of(filters),
-       translations = List<CollectionTranslation>.of(translations);
+           : Map<String, dynamic>.unmodifiable(customFields),
+       filters = List<ConfigurableOperation>.unmodifiable(filters),
+       translations = List<CollectionTranslation>.unmodifiable(translations);
 
   final List<Asset> assets;
 
@@ -1525,9 +1526,15 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
   Collection apply(covariant Collection target) {
     if (isEmpty) return target;
     return target.copyWith(
-      assets: this.assets.isUnchanged ? target.assets : this.assets.valueOrNull,
+      assets: this.assets.isUnchanged
+          ? target.assets
+          : this.assets.isDelta
+          ? this.assets.deltaOrNull!.apply(target.assets)
+          : this.assets.valueOrNull,
       breadcrumbs: this.breadcrumbs.isUnchanged
           ? target.breadcrumbs
+          : this.breadcrumbs.isDelta
+          ? this.breadcrumbs.deltaOrNull!.apply(target.breadcrumbs)
           : this.breadcrumbs.valueOrNull,
       children: this.children.isUnchanged
           ? target.children
@@ -1565,6 +1572,8 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
       slug: this.slug.isUnchanged ? target.slug : this.slug.valueOrNull,
       translations: this.translations.isUnchanged
           ? target.translations
+          : this.translations.isDelta
+          ? this.translations.deltaOrNull!.apply(target.translations)
           : this.translations.valueOrNull,
       updatedAt: this.updatedAt.isUnchanged
           ? target.updatedAt
@@ -1584,10 +1593,36 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
     }
     if (isEmpty) return next;
     return CollectionPatch(
-      assets: next.assets.isUnchanged ? this.assets : next.assets,
+      assets: next.assets.isUnchanged
+          ? this.assets
+          : next.assets.isSet
+          ? next.assets
+          : this.assets.isUnchanged
+          ? next.assets
+          : this.assets.isDelta
+          ? PatchValue.delta(
+              this.assets.deltaOrNull!.compose(next.assets.deltaOrNull!),
+            )
+          : PatchValue.set(
+              next.assets.deltaOrNull!.apply(this.assets.valueOrNull!),
+            ),
       breadcrumbs: next.breadcrumbs.isUnchanged
           ? this.breadcrumbs
-          : next.breadcrumbs,
+          : next.breadcrumbs.isSet
+          ? next.breadcrumbs
+          : this.breadcrumbs.isUnchanged
+          ? next.breadcrumbs
+          : this.breadcrumbs.isDelta
+          ? PatchValue.delta(
+              this.breadcrumbs.deltaOrNull!.compose(
+                next.breadcrumbs.deltaOrNull!,
+              ),
+            )
+          : PatchValue.set(
+              next.breadcrumbs.deltaOrNull!.apply(
+                this.breadcrumbs.valueOrNull!,
+              ),
+            ),
       children: next.children.isUnchanged ? this.children : next.children,
       createdAt: next.createdAt.isUnchanged ? this.createdAt : next.createdAt,
       customFields: next.customFields.isUnchanged
@@ -1614,7 +1649,21 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
       slug: next.slug.isUnchanged ? this.slug : next.slug,
       translations: next.translations.isUnchanged
           ? this.translations
-          : next.translations,
+          : next.translations.isSet
+          ? next.translations
+          : this.translations.isUnchanged
+          ? next.translations
+          : this.translations.isDelta
+          ? PatchValue.delta(
+              this.translations.deltaOrNull!.compose(
+                next.translations.deltaOrNull!,
+              ),
+            )
+          : PatchValue.set(
+              next.translations.deltaOrNull!.apply(
+                this.translations.valueOrNull!,
+              ),
+            ),
       updatedAt: next.updatedAt.isUnchanged ? this.updatedAt : next.updatedAt,
     );
   }
@@ -1624,9 +1673,15 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
     return CollectionPatch(
       assets: this.assets.isUnchanged
           ? const PatchValue.unchanged()
+          : this.assets.isDelta
+          ? PatchValue.delta(this.assets.deltaOrNull!.invert(before.assets))
           : PatchValue.set(before.assets),
       breadcrumbs: this.breadcrumbs.isUnchanged
           ? const PatchValue.unchanged()
+          : this.breadcrumbs.isDelta
+          ? PatchValue.delta(
+              this.breadcrumbs.deltaOrNull!.invert(before.breadcrumbs),
+            )
           : PatchValue.set(before.breadcrumbs),
       children: this.children.isUnchanged
           ? const PatchValue.unchanged()
@@ -1672,6 +1727,10 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
           : PatchValue.set(before.slug),
       translations: this.translations.isUnchanged
           ? const PatchValue.unchanged()
+          : this.translations.isDelta
+          ? PatchValue.delta(
+              this.translations.deltaOrNull!.invert(before.translations),
+            )
           : PatchValue.set(before.translations),
       updatedAt: this.updatedAt.isUnchanged
           ? const PatchValue.unchanged()
@@ -1686,10 +1745,20 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
       wire['assets'] = this.assets.valueOrNull
           ?.map((element) => element.toWire())
           .toList();
+    if (this.assets.isDelta)
+      wire['assets'] = (this.assets.deltaOrNull! as ListPatchDelta<Asset>)
+          .mapElements((element) => element.toWire())
+          .toWire();
     if (this.breadcrumbs.isSet)
       wire['breadcrumbs'] = this.breadcrumbs.valueOrNull
           ?.map((element) => element.toWire())
           .toList();
+    if (this.breadcrumbs.isDelta)
+      wire['breadcrumbs'] =
+          (this.breadcrumbs.deltaOrNull!
+                  as ListPatchDelta<CollectionBreadcrumb>)
+              .mapElements((element) => element.toWire())
+              .toWire();
     if (this.children.isSet)
       wire['children'] = this.children.valueOrNull
           ?.map((element) => element.toWire())
@@ -1724,6 +1793,12 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
       wire['translations'] = this.translations.valueOrNull
           ?.map((element) => element.toWire())
           .toList();
+    if (this.translations.isDelta)
+      wire['translations'] =
+          (this.translations.deltaOrNull!
+                  as ListPatchDelta<CollectionTranslation>)
+              .mapElements((element) => element.toWire())
+              .toWire();
     if (this.updatedAt.isSet)
       wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
     return wire;
@@ -1741,11 +1816,23 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
   static CollectionPatch diff(Collection previous, Collection next) {
     if (identical(previous, next)) return CollectionPatch();
     final patch_assets = !zorphyCollectionEquals(previous.assets, next.assets)
-        ? PatchValue<List<Asset>>.set(next.assets)
+        ? PatchValue<List<Asset>>.delta(
+            ListPatchDelta.diffKeyed(
+              previous.assets,
+              next.assets,
+              keyOf: (element) => element.principalKey,
+            ),
+          )
         : const PatchValue<List<Asset>>.unchanged();
     final patch_breadcrumbs =
         !zorphyCollectionEquals(previous.breadcrumbs, next.breadcrumbs)
-        ? PatchValue<List<CollectionBreadcrumb>>.set(next.breadcrumbs)
+        ? PatchValue<List<CollectionBreadcrumb>>.delta(
+            ListPatchDelta.diffKeyed(
+              previous.breadcrumbs,
+              next.breadcrumbs,
+              keyOf: (element) => element.principalKey,
+            ),
+          )
         : const PatchValue<List<CollectionBreadcrumb>>.unchanged();
     final patch_children =
         !zorphyCollectionEquals(previous.children, next.children)
@@ -1795,7 +1882,13 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
         : const PatchValue<String>.unchanged();
     final patch_translations =
         !zorphyCollectionEquals(previous.translations, next.translations)
-        ? PatchValue<List<CollectionTranslation>>.set(next.translations)
+        ? PatchValue<List<CollectionTranslation>>.delta(
+            ListPatchDelta.diffKeyed(
+              previous.translations,
+              next.translations,
+              keyOf: (element) => element.principalKey,
+            ),
+          )
         : const PatchValue<List<CollectionTranslation>>.unchanged();
     final patch_updatedAt = previous.updatedAt != next.updatedAt
         ? PatchValue<DateTime>.set(next.updatedAt)
@@ -1836,30 +1929,66 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
         violations,
       );
       assetsValue = (() {
-        final assetsDecoded = ZorphyPatchWire.listValue<Asset>(
-          rawValue,
-          '$prefix/assets',
-          violations,
-          (element, elementPath, violations) => (() {
-            final map = ZorphyPatchWire.asObject(
-              element,
-              elementPath,
-              violations,
-            );
-            return map == null
-                ? null
-                : Asset.fromWire(map)
-                      .fold<Asset?>((decoded) => decoded, (error) {
-                        violations.addAll(
-                          ZorphyPatchWire.prefix(error.violations, elementPath),
-                        );
-                        return null;
-                      });
-          })(),
+        if (rawValue is List) {
+          final decoded = ZorphyPatchWire.listValue<Asset>(
+            rawValue,
+            '$prefix/assets',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : Asset.fromWire(map).fold<Asset?>((decoded) => decoded, (
+                      error,
+                    ) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null ? null : PatchValue<List<Asset>>.set(decoded);
+        }
+        if (rawValue is Map) {
+          final decoded = ZorphyPatchWire.listDelta<Asset>(
+            rawValue,
+            '$prefix/assets',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : Asset.fromWire(map).fold<Asset?>((decoded) => decoded, (
+                      error,
+                    ) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<Asset>>.delta(decoded);
+        }
+        violations.add(
+          FieldViolation(
+            path: '$prefix/assets',
+            expected: 'List<Object?> or a list delta',
+            actual: ZorphyPatchWire.describe(rawValue),
+          ),
         );
-        return assetsDecoded == null
-            ? null
-            : PatchValue<List<Asset>>.set(assetsDecoded);
+        return null;
       })();
     }
     PatchValue<List<CollectionBreadcrumb>>? breadcrumbsValue;
@@ -1870,34 +1999,72 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
         violations,
       );
       breadcrumbsValue = (() {
-        final breadcrumbsDecoded =
-            ZorphyPatchWire.listValue<CollectionBreadcrumb>(
-              rawValue,
-              '$prefix/breadcrumbs',
-              violations,
-              (element, elementPath, violations) => (() {
-                final map = ZorphyPatchWire.asObject(
-                  element,
-                  elementPath,
-                  violations,
-                );
-                return map == null
-                    ? null
-                    : CollectionBreadcrumb.fromWire(
-                        map,
-                      ).fold<CollectionBreadcrumb?>((decoded) => decoded, (
-                        error,
-                      ) {
-                        violations.addAll(
-                          ZorphyPatchWire.prefix(error.violations, elementPath),
-                        );
-                        return null;
-                      });
-              })(),
-            );
-        return breadcrumbsDecoded == null
-            ? null
-            : PatchValue<List<CollectionBreadcrumb>>.set(breadcrumbsDecoded);
+        if (rawValue is List) {
+          final decoded = ZorphyPatchWire.listValue<CollectionBreadcrumb>(
+            rawValue,
+            '$prefix/breadcrumbs',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : CollectionBreadcrumb.fromWire(
+                      map,
+                    ).fold<CollectionBreadcrumb?>((decoded) => decoded, (
+                      error,
+                    ) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<CollectionBreadcrumb>>.set(decoded);
+        }
+        if (rawValue is Map) {
+          final decoded = ZorphyPatchWire.listDelta<CollectionBreadcrumb>(
+            rawValue,
+            '$prefix/breadcrumbs',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : CollectionBreadcrumb.fromWire(
+                      map,
+                    ).fold<CollectionBreadcrumb?>((decoded) => decoded, (
+                      error,
+                    ) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<CollectionBreadcrumb>>.delta(decoded);
+        }
+        violations.add(
+          FieldViolation(
+            path: '$prefix/breadcrumbs',
+            expected: 'List<Object?> or a list delta',
+            actual: ZorphyPatchWire.describe(rawValue),
+          ),
+        );
+        return null;
       })();
     }
     PatchValue<List<Collection>?>? childrenValue;
@@ -2244,34 +2411,72 @@ final class CollectionPatch implements ZorphyPatch<Collection> {
         violations,
       );
       translationsValue = (() {
-        final translationsDecoded =
-            ZorphyPatchWire.listValue<CollectionTranslation>(
-              rawValue,
-              '$prefix/translations',
-              violations,
-              (element, elementPath, violations) => (() {
-                final map = ZorphyPatchWire.asObject(
-                  element,
-                  elementPath,
-                  violations,
-                );
-                return map == null
-                    ? null
-                    : CollectionTranslation.fromWire(
-                        map,
-                      ).fold<CollectionTranslation?>((decoded) => decoded, (
-                        error,
-                      ) {
-                        violations.addAll(
-                          ZorphyPatchWire.prefix(error.violations, elementPath),
-                        );
-                        return null;
-                      });
-              })(),
-            );
-        return translationsDecoded == null
-            ? null
-            : PatchValue<List<CollectionTranslation>>.set(translationsDecoded);
+        if (rawValue is List) {
+          final decoded = ZorphyPatchWire.listValue<CollectionTranslation>(
+            rawValue,
+            '$prefix/translations',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : CollectionTranslation.fromWire(
+                      map,
+                    ).fold<CollectionTranslation?>((decoded) => decoded, (
+                      error,
+                    ) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<CollectionTranslation>>.set(decoded);
+        }
+        if (rawValue is Map) {
+          final decoded = ZorphyPatchWire.listDelta<CollectionTranslation>(
+            rawValue,
+            '$prefix/translations',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : CollectionTranslation.fromWire(
+                      map,
+                    ).fold<CollectionTranslation?>((decoded) => decoded, (
+                      error,
+                    ) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<CollectionTranslation>>.delta(decoded);
+        }
+        violations.add(
+          FieldViolation(
+            path: '$prefix/translations',
+            expected: 'List<Object?> or a list delta',
+            actual: ZorphyPatchWire.describe(rawValue),
+          ),
+        );
+        return null;
       })();
     }
     PatchValue<DateTime>? updatedAtValue;
@@ -2340,21 +2545,44 @@ class CollectionMockData {
   CollectionMockData._();
 
   static Collection single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'CollectionMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
     return Collection.fromTrusted(
-      assets: [],
-      breadcrumbs: [],
-      children: [],
+      assets: [?AssetMockData.maybeSingle(seed: seed, depth: depth + 1)],
+      breadcrumbs: [
+        ?CollectionBreadcrumbMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
+      children: [?CollectionMockData.maybeSingle(seed: seed, depth: depth + 1)],
       createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
       customFields: {},
       description: 'description-${seed}',
-      filters: [],
+      featuredAsset: AssetMockData.maybeSingle(seed: seed, depth: depth + 1),
+      filters: [
+        ?ConfigurableOperationMockData.maybeSingle(
+          seed: seed,
+          depth: depth + 1,
+        ),
+      ],
       id: 'id-${seed}',
       languageCode: LanguageCode.values[seed % LanguageCode.values.length],
       name: 'name-${seed}',
+      parent: CollectionMockData.maybeSingle(seed: seed, depth: depth + 1),
       parentId: 'parentid-${seed}',
       position: seed % 97 + 305,
+      productVariants: ProductVariantListMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
       slug: 'slug-${seed}',
-      translations: [],
+      translations: [
+        ?CollectionTranslationMockData.maybeSingle(
+          seed: seed,
+          depth: depth + 1,
+        ),
+      ],
       updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
     );
   }
@@ -2373,24 +2601,39 @@ class CollectionMockData {
 
   static CollectionPatch samplePatch() {
     var patch = CollectionPatch();
-    patch = patch.withAssets([]);
-    patch = patch.withBreadcrumbs([]);
-    patch = patch.withChildren([]);
+    patch = patch.withAssets([?AssetMockData.maybeSingle(seed: 0, depth: 1)]);
+    patch = patch.withBreadcrumbs([
+      ?CollectionBreadcrumbMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
+    patch = patch.withChildren([
+      ?CollectionMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withCreatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
     );
     patch = patch.withCustomFields({});
     patch = patch.withDescription('description-${0}');
-    patch = patch.withFilters([]);
+    patch = patch.withFeaturedAsset(
+      AssetMockData.maybeSingle(seed: 0, depth: 1),
+    );
+    patch = patch.withFilters([
+      ?ConfigurableOperationMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withId('id-${0}');
     patch = patch.withLanguageCode(
       LanguageCode.values[0 % LanguageCode.values.length],
     );
     patch = patch.withName('name-${0}');
+    patch = patch.withParent(CollectionMockData.maybeSingle(seed: 0, depth: 1));
     patch = patch.withParentId('parentid-${0}');
     patch = patch.withPosition(0 % 97 + 305);
+    patch = patch.withProductVariants(
+      ProductVariantListMockData.maybeSingle(seed: 0, depth: 1),
+    );
     patch = patch.withSlug('slug-${0}');
-    patch = patch.withTranslations([]);
+    patch = patch.withTranslations([
+      ?CollectionTranslationMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withUpdatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
     );
@@ -2438,7 +2681,9 @@ class CollectionWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -2461,7 +2706,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -2477,7 +2724,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -2493,8 +2742,12 @@ List<Object?>? _boundaryList(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is List<Object?>) return value;
-  if (value is List) return List<Object?>.of(value);
+  if (value is List<Object?>) {
+    return value;
+  }
+  if (value is List) {
+    return List<Object?>.of(value);
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -2510,10 +2763,14 @@ DateTime? _boundaryDateTime(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is DateTime) return value;
+  if (value is DateTime) {
+    return value;
+  }
   if (value is String) {
     final parsed = DateTime.tryParse(value);
-    if (parsed != null) return parsed;
+    if (parsed != null) {
+      return parsed;
+    }
   }
   violations.add(
     FieldViolation(

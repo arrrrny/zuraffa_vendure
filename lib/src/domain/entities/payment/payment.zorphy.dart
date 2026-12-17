@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'payment.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -25,8 +24,10 @@ final class Payment
     required this.state,
     this.transactionId,
     required this.updatedAt,
-  }) : metadata = metadata == null ? null : Map<String, dynamic>.of(metadata),
-       refunds = List<Refund>.of(refunds);
+  }) : metadata = metadata == null
+           ? null
+           : Map<String, dynamic>.unmodifiable(metadata),
+       refunds = List<Refund>.unmodifiable(refunds);
 
   final double amount;
 
@@ -771,6 +772,8 @@ final class PaymentPatch implements ZorphyPatch<Payment> {
       method: this.method.isUnchanged ? target.method : this.method.valueOrNull,
       refunds: this.refunds.isUnchanged
           ? target.refunds
+          : this.refunds.isDelta
+          ? this.refunds.deltaOrNull!.apply(target.refunds)
           : this.refunds.valueOrNull,
       state: this.state.isUnchanged ? target.state : this.state.valueOrNull,
       transactionId: this.transactionId.isUnchanged
@@ -802,7 +805,19 @@ final class PaymentPatch implements ZorphyPatch<Payment> {
       id: next.id.isUnchanged ? this.id : next.id,
       metadata: next.metadata.isUnchanged ? this.metadata : next.metadata,
       method: next.method.isUnchanged ? this.method : next.method,
-      refunds: next.refunds.isUnchanged ? this.refunds : next.refunds,
+      refunds: next.refunds.isUnchanged
+          ? this.refunds
+          : next.refunds.isSet
+          ? next.refunds
+          : this.refunds.isUnchanged
+          ? next.refunds
+          : this.refunds.isDelta
+          ? PatchValue.delta(
+              this.refunds.deltaOrNull!.compose(next.refunds.deltaOrNull!),
+            )
+          : PatchValue.set(
+              next.refunds.deltaOrNull!.apply(this.refunds.valueOrNull!),
+            ),
       state: next.state.isUnchanged ? this.state : next.state,
       transactionId: next.transactionId.isUnchanged
           ? this.transactionId
@@ -834,6 +849,8 @@ final class PaymentPatch implements ZorphyPatch<Payment> {
           : PatchValue.set(before.method),
       refunds: this.refunds.isUnchanged
           ? const PatchValue.unchanged()
+          : this.refunds.isDelta
+          ? PatchValue.delta(this.refunds.deltaOrNull!.invert(before.refunds))
           : PatchValue.set(before.refunds),
       state: this.state.isUnchanged
           ? const PatchValue.unchanged()
@@ -865,6 +882,10 @@ final class PaymentPatch implements ZorphyPatch<Payment> {
       wire['refunds'] = this.refunds.valueOrNull
           ?.map((element) => element.toWire())
           .toList();
+    if (this.refunds.isDelta)
+      wire['refunds'] = (this.refunds.deltaOrNull! as ListPatchDelta<Refund>)
+          .mapElements((element) => element.toWire())
+          .toWire();
     if (this.state.isSet) wire['state'] = this.state.valueOrNull;
     if (this.transactionId.isSet)
       wire['transactionId'] = this.transactionId.valueOrNull;
@@ -905,7 +926,13 @@ final class PaymentPatch implements ZorphyPatch<Payment> {
         : const PatchValue<String>.unchanged();
     final patch_refunds =
         !zorphyCollectionEquals(previous.refunds, next.refunds)
-        ? PatchValue<List<Refund>>.set(next.refunds)
+        ? PatchValue<List<Refund>>.delta(
+            ListPatchDelta.diffKeyed(
+              previous.refunds,
+              next.refunds,
+              keyOf: (element) => element.principalKey,
+            ),
+          )
         : const PatchValue<List<Refund>>.unchanged();
     final patch_state = previous.state != next.state
         ? PatchValue<String>.set(next.state)
@@ -1060,30 +1087,66 @@ final class PaymentPatch implements ZorphyPatch<Payment> {
         violations,
       );
       refundsValue = (() {
-        final refundsDecoded = ZorphyPatchWire.listValue<Refund>(
-          rawValue,
-          '$prefix/refunds',
-          violations,
-          (element, elementPath, violations) => (() {
-            final map = ZorphyPatchWire.asObject(
-              element,
-              elementPath,
-              violations,
-            );
-            return map == null
-                ? null
-                : Refund.fromWire(map)
-                      .fold<Refund?>((decoded) => decoded, (error) {
-                        violations.addAll(
-                          ZorphyPatchWire.prefix(error.violations, elementPath),
-                        );
-                        return null;
-                      });
-          })(),
+        if (rawValue is List) {
+          final decoded = ZorphyPatchWire.listValue<Refund>(
+            rawValue,
+            '$prefix/refunds',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : Refund.fromWire(map).fold<Refund?>((decoded) => decoded, (
+                      error,
+                    ) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null ? null : PatchValue<List<Refund>>.set(decoded);
+        }
+        if (rawValue is Map) {
+          final decoded = ZorphyPatchWire.listDelta<Refund>(
+            rawValue,
+            '$prefix/refunds',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : Refund.fromWire(map).fold<Refund?>((decoded) => decoded, (
+                      error,
+                    ) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<Refund>>.delta(decoded);
+        }
+        violations.add(
+          FieldViolation(
+            path: '$prefix/refunds',
+            expected: 'List<Object?> or a list delta',
+            actual: ZorphyPatchWire.describe(rawValue),
+          ),
         );
-        return refundsDecoded == null
-            ? null
-            : PatchValue<List<Refund>>.set(refundsDecoded);
+        return null;
       })();
     }
     PatchValue<String>? stateValue;
@@ -1172,6 +1235,11 @@ class PaymentMockData {
   PaymentMockData._();
 
   static Payment single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'PaymentMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
     return Payment.fromTrusted(
       amount: (seed % 97 + 200).toDouble() + 0.5,
       createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
@@ -1179,7 +1247,7 @@ class PaymentMockData {
       id: 'id-${seed}',
       metadata: {},
       method: 'method-${seed}',
-      refunds: [],
+      refunds: [?RefundMockData.maybeSingle(seed: seed, depth: depth + 1)],
       state: 'state-${seed}',
       transactionId: 'transactionid-${seed}',
       updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
@@ -1208,7 +1276,7 @@ class PaymentMockData {
     patch = patch.withId('id-${0}');
     patch = patch.withMetadata({});
     patch = patch.withMethod('method-${0}');
-    patch = patch.withRefunds([]);
+    patch = patch.withRefunds([?RefundMockData.maybeSingle(seed: 0, depth: 1)]);
     patch = patch.withState('state-${0}');
     patch = patch.withTransactionId('transactionid-${0}');
     patch = patch.withUpdatedAt(
@@ -1250,7 +1318,9 @@ class PaymentWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -1273,7 +1343,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1289,7 +1361,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1305,8 +1379,12 @@ List<Object?>? _boundaryList(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is List<Object?>) return value;
-  if (value is List) return List<Object?>.of(value);
+  if (value is List<Object?>) {
+    return value;
+  }
+  if (value is List) {
+    return List<Object?>.of(value);
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1322,8 +1400,12 @@ double? _boundaryDouble(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is double) return value;
-  if (value is num) return value.toDouble();
+  if (value is double) {
+    return value;
+  }
+  if (value is num) {
+    return value.toDouble();
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1339,10 +1421,14 @@ DateTime? _boundaryDateTime(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is DateTime) return value;
+  if (value is DateTime) {
+    return value;
+  }
   if (value is String) {
     final parsed = DateTime.tryParse(value);
-    if (parsed != null) return parsed;
+    if (parsed != null) {
+      return parsed;
+    }
   }
   violations.add(
     FieldViolation(

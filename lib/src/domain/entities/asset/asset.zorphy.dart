@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'asset.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -31,8 +30,8 @@ final class Asset
     required this.width,
   }) : customFields = customFields == null
            ? null
-           : Map<String, dynamic>.of(customFields),
-       tags = List<Tag>.of(tags);
+           : Map<String, dynamic>.unmodifiable(customFields),
+       tags = List<Tag>.unmodifiable(tags);
 
   final DateTime createdAt;
 
@@ -1039,7 +1038,11 @@ final class AssetPatch implements ZorphyPatch<Asset> {
           ? target.preview
           : this.preview.valueOrNull,
       source: this.source.isUnchanged ? target.source : this.source.valueOrNull,
-      tags: this.tags.isUnchanged ? target.tags : this.tags.valueOrNull,
+      tags: this.tags.isUnchanged
+          ? target.tags
+          : this.tags.isDelta
+          ? this.tags.deltaOrNull!.apply(target.tags)
+          : this.tags.valueOrNull,
       type: this.type.isUnchanged ? target.type : this.type.valueOrNull,
       updatedAt: this.updatedAt.isUnchanged
           ? target.updatedAt
@@ -1074,7 +1077,19 @@ final class AssetPatch implements ZorphyPatch<Asset> {
       name: next.name.isUnchanged ? this.name : next.name,
       preview: next.preview.isUnchanged ? this.preview : next.preview,
       source: next.source.isUnchanged ? this.source : next.source,
-      tags: next.tags.isUnchanged ? this.tags : next.tags,
+      tags: next.tags.isUnchanged
+          ? this.tags
+          : next.tags.isSet
+          ? next.tags
+          : this.tags.isUnchanged
+          ? next.tags
+          : this.tags.isDelta
+          ? PatchValue.delta(
+              this.tags.deltaOrNull!.compose(next.tags.deltaOrNull!),
+            )
+          : PatchValue.set(
+              next.tags.deltaOrNull!.apply(this.tags.valueOrNull!),
+            ),
       type: next.type.isUnchanged ? this.type : next.type,
       updatedAt: next.updatedAt.isUnchanged ? this.updatedAt : next.updatedAt,
       width: next.width.isUnchanged ? this.width : next.width,
@@ -1116,6 +1131,8 @@ final class AssetPatch implements ZorphyPatch<Asset> {
           : PatchValue.set(before.source),
       tags: this.tags.isUnchanged
           ? const PatchValue.unchanged()
+          : this.tags.isDelta
+          ? PatchValue.delta(this.tags.deltaOrNull!.invert(before.tags))
           : PatchValue.set(before.tags),
       type: this.type.isUnchanged
           ? const PatchValue.unchanged()
@@ -1151,6 +1168,10 @@ final class AssetPatch implements ZorphyPatch<Asset> {
       wire['tags'] = this.tags.valueOrNull
           ?.map((element) => element.toWire())
           .toList();
+    if (this.tags.isDelta)
+      wire['tags'] = (this.tags.deltaOrNull! as ListPatchDelta<Tag>)
+          .mapElements((element) => element.toWire())
+          .toWire();
     if (this.type.isSet)
       wire['type'] = this.type.valueOrNull == null
           ? null
@@ -1204,7 +1225,13 @@ final class AssetPatch implements ZorphyPatch<Asset> {
         ? PatchValue<String>.set(next.source)
         : const PatchValue<String>.unchanged();
     final patch_tags = !zorphyCollectionEquals(previous.tags, next.tags)
-        ? PatchValue<List<Tag>>.set(next.tags)
+        ? PatchValue<List<Tag>>.delta(
+            ListPatchDelta.diffKeyed(
+              previous.tags,
+              next.tags,
+              keyOf: (element) => element.principalKey,
+            ),
+          )
         : const PatchValue<List<Tag>>.unchanged();
     final patch_type = previous.type != next.type
         ? PatchValue<AssetType>.set(next.type)
@@ -1447,29 +1474,60 @@ final class AssetPatch implements ZorphyPatch<Asset> {
         violations,
       );
       tagsValue = (() {
-        final tagsDecoded = ZorphyPatchWire.listValue<Tag>(
-          rawValue,
-          '$prefix/tags',
-          violations,
-          (element, elementPath, violations) => (() {
-            final map = ZorphyPatchWire.asObject(
-              element,
-              elementPath,
-              violations,
-            );
-            return map == null
-                ? null
-                : Tag.fromWire(map).fold<Tag?>((decoded) => decoded, (error) {
-                    violations.addAll(
-                      ZorphyPatchWire.prefix(error.violations, elementPath),
-                    );
-                    return null;
-                  });
-          })(),
+        if (rawValue is List) {
+          final decoded = ZorphyPatchWire.listValue<Tag>(
+            rawValue,
+            '$prefix/tags',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : Tag.fromWire(map).fold<Tag?>((decoded) => decoded, (error) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null ? null : PatchValue<List<Tag>>.set(decoded);
+        }
+        if (rawValue is Map) {
+          final decoded = ZorphyPatchWire.listDelta<Tag>(
+            rawValue,
+            '$prefix/tags',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : Tag.fromWire(map).fold<Tag?>((decoded) => decoded, (error) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null ? null : PatchValue<List<Tag>>.delta(decoded);
+        }
+        violations.add(
+          FieldViolation(
+            path: '$prefix/tags',
+            expected: 'List<Object?> or a list delta',
+            actual: ZorphyPatchWire.describe(rawValue),
+          ),
         );
-        return tagsDecoded == null
-            ? null
-            : PatchValue<List<Tag>>.set(tagsDecoded);
+        return null;
       })();
     }
     PatchValue<AssetType>? typeValue;
@@ -1559,17 +1617,23 @@ class AssetMockData {
   AssetMockData._();
 
   static Asset single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'AssetMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
     return Asset.fromTrusted(
       createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
       customFields: {},
       fileSize: seed % 97 + 197,
+      focalPoint: CoordinateMockData.maybeSingle(seed: seed, depth: depth + 1),
       height: seed % 97 + 703,
       id: 'id-${seed}',
       mimeType: 'mimetype-${seed}',
       name: 'name-${seed}',
       preview: 'preview-${seed}',
       source: 'source-${seed}',
-      tags: [],
+      tags: [?TagMockData.maybeSingle(seed: seed, depth: depth + 1)],
       type: AssetType.values[seed % AssetType.values.length],
       updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
       width: seed % 97 + 854,
@@ -1595,13 +1659,16 @@ class AssetMockData {
     );
     patch = patch.withCustomFields({});
     patch = patch.withFileSize(0 % 97 + 197);
+    patch = patch.withFocalPoint(
+      CoordinateMockData.maybeSingle(seed: 0, depth: 1),
+    );
     patch = patch.withHeight(0 % 97 + 703);
     patch = patch.withId('id-${0}');
     patch = patch.withMimeType('mimetype-${0}');
     patch = patch.withName('name-${0}');
     patch = patch.withPreview('preview-${0}');
     patch = patch.withSource('source-${0}');
-    patch = patch.withTags([]);
+    patch = patch.withTags([?TagMockData.maybeSingle(seed: 0, depth: 1)]);
     patch = patch.withType(AssetType.values[0 % AssetType.values.length]);
     patch = patch.withUpdatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
@@ -1650,7 +1717,9 @@ class AssetWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -1673,7 +1742,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1689,7 +1760,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1705,8 +1778,12 @@ List<Object?>? _boundaryList(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is List<Object?>) return value;
-  if (value is List) return List<Object?>.of(value);
+  if (value is List<Object?>) {
+    return value;
+  }
+  if (value is List) {
+    return List<Object?>.of(value);
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1722,10 +1799,14 @@ DateTime? _boundaryDateTime(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is DateTime) return value;
+  if (value is DateTime) {
+    return value;
+  }
   if (value is String) {
     final parsed = DateTime.tryParse(value);
-    if (parsed != null) return parsed;
+    if (parsed != null) {
+      return parsed;
+    }
   }
   violations.add(
     FieldViolation(

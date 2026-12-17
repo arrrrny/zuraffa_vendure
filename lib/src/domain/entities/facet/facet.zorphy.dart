@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'facet.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -27,11 +26,11 @@ final class Facet
     List<FacetValue>? values,
   }) : customFields = customFields == null
            ? null
-           : Map<String, dynamic>.of(customFields),
+           : Map<String, dynamic>.unmodifiable(customFields),
        translations = translations == null
            ? null
-           : List<FacetTranslation>.of(translations),
-       values = values == null ? null : List<FacetValue>.of(values);
+           : List<FacetTranslation>.unmodifiable(translations),
+       values = values == null ? null : List<FacetValue>.unmodifiable(values);
 
   final String code;
 
@@ -1271,6 +1270,11 @@ class FacetMockData {
   FacetMockData._();
 
   static Facet single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'FacetMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
     return Facet.fromTrusted(
       code: 'code-${seed}',
       createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
@@ -1278,9 +1282,15 @@ class FacetMockData {
       id: 'id-${seed}',
       languageCode: LanguageCode.values[seed % LanguageCode.values.length],
       name: 'name-${seed}',
-      translations: [],
+      translations: [
+        ?FacetTranslationMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
       updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
-      values: [],
+      valueList: FacetValueListMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      values: [?FacetValueMockData.maybeSingle(seed: seed, depth: depth + 1)],
     );
   }
 
@@ -1308,11 +1318,18 @@ class FacetMockData {
       LanguageCode.values[0 % LanguageCode.values.length],
     );
     patch = patch.withName('name-${0}');
-    patch = patch.withTranslations([]);
+    patch = patch.withTranslations([
+      ?FacetTranslationMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withUpdatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
     );
-    patch = patch.withValues([]);
+    patch = patch.withValueList(
+      FacetValueListMockData.maybeSingle(seed: 0, depth: 1),
+    );
+    patch = patch.withValues([
+      ?FacetValueMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     return patch;
   }
 }
@@ -1346,7 +1363,9 @@ class FacetWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -1369,7 +1388,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1385,7 +1406,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1401,8 +1424,12 @@ List<Object?>? _boundaryList(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is List<Object?>) return value;
-  if (value is List) return List<Object?>.of(value);
+  if (value is List<Object?>) {
+    return value;
+  }
+  if (value is List) {
+    return List<Object?>.of(value);
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1418,10 +1445,14 @@ DateTime? _boundaryDateTime(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is DateTime) return value;
+  if (value is DateTime) {
+    return value;
+  }
   if (value is String) {
     final parsed = DateTime.tryParse(value);
-    if (parsed != null) return parsed;
+    if (parsed != null) {
+      return parsed;
+    }
   }
   violations.add(
     FieldViolation(

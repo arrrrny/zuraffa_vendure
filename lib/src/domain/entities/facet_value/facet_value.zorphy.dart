@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'facet_value.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -27,8 +26,8 @@ final class FacetValue
     this.facet,
   }) : customFields = customFields == null
            ? null
-           : Map<String, dynamic>.of(customFields),
-       translations = List<FacetValueTranslation>.of(translations);
+           : Map<String, dynamic>.unmodifiable(customFields),
+       translations = List<FacetValueTranslation>.unmodifiable(translations);
 
   final String code;
 
@@ -797,6 +796,8 @@ final class FacetValuePatch implements ZorphyPatch<FacetValue> {
       name: this.name.isUnchanged ? target.name : this.name.valueOrNull,
       translations: this.translations.isUnchanged
           ? target.translations
+          : this.translations.isDelta
+          ? this.translations.deltaOrNull!.apply(target.translations)
           : this.translations.valueOrNull,
       updatedAt: this.updatedAt.isUnchanged
           ? target.updatedAt
@@ -830,7 +831,21 @@ final class FacetValuePatch implements ZorphyPatch<FacetValue> {
       name: next.name.isUnchanged ? this.name : next.name,
       translations: next.translations.isUnchanged
           ? this.translations
-          : next.translations,
+          : next.translations.isSet
+          ? next.translations
+          : this.translations.isUnchanged
+          ? next.translations
+          : this.translations.isDelta
+          ? PatchValue.delta(
+              this.translations.deltaOrNull!.compose(
+                next.translations.deltaOrNull!,
+              ),
+            )
+          : PatchValue.set(
+              next.translations.deltaOrNull!.apply(
+                this.translations.valueOrNull!,
+              ),
+            ),
       updatedAt: next.updatedAt.isUnchanged ? this.updatedAt : next.updatedAt,
       facet: next.facet.isUnchanged ? this.facet : next.facet,
     );
@@ -862,6 +877,10 @@ final class FacetValuePatch implements ZorphyPatch<FacetValue> {
           : PatchValue.set(before.name),
       translations: this.translations.isUnchanged
           ? const PatchValue.unchanged()
+          : this.translations.isDelta
+          ? PatchValue.delta(
+              this.translations.deltaOrNull!.invert(before.translations),
+            )
           : PatchValue.set(before.translations),
       updatedAt: this.updatedAt.isUnchanged
           ? const PatchValue.unchanged()
@@ -893,6 +912,12 @@ final class FacetValuePatch implements ZorphyPatch<FacetValue> {
       wire['translations'] = this.translations.valueOrNull
           ?.map((element) => element.toWire())
           .toList();
+    if (this.translations.isDelta)
+      wire['translations'] =
+          (this.translations.deltaOrNull!
+                  as ListPatchDelta<FacetValueTranslation>)
+              .mapElements((element) => element.toWire())
+              .toWire();
     if (this.updatedAt.isSet)
       wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
     if (this.facet.isSet) wire['facet'] = this.facet.valueOrNull?.toWire();
@@ -934,7 +959,13 @@ final class FacetValuePatch implements ZorphyPatch<FacetValue> {
         : const PatchValue<String>.unchanged();
     final patch_translations =
         !zorphyCollectionEquals(previous.translations, next.translations)
-        ? PatchValue<List<FacetValueTranslation>>.set(next.translations)
+        ? PatchValue<List<FacetValueTranslation>>.delta(
+            ListPatchDelta.diffKeyed(
+              previous.translations,
+              next.translations,
+              keyOf: (element) => element.principalKey,
+            ),
+          )
         : const PatchValue<List<FacetValueTranslation>>.unchanged();
     final patch_updatedAt = previous.updatedAt != next.updatedAt
         ? PatchValue<DateTime>.set(next.updatedAt)
@@ -1102,34 +1133,72 @@ final class FacetValuePatch implements ZorphyPatch<FacetValue> {
         violations,
       );
       translationsValue = (() {
-        final translationsDecoded =
-            ZorphyPatchWire.listValue<FacetValueTranslation>(
-              rawValue,
-              '$prefix/translations',
-              violations,
-              (element, elementPath, violations) => (() {
-                final map = ZorphyPatchWire.asObject(
-                  element,
-                  elementPath,
-                  violations,
-                );
-                return map == null
-                    ? null
-                    : FacetValueTranslation.fromWire(
-                        map,
-                      ).fold<FacetValueTranslation?>((decoded) => decoded, (
-                        error,
-                      ) {
-                        violations.addAll(
-                          ZorphyPatchWire.prefix(error.violations, elementPath),
-                        );
-                        return null;
-                      });
-              })(),
-            );
-        return translationsDecoded == null
-            ? null
-            : PatchValue<List<FacetValueTranslation>>.set(translationsDecoded);
+        if (rawValue is List) {
+          final decoded = ZorphyPatchWire.listValue<FacetValueTranslation>(
+            rawValue,
+            '$prefix/translations',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : FacetValueTranslation.fromWire(
+                      map,
+                    ).fold<FacetValueTranslation?>((decoded) => decoded, (
+                      error,
+                    ) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<FacetValueTranslation>>.set(decoded);
+        }
+        if (rawValue is Map) {
+          final decoded = ZorphyPatchWire.listDelta<FacetValueTranslation>(
+            rawValue,
+            '$prefix/translations',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : FacetValueTranslation.fromWire(
+                      map,
+                    ).fold<FacetValueTranslation?>((decoded) => decoded, (
+                      error,
+                    ) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<FacetValueTranslation>>.delta(decoded);
+        }
+        violations.add(
+          FieldViolation(
+            path: '$prefix/translations',
+            expected: 'List<Object?> or a list delta',
+            actual: ZorphyPatchWire.describe(rawValue),
+          ),
+        );
+        return null;
       })();
     }
     PatchValue<DateTime>? updatedAtValue;
@@ -1211,6 +1280,11 @@ class FacetValueMockData {
   FacetValueMockData._();
 
   static FacetValue single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'FacetValueMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
     return FacetValue.fromTrusted(
       code: 'code-${seed}',
       createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
@@ -1219,8 +1293,14 @@ class FacetValueMockData {
       id: 'id-${seed}',
       languageCode: LanguageCode.values[seed % LanguageCode.values.length],
       name: 'name-${seed}',
-      translations: [],
+      translations: [
+        ?FacetValueTranslationMockData.maybeSingle(
+          seed: seed,
+          depth: depth + 1,
+        ),
+      ],
       updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
+      facet: FacetMockData.maybeSingle(seed: seed, depth: depth + 1),
     );
   }
 
@@ -1249,10 +1329,13 @@ class FacetValueMockData {
       LanguageCode.values[0 % LanguageCode.values.length],
     );
     patch = patch.withName('name-${0}');
-    patch = patch.withTranslations([]);
+    patch = patch.withTranslations([
+      ?FacetValueTranslationMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withUpdatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
     );
+    patch = patch.withFacet(FacetMockData.maybeSingle(seed: 0, depth: 1));
     return patch;
   }
 }
@@ -1288,7 +1371,9 @@ class FacetValueWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -1311,7 +1396,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1327,7 +1414,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1343,8 +1432,12 @@ List<Object?>? _boundaryList(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is List<Object?>) return value;
-  if (value is List) return List<Object?>.of(value);
+  if (value is List<Object?>) {
+    return value;
+  }
+  if (value is List) {
+    return List<Object?>.of(value);
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1360,10 +1453,14 @@ DateTime? _boundaryDateTime(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is DateTime) return value;
+  if (value is DateTime) {
+    return value;
+  }
   if (value is String) {
     final parsed = DateTime.tryParse(value);
-    if (parsed != null) return parsed;
+    if (parsed != null) {
+      return parsed;
+    }
   }
   violations.add(
     FieldViolation(

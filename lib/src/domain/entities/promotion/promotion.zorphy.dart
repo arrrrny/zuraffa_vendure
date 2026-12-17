@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'promotion.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -30,12 +29,12 @@ final class Promotion
     required List<PromotionTranslation> translations,
     required this.updatedAt,
     this.usageLimit,
-  }) : actions = List<ConfigurableOperation>.of(actions),
-       conditions = List<ConfigurableOperation>.of(conditions),
+  }) : actions = List<ConfigurableOperation>.unmodifiable(actions),
+       conditions = List<ConfigurableOperation>.unmodifiable(conditions),
        customFields = customFields == null
            ? null
-           : Map<String, dynamic>.of(customFields),
-       translations = List<PromotionTranslation>.of(translations);
+           : Map<String, dynamic>.unmodifiable(customFields),
+       translations = List<PromotionTranslation>.unmodifiable(translations);
 
   final List<ConfigurableOperation> actions;
 
@@ -1216,6 +1215,8 @@ final class PromotionPatch implements ZorphyPatch<Promotion> {
           : this.startsAt.valueOrNull,
       translations: this.translations.isUnchanged
           ? target.translations
+          : this.translations.isDelta
+          ? this.translations.deltaOrNull!.apply(target.translations)
           : this.translations.valueOrNull,
       updatedAt: this.updatedAt.isUnchanged
           ? target.updatedAt
@@ -1262,7 +1263,21 @@ final class PromotionPatch implements ZorphyPatch<Promotion> {
       startsAt: next.startsAt.isUnchanged ? this.startsAt : next.startsAt,
       translations: next.translations.isUnchanged
           ? this.translations
-          : next.translations,
+          : next.translations.isSet
+          ? next.translations
+          : this.translations.isUnchanged
+          ? next.translations
+          : this.translations.isDelta
+          ? PatchValue.delta(
+              this.translations.deltaOrNull!.compose(
+                next.translations.deltaOrNull!,
+              ),
+            )
+          : PatchValue.set(
+              next.translations.deltaOrNull!.apply(
+                this.translations.valueOrNull!,
+              ),
+            ),
       updatedAt: next.updatedAt.isUnchanged ? this.updatedAt : next.updatedAt,
       usageLimit: next.usageLimit.isUnchanged
           ? this.usageLimit
@@ -1311,6 +1326,10 @@ final class PromotionPatch implements ZorphyPatch<Promotion> {
           : PatchValue.set(before.startsAt),
       translations: this.translations.isUnchanged
           ? const PatchValue.unchanged()
+          : this.translations.isDelta
+          ? PatchValue.delta(
+              this.translations.deltaOrNull!.invert(before.translations),
+            )
           : PatchValue.set(before.translations),
       updatedAt: this.updatedAt.isUnchanged
           ? const PatchValue.unchanged()
@@ -1354,6 +1373,12 @@ final class PromotionPatch implements ZorphyPatch<Promotion> {
       wire['translations'] = this.translations.valueOrNull
           ?.map((element) => element.toWire())
           .toList();
+    if (this.translations.isDelta)
+      wire['translations'] =
+          (this.translations.deltaOrNull!
+                  as ListPatchDelta<PromotionTranslation>)
+              .mapElements((element) => element.toWire())
+              .toWire();
     if (this.updatedAt.isSet)
       wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
     if (this.usageLimit.isSet) wire['usageLimit'] = this.usageLimit.valueOrNull;
@@ -1413,7 +1438,13 @@ final class PromotionPatch implements ZorphyPatch<Promotion> {
         : const PatchValue<DateTime?>.unchanged();
     final patch_translations =
         !zorphyCollectionEquals(previous.translations, next.translations)
-        ? PatchValue<List<PromotionTranslation>>.set(next.translations)
+        ? PatchValue<List<PromotionTranslation>>.delta(
+            ListPatchDelta.diffKeyed(
+              previous.translations,
+              next.translations,
+              keyOf: (element) => element.principalKey,
+            ),
+          )
         : const PatchValue<List<PromotionTranslation>>.unchanged();
     final patch_updatedAt = previous.updatedAt != next.updatedAt
         ? PatchValue<DateTime>.set(next.updatedAt)
@@ -1718,34 +1749,72 @@ final class PromotionPatch implements ZorphyPatch<Promotion> {
         violations,
       );
       translationsValue = (() {
-        final translationsDecoded =
-            ZorphyPatchWire.listValue<PromotionTranslation>(
-              rawValue,
-              '$prefix/translations',
-              violations,
-              (element, elementPath, violations) => (() {
-                final map = ZorphyPatchWire.asObject(
-                  element,
-                  elementPath,
-                  violations,
-                );
-                return map == null
-                    ? null
-                    : PromotionTranslation.fromWire(
-                        map,
-                      ).fold<PromotionTranslation?>((decoded) => decoded, (
-                        error,
-                      ) {
-                        violations.addAll(
-                          ZorphyPatchWire.prefix(error.violations, elementPath),
-                        );
-                        return null;
-                      });
-              })(),
-            );
-        return translationsDecoded == null
-            ? null
-            : PatchValue<List<PromotionTranslation>>.set(translationsDecoded);
+        if (rawValue is List) {
+          final decoded = ZorphyPatchWire.listValue<PromotionTranslation>(
+            rawValue,
+            '$prefix/translations',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : PromotionTranslation.fromWire(
+                      map,
+                    ).fold<PromotionTranslation?>((decoded) => decoded, (
+                      error,
+                    ) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<PromotionTranslation>>.set(decoded);
+        }
+        if (rawValue is Map) {
+          final decoded = ZorphyPatchWire.listDelta<PromotionTranslation>(
+            rawValue,
+            '$prefix/translations',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : PromotionTranslation.fromWire(
+                      map,
+                    ).fold<PromotionTranslation?>((decoded) => decoded, (
+                      error,
+                    ) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<PromotionTranslation>>.delta(decoded);
+        }
+        violations.add(
+          FieldViolation(
+            path: '$prefix/translations',
+            expected: 'List<Object?> or a list delta',
+            actual: ZorphyPatchWire.describe(rawValue),
+          ),
+        );
+        return null;
       })();
     }
     PatchValue<DateTime>? updatedAtValue;
@@ -1826,9 +1895,24 @@ class PromotionMockData {
   PromotionMockData._();
 
   static Promotion single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'PromotionMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
     return Promotion.fromTrusted(
-      actions: [],
-      conditions: [],
+      actions: [
+        ?ConfigurableOperationMockData.maybeSingle(
+          seed: seed,
+          depth: depth + 1,
+        ),
+      ],
+      conditions: [
+        ?ConfigurableOperationMockData.maybeSingle(
+          seed: seed,
+          depth: depth + 1,
+        ),
+      ],
       couponCode: 'couponcode-${seed}',
       createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
       customFields: {},
@@ -1839,7 +1923,9 @@ class PromotionMockData {
       name: 'name-${seed}',
       perCustomerUsageLimit: seed % 97 + 749,
       startsAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 204)),
-      translations: [],
+      translations: [
+        ?PromotionTranslationMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
       updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
       usageLimit: seed % 97 + 154,
     );
@@ -1859,8 +1945,12 @@ class PromotionMockData {
 
   static PromotionPatch samplePatch() {
     var patch = PromotionPatch();
-    patch = patch.withActions([]);
-    patch = patch.withConditions([]);
+    patch = patch.withActions([
+      ?ConfigurableOperationMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
+    patch = patch.withConditions([
+      ?ConfigurableOperationMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withCouponCode('couponcode-${0}');
     patch = patch.withCreatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
@@ -1877,7 +1967,9 @@ class PromotionMockData {
     patch = patch.withStartsAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 204)),
     );
-    patch = patch.withTranslations([]);
+    patch = patch.withTranslations([
+      ?PromotionTranslationMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withUpdatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
     );
@@ -1927,7 +2019,9 @@ class PromotionWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -1950,7 +2044,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1966,7 +2062,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1982,8 +2080,12 @@ List<Object?>? _boundaryList(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is List<Object?>) return value;
-  if (value is List) return List<Object?>.of(value);
+  if (value is List<Object?>) {
+    return value;
+  }
+  if (value is List) {
+    return List<Object?>.of(value);
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1999,10 +2101,14 @@ DateTime? _boundaryDateTime(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is DateTime) return value;
+  if (value is DateTime) {
+    return value;
+  }
   if (value is String) {
     final parsed = DateTime.tryParse(value);
-    if (parsed != null) return parsed;
+    if (parsed != null) {
+      return parsed;
+    }
   }
   violations.add(
     FieldViolation(

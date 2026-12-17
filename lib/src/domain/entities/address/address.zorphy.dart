@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'address.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -32,7 +31,7 @@ final class Address
     required this.updatedAt,
   }) : customFields = customFields == null
            ? null
-           : Map<String, dynamic>.of(customFields);
+           : Map<String, dynamic>.unmodifiable(customFields);
 
   final String? city;
 
@@ -473,7 +472,7 @@ final class Address
         return ZorphyLens<Address, Country>(
           path: countryPointer,
           get: (root) => root.country,
-          set: (root, value) => root.copyWith(country: value as Country),
+          set: (root, value) => root.copyWith(country: value),
         ).then(nested);
       }
     }
@@ -1739,8 +1738,27 @@ class AddressMockData {
   AddressMockData._();
 
   static Address single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'AddressMockData has no seedable value: country is Country, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'AddressMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return Address.fromTrusted(
+      city: 'city-${seed}',
+      company: 'company-${seed}',
+      country: CountryMockData.single(seed: seed, depth: depth + 1),
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      customFields: {},
+      defaultBillingAddress: seed.isEven,
+      defaultShippingAddress: (seed + 645) % 2 == 0,
+      fullName: 'fullname-${seed}',
+      id: 'id-${seed}',
+      phoneNumber: 'phonenumber-${seed}',
+      postalCode: 'postalcode-${seed}',
+      province: 'province-${seed}',
+      streetLine1: 'streetline1-${seed}',
+      streetLine2: 'streetline2-${seed}',
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
     );
   }
 
@@ -1760,6 +1778,7 @@ class AddressMockData {
     var patch = AddressPatch();
     patch = patch.withCity('city-${0}');
     patch = patch.withCompany('company-${0}');
+    patch = patch.withCountry(CountryMockData.single(seed: 0, depth: 1));
     patch = patch.withCreatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
     );
@@ -1818,7 +1837,9 @@ class AddressWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -1841,7 +1862,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1857,7 +1880,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1873,10 +1898,14 @@ DateTime? _boundaryDateTime(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is DateTime) return value;
+  if (value is DateTime) {
+    return value;
+  }
   if (value is String) {
     final parsed = DateTime.tryParse(value);
-    if (parsed != null) return parsed;
+    if (parsed != null) {
+      return parsed;
+    }
   }
   violations.add(
     FieldViolation(

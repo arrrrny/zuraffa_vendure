@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'date_operators.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -313,9 +312,15 @@ class DateOperatorsMockData {
   DateOperatorsMockData._();
 
   static DateOperators single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'DateOperatorsMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
     return DateOperators.fromTrusted(
       after: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 940)),
       before: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 407)),
+      between: DateRangeMockData.maybeSingle(seed: seed, depth: depth + 1),
       eq: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 244)),
       isNull: (seed + 361) % 2 == 0,
     );
@@ -335,7 +340,9 @@ class DateOperatorsMockData {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -358,7 +365,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -374,7 +383,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -390,10 +401,14 @@ DateTime? _boundaryDateTime(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is DateTime) return value;
+  if (value is DateTime) {
+    return value;
+  }
   if (value is String) {
     final parsed = DateTime.tryParse(value);
-    if (parsed != null) return parsed;
+    if (parsed != null) {
+      return parsed;
+    }
   }
   violations.add(
     FieldViolation(

@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'role.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class Role
     implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
@@ -13,8 +12,8 @@ final class Role
     required this.id,
     required List<Permission> permissions,
     required this.updatedAt,
-  }) : channels = List<Channel>.of(channels),
-       permissions = List<Permission>.of(permissions);
+  }) : channels = List<Channel>.unmodifiable(channels),
+       permissions = List<Permission>.unmodifiable(permissions);
 
   final List<Channel> channels;
 
@@ -549,6 +548,8 @@ final class RolePatch implements ZorphyPatch<Role> {
     return target.copyWith(
       channels: this.channels.isUnchanged
           ? target.channels
+          : this.channels.isDelta
+          ? this.channels.deltaOrNull!.apply(target.channels)
           : this.channels.valueOrNull,
       code: this.code.isUnchanged ? target.code : this.code.valueOrNull,
       createdAt: this.createdAt.isUnchanged
@@ -579,7 +580,19 @@ final class RolePatch implements ZorphyPatch<Role> {
     }
     if (isEmpty) return next;
     return RolePatch(
-      channels: next.channels.isUnchanged ? this.channels : next.channels,
+      channels: next.channels.isUnchanged
+          ? this.channels
+          : next.channels.isSet
+          ? next.channels
+          : this.channels.isUnchanged
+          ? next.channels
+          : this.channels.isDelta
+          ? PatchValue.delta(
+              this.channels.deltaOrNull!.compose(next.channels.deltaOrNull!),
+            )
+          : PatchValue.set(
+              next.channels.deltaOrNull!.apply(this.channels.valueOrNull!),
+            ),
       code: next.code.isUnchanged ? this.code : next.code,
       createdAt: next.createdAt.isUnchanged ? this.createdAt : next.createdAt,
       description: next.description.isUnchanged
@@ -598,6 +611,8 @@ final class RolePatch implements ZorphyPatch<Role> {
     return RolePatch(
       channels: this.channels.isUnchanged
           ? const PatchValue.unchanged()
+          : this.channels.isDelta
+          ? PatchValue.delta(this.channels.deltaOrNull!.invert(before.channels))
           : PatchValue.set(before.channels),
       code: this.code.isUnchanged
           ? const PatchValue.unchanged()
@@ -627,6 +642,10 @@ final class RolePatch implements ZorphyPatch<Role> {
       wire['channels'] = this.channels.valueOrNull
           ?.map((element) => element.toWire())
           .toList();
+    if (this.channels.isDelta)
+      wire['channels'] = (this.channels.deltaOrNull! as ListPatchDelta<Channel>)
+          .mapElements((element) => element.toWire())
+          .toWire();
     if (this.code.isSet) wire['code'] = this.code.valueOrNull;
     if (this.createdAt.isSet)
       wire['createdAt'] = this.createdAt.valueOrNull?.toIso8601String();
@@ -655,7 +674,13 @@ final class RolePatch implements ZorphyPatch<Role> {
     if (identical(previous, next)) return RolePatch();
     final patch_channels =
         !zorphyCollectionEquals(previous.channels, next.channels)
-        ? PatchValue<List<Channel>>.set(next.channels)
+        ? PatchValue<List<Channel>>.delta(
+            ListPatchDelta.diffKeyed(
+              previous.channels,
+              next.channels,
+              keyOf: (element) => element.principalKey,
+            ),
+          )
         : const PatchValue<List<Channel>>.unchanged();
     final patch_code = previous.code != next.code
         ? PatchValue<String>.set(next.code)
@@ -699,30 +724,68 @@ final class RolePatch implements ZorphyPatch<Role> {
         violations,
       );
       channelsValue = (() {
-        final channelsDecoded = ZorphyPatchWire.listValue<Channel>(
-          rawValue,
-          '$prefix/channels',
-          violations,
-          (element, elementPath, violations) => (() {
-            final map = ZorphyPatchWire.asObject(
-              element,
-              elementPath,
-              violations,
-            );
-            return map == null
-                ? null
-                : Channel.fromWire(map)
-                      .fold<Channel?>((decoded) => decoded, (error) {
-                        violations.addAll(
-                          ZorphyPatchWire.prefix(error.violations, elementPath),
-                        );
-                        return null;
-                      });
-          })(),
+        if (rawValue is List) {
+          final decoded = ZorphyPatchWire.listValue<Channel>(
+            rawValue,
+            '$prefix/channels',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : Channel.fromWire(map).fold<Channel?>((decoded) => decoded, (
+                      error,
+                    ) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<Channel>>.set(decoded);
+        }
+        if (rawValue is Map) {
+          final decoded = ZorphyPatchWire.listDelta<Channel>(
+            rawValue,
+            '$prefix/channels',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : Channel.fromWire(map).fold<Channel?>((decoded) => decoded, (
+                      error,
+                    ) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<Channel>>.delta(decoded);
+        }
+        violations.add(
+          FieldViolation(
+            path: '$prefix/channels',
+            expected: 'List<Object?> or a list delta',
+            actual: ZorphyPatchWire.describe(rawValue),
+          ),
         );
-        return channelsDecoded == null
-            ? null
-            : PatchValue<List<Channel>>.set(channelsDecoded);
+        return null;
       })();
     }
     PatchValue<String>? codeValue;
@@ -861,8 +924,13 @@ class RoleMockData {
   RoleMockData._();
 
   static Role single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'RoleMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
     return Role.fromTrusted(
-      channels: [],
+      channels: [?ChannelMockData.maybeSingle(seed: seed, depth: depth + 1)],
       code: 'code-${seed}',
       createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
       description: 'description-${seed}',
@@ -886,7 +954,9 @@ class RoleMockData {
 
   static RolePatch samplePatch() {
     var patch = RolePatch();
-    patch = patch.withChannels([]);
+    patch = patch.withChannels([
+      ?ChannelMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withCode('code-${0}');
     patch = patch.withCreatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
@@ -932,7 +1002,9 @@ class RoleWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -955,7 +1027,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -971,7 +1045,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -987,8 +1063,12 @@ List<Object?>? _boundaryList(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is List<Object?>) return value;
-  if (value is List) return List<Object?>.of(value);
+  if (value is List<Object?>) {
+    return value;
+  }
+  if (value is List) {
+    return List<Object?>.of(value);
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1004,10 +1084,14 @@ DateTime? _boundaryDateTime(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is DateTime) return value;
+  if (value is DateTime) {
+    return value;
+  }
   if (value is String) {
     final parsed = DateTime.tryParse(value);
-    if (parsed != null) return parsed;
+    if (parsed != null) {
+      return parsed;
+    }
   }
   violations.add(
     FieldViolation(

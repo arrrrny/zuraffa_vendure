@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'shipping_method.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -29,8 +28,10 @@ final class ShippingMethod
     required this.updatedAt,
   }) : customFields = customFields == null
            ? null
-           : Map<String, dynamic>.of(customFields),
-       translations = List<ShippingMethodTranslation>.of(translations);
+           : Map<String, dynamic>.unmodifiable(customFields),
+       translations = List<ShippingMethodTranslation>.unmodifiable(
+         translations,
+       );
 
   final ConfigurableOperation calculator;
 
@@ -431,8 +432,7 @@ final class ShippingMethod
         return ZorphyLens<ShippingMethod, ConfigurableOperation>(
           path: calculatorPointer,
           get: (root) => root.calculator,
-          set: (root, value) =>
-              root.copyWith(calculator: value as ConfigurableOperation),
+          set: (root, value) => root.copyWith(calculator: value),
         ).then(nested);
       }
       if (pointer.startsWith('/checker/')) {
@@ -441,8 +441,7 @@ final class ShippingMethod
         return ZorphyLens<ShippingMethod, ConfigurableOperation>(
           path: checkerPointer,
           get: (root) => root.checker,
-          set: (root, value) =>
-              root.copyWith(checker: value as ConfigurableOperation),
+          set: (root, value) => root.copyWith(checker: value),
         ).then(nested);
       }
     }
@@ -986,6 +985,8 @@ final class ShippingMethodPatch implements ZorphyPatch<ShippingMethod> {
       name: this.name.isUnchanged ? target.name : this.name.valueOrNull,
       translations: this.translations.isUnchanged
           ? target.translations
+          : this.translations.isDelta
+          ? this.translations.deltaOrNull!.apply(target.translations)
           : this.translations.valueOrNull,
       updatedAt: this.updatedAt.isUnchanged
           ? target.updatedAt
@@ -1027,7 +1028,21 @@ final class ShippingMethodPatch implements ZorphyPatch<ShippingMethod> {
       name: next.name.isUnchanged ? this.name : next.name,
       translations: next.translations.isUnchanged
           ? this.translations
-          : next.translations,
+          : next.translations.isSet
+          ? next.translations
+          : this.translations.isUnchanged
+          ? next.translations
+          : this.translations.isDelta
+          ? PatchValue.delta(
+              this.translations.deltaOrNull!.compose(
+                next.translations.deltaOrNull!,
+              ),
+            )
+          : PatchValue.set(
+              next.translations.deltaOrNull!.apply(
+                this.translations.valueOrNull!,
+              ),
+            ),
       updatedAt: next.updatedAt.isUnchanged ? this.updatedAt : next.updatedAt,
     );
   }
@@ -1067,6 +1082,10 @@ final class ShippingMethodPatch implements ZorphyPatch<ShippingMethod> {
           : PatchValue.set(before.name),
       translations: this.translations.isUnchanged
           ? const PatchValue.unchanged()
+          : this.translations.isDelta
+          ? PatchValue.delta(
+              this.translations.deltaOrNull!.invert(before.translations),
+            )
           : PatchValue.set(before.translations),
       updatedAt: this.updatedAt.isUnchanged
           ? const PatchValue.unchanged()
@@ -1102,6 +1121,12 @@ final class ShippingMethodPatch implements ZorphyPatch<ShippingMethod> {
       wire['translations'] = this.translations.valueOrNull
           ?.map((element) => element.toWire())
           .toList();
+    if (this.translations.isDelta)
+      wire['translations'] =
+          (this.translations.deltaOrNull!
+                  as ListPatchDelta<ShippingMethodTranslation>)
+              .mapElements((element) => element.toWire())
+              .toWire();
     if (this.updatedAt.isSet)
       wire['updatedAt'] = this.updatedAt.valueOrNull?.toIso8601String();
     return wire;
@@ -1155,7 +1180,13 @@ final class ShippingMethodPatch implements ZorphyPatch<ShippingMethod> {
         : const PatchValue<String>.unchanged();
     final patch_translations =
         !zorphyCollectionEquals(previous.translations, next.translations)
-        ? PatchValue<List<ShippingMethodTranslation>>.set(next.translations)
+        ? PatchValue<List<ShippingMethodTranslation>>.delta(
+            ListPatchDelta.diffKeyed(
+              previous.translations,
+              next.translations,
+              keyOf: (element) => element.principalKey,
+            ),
+          )
         : const PatchValue<List<ShippingMethodTranslation>>.unchanged();
     final patch_updatedAt = previous.updatedAt != next.updatedAt
         ? PatchValue<DateTime>.set(next.updatedAt)
@@ -1403,36 +1434,72 @@ final class ShippingMethodPatch implements ZorphyPatch<ShippingMethod> {
         violations,
       );
       translationsValue = (() {
-        final translationsDecoded =
-            ZorphyPatchWire.listValue<ShippingMethodTranslation>(
-              rawValue,
-              '$prefix/translations',
-              violations,
-              (element, elementPath, violations) => (() {
-                final map = ZorphyPatchWire.asObject(
-                  element,
-                  elementPath,
-                  violations,
-                );
-                return map == null
-                    ? null
-                    : ShippingMethodTranslation.fromWire(
-                        map,
-                      ).fold<ShippingMethodTranslation?>((decoded) => decoded, (
-                        error,
-                      ) {
-                        violations.addAll(
-                          ZorphyPatchWire.prefix(error.violations, elementPath),
-                        );
-                        return null;
-                      });
-              })(),
-            );
-        return translationsDecoded == null
-            ? null
-            : PatchValue<List<ShippingMethodTranslation>>.set(
-                translationsDecoded,
+        if (rawValue is List) {
+          final decoded = ZorphyPatchWire.listValue<ShippingMethodTranslation>(
+            rawValue,
+            '$prefix/translations',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
               );
+              return map == null
+                  ? null
+                  : ShippingMethodTranslation.fromWire(
+                      map,
+                    ).fold<ShippingMethodTranslation?>((decoded) => decoded, (
+                      error,
+                    ) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<ShippingMethodTranslation>>.set(decoded);
+        }
+        if (rawValue is Map) {
+          final decoded = ZorphyPatchWire.listDelta<ShippingMethodTranslation>(
+            rawValue,
+            '$prefix/translations',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : ShippingMethodTranslation.fromWire(
+                      map,
+                    ).fold<ShippingMethodTranslation?>((decoded) => decoded, (
+                      error,
+                    ) {
+                      violations.addAll(
+                        ZorphyPatchWire.prefix(error.violations, elementPath),
+                      );
+                      return null;
+                    });
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<ShippingMethodTranslation>>.delta(decoded);
+        }
+        violations.add(
+          FieldViolation(
+            path: '$prefix/translations',
+            expected: 'List<Object?> or a list delta',
+            actual: ZorphyPatchWire.describe(rawValue),
+          ),
+        );
+        return null;
       })();
     }
     PatchValue<DateTime>? updatedAtValue;
@@ -1491,8 +1558,35 @@ class ShippingMethodMockData {
   ShippingMethodMockData._();
 
   static ShippingMethod single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'ShippingMethodMockData has no seedable value: calculator is ConfigurableOperation, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'ShippingMethodMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return ShippingMethod.fromTrusted(
+      calculator: ConfigurableOperationMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      checker: ConfigurableOperationMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      code: 'code-${seed}',
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      customFields: {},
+      description: 'description-${seed}',
+      fulfillmentHandlerCode: 'fulfillmenthandlercode-${seed}',
+      id: 'id-${seed}',
+      languageCode: LanguageCode.values[seed % LanguageCode.values.length],
+      name: 'name-${seed}',
+      translations: [
+        ?ShippingMethodTranslationMockData.maybeSingle(
+          seed: seed,
+          depth: depth + 1,
+        ),
+      ],
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
     );
   }
 
@@ -1510,6 +1604,12 @@ class ShippingMethodMockData {
 
   static ShippingMethodPatch samplePatch() {
     var patch = ShippingMethodPatch();
+    patch = patch.withCalculator(
+      ConfigurableOperationMockData.single(seed: 0, depth: 1),
+    );
+    patch = patch.withChecker(
+      ConfigurableOperationMockData.single(seed: 0, depth: 1),
+    );
     patch = patch.withCode('code-${0}');
     patch = patch.withCreatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
@@ -1522,7 +1622,9 @@ class ShippingMethodMockData {
       LanguageCode.values[0 % LanguageCode.values.length],
     );
     patch = patch.withName('name-${0}');
-    patch = patch.withTranslations([]);
+    patch = patch.withTranslations([
+      ?ShippingMethodTranslationMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withUpdatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
     );
@@ -1565,7 +1667,9 @@ class ShippingMethodWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -1588,7 +1692,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1604,7 +1710,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1620,8 +1728,12 @@ List<Object?>? _boundaryList(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is List<Object?>) return value;
-  if (value is List) return List<Object?>.of(value);
+  if (value is List<Object?>) {
+    return value;
+  }
+  if (value is List) {
+    return List<Object?>.of(value);
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1637,10 +1749,14 @@ DateTime? _boundaryDateTime(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is DateTime) return value;
+  if (value is DateTime) {
+    return value;
+  }
   if (value is String) {
     final parsed = DateTime.tryParse(value);
-    if (parsed != null) return parsed;
+    if (parsed != null) {
+      return parsed;
+    }
   }
   violations.add(
     FieldViolation(

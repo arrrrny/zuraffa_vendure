@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'facet_value_list_options.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -339,10 +338,23 @@ class FacetValueListOptionsMockData {
   FacetValueListOptionsMockData._();
 
   static FacetValueListOptions single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'FacetValueListOptionsMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
     return FacetValueListOptions.fromTrusted(
+      filter: FacetValueFilterParameterMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
       filterOperator:
           LogicalOperator.values[seed % LogicalOperator.values.length],
       skip: seed % 97 + 159,
+      sort: FacetValueSortParameterMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
       take: seed % 97 + 391,
     );
   }
@@ -364,7 +376,9 @@ class FacetValueListOptionsMockData {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -387,7 +401,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -403,7 +419,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,

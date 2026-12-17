@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'order_line.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -44,12 +43,12 @@ final class OrderLine
     required this.updatedAt,
   }) : customFields = customFields == null
            ? null
-           : Map<String, dynamic>.of(customFields),
-       discounts = List<Discount>.of(discounts),
+           : Map<String, dynamic>.unmodifiable(customFields),
+       discounts = List<Discount>.unmodifiable(discounts),
        fulfillmentLines = fulfillmentLines == null
            ? null
-           : List<FulfillmentLine>.of(fulfillmentLines),
-       taxLines = List<TaxLine>.of(taxLines);
+           : List<FulfillmentLine>.unmodifiable(fulfillmentLines),
+       taxLines = List<TaxLine>.unmodifiable(taxLines);
 
   final DateTime createdAt;
 
@@ -757,8 +756,7 @@ final class OrderLine
         return ZorphyLens<OrderLine, ProductVariant>(
           path: productVariantPointer,
           get: (root) => root.productVariant,
-          set: (root, value) =>
-              root.copyWith(productVariant: value as ProductVariant),
+          set: (root, value) => root.copyWith(productVariant: value),
         ).then(nested);
       }
     }
@@ -3377,8 +3375,44 @@ class OrderLineMockData {
   OrderLineMockData._();
 
   static OrderLine single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'OrderLineMockData has no seedable value: productVariant is ProductVariant, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'OrderLineMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return OrderLine.fromTrusted(
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      customFields: {},
+      discountedLinePrice: (seed % 97 + 365).toDouble() + 0.5,
+      discountedLinePriceWithTax: (seed % 97 + 168).toDouble() + 0.5,
+      discountedUnitPrice: (seed % 97 + 749).toDouble() + 0.5,
+      discountedUnitPriceWithTax: (seed % 97 + 792).toDouble() + 0.5,
+      discounts: [?DiscountMockData.maybeSingle(seed: seed, depth: depth + 1)],
+      featuredAsset: AssetMockData.maybeSingle(seed: seed, depth: depth + 1),
+      fulfillmentLines: [
+        ?FulfillmentLineMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
+      id: 'id-${seed}',
+      linePrice: (seed % 97 + 373).toDouble() + 0.5,
+      linePriceWithTax: (seed % 97 + 56).toDouble() + 0.5,
+      lineTax: (seed % 97 + 455).toDouble() + 0.5,
+      orderPlacedQuantity: seed % 97 + 598,
+      productVariant: ProductVariantMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      proratedLinePrice: (seed % 97 + 766).toDouble() + 0.5,
+      proratedLinePriceWithTax: (seed % 97 + 679).toDouble() + 0.5,
+      proratedUnitPrice: (seed % 97 + 150).toDouble() + 0.5,
+      proratedUnitPriceWithTax: (seed % 97 + 303).toDouble() + 0.5,
+      quantity: seed % 97 + 555,
+      taxLines: [?TaxLineMockData.maybeSingle(seed: seed, depth: depth + 1)],
+      taxRate: (seed % 97 + 939).toDouble() + 0.5,
+      unitPrice: (seed % 97 + 757).toDouble() + 0.5,
+      unitPriceChangeSinceAdded: (seed % 97 + 923).toDouble() + 0.5,
+      unitPriceWithTax: (seed % 97 + 680).toDouble() + 0.5,
+      unitPriceWithTaxChangeSinceAdded: (seed % 97 + 886).toDouble() + 0.5,
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
     );
   }
 
@@ -3408,19 +3442,31 @@ class OrderLineMockData {
     patch = patch.withDiscountedUnitPriceWithTax(
       (0 % 97 + 792).toDouble() + 0.5,
     );
-    patch = patch.withDiscounts([]);
-    patch = patch.withFulfillmentLines([]);
+    patch = patch.withDiscounts([
+      ?DiscountMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
+    patch = patch.withFeaturedAsset(
+      AssetMockData.maybeSingle(seed: 0, depth: 1),
+    );
+    patch = patch.withFulfillmentLines([
+      ?FulfillmentLineMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withId('id-${0}');
     patch = patch.withLinePrice((0 % 97 + 373).toDouble() + 0.5);
     patch = patch.withLinePriceWithTax((0 % 97 + 56).toDouble() + 0.5);
     patch = patch.withLineTax((0 % 97 + 455).toDouble() + 0.5);
     patch = patch.withOrderPlacedQuantity(0 % 97 + 598);
+    patch = patch.withProductVariant(
+      ProductVariantMockData.single(seed: 0, depth: 1),
+    );
     patch = patch.withProratedLinePrice((0 % 97 + 766).toDouble() + 0.5);
     patch = patch.withProratedLinePriceWithTax((0 % 97 + 679).toDouble() + 0.5);
     patch = patch.withProratedUnitPrice((0 % 97 + 150).toDouble() + 0.5);
     patch = patch.withProratedUnitPriceWithTax((0 % 97 + 303).toDouble() + 0.5);
     patch = patch.withQuantity(0 % 97 + 555);
-    patch = patch.withTaxLines([]);
+    patch = patch.withTaxLines([
+      ?TaxLineMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withTaxRate((0 % 97 + 939).toDouble() + 0.5);
     patch = patch.withUnitPrice((0 % 97 + 757).toDouble() + 0.5);
     patch = patch.withUnitPriceChangeSinceAdded(
@@ -3543,7 +3589,9 @@ class OrderLineWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -3566,7 +3614,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -3582,7 +3632,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -3598,8 +3650,12 @@ List<Object?>? _boundaryList(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is List<Object?>) return value;
-  if (value is List) return List<Object?>.of(value);
+  if (value is List<Object?>) {
+    return value;
+  }
+  if (value is List) {
+    return List<Object?>.of(value);
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -3615,8 +3671,12 @@ double? _boundaryDouble(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is double) return value;
-  if (value is num) return value.toDouble();
+  if (value is double) {
+    return value;
+  }
+  if (value is num) {
+    return value.toDouble();
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -3632,10 +3692,14 @@ DateTime? _boundaryDateTime(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is DateTime) return value;
+  if (value is DateTime) {
+    return value;
+  }
   if (value is String) {
     final parsed = DateTime.tryParse(value);
-    if (parsed != null) return parsed;
+    if (parsed != null) {
+      return parsed;
+    }
   }
   violations.add(
     FieldViolation(

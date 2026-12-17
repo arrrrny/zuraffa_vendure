@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'insufficient_stock_error.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class InsufficientStockError
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
@@ -209,7 +208,7 @@ final class InsufficientStockError
         return ZorphyLens<InsufficientStockError, Order>(
           path: orderPointer,
           get: (root) => root.order,
-          set: (root, value) => root.copyWith(order: value as Order),
+          set: (root, value) => root.copyWith(order: value),
         ).then(nested);
       }
     }
@@ -277,8 +276,16 @@ class InsufficientStockErrorMockData {
   InsufficientStockErrorMockData._();
 
   static InsufficientStockError single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'InsufficientStockErrorMockData has no seedable value: order is Order, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'InsufficientStockErrorMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return InsufficientStockError.fromTrusted(
+      errorCode: ErrorCode.values[seed % ErrorCode.values.length],
+      message: 'message-${seed}',
+      order: OrderMockData.single(seed: seed, depth: depth + 1),
+      quantityAvailable: seed % 97 + 702,
     );
   }
 
@@ -299,7 +306,9 @@ class InsufficientStockErrorMockData {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -322,7 +331,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -338,7 +349,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,

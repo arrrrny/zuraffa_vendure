@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'fulfillment_line.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class FulfillmentLine
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
@@ -251,8 +250,7 @@ final class FulfillmentLine
         return ZorphyLens<FulfillmentLine, Fulfillment>(
           path: fulfillmentPointer,
           get: (root) => root.fulfillment,
-          set: (root, value) =>
-              root.copyWith(fulfillment: value as Fulfillment),
+          set: (root, value) => root.copyWith(fulfillment: value),
         ).then(nested);
       }
       if (pointer.startsWith('/orderLine/')) {
@@ -261,7 +259,7 @@ final class FulfillmentLine
         return ZorphyLens<FulfillmentLine, OrderLine>(
           path: orderLinePointer,
           get: (root) => root.orderLine,
-          set: (root, value) => root.copyWith(orderLine: value as OrderLine),
+          set: (root, value) => root.copyWith(orderLine: value),
         ).then(nested);
       }
     }
@@ -340,8 +338,17 @@ class FulfillmentLineMockData {
   FulfillmentLineMockData._();
 
   static FulfillmentLine single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'FulfillmentLineMockData has no seedable value: fulfillment is Fulfillment, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'FulfillmentLineMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return FulfillmentLine.fromTrusted(
+      fulfillment: FulfillmentMockData.single(seed: seed, depth: depth + 1),
+      fulfillmentId: 'fulfillmentid-${seed}',
+      orderLine: OrderLineMockData.single(seed: seed, depth: depth + 1),
+      orderLineId: 'orderlineid-${seed}',
+      quantity: seed % 97 + 555,
     );
   }
 
@@ -362,7 +369,9 @@ class FulfillmentLineMockData {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -385,7 +394,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -401,7 +412,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,

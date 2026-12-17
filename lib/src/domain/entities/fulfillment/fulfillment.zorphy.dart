@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'fulfillment.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class _ZorphyCopyWithSentinel {
   const _ZorphyCopyWithSentinel();
@@ -26,9 +25,9 @@ final class Fulfillment
     required this.updatedAt,
   }) : customFields = customFields == null
            ? null
-           : Map<String, dynamic>.of(customFields),
-       lines = List<FulfillmentLine>.of(lines),
-       summary = List<FulfillmentLine>.of(summary);
+           : Map<String, dynamic>.unmodifiable(customFields),
+       lines = List<FulfillmentLine>.unmodifiable(lines),
+       summary = List<FulfillmentLine>.unmodifiable(summary);
 
   final DateTime createdAt;
 
@@ -1129,14 +1128,23 @@ class FulfillmentMockData {
   FulfillmentMockData._();
 
   static Fulfillment single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'FulfillmentMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
     return Fulfillment.fromTrusted(
       createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
       customFields: {},
       id: 'id-${seed}',
-      lines: [],
+      lines: [
+        ?FulfillmentLineMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
       method: 'method-${seed}',
       state: 'state-${seed}',
-      summary: [],
+      summary: [
+        ?FulfillmentLineMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
       trackingCode: 'trackingcode-${seed}',
       updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
     );
@@ -1161,10 +1169,14 @@ class FulfillmentMockData {
     );
     patch = patch.withCustomFields({});
     patch = patch.withId('id-${0}');
-    patch = patch.withLines([]);
+    patch = patch.withLines([
+      ?FulfillmentLineMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withMethod('method-${0}');
     patch = patch.withState('state-${0}');
-    patch = patch.withSummary([]);
+    patch = patch.withSummary([
+      ?FulfillmentLineMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withTrackingCode('trackingcode-${0}');
     patch = patch.withUpdatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
@@ -1204,7 +1216,9 @@ class FulfillmentWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -1227,7 +1241,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1243,7 +1259,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1259,8 +1277,12 @@ List<Object?>? _boundaryList(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is List<Object?>) return value;
-  if (value is List) return List<Object?>.of(value);
+  if (value is List<Object?>) {
+    return value;
+  }
+  if (value is List) {
+    return List<Object?>.of(value);
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -1276,10 +1298,14 @@ DateTime? _boundaryDateTime(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is DateTime) return value;
+  if (value is DateTime) {
+    return value;
+  }
   if (value is String) {
     final parsed = DateTime.tryParse(value);
-    if (parsed != null) return parsed;
+    if (parsed != null) {
+      return parsed;
+    }
   }
   violations.add(
     FieldViolation(
