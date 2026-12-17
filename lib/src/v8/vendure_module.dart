@@ -197,7 +197,6 @@ vendureEntityDescriptors = <ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>>[
   Tag.descriptor,
   TaxCategory.descriptor,
   TaxRate.descriptor,
-  UpdateAddressInput.descriptor,
   User.descriptor,
   Zone.descriptor,
 ];

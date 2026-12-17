@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './config_arg_input.dart';
+part 'configurable_operation_input.zorphy.dart';
+
+@ZorphyValue()
+abstract class $ConfigurableOperationInput {
+  List<$ConfigArgInput> get arguments;
+  String get code;
+}

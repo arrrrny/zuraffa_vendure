@@ -1,0 +1,24 @@
+enum OrderType {
+  Aggregate('Aggregate'),
+  Regular('Regular'),
+  Seller('Seller');
+
+  const OrderType(this.wire);
+
+  final String wire;
+
+  static const Map<String, OrderType> _byWire = {
+    'Aggregate': OrderType.Aggregate,
+    'Regular': OrderType.Regular,
+    'Seller': OrderType.Seller,
+  };
+
+  static OrderType fromWire(String wire) {
+    return _byWire[wire] ??
+        (throw ArgumentError.value(wire, 'wire', 'Unknown OrderType'));
+  }
+
+  String toWire() {
+    return wire;
+  }
+}

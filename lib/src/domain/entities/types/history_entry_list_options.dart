@@ -1,0 +1,15 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './history_entry_filter_parameter.dart';
+import './logical_operator.dart';
+import './history_entry_sort_parameter.dart';
+part 'history_entry_list_options.zorphy.dart';
+
+@ZorphyValue()
+abstract class $HistoryEntryListOptions {
+  $HistoryEntryFilterParameter? get filter;
+  LogicalOperator? get filterOperator;
+  int? get skip;
+  $HistoryEntrySortParameter? get sort;
+  int? get take;
+}

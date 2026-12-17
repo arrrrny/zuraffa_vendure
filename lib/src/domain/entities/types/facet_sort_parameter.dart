@@ -1,0 +1,13 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './sort_order.dart';
+part 'facet_sort_parameter.zorphy.dart';
+
+@ZorphyValue()
+abstract class $FacetSortParameter {
+  SortOrder? get code;
+  SortOrder? get createdAt;
+  SortOrder? get id;
+  SortOrder? get name;
+  SortOrder? get updatedAt;
+}

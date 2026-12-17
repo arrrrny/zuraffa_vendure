@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+part 'tag.zorphy.dart';
+
+@ZorphyEntity(principalKey: #id)
+abstract class $Tag {
+  DateTime get createdAt;
+  String get id;
+  DateTime get updatedAt;
+  String get value;
+}

@@ -1,0 +1,8 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+part 'facet_value_filter_input.zorphy.dart';
+
+@ZorphyValue()
+abstract class $FacetValueFilterInput {
+  String? get and;
+  List<String>? get or;
+}

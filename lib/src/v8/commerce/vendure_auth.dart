@@ -1,7 +1,7 @@
 import 'package:zuraffa_core/runtime.dart';
 
-import '../../domain/entities/current_user/current_user.dart';
-import '../../domain/entities/order/order.dart';
+import '../../domain/entities/types/current_user.dart';
+import '../../domain/entities/types/order.dart';
 import 'vendure_auth_session.dart';
 import 'vendure_commerce_decode.dart';
 import 'vendure_commerce_gateway.dart';

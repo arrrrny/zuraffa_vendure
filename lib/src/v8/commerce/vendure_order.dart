@@ -1,9 +1,9 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/runtime.dart';
 
-import '../../domain/entities/order/order.dart';
-import '../../domain/entities/payment_method/payment_method.dart';
-import '../../domain/entities/shipping_method/shipping_method.dart';
+import '../../domain/entities/types/order.dart';
+import '../../domain/entities/types/payment_method.dart';
+import '../../domain/entities/types/shipping_method.dart';
 import 'vendure_commerce_decode.dart';
 import 'vendure_commerce_gateway.dart';
 import 'vendure_commerce_intent.dart';

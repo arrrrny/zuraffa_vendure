@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './error_code.dart';
+part 'no_active_order_error.zorphy.dart';
+
+@ZorphyValue()
+abstract class $NoActiveOrderError {
+  ErrorCode get errorCode;
+  String get message;
+}

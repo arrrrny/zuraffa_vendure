@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './sort_order.dart';
+part 'search_result_sort_parameter.zorphy.dart';
+
+@ZorphyValue()
+abstract class $SearchResultSortParameter {
+  SortOrder? get name;
+  SortOrder? get price;
+}

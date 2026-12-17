@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './tax_rate.dart';
+part 'tax_rate_list.zorphy.dart';
+
+@ZorphyValue()
+abstract class $TaxRateList {
+  List<$TaxRate> get items;
+  int get totalItems;
+}

@@ -1,0 +1,7 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+part 'node.zorphy.dart';
+
+@ZorphyEntity(principalKey: #id)
+abstract class $Node {
+  String get id;
+}

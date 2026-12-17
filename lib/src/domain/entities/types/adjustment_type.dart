@@ -1,0 +1,24 @@
+enum AdjustmentType {
+  DISTRIBUTED_ORDER_PROMOTION('DISTRIBUTED_ORDER_PROMOTION'),
+  OTHER('OTHER'),
+  PROMOTION('PROMOTION');
+
+  const AdjustmentType(this.wire);
+
+  final String wire;
+
+  static const Map<String, AdjustmentType> _byWire = {
+    'DISTRIBUTED_ORDER_PROMOTION': AdjustmentType.DISTRIBUTED_ORDER_PROMOTION,
+    'OTHER': AdjustmentType.OTHER,
+    'PROMOTION': AdjustmentType.PROMOTION,
+  };
+
+  static AdjustmentType fromWire(String wire) {
+    return _byWire[wire] ??
+        (throw ArgumentError.value(wire, 'wire', 'Unknown AdjustmentType'));
+  }
+
+  String toWire() {
+    return wire;
+  }
+}

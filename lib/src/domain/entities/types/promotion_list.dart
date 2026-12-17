@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './promotion.dart';
+part 'promotion_list.zorphy.dart';
+
+@ZorphyValue()
+abstract class $PromotionList {
+  List<$Promotion> get items;
+  int get totalItems;
+}

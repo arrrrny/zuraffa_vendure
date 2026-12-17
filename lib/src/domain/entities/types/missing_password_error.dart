@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './error_code.dart';
+part 'missing_password_error.zorphy.dart';
+
+@ZorphyValue()
+abstract class $MissingPasswordError {
+  ErrorCode get errorCode;
+  String get message;
+}

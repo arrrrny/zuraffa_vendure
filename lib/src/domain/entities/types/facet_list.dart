@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './facet.dart';
+part 'facet_list.zorphy.dart';
+
+@ZorphyValue()
+abstract class $FacetList {
+  List<$Facet> get items;
+  int get totalItems;
+}

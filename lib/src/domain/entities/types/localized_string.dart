@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './language_code.dart';
+part 'localized_string.zorphy.dart';
+
+@ZorphyValue()
+abstract class $LocalizedString {
+  LanguageCode get languageCode;
+  String get value;
+}

@@ -1,0 +1,7 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+part 'boolean_list_operators.zorphy.dart';
+
+@ZorphyValue()
+abstract class $BooleanListOperators {
+  bool get inList;
+}

@@ -1,0 +1,10 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './country.dart';
+part 'country_list.zorphy.dart';
+
+@ZorphyValue()
+abstract class $CountryList {
+  List<$Country> get items;
+  int get totalItems;
+}

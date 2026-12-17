@@ -1,0 +1,11 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './error_code.dart';
+part 'coupon_code_expired_error.zorphy.dart';
+
+@ZorphyValue()
+abstract class $CouponCodeExpiredError {
+  String get couponCode;
+  ErrorCode get errorCode;
+  String get message;
+}

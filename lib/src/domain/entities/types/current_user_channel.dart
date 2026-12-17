@@ -1,0 +1,12 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './permission.dart';
+part 'current_user_channel.zorphy.dart';
+
+@ZorphyEntity(principalKey: #id)
+abstract class $CurrentUserChannel {
+  String get code;
+  String get id;
+  List<Permission> get permissions;
+  String get token;
+}

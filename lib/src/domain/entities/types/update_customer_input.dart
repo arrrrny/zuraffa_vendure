@@ -1,0 +1,11 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+part 'update_customer_input.zorphy.dart';
+
+@ZorphyValue()
+abstract class $UpdateCustomerInput {
+  Object? get customFields;
+  String? get firstName;
+  String? get lastName;
+  String? get phoneNumber;
+  String? get title;
+}

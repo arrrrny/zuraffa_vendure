@@ -1,13 +1,15 @@
-import '../../domain/entities/address/address.dart';
-import '../../domain/entities/collection/collection.dart';
-import '../../domain/entities/country/country.dart';
-import '../../domain/entities/customer/customer.dart';
-import '../../domain/entities/current_user/current_user.dart';
-import '../../domain/entities/enums/currency_code.dart';
-import '../../domain/entities/enums/order_type.dart';
-import '../../domain/entities/history_entry_list/history_entry_list.dart';
-import '../../domain/entities/order/order.dart';
-import '../../domain/entities/product/product.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
+
+import '../../domain/entities/types/address.dart';
+import '../../domain/entities/types/collection.dart';
+import '../../domain/entities/types/country.dart';
+import '../../domain/entities/types/customer.dart';
+import '../../domain/entities/types/current_user.dart';
+import '../../domain/entities/types/currency_code.dart';
+import '../../domain/entities/types/order_type.dart';
+import '../../domain/entities/types/history_entry_list.dart';
+import '../../domain/entities/types/order.dart';
+import '../../domain/entities/types/product.dart';
 
 /// Deterministic wire fixtures for commerce tests.
 ///
@@ -40,24 +42,24 @@ final class VendureFixtures {
     code: 'order-$seed',
     couponCodes: const <String>[],
     createdAt: DateTime.utc(2026, 1, 1),
-    currencyCode: CurrencyCode.usd,
+    currencyCode: CurrencyCode.USD,
     discounts: const [],
     history: HistoryEntryList.fromTrusted(items: const [], totalItems: 0),
     id: 'order-$seed',
     lines: const [],
     promotions: const [],
-    shipping: 0,
+    shipping: const ZfaMoney(amountMinor: 0, currencyCode: 'USD'),
     shippingLines: const [],
-    shippingWithTax: 0,
+    shippingWithTax: const ZfaMoney(amountMinor: 0, currencyCode: 'USD'),
     state: 'AddingItems',
-    subTotal: 0,
-    subTotalWithTax: 0,
+    subTotal: const ZfaMoney(amountMinor: 0, currencyCode: 'USD'),
+    subTotalWithTax: const ZfaMoney(amountMinor: 0, currencyCode: 'USD'),
     surcharges: const [],
     taxSummary: const [],
-    total: 0,
+    total: const ZfaMoney(amountMinor: 0, currencyCode: 'USD'),
     totalQuantity: 0,
-    totalWithTax: 0,
-    type: OrderType.regular,
+    totalWithTax: const ZfaMoney(amountMinor: 0, currencyCode: 'USD'),
+    type: OrderType.Regular,
     updatedAt: DateTime.utc(2026, 1, 1),
   );
 

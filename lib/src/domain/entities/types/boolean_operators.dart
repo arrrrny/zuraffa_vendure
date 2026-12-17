@@ -1,0 +1,8 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+part 'boolean_operators.zorphy.dart';
+
+@ZorphyValue()
+abstract class $BooleanOperators {
+  bool? get eq;
+  bool? get isNull;
+}

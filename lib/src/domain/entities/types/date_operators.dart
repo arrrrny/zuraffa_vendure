@@ -1,0 +1,13 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+
+import './date_range.dart';
+part 'date_operators.zorphy.dart';
+
+@ZorphyValue()
+abstract class $DateOperators {
+  DateTime? get after;
+  DateTime? get before;
+  $DateRange? get between;
+  DateTime? get eq;
+  bool? get isNull;
+}
