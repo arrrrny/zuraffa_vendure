@@ -61,9 +61,9 @@ final class ProductVariant
 
   final List<ProductOption> options;
 
-  final ZfaMoney price;
+  final double price;
 
-  final ZfaMoney priceWithTax;
+  final double priceWithTax;
 
   final Product product;
 
@@ -415,44 +415,13 @@ final class ProductVariant
       _options = decoded_options;
     }
     final Object? raw_price = rawMap['price'];
-    ZfaMoney? _price;
-    final map_price = _boundaryObject(raw_price, pricePointer, violations);
-    if (map_price != null) {
-      ZfaMoney.fromWire(
-        map_price,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _price = value;
-        },
-        (error) =>
-            violations.addAll(_boundaryPrefix(error.violations, pricePointer)),
-      );
-    }
+    final double? _price = _boundaryDouble(raw_price, pricePointer, violations);
     final Object? raw_priceWithTax = rawMap['priceWithTax'];
-    ZfaMoney? _priceWithTax;
-    final map_priceWithTax = _boundaryObject(
+    final double? _priceWithTax = _boundaryDouble(
       raw_priceWithTax,
       priceWithTaxPointer,
       violations,
     );
-    if (map_priceWithTax != null) {
-      ZfaMoney.fromWire(
-        map_priceWithTax,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _priceWithTax = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, priceWithTaxPointer),
-        ),
-      );
-    }
     final Object? raw_product = rawMap['product'];
     Product? _product;
     final map_product = _boundaryObject(
@@ -635,11 +604,8 @@ final class ProductVariant
     map['options'] = this.options
         .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
         .toList();
-    map['price'] = this.price.toWire(depth: depth + 1, maxDepth: maxDepth);
-    map['priceWithTax'] = this.priceWithTax.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
+    map['price'] = this.price;
+    map['priceWithTax'] = this.priceWithTax;
     map['product'] = this.product.toWire(depth: depth + 1, maxDepth: maxDepth);
     map['productId'] = this.productId;
     map['sku'] = this.sku;
@@ -765,12 +731,12 @@ final class ProductVariant
       pricePointer => ZorphyLens<ProductVariant, Object?>(
         path: pricePointer,
         get: (root) => root.price,
-        set: (root, value) => root.copyWith(price: value as ZfaMoney),
+        set: (root, value) => root.copyWith(price: value as double),
       ),
       priceWithTaxPointer => ZorphyLens<ProductVariant, Object?>(
         path: priceWithTaxPointer,
         get: (root) => root.priceWithTax,
-        set: (root, value) => root.copyWith(priceWithTax: value as ZfaMoney),
+        set: (root, value) => root.copyWith(priceWithTax: value as double),
       ),
       productPointer => ZorphyLens<ProductVariant, Object?>(
         path: productPointer,
@@ -831,8 +797,8 @@ abstract interface class ProductVariantCopyWith {
     LanguageCode? languageCode,
     String? name,
     List<ProductOption>? options,
-    ZfaMoney? price,
-    ZfaMoney? priceWithTax,
+    double? price,
+    double? priceWithTax,
     Product? product,
     String? productId,
     String? sku,
@@ -896,10 +862,10 @@ final class _ProductVariantCopyWith implements ProductVariantCopyWith {
       options: options == null
           ? _value.options
           : options as List<ProductOption>,
-      price: price == null ? _value.price : price as ZfaMoney,
+      price: price == null ? _value.price : price as double,
       priceWithTax: priceWithTax == null
           ? _value.priceWithTax
-          : priceWithTax as ZfaMoney,
+          : priceWithTax as double,
       product: product == null ? _value.product : product as Product,
       productId: productId == null ? _value.productId : productId as String,
       sku: sku == null ? _value.sku : sku as String,
@@ -930,8 +896,8 @@ final class ProductVariantPatch implements ZorphyPatch<ProductVariant> {
     PatchValue<LanguageCode> languageCode = const PatchValue.unchanged(),
     PatchValue<String> name = const PatchValue.unchanged(),
     PatchValue<List<ProductOption>> options = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> price = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> priceWithTax = const PatchValue.unchanged(),
+    PatchValue<double> price = const PatchValue.unchanged(),
+    PatchValue<double> priceWithTax = const PatchValue.unchanged(),
     PatchValue<Product> product = const PatchValue.unchanged(),
     PatchValue<String> productId = const PatchValue.unchanged(),
     PatchValue<String> sku = const PatchValue.unchanged(),
@@ -982,9 +948,9 @@ final class ProductVariantPatch implements ZorphyPatch<ProductVariant> {
 
   final PatchValue<List<ProductOption>> options;
 
-  final PatchValue<ZfaMoney> price;
+  final PatchValue<double> price;
 
-  final PatchValue<ZfaMoney> priceWithTax;
+  final PatchValue<double> priceWithTax;
 
   final PatchValue<Product> product;
 
@@ -1252,7 +1218,7 @@ final class ProductVariantPatch implements ZorphyPatch<ProductVariant> {
     );
   }
 
-  ProductVariantPatch withPrice(ZfaMoney value) {
+  ProductVariantPatch withPrice(double value) {
     return ProductVariantPatch(
       assets: this.assets,
       createdAt: this.createdAt,
@@ -1277,7 +1243,7 @@ final class ProductVariantPatch implements ZorphyPatch<ProductVariant> {
     );
   }
 
-  ProductVariantPatch withPriceWithTax(ZfaMoney value) {
+  ProductVariantPatch withPriceWithTax(double value) {
     return ProductVariantPatch(
       assets: this.assets,
       createdAt: this.createdAt,
@@ -2066,11 +2032,11 @@ final class ProductVariantPatch implements ZorphyPatch<ProductVariant> {
           )
         : const PatchValue<List<ProductOption>>.unchanged();
     final patch_price = previous.price != next.price
-        ? PatchValue<ZfaMoney>.set(next.price)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.price)
+        : const PatchValue<double>.unchanged();
     final patch_priceWithTax = previous.priceWithTax != next.priceWithTax
-        ? PatchValue<ZfaMoney>.set(next.priceWithTax)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.priceWithTax)
+        : const PatchValue<double>.unchanged();
     final patch_product = previous.product != next.product
         ? PatchValue<Product>.set(next.product)
         : const PatchValue<Product>.unchanged();
@@ -2489,7 +2455,7 @@ final class ProductVariantPatch implements ZorphyPatch<ProductVariant> {
         return null;
       })();
     }
-    PatchValue<ZfaMoney>? priceValue;
+    PatchValue<double>? priceValue;
     if (ops != null && ops.containsKey('price')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['price'],
@@ -2497,17 +2463,17 @@ final class ProductVariantPatch implements ZorphyPatch<ProductVariant> {
         violations,
       );
       priceValue = (() {
-        final priceDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final priceDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/price',
           violations,
         );
         return priceDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(priceDecoded);
+            : PatchValue<double>.set(priceDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? priceWithTaxValue;
+    PatchValue<double>? priceWithTaxValue;
     if (ops != null && ops.containsKey('priceWithTax')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['priceWithTax'],
@@ -2515,14 +2481,14 @@ final class ProductVariantPatch implements ZorphyPatch<ProductVariant> {
         violations,
       );
       priceWithTaxValue = (() {
-        final priceWithTaxDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final priceWithTaxDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/priceWithTax',
           violations,
         );
         return priceWithTaxDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(priceWithTaxDecoded);
+            : PatchValue<double>.set(priceWithTaxDecoded);
       })();
     }
     PatchValue<Product>? productValue;
@@ -2789,9 +2755,8 @@ final class ProductVariantPatch implements ZorphyPatch<ProductVariant> {
         name: nameValue ?? const PatchValue<String>.unchanged(),
         options:
             optionsValue ?? const PatchValue<List<ProductOption>>.unchanged(),
-        price: priceValue ?? const PatchValue<ZfaMoney>.unchanged(),
-        priceWithTax:
-            priceWithTaxValue ?? const PatchValue<ZfaMoney>.unchanged(),
+        price: priceValue ?? const PatchValue<double>.unchanged(),
+        priceWithTax: priceWithTaxValue ?? const PatchValue<double>.unchanged(),
         product: productValue ?? const PatchValue<Product>.unchanged(),
         productId: productIdValue ?? const PatchValue<String>.unchanged(),
         sku: skuValue ?? const PatchValue<String>.unchanged(),
@@ -2818,8 +2783,35 @@ class ProductVariantMockData {
         'ProductVariantMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
       );
     }
-    throw UnsupportedError(
-      'ProductVariantMockData has no seedable value: price is ZfaMoney, which this emitter cannot seed',
+    return ProductVariant.fromTrusted(
+      assets: [?AssetMockData.maybeSingle(seed: seed, depth: depth + 1)],
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      currencyCode: CurrencyCode.values[seed % CurrencyCode.values.length],
+      facetValues: [
+        ?FacetValueMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
+      featuredAsset: AssetMockData.maybeSingle(seed: seed, depth: depth + 1),
+      id: 'id-${seed}',
+      languageCode: LanguageCode.values[seed % LanguageCode.values.length],
+      name: 'name-${seed}',
+      options: [
+        ?ProductOptionMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
+      price: (seed % 97 + 601).toDouble() + 0.5,
+      priceWithTax: (seed % 97 + 364).toDouble() + 0.5,
+      product: ProductMockData.single(seed: seed, depth: depth + 1),
+      productId: 'productid-${seed}',
+      sku: 'sku-${seed}',
+      stockLevel: 'stocklevel-${seed}',
+      taxCategory: TaxCategoryMockData.single(seed: seed, depth: depth + 1),
+      taxRateApplied: TaxRateMockData.single(seed: seed, depth: depth + 1),
+      translations: [
+        ?ProductVariantTranslationMockData.maybeSingle(
+          seed: seed,
+          depth: depth + 1,
+        ),
+      ],
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
     );
   }
 
@@ -2848,6 +2840,8 @@ class ProductVariantMockData {
       LanguageCode.values[0 % LanguageCode.values.length],
     );
     patch = patch.withName('name-${0}');
+    patch = patch.withPrice((0 % 97 + 601).toDouble() + 0.5);
+    patch = patch.withPriceWithTax((0 % 97 + 364).toDouble() + 0.5);
     patch = patch.withProductId('productid-${0}');
     patch = patch.withSku('sku-${0}');
     patch = patch.withStockLevel('stocklevel-${0}');
@@ -2883,7 +2877,9 @@ class ProductVariantWireFixtures {
     maps.add(Map<String, Object?>.of(base)..remove('options'));
     maps.add(Map<String, Object?>.of(base)..['options'] = 'not-a-list');
     maps.add(Map<String, Object?>.of(base)..remove('price'));
+    maps.add(Map<String, Object?>.of(base)..['price'] = 'not-a-number');
     maps.add(Map<String, Object?>.of(base)..remove('priceWithTax'));
+    maps.add(Map<String, Object?>.of(base)..['priceWithTax'] = 'not-a-number');
     maps.add(Map<String, Object?>.of(base)..remove('product'));
     maps.add(Map<String, Object?>.of(base)..remove('productId'));
     maps.add(Map<String, Object?>.of(base)..['productId'] = 12345);
@@ -2973,6 +2969,27 @@ List<Object?>? _boundaryList(
     FieldViolation(
       path: path,
       expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) {
+    return value;
+  }
+  if (value is num) {
+    return value.toDouble();
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
       actual: _boundaryDescribe(value),
     ),
   );
@@ -3141,28 +3158,28 @@ final class ProductVariantLenses {
     List<ProductOption> value,
   ) => root.copyWith(options: value);
 
-  ZorphyLens<ProductVariant, ZfaMoney> get price =>
-      const ZorphyLens<ProductVariant, ZfaMoney>(
+  ZorphyLens<ProductVariant, double> get price =>
+      const ZorphyLens<ProductVariant, double>(
         path: ProductVariant.pricePointer,
         get: _getPrice,
         set: _setPrice,
       );
 
-  static ZfaMoney _getPrice(ProductVariant root) => root.price;
+  static double _getPrice(ProductVariant root) => root.price;
 
-  static ProductVariant _setPrice(ProductVariant root, ZfaMoney value) =>
+  static ProductVariant _setPrice(ProductVariant root, double value) =>
       root.copyWith(price: value);
 
-  ZorphyLens<ProductVariant, ZfaMoney> get priceWithTax =>
-      const ZorphyLens<ProductVariant, ZfaMoney>(
+  ZorphyLens<ProductVariant, double> get priceWithTax =>
+      const ZorphyLens<ProductVariant, double>(
         path: ProductVariant.priceWithTaxPointer,
         get: _getPriceWithTax,
         set: _setPriceWithTax,
       );
 
-  static ZfaMoney _getPriceWithTax(ProductVariant root) => root.priceWithTax;
+  static double _getPriceWithTax(ProductVariant root) => root.priceWithTax;
 
-  static ProductVariant _setPriceWithTax(ProductVariant root, ZfaMoney value) =>
+  static ProductVariant _setPriceWithTax(ProductVariant root, double value) =>
       root.copyWith(priceWithTax: value);
 
   ZorphyLens<ProductVariant, Product> get product =>
@@ -3369,8 +3386,8 @@ abstract final class ProductVariantFields {
         set: _setOptions,
       );
 
-  static const ZorphyField<ProductVariant, ZfaMoney> price =
-      ZorphyField<ProductVariant, ZfaMoney>(
+  static const ZorphyField<ProductVariant, double> price =
+      ZorphyField<ProductVariant, double>(
         name: 'price',
         jsonKey: 'price',
         pointer: ProductVariant.pricePointer,
@@ -3378,8 +3395,8 @@ abstract final class ProductVariantFields {
         set: _setPrice,
       );
 
-  static const ZorphyField<ProductVariant, ZfaMoney> priceWithTax =
-      ZorphyField<ProductVariant, ZfaMoney>(
+  static const ZorphyField<ProductVariant, double> priceWithTax =
+      ZorphyField<ProductVariant, double>(
         name: 'priceWithTax',
         jsonKey: 'priceWithTax',
         pointer: ProductVariant.priceWithTaxPointer,
@@ -3544,14 +3561,14 @@ abstract final class ProductVariantFields {
     List<ProductOption> value,
   ) => root.copyWith(options: value);
 
-  static ZfaMoney _getPrice(ProductVariant root) => root.price;
+  static double _getPrice(ProductVariant root) => root.price;
 
-  static ProductVariant _setPrice(ProductVariant root, ZfaMoney value) =>
+  static ProductVariant _setPrice(ProductVariant root, double value) =>
       root.copyWith(price: value);
 
-  static ZfaMoney _getPriceWithTax(ProductVariant root) => root.priceWithTax;
+  static double _getPriceWithTax(ProductVariant root) => root.priceWithTax;
 
-  static ProductVariant _setPriceWithTax(ProductVariant root, ZfaMoney value) =>
+  static ProductVariant _setPriceWithTax(ProductVariant root, double value) =>
       root.copyWith(priceWithTax: value);
 
   static Product _getProduct(ProductVariant root) => root.product;
@@ -3745,12 +3762,12 @@ final class _ProductVariantDescriptor
       Field<ProductVariant, Object?>(
         'price',
         (entity) => entity.price,
-        (entity, value) => entity.copyWith(price: value as ZfaMoney),
+        (entity, value) => entity.copyWith(price: value as double),
       ),
       Field<ProductVariant, Object?>(
         'priceWithTax',
         (entity) => entity.priceWithTax,
-        (entity, value) => entity.copyWith(priceWithTax: value as ZfaMoney),
+        (entity, value) => entity.copyWith(priceWithTax: value as double),
       ),
       Field<ProductVariant, Object?>(
         'product',

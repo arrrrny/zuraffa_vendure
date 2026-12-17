@@ -1,6 +1,6 @@
 /// The Vendure entity barrel — every schema entity generated from the
 /// Vendure Shop API SDL by zuraffa_codegen's GraphQL slice generator
-/// (Zorphy v3 archetypes, ZfaMoney for money fields).
+/// (Zorphy v3 archetypes; `Money` is the numeric wire scalar).
 library;
 
 export 'types/active_order_result.dart';
@@ -71,8 +71,11 @@ export 'types/facet_sort_parameter.dart';
 export 'types/facet_translation.dart';
 export 'types/facet_value.dart';
 export 'types/facet_value_filter_input.dart';
+export 'types/facet_value_filter_parameter.dart';
 export 'types/facet_value_list.dart';
+export 'types/facet_value_list_options.dart';
 export 'types/facet_value_result.dart';
+export 'types/facet_value_sort_parameter.dart';
 export 'types/facet_value_translation.dart';
 export 'types/float_custom_field_config.dart';
 export 'types/fulfillment.dart';
@@ -210,6 +213,7 @@ export 'types/update_customer_password_result.dart';
 export 'types/update_order_input.dart';
 export 'types/update_order_items_result.dart';
 export 'types/user.dart';
+export 'types/user_custom_fields.dart';
 export 'types/verification_token_expired_error.dart';
 export 'types/verification_token_invalid_error.dart';
 export 'types/verify_customer_account_result.dart';

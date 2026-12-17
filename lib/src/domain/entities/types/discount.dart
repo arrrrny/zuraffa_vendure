@@ -1,5 +1,4 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
-import 'package:zuraffa_core/zuraffa_core.dart';
 
 import './adjustment_type.dart';
 part 'discount.zorphy.dart';
@@ -7,8 +6,8 @@ part 'discount.zorphy.dart';
 @ZorphyValue()
 abstract class $Discount {
   String get adjustmentSource;
-  ZfaMoney get amount;
-  ZfaMoney get amountWithTax;
+  double get amount;
+  double get amountWithTax;
   String get description;
   AdjustmentType get type;
 }

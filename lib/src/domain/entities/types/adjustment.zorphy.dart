@@ -22,7 +22,7 @@ final class Adjustment implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
   final String adjustmentSource;
 
-  final ZfaMoney amount;
+  final double amount;
 
   final Object? data;
 
@@ -134,22 +134,11 @@ final class Adjustment implements ZorphyValueBase, ZorphyBoundedWireEncodable {
       violations,
     );
     final Object? raw_amount = rawMap['amount'];
-    ZfaMoney? _amount;
-    final map_amount = _boundaryObject(raw_amount, amountPointer, violations);
-    if (map_amount != null) {
-      ZfaMoney.fromWire(
-        map_amount,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _amount = value;
-        },
-        (error) =>
-            violations.addAll(_boundaryPrefix(error.violations, amountPointer)),
-      );
-    }
+    final double? _amount = _boundaryDouble(
+      raw_amount,
+      amountPointer,
+      violations,
+    );
     final Object? raw_data = rawMap['data'];
     Object? _data;
     if (raw_data != null) {
@@ -193,7 +182,7 @@ final class Adjustment implements ZorphyValueBase, ZorphyBoundedWireEncodable {
     }
     final map = <String, Object?>{};
     map['adjustmentSource'] = this.adjustmentSource;
-    map['amount'] = this.amount.toWire(depth: depth + 1, maxDepth: maxDepth);
+    map['amount'] = this.amount;
     final _data = this.data;
     if (_data != null) {
       map['data'] = _data;
@@ -227,7 +216,7 @@ final class Adjustment implements ZorphyValueBase, ZorphyBoundedWireEncodable {
       amountPointer => ZorphyLens<Adjustment, Object?>(
         path: amountPointer,
         get: (root) => root.amount,
-        set: (root, value) => root.copyWith(amount: value as ZfaMoney),
+        set: (root, value) => root.copyWith(amount: value as double),
       ),
       dataPointer => ZorphyLens<Adjustment, Object?>(
         path: dataPointer,
@@ -252,7 +241,7 @@ final class Adjustment implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 abstract interface class AdjustmentCopyWith {
   Adjustment call({
     String? adjustmentSource,
-    ZfaMoney? amount,
+    double? amount,
     Object? data,
     String? description,
     AdjustmentType? type,
@@ -277,7 +266,7 @@ final class _AdjustmentCopyWith implements AdjustmentCopyWith {
       adjustmentSource: adjustmentSource == null
           ? _value.adjustmentSource
           : adjustmentSource as String,
-      amount: amount == null ? _value.amount : amount as ZfaMoney,
+      amount: amount == null ? _value.amount : amount as double,
       data: _zorphyCopyWithIdentical(data, _sentinel) ? _value.data : data,
       description: description == null
           ? _value.description
@@ -291,8 +280,11 @@ class AdjustmentMockData {
   AdjustmentMockData._();
 
   static Adjustment single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'AdjustmentMockData has no seedable value: amount is ZfaMoney, which this emitter cannot seed',
+    return Adjustment.fromTrusted(
+      adjustmentSource: 'adjustmentsource-${seed}',
+      amount: (seed % 97 + 200).toDouble() + 0.5,
+      description: 'description-${seed}',
+      type: AdjustmentType.values[seed % AdjustmentType.values.length],
     );
   }
 
@@ -318,22 +310,6 @@ String _boundaryDescribe(Object? value) {
   return '${value.runtimeType} ("$clipped")';
 }
 
-List<FieldViolation> _boundaryPrefix(
-  List<FieldViolation> violations,
-  String path,
-) {
-  return violations
-      .map(
-        (violation) => FieldViolation(
-          path: path + violation.path,
-          expected: violation.expected,
-          actual: violation.actual,
-          code: violation.code,
-        ),
-      )
-      .toList();
-}
-
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
   if (value is T) {
     return value;
@@ -348,18 +324,21 @@ T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
   return null;
 }
 
-Map<String, Object?>? _boundaryObject(
+double? _boundaryDouble(
   Object? value,
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) {
+  if (value is double) {
     return value;
+  }
+  if (value is num) {
+    return value.toDouble();
   }
   violations.add(
     FieldViolation(
       path: path,
-      expected: 'Map<String, Object?>',
+      expected: 'double',
       actual: _boundaryDescribe(value),
     ),
   );
@@ -385,16 +364,16 @@ final class AdjustmentLenses {
   static Adjustment _setAdjustmentSource(Adjustment root, String value) =>
       root.copyWith(adjustmentSource: value);
 
-  ZorphyLens<Adjustment, ZfaMoney> get amount =>
-      const ZorphyLens<Adjustment, ZfaMoney>(
+  ZorphyLens<Adjustment, double> get amount =>
+      const ZorphyLens<Adjustment, double>(
         path: Adjustment.amountPointer,
         get: _getAmount,
         set: _setAmount,
       );
 
-  static ZfaMoney _getAmount(Adjustment root) => root.amount;
+  static double _getAmount(Adjustment root) => root.amount;
 
-  static Adjustment _setAmount(Adjustment root, ZfaMoney value) =>
+  static Adjustment _setAmount(Adjustment root, double value) =>
       root.copyWith(amount: value);
 
   ZorphyLens<Adjustment, Object?> get data =>
@@ -451,8 +430,8 @@ abstract final class AdjustmentFields {
         set: _setAdjustmentSource,
       );
 
-  static const ZorphyField<Adjustment, ZfaMoney> amount =
-      ZorphyField<Adjustment, ZfaMoney>(
+  static const ZorphyField<Adjustment, double> amount =
+      ZorphyField<Adjustment, double>(
         name: 'amount',
         jsonKey: 'amount',
         pointer: Adjustment.amountPointer,
@@ -500,9 +479,9 @@ abstract final class AdjustmentFields {
   static Adjustment _setAdjustmentSource(Adjustment root, String value) =>
       root.copyWith(adjustmentSource: value);
 
-  static ZfaMoney _getAmount(Adjustment root) => root.amount;
+  static double _getAmount(Adjustment root) => root.amount;
 
-  static Adjustment _setAmount(Adjustment root, ZfaMoney value) =>
+  static Adjustment _setAmount(Adjustment root, double value) =>
       root.copyWith(amount: value);
 
   static Object? _getData(Adjustment root) => root.data;

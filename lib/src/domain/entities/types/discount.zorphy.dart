@@ -13,9 +13,9 @@ final class Discount implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
   final String adjustmentSource;
 
-  final ZfaMoney amount;
+  final double amount;
 
-  final ZfaMoney amountWithTax;
+  final double amountWithTax;
 
   final String description;
 
@@ -130,44 +130,17 @@ final class Discount implements ZorphyValueBase, ZorphyBoundedWireEncodable {
       violations,
     );
     final Object? raw_amount = rawMap['amount'];
-    ZfaMoney? _amount;
-    final map_amount = _boundaryObject(raw_amount, amountPointer, violations);
-    if (map_amount != null) {
-      ZfaMoney.fromWire(
-        map_amount,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _amount = value;
-        },
-        (error) =>
-            violations.addAll(_boundaryPrefix(error.violations, amountPointer)),
-      );
-    }
+    final double? _amount = _boundaryDouble(
+      raw_amount,
+      amountPointer,
+      violations,
+    );
     final Object? raw_amountWithTax = rawMap['amountWithTax'];
-    ZfaMoney? _amountWithTax;
-    final map_amountWithTax = _boundaryObject(
+    final double? _amountWithTax = _boundaryDouble(
       raw_amountWithTax,
       amountWithTaxPointer,
       violations,
     );
-    if (map_amountWithTax != null) {
-      ZfaMoney.fromWire(
-        map_amountWithTax,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _amountWithTax = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, amountWithTaxPointer),
-        ),
-      );
-    }
     final Object? raw_description = rawMap['description'];
     final String? _description = _boundaryAs<String>(
       raw_description,
@@ -206,11 +179,8 @@ final class Discount implements ZorphyValueBase, ZorphyBoundedWireEncodable {
     }
     final map = <String, Object?>{};
     map['adjustmentSource'] = this.adjustmentSource;
-    map['amount'] = this.amount.toWire(depth: depth + 1, maxDepth: maxDepth);
-    map['amountWithTax'] = this.amountWithTax.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
+    map['amount'] = this.amount;
+    map['amountWithTax'] = this.amountWithTax;
     map['description'] = this.description;
     map['type'] = this.type.name;
     return map;
@@ -240,12 +210,12 @@ final class Discount implements ZorphyValueBase, ZorphyBoundedWireEncodable {
       amountPointer => ZorphyLens<Discount, Object?>(
         path: amountPointer,
         get: (root) => root.amount,
-        set: (root, value) => root.copyWith(amount: value as ZfaMoney),
+        set: (root, value) => root.copyWith(amount: value as double),
       ),
       amountWithTaxPointer => ZorphyLens<Discount, Object?>(
         path: amountWithTaxPointer,
         get: (root) => root.amountWithTax,
-        set: (root, value) => root.copyWith(amountWithTax: value as ZfaMoney),
+        set: (root, value) => root.copyWith(amountWithTax: value as double),
       ),
       descriptionPointer => ZorphyLens<Discount, Object?>(
         path: descriptionPointer,
@@ -265,8 +235,8 @@ final class Discount implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 abstract interface class DiscountCopyWith {
   Discount call({
     String? adjustmentSource,
-    ZfaMoney? amount,
-    ZfaMoney? amountWithTax,
+    double? amount,
+    double? amountWithTax,
     String? description,
     AdjustmentType? type,
   });
@@ -290,10 +260,10 @@ final class _DiscountCopyWith implements DiscountCopyWith {
       adjustmentSource: adjustmentSource == null
           ? _value.adjustmentSource
           : adjustmentSource as String,
-      amount: amount == null ? _value.amount : amount as ZfaMoney,
+      amount: amount == null ? _value.amount : amount as double,
       amountWithTax: amountWithTax == null
           ? _value.amountWithTax
-          : amountWithTax as ZfaMoney,
+          : amountWithTax as double,
       description: description == null
           ? _value.description
           : description as String,
@@ -306,8 +276,12 @@ class DiscountMockData {
   DiscountMockData._();
 
   static Discount single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'DiscountMockData has no seedable value: amount is ZfaMoney, which this emitter cannot seed',
+    return Discount.fromTrusted(
+      adjustmentSource: 'adjustmentsource-${seed}',
+      amount: (seed % 97 + 200).toDouble() + 0.5,
+      amountWithTax: (seed % 97 + 853).toDouble() + 0.5,
+      description: 'description-${seed}',
+      type: AdjustmentType.values[seed % AdjustmentType.values.length],
     );
   }
 
@@ -333,22 +307,6 @@ String _boundaryDescribe(Object? value) {
   return '${value.runtimeType} ("$clipped")';
 }
 
-List<FieldViolation> _boundaryPrefix(
-  List<FieldViolation> violations,
-  String path,
-) {
-  return violations
-      .map(
-        (violation) => FieldViolation(
-          path: path + violation.path,
-          expected: violation.expected,
-          actual: violation.actual,
-          code: violation.code,
-        ),
-      )
-      .toList();
-}
-
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
   if (value is T) {
     return value;
@@ -363,18 +321,21 @@ T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
   return null;
 }
 
-Map<String, Object?>? _boundaryObject(
+double? _boundaryDouble(
   Object? value,
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) {
+  if (value is double) {
     return value;
+  }
+  if (value is num) {
+    return value.toDouble();
   }
   violations.add(
     FieldViolation(
       path: path,
-      expected: 'Map<String, Object?>',
+      expected: 'double',
       actual: _boundaryDescribe(value),
     ),
   );
@@ -400,28 +361,27 @@ final class DiscountLenses {
   static Discount _setAdjustmentSource(Discount root, String value) =>
       root.copyWith(adjustmentSource: value);
 
-  ZorphyLens<Discount, ZfaMoney> get amount =>
-      const ZorphyLens<Discount, ZfaMoney>(
-        path: Discount.amountPointer,
-        get: _getAmount,
-        set: _setAmount,
-      );
+  ZorphyLens<Discount, double> get amount => const ZorphyLens<Discount, double>(
+    path: Discount.amountPointer,
+    get: _getAmount,
+    set: _setAmount,
+  );
 
-  static ZfaMoney _getAmount(Discount root) => root.amount;
+  static double _getAmount(Discount root) => root.amount;
 
-  static Discount _setAmount(Discount root, ZfaMoney value) =>
+  static Discount _setAmount(Discount root, double value) =>
       root.copyWith(amount: value);
 
-  ZorphyLens<Discount, ZfaMoney> get amountWithTax =>
-      const ZorphyLens<Discount, ZfaMoney>(
+  ZorphyLens<Discount, double> get amountWithTax =>
+      const ZorphyLens<Discount, double>(
         path: Discount.amountWithTaxPointer,
         get: _getAmountWithTax,
         set: _setAmountWithTax,
       );
 
-  static ZfaMoney _getAmountWithTax(Discount root) => root.amountWithTax;
+  static double _getAmountWithTax(Discount root) => root.amountWithTax;
 
-  static Discount _setAmountWithTax(Discount root, ZfaMoney value) =>
+  static Discount _setAmountWithTax(Discount root, double value) =>
       root.copyWith(amountWithTax: value);
 
   ZorphyLens<Discount, String> get description =>
@@ -466,8 +426,8 @@ abstract final class DiscountFields {
         set: _setAdjustmentSource,
       );
 
-  static const ZorphyField<Discount, ZfaMoney> amount =
-      ZorphyField<Discount, ZfaMoney>(
+  static const ZorphyField<Discount, double> amount =
+      ZorphyField<Discount, double>(
         name: 'amount',
         jsonKey: 'amount',
         pointer: Discount.amountPointer,
@@ -475,8 +435,8 @@ abstract final class DiscountFields {
         set: _setAmount,
       );
 
-  static const ZorphyField<Discount, ZfaMoney> amountWithTax =
-      ZorphyField<Discount, ZfaMoney>(
+  static const ZorphyField<Discount, double> amountWithTax =
+      ZorphyField<Discount, double>(
         name: 'amountWithTax',
         jsonKey: 'amountWithTax',
         pointer: Discount.amountWithTaxPointer,
@@ -515,14 +475,14 @@ abstract final class DiscountFields {
   static Discount _setAdjustmentSource(Discount root, String value) =>
       root.copyWith(adjustmentSource: value);
 
-  static ZfaMoney _getAmount(Discount root) => root.amount;
+  static double _getAmount(Discount root) => root.amount;
 
-  static Discount _setAmount(Discount root, ZfaMoney value) =>
+  static Discount _setAmount(Discount root, double value) =>
       root.copyWith(amount: value);
 
-  static ZfaMoney _getAmountWithTax(Discount root) => root.amountWithTax;
+  static double _getAmountWithTax(Discount root) => root.amountWithTax;
 
-  static Discount _setAmountWithTax(Discount root, ZfaMoney value) =>
+  static Discount _setAmountWithTax(Discount root, double value) =>
       root.copyWith(amountWithTax: value);
 
   static String _getDescription(Discount root) => root.description;

@@ -31,9 +31,9 @@ final class Surcharge
 
   final String id;
 
-  final ZfaMoney price;
+  final double price;
 
-  final ZfaMoney priceWithTax;
+  final double priceWithTax;
 
   final String? sku;
 
@@ -185,44 +185,13 @@ final class Surcharge
     final Object? raw_id = rawMap['id'];
     final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
     final Object? raw_price = rawMap['price'];
-    ZfaMoney? _price;
-    final map_price = _boundaryObject(raw_price, pricePointer, violations);
-    if (map_price != null) {
-      ZfaMoney.fromWire(
-        map_price,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _price = value;
-        },
-        (error) =>
-            violations.addAll(_boundaryPrefix(error.violations, pricePointer)),
-      );
-    }
+    final double? _price = _boundaryDouble(raw_price, pricePointer, violations);
     final Object? raw_priceWithTax = rawMap['priceWithTax'];
-    ZfaMoney? _priceWithTax;
-    final map_priceWithTax = _boundaryObject(
+    final double? _priceWithTax = _boundaryDouble(
       raw_priceWithTax,
       priceWithTaxPointer,
       violations,
     );
-    if (map_priceWithTax != null) {
-      ZfaMoney.fromWire(
-        map_priceWithTax,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _priceWithTax = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, priceWithTaxPointer),
-        ),
-      );
-    }
     final Object? raw_sku = rawMap['sku'];
     String? _sku;
     if (raw_sku != null) {
@@ -303,11 +272,8 @@ final class Surcharge
     map['createdAt'] = this.createdAt.toIso8601String();
     map['description'] = this.description;
     map['id'] = this.id;
-    map['price'] = this.price.toWire(depth: depth + 1, maxDepth: maxDepth);
-    map['priceWithTax'] = this.priceWithTax.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
+    map['price'] = this.price;
+    map['priceWithTax'] = this.priceWithTax;
     final _sku = this.sku;
     if (_sku != null) {
       map['sku'] = _sku;
@@ -354,12 +320,12 @@ final class Surcharge
       pricePointer => ZorphyLens<Surcharge, Object?>(
         path: pricePointer,
         get: (root) => root.price,
-        set: (root, value) => root.copyWith(price: value as ZfaMoney),
+        set: (root, value) => root.copyWith(price: value as double),
       ),
       priceWithTaxPointer => ZorphyLens<Surcharge, Object?>(
         path: priceWithTaxPointer,
         get: (root) => root.priceWithTax,
-        set: (root, value) => root.copyWith(priceWithTax: value as ZfaMoney),
+        set: (root, value) => root.copyWith(priceWithTax: value as double),
       ),
       skuPointer => ZorphyLens<Surcharge, Object?>(
         path: skuPointer,
@@ -391,8 +357,8 @@ abstract interface class SurchargeCopyWith {
     DateTime? createdAt,
     String? description,
     String? id,
-    ZfaMoney? price,
-    ZfaMoney? priceWithTax,
+    double? price,
+    double? priceWithTax,
     String? sku,
     List<TaxLine>? taxLines,
     double? taxRate,
@@ -424,10 +390,10 @@ final class _SurchargeCopyWith implements SurchargeCopyWith {
           ? _value.description
           : description as String,
       id: id == null ? _value.id : id as String,
-      price: price == null ? _value.price : price as ZfaMoney,
+      price: price == null ? _value.price : price as double,
       priceWithTax: priceWithTax == null
           ? _value.priceWithTax
-          : priceWithTax as ZfaMoney,
+          : priceWithTax as double,
       sku: _zorphyCopyWithIdentical(sku, _sentinel)
           ? _value.sku
           : sku as String?,
@@ -443,8 +409,8 @@ final class SurchargePatch implements ZorphyPatch<Surcharge> {
     PatchValue<DateTime> createdAt = const PatchValue.unchanged(),
     PatchValue<String> description = const PatchValue.unchanged(),
     PatchValue<String> id = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> price = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> priceWithTax = const PatchValue.unchanged(),
+    PatchValue<double> price = const PatchValue.unchanged(),
+    PatchValue<double> priceWithTax = const PatchValue.unchanged(),
     PatchValue<String?> sku = const PatchValue.unchanged(),
     PatchValue<List<TaxLine>> taxLines = const PatchValue.unchanged(),
     PatchValue<double> taxRate = const PatchValue.unchanged(),
@@ -465,9 +431,9 @@ final class SurchargePatch implements ZorphyPatch<Surcharge> {
 
   final PatchValue<String> id;
 
-  final PatchValue<ZfaMoney> price;
+  final PatchValue<double> price;
 
-  final PatchValue<ZfaMoney> priceWithTax;
+  final PatchValue<double> priceWithTax;
 
   final PatchValue<String?> sku;
 
@@ -519,7 +485,7 @@ final class SurchargePatch implements ZorphyPatch<Surcharge> {
     );
   }
 
-  SurchargePatch withPrice(ZfaMoney value) {
+  SurchargePatch withPrice(double value) {
     return SurchargePatch(
       createdAt: this.createdAt,
       description: this.description,
@@ -533,7 +499,7 @@ final class SurchargePatch implements ZorphyPatch<Surcharge> {
     );
   }
 
-  SurchargePatch withPriceWithTax(ZfaMoney value) {
+  SurchargePatch withPriceWithTax(double value) {
     return SurchargePatch(
       createdAt: this.createdAt,
       description: this.description,
@@ -822,11 +788,11 @@ final class SurchargePatch implements ZorphyPatch<Surcharge> {
         ? PatchValue<String>.set(next.id)
         : const PatchValue<String>.unchanged();
     final patch_price = previous.price != next.price
-        ? PatchValue<ZfaMoney>.set(next.price)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.price)
+        : const PatchValue<double>.unchanged();
     final patch_priceWithTax = previous.priceWithTax != next.priceWithTax
-        ? PatchValue<ZfaMoney>.set(next.priceWithTax)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.priceWithTax)
+        : const PatchValue<double>.unchanged();
     final patch_sku = previous.sku != next.sku
         ? PatchValue<String?>.set(next.sku)
         : const PatchValue<String?>.unchanged();
@@ -911,7 +877,7 @@ final class SurchargePatch implements ZorphyPatch<Surcharge> {
         return idDecoded == null ? null : PatchValue<String>.set(idDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? priceValue;
+    PatchValue<double>? priceValue;
     if (ops != null && ops.containsKey('price')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['price'],
@@ -919,17 +885,17 @@ final class SurchargePatch implements ZorphyPatch<Surcharge> {
         violations,
       );
       priceValue = (() {
-        final priceDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final priceDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/price',
           violations,
         );
         return priceDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(priceDecoded);
+            : PatchValue<double>.set(priceDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? priceWithTaxValue;
+    PatchValue<double>? priceWithTaxValue;
     if (ops != null && ops.containsKey('priceWithTax')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['priceWithTax'],
@@ -937,14 +903,14 @@ final class SurchargePatch implements ZorphyPatch<Surcharge> {
         violations,
       );
       priceWithTaxValue = (() {
-        final priceWithTaxDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final priceWithTaxDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/priceWithTax',
           violations,
         );
         return priceWithTaxDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(priceWithTaxDecoded);
+            : PatchValue<double>.set(priceWithTaxDecoded);
       })();
     }
     PatchValue<String?>? skuValue;
@@ -1045,9 +1011,8 @@ final class SurchargePatch implements ZorphyPatch<Surcharge> {
         createdAt: createdAtValue ?? const PatchValue<DateTime>.unchanged(),
         description: descriptionValue ?? const PatchValue<String>.unchanged(),
         id: idValue ?? const PatchValue<String>.unchanged(),
-        price: priceValue ?? const PatchValue<ZfaMoney>.unchanged(),
-        priceWithTax:
-            priceWithTaxValue ?? const PatchValue<ZfaMoney>.unchanged(),
+        price: priceValue ?? const PatchValue<double>.unchanged(),
+        priceWithTax: priceWithTaxValue ?? const PatchValue<double>.unchanged(),
         sku: skuValue ?? const PatchValue<String?>.unchanged(),
         taxLines: taxLinesValue ?? const PatchValue<List<TaxLine>>.unchanged(),
         taxRate: taxRateValue ?? const PatchValue<double>.unchanged(),
@@ -1066,8 +1031,16 @@ class SurchargeMockData {
         'SurchargeMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
       );
     }
-    throw UnsupportedError(
-      'SurchargeMockData has no seedable value: price is ZfaMoney, which this emitter cannot seed',
+    return Surcharge.fromTrusted(
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      description: 'description-${seed}',
+      id: 'id-${seed}',
+      price: (seed % 97 + 601).toDouble() + 0.5,
+      priceWithTax: (seed % 97 + 364).toDouble() + 0.5,
+      sku: 'sku-${seed}',
+      taxLines: [?TaxLineMockData.maybeSingle(seed: seed, depth: depth + 1)],
+      taxRate: (seed % 97 + 939).toDouble() + 0.5,
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
     );
   }
 
@@ -1090,6 +1063,8 @@ class SurchargeMockData {
     );
     patch = patch.withDescription('description-${0}');
     patch = patch.withId('id-${0}');
+    patch = patch.withPrice((0 % 97 + 601).toDouble() + 0.5);
+    patch = patch.withPriceWithTax((0 % 97 + 364).toDouble() + 0.5);
     patch = patch.withSku('sku-${0}');
     patch = patch.withTaxRate((0 % 97 + 939).toDouble() + 0.5);
     patch = patch.withUpdatedAt(
@@ -1116,7 +1091,9 @@ class SurchargeWireFixtures {
     maps.add(Map<String, Object?>.of(base)..remove('id'));
     maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
     maps.add(Map<String, Object?>.of(base)..remove('price'));
+    maps.add(Map<String, Object?>.of(base)..['price'] = 'not-a-number');
     maps.add(Map<String, Object?>.of(base)..remove('priceWithTax'));
+    maps.add(Map<String, Object?>.of(base)..['priceWithTax'] = 'not-a-number');
     maps.add(Map<String, Object?>.of(base)..['sku'] = 12345);
     maps.add(Map<String, Object?>.of(base)..remove('taxLines'));
     maps.add(Map<String, Object?>.of(base)..['taxLines'] = 'not-a-list');
@@ -1293,28 +1270,28 @@ final class SurchargeLenses {
   static Surcharge _setId(Surcharge root, String value) =>
       root.copyWith(id: value);
 
-  ZorphyLens<Surcharge, ZfaMoney> get price =>
-      const ZorphyLens<Surcharge, ZfaMoney>(
+  ZorphyLens<Surcharge, double> get price =>
+      const ZorphyLens<Surcharge, double>(
         path: Surcharge.pricePointer,
         get: _getPrice,
         set: _setPrice,
       );
 
-  static ZfaMoney _getPrice(Surcharge root) => root.price;
+  static double _getPrice(Surcharge root) => root.price;
 
-  static Surcharge _setPrice(Surcharge root, ZfaMoney value) =>
+  static Surcharge _setPrice(Surcharge root, double value) =>
       root.copyWith(price: value);
 
-  ZorphyLens<Surcharge, ZfaMoney> get priceWithTax =>
-      const ZorphyLens<Surcharge, ZfaMoney>(
+  ZorphyLens<Surcharge, double> get priceWithTax =>
+      const ZorphyLens<Surcharge, double>(
         path: Surcharge.priceWithTaxPointer,
         get: _getPriceWithTax,
         set: _setPriceWithTax,
       );
 
-  static ZfaMoney _getPriceWithTax(Surcharge root) => root.priceWithTax;
+  static double _getPriceWithTax(Surcharge root) => root.priceWithTax;
 
-  static Surcharge _setPriceWithTax(Surcharge root, ZfaMoney value) =>
+  static Surcharge _setPriceWithTax(Surcharge root, double value) =>
       root.copyWith(priceWithTax: value);
 
   ZorphyLens<Surcharge, String?> get sku =>
@@ -1401,8 +1378,8 @@ abstract final class SurchargeFields {
         set: _setId,
       );
 
-  static const ZorphyField<Surcharge, ZfaMoney> price =
-      ZorphyField<Surcharge, ZfaMoney>(
+  static const ZorphyField<Surcharge, double> price =
+      ZorphyField<Surcharge, double>(
         name: 'price',
         jsonKey: 'price',
         pointer: Surcharge.pricePointer,
@@ -1410,8 +1387,8 @@ abstract final class SurchargeFields {
         set: _setPrice,
       );
 
-  static const ZorphyField<Surcharge, ZfaMoney> priceWithTax =
-      ZorphyField<Surcharge, ZfaMoney>(
+  static const ZorphyField<Surcharge, double> priceWithTax =
+      ZorphyField<Surcharge, double>(
         name: 'priceWithTax',
         jsonKey: 'priceWithTax',
         pointer: Surcharge.priceWithTaxPointer,
@@ -1482,14 +1459,14 @@ abstract final class SurchargeFields {
   static Surcharge _setId(Surcharge root, String value) =>
       root.copyWith(id: value);
 
-  static ZfaMoney _getPrice(Surcharge root) => root.price;
+  static double _getPrice(Surcharge root) => root.price;
 
-  static Surcharge _setPrice(Surcharge root, ZfaMoney value) =>
+  static Surcharge _setPrice(Surcharge root, double value) =>
       root.copyWith(price: value);
 
-  static ZfaMoney _getPriceWithTax(Surcharge root) => root.priceWithTax;
+  static double _getPriceWithTax(Surcharge root) => root.priceWithTax;
 
-  static Surcharge _setPriceWithTax(Surcharge root, ZfaMoney value) =>
+  static Surcharge _setPriceWithTax(Surcharge root, double value) =>
       root.copyWith(priceWithTax: value);
 
   static String? _getSku(Surcharge root) => root.sku;
@@ -1618,12 +1595,12 @@ final class _SurchargeDescriptor
       Field<Surcharge, Object?>(
         'price',
         (entity) => entity.price,
-        (entity, value) => entity.copyWith(price: value as ZfaMoney),
+        (entity, value) => entity.copyWith(price: value as double),
       ),
       Field<Surcharge, Object?>(
         'priceWithTax',
         (entity) => entity.priceWithTax,
-        (entity, value) => entity.copyWith(priceWithTax: value as ZfaMoney),
+        (entity, value) => entity.copyWith(priceWithTax: value as double),
       ),
       Field<Surcharge, Object?>(
         'sku',

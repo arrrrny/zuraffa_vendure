@@ -30,13 +30,13 @@ final class Refund
     required this.updatedAt,
   }) : lines = List<RefundLine>.unmodifiable(lines);
 
-  final ZfaMoney adjustment;
+  final double adjustment;
 
   final DateTime createdAt;
 
   final String id;
 
-  final ZfaMoney items;
+  final double items;
 
   final List<RefundLine> lines;
 
@@ -48,11 +48,11 @@ final class Refund
 
   final String? reason;
 
-  final ZfaMoney shipping;
+  final double shipping;
 
   final String state;
 
-  final ZfaMoney total;
+  final double total;
 
   final String? transactionId;
 
@@ -211,27 +211,11 @@ final class Refund
       }
     }
     final Object? raw_adjustment = rawMap['adjustment'];
-    ZfaMoney? _adjustment;
-    final map_adjustment = _boundaryObject(
+    final double? _adjustment = _boundaryDouble(
       raw_adjustment,
       adjustmentPointer,
       violations,
     );
-    if (map_adjustment != null) {
-      ZfaMoney.fromWire(
-        map_adjustment,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _adjustment = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, adjustmentPointer),
-        ),
-      );
-    }
     final Object? raw_createdAt = rawMap['createdAt'];
     final DateTime? _createdAt = _boundaryDateTime(
       raw_createdAt,
@@ -241,22 +225,7 @@ final class Refund
     final Object? raw_id = rawMap['id'];
     final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
     final Object? raw_items = rawMap['items'];
-    ZfaMoney? _items;
-    final map_items = _boundaryObject(raw_items, itemsPointer, violations);
-    if (map_items != null) {
-      ZfaMoney.fromWire(
-        map_items,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _items = value;
-        },
-        (error) =>
-            violations.addAll(_boundaryPrefix(error.violations, itemsPointer)),
-      );
-    }
+    final double? _items = _boundaryDouble(raw_items, itemsPointer, violations);
     final Object? raw_lines = rawMap['lines'];
     List<RefundLine>? _lines;
     final list_lines = _boundaryList(raw_lines, linesPointer, violations);
@@ -311,27 +280,11 @@ final class Refund
       _reason = _boundaryAs<String>(raw_reason, reasonPointer, violations);
     }
     final Object? raw_shipping = rawMap['shipping'];
-    ZfaMoney? _shipping;
-    final map_shipping = _boundaryObject(
+    final double? _shipping = _boundaryDouble(
       raw_shipping,
       shippingPointer,
       violations,
     );
-    if (map_shipping != null) {
-      ZfaMoney.fromWire(
-        map_shipping,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _shipping = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, shippingPointer),
-        ),
-      );
-    }
     final Object? raw_state = rawMap['state'];
     final String? _state = _boundaryAs<String>(
       raw_state,
@@ -339,22 +292,7 @@ final class Refund
       violations,
     );
     final Object? raw_total = rawMap['total'];
-    ZfaMoney? _total;
-    final map_total = _boundaryObject(raw_total, totalPointer, violations);
-    if (map_total != null) {
-      ZfaMoney.fromWire(
-        map_total,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _total = value;
-        },
-        (error) =>
-            violations.addAll(_boundaryPrefix(error.violations, totalPointer)),
-      );
-    }
+    final double? _total = _boundaryDouble(raw_total, totalPointer, violations);
     final Object? raw_transactionId = rawMap['transactionId'];
     String? _transactionId;
     if (raw_transactionId != null) {
@@ -400,13 +338,10 @@ final class Refund
       );
     }
     final map = <String, Object?>{};
-    map['adjustment'] = this.adjustment.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
+    map['adjustment'] = this.adjustment;
     map['createdAt'] = this.createdAt.toIso8601String();
     map['id'] = this.id;
-    map['items'] = this.items.toWire(depth: depth + 1, maxDepth: maxDepth);
+    map['items'] = this.items;
     map['lines'] = this.lines
         .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
         .toList();
@@ -423,12 +358,9 @@ final class Refund
     if (_reason != null) {
       map['reason'] = _reason;
     }
-    map['shipping'] = this.shipping.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
+    map['shipping'] = this.shipping;
     map['state'] = this.state;
-    map['total'] = this.total.toWire(depth: depth + 1, maxDepth: maxDepth);
+    map['total'] = this.total;
     final _transactionId = this.transactionId;
     if (_transactionId != null) {
       map['transactionId'] = _transactionId;
@@ -456,7 +388,7 @@ final class Refund
       adjustmentPointer => ZorphyLens<Refund, Object?>(
         path: adjustmentPointer,
         get: (root) => root.adjustment,
-        set: (root, value) => root.copyWith(adjustment: value as ZfaMoney),
+        set: (root, value) => root.copyWith(adjustment: value as double),
       ),
       createdAtPointer => ZorphyLens<Refund, Object?>(
         path: createdAtPointer,
@@ -471,7 +403,7 @@ final class Refund
       itemsPointer => ZorphyLens<Refund, Object?>(
         path: itemsPointer,
         get: (root) => root.items,
-        set: (root, value) => root.copyWith(items: value as ZfaMoney),
+        set: (root, value) => root.copyWith(items: value as double),
       ),
       linesPointer => ZorphyLens<Refund, Object?>(
         path: linesPointer,
@@ -501,7 +433,7 @@ final class Refund
       shippingPointer => ZorphyLens<Refund, Object?>(
         path: shippingPointer,
         get: (root) => root.shipping,
-        set: (root, value) => root.copyWith(shipping: value as ZfaMoney),
+        set: (root, value) => root.copyWith(shipping: value as double),
       ),
       statePointer => ZorphyLens<Refund, Object?>(
         path: statePointer,
@@ -511,7 +443,7 @@ final class Refund
       totalPointer => ZorphyLens<Refund, Object?>(
         path: totalPointer,
         get: (root) => root.total,
-        set: (root, value) => root.copyWith(total: value as ZfaMoney),
+        set: (root, value) => root.copyWith(total: value as double),
       ),
       transactionIdPointer => ZorphyLens<Refund, Object?>(
         path: transactionIdPointer,
@@ -530,18 +462,18 @@ final class Refund
 
 abstract interface class RefundCopyWith {
   Refund call({
-    ZfaMoney? adjustment,
+    double? adjustment,
     DateTime? createdAt,
     String? id,
-    ZfaMoney? items,
+    double? items,
     List<RefundLine>? lines,
     Object? metadata,
     String? method,
     String? paymentId,
     String? reason,
-    ZfaMoney? shipping,
+    double? shipping,
     String? state,
-    ZfaMoney? total,
+    double? total,
     String? transactionId,
     DateTime? updatedAt,
   });
@@ -571,12 +503,10 @@ final class _RefundCopyWith implements RefundCopyWith {
   }) {
     _value;
     return Refund.fromTrusted(
-      adjustment: adjustment == null
-          ? _value.adjustment
-          : adjustment as ZfaMoney,
+      adjustment: adjustment == null ? _value.adjustment : adjustment as double,
       createdAt: createdAt == null ? _value.createdAt : createdAt as DateTime,
       id: id == null ? _value.id : id as String,
-      items: items == null ? _value.items : items as ZfaMoney,
+      items: items == null ? _value.items : items as double,
       lines: lines == null ? _value.lines : lines as List<RefundLine>,
       metadata: _zorphyCopyWithIdentical(metadata, _sentinel)
           ? _value.metadata
@@ -588,9 +518,9 @@ final class _RefundCopyWith implements RefundCopyWith {
       reason: _zorphyCopyWithIdentical(reason, _sentinel)
           ? _value.reason
           : reason as String?,
-      shipping: shipping == null ? _value.shipping : shipping as ZfaMoney,
+      shipping: shipping == null ? _value.shipping : shipping as double,
       state: state == null ? _value.state : state as String,
-      total: total == null ? _value.total : total as ZfaMoney,
+      total: total == null ? _value.total : total as double,
       transactionId: _zorphyCopyWithIdentical(transactionId, _sentinel)
           ? _value.transactionId
           : transactionId as String?,
@@ -601,18 +531,18 @@ final class _RefundCopyWith implements RefundCopyWith {
 
 final class RefundPatch implements ZorphyPatch<Refund> {
   RefundPatch({
-    PatchValue<ZfaMoney> adjustment = const PatchValue.unchanged(),
+    PatchValue<double> adjustment = const PatchValue.unchanged(),
     PatchValue<DateTime> createdAt = const PatchValue.unchanged(),
     PatchValue<String> id = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> items = const PatchValue.unchanged(),
+    PatchValue<double> items = const PatchValue.unchanged(),
     PatchValue<List<RefundLine>> lines = const PatchValue.unchanged(),
     PatchValue<Object?> metadata = const PatchValue.unchanged(),
     PatchValue<String?> method = const PatchValue.unchanged(),
     PatchValue<String> paymentId = const PatchValue.unchanged(),
     PatchValue<String?> reason = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> shipping = const PatchValue.unchanged(),
+    PatchValue<double> shipping = const PatchValue.unchanged(),
     PatchValue<String> state = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> total = const PatchValue.unchanged(),
+    PatchValue<double> total = const PatchValue.unchanged(),
     PatchValue<String?> transactionId = const PatchValue.unchanged(),
     PatchValue<DateTime> updatedAt = const PatchValue.unchanged(),
   }) : adjustment = adjustment,
@@ -630,13 +560,13 @@ final class RefundPatch implements ZorphyPatch<Refund> {
        transactionId = transactionId,
        updatedAt = updatedAt;
 
-  final PatchValue<ZfaMoney> adjustment;
+  final PatchValue<double> adjustment;
 
   final PatchValue<DateTime> createdAt;
 
   final PatchValue<String> id;
 
-  final PatchValue<ZfaMoney> items;
+  final PatchValue<double> items;
 
   final PatchValue<List<RefundLine>> lines;
 
@@ -648,17 +578,17 @@ final class RefundPatch implements ZorphyPatch<Refund> {
 
   final PatchValue<String?> reason;
 
-  final PatchValue<ZfaMoney> shipping;
+  final PatchValue<double> shipping;
 
   final PatchValue<String> state;
 
-  final PatchValue<ZfaMoney> total;
+  final PatchValue<double> total;
 
   final PatchValue<String?> transactionId;
 
   final PatchValue<DateTime> updatedAt;
 
-  RefundPatch withAdjustment(ZfaMoney value) {
+  RefundPatch withAdjustment(double value) {
     return RefundPatch(
       adjustment: PatchValue.set(value),
       createdAt: this.createdAt,
@@ -715,7 +645,7 @@ final class RefundPatch implements ZorphyPatch<Refund> {
     );
   }
 
-  RefundPatch withItems(ZfaMoney value) {
+  RefundPatch withItems(double value) {
     return RefundPatch(
       adjustment: this.adjustment,
       createdAt: this.createdAt,
@@ -829,7 +759,7 @@ final class RefundPatch implements ZorphyPatch<Refund> {
     );
   }
 
-  RefundPatch withShipping(ZfaMoney value) {
+  RefundPatch withShipping(double value) {
     return RefundPatch(
       adjustment: this.adjustment,
       createdAt: this.createdAt,
@@ -867,7 +797,7 @@ final class RefundPatch implements ZorphyPatch<Refund> {
     );
   }
 
-  RefundPatch withTotal(ZfaMoney value) {
+  RefundPatch withTotal(double value) {
     return RefundPatch(
       adjustment: this.adjustment,
       createdAt: this.createdAt,
@@ -1203,8 +1133,8 @@ final class RefundPatch implements ZorphyPatch<Refund> {
   static RefundPatch diff(Refund previous, Refund next) {
     if (identical(previous, next)) return RefundPatch();
     final patch_adjustment = previous.adjustment != next.adjustment
-        ? PatchValue<ZfaMoney>.set(next.adjustment)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.adjustment)
+        : const PatchValue<double>.unchanged();
     final patch_createdAt = previous.createdAt != next.createdAt
         ? PatchValue<DateTime>.set(next.createdAt)
         : const PatchValue<DateTime>.unchanged();
@@ -1212,8 +1142,8 @@ final class RefundPatch implements ZorphyPatch<Refund> {
         ? PatchValue<String>.set(next.id)
         : const PatchValue<String>.unchanged();
     final patch_items = previous.items != next.items
-        ? PatchValue<ZfaMoney>.set(next.items)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.items)
+        : const PatchValue<double>.unchanged();
     final patch_lines = !zorphyCollectionEquals(previous.lines, next.lines)
         ? PatchValue<List<RefundLine>>.set(next.lines)
         : const PatchValue<List<RefundLine>>.unchanged();
@@ -1230,14 +1160,14 @@ final class RefundPatch implements ZorphyPatch<Refund> {
         ? PatchValue<String?>.set(next.reason)
         : const PatchValue<String?>.unchanged();
     final patch_shipping = previous.shipping != next.shipping
-        ? PatchValue<ZfaMoney>.set(next.shipping)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.shipping)
+        : const PatchValue<double>.unchanged();
     final patch_state = previous.state != next.state
         ? PatchValue<String>.set(next.state)
         : const PatchValue<String>.unchanged();
     final patch_total = previous.total != next.total
-        ? PatchValue<ZfaMoney>.set(next.total)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.total)
+        : const PatchValue<double>.unchanged();
     final patch_transactionId = previous.transactionId != next.transactionId
         ? PatchValue<String?>.set(next.transactionId)
         : const PatchValue<String?>.unchanged();
@@ -1266,7 +1196,7 @@ final class RefundPatch implements ZorphyPatch<Refund> {
     final violations = <FieldViolation>[];
     final ops = ZorphyPatchWire.opsOf(raw, '', violations);
     final prefix = ZorphyPatchWire.opsPathOf(raw);
-    PatchValue<ZfaMoney>? adjustmentValue;
+    PatchValue<double>? adjustmentValue;
     if (ops != null && ops.containsKey('adjustment')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['adjustment'],
@@ -1274,14 +1204,14 @@ final class RefundPatch implements ZorphyPatch<Refund> {
         violations,
       );
       adjustmentValue = (() {
-        final adjustmentDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final adjustmentDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/adjustment',
           violations,
         );
         return adjustmentDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(adjustmentDecoded);
+            : PatchValue<double>.set(adjustmentDecoded);
       })();
     }
     PatchValue<DateTime>? createdAtValue;
@@ -1318,7 +1248,7 @@ final class RefundPatch implements ZorphyPatch<Refund> {
         return idDecoded == null ? null : PatchValue<String>.set(idDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? itemsValue;
+    PatchValue<double>? itemsValue;
     if (ops != null && ops.containsKey('items')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['items'],
@@ -1326,14 +1256,14 @@ final class RefundPatch implements ZorphyPatch<Refund> {
         violations,
       );
       itemsValue = (() {
-        final itemsDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final itemsDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/items',
           violations,
         );
         return itemsDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(itemsDecoded);
+            : PatchValue<double>.set(itemsDecoded);
       })();
     }
     PatchValue<List<RefundLine>>? linesValue;
@@ -1445,7 +1375,7 @@ final class RefundPatch implements ZorphyPatch<Refund> {
             : PatchValue<String?>.set(reasonDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? shippingValue;
+    PatchValue<double>? shippingValue;
     if (ops != null && ops.containsKey('shipping')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['shipping'],
@@ -1453,14 +1383,14 @@ final class RefundPatch implements ZorphyPatch<Refund> {
         violations,
       );
       shippingValue = (() {
-        final shippingDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final shippingDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/shipping',
           violations,
         );
         return shippingDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(shippingDecoded);
+            : PatchValue<double>.set(shippingDecoded);
       })();
     }
     PatchValue<String>? stateValue;
@@ -1481,7 +1411,7 @@ final class RefundPatch implements ZorphyPatch<Refund> {
             : PatchValue<String>.set(stateDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? totalValue;
+    PatchValue<double>? totalValue;
     if (ops != null && ops.containsKey('total')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['total'],
@@ -1489,14 +1419,14 @@ final class RefundPatch implements ZorphyPatch<Refund> {
         violations,
       );
       totalValue = (() {
-        final totalDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final totalDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/total',
           violations,
         );
         return totalDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(totalDecoded);
+            : PatchValue<double>.set(totalDecoded);
       })();
     }
     PatchValue<String?>? transactionIdValue;
@@ -1544,18 +1474,18 @@ final class RefundPatch implements ZorphyPatch<Refund> {
     }
     return BoundaryOk<RefundPatch>(
       RefundPatch(
-        adjustment: adjustmentValue ?? const PatchValue<ZfaMoney>.unchanged(),
+        adjustment: adjustmentValue ?? const PatchValue<double>.unchanged(),
         createdAt: createdAtValue ?? const PatchValue<DateTime>.unchanged(),
         id: idValue ?? const PatchValue<String>.unchanged(),
-        items: itemsValue ?? const PatchValue<ZfaMoney>.unchanged(),
+        items: itemsValue ?? const PatchValue<double>.unchanged(),
         lines: linesValue ?? const PatchValue<List<RefundLine>>.unchanged(),
         metadata: metadataValue ?? const PatchValue<Object?>.unchanged(),
         method: methodValue ?? const PatchValue<String?>.unchanged(),
         paymentId: paymentIdValue ?? const PatchValue<String>.unchanged(),
         reason: reasonValue ?? const PatchValue<String?>.unchanged(),
-        shipping: shippingValue ?? const PatchValue<ZfaMoney>.unchanged(),
+        shipping: shippingValue ?? const PatchValue<double>.unchanged(),
         state: stateValue ?? const PatchValue<String>.unchanged(),
-        total: totalValue ?? const PatchValue<ZfaMoney>.unchanged(),
+        total: totalValue ?? const PatchValue<double>.unchanged(),
         transactionId:
             transactionIdValue ?? const PatchValue<String?>.unchanged(),
         updatedAt: updatedAtValue ?? const PatchValue<DateTime>.unchanged(),
@@ -1573,8 +1503,20 @@ class RefundMockData {
         'RefundMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
       );
     }
-    throw UnsupportedError(
-      'RefundMockData has no seedable value: adjustment is ZfaMoney, which this emitter cannot seed',
+    return Refund.fromTrusted(
+      adjustment: (seed % 97 + 237).toDouble() + 0.5,
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      id: 'id-${seed}',
+      items: (seed % 97 + 16).toDouble() + 0.5,
+      lines: [?RefundLineMockData.maybeSingle(seed: seed, depth: depth + 1)],
+      method: 'method-${seed}',
+      paymentId: 'paymentid-${seed}',
+      reason: 'reason-${seed}',
+      shipping: (seed % 97 + 806).toDouble() + 0.5,
+      state: 'state-${seed}',
+      total: (seed % 97 + 828).toDouble() + 0.5,
+      transactionId: 'transactionid-${seed}',
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
     );
   }
 
@@ -1592,14 +1534,18 @@ class RefundMockData {
 
   static RefundPatch samplePatch() {
     var patch = RefundPatch();
+    patch = patch.withAdjustment((0 % 97 + 237).toDouble() + 0.5);
     patch = patch.withCreatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
     );
     patch = patch.withId('id-${0}');
+    patch = patch.withItems((0 % 97 + 16).toDouble() + 0.5);
     patch = patch.withMethod('method-${0}');
     patch = patch.withPaymentId('paymentid-${0}');
     patch = patch.withReason('reason-${0}');
+    patch = patch.withShipping((0 % 97 + 806).toDouble() + 0.5);
     patch = patch.withState('state-${0}');
+    patch = patch.withTotal((0 % 97 + 828).toDouble() + 0.5);
     patch = patch.withTransactionId('transactionid-${0}');
     patch = patch.withUpdatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
@@ -1619,11 +1565,13 @@ class RefundWireFixtures {
     final base = validMap();
     final maps = <Map<String, Object?>>[];
     maps.add(Map<String, Object?>.of(base)..remove('adjustment'));
+    maps.add(Map<String, Object?>.of(base)..['adjustment'] = 'not-a-number');
     maps.add(Map<String, Object?>.of(base)..remove('createdAt'));
     maps.add(Map<String, Object?>.of(base)..['createdAt'] = 'not-a-datetime');
     maps.add(Map<String, Object?>.of(base)..remove('id'));
     maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
     maps.add(Map<String, Object?>.of(base)..remove('items'));
+    maps.add(Map<String, Object?>.of(base)..['items'] = 'not-a-number');
     maps.add(Map<String, Object?>.of(base)..remove('lines'));
     maps.add(Map<String, Object?>.of(base)..['lines'] = 'not-a-list');
     maps.add(Map<String, Object?>.of(base)..['method'] = 12345);
@@ -1631,9 +1579,11 @@ class RefundWireFixtures {
     maps.add(Map<String, Object?>.of(base)..['paymentId'] = 12345);
     maps.add(Map<String, Object?>.of(base)..['reason'] = 12345);
     maps.add(Map<String, Object?>.of(base)..remove('shipping'));
+    maps.add(Map<String, Object?>.of(base)..['shipping'] = 'not-a-number');
     maps.add(Map<String, Object?>.of(base)..remove('state'));
     maps.add(Map<String, Object?>.of(base)..['state'] = 12345);
     maps.add(Map<String, Object?>.of(base)..remove('total'));
+    maps.add(Map<String, Object?>.of(base)..['total'] = 'not-a-number');
     maps.add(Map<String, Object?>.of(base)..['transactionId'] = 12345);
     maps.add(Map<String, Object?>.of(base)..remove('updatedAt'));
     maps.add(Map<String, Object?>.of(base)..['updatedAt'] = 'not-a-datetime');
@@ -1719,6 +1669,27 @@ List<Object?>? _boundaryList(
   return null;
 }
 
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) {
+    return value;
+  }
+  if (value is num) {
+    return value.toDouble();
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
 DateTime? _boundaryDateTime(
   Object? value,
   String path,
@@ -1750,16 +1721,15 @@ DateTime? _boundaryDateTime(
 final class RefundLenses {
   const RefundLenses();
 
-  ZorphyLens<Refund, ZfaMoney> get adjustment =>
-      const ZorphyLens<Refund, ZfaMoney>(
-        path: Refund.adjustmentPointer,
-        get: _getAdjustment,
-        set: _setAdjustment,
-      );
+  ZorphyLens<Refund, double> get adjustment => const ZorphyLens<Refund, double>(
+    path: Refund.adjustmentPointer,
+    get: _getAdjustment,
+    set: _setAdjustment,
+  );
 
-  static ZfaMoney _getAdjustment(Refund root) => root.adjustment;
+  static double _getAdjustment(Refund root) => root.adjustment;
 
-  static Refund _setAdjustment(Refund root, ZfaMoney value) =>
+  static Refund _setAdjustment(Refund root, double value) =>
       root.copyWith(adjustment: value);
 
   ZorphyLens<Refund, DateTime> get createdAt =>
@@ -1784,15 +1754,15 @@ final class RefundLenses {
 
   static Refund _setId(Refund root, String value) => root.copyWith(id: value);
 
-  ZorphyLens<Refund, ZfaMoney> get items => const ZorphyLens<Refund, ZfaMoney>(
+  ZorphyLens<Refund, double> get items => const ZorphyLens<Refund, double>(
     path: Refund.itemsPointer,
     get: _getItems,
     set: _setItems,
   );
 
-  static ZfaMoney _getItems(Refund root) => root.items;
+  static double _getItems(Refund root) => root.items;
 
-  static Refund _setItems(Refund root, ZfaMoney value) =>
+  static Refund _setItems(Refund root, double value) =>
       root.copyWith(items: value);
 
   ZorphyLens<Refund, List<RefundLine>> get lines =>
@@ -1851,16 +1821,15 @@ final class RefundLenses {
   static Refund _setReason(Refund root, String? value) =>
       root.copyWith(reason: value);
 
-  ZorphyLens<Refund, ZfaMoney> get shipping =>
-      const ZorphyLens<Refund, ZfaMoney>(
-        path: Refund.shippingPointer,
-        get: _getShipping,
-        set: _setShipping,
-      );
+  ZorphyLens<Refund, double> get shipping => const ZorphyLens<Refund, double>(
+    path: Refund.shippingPointer,
+    get: _getShipping,
+    set: _setShipping,
+  );
 
-  static ZfaMoney _getShipping(Refund root) => root.shipping;
+  static double _getShipping(Refund root) => root.shipping;
 
-  static Refund _setShipping(Refund root, ZfaMoney value) =>
+  static Refund _setShipping(Refund root, double value) =>
       root.copyWith(shipping: value);
 
   ZorphyLens<Refund, String> get state => const ZorphyLens<Refund, String>(
@@ -1874,15 +1843,15 @@ final class RefundLenses {
   static Refund _setState(Refund root, String value) =>
       root.copyWith(state: value);
 
-  ZorphyLens<Refund, ZfaMoney> get total => const ZorphyLens<Refund, ZfaMoney>(
+  ZorphyLens<Refund, double> get total => const ZorphyLens<Refund, double>(
     path: Refund.totalPointer,
     get: _getTotal,
     set: _setTotal,
   );
 
-  static ZfaMoney _getTotal(Refund root) => root.total;
+  static double _getTotal(Refund root) => root.total;
 
-  static Refund _setTotal(Refund root, ZfaMoney value) =>
+  static Refund _setTotal(Refund root, double value) =>
       root.copyWith(total: value);
 
   ZorphyLens<Refund, String?> get transactionId =>
@@ -1918,8 +1887,8 @@ final class RefundLenses {
 /// `desc`, resolve wire pointers through
 /// `RefundFields.all`.
 abstract final class RefundFields {
-  static const ZorphyField<Refund, ZfaMoney> adjustment =
-      ZorphyField<Refund, ZfaMoney>(
+  static const ZorphyField<Refund, double> adjustment =
+      ZorphyField<Refund, double>(
         name: 'adjustment',
         jsonKey: 'adjustment',
         pointer: Refund.adjustmentPointer,
@@ -1944,14 +1913,13 @@ abstract final class RefundFields {
     set: _setId,
   );
 
-  static const ZorphyField<Refund, ZfaMoney> items =
-      ZorphyField<Refund, ZfaMoney>(
-        name: 'items',
-        jsonKey: 'items',
-        pointer: Refund.itemsPointer,
-        get: _getItems,
-        set: _setItems,
-      );
+  static const ZorphyField<Refund, double> items = ZorphyField<Refund, double>(
+    name: 'items',
+    jsonKey: 'items',
+    pointer: Refund.itemsPointer,
+    get: _getItems,
+    set: _setItems,
+  );
 
   static const ZorphyField<Refund, List<RefundLine>> lines =
       ZorphyField<Refund, List<RefundLine>>(
@@ -1998,8 +1966,8 @@ abstract final class RefundFields {
         set: _setReason,
       );
 
-  static const ZorphyField<Refund, ZfaMoney> shipping =
-      ZorphyField<Refund, ZfaMoney>(
+  static const ZorphyField<Refund, double> shipping =
+      ZorphyField<Refund, double>(
         name: 'shipping',
         jsonKey: 'shipping',
         pointer: Refund.shippingPointer,
@@ -2015,14 +1983,13 @@ abstract final class RefundFields {
     set: _setState,
   );
 
-  static const ZorphyField<Refund, ZfaMoney> total =
-      ZorphyField<Refund, ZfaMoney>(
-        name: 'total',
-        jsonKey: 'total',
-        pointer: Refund.totalPointer,
-        get: _getTotal,
-        set: _setTotal,
-      );
+  static const ZorphyField<Refund, double> total = ZorphyField<Refund, double>(
+    name: 'total',
+    jsonKey: 'total',
+    pointer: Refund.totalPointer,
+    get: _getTotal,
+    set: _setTotal,
+  );
 
   static const ZorphyField<Refund, String?> transactionId =
       ZorphyField<Refund, String?>(
@@ -2059,9 +2026,9 @@ abstract final class RefundFields {
     updatedAt.asObject,
   ]);
 
-  static ZfaMoney _getAdjustment(Refund root) => root.adjustment;
+  static double _getAdjustment(Refund root) => root.adjustment;
 
-  static Refund _setAdjustment(Refund root, ZfaMoney value) =>
+  static Refund _setAdjustment(Refund root, double value) =>
       root.copyWith(adjustment: value);
 
   static DateTime _getCreatedAt(Refund root) => root.createdAt;
@@ -2073,9 +2040,9 @@ abstract final class RefundFields {
 
   static Refund _setId(Refund root, String value) => root.copyWith(id: value);
 
-  static ZfaMoney _getItems(Refund root) => root.items;
+  static double _getItems(Refund root) => root.items;
 
-  static Refund _setItems(Refund root, ZfaMoney value) =>
+  static Refund _setItems(Refund root, double value) =>
       root.copyWith(items: value);
 
   static List<RefundLine> _getLines(Refund root) => root.lines;
@@ -2103,9 +2070,9 @@ abstract final class RefundFields {
   static Refund _setReason(Refund root, String? value) =>
       root.copyWith(reason: value);
 
-  static ZfaMoney _getShipping(Refund root) => root.shipping;
+  static double _getShipping(Refund root) => root.shipping;
 
-  static Refund _setShipping(Refund root, ZfaMoney value) =>
+  static Refund _setShipping(Refund root, double value) =>
       root.copyWith(shipping: value);
 
   static String _getState(Refund root) => root.state;
@@ -2113,9 +2080,9 @@ abstract final class RefundFields {
   static Refund _setState(Refund root, String value) =>
       root.copyWith(state: value);
 
-  static ZfaMoney _getTotal(Refund root) => root.total;
+  static double _getTotal(Refund root) => root.total;
 
-  static Refund _setTotal(Refund root, ZfaMoney value) =>
+  static Refund _setTotal(Refund root, double value) =>
       root.copyWith(total: value);
 
   static String? _getTransactionId(Refund root) => root.transactionId;
@@ -2218,7 +2185,7 @@ final class _RefundDescriptor implements ZorphySingleKeyDescriptor<Refund> {
       Field<Refund, Object?>(
         'adjustment',
         (entity) => entity.adjustment,
-        (entity, value) => entity.copyWith(adjustment: value as ZfaMoney),
+        (entity, value) => entity.copyWith(adjustment: value as double),
       ),
       Field<Refund, Object?>(
         'createdAt',
@@ -2233,7 +2200,7 @@ final class _RefundDescriptor implements ZorphySingleKeyDescriptor<Refund> {
       Field<Refund, Object?>(
         'items',
         (entity) => entity.items,
-        (entity, value) => entity.copyWith(items: value as ZfaMoney),
+        (entity, value) => entity.copyWith(items: value as double),
       ),
       Field<Refund, Object?>(
         'lines',
@@ -2263,7 +2230,7 @@ final class _RefundDescriptor implements ZorphySingleKeyDescriptor<Refund> {
       Field<Refund, Object?>(
         'shipping',
         (entity) => entity.shipping,
-        (entity, value) => entity.copyWith(shipping: value as ZfaMoney),
+        (entity, value) => entity.copyWith(shipping: value as double),
       ),
       Field<Refund, Object?>(
         'state',
@@ -2273,7 +2240,7 @@ final class _RefundDescriptor implements ZorphySingleKeyDescriptor<Refund> {
       Field<Refund, Object?>(
         'total',
         (entity) => entity.total,
-        (entity, value) => entity.copyWith(total: value as ZfaMoney),
+        (entity, value) => entity.copyWith(total: value as double),
       ),
       Field<Refund, Object?>(
         'transactionId',

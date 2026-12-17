@@ -1,11 +1,10 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
-import 'package:zuraffa_core/zuraffa_core.dart';
 part 'order_tax_summary.zorphy.dart';
 
 @ZorphyValue()
 abstract class $OrderTaxSummary {
   String get description;
-  ZfaMoney get taxBase;
+  double get taxBase;
   double get taxRate;
-  ZfaMoney get taxTotal;
+  double get taxTotal;
 }

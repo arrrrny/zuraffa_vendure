@@ -1,5 +1,4 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
-import 'package:zuraffa_core/zuraffa_core.dart';
 
 import './order_address.dart';
 import './currency_code.dart';
@@ -34,18 +33,18 @@ abstract class $Order {
   DateTime? get orderPlacedAt;
   List<$Payment>? get payments;
   List<$Promotion> get promotions;
-  ZfaMoney get shipping;
+  double get shipping;
   $OrderAddress? get shippingAddress;
   List<$ShippingLine> get shippingLines;
-  ZfaMoney get shippingWithTax;
+  double get shippingWithTax;
   String get state;
-  ZfaMoney get subTotal;
-  ZfaMoney get subTotalWithTax;
+  double get subTotal;
+  double get subTotalWithTax;
   List<$Surcharge> get surcharges;
   List<$OrderTaxSummary> get taxSummary;
-  ZfaMoney get total;
+  double get total;
   int get totalQuantity;
-  ZfaMoney get totalWithTax;
+  double get totalWithTax;
   OrderType get type;
   DateTime get updatedAt;
 }

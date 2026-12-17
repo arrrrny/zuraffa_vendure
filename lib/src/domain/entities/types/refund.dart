@@ -1,23 +1,22 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
-import 'package:zuraffa_core/zuraffa_core.dart';
 
 import './refund_line.dart';
 part 'refund.zorphy.dart';
 
 @ZorphyEntity(principalKey: #id)
 abstract class $Refund {
-  ZfaMoney get adjustment;
+  double get adjustment;
   DateTime get createdAt;
   String get id;
-  ZfaMoney get items;
+  double get items;
   List<$RefundLine> get lines;
   Object? get metadata;
   String? get method;
   String get paymentId;
   String? get reason;
-  ZfaMoney get shipping;
+  double get shipping;
   String get state;
-  ZfaMoney get total;
+  double get total;
   String? get transactionId;
   DateTime get updatedAt;
 }

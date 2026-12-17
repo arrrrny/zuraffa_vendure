@@ -52,7 +52,7 @@ class $Adjustment
   field Object? data
   field String adjustmentSource
   field String description
-  field ZfaMoney amount
+  field double amount
 class $AlreadyLoggedInError
   constructor $AlreadyLoggedInError.new()
   field ErrorCode errorCode
@@ -450,8 +450,8 @@ class $Discount
   field AdjustmentType type
   field String adjustmentSource
   field String description
-  field ZfaMoney amount
-  field ZfaMoney amountWithTax
+  field double amount
+  field double amountWithTax
 class $EmailAddressConflictError
   constructor $EmailAddressConflictError.new()
   field ErrorCode errorCode
@@ -521,14 +521,40 @@ class $FacetValueFilterInput
   constructor $FacetValueFilterInput.new()
   field List<String>? or
   field String? and
+class $FacetValueFilterParameter
+  constructor $FacetValueFilterParameter.new()
+  field $DateOperators? createdAt
+  field $DateOperators? updatedAt
+  field $IDOperators? facetId
+  field $IDOperators? id
+  field $StringOperators? code
+  field $StringOperators? languageCode
+  field $StringOperators? name
+  field List<$FacetValueFilterParameter?>? and
+  field List<$FacetValueFilterParameter?>? or
 class $FacetValueList
   constructor $FacetValueList.new()
   field List<$FacetValue> items
   field int totalItems
+class $FacetValueListOptions
+  constructor $FacetValueListOptions.new()
+  field $FacetValueFilterParameter? filter
+  field $FacetValueSortParameter? sort
+  field LogicalOperator? filterOperator
+  field int? skip
+  field int? take
 class $FacetValueResult
   constructor $FacetValueResult.new()
   field $FacetValue facetValue
   field int count
+class $FacetValueSortParameter
+  constructor $FacetValueSortParameter.new()
+  field SortOrder? code
+  field SortOrder? createdAt
+  field SortOrder? facetId
+  field SortOrder? id
+  field SortOrder? name
+  field SortOrder? updatedAt
 class $FacetValueTranslation
   constructor $FacetValueTranslation.new()
   field DateTime createdAt
@@ -762,13 +788,13 @@ class $Order
   field String code
   field String id
   field String state
-  field ZfaMoney shipping
-  field ZfaMoney shippingWithTax
-  field ZfaMoney subTotal
-  field ZfaMoney subTotalWithTax
-  field ZfaMoney total
-  field ZfaMoney totalWithTax
   field bool active
+  field double shipping
+  field double shippingWithTax
+  field double subTotal
+  field double subTotalWithTax
+  field double total
+  field double totalWithTax
   field int totalQuantity
 class $OrderAddress
   constructor $OrderAddress.new()
@@ -818,22 +844,22 @@ class $OrderLine
   field List<$TaxLine> taxLines
   field Object? customFields
   field String id
-  field ZfaMoney discountedLinePrice
-  field ZfaMoney discountedLinePriceWithTax
-  field ZfaMoney discountedUnitPrice
-  field ZfaMoney discountedUnitPriceWithTax
-  field ZfaMoney linePrice
-  field ZfaMoney linePriceWithTax
-  field ZfaMoney lineTax
-  field ZfaMoney proratedLinePrice
-  field ZfaMoney proratedLinePriceWithTax
-  field ZfaMoney proratedUnitPrice
-  field ZfaMoney proratedUnitPriceWithTax
-  field ZfaMoney unitPrice
-  field ZfaMoney unitPriceChangeSinceAdded
-  field ZfaMoney unitPriceWithTax
-  field ZfaMoney unitPriceWithTaxChangeSinceAdded
+  field double discountedLinePrice
+  field double discountedLinePriceWithTax
+  field double discountedUnitPrice
+  field double discountedUnitPriceWithTax
+  field double linePrice
+  field double linePriceWithTax
+  field double lineTax
+  field double proratedLinePrice
+  field double proratedLinePriceWithTax
+  field double proratedUnitPrice
+  field double proratedUnitPriceWithTax
   field double taxRate
+  field double unitPrice
+  field double unitPriceChangeSinceAdded
+  field double unitPriceWithTax
+  field double unitPriceWithTaxChangeSinceAdded
   field int orderPlacedQuantity
   field int quantity
 class $OrderList
@@ -880,9 +906,9 @@ class $OrderStateTransitionError
 class $OrderTaxSummary
   constructor $OrderTaxSummary.new()
   field String description
-  field ZfaMoney taxBase
-  field ZfaMoney taxTotal
+  field double taxBase
   field double taxRate
+  field double taxTotal
 class $PaginatedList
   constructor $PaginatedList.new()
   field List<$Node> items
@@ -915,7 +941,7 @@ class $Payment
   field String state
   field String? errorMessage
   field String? transactionId
-  field ZfaMoney amount
+  field double amount
 class $PaymentDeclinedError
   constructor $PaymentDeclinedError.new()
   field ErrorCode errorCode
@@ -962,8 +988,8 @@ class $PaymentMethodTranslation
   field String name
 class $PriceRange
   constructor $PriceRange.new()
-  field ZfaMoney max
-  field ZfaMoney min
+  field double max
+  field double min
 class $Product
   constructor $Product.new()
   field $Asset? featuredAsset
@@ -1077,8 +1103,8 @@ class $ProductVariant
   field String productId
   field String sku
   field String stockLevel
-  field ZfaMoney price
-  field ZfaMoney priceWithTax
+  field double price
+  field double priceWithTax
 class $ProductVariantFilterParameter
   constructor $ProductVariantFilterParameter.new()
   field $DateOperators? createdAt
@@ -1195,10 +1221,10 @@ class $Refund
   field String? method
   field String? reason
   field String? transactionId
-  field ZfaMoney adjustment
-  field ZfaMoney items
-  field ZfaMoney shipping
-  field ZfaMoney total
+  field double adjustment
+  field double items
+  field double shipping
+  field double total
 class $RefundLine
   constructor $RefundLine.new()
   field $OrderLine orderLine
@@ -1422,10 +1448,10 @@ class $ShippingLine
   field $ShippingMethod shippingMethod
   field List<$Discount> discounts
   field String id
-  field ZfaMoney discountedPrice
-  field ZfaMoney discountedPriceWithTax
-  field ZfaMoney price
-  field ZfaMoney priceWithTax
+  field double discountedPrice
+  field double discountedPriceWithTax
+  field double price
+  field double priceWithTax
 class $ShippingMethod
   constructor $ShippingMethod.new()
   field $ConfigurableOperation calculator
@@ -1452,8 +1478,8 @@ class $ShippingMethodQuote
   field String description
   field String id
   field String name
-  field ZfaMoney price
-  field ZfaMoney priceWithTax
+  field double price
+  field double priceWithTax
 class $ShippingMethodTranslation
   constructor $ShippingMethodTranslation.new()
   field DateTime createdAt
@@ -1464,7 +1490,7 @@ class $ShippingMethodTranslation
   field String name
 class $SinglePrice
   constructor $SinglePrice.new()
-  field ZfaMoney value
+  field double value
 class $StringCustomFieldConfig
   constructor $StringCustomFieldConfig.new()
   field List<$LocalizedString>? description
@@ -1507,8 +1533,8 @@ class $Surcharge
   field String description
   field String id
   field String? sku
-  field ZfaMoney price
-  field ZfaMoney priceWithTax
+  field double price
+  field double priceWithTax
   field double taxRate
 class $Tag
   constructor $Tag.new()
@@ -1648,6 +1674,18 @@ class $User
   field String id
   field String identifier
   field bool verified
+class $UserCustomFields
+  constructor $UserCustomFields.new()
+  field String? city
+  field String? deviceToken
+  field String? email
+  field String? fullName
+  field String? neighborhood
+  field String? os
+  field String? osVersion
+  field String? phoneBrand
+  field String? phoneModel
+  field String? town
 class $VerificationTokenExpiredError
   constructor $VerificationTokenExpiredError.new()
   field ErrorCode errorCode
@@ -2103,13 +2141,13 @@ class AddressWireFixtures
   method static corruptMaps() -> List<Map<String, Object?>>
   method static validMap({int seed = 0}) -> Map<String, Object?>
 class Adjustment
-  constructor Adjustment.fromTrusted({required String adjustmentSource, required ZfaMoney amount, Object? data, required String description, required AdjustmentType type})
+  constructor Adjustment.fromTrusted({required String adjustmentSource, required double amount, Object? data, required String description, required AdjustmentType type})
   field AdjustmentCopyWith copyWith
   field final AdjustmentType type
   field final Object? data
   field final String adjustmentSource
   field final String description
-  field final ZfaMoney amount
+  field final double amount
   field int hashCode
   field static AdjustmentLenses lenses
   field static String adjustmentSourcePointer
@@ -2126,14 +2164,14 @@ class Adjustment
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class AdjustmentCopyWith
   constructor AdjustmentCopyWith.new()
-  method call({String? adjustmentSource, ZfaMoney? amount, Object? data, String? description, AdjustmentType? type}) -> Adjustment
+  method call({String? adjustmentSource, double? amount, Object? data, String? description, AdjustmentType? type}) -> Adjustment
 class AdjustmentFields
   constructor AdjustmentFields.new()
   field static ZorphyField<Adjustment, AdjustmentType> type
   field static ZorphyField<Adjustment, Object?> data
   field static ZorphyField<Adjustment, String> adjustmentSource
   field static ZorphyField<Adjustment, String> description
-  field static ZorphyField<Adjustment, ZfaMoney> amount
+  field static ZorphyField<Adjustment, double> amount
   field static final List<ZorphyField<Adjustment, Object?>> all
 class AdjustmentLenses
   constructor AdjustmentLenses.new()
@@ -2141,7 +2179,7 @@ class AdjustmentLenses
   field ZorphyLens<Adjustment, Object?> data
   field ZorphyLens<Adjustment, String> adjustmentSource
   field ZorphyLens<Adjustment, String> description
-  field ZorphyLens<Adjustment, ZfaMoney> amount
+  field ZorphyLens<Adjustment, double> amount
 class AdjustmentMockData
   method static list({int count = 10}) -> List<Adjustment>
   method static maybeSingle({int depth = 0, int seed = 0}) -> Adjustment?
@@ -5112,13 +5150,13 @@ class DeletionResponseMockData
   method static maybeSingle({int depth = 0, int seed = 0}) -> DeletionResponse?
   method static single({int depth = 0, int seed = 0}) -> DeletionResponse
 class Discount
-  constructor Discount.fromTrusted({required String adjustmentSource, required ZfaMoney amount, required ZfaMoney amountWithTax, required String description, required AdjustmentType type})
+  constructor Discount.fromTrusted({required String adjustmentSource, required double amount, required double amountWithTax, required String description, required AdjustmentType type})
   field DiscountCopyWith copyWith
   field final AdjustmentType type
   field final String adjustmentSource
   field final String description
-  field final ZfaMoney amount
-  field final ZfaMoney amountWithTax
+  field final double amount
+  field final double amountWithTax
   field int hashCode
   field static DiscountLenses lenses
   field static String adjustmentSourcePointer
@@ -5135,22 +5173,22 @@ class Discount
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class DiscountCopyWith
   constructor DiscountCopyWith.new()
-  method call({String? adjustmentSource, ZfaMoney? amount, ZfaMoney? amountWithTax, String? description, AdjustmentType? type}) -> Discount
+  method call({String? adjustmentSource, double? amount, double? amountWithTax, String? description, AdjustmentType? type}) -> Discount
 class DiscountFields
   constructor DiscountFields.new()
   field static ZorphyField<Discount, AdjustmentType> type
   field static ZorphyField<Discount, String> adjustmentSource
   field static ZorphyField<Discount, String> description
-  field static ZorphyField<Discount, ZfaMoney> amount
-  field static ZorphyField<Discount, ZfaMoney> amountWithTax
+  field static ZorphyField<Discount, double> amount
+  field static ZorphyField<Discount, double> amountWithTax
   field static final List<ZorphyField<Discount, Object?>> all
 class DiscountLenses
   constructor DiscountLenses.new()
   field ZorphyLens<Discount, AdjustmentType> type
   field ZorphyLens<Discount, String> adjustmentSource
   field ZorphyLens<Discount, String> description
-  field ZorphyLens<Discount, ZfaMoney> amount
-  field ZorphyLens<Discount, ZfaMoney> amountWithTax
+  field ZorphyLens<Discount, double> amount
+  field ZorphyLens<Discount, double> amountWithTax
 class DiscountMockData
   method static list({int count = 10}) -> List<Discount>
   method static maybeSingle({int depth = 0, int seed = 0}) -> Discount?
@@ -5640,6 +5678,66 @@ class FacetValueFilterInputMockData
   method static list({int count = 10}) -> List<FacetValueFilterInput>
   method static maybeSingle({int depth = 0, int seed = 0}) -> FacetValueFilterInput?
   method static single({int depth = 0, int seed = 0}) -> FacetValueFilterInput
+class FacetValueFilterParameter
+  constructor FacetValueFilterParameter.fromTrusted({List<FacetValueFilterParameter?>? and, StringOperators? code, DateOperators? createdAt, IDOperators? facetId, IDOperators? id, StringOperators? languageCode, StringOperators? name, List<FacetValueFilterParameter?>? or, DateOperators? updatedAt})
+  field FacetValueFilterParameterCopyWith copyWith
+  field final DateOperators? createdAt
+  field final DateOperators? updatedAt
+  field final IDOperators? facetId
+  field final IDOperators? id
+  field final List<FacetValueFilterParameter?>? and
+  field final List<FacetValueFilterParameter?>? or
+  field final StringOperators? code
+  field final StringOperators? languageCode
+  field final StringOperators? name
+  field int hashCode
+  field static FacetValueFilterParameterLenses lenses
+  field static String andPointer
+  field static String codePointer
+  field static String createdAtPointer
+  field static String facetIdPointer
+  field static String idPointer
+  field static String languageCodePointer
+  field static String namePointer
+  field static String orPointer
+  field static String updatedAtPointer
+  method ==(Object other) -> bool
+  method static fromJson(Map<String, dynamic> json) -> ZorphyBoundaryResult<FacetValueFilterParameter>
+  method static fromWire(Map<String, Object?> raw, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<FacetValueFilterParameter>
+  method static resolvePath(String pointer) -> ZorphyLens<FacetValueFilterParameter, Object?>?
+  method toJson() -> Map<String, dynamic>
+  method toString() -> String
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class FacetValueFilterParameterCopyWith
+  constructor FacetValueFilterParameterCopyWith.new()
+  method call({List<FacetValueFilterParameter?>? and, StringOperators? code, DateOperators? createdAt, IDOperators? facetId, IDOperators? id, StringOperators? languageCode, StringOperators? name, List<FacetValueFilterParameter?>? or, DateOperators? updatedAt}) -> FacetValueFilterParameter
+class FacetValueFilterParameterFields
+  constructor FacetValueFilterParameterFields.new()
+  field static ZorphyField<FacetValueFilterParameter, DateOperators?> createdAt
+  field static ZorphyField<FacetValueFilterParameter, DateOperators?> updatedAt
+  field static ZorphyField<FacetValueFilterParameter, IDOperators?> facetId
+  field static ZorphyField<FacetValueFilterParameter, IDOperators?> id
+  field static ZorphyField<FacetValueFilterParameter, List<FacetValueFilterParameter?>?> and
+  field static ZorphyField<FacetValueFilterParameter, List<FacetValueFilterParameter?>?> or
+  field static ZorphyField<FacetValueFilterParameter, StringOperators?> code
+  field static ZorphyField<FacetValueFilterParameter, StringOperators?> languageCode
+  field static ZorphyField<FacetValueFilterParameter, StringOperators?> name
+  field static final List<ZorphyField<FacetValueFilterParameter, Object?>> all
+class FacetValueFilterParameterLenses
+  constructor FacetValueFilterParameterLenses.new()
+  field ZorphyLens<FacetValueFilterParameter, DateOperators?> createdAt
+  field ZorphyLens<FacetValueFilterParameter, DateOperators?> updatedAt
+  field ZorphyLens<FacetValueFilterParameter, IDOperators?> facetId
+  field ZorphyLens<FacetValueFilterParameter, IDOperators?> id
+  field ZorphyLens<FacetValueFilterParameter, List<FacetValueFilterParameter?>?> and
+  field ZorphyLens<FacetValueFilterParameter, List<FacetValueFilterParameter?>?> or
+  field ZorphyLens<FacetValueFilterParameter, StringOperators?> code
+  field ZorphyLens<FacetValueFilterParameter, StringOperators?> languageCode
+  field ZorphyLens<FacetValueFilterParameter, StringOperators?> name
+class FacetValueFilterParameterMockData
+  method static list({int count = 10}) -> List<FacetValueFilterParameter>
+  method static maybeSingle({int depth = 0, int seed = 0}) -> FacetValueFilterParameter?
+  method static single({int depth = 0, int seed = 0}) -> FacetValueFilterParameter
 class FacetValueLenses
   constructor FacetValueLenses.new()
   field ZorphyLens<FacetValue, DateTime> createdAt
@@ -5684,6 +5782,50 @@ class FacetValueListMockData
   method static list({int count = 10}) -> List<FacetValueList>
   method static maybeSingle({int depth = 0, int seed = 0}) -> FacetValueList?
   method static single({int depth = 0, int seed = 0}) -> FacetValueList
+class FacetValueListOptions
+  constructor FacetValueListOptions.fromTrusted({FacetValueFilterParameter? filter, LogicalOperator? filterOperator, int? skip, FacetValueSortParameter? sort, int? take})
+  field FacetValueListOptionsCopyWith copyWith
+  field final FacetValueFilterParameter? filter
+  field final FacetValueSortParameter? sort
+  field final LogicalOperator? filterOperator
+  field final int? skip
+  field final int? take
+  field int hashCode
+  field static FacetValueListOptionsLenses lenses
+  field static String filterOperatorPointer
+  field static String filterPointer
+  field static String skipPointer
+  field static String sortPointer
+  field static String takePointer
+  method ==(Object other) -> bool
+  method static fromJson(Map<String, dynamic> json) -> ZorphyBoundaryResult<FacetValueListOptions>
+  method static fromWire(Map<String, Object?> raw, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<FacetValueListOptions>
+  method static resolvePath(String pointer) -> ZorphyLens<FacetValueListOptions, Object?>?
+  method toJson() -> Map<String, dynamic>
+  method toString() -> String
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class FacetValueListOptionsCopyWith
+  constructor FacetValueListOptionsCopyWith.new()
+  method call({FacetValueFilterParameter? filter, LogicalOperator? filterOperator, int? skip, FacetValueSortParameter? sort, int? take}) -> FacetValueListOptions
+class FacetValueListOptionsFields
+  constructor FacetValueListOptionsFields.new()
+  field static ZorphyField<FacetValueListOptions, FacetValueFilterParameter?> filter
+  field static ZorphyField<FacetValueListOptions, FacetValueSortParameter?> sort
+  field static ZorphyField<FacetValueListOptions, LogicalOperator?> filterOperator
+  field static ZorphyField<FacetValueListOptions, int?> skip
+  field static ZorphyField<FacetValueListOptions, int?> take
+  field static final List<ZorphyField<FacetValueListOptions, Object?>> all
+class FacetValueListOptionsLenses
+  constructor FacetValueListOptionsLenses.new()
+  field ZorphyLens<FacetValueListOptions, FacetValueFilterParameter?> filter
+  field ZorphyLens<FacetValueListOptions, FacetValueSortParameter?> sort
+  field ZorphyLens<FacetValueListOptions, LogicalOperator?> filterOperator
+  field ZorphyLens<FacetValueListOptions, int?> skip
+  field ZorphyLens<FacetValueListOptions, int?> take
+class FacetValueListOptionsMockData
+  method static list({int count = 10}) -> List<FacetValueListOptions>
+  method static maybeSingle({int depth = 0, int seed = 0}) -> FacetValueListOptions?
+  method static single({int depth = 0, int seed = 0}) -> FacetValueListOptions
 class FacetValueMockData
   method static list({int count = 10}) -> List<FacetValue>
   method static maybeSingle({int depth = 0, int seed = 0}) -> FacetValue?
@@ -5753,6 +5895,54 @@ class FacetValueResultMockData
   method static list({int count = 10}) -> List<FacetValueResult>
   method static maybeSingle({int depth = 0, int seed = 0}) -> FacetValueResult?
   method static single({int depth = 0, int seed = 0}) -> FacetValueResult
+class FacetValueSortParameter
+  constructor FacetValueSortParameter.fromTrusted({SortOrder? code, SortOrder? createdAt, SortOrder? facetId, SortOrder? id, SortOrder? name, SortOrder? updatedAt})
+  field FacetValueSortParameterCopyWith copyWith
+  field final SortOrder? code
+  field final SortOrder? createdAt
+  field final SortOrder? facetId
+  field final SortOrder? id
+  field final SortOrder? name
+  field final SortOrder? updatedAt
+  field int hashCode
+  field static FacetValueSortParameterLenses lenses
+  field static String codePointer
+  field static String createdAtPointer
+  field static String facetIdPointer
+  field static String idPointer
+  field static String namePointer
+  field static String updatedAtPointer
+  method ==(Object other) -> bool
+  method static fromJson(Map<String, dynamic> json) -> ZorphyBoundaryResult<FacetValueSortParameter>
+  method static fromWire(Map<String, Object?> raw, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<FacetValueSortParameter>
+  method static resolvePath(String pointer) -> ZorphyLens<FacetValueSortParameter, Object?>?
+  method toJson() -> Map<String, dynamic>
+  method toString() -> String
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class FacetValueSortParameterCopyWith
+  constructor FacetValueSortParameterCopyWith.new()
+  method call({SortOrder? code, SortOrder? createdAt, SortOrder? facetId, SortOrder? id, SortOrder? name, SortOrder? updatedAt}) -> FacetValueSortParameter
+class FacetValueSortParameterFields
+  constructor FacetValueSortParameterFields.new()
+  field static ZorphyField<FacetValueSortParameter, SortOrder?> code
+  field static ZorphyField<FacetValueSortParameter, SortOrder?> createdAt
+  field static ZorphyField<FacetValueSortParameter, SortOrder?> facetId
+  field static ZorphyField<FacetValueSortParameter, SortOrder?> id
+  field static ZorphyField<FacetValueSortParameter, SortOrder?> name
+  field static ZorphyField<FacetValueSortParameter, SortOrder?> updatedAt
+  field static final List<ZorphyField<FacetValueSortParameter, Object?>> all
+class FacetValueSortParameterLenses
+  constructor FacetValueSortParameterLenses.new()
+  field ZorphyLens<FacetValueSortParameter, SortOrder?> code
+  field ZorphyLens<FacetValueSortParameter, SortOrder?> createdAt
+  field ZorphyLens<FacetValueSortParameter, SortOrder?> facetId
+  field ZorphyLens<FacetValueSortParameter, SortOrder?> id
+  field ZorphyLens<FacetValueSortParameter, SortOrder?> name
+  field ZorphyLens<FacetValueSortParameter, SortOrder?> updatedAt
+class FacetValueSortParameterMockData
+  method static list({int count = 10}) -> List<FacetValueSortParameter>
+  method static maybeSingle({int depth = 0, int seed = 0}) -> FacetValueSortParameter?
+  method static single({int depth = 0, int seed = 0}) -> FacetValueSortParameter
 class FacetValueTranslation
   constructor FacetValueTranslation.fromTrusted({required DateTime createdAt, required String id, required LanguageCode languageCode, required String name, required DateTime updatedAt})
   field FacetValueTranslationCopyWith copyWith
@@ -7344,7 +7534,7 @@ class NumberRangeMockData
   method static maybeSingle({int depth = 0, int seed = 0}) -> NumberRange?
   method static single({int depth = 0, int seed = 0}) -> NumberRange
 class Order
-  constructor Order.fromTrusted({required bool active, OrderAddress? billingAddress, required String code, required List<String> couponCodes, required DateTime createdAt, required CurrencyCode currencyCode, Object? customFields, Customer? customer, required List<Discount> discounts, List<Fulfillment>? fulfillments, required HistoryEntryList history, required String id, required List<OrderLine> lines, DateTime? orderPlacedAt, List<Payment>? payments, required List<Promotion> promotions, required ZfaMoney shipping, OrderAddress? shippingAddress, required List<ShippingLine> shippingLines, required ZfaMoney shippingWithTax, required String state, required ZfaMoney subTotal, required ZfaMoney subTotalWithTax, required List<Surcharge> surcharges, required List<OrderTaxSummary> taxSummary, required ZfaMoney total, required int totalQuantity, required ZfaMoney totalWithTax, required OrderType type, required DateTime updatedAt})
+  constructor Order.fromTrusted({required bool active, OrderAddress? billingAddress, required String code, required List<String> couponCodes, required DateTime createdAt, required CurrencyCode currencyCode, Object? customFields, Customer? customer, required List<Discount> discounts, List<Fulfillment>? fulfillments, required HistoryEntryList history, required String id, required List<OrderLine> lines, DateTime? orderPlacedAt, List<Payment>? payments, required List<Promotion> promotions, required double shipping, OrderAddress? shippingAddress, required List<ShippingLine> shippingLines, required double shippingWithTax, required String state, required double subTotal, required double subTotalWithTax, required List<Surcharge> surcharges, required List<OrderTaxSummary> taxSummary, required double total, required int totalQuantity, required double totalWithTax, required OrderType type, required DateTime updatedAt})
   field OrderCopyWith copyWith
   field String principalKey
   field final CurrencyCode currencyCode
@@ -7369,13 +7559,13 @@ class Order
   field final String code
   field final String id
   field final String state
-  field final ZfaMoney shipping
-  field final ZfaMoney shippingWithTax
-  field final ZfaMoney subTotal
-  field final ZfaMoney subTotalWithTax
-  field final ZfaMoney total
-  field final ZfaMoney totalWithTax
   field final bool active
+  field final double shipping
+  field final double shippingWithTax
+  field final double subTotal
+  field final double subTotalWithTax
+  field final double total
+  field final double totalWithTax
   field final int totalQuantity
   field int hashCode
   field static OrderLenses lenses
@@ -7487,7 +7677,7 @@ class OrderAddressMockData
   method static single({int depth = 0, int seed = 0}) -> OrderAddress
 class OrderCopyWith
   constructor OrderCopyWith.new()
-  method call({bool? active, OrderAddress? billingAddress, String? code, List<String>? couponCodes, DateTime? createdAt, CurrencyCode? currencyCode, Object? customFields, Customer? customer, List<Discount>? discounts, List<Fulfillment>? fulfillments, HistoryEntryList? history, String? id, List<OrderLine>? lines, DateTime? orderPlacedAt, List<Payment>? payments, List<Promotion>? promotions, ZfaMoney? shipping, OrderAddress? shippingAddress, List<ShippingLine>? shippingLines, ZfaMoney? shippingWithTax, String? state, ZfaMoney? subTotal, ZfaMoney? subTotalWithTax, List<Surcharge>? surcharges, List<OrderTaxSummary>? taxSummary, ZfaMoney? total, int? totalQuantity, ZfaMoney? totalWithTax, OrderType? type, DateTime? updatedAt}) -> Order
+  method call({bool? active, OrderAddress? billingAddress, String? code, List<String>? couponCodes, DateTime? createdAt, CurrencyCode? currencyCode, Object? customFields, Customer? customer, List<Discount>? discounts, List<Fulfillment>? fulfillments, HistoryEntryList? history, String? id, List<OrderLine>? lines, DateTime? orderPlacedAt, List<Payment>? payments, List<Promotion>? promotions, double? shipping, OrderAddress? shippingAddress, List<ShippingLine>? shippingLines, double? shippingWithTax, String? state, double? subTotal, double? subTotalWithTax, List<Surcharge>? surcharges, List<OrderTaxSummary>? taxSummary, double? total, int? totalQuantity, double? totalWithTax, OrderType? type, DateTime? updatedAt}) -> Order
 class OrderFields
   constructor OrderFields.new()
   field static ZorphyField<Order, CurrencyCode> currencyCode
@@ -7512,13 +7702,13 @@ class OrderFields
   field static ZorphyField<Order, String> code
   field static ZorphyField<Order, String> id
   field static ZorphyField<Order, String> state
-  field static ZorphyField<Order, ZfaMoney> shipping
-  field static ZorphyField<Order, ZfaMoney> shippingWithTax
-  field static ZorphyField<Order, ZfaMoney> subTotal
-  field static ZorphyField<Order, ZfaMoney> subTotalWithTax
-  field static ZorphyField<Order, ZfaMoney> total
-  field static ZorphyField<Order, ZfaMoney> totalWithTax
   field static ZorphyField<Order, bool> active
+  field static ZorphyField<Order, double> shipping
+  field static ZorphyField<Order, double> shippingWithTax
+  field static ZorphyField<Order, double> subTotal
+  field static ZorphyField<Order, double> subTotalWithTax
+  field static ZorphyField<Order, double> total
+  field static ZorphyField<Order, double> totalWithTax
   field static ZorphyField<Order, int> totalQuantity
   field static final List<ZorphyField<Order, Object?>> all
 class OrderFilterParameter
@@ -7633,13 +7823,13 @@ class OrderLenses
   field ZorphyLens<Order, String> code
   field ZorphyLens<Order, String> id
   field ZorphyLens<Order, String> state
-  field ZorphyLens<Order, ZfaMoney> shipping
-  field ZorphyLens<Order, ZfaMoney> shippingWithTax
-  field ZorphyLens<Order, ZfaMoney> subTotal
-  field ZorphyLens<Order, ZfaMoney> subTotalWithTax
-  field ZorphyLens<Order, ZfaMoney> total
-  field ZorphyLens<Order, ZfaMoney> totalWithTax
   field ZorphyLens<Order, bool> active
+  field ZorphyLens<Order, double> shipping
+  field ZorphyLens<Order, double> shippingWithTax
+  field ZorphyLens<Order, double> subTotal
+  field ZorphyLens<Order, double> subTotalWithTax
+  field ZorphyLens<Order, double> total
+  field ZorphyLens<Order, double> totalWithTax
   field ZorphyLens<Order, int> totalQuantity
 class OrderLimitError
   constructor OrderLimitError.fromTrusted({required ErrorCode errorCode, required int maxItems, required String message})
@@ -7678,7 +7868,7 @@ class OrderLimitErrorMockData
   method static maybeSingle({int depth = 0, int seed = 0}) -> OrderLimitError?
   method static single({int depth = 0, int seed = 0}) -> OrderLimitError
 class OrderLine
-  constructor OrderLine.fromTrusted({required DateTime createdAt, Object? customFields, required ZfaMoney discountedLinePrice, required ZfaMoney discountedLinePriceWithTax, required ZfaMoney discountedUnitPrice, required ZfaMoney discountedUnitPriceWithTax, required List<Discount> discounts, Asset? featuredAsset, List<FulfillmentLine>? fulfillmentLines, required String id, required ZfaMoney linePrice, required ZfaMoney linePriceWithTax, required ZfaMoney lineTax, required Order order, required int orderPlacedQuantity, required ProductVariant productVariant, required ZfaMoney proratedLinePrice, required ZfaMoney proratedLinePriceWithTax, required ZfaMoney proratedUnitPrice, required ZfaMoney proratedUnitPriceWithTax, required int quantity, required List<TaxLine> taxLines, required double taxRate, required ZfaMoney unitPrice, required ZfaMoney unitPriceChangeSinceAdded, required ZfaMoney unitPriceWithTax, required ZfaMoney unitPriceWithTaxChangeSinceAdded, required DateTime updatedAt})
+  constructor OrderLine.fromTrusted({required DateTime createdAt, Object? customFields, required double discountedLinePrice, required double discountedLinePriceWithTax, required double discountedUnitPrice, required double discountedUnitPriceWithTax, required List<Discount> discounts, Asset? featuredAsset, List<FulfillmentLine>? fulfillmentLines, required String id, required double linePrice, required double linePriceWithTax, required double lineTax, required Order order, required int orderPlacedQuantity, required ProductVariant productVariant, required double proratedLinePrice, required double proratedLinePriceWithTax, required double proratedUnitPrice, required double proratedUnitPriceWithTax, required int quantity, required List<TaxLine> taxLines, required double taxRate, required double unitPrice, required double unitPriceChangeSinceAdded, required double unitPriceWithTax, required double unitPriceWithTaxChangeSinceAdded, required DateTime updatedAt})
   field OrderLineCopyWith copyWith
   field String principalKey
   field final Asset? featuredAsset
@@ -7691,22 +7881,22 @@ class OrderLine
   field final Order order
   field final ProductVariant productVariant
   field final String id
-  field final ZfaMoney discountedLinePrice
-  field final ZfaMoney discountedLinePriceWithTax
-  field final ZfaMoney discountedUnitPrice
-  field final ZfaMoney discountedUnitPriceWithTax
-  field final ZfaMoney linePrice
-  field final ZfaMoney linePriceWithTax
-  field final ZfaMoney lineTax
-  field final ZfaMoney proratedLinePrice
-  field final ZfaMoney proratedLinePriceWithTax
-  field final ZfaMoney proratedUnitPrice
-  field final ZfaMoney proratedUnitPriceWithTax
-  field final ZfaMoney unitPrice
-  field final ZfaMoney unitPriceChangeSinceAdded
-  field final ZfaMoney unitPriceWithTax
-  field final ZfaMoney unitPriceWithTaxChangeSinceAdded
+  field final double discountedLinePrice
+  field final double discountedLinePriceWithTax
+  field final double discountedUnitPrice
+  field final double discountedUnitPriceWithTax
+  field final double linePrice
+  field final double linePriceWithTax
+  field final double lineTax
+  field final double proratedLinePrice
+  field final double proratedLinePriceWithTax
+  field final double proratedUnitPrice
+  field final double proratedUnitPriceWithTax
   field final double taxRate
+  field final double unitPrice
+  field final double unitPriceChangeSinceAdded
+  field final double unitPriceWithTax
+  field final double unitPriceWithTaxChangeSinceAdded
   field final int orderPlacedQuantity
   field final int quantity
   field int hashCode
@@ -7749,7 +7939,7 @@ class OrderLine
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class OrderLineCopyWith
   constructor OrderLineCopyWith.new()
-  method call({DateTime? createdAt, Object? customFields, ZfaMoney? discountedLinePrice, ZfaMoney? discountedLinePriceWithTax, ZfaMoney? discountedUnitPrice, ZfaMoney? discountedUnitPriceWithTax, List<Discount>? discounts, Asset? featuredAsset, List<FulfillmentLine>? fulfillmentLines, String? id, ZfaMoney? linePrice, ZfaMoney? linePriceWithTax, ZfaMoney? lineTax, Order? order, int? orderPlacedQuantity, ProductVariant? productVariant, ZfaMoney? proratedLinePrice, ZfaMoney? proratedLinePriceWithTax, ZfaMoney? proratedUnitPrice, ZfaMoney? proratedUnitPriceWithTax, int? quantity, List<TaxLine>? taxLines, double? taxRate, ZfaMoney? unitPrice, ZfaMoney? unitPriceChangeSinceAdded, ZfaMoney? unitPriceWithTax, ZfaMoney? unitPriceWithTaxChangeSinceAdded, DateTime? updatedAt}) -> OrderLine
+  method call({DateTime? createdAt, Object? customFields, double? discountedLinePrice, double? discountedLinePriceWithTax, double? discountedUnitPrice, double? discountedUnitPriceWithTax, List<Discount>? discounts, Asset? featuredAsset, List<FulfillmentLine>? fulfillmentLines, String? id, double? linePrice, double? linePriceWithTax, double? lineTax, Order? order, int? orderPlacedQuantity, ProductVariant? productVariant, double? proratedLinePrice, double? proratedLinePriceWithTax, double? proratedUnitPrice, double? proratedUnitPriceWithTax, int? quantity, List<TaxLine>? taxLines, double? taxRate, double? unitPrice, double? unitPriceChangeSinceAdded, double? unitPriceWithTax, double? unitPriceWithTaxChangeSinceAdded, DateTime? updatedAt}) -> OrderLine
 class OrderLineFields
   constructor OrderLineFields.new()
   field static ZorphyField<OrderLine, Asset?> featuredAsset
@@ -7762,22 +7952,22 @@ class OrderLineFields
   field static ZorphyField<OrderLine, Order> order
   field static ZorphyField<OrderLine, ProductVariant> productVariant
   field static ZorphyField<OrderLine, String> id
-  field static ZorphyField<OrderLine, ZfaMoney> discountedLinePrice
-  field static ZorphyField<OrderLine, ZfaMoney> discountedLinePriceWithTax
-  field static ZorphyField<OrderLine, ZfaMoney> discountedUnitPrice
-  field static ZorphyField<OrderLine, ZfaMoney> discountedUnitPriceWithTax
-  field static ZorphyField<OrderLine, ZfaMoney> linePrice
-  field static ZorphyField<OrderLine, ZfaMoney> linePriceWithTax
-  field static ZorphyField<OrderLine, ZfaMoney> lineTax
-  field static ZorphyField<OrderLine, ZfaMoney> proratedLinePrice
-  field static ZorphyField<OrderLine, ZfaMoney> proratedLinePriceWithTax
-  field static ZorphyField<OrderLine, ZfaMoney> proratedUnitPrice
-  field static ZorphyField<OrderLine, ZfaMoney> proratedUnitPriceWithTax
-  field static ZorphyField<OrderLine, ZfaMoney> unitPrice
-  field static ZorphyField<OrderLine, ZfaMoney> unitPriceChangeSinceAdded
-  field static ZorphyField<OrderLine, ZfaMoney> unitPriceWithTax
-  field static ZorphyField<OrderLine, ZfaMoney> unitPriceWithTaxChangeSinceAdded
+  field static ZorphyField<OrderLine, double> discountedLinePrice
+  field static ZorphyField<OrderLine, double> discountedLinePriceWithTax
+  field static ZorphyField<OrderLine, double> discountedUnitPrice
+  field static ZorphyField<OrderLine, double> discountedUnitPriceWithTax
+  field static ZorphyField<OrderLine, double> linePrice
+  field static ZorphyField<OrderLine, double> linePriceWithTax
+  field static ZorphyField<OrderLine, double> lineTax
+  field static ZorphyField<OrderLine, double> proratedLinePrice
+  field static ZorphyField<OrderLine, double> proratedLinePriceWithTax
+  field static ZorphyField<OrderLine, double> proratedUnitPrice
+  field static ZorphyField<OrderLine, double> proratedUnitPriceWithTax
   field static ZorphyField<OrderLine, double> taxRate
+  field static ZorphyField<OrderLine, double> unitPrice
+  field static ZorphyField<OrderLine, double> unitPriceChangeSinceAdded
+  field static ZorphyField<OrderLine, double> unitPriceWithTax
+  field static ZorphyField<OrderLine, double> unitPriceWithTaxChangeSinceAdded
   field static ZorphyField<OrderLine, int> orderPlacedQuantity
   field static ZorphyField<OrderLine, int> quantity
   field static final List<ZorphyField<OrderLine, Object?>> all
@@ -7793,22 +7983,22 @@ class OrderLineLenses
   field ZorphyLens<OrderLine, Order> order
   field ZorphyLens<OrderLine, ProductVariant> productVariant
   field ZorphyLens<OrderLine, String> id
-  field ZorphyLens<OrderLine, ZfaMoney> discountedLinePrice
-  field ZorphyLens<OrderLine, ZfaMoney> discountedLinePriceWithTax
-  field ZorphyLens<OrderLine, ZfaMoney> discountedUnitPrice
-  field ZorphyLens<OrderLine, ZfaMoney> discountedUnitPriceWithTax
-  field ZorphyLens<OrderLine, ZfaMoney> linePrice
-  field ZorphyLens<OrderLine, ZfaMoney> linePriceWithTax
-  field ZorphyLens<OrderLine, ZfaMoney> lineTax
-  field ZorphyLens<OrderLine, ZfaMoney> proratedLinePrice
-  field ZorphyLens<OrderLine, ZfaMoney> proratedLinePriceWithTax
-  field ZorphyLens<OrderLine, ZfaMoney> proratedUnitPrice
-  field ZorphyLens<OrderLine, ZfaMoney> proratedUnitPriceWithTax
-  field ZorphyLens<OrderLine, ZfaMoney> unitPrice
-  field ZorphyLens<OrderLine, ZfaMoney> unitPriceChangeSinceAdded
-  field ZorphyLens<OrderLine, ZfaMoney> unitPriceWithTax
-  field ZorphyLens<OrderLine, ZfaMoney> unitPriceWithTaxChangeSinceAdded
+  field ZorphyLens<OrderLine, double> discountedLinePrice
+  field ZorphyLens<OrderLine, double> discountedLinePriceWithTax
+  field ZorphyLens<OrderLine, double> discountedUnitPrice
+  field ZorphyLens<OrderLine, double> discountedUnitPriceWithTax
+  field ZorphyLens<OrderLine, double> linePrice
+  field ZorphyLens<OrderLine, double> linePriceWithTax
+  field ZorphyLens<OrderLine, double> lineTax
+  field ZorphyLens<OrderLine, double> proratedLinePrice
+  field ZorphyLens<OrderLine, double> proratedLinePriceWithTax
+  field ZorphyLens<OrderLine, double> proratedUnitPrice
+  field ZorphyLens<OrderLine, double> proratedUnitPriceWithTax
   field ZorphyLens<OrderLine, double> taxRate
+  field ZorphyLens<OrderLine, double> unitPrice
+  field ZorphyLens<OrderLine, double> unitPriceChangeSinceAdded
+  field ZorphyLens<OrderLine, double> unitPriceWithTax
+  field ZorphyLens<OrderLine, double> unitPriceWithTaxChangeSinceAdded
   field ZorphyLens<OrderLine, int> orderPlacedQuantity
   field ZorphyLens<OrderLine, int> quantity
 class OrderLineMockData
@@ -7817,7 +8007,7 @@ class OrderLineMockData
   method static samplePatch() -> OrderLinePatch
   method static single({int depth = 0, int seed = 0}) -> OrderLine
 class OrderLinePatch
-  constructor OrderLinePatch.new({PatchValue<DateTime> createdAt = const PatchValue.unchanged(), PatchValue<Object?> customFields = const PatchValue.unchanged(), PatchValue<ZfaMoney> discountedLinePrice = const PatchValue.unchanged(), PatchValue<ZfaMoney> discountedLinePriceWithTax = const PatchValue.unchanged(), PatchValue<ZfaMoney> discountedUnitPrice = const PatchValue.unchanged(), PatchValue<ZfaMoney> discountedUnitPriceWithTax = const PatchValue.unchanged(), PatchValue<List<Discount>> discounts = const PatchValue.unchanged(), PatchValue<Asset?> featuredAsset = const PatchValue.unchanged(), PatchValue<List<FulfillmentLine>?> fulfillmentLines = const PatchValue.unchanged(), PatchValue<String> id = const PatchValue.unchanged(), PatchValue<ZfaMoney> linePrice = const PatchValue.unchanged(), PatchValue<ZfaMoney> linePriceWithTax = const PatchValue.unchanged(), PatchValue<ZfaMoney> lineTax = const PatchValue.unchanged(), PatchValue<Order> order = const PatchValue.unchanged(), PatchValue<int> orderPlacedQuantity = const PatchValue.unchanged(), PatchValue<ProductVariant> productVariant = const PatchValue.unchanged(), PatchValue<ZfaMoney> proratedLinePrice = const PatchValue.unchanged(), PatchValue<ZfaMoney> proratedLinePriceWithTax = const PatchValue.unchanged(), PatchValue<ZfaMoney> proratedUnitPrice = const PatchValue.unchanged(), PatchValue<ZfaMoney> proratedUnitPriceWithTax = const PatchValue.unchanged(), PatchValue<int> quantity = const PatchValue.unchanged(), PatchValue<List<TaxLine>> taxLines = const PatchValue.unchanged(), PatchValue<double> taxRate = const PatchValue.unchanged(), PatchValue<ZfaMoney> unitPrice = const PatchValue.unchanged(), PatchValue<ZfaMoney> unitPriceChangeSinceAdded = const PatchValue.unchanged(), PatchValue<ZfaMoney> unitPriceWithTax = const PatchValue.unchanged(), PatchValue<ZfaMoney> unitPriceWithTaxChangeSinceAdded = const PatchValue.unchanged(), PatchValue<DateTime> updatedAt = const PatchValue.unchanged()})
+  constructor OrderLinePatch.new({PatchValue<DateTime> createdAt = const PatchValue.unchanged(), PatchValue<Object?> customFields = const PatchValue.unchanged(), PatchValue<double> discountedLinePrice = const PatchValue.unchanged(), PatchValue<double> discountedLinePriceWithTax = const PatchValue.unchanged(), PatchValue<double> discountedUnitPrice = const PatchValue.unchanged(), PatchValue<double> discountedUnitPriceWithTax = const PatchValue.unchanged(), PatchValue<List<Discount>> discounts = const PatchValue.unchanged(), PatchValue<Asset?> featuredAsset = const PatchValue.unchanged(), PatchValue<List<FulfillmentLine>?> fulfillmentLines = const PatchValue.unchanged(), PatchValue<String> id = const PatchValue.unchanged(), PatchValue<double> linePrice = const PatchValue.unchanged(), PatchValue<double> linePriceWithTax = const PatchValue.unchanged(), PatchValue<double> lineTax = const PatchValue.unchanged(), PatchValue<Order> order = const PatchValue.unchanged(), PatchValue<int> orderPlacedQuantity = const PatchValue.unchanged(), PatchValue<ProductVariant> productVariant = const PatchValue.unchanged(), PatchValue<double> proratedLinePrice = const PatchValue.unchanged(), PatchValue<double> proratedLinePriceWithTax = const PatchValue.unchanged(), PatchValue<double> proratedUnitPrice = const PatchValue.unchanged(), PatchValue<double> proratedUnitPriceWithTax = const PatchValue.unchanged(), PatchValue<int> quantity = const PatchValue.unchanged(), PatchValue<List<TaxLine>> taxLines = const PatchValue.unchanged(), PatchValue<double> taxRate = const PatchValue.unchanged(), PatchValue<double> unitPrice = const PatchValue.unchanged(), PatchValue<double> unitPriceChangeSinceAdded = const PatchValue.unchanged(), PatchValue<double> unitPriceWithTax = const PatchValue.unchanged(), PatchValue<double> unitPriceWithTaxChangeSinceAdded = const PatchValue.unchanged(), PatchValue<DateTime> updatedAt = const PatchValue.unchanged()})
   field Set<String> changedPaths
   field bool isEmpty
   field bool isNotEmpty
@@ -7831,22 +8021,22 @@ class OrderLinePatch
   field final PatchValue<Order> order
   field final PatchValue<ProductVariant> productVariant
   field final PatchValue<String> id
-  field final PatchValue<ZfaMoney> discountedLinePrice
-  field final PatchValue<ZfaMoney> discountedLinePriceWithTax
-  field final PatchValue<ZfaMoney> discountedUnitPrice
-  field final PatchValue<ZfaMoney> discountedUnitPriceWithTax
-  field final PatchValue<ZfaMoney> linePrice
-  field final PatchValue<ZfaMoney> linePriceWithTax
-  field final PatchValue<ZfaMoney> lineTax
-  field final PatchValue<ZfaMoney> proratedLinePrice
-  field final PatchValue<ZfaMoney> proratedLinePriceWithTax
-  field final PatchValue<ZfaMoney> proratedUnitPrice
-  field final PatchValue<ZfaMoney> proratedUnitPriceWithTax
-  field final PatchValue<ZfaMoney> unitPrice
-  field final PatchValue<ZfaMoney> unitPriceChangeSinceAdded
-  field final PatchValue<ZfaMoney> unitPriceWithTax
-  field final PatchValue<ZfaMoney> unitPriceWithTaxChangeSinceAdded
+  field final PatchValue<double> discountedLinePrice
+  field final PatchValue<double> discountedLinePriceWithTax
+  field final PatchValue<double> discountedUnitPrice
+  field final PatchValue<double> discountedUnitPriceWithTax
+  field final PatchValue<double> linePrice
+  field final PatchValue<double> linePriceWithTax
+  field final PatchValue<double> lineTax
+  field final PatchValue<double> proratedLinePrice
+  field final PatchValue<double> proratedLinePriceWithTax
+  field final PatchValue<double> proratedUnitPrice
+  field final PatchValue<double> proratedUnitPriceWithTax
   field final PatchValue<double> taxRate
+  field final PatchValue<double> unitPrice
+  field final PatchValue<double> unitPriceChangeSinceAdded
+  field final PatchValue<double> unitPriceWithTax
+  field final PatchValue<double> unitPriceWithTaxChangeSinceAdded
   field final PatchValue<int> orderPlacedQuantity
   field final PatchValue<int> quantity
   method apply(OrderLine target) -> OrderLine
@@ -7858,31 +8048,31 @@ class OrderLinePatch
   method toWire() -> Map<String, Object?>
   method withCreatedAt(DateTime value) -> OrderLinePatch
   method withCustomFields(Object? value) -> OrderLinePatch
-  method withDiscountedLinePrice(ZfaMoney value) -> OrderLinePatch
-  method withDiscountedLinePriceWithTax(ZfaMoney value) -> OrderLinePatch
-  method withDiscountedUnitPrice(ZfaMoney value) -> OrderLinePatch
-  method withDiscountedUnitPriceWithTax(ZfaMoney value) -> OrderLinePatch
+  method withDiscountedLinePrice(double value) -> OrderLinePatch
+  method withDiscountedLinePriceWithTax(double value) -> OrderLinePatch
+  method withDiscountedUnitPrice(double value) -> OrderLinePatch
+  method withDiscountedUnitPriceWithTax(double value) -> OrderLinePatch
   method withDiscounts(List<Discount> value) -> OrderLinePatch
   method withFeaturedAsset(Asset? value) -> OrderLinePatch
   method withFulfillmentLines(List<FulfillmentLine>? value) -> OrderLinePatch
   method withId(String value) -> OrderLinePatch
-  method withLinePrice(ZfaMoney value) -> OrderLinePatch
-  method withLinePriceWithTax(ZfaMoney value) -> OrderLinePatch
-  method withLineTax(ZfaMoney value) -> OrderLinePatch
+  method withLinePrice(double value) -> OrderLinePatch
+  method withLinePriceWithTax(double value) -> OrderLinePatch
+  method withLineTax(double value) -> OrderLinePatch
   method withOrder(Order value) -> OrderLinePatch
   method withOrderPlacedQuantity(int value) -> OrderLinePatch
   method withProductVariant(ProductVariant value) -> OrderLinePatch
-  method withProratedLinePrice(ZfaMoney value) -> OrderLinePatch
-  method withProratedLinePriceWithTax(ZfaMoney value) -> OrderLinePatch
-  method withProratedUnitPrice(ZfaMoney value) -> OrderLinePatch
-  method withProratedUnitPriceWithTax(ZfaMoney value) -> OrderLinePatch
+  method withProratedLinePrice(double value) -> OrderLinePatch
+  method withProratedLinePriceWithTax(double value) -> OrderLinePatch
+  method withProratedUnitPrice(double value) -> OrderLinePatch
+  method withProratedUnitPriceWithTax(double value) -> OrderLinePatch
   method withQuantity(int value) -> OrderLinePatch
   method withTaxLines(List<TaxLine> value) -> OrderLinePatch
   method withTaxRate(double value) -> OrderLinePatch
-  method withUnitPrice(ZfaMoney value) -> OrderLinePatch
-  method withUnitPriceChangeSinceAdded(ZfaMoney value) -> OrderLinePatch
-  method withUnitPriceWithTax(ZfaMoney value) -> OrderLinePatch
-  method withUnitPriceWithTaxChangeSinceAdded(ZfaMoney value) -> OrderLinePatch
+  method withUnitPrice(double value) -> OrderLinePatch
+  method withUnitPriceChangeSinceAdded(double value) -> OrderLinePatch
+  method withUnitPriceWithTax(double value) -> OrderLinePatch
+  method withUnitPriceWithTaxChangeSinceAdded(double value) -> OrderLinePatch
   method withUpdatedAt(DateTime value) -> OrderLinePatch
 class OrderLineWireFixtures
   method static corruptMaps() -> List<Map<String, Object?>>
@@ -8001,7 +8191,7 @@ class OrderModificationErrorMockData
   method static maybeSingle({int depth = 0, int seed = 0}) -> OrderModificationError?
   method static single({int depth = 0, int seed = 0}) -> OrderModificationError
 class OrderPatch
-  constructor OrderPatch.new({PatchValue<bool> active = const PatchValue.unchanged(), PatchValue<OrderAddress?> billingAddress = const PatchValue.unchanged(), PatchValue<String> code = const PatchValue.unchanged(), PatchValue<List<String>> couponCodes = const PatchValue.unchanged(), PatchValue<DateTime> createdAt = const PatchValue.unchanged(), PatchValue<CurrencyCode> currencyCode = const PatchValue.unchanged(), PatchValue<Object?> customFields = const PatchValue.unchanged(), PatchValue<Customer?> customer = const PatchValue.unchanged(), PatchValue<List<Discount>> discounts = const PatchValue.unchanged(), PatchValue<List<Fulfillment>?> fulfillments = const PatchValue.unchanged(), PatchValue<HistoryEntryList> history = const PatchValue.unchanged(), PatchValue<String> id = const PatchValue.unchanged(), PatchValue<List<OrderLine>> lines = const PatchValue.unchanged(), PatchValue<DateTime?> orderPlacedAt = const PatchValue.unchanged(), PatchValue<List<Payment>?> payments = const PatchValue.unchanged(), PatchValue<List<Promotion>> promotions = const PatchValue.unchanged(), PatchValue<ZfaMoney> shipping = const PatchValue.unchanged(), PatchValue<OrderAddress?> shippingAddress = const PatchValue.unchanged(), PatchValue<List<ShippingLine>> shippingLines = const PatchValue.unchanged(), PatchValue<ZfaMoney> shippingWithTax = const PatchValue.unchanged(), PatchValue<String> state = const PatchValue.unchanged(), PatchValue<ZfaMoney> subTotal = const PatchValue.unchanged(), PatchValue<ZfaMoney> subTotalWithTax = const PatchValue.unchanged(), PatchValue<List<Surcharge>> surcharges = const PatchValue.unchanged(), PatchValue<List<OrderTaxSummary>> taxSummary = const PatchValue.unchanged(), PatchValue<ZfaMoney> total = const PatchValue.unchanged(), PatchValue<int> totalQuantity = const PatchValue.unchanged(), PatchValue<ZfaMoney> totalWithTax = const PatchValue.unchanged(), PatchValue<OrderType> type = const PatchValue.unchanged(), PatchValue<DateTime> updatedAt = const PatchValue.unchanged()})
+  constructor OrderPatch.new({PatchValue<bool> active = const PatchValue.unchanged(), PatchValue<OrderAddress?> billingAddress = const PatchValue.unchanged(), PatchValue<String> code = const PatchValue.unchanged(), PatchValue<List<String>> couponCodes = const PatchValue.unchanged(), PatchValue<DateTime> createdAt = const PatchValue.unchanged(), PatchValue<CurrencyCode> currencyCode = const PatchValue.unchanged(), PatchValue<Object?> customFields = const PatchValue.unchanged(), PatchValue<Customer?> customer = const PatchValue.unchanged(), PatchValue<List<Discount>> discounts = const PatchValue.unchanged(), PatchValue<List<Fulfillment>?> fulfillments = const PatchValue.unchanged(), PatchValue<HistoryEntryList> history = const PatchValue.unchanged(), PatchValue<String> id = const PatchValue.unchanged(), PatchValue<List<OrderLine>> lines = const PatchValue.unchanged(), PatchValue<DateTime?> orderPlacedAt = const PatchValue.unchanged(), PatchValue<List<Payment>?> payments = const PatchValue.unchanged(), PatchValue<List<Promotion>> promotions = const PatchValue.unchanged(), PatchValue<double> shipping = const PatchValue.unchanged(), PatchValue<OrderAddress?> shippingAddress = const PatchValue.unchanged(), PatchValue<List<ShippingLine>> shippingLines = const PatchValue.unchanged(), PatchValue<double> shippingWithTax = const PatchValue.unchanged(), PatchValue<String> state = const PatchValue.unchanged(), PatchValue<double> subTotal = const PatchValue.unchanged(), PatchValue<double> subTotalWithTax = const PatchValue.unchanged(), PatchValue<List<Surcharge>> surcharges = const PatchValue.unchanged(), PatchValue<List<OrderTaxSummary>> taxSummary = const PatchValue.unchanged(), PatchValue<double> total = const PatchValue.unchanged(), PatchValue<int> totalQuantity = const PatchValue.unchanged(), PatchValue<double> totalWithTax = const PatchValue.unchanged(), PatchValue<OrderType> type = const PatchValue.unchanged(), PatchValue<DateTime> updatedAt = const PatchValue.unchanged()})
   field Set<String> changedPaths
   field bool isEmpty
   field bool isNotEmpty
@@ -8027,13 +8217,13 @@ class OrderPatch
   field final PatchValue<String> code
   field final PatchValue<String> id
   field final PatchValue<String> state
-  field final PatchValue<ZfaMoney> shipping
-  field final PatchValue<ZfaMoney> shippingWithTax
-  field final PatchValue<ZfaMoney> subTotal
-  field final PatchValue<ZfaMoney> subTotalWithTax
-  field final PatchValue<ZfaMoney> total
-  field final PatchValue<ZfaMoney> totalWithTax
   field final PatchValue<bool> active
+  field final PatchValue<double> shipping
+  field final PatchValue<double> shippingWithTax
+  field final PatchValue<double> subTotal
+  field final PatchValue<double> subTotalWithTax
+  field final PatchValue<double> total
+  field final PatchValue<double> totalWithTax
   field final PatchValue<int> totalQuantity
   method apply(Order target) -> Order
   method compose(ZorphyPatch<Order> next) -> OrderPatch
@@ -8058,18 +8248,18 @@ class OrderPatch
   method withOrderPlacedAt(DateTime? value) -> OrderPatch
   method withPayments(List<Payment>? value) -> OrderPatch
   method withPromotions(List<Promotion> value) -> OrderPatch
-  method withShipping(ZfaMoney value) -> OrderPatch
+  method withShipping(double value) -> OrderPatch
   method withShippingAddress(OrderAddress? value) -> OrderPatch
   method withShippingLines(List<ShippingLine> value) -> OrderPatch
-  method withShippingWithTax(ZfaMoney value) -> OrderPatch
+  method withShippingWithTax(double value) -> OrderPatch
   method withState(String value) -> OrderPatch
-  method withSubTotal(ZfaMoney value) -> OrderPatch
-  method withSubTotalWithTax(ZfaMoney value) -> OrderPatch
+  method withSubTotal(double value) -> OrderPatch
+  method withSubTotalWithTax(double value) -> OrderPatch
   method withSurcharges(List<Surcharge> value) -> OrderPatch
   method withTaxSummary(List<OrderTaxSummary> value) -> OrderPatch
-  method withTotal(ZfaMoney value) -> OrderPatch
+  method withTotal(double value) -> OrderPatch
   method withTotalQuantity(int value) -> OrderPatch
-  method withTotalWithTax(ZfaMoney value) -> OrderPatch
+  method withTotalWithTax(double value) -> OrderPatch
   method withType(OrderType value) -> OrderPatch
   method withUpdatedAt(DateTime value) -> OrderPatch
 class OrderPaymentStateError
@@ -8225,12 +8415,12 @@ class OrderStateTransitionErrorMockData
   method static maybeSingle({int depth = 0, int seed = 0}) -> OrderStateTransitionError?
   method static single({int depth = 0, int seed = 0}) -> OrderStateTransitionError
 class OrderTaxSummary
-  constructor OrderTaxSummary.fromTrusted({required String description, required ZfaMoney taxBase, required double taxRate, required ZfaMoney taxTotal})
+  constructor OrderTaxSummary.fromTrusted({required String description, required double taxBase, required double taxRate, required double taxTotal})
   field OrderTaxSummaryCopyWith copyWith
   field final String description
-  field final ZfaMoney taxBase
-  field final ZfaMoney taxTotal
+  field final double taxBase
   field final double taxRate
+  field final double taxTotal
   field int hashCode
   field static OrderTaxSummaryLenses lenses
   field static String descriptionPointer
@@ -8246,20 +8436,20 @@ class OrderTaxSummary
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class OrderTaxSummaryCopyWith
   constructor OrderTaxSummaryCopyWith.new()
-  method call({String? description, ZfaMoney? taxBase, double? taxRate, ZfaMoney? taxTotal}) -> OrderTaxSummary
+  method call({String? description, double? taxBase, double? taxRate, double? taxTotal}) -> OrderTaxSummary
 class OrderTaxSummaryFields
   constructor OrderTaxSummaryFields.new()
   field static ZorphyField<OrderTaxSummary, String> description
-  field static ZorphyField<OrderTaxSummary, ZfaMoney> taxBase
-  field static ZorphyField<OrderTaxSummary, ZfaMoney> taxTotal
+  field static ZorphyField<OrderTaxSummary, double> taxBase
   field static ZorphyField<OrderTaxSummary, double> taxRate
+  field static ZorphyField<OrderTaxSummary, double> taxTotal
   field static final List<ZorphyField<OrderTaxSummary, Object?>> all
 class OrderTaxSummaryLenses
   constructor OrderTaxSummaryLenses.new()
   field ZorphyLens<OrderTaxSummary, String> description
-  field ZorphyLens<OrderTaxSummary, ZfaMoney> taxBase
-  field ZorphyLens<OrderTaxSummary, ZfaMoney> taxTotal
+  field ZorphyLens<OrderTaxSummary, double> taxBase
   field ZorphyLens<OrderTaxSummary, double> taxRate
+  field ZorphyLens<OrderTaxSummary, double> taxTotal
 class OrderTaxSummaryMockData
   method static list({int count = 10}) -> List<OrderTaxSummary>
   method static maybeSingle({int depth = 0, int seed = 0}) -> OrderTaxSummary?
@@ -8432,7 +8622,7 @@ class PasswordValidationErrorMockData
   method static maybeSingle({int depth = 0, int seed = 0}) -> PasswordValidationError?
   method static single({int depth = 0, int seed = 0}) -> PasswordValidationError
 class Payment
-  constructor Payment.fromTrusted({required ZfaMoney amount, required DateTime createdAt, String? errorMessage, required String id, Object? metadata, required String method, required List<Refund> refunds, required String state, String? transactionId, required DateTime updatedAt})
+  constructor Payment.fromTrusted({required double amount, required DateTime createdAt, String? errorMessage, required String id, Object? metadata, required String method, required List<Refund> refunds, required String state, String? transactionId, required DateTime updatedAt})
   field PaymentCopyWith copyWith
   field String principalKey
   field final DateTime createdAt
@@ -8444,7 +8634,7 @@ class Payment
   field final String state
   field final String? errorMessage
   field final String? transactionId
-  field final ZfaMoney amount
+  field final double amount
   field int hashCode
   field static PaymentLenses lenses
   field static String amountPointer
@@ -8467,7 +8657,7 @@ class Payment
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class PaymentCopyWith
   constructor PaymentCopyWith.new()
-  method call({ZfaMoney? amount, DateTime? createdAt, String? errorMessage, String? id, Object? metadata, String? method, List<Refund>? refunds, String? state, String? transactionId, DateTime? updatedAt}) -> Payment
+  method call({double? amount, DateTime? createdAt, String? errorMessage, String? id, Object? metadata, String? method, List<Refund>? refunds, String? state, String? transactionId, DateTime? updatedAt}) -> Payment
 class PaymentDeclinedError
   constructor PaymentDeclinedError.fromTrusted({required ErrorCode errorCode, required String message, required String paymentErrorMessage})
   field PaymentDeclinedErrorCopyWith copyWith
@@ -8551,7 +8741,7 @@ class PaymentFields
   field static ZorphyField<Payment, String> state
   field static ZorphyField<Payment, String?> errorMessage
   field static ZorphyField<Payment, String?> transactionId
-  field static ZorphyField<Payment, ZfaMoney> amount
+  field static ZorphyField<Payment, double> amount
   field static final List<ZorphyField<Payment, Object?>> all
 class PaymentInput
   constructor PaymentInput.fromTrusted({required Object metadata, required String method})
@@ -8596,7 +8786,7 @@ class PaymentLenses
   field ZorphyLens<Payment, String> state
   field ZorphyLens<Payment, String?> errorMessage
   field ZorphyLens<Payment, String?> transactionId
-  field ZorphyLens<Payment, ZfaMoney> amount
+  field ZorphyLens<Payment, double> amount
 class PaymentMethod
   constructor PaymentMethod.fromTrusted({ConfigurableOperation? checker, required String code, required DateTime createdAt, Object? customFields, required String description, required bool enabled, required ConfigurableOperation handler, required String id, required String name, required List<PaymentMethodTranslation> translations, required DateTime updatedAt})
   field PaymentMethodCopyWith copyWith
@@ -8873,7 +9063,7 @@ class PaymentMockData
   method static samplePatch() -> PaymentPatch
   method static single({int depth = 0, int seed = 0}) -> Payment
 class PaymentPatch
-  constructor PaymentPatch.new({PatchValue<ZfaMoney> amount = const PatchValue.unchanged(), PatchValue<DateTime> createdAt = const PatchValue.unchanged(), PatchValue<String?> errorMessage = const PatchValue.unchanged(), PatchValue<String> id = const PatchValue.unchanged(), PatchValue<Object?> metadata = const PatchValue.unchanged(), PatchValue<String> method = const PatchValue.unchanged(), PatchValue<List<Refund>> refunds = const PatchValue.unchanged(), PatchValue<String> state = const PatchValue.unchanged(), PatchValue<String?> transactionId = const PatchValue.unchanged(), PatchValue<DateTime> updatedAt = const PatchValue.unchanged()})
+  constructor PaymentPatch.new({PatchValue<double> amount = const PatchValue.unchanged(), PatchValue<DateTime> createdAt = const PatchValue.unchanged(), PatchValue<String?> errorMessage = const PatchValue.unchanged(), PatchValue<String> id = const PatchValue.unchanged(), PatchValue<Object?> metadata = const PatchValue.unchanged(), PatchValue<String> method = const PatchValue.unchanged(), PatchValue<List<Refund>> refunds = const PatchValue.unchanged(), PatchValue<String> state = const PatchValue.unchanged(), PatchValue<String?> transactionId = const PatchValue.unchanged(), PatchValue<DateTime> updatedAt = const PatchValue.unchanged()})
   field Set<String> changedPaths
   field bool isEmpty
   field bool isNotEmpty
@@ -8886,7 +9076,7 @@ class PaymentPatch
   field final PatchValue<String> state
   field final PatchValue<String?> errorMessage
   field final PatchValue<String?> transactionId
-  field final PatchValue<ZfaMoney> amount
+  field final PatchValue<double> amount
   method apply(Payment target) -> Payment
   method compose(ZorphyPatch<Payment> next) -> PaymentPatch
   method invert(Payment before) -> PaymentPatch
@@ -8894,7 +9084,7 @@ class PaymentPatch
   method static fromWire(Map<String, Object?> raw) -> ZorphyBoundaryResult<PaymentPatch>
   method toEnvelope({Object? principalKey}) -> Map<String, Object?>
   method toWire() -> Map<String, Object?>
-  method withAmount(ZfaMoney value) -> PaymentPatch
+  method withAmount(double value) -> PaymentPatch
   method withCreatedAt(DateTime value) -> PaymentPatch
   method withErrorMessage(String? value) -> PaymentPatch
   method withId(String value) -> PaymentPatch
@@ -8908,10 +9098,10 @@ class PaymentWireFixtures
   method static corruptMaps() -> List<Map<String, Object?>>
   method static validMap({int seed = 0}) -> Map<String, Object?>
 class PriceRange
-  constructor PriceRange.fromTrusted({required ZfaMoney max, required ZfaMoney min})
+  constructor PriceRange.fromTrusted({required double max, required double min})
   field PriceRangeCopyWith copyWith
-  field final ZfaMoney max
-  field final ZfaMoney min
+  field final double max
+  field final double min
   field int hashCode
   field static PriceRangeLenses lenses
   field static String maxPointer
@@ -8925,16 +9115,16 @@ class PriceRange
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class PriceRangeCopyWith
   constructor PriceRangeCopyWith.new()
-  method call({ZfaMoney? max, ZfaMoney? min}) -> PriceRange
+  method call({double? max, double? min}) -> PriceRange
 class PriceRangeFields
   constructor PriceRangeFields.new()
-  field static ZorphyField<PriceRange, ZfaMoney> max
-  field static ZorphyField<PriceRange, ZfaMoney> min
+  field static ZorphyField<PriceRange, double> max
+  field static ZorphyField<PriceRange, double> min
   field static final List<ZorphyField<PriceRange, Object?>> all
 class PriceRangeLenses
   constructor PriceRangeLenses.new()
-  field ZorphyLens<PriceRange, ZfaMoney> max
-  field ZorphyLens<PriceRange, ZfaMoney> min
+  field ZorphyLens<PriceRange, double> max
+  field ZorphyLens<PriceRange, double> min
 class PriceRangeMockData
   method static list({int count = 10}) -> List<PriceRange>
   method static maybeSingle({int depth = 0, int seed = 0}) -> PriceRange?
@@ -9683,7 +9873,7 @@ class ProductTranslationWireFixtures
   method static corruptMaps() -> List<Map<String, Object?>>
   method static validMap({int seed = 0}) -> Map<String, Object?>
 class ProductVariant
-  constructor ProductVariant.fromTrusted({required List<Asset> assets, required DateTime createdAt, required CurrencyCode currencyCode, Object? customFields, required List<FacetValue> facetValues, Asset? featuredAsset, required String id, required LanguageCode languageCode, required String name, required List<ProductOption> options, required ZfaMoney price, required ZfaMoney priceWithTax, required Product product, required String productId, required String sku, required String stockLevel, required TaxCategory taxCategory, required TaxRate taxRateApplied, required List<ProductVariantTranslation> translations, required DateTime updatedAt})
+  constructor ProductVariant.fromTrusted({required List<Asset> assets, required DateTime createdAt, required CurrencyCode currencyCode, Object? customFields, required List<FacetValue> facetValues, Asset? featuredAsset, required String id, required LanguageCode languageCode, required String name, required List<ProductOption> options, required double price, required double priceWithTax, required Product product, required String productId, required String sku, required String stockLevel, required TaxCategory taxCategory, required TaxRate taxRateApplied, required List<ProductVariantTranslation> translations, required DateTime updatedAt})
   field ProductVariantCopyWith copyWith
   field String principalKey
   field final Asset? featuredAsset
@@ -9704,8 +9894,8 @@ class ProductVariant
   field final String stockLevel
   field final TaxCategory taxCategory
   field final TaxRate taxRateApplied
-  field final ZfaMoney price
-  field final ZfaMoney priceWithTax
+  field final double price
+  field final double priceWithTax
   field int hashCode
   field static ProductVariantLenses lenses
   field static String assetsPointer
@@ -9738,7 +9928,7 @@ class ProductVariant
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class ProductVariantCopyWith
   constructor ProductVariantCopyWith.new()
-  method call({List<Asset>? assets, DateTime? createdAt, CurrencyCode? currencyCode, Object? customFields, List<FacetValue>? facetValues, Asset? featuredAsset, String? id, LanguageCode? languageCode, String? name, List<ProductOption>? options, ZfaMoney? price, ZfaMoney? priceWithTax, Product? product, String? productId, String? sku, String? stockLevel, TaxCategory? taxCategory, TaxRate? taxRateApplied, List<ProductVariantTranslation>? translations, DateTime? updatedAt}) -> ProductVariant
+  method call({List<Asset>? assets, DateTime? createdAt, CurrencyCode? currencyCode, Object? customFields, List<FacetValue>? facetValues, Asset? featuredAsset, String? id, LanguageCode? languageCode, String? name, List<ProductOption>? options, double? price, double? priceWithTax, Product? product, String? productId, String? sku, String? stockLevel, TaxCategory? taxCategory, TaxRate? taxRateApplied, List<ProductVariantTranslation>? translations, DateTime? updatedAt}) -> ProductVariant
 class ProductVariantFields
   constructor ProductVariantFields.new()
   field static ZorphyField<ProductVariant, Asset?> featuredAsset
@@ -9759,8 +9949,8 @@ class ProductVariantFields
   field static ZorphyField<ProductVariant, String> stockLevel
   field static ZorphyField<ProductVariant, TaxCategory> taxCategory
   field static ZorphyField<ProductVariant, TaxRate> taxRateApplied
-  field static ZorphyField<ProductVariant, ZfaMoney> price
-  field static ZorphyField<ProductVariant, ZfaMoney> priceWithTax
+  field static ZorphyField<ProductVariant, double> price
+  field static ZorphyField<ProductVariant, double> priceWithTax
   field static final List<ZorphyField<ProductVariant, Object?>> all
 class ProductVariantFilterParameter
   constructor ProductVariantFilterParameter.fromTrusted({DateOperators? createdAt, StringOperators? currencyCode, IDOperators? id, StringOperators? languageCode, StringOperators? name, NumberOperators? price, NumberOperators? priceWithTax, IDOperators? productId, StringOperators? sku, StringOperators? stockLevel, DateOperators? updatedAt})
@@ -9850,8 +10040,8 @@ class ProductVariantLenses
   field ZorphyLens<ProductVariant, String> stockLevel
   field ZorphyLens<ProductVariant, TaxCategory> taxCategory
   field ZorphyLens<ProductVariant, TaxRate> taxRateApplied
-  field ZorphyLens<ProductVariant, ZfaMoney> price
-  field ZorphyLens<ProductVariant, ZfaMoney> priceWithTax
+  field ZorphyLens<ProductVariant, double> price
+  field ZorphyLens<ProductVariant, double> priceWithTax
 class ProductVariantList
   constructor ProductVariantList.fromTrusted({required List<ProductVariant> items, required int totalItems})
   field ProductVariantListCopyWith copyWith
@@ -9934,7 +10124,7 @@ class ProductVariantMockData
   method static samplePatch() -> ProductVariantPatch
   method static single({int depth = 0, int seed = 0}) -> ProductVariant
 class ProductVariantPatch
-  constructor ProductVariantPatch.new({PatchValue<List<Asset>> assets = const PatchValue.unchanged(), PatchValue<DateTime> createdAt = const PatchValue.unchanged(), PatchValue<CurrencyCode> currencyCode = const PatchValue.unchanged(), PatchValue<Object?> customFields = const PatchValue.unchanged(), PatchValue<List<FacetValue>> facetValues = const PatchValue.unchanged(), PatchValue<Asset?> featuredAsset = const PatchValue.unchanged(), PatchValue<String> id = const PatchValue.unchanged(), PatchValue<LanguageCode> languageCode = const PatchValue.unchanged(), PatchValue<String> name = const PatchValue.unchanged(), PatchValue<List<ProductOption>> options = const PatchValue.unchanged(), PatchValue<ZfaMoney> price = const PatchValue.unchanged(), PatchValue<ZfaMoney> priceWithTax = const PatchValue.unchanged(), PatchValue<Product> product = const PatchValue.unchanged(), PatchValue<String> productId = const PatchValue.unchanged(), PatchValue<String> sku = const PatchValue.unchanged(), PatchValue<String> stockLevel = const PatchValue.unchanged(), PatchValue<TaxCategory> taxCategory = const PatchValue.unchanged(), PatchValue<TaxRate> taxRateApplied = const PatchValue.unchanged(), PatchValue<List<ProductVariantTranslation>> translations = const PatchValue.unchanged(), PatchValue<DateTime> updatedAt = const PatchValue.unchanged()})
+  constructor ProductVariantPatch.new({PatchValue<List<Asset>> assets = const PatchValue.unchanged(), PatchValue<DateTime> createdAt = const PatchValue.unchanged(), PatchValue<CurrencyCode> currencyCode = const PatchValue.unchanged(), PatchValue<Object?> customFields = const PatchValue.unchanged(), PatchValue<List<FacetValue>> facetValues = const PatchValue.unchanged(), PatchValue<Asset?> featuredAsset = const PatchValue.unchanged(), PatchValue<String> id = const PatchValue.unchanged(), PatchValue<LanguageCode> languageCode = const PatchValue.unchanged(), PatchValue<String> name = const PatchValue.unchanged(), PatchValue<List<ProductOption>> options = const PatchValue.unchanged(), PatchValue<double> price = const PatchValue.unchanged(), PatchValue<double> priceWithTax = const PatchValue.unchanged(), PatchValue<Product> product = const PatchValue.unchanged(), PatchValue<String> productId = const PatchValue.unchanged(), PatchValue<String> sku = const PatchValue.unchanged(), PatchValue<String> stockLevel = const PatchValue.unchanged(), PatchValue<TaxCategory> taxCategory = const PatchValue.unchanged(), PatchValue<TaxRate> taxRateApplied = const PatchValue.unchanged(), PatchValue<List<ProductVariantTranslation>> translations = const PatchValue.unchanged(), PatchValue<DateTime> updatedAt = const PatchValue.unchanged()})
   field Set<String> changedPaths
   field bool isEmpty
   field bool isNotEmpty
@@ -9956,8 +10146,8 @@ class ProductVariantPatch
   field final PatchValue<String> stockLevel
   field final PatchValue<TaxCategory> taxCategory
   field final PatchValue<TaxRate> taxRateApplied
-  field final PatchValue<ZfaMoney> price
-  field final PatchValue<ZfaMoney> priceWithTax
+  field final PatchValue<double> price
+  field final PatchValue<double> priceWithTax
   method apply(ProductVariant target) -> ProductVariant
   method compose(ZorphyPatch<ProductVariant> next) -> ProductVariantPatch
   method invert(ProductVariant before) -> ProductVariantPatch
@@ -9975,8 +10165,8 @@ class ProductVariantPatch
   method withLanguageCode(LanguageCode value) -> ProductVariantPatch
   method withName(String value) -> ProductVariantPatch
   method withOptions(List<ProductOption> value) -> ProductVariantPatch
-  method withPrice(ZfaMoney value) -> ProductVariantPatch
-  method withPriceWithTax(ZfaMoney value) -> ProductVariantPatch
+  method withPrice(double value) -> ProductVariantPatch
+  method withPriceWithTax(double value) -> ProductVariantPatch
   method withProduct(Product value) -> ProductVariantPatch
   method withProductId(String value) -> ProductVariantPatch
   method withSku(String value) -> ProductVariantPatch
@@ -10653,7 +10843,7 @@ class RefreshCustomerVerificationResultSuccessMockData
   method static maybeSingle({int depth = 0, int seed = 0}) -> RefreshCustomerVerificationResultSuccess?
   method static single({int depth = 0, int seed = 0}) -> RefreshCustomerVerificationResultSuccess
 class Refund
-  constructor Refund.fromTrusted({required ZfaMoney adjustment, required DateTime createdAt, required String id, required ZfaMoney items, required List<RefundLine> lines, Object? metadata, String? method, required String paymentId, String? reason, required ZfaMoney shipping, required String state, required ZfaMoney total, String? transactionId, required DateTime updatedAt})
+  constructor Refund.fromTrusted({required double adjustment, required DateTime createdAt, required String id, required double items, required List<RefundLine> lines, Object? metadata, String? method, required String paymentId, String? reason, required double shipping, required String state, required double total, String? transactionId, required DateTime updatedAt})
   field RefundCopyWith copyWith
   field String principalKey
   field final DateTime createdAt
@@ -10666,10 +10856,10 @@ class Refund
   field final String? method
   field final String? reason
   field final String? transactionId
-  field final ZfaMoney adjustment
-  field final ZfaMoney items
-  field final ZfaMoney shipping
-  field final ZfaMoney total
+  field final double adjustment
+  field final double items
+  field final double shipping
+  field final double total
   field int hashCode
   field static RefundLenses lenses
   field static String adjustmentPointer
@@ -10696,7 +10886,7 @@ class Refund
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class RefundCopyWith
   constructor RefundCopyWith.new()
-  method call({ZfaMoney? adjustment, DateTime? createdAt, String? id, ZfaMoney? items, List<RefundLine>? lines, Object? metadata, String? method, String? paymentId, String? reason, ZfaMoney? shipping, String? state, ZfaMoney? total, String? transactionId, DateTime? updatedAt}) -> Refund
+  method call({double? adjustment, DateTime? createdAt, String? id, double? items, List<RefundLine>? lines, Object? metadata, String? method, String? paymentId, String? reason, double? shipping, String? state, double? total, String? transactionId, DateTime? updatedAt}) -> Refund
 class RefundFields
   constructor RefundFields.new()
   field static ZorphyField<Refund, DateTime> createdAt
@@ -10709,10 +10899,10 @@ class RefundFields
   field static ZorphyField<Refund, String?> method
   field static ZorphyField<Refund, String?> reason
   field static ZorphyField<Refund, String?> transactionId
-  field static ZorphyField<Refund, ZfaMoney> adjustment
-  field static ZorphyField<Refund, ZfaMoney> items
-  field static ZorphyField<Refund, ZfaMoney> shipping
-  field static ZorphyField<Refund, ZfaMoney> total
+  field static ZorphyField<Refund, double> adjustment
+  field static ZorphyField<Refund, double> items
+  field static ZorphyField<Refund, double> shipping
+  field static ZorphyField<Refund, double> total
   field static final List<ZorphyField<Refund, Object?>> all
 class RefundLenses
   constructor RefundLenses.new()
@@ -10726,10 +10916,10 @@ class RefundLenses
   field ZorphyLens<Refund, String?> method
   field ZorphyLens<Refund, String?> reason
   field ZorphyLens<Refund, String?> transactionId
-  field ZorphyLens<Refund, ZfaMoney> adjustment
-  field ZorphyLens<Refund, ZfaMoney> items
-  field ZorphyLens<Refund, ZfaMoney> shipping
-  field ZorphyLens<Refund, ZfaMoney> total
+  field ZorphyLens<Refund, double> adjustment
+  field ZorphyLens<Refund, double> items
+  field ZorphyLens<Refund, double> shipping
+  field ZorphyLens<Refund, double> total
 class RefundLine
   constructor RefundLine.fromTrusted({required OrderLine orderLine, required String orderLineId, required int quantity, required Refund refund, required String refundId})
   field RefundLineCopyWith copyWith
@@ -10780,7 +10970,7 @@ class RefundMockData
   method static samplePatch() -> RefundPatch
   method static single({int depth = 0, int seed = 0}) -> Refund
 class RefundPatch
-  constructor RefundPatch.new({PatchValue<ZfaMoney> adjustment = const PatchValue.unchanged(), PatchValue<DateTime> createdAt = const PatchValue.unchanged(), PatchValue<String> id = const PatchValue.unchanged(), PatchValue<ZfaMoney> items = const PatchValue.unchanged(), PatchValue<List<RefundLine>> lines = const PatchValue.unchanged(), PatchValue<Object?> metadata = const PatchValue.unchanged(), PatchValue<String?> method = const PatchValue.unchanged(), PatchValue<String> paymentId = const PatchValue.unchanged(), PatchValue<String?> reason = const PatchValue.unchanged(), PatchValue<ZfaMoney> shipping = const PatchValue.unchanged(), PatchValue<String> state = const PatchValue.unchanged(), PatchValue<ZfaMoney> total = const PatchValue.unchanged(), PatchValue<String?> transactionId = const PatchValue.unchanged(), PatchValue<DateTime> updatedAt = const PatchValue.unchanged()})
+  constructor RefundPatch.new({PatchValue<double> adjustment = const PatchValue.unchanged(), PatchValue<DateTime> createdAt = const PatchValue.unchanged(), PatchValue<String> id = const PatchValue.unchanged(), PatchValue<double> items = const PatchValue.unchanged(), PatchValue<List<RefundLine>> lines = const PatchValue.unchanged(), PatchValue<Object?> metadata = const PatchValue.unchanged(), PatchValue<String?> method = const PatchValue.unchanged(), PatchValue<String> paymentId = const PatchValue.unchanged(), PatchValue<String?> reason = const PatchValue.unchanged(), PatchValue<double> shipping = const PatchValue.unchanged(), PatchValue<String> state = const PatchValue.unchanged(), PatchValue<double> total = const PatchValue.unchanged(), PatchValue<String?> transactionId = const PatchValue.unchanged(), PatchValue<DateTime> updatedAt = const PatchValue.unchanged()})
   field Set<String> changedPaths
   field bool isEmpty
   field bool isNotEmpty
@@ -10794,10 +10984,10 @@ class RefundPatch
   field final PatchValue<String?> method
   field final PatchValue<String?> reason
   field final PatchValue<String?> transactionId
-  field final PatchValue<ZfaMoney> adjustment
-  field final PatchValue<ZfaMoney> items
-  field final PatchValue<ZfaMoney> shipping
-  field final PatchValue<ZfaMoney> total
+  field final PatchValue<double> adjustment
+  field final PatchValue<double> items
+  field final PatchValue<double> shipping
+  field final PatchValue<double> total
   method apply(Refund target) -> Refund
   method compose(ZorphyPatch<Refund> next) -> RefundPatch
   method invert(Refund before) -> RefundPatch
@@ -10805,18 +10995,18 @@ class RefundPatch
   method static fromWire(Map<String, Object?> raw) -> ZorphyBoundaryResult<RefundPatch>
   method toEnvelope({Object? principalKey}) -> Map<String, Object?>
   method toWire() -> Map<String, Object?>
-  method withAdjustment(ZfaMoney value) -> RefundPatch
+  method withAdjustment(double value) -> RefundPatch
   method withCreatedAt(DateTime value) -> RefundPatch
   method withId(String value) -> RefundPatch
-  method withItems(ZfaMoney value) -> RefundPatch
+  method withItems(double value) -> RefundPatch
   method withLines(List<RefundLine> value) -> RefundPatch
   method withMetadata(Object? value) -> RefundPatch
   method withMethod(String? value) -> RefundPatch
   method withPaymentId(String value) -> RefundPatch
   method withReason(String? value) -> RefundPatch
-  method withShipping(ZfaMoney value) -> RefundPatch
+  method withShipping(double value) -> RefundPatch
   method withState(String value) -> RefundPatch
-  method withTotal(ZfaMoney value) -> RefundPatch
+  method withTotal(double value) -> RefundPatch
   method withTransactionId(String? value) -> RefundPatch
   method withUpdatedAt(DateTime value) -> RefundPatch
 class RefundWireFixtures
@@ -12544,16 +12734,16 @@ class SetOrderShippingMethodResultOrderModificationErrorMockData
   method static maybeSingle({int depth = 0, int seed = 0}) -> SetOrderShippingMethodResultOrderModificationError?
   method static single({int depth = 0, int seed = 0}) -> SetOrderShippingMethodResultOrderModificationError
 class ShippingLine
-  constructor ShippingLine.fromTrusted({required ZfaMoney discountedPrice, required ZfaMoney discountedPriceWithTax, required List<Discount> discounts, required String id, required ZfaMoney price, required ZfaMoney priceWithTax, required ShippingMethod shippingMethod})
+  constructor ShippingLine.fromTrusted({required double discountedPrice, required double discountedPriceWithTax, required List<Discount> discounts, required String id, required double price, required double priceWithTax, required ShippingMethod shippingMethod})
   field ShippingLineCopyWith copyWith
   field String principalKey
   field final List<Discount> discounts
   field final ShippingMethod shippingMethod
   field final String id
-  field final ZfaMoney discountedPrice
-  field final ZfaMoney discountedPriceWithTax
-  field final ZfaMoney price
-  field final ZfaMoney priceWithTax
+  field final double discountedPrice
+  field final double discountedPriceWithTax
+  field final double price
+  field final double priceWithTax
   field int hashCode
   field static ShippingLineLenses lenses
   field static String discountedPricePointer
@@ -12573,43 +12763,43 @@ class ShippingLine
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class ShippingLineCopyWith
   constructor ShippingLineCopyWith.new()
-  method call({ZfaMoney? discountedPrice, ZfaMoney? discountedPriceWithTax, List<Discount>? discounts, String? id, ZfaMoney? price, ZfaMoney? priceWithTax, ShippingMethod? shippingMethod}) -> ShippingLine
+  method call({double? discountedPrice, double? discountedPriceWithTax, List<Discount>? discounts, String? id, double? price, double? priceWithTax, ShippingMethod? shippingMethod}) -> ShippingLine
 class ShippingLineFields
   constructor ShippingLineFields.new()
   field static ZorphyField<ShippingLine, List<Discount>> discounts
   field static ZorphyField<ShippingLine, ShippingMethod> shippingMethod
   field static ZorphyField<ShippingLine, String> id
-  field static ZorphyField<ShippingLine, ZfaMoney> discountedPrice
-  field static ZorphyField<ShippingLine, ZfaMoney> discountedPriceWithTax
-  field static ZorphyField<ShippingLine, ZfaMoney> price
-  field static ZorphyField<ShippingLine, ZfaMoney> priceWithTax
+  field static ZorphyField<ShippingLine, double> discountedPrice
+  field static ZorphyField<ShippingLine, double> discountedPriceWithTax
+  field static ZorphyField<ShippingLine, double> price
+  field static ZorphyField<ShippingLine, double> priceWithTax
   field static final List<ZorphyField<ShippingLine, Object?>> all
 class ShippingLineLenses
   constructor ShippingLineLenses.new()
   field ZorphyLens<ShippingLine, List<Discount>> discounts
   field ZorphyLens<ShippingLine, ShippingMethod> shippingMethod
   field ZorphyLens<ShippingLine, String> id
-  field ZorphyLens<ShippingLine, ZfaMoney> discountedPrice
-  field ZorphyLens<ShippingLine, ZfaMoney> discountedPriceWithTax
-  field ZorphyLens<ShippingLine, ZfaMoney> price
-  field ZorphyLens<ShippingLine, ZfaMoney> priceWithTax
+  field ZorphyLens<ShippingLine, double> discountedPrice
+  field ZorphyLens<ShippingLine, double> discountedPriceWithTax
+  field ZorphyLens<ShippingLine, double> price
+  field ZorphyLens<ShippingLine, double> priceWithTax
 class ShippingLineMockData
   method static list({int count = 10}) -> List<ShippingLine>
   method static maybeSingle({int depth = 0, int seed = 0}) -> ShippingLine?
   method static samplePatch() -> ShippingLinePatch
   method static single({int depth = 0, int seed = 0}) -> ShippingLine
 class ShippingLinePatch
-  constructor ShippingLinePatch.new({PatchValue<ZfaMoney> discountedPrice = const PatchValue.unchanged(), PatchValue<ZfaMoney> discountedPriceWithTax = const PatchValue.unchanged(), PatchValue<List<Discount>> discounts = const PatchValue.unchanged(), PatchValue<String> id = const PatchValue.unchanged(), PatchValue<ZfaMoney> price = const PatchValue.unchanged(), PatchValue<ZfaMoney> priceWithTax = const PatchValue.unchanged(), PatchValue<ShippingMethod> shippingMethod = const PatchValue.unchanged()})
+  constructor ShippingLinePatch.new({PatchValue<double> discountedPrice = const PatchValue.unchanged(), PatchValue<double> discountedPriceWithTax = const PatchValue.unchanged(), PatchValue<List<Discount>> discounts = const PatchValue.unchanged(), PatchValue<String> id = const PatchValue.unchanged(), PatchValue<double> price = const PatchValue.unchanged(), PatchValue<double> priceWithTax = const PatchValue.unchanged(), PatchValue<ShippingMethod> shippingMethod = const PatchValue.unchanged()})
   field Set<String> changedPaths
   field bool isEmpty
   field bool isNotEmpty
   field final PatchValue<List<Discount>> discounts
   field final PatchValue<ShippingMethod> shippingMethod
   field final PatchValue<String> id
-  field final PatchValue<ZfaMoney> discountedPrice
-  field final PatchValue<ZfaMoney> discountedPriceWithTax
-  field final PatchValue<ZfaMoney> price
-  field final PatchValue<ZfaMoney> priceWithTax
+  field final PatchValue<double> discountedPrice
+  field final PatchValue<double> discountedPriceWithTax
+  field final PatchValue<double> price
+  field final PatchValue<double> priceWithTax
   method apply(ShippingLine target) -> ShippingLine
   method compose(ZorphyPatch<ShippingLine> next) -> ShippingLinePatch
   method invert(ShippingLine before) -> ShippingLinePatch
@@ -12617,12 +12807,12 @@ class ShippingLinePatch
   method static fromWire(Map<String, Object?> raw) -> ZorphyBoundaryResult<ShippingLinePatch>
   method toEnvelope({Object? principalKey}) -> Map<String, Object?>
   method toWire() -> Map<String, Object?>
-  method withDiscountedPrice(ZfaMoney value) -> ShippingLinePatch
-  method withDiscountedPriceWithTax(ZfaMoney value) -> ShippingLinePatch
+  method withDiscountedPrice(double value) -> ShippingLinePatch
+  method withDiscountedPriceWithTax(double value) -> ShippingLinePatch
   method withDiscounts(List<Discount> value) -> ShippingLinePatch
   method withId(String value) -> ShippingLinePatch
-  method withPrice(ZfaMoney value) -> ShippingLinePatch
-  method withPriceWithTax(ZfaMoney value) -> ShippingLinePatch
+  method withPrice(double value) -> ShippingLinePatch
+  method withPriceWithTax(double value) -> ShippingLinePatch
   method withShippingMethod(ShippingMethod value) -> ShippingLinePatch
 class ShippingLineWireFixtures
   method static corruptMaps() -> List<Map<String, Object?>>
@@ -12771,7 +12961,7 @@ class ShippingMethodPatch
   method withTranslations(List<ShippingMethodTranslation> value) -> ShippingMethodPatch
   method withUpdatedAt(DateTime value) -> ShippingMethodPatch
 class ShippingMethodQuote
-  constructor ShippingMethodQuote.fromTrusted({required String code, Object? customFields, required String description, required String id, Object? metadata, required String name, required ZfaMoney price, required ZfaMoney priceWithTax})
+  constructor ShippingMethodQuote.fromTrusted({required String code, Object? customFields, required String description, required String id, Object? metadata, required String name, required double price, required double priceWithTax})
   field ShippingMethodQuoteCopyWith copyWith
   field String principalKey
   field final Object? customFields
@@ -12780,8 +12970,8 @@ class ShippingMethodQuote
   field final String description
   field final String id
   field final String name
-  field final ZfaMoney price
-  field final ZfaMoney priceWithTax
+  field final double price
+  field final double priceWithTax
   field int hashCode
   field static ShippingMethodQuoteLenses lenses
   field static String codePointer
@@ -12802,7 +12992,7 @@ class ShippingMethodQuote
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class ShippingMethodQuoteCopyWith
   constructor ShippingMethodQuoteCopyWith.new()
-  method call({String? code, Object? customFields, String? description, String? id, Object? metadata, String? name, ZfaMoney? price, ZfaMoney? priceWithTax}) -> ShippingMethodQuote
+  method call({String? code, Object? customFields, String? description, String? id, Object? metadata, String? name, double? price, double? priceWithTax}) -> ShippingMethodQuote
 class ShippingMethodQuoteFields
   constructor ShippingMethodQuoteFields.new()
   field static ZorphyField<ShippingMethodQuote, Object?> customFields
@@ -12811,8 +13001,8 @@ class ShippingMethodQuoteFields
   field static ZorphyField<ShippingMethodQuote, String> description
   field static ZorphyField<ShippingMethodQuote, String> id
   field static ZorphyField<ShippingMethodQuote, String> name
-  field static ZorphyField<ShippingMethodQuote, ZfaMoney> price
-  field static ZorphyField<ShippingMethodQuote, ZfaMoney> priceWithTax
+  field static ZorphyField<ShippingMethodQuote, double> price
+  field static ZorphyField<ShippingMethodQuote, double> priceWithTax
   field static final List<ZorphyField<ShippingMethodQuote, Object?>> all
 class ShippingMethodQuoteLenses
   constructor ShippingMethodQuoteLenses.new()
@@ -12822,15 +13012,15 @@ class ShippingMethodQuoteLenses
   field ZorphyLens<ShippingMethodQuote, String> description
   field ZorphyLens<ShippingMethodQuote, String> id
   field ZorphyLens<ShippingMethodQuote, String> name
-  field ZorphyLens<ShippingMethodQuote, ZfaMoney> price
-  field ZorphyLens<ShippingMethodQuote, ZfaMoney> priceWithTax
+  field ZorphyLens<ShippingMethodQuote, double> price
+  field ZorphyLens<ShippingMethodQuote, double> priceWithTax
 class ShippingMethodQuoteMockData
   method static list({int count = 10}) -> List<ShippingMethodQuote>
   method static maybeSingle({int depth = 0, int seed = 0}) -> ShippingMethodQuote?
   method static samplePatch() -> ShippingMethodQuotePatch
   method static single({int depth = 0, int seed = 0}) -> ShippingMethodQuote
 class ShippingMethodQuotePatch
-  constructor ShippingMethodQuotePatch.new({PatchValue<String> code = const PatchValue.unchanged(), PatchValue<Object?> customFields = const PatchValue.unchanged(), PatchValue<String> description = const PatchValue.unchanged(), PatchValue<String> id = const PatchValue.unchanged(), PatchValue<Object?> metadata = const PatchValue.unchanged(), PatchValue<String> name = const PatchValue.unchanged(), PatchValue<ZfaMoney> price = const PatchValue.unchanged(), PatchValue<ZfaMoney> priceWithTax = const PatchValue.unchanged()})
+  constructor ShippingMethodQuotePatch.new({PatchValue<String> code = const PatchValue.unchanged(), PatchValue<Object?> customFields = const PatchValue.unchanged(), PatchValue<String> description = const PatchValue.unchanged(), PatchValue<String> id = const PatchValue.unchanged(), PatchValue<Object?> metadata = const PatchValue.unchanged(), PatchValue<String> name = const PatchValue.unchanged(), PatchValue<double> price = const PatchValue.unchanged(), PatchValue<double> priceWithTax = const PatchValue.unchanged()})
   field Set<String> changedPaths
   field bool isEmpty
   field bool isNotEmpty
@@ -12840,8 +13030,8 @@ class ShippingMethodQuotePatch
   field final PatchValue<String> description
   field final PatchValue<String> id
   field final PatchValue<String> name
-  field final PatchValue<ZfaMoney> price
-  field final PatchValue<ZfaMoney> priceWithTax
+  field final PatchValue<double> price
+  field final PatchValue<double> priceWithTax
   method apply(ShippingMethodQuote target) -> ShippingMethodQuote
   method compose(ZorphyPatch<ShippingMethodQuote> next) -> ShippingMethodQuotePatch
   method invert(ShippingMethodQuote before) -> ShippingMethodQuotePatch
@@ -12855,8 +13045,8 @@ class ShippingMethodQuotePatch
   method withId(String value) -> ShippingMethodQuotePatch
   method withMetadata(Object? value) -> ShippingMethodQuotePatch
   method withName(String value) -> ShippingMethodQuotePatch
-  method withPrice(ZfaMoney value) -> ShippingMethodQuotePatch
-  method withPriceWithTax(ZfaMoney value) -> ShippingMethodQuotePatch
+  method withPrice(double value) -> ShippingMethodQuotePatch
+  method withPriceWithTax(double value) -> ShippingMethodQuotePatch
 class ShippingMethodQuoteWireFixtures
   method static corruptMaps() -> List<Map<String, Object?>>
   method static validMap({int seed = 0}) -> Map<String, Object?>
@@ -12942,9 +13132,9 @@ class ShippingMethodWireFixtures
   method static corruptMaps() -> List<Map<String, Object?>>
   method static validMap({int seed = 0}) -> Map<String, Object?>
 class SinglePrice
-  constructor SinglePrice.fromTrusted({required ZfaMoney value})
+  constructor SinglePrice.fromTrusted({required double value})
   field SinglePriceCopyWith copyWith
-  field final ZfaMoney value
+  field final double value
   field int hashCode
   field static SinglePriceLenses lenses
   field static String valuePointer
@@ -12957,14 +13147,14 @@ class SinglePrice
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class SinglePriceCopyWith
   constructor SinglePriceCopyWith.new()
-  method call({ZfaMoney? value}) -> SinglePrice
+  method call({double? value}) -> SinglePrice
 class SinglePriceFields
   constructor SinglePriceFields.new()
-  field static ZorphyField<SinglePrice, ZfaMoney> value
+  field static ZorphyField<SinglePrice, double> value
   field static final List<ZorphyField<SinglePrice, Object?>> all
 class SinglePriceLenses
   constructor SinglePriceLenses.new()
-  field ZorphyLens<SinglePrice, ZfaMoney> value
+  field ZorphyLens<SinglePrice, double> value
 class SinglePriceMockData
   method static list({int count = 10}) -> List<SinglePrice>
   method static maybeSingle({int depth = 0, int seed = 0}) -> SinglePrice?
@@ -13186,7 +13376,7 @@ class SuccessMockData
   method static maybeSingle({int depth = 0, int seed = 0}) -> Success?
   method static single({int depth = 0, int seed = 0}) -> Success
 class Surcharge
-  constructor Surcharge.fromTrusted({required DateTime createdAt, required String description, required String id, required ZfaMoney price, required ZfaMoney priceWithTax, String? sku, required List<TaxLine> taxLines, required double taxRate, required DateTime updatedAt})
+  constructor Surcharge.fromTrusted({required DateTime createdAt, required String description, required String id, required double price, required double priceWithTax, String? sku, required List<TaxLine> taxLines, required double taxRate, required DateTime updatedAt})
   field String principalKey
   field SurchargeCopyWith copyWith
   field final DateTime createdAt
@@ -13195,8 +13385,8 @@ class Surcharge
   field final String description
   field final String id
   field final String? sku
-  field final ZfaMoney price
-  field final ZfaMoney priceWithTax
+  field final double price
+  field final double priceWithTax
   field final double taxRate
   field int hashCode
   field static String createdAtPointer
@@ -13219,7 +13409,7 @@ class Surcharge
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class SurchargeCopyWith
   constructor SurchargeCopyWith.new()
-  method call({DateTime? createdAt, String? description, String? id, ZfaMoney? price, ZfaMoney? priceWithTax, String? sku, List<TaxLine>? taxLines, double? taxRate, DateTime? updatedAt}) -> Surcharge
+  method call({DateTime? createdAt, String? description, String? id, double? price, double? priceWithTax, String? sku, List<TaxLine>? taxLines, double? taxRate, DateTime? updatedAt}) -> Surcharge
 class SurchargeFields
   constructor SurchargeFields.new()
   field static ZorphyField<Surcharge, DateTime> createdAt
@@ -13228,8 +13418,8 @@ class SurchargeFields
   field static ZorphyField<Surcharge, String> description
   field static ZorphyField<Surcharge, String> id
   field static ZorphyField<Surcharge, String?> sku
-  field static ZorphyField<Surcharge, ZfaMoney> price
-  field static ZorphyField<Surcharge, ZfaMoney> priceWithTax
+  field static ZorphyField<Surcharge, double> price
+  field static ZorphyField<Surcharge, double> priceWithTax
   field static ZorphyField<Surcharge, double> taxRate
   field static final List<ZorphyField<Surcharge, Object?>> all
 class SurchargeLenses
@@ -13240,8 +13430,8 @@ class SurchargeLenses
   field ZorphyLens<Surcharge, String> description
   field ZorphyLens<Surcharge, String> id
   field ZorphyLens<Surcharge, String?> sku
-  field ZorphyLens<Surcharge, ZfaMoney> price
-  field ZorphyLens<Surcharge, ZfaMoney> priceWithTax
+  field ZorphyLens<Surcharge, double> price
+  field ZorphyLens<Surcharge, double> priceWithTax
   field ZorphyLens<Surcharge, double> taxRate
 class SurchargeMockData
   method static list({int count = 10}) -> List<Surcharge>
@@ -13249,7 +13439,7 @@ class SurchargeMockData
   method static samplePatch() -> SurchargePatch
   method static single({int depth = 0, int seed = 0}) -> Surcharge
 class SurchargePatch
-  constructor SurchargePatch.new({PatchValue<DateTime> createdAt = const PatchValue.unchanged(), PatchValue<String> description = const PatchValue.unchanged(), PatchValue<String> id = const PatchValue.unchanged(), PatchValue<ZfaMoney> price = const PatchValue.unchanged(), PatchValue<ZfaMoney> priceWithTax = const PatchValue.unchanged(), PatchValue<String?> sku = const PatchValue.unchanged(), PatchValue<List<TaxLine>> taxLines = const PatchValue.unchanged(), PatchValue<double> taxRate = const PatchValue.unchanged(), PatchValue<DateTime> updatedAt = const PatchValue.unchanged()})
+  constructor SurchargePatch.new({PatchValue<DateTime> createdAt = const PatchValue.unchanged(), PatchValue<String> description = const PatchValue.unchanged(), PatchValue<String> id = const PatchValue.unchanged(), PatchValue<double> price = const PatchValue.unchanged(), PatchValue<double> priceWithTax = const PatchValue.unchanged(), PatchValue<String?> sku = const PatchValue.unchanged(), PatchValue<List<TaxLine>> taxLines = const PatchValue.unchanged(), PatchValue<double> taxRate = const PatchValue.unchanged(), PatchValue<DateTime> updatedAt = const PatchValue.unchanged()})
   field Set<String> changedPaths
   field bool isEmpty
   field bool isNotEmpty
@@ -13259,8 +13449,8 @@ class SurchargePatch
   field final PatchValue<String> description
   field final PatchValue<String> id
   field final PatchValue<String?> sku
-  field final PatchValue<ZfaMoney> price
-  field final PatchValue<ZfaMoney> priceWithTax
+  field final PatchValue<double> price
+  field final PatchValue<double> priceWithTax
   field final PatchValue<double> taxRate
   method apply(Surcharge target) -> Surcharge
   method compose(ZorphyPatch<Surcharge> next) -> SurchargePatch
@@ -13272,8 +13462,8 @@ class SurchargePatch
   method withCreatedAt(DateTime value) -> SurchargePatch
   method withDescription(String value) -> SurchargePatch
   method withId(String value) -> SurchargePatch
-  method withPrice(ZfaMoney value) -> SurchargePatch
-  method withPriceWithTax(ZfaMoney value) -> SurchargePatch
+  method withPrice(double value) -> SurchargePatch
+  method withPriceWithTax(double value) -> SurchargePatch
   method withSku(String? value) -> SurchargePatch
   method withTaxLines(List<TaxLine> value) -> SurchargePatch
   method withTaxRate(double value) -> SurchargePatch
@@ -14345,6 +14535,70 @@ class User
 class UserCopyWith
   constructor UserCopyWith.new()
   method call({List<AuthenticationMethod>? authenticationMethods, DateTime? createdAt, Object? customFields, String? id, String? identifier, DateTime? lastLogin, List<Role>? roles, DateTime? updatedAt, bool? verified}) -> User
+class UserCustomFields
+  constructor UserCustomFields.fromTrusted({String? city, String? deviceToken, String? email, String? fullName, String? neighborhood, String? os, String? osVersion, String? phoneBrand, String? phoneModel, String? town})
+  field UserCustomFieldsCopyWith copyWith
+  field final String? city
+  field final String? deviceToken
+  field final String? email
+  field final String? fullName
+  field final String? neighborhood
+  field final String? os
+  field final String? osVersion
+  field final String? phoneBrand
+  field final String? phoneModel
+  field final String? town
+  field int hashCode
+  field static String cityPointer
+  field static String deviceTokenPointer
+  field static String emailPointer
+  field static String fullNamePointer
+  field static String neighborhoodPointer
+  field static String osPointer
+  field static String osVersionPointer
+  field static String phoneBrandPointer
+  field static String phoneModelPointer
+  field static String townPointer
+  field static UserCustomFieldsLenses lenses
+  method ==(Object other) -> bool
+  method static fromJson(Map<String, dynamic> json) -> ZorphyBoundaryResult<UserCustomFields>
+  method static fromWire(Map<String, Object?> raw, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<UserCustomFields>
+  method static resolvePath(String pointer) -> ZorphyLens<UserCustomFields, Object?>?
+  method toJson() -> Map<String, dynamic>
+  method toString() -> String
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class UserCustomFieldsCopyWith
+  constructor UserCustomFieldsCopyWith.new()
+  method call({String? city, String? deviceToken, String? email, String? fullName, String? neighborhood, String? os, String? osVersion, String? phoneBrand, String? phoneModel, String? town}) -> UserCustomFields
+class UserCustomFieldsFields
+  constructor UserCustomFieldsFields.new()
+  field static ZorphyField<UserCustomFields, String?> city
+  field static ZorphyField<UserCustomFields, String?> deviceToken
+  field static ZorphyField<UserCustomFields, String?> email
+  field static ZorphyField<UserCustomFields, String?> fullName
+  field static ZorphyField<UserCustomFields, String?> neighborhood
+  field static ZorphyField<UserCustomFields, String?> os
+  field static ZorphyField<UserCustomFields, String?> osVersion
+  field static ZorphyField<UserCustomFields, String?> phoneBrand
+  field static ZorphyField<UserCustomFields, String?> phoneModel
+  field static ZorphyField<UserCustomFields, String?> town
+  field static final List<ZorphyField<UserCustomFields, Object?>> all
+class UserCustomFieldsLenses
+  constructor UserCustomFieldsLenses.new()
+  field ZorphyLens<UserCustomFields, String?> city
+  field ZorphyLens<UserCustomFields, String?> deviceToken
+  field ZorphyLens<UserCustomFields, String?> email
+  field ZorphyLens<UserCustomFields, String?> fullName
+  field ZorphyLens<UserCustomFields, String?> neighborhood
+  field ZorphyLens<UserCustomFields, String?> os
+  field ZorphyLens<UserCustomFields, String?> osVersion
+  field ZorphyLens<UserCustomFields, String?> phoneBrand
+  field ZorphyLens<UserCustomFields, String?> phoneModel
+  field ZorphyLens<UserCustomFields, String?> town
+class UserCustomFieldsMockData
+  method static list({int count = 10}) -> List<UserCustomFields>
+  method static maybeSingle({int depth = 0, int seed = 0}) -> UserCustomFields?
+  method static single({int depth = 0, int seed = 0}) -> UserCustomFields
 class UserFields
   constructor UserFields.new()
   field static ZorphyField<User, DateTime> createdAt

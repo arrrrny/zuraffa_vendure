@@ -1,5 +1,3 @@
-import 'package:zuraffa_core/zuraffa_core.dart';
-
 import '../../domain/entities/types/address.dart';
 import '../../domain/entities/types/collection.dart';
 import '../../domain/entities/types/country.dart';
@@ -48,17 +46,17 @@ final class VendureFixtures {
     id: 'order-$seed',
     lines: const [],
     promotions: const [],
-    shipping: const ZfaMoney(amountMinor: 0, currencyCode: 'USD'),
+    shipping: 0,
     shippingLines: const [],
-    shippingWithTax: const ZfaMoney(amountMinor: 0, currencyCode: 'USD'),
+    shippingWithTax: 0,
     state: 'AddingItems',
-    subTotal: const ZfaMoney(amountMinor: 0, currencyCode: 'USD'),
-    subTotalWithTax: const ZfaMoney(amountMinor: 0, currencyCode: 'USD'),
+    subTotal: 0,
+    subTotalWithTax: 0,
     surcharges: const [],
     taxSummary: const [],
-    total: const ZfaMoney(amountMinor: 0, currencyCode: 'USD'),
+    total: 0,
     totalQuantity: 0,
-    totalWithTax: const ZfaMoney(amountMinor: 0, currencyCode: 'USD'),
+    totalWithTax: 0,
     type: OrderType.Regular,
     updatedAt: DateTime.utc(2026, 1, 1),
   );

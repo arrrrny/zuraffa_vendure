@@ -1,12 +1,11 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
-import 'package:zuraffa_core/zuraffa_core.dart';
 
 import './refund.dart';
 part 'payment.zorphy.dart';
 
 @ZorphyEntity(principalKey: #id)
 abstract class $Payment {
-  ZfaMoney get amount;
+  double get amount;
   DateTime get createdAt;
   String? get errorMessage;
   String get id;

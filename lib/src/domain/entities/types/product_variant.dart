@@ -1,5 +1,4 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
-import 'package:zuraffa_core/zuraffa_core.dart';
 
 import './asset.dart';
 import './currency_code.dart';
@@ -24,8 +23,8 @@ abstract class $ProductVariant {
   LanguageCode get languageCode;
   String get name;
   List<$ProductOption> get options;
-  ZfaMoney get price;
-  ZfaMoney get priceWithTax;
+  double get price;
+  double get priceWithTax;
   $Product get product;
   String get productId;
   String get sku;

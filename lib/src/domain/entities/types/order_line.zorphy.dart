@@ -52,13 +52,13 @@ final class OrderLine
 
   final Object? customFields;
 
-  final ZfaMoney discountedLinePrice;
+  final double discountedLinePrice;
 
-  final ZfaMoney discountedLinePriceWithTax;
+  final double discountedLinePriceWithTax;
 
-  final ZfaMoney discountedUnitPrice;
+  final double discountedUnitPrice;
 
-  final ZfaMoney discountedUnitPriceWithTax;
+  final double discountedUnitPriceWithTax;
 
   final List<Discount> discounts;
 
@@ -68,11 +68,11 @@ final class OrderLine
 
   final String id;
 
-  final ZfaMoney linePrice;
+  final double linePrice;
 
-  final ZfaMoney linePriceWithTax;
+  final double linePriceWithTax;
 
-  final ZfaMoney lineTax;
+  final double lineTax;
 
   final Order order;
 
@@ -80,13 +80,13 @@ final class OrderLine
 
   final ProductVariant productVariant;
 
-  final ZfaMoney proratedLinePrice;
+  final double proratedLinePrice;
 
-  final ZfaMoney proratedLinePriceWithTax;
+  final double proratedLinePriceWithTax;
 
-  final ZfaMoney proratedUnitPrice;
+  final double proratedUnitPrice;
 
-  final ZfaMoney proratedUnitPriceWithTax;
+  final double proratedUnitPriceWithTax;
 
   final int quantity;
 
@@ -94,13 +94,13 @@ final class OrderLine
 
   final double taxRate;
 
-  final ZfaMoney unitPrice;
+  final double unitPrice;
 
-  final ZfaMoney unitPriceChangeSinceAdded;
+  final double unitPriceChangeSinceAdded;
 
-  final ZfaMoney unitPriceWithTax;
+  final double unitPriceWithTax;
 
-  final ZfaMoney unitPriceWithTaxChangeSinceAdded;
+  final double unitPriceWithTaxChangeSinceAdded;
 
   final DateTime updatedAt;
 
@@ -352,95 +352,31 @@ final class OrderLine
       );
     }
     final Object? raw_discountedLinePrice = rawMap['discountedLinePrice'];
-    ZfaMoney? _discountedLinePrice;
-    final map_discountedLinePrice = _boundaryObject(
+    final double? _discountedLinePrice = _boundaryDouble(
       raw_discountedLinePrice,
       discountedLinePricePointer,
       violations,
     );
-    if (map_discountedLinePrice != null) {
-      ZfaMoney.fromWire(
-        map_discountedLinePrice,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _discountedLinePrice = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, discountedLinePricePointer),
-        ),
-      );
-    }
     final Object? raw_discountedLinePriceWithTax =
         rawMap['discountedLinePriceWithTax'];
-    ZfaMoney? _discountedLinePriceWithTax;
-    final map_discountedLinePriceWithTax = _boundaryObject(
+    final double? _discountedLinePriceWithTax = _boundaryDouble(
       raw_discountedLinePriceWithTax,
       discountedLinePriceWithTaxPointer,
       violations,
     );
-    if (map_discountedLinePriceWithTax != null) {
-      ZfaMoney.fromWire(
-        map_discountedLinePriceWithTax,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _discountedLinePriceWithTax = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, discountedLinePriceWithTaxPointer),
-        ),
-      );
-    }
     final Object? raw_discountedUnitPrice = rawMap['discountedUnitPrice'];
-    ZfaMoney? _discountedUnitPrice;
-    final map_discountedUnitPrice = _boundaryObject(
+    final double? _discountedUnitPrice = _boundaryDouble(
       raw_discountedUnitPrice,
       discountedUnitPricePointer,
       violations,
     );
-    if (map_discountedUnitPrice != null) {
-      ZfaMoney.fromWire(
-        map_discountedUnitPrice,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _discountedUnitPrice = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, discountedUnitPricePointer),
-        ),
-      );
-    }
     final Object? raw_discountedUnitPriceWithTax =
         rawMap['discountedUnitPriceWithTax'];
-    ZfaMoney? _discountedUnitPriceWithTax;
-    final map_discountedUnitPriceWithTax = _boundaryObject(
+    final double? _discountedUnitPriceWithTax = _boundaryDouble(
       raw_discountedUnitPriceWithTax,
       discountedUnitPriceWithTaxPointer,
       violations,
     );
-    if (map_discountedUnitPriceWithTax != null) {
-      ZfaMoney.fromWire(
-        map_discountedUnitPriceWithTax,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _discountedUnitPriceWithTax = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, discountedUnitPriceWithTaxPointer),
-        ),
-      );
-    }
     final Object? raw_discounts = rawMap['discounts'];
     List<Discount>? _discounts;
     final list_discounts = _boundaryList(
@@ -534,71 +470,23 @@ final class OrderLine
     final Object? raw_id = rawMap['id'];
     final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
     final Object? raw_linePrice = rawMap['linePrice'];
-    ZfaMoney? _linePrice;
-    final map_linePrice = _boundaryObject(
+    final double? _linePrice = _boundaryDouble(
       raw_linePrice,
       linePricePointer,
       violations,
     );
-    if (map_linePrice != null) {
-      ZfaMoney.fromWire(
-        map_linePrice,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _linePrice = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, linePricePointer),
-        ),
-      );
-    }
     final Object? raw_linePriceWithTax = rawMap['linePriceWithTax'];
-    ZfaMoney? _linePriceWithTax;
-    final map_linePriceWithTax = _boundaryObject(
+    final double? _linePriceWithTax = _boundaryDouble(
       raw_linePriceWithTax,
       linePriceWithTaxPointer,
       violations,
     );
-    if (map_linePriceWithTax != null) {
-      ZfaMoney.fromWire(
-        map_linePriceWithTax,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _linePriceWithTax = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, linePriceWithTaxPointer),
-        ),
-      );
-    }
     final Object? raw_lineTax = rawMap['lineTax'];
-    ZfaMoney? _lineTax;
-    final map_lineTax = _boundaryObject(
+    final double? _lineTax = _boundaryDouble(
       raw_lineTax,
       lineTaxPointer,
       violations,
     );
-    if (map_lineTax != null) {
-      ZfaMoney.fromWire(
-        map_lineTax,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _lineTax = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, lineTaxPointer),
-        ),
-      );
-    }
     final Object? raw_order = rawMap['order'];
     Order? _order;
     final map_order = _boundaryObject(raw_order, orderPointer, violations);
@@ -645,95 +533,31 @@ final class OrderLine
       );
     }
     final Object? raw_proratedLinePrice = rawMap['proratedLinePrice'];
-    ZfaMoney? _proratedLinePrice;
-    final map_proratedLinePrice = _boundaryObject(
+    final double? _proratedLinePrice = _boundaryDouble(
       raw_proratedLinePrice,
       proratedLinePricePointer,
       violations,
     );
-    if (map_proratedLinePrice != null) {
-      ZfaMoney.fromWire(
-        map_proratedLinePrice,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _proratedLinePrice = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, proratedLinePricePointer),
-        ),
-      );
-    }
     final Object? raw_proratedLinePriceWithTax =
         rawMap['proratedLinePriceWithTax'];
-    ZfaMoney? _proratedLinePriceWithTax;
-    final map_proratedLinePriceWithTax = _boundaryObject(
+    final double? _proratedLinePriceWithTax = _boundaryDouble(
       raw_proratedLinePriceWithTax,
       proratedLinePriceWithTaxPointer,
       violations,
     );
-    if (map_proratedLinePriceWithTax != null) {
-      ZfaMoney.fromWire(
-        map_proratedLinePriceWithTax,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _proratedLinePriceWithTax = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, proratedLinePriceWithTaxPointer),
-        ),
-      );
-    }
     final Object? raw_proratedUnitPrice = rawMap['proratedUnitPrice'];
-    ZfaMoney? _proratedUnitPrice;
-    final map_proratedUnitPrice = _boundaryObject(
+    final double? _proratedUnitPrice = _boundaryDouble(
       raw_proratedUnitPrice,
       proratedUnitPricePointer,
       violations,
     );
-    if (map_proratedUnitPrice != null) {
-      ZfaMoney.fromWire(
-        map_proratedUnitPrice,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _proratedUnitPrice = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, proratedUnitPricePointer),
-        ),
-      );
-    }
     final Object? raw_proratedUnitPriceWithTax =
         rawMap['proratedUnitPriceWithTax'];
-    ZfaMoney? _proratedUnitPriceWithTax;
-    final map_proratedUnitPriceWithTax = _boundaryObject(
+    final double? _proratedUnitPriceWithTax = _boundaryDouble(
       raw_proratedUnitPriceWithTax,
       proratedUnitPriceWithTaxPointer,
       violations,
     );
-    if (map_proratedUnitPriceWithTax != null) {
-      ZfaMoney.fromWire(
-        map_proratedUnitPriceWithTax,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _proratedUnitPriceWithTax = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, proratedUnitPriceWithTaxPointer),
-        ),
-      );
-    }
     final Object? raw_quantity = rawMap['quantity'];
     final int? _quantity = _boundaryAs<int>(
       raw_quantity,
@@ -779,98 +603,31 @@ final class OrderLine
       violations,
     );
     final Object? raw_unitPrice = rawMap['unitPrice'];
-    ZfaMoney? _unitPrice;
-    final map_unitPrice = _boundaryObject(
+    final double? _unitPrice = _boundaryDouble(
       raw_unitPrice,
       unitPricePointer,
       violations,
     );
-    if (map_unitPrice != null) {
-      ZfaMoney.fromWire(
-        map_unitPrice,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _unitPrice = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, unitPricePointer),
-        ),
-      );
-    }
     final Object? raw_unitPriceChangeSinceAdded =
         rawMap['unitPriceChangeSinceAdded'];
-    ZfaMoney? _unitPriceChangeSinceAdded;
-    final map_unitPriceChangeSinceAdded = _boundaryObject(
+    final double? _unitPriceChangeSinceAdded = _boundaryDouble(
       raw_unitPriceChangeSinceAdded,
       unitPriceChangeSinceAddedPointer,
       violations,
     );
-    if (map_unitPriceChangeSinceAdded != null) {
-      ZfaMoney.fromWire(
-        map_unitPriceChangeSinceAdded,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _unitPriceChangeSinceAdded = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, unitPriceChangeSinceAddedPointer),
-        ),
-      );
-    }
     final Object? raw_unitPriceWithTax = rawMap['unitPriceWithTax'];
-    ZfaMoney? _unitPriceWithTax;
-    final map_unitPriceWithTax = _boundaryObject(
+    final double? _unitPriceWithTax = _boundaryDouble(
       raw_unitPriceWithTax,
       unitPriceWithTaxPointer,
       violations,
     );
-    if (map_unitPriceWithTax != null) {
-      ZfaMoney.fromWire(
-        map_unitPriceWithTax,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _unitPriceWithTax = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, unitPriceWithTaxPointer),
-        ),
-      );
-    }
     final Object? raw_unitPriceWithTaxChangeSinceAdded =
         rawMap['unitPriceWithTaxChangeSinceAdded'];
-    ZfaMoney? _unitPriceWithTaxChangeSinceAdded;
-    final map_unitPriceWithTaxChangeSinceAdded = _boundaryObject(
+    final double? _unitPriceWithTaxChangeSinceAdded = _boundaryDouble(
       raw_unitPriceWithTaxChangeSinceAdded,
       unitPriceWithTaxChangeSinceAddedPointer,
       violations,
     );
-    if (map_unitPriceWithTaxChangeSinceAdded != null) {
-      ZfaMoney.fromWire(
-        map_unitPriceWithTaxChangeSinceAdded,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _unitPriceWithTaxChangeSinceAdded = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(
-            error.violations,
-            unitPriceWithTaxChangeSinceAddedPointer,
-          ),
-        ),
-      );
-    }
     final Object? raw_updatedAt = rawMap['updatedAt'];
     final DateTime? _updatedAt = _boundaryDateTime(
       raw_updatedAt,
@@ -929,22 +686,10 @@ final class OrderLine
     if (_customFields != null) {
       map['customFields'] = _customFields;
     }
-    map['discountedLinePrice'] = this.discountedLinePrice.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
-    map['discountedLinePriceWithTax'] = this.discountedLinePriceWithTax.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
-    map['discountedUnitPrice'] = this.discountedUnitPrice.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
-    map['discountedUnitPriceWithTax'] = this.discountedUnitPriceWithTax.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
+    map['discountedLinePrice'] = this.discountedLinePrice;
+    map['discountedLinePriceWithTax'] = this.discountedLinePriceWithTax;
+    map['discountedUnitPrice'] = this.discountedUnitPrice;
+    map['discountedUnitPriceWithTax'] = this.discountedUnitPriceWithTax;
     map['discounts'] = this.discounts
         .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
         .toList();
@@ -962,57 +707,29 @@ final class OrderLine
           .toList();
     }
     map['id'] = this.id;
-    map['linePrice'] = this.linePrice.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
-    map['linePriceWithTax'] = this.linePriceWithTax.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
-    map['lineTax'] = this.lineTax.toWire(depth: depth + 1, maxDepth: maxDepth);
+    map['linePrice'] = this.linePrice;
+    map['linePriceWithTax'] = this.linePriceWithTax;
+    map['lineTax'] = this.lineTax;
     map['order'] = this.order.toWire(depth: depth + 1, maxDepth: maxDepth);
     map['orderPlacedQuantity'] = this.orderPlacedQuantity;
     map['productVariant'] = this.productVariant.toWire(
       depth: depth + 1,
       maxDepth: maxDepth,
     );
-    map['proratedLinePrice'] = this.proratedLinePrice.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
-    map['proratedLinePriceWithTax'] = this.proratedLinePriceWithTax.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
-    map['proratedUnitPrice'] = this.proratedUnitPrice.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
-    map['proratedUnitPriceWithTax'] = this.proratedUnitPriceWithTax.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
+    map['proratedLinePrice'] = this.proratedLinePrice;
+    map['proratedLinePriceWithTax'] = this.proratedLinePriceWithTax;
+    map['proratedUnitPrice'] = this.proratedUnitPrice;
+    map['proratedUnitPriceWithTax'] = this.proratedUnitPriceWithTax;
     map['quantity'] = this.quantity;
     map['taxLines'] = this.taxLines
         .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
         .toList();
     map['taxRate'] = this.taxRate;
-    map['unitPrice'] = this.unitPrice.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
-    map['unitPriceChangeSinceAdded'] = this.unitPriceChangeSinceAdded.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
-    map['unitPriceWithTax'] = this.unitPriceWithTax.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
-    map['unitPriceWithTaxChangeSinceAdded'] = this
-        .unitPriceWithTaxChangeSinceAdded
-        .toWire(depth: depth + 1, maxDepth: maxDepth);
+    map['unitPrice'] = this.unitPrice;
+    map['unitPriceChangeSinceAdded'] = this.unitPriceChangeSinceAdded;
+    map['unitPriceWithTax'] = this.unitPriceWithTax;
+    map['unitPriceWithTaxChangeSinceAdded'] =
+        this.unitPriceWithTaxChangeSinceAdded;
     map['updatedAt'] = this.updatedAt.toIso8601String();
     return map;
   }
@@ -1069,25 +786,25 @@ final class OrderLine
         path: discountedLinePricePointer,
         get: (root) => root.discountedLinePrice,
         set: (root, value) =>
-            root.copyWith(discountedLinePrice: value as ZfaMoney),
+            root.copyWith(discountedLinePrice: value as double),
       ),
       discountedLinePriceWithTaxPointer => ZorphyLens<OrderLine, Object?>(
         path: discountedLinePriceWithTaxPointer,
         get: (root) => root.discountedLinePriceWithTax,
         set: (root, value) =>
-            root.copyWith(discountedLinePriceWithTax: value as ZfaMoney),
+            root.copyWith(discountedLinePriceWithTax: value as double),
       ),
       discountedUnitPricePointer => ZorphyLens<OrderLine, Object?>(
         path: discountedUnitPricePointer,
         get: (root) => root.discountedUnitPrice,
         set: (root, value) =>
-            root.copyWith(discountedUnitPrice: value as ZfaMoney),
+            root.copyWith(discountedUnitPrice: value as double),
       ),
       discountedUnitPriceWithTaxPointer => ZorphyLens<OrderLine, Object?>(
         path: discountedUnitPriceWithTaxPointer,
         get: (root) => root.discountedUnitPriceWithTax,
         set: (root, value) =>
-            root.copyWith(discountedUnitPriceWithTax: value as ZfaMoney),
+            root.copyWith(discountedUnitPriceWithTax: value as double),
       ),
       discountsPointer => ZorphyLens<OrderLine, Object?>(
         path: discountsPointer,
@@ -1113,18 +830,17 @@ final class OrderLine
       linePricePointer => ZorphyLens<OrderLine, Object?>(
         path: linePricePointer,
         get: (root) => root.linePrice,
-        set: (root, value) => root.copyWith(linePrice: value as ZfaMoney),
+        set: (root, value) => root.copyWith(linePrice: value as double),
       ),
       linePriceWithTaxPointer => ZorphyLens<OrderLine, Object?>(
         path: linePriceWithTaxPointer,
         get: (root) => root.linePriceWithTax,
-        set: (root, value) =>
-            root.copyWith(linePriceWithTax: value as ZfaMoney),
+        set: (root, value) => root.copyWith(linePriceWithTax: value as double),
       ),
       lineTaxPointer => ZorphyLens<OrderLine, Object?>(
         path: lineTaxPointer,
         get: (root) => root.lineTax,
-        set: (root, value) => root.copyWith(lineTax: value as ZfaMoney),
+        set: (root, value) => root.copyWith(lineTax: value as double),
       ),
       orderPointer => ZorphyLens<OrderLine, Object?>(
         path: orderPointer,
@@ -1145,26 +861,24 @@ final class OrderLine
       proratedLinePricePointer => ZorphyLens<OrderLine, Object?>(
         path: proratedLinePricePointer,
         get: (root) => root.proratedLinePrice,
-        set: (root, value) =>
-            root.copyWith(proratedLinePrice: value as ZfaMoney),
+        set: (root, value) => root.copyWith(proratedLinePrice: value as double),
       ),
       proratedLinePriceWithTaxPointer => ZorphyLens<OrderLine, Object?>(
         path: proratedLinePriceWithTaxPointer,
         get: (root) => root.proratedLinePriceWithTax,
         set: (root, value) =>
-            root.copyWith(proratedLinePriceWithTax: value as ZfaMoney),
+            root.copyWith(proratedLinePriceWithTax: value as double),
       ),
       proratedUnitPricePointer => ZorphyLens<OrderLine, Object?>(
         path: proratedUnitPricePointer,
         get: (root) => root.proratedUnitPrice,
-        set: (root, value) =>
-            root.copyWith(proratedUnitPrice: value as ZfaMoney),
+        set: (root, value) => root.copyWith(proratedUnitPrice: value as double),
       ),
       proratedUnitPriceWithTaxPointer => ZorphyLens<OrderLine, Object?>(
         path: proratedUnitPriceWithTaxPointer,
         get: (root) => root.proratedUnitPriceWithTax,
         set: (root, value) =>
-            root.copyWith(proratedUnitPriceWithTax: value as ZfaMoney),
+            root.copyWith(proratedUnitPriceWithTax: value as double),
       ),
       quantityPointer => ZorphyLens<OrderLine, Object?>(
         path: quantityPointer,
@@ -1184,25 +898,24 @@ final class OrderLine
       unitPricePointer => ZorphyLens<OrderLine, Object?>(
         path: unitPricePointer,
         get: (root) => root.unitPrice,
-        set: (root, value) => root.copyWith(unitPrice: value as ZfaMoney),
+        set: (root, value) => root.copyWith(unitPrice: value as double),
       ),
       unitPriceChangeSinceAddedPointer => ZorphyLens<OrderLine, Object?>(
         path: unitPriceChangeSinceAddedPointer,
         get: (root) => root.unitPriceChangeSinceAdded,
         set: (root, value) =>
-            root.copyWith(unitPriceChangeSinceAdded: value as ZfaMoney),
+            root.copyWith(unitPriceChangeSinceAdded: value as double),
       ),
       unitPriceWithTaxPointer => ZorphyLens<OrderLine, Object?>(
         path: unitPriceWithTaxPointer,
         get: (root) => root.unitPriceWithTax,
-        set: (root, value) =>
-            root.copyWith(unitPriceWithTax: value as ZfaMoney),
+        set: (root, value) => root.copyWith(unitPriceWithTax: value as double),
       ),
       unitPriceWithTaxChangeSinceAddedPointer => ZorphyLens<OrderLine, Object?>(
         path: unitPriceWithTaxChangeSinceAddedPointer,
         get: (root) => root.unitPriceWithTaxChangeSinceAdded,
         set: (root, value) =>
-            root.copyWith(unitPriceWithTaxChangeSinceAdded: value as ZfaMoney),
+            root.copyWith(unitPriceWithTaxChangeSinceAdded: value as double),
       ),
       updatedAtPointer => ZorphyLens<OrderLine, Object?>(
         path: updatedAtPointer,
@@ -1218,31 +931,31 @@ abstract interface class OrderLineCopyWith {
   OrderLine call({
     DateTime? createdAt,
     Object? customFields,
-    ZfaMoney? discountedLinePrice,
-    ZfaMoney? discountedLinePriceWithTax,
-    ZfaMoney? discountedUnitPrice,
-    ZfaMoney? discountedUnitPriceWithTax,
+    double? discountedLinePrice,
+    double? discountedLinePriceWithTax,
+    double? discountedUnitPrice,
+    double? discountedUnitPriceWithTax,
     List<Discount>? discounts,
     Asset? featuredAsset,
     List<FulfillmentLine>? fulfillmentLines,
     String? id,
-    ZfaMoney? linePrice,
-    ZfaMoney? linePriceWithTax,
-    ZfaMoney? lineTax,
+    double? linePrice,
+    double? linePriceWithTax,
+    double? lineTax,
     Order? order,
     int? orderPlacedQuantity,
     ProductVariant? productVariant,
-    ZfaMoney? proratedLinePrice,
-    ZfaMoney? proratedLinePriceWithTax,
-    ZfaMoney? proratedUnitPrice,
-    ZfaMoney? proratedUnitPriceWithTax,
+    double? proratedLinePrice,
+    double? proratedLinePriceWithTax,
+    double? proratedUnitPrice,
+    double? proratedUnitPriceWithTax,
     int? quantity,
     List<TaxLine>? taxLines,
     double? taxRate,
-    ZfaMoney? unitPrice,
-    ZfaMoney? unitPriceChangeSinceAdded,
-    ZfaMoney? unitPriceWithTax,
-    ZfaMoney? unitPriceWithTaxChangeSinceAdded,
+    double? unitPrice,
+    double? unitPriceChangeSinceAdded,
+    double? unitPriceWithTax,
+    double? unitPriceWithTaxChangeSinceAdded,
     DateTime? updatedAt,
   });
 }
@@ -1291,16 +1004,16 @@ final class _OrderLineCopyWith implements OrderLineCopyWith {
           : customFields,
       discountedLinePrice: discountedLinePrice == null
           ? _value.discountedLinePrice
-          : discountedLinePrice as ZfaMoney,
+          : discountedLinePrice as double,
       discountedLinePriceWithTax: discountedLinePriceWithTax == null
           ? _value.discountedLinePriceWithTax
-          : discountedLinePriceWithTax as ZfaMoney,
+          : discountedLinePriceWithTax as double,
       discountedUnitPrice: discountedUnitPrice == null
           ? _value.discountedUnitPrice
-          : discountedUnitPrice as ZfaMoney,
+          : discountedUnitPrice as double,
       discountedUnitPriceWithTax: discountedUnitPriceWithTax == null
           ? _value.discountedUnitPriceWithTax
-          : discountedUnitPriceWithTax as ZfaMoney,
+          : discountedUnitPriceWithTax as double,
       discounts: discounts == null
           ? _value.discounts
           : discounts as List<Discount>,
@@ -1311,11 +1024,11 @@ final class _OrderLineCopyWith implements OrderLineCopyWith {
           ? _value.fulfillmentLines
           : fulfillmentLines as List<FulfillmentLine>?,
       id: id == null ? _value.id : id as String,
-      linePrice: linePrice == null ? _value.linePrice : linePrice as ZfaMoney,
+      linePrice: linePrice == null ? _value.linePrice : linePrice as double,
       linePriceWithTax: linePriceWithTax == null
           ? _value.linePriceWithTax
-          : linePriceWithTax as ZfaMoney,
-      lineTax: lineTax == null ? _value.lineTax : lineTax as ZfaMoney,
+          : linePriceWithTax as double,
+      lineTax: lineTax == null ? _value.lineTax : lineTax as double,
       order: order == null ? _value.order : order as Order,
       orderPlacedQuantity: orderPlacedQuantity == null
           ? _value.orderPlacedQuantity
@@ -1325,29 +1038,29 @@ final class _OrderLineCopyWith implements OrderLineCopyWith {
           : productVariant as ProductVariant,
       proratedLinePrice: proratedLinePrice == null
           ? _value.proratedLinePrice
-          : proratedLinePrice as ZfaMoney,
+          : proratedLinePrice as double,
       proratedLinePriceWithTax: proratedLinePriceWithTax == null
           ? _value.proratedLinePriceWithTax
-          : proratedLinePriceWithTax as ZfaMoney,
+          : proratedLinePriceWithTax as double,
       proratedUnitPrice: proratedUnitPrice == null
           ? _value.proratedUnitPrice
-          : proratedUnitPrice as ZfaMoney,
+          : proratedUnitPrice as double,
       proratedUnitPriceWithTax: proratedUnitPriceWithTax == null
           ? _value.proratedUnitPriceWithTax
-          : proratedUnitPriceWithTax as ZfaMoney,
+          : proratedUnitPriceWithTax as double,
       quantity: quantity == null ? _value.quantity : quantity as int,
       taxLines: taxLines == null ? _value.taxLines : taxLines as List<TaxLine>,
       taxRate: taxRate == null ? _value.taxRate : taxRate as double,
-      unitPrice: unitPrice == null ? _value.unitPrice : unitPrice as ZfaMoney,
+      unitPrice: unitPrice == null ? _value.unitPrice : unitPrice as double,
       unitPriceChangeSinceAdded: unitPriceChangeSinceAdded == null
           ? _value.unitPriceChangeSinceAdded
-          : unitPriceChangeSinceAdded as ZfaMoney,
+          : unitPriceChangeSinceAdded as double,
       unitPriceWithTax: unitPriceWithTax == null
           ? _value.unitPriceWithTax
-          : unitPriceWithTax as ZfaMoney,
+          : unitPriceWithTax as double,
       unitPriceWithTaxChangeSinceAdded: unitPriceWithTaxChangeSinceAdded == null
           ? _value.unitPriceWithTaxChangeSinceAdded
-          : unitPriceWithTaxChangeSinceAdded as ZfaMoney,
+          : unitPriceWithTaxChangeSinceAdded as double,
       updatedAt: updatedAt == null ? _value.updatedAt : updatedAt as DateTime,
     );
   }
@@ -1357,37 +1070,34 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
   OrderLinePatch({
     PatchValue<DateTime> createdAt = const PatchValue.unchanged(),
     PatchValue<Object?> customFields = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> discountedLinePrice = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> discountedLinePriceWithTax =
+    PatchValue<double> discountedLinePrice = const PatchValue.unchanged(),
+    PatchValue<double> discountedLinePriceWithTax =
         const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> discountedUnitPrice = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> discountedUnitPriceWithTax =
+    PatchValue<double> discountedUnitPrice = const PatchValue.unchanged(),
+    PatchValue<double> discountedUnitPriceWithTax =
         const PatchValue.unchanged(),
     PatchValue<List<Discount>> discounts = const PatchValue.unchanged(),
     PatchValue<Asset?> featuredAsset = const PatchValue.unchanged(),
     PatchValue<List<FulfillmentLine>?> fulfillmentLines =
         const PatchValue.unchanged(),
     PatchValue<String> id = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> linePrice = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> linePriceWithTax = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> lineTax = const PatchValue.unchanged(),
+    PatchValue<double> linePrice = const PatchValue.unchanged(),
+    PatchValue<double> linePriceWithTax = const PatchValue.unchanged(),
+    PatchValue<double> lineTax = const PatchValue.unchanged(),
     PatchValue<Order> order = const PatchValue.unchanged(),
     PatchValue<int> orderPlacedQuantity = const PatchValue.unchanged(),
     PatchValue<ProductVariant> productVariant = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> proratedLinePrice = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> proratedLinePriceWithTax =
-        const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> proratedUnitPrice = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> proratedUnitPriceWithTax =
-        const PatchValue.unchanged(),
+    PatchValue<double> proratedLinePrice = const PatchValue.unchanged(),
+    PatchValue<double> proratedLinePriceWithTax = const PatchValue.unchanged(),
+    PatchValue<double> proratedUnitPrice = const PatchValue.unchanged(),
+    PatchValue<double> proratedUnitPriceWithTax = const PatchValue.unchanged(),
     PatchValue<int> quantity = const PatchValue.unchanged(),
     PatchValue<List<TaxLine>> taxLines = const PatchValue.unchanged(),
     PatchValue<double> taxRate = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> unitPrice = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> unitPriceChangeSinceAdded =
-        const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> unitPriceWithTax = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> unitPriceWithTaxChangeSinceAdded =
+    PatchValue<double> unitPrice = const PatchValue.unchanged(),
+    PatchValue<double> unitPriceChangeSinceAdded = const PatchValue.unchanged(),
+    PatchValue<double> unitPriceWithTax = const PatchValue.unchanged(),
+    PatchValue<double> unitPriceWithTaxChangeSinceAdded =
         const PatchValue.unchanged(),
     PatchValue<DateTime> updatedAt = const PatchValue.unchanged(),
   }) : createdAt = createdAt,
@@ -1423,13 +1133,13 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
 
   final PatchValue<Object?> customFields;
 
-  final PatchValue<ZfaMoney> discountedLinePrice;
+  final PatchValue<double> discountedLinePrice;
 
-  final PatchValue<ZfaMoney> discountedLinePriceWithTax;
+  final PatchValue<double> discountedLinePriceWithTax;
 
-  final PatchValue<ZfaMoney> discountedUnitPrice;
+  final PatchValue<double> discountedUnitPrice;
 
-  final PatchValue<ZfaMoney> discountedUnitPriceWithTax;
+  final PatchValue<double> discountedUnitPriceWithTax;
 
   final PatchValue<List<Discount>> discounts;
 
@@ -1439,11 +1149,11 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
 
   final PatchValue<String> id;
 
-  final PatchValue<ZfaMoney> linePrice;
+  final PatchValue<double> linePrice;
 
-  final PatchValue<ZfaMoney> linePriceWithTax;
+  final PatchValue<double> linePriceWithTax;
 
-  final PatchValue<ZfaMoney> lineTax;
+  final PatchValue<double> lineTax;
 
   final PatchValue<Order> order;
 
@@ -1451,13 +1161,13 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
 
   final PatchValue<ProductVariant> productVariant;
 
-  final PatchValue<ZfaMoney> proratedLinePrice;
+  final PatchValue<double> proratedLinePrice;
 
-  final PatchValue<ZfaMoney> proratedLinePriceWithTax;
+  final PatchValue<double> proratedLinePriceWithTax;
 
-  final PatchValue<ZfaMoney> proratedUnitPrice;
+  final PatchValue<double> proratedUnitPrice;
 
-  final PatchValue<ZfaMoney> proratedUnitPriceWithTax;
+  final PatchValue<double> proratedUnitPriceWithTax;
 
   final PatchValue<int> quantity;
 
@@ -1465,13 +1175,13 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
 
   final PatchValue<double> taxRate;
 
-  final PatchValue<ZfaMoney> unitPrice;
+  final PatchValue<double> unitPrice;
 
-  final PatchValue<ZfaMoney> unitPriceChangeSinceAdded;
+  final PatchValue<double> unitPriceChangeSinceAdded;
 
-  final PatchValue<ZfaMoney> unitPriceWithTax;
+  final PatchValue<double> unitPriceWithTax;
 
-  final PatchValue<ZfaMoney> unitPriceWithTaxChangeSinceAdded;
+  final PatchValue<double> unitPriceWithTaxChangeSinceAdded;
 
   final PatchValue<DateTime> updatedAt;
 
@@ -1541,7 +1251,7 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
     );
   }
 
-  OrderLinePatch withDiscountedLinePrice(ZfaMoney value) {
+  OrderLinePatch withDiscountedLinePrice(double value) {
     return OrderLinePatch(
       createdAt: this.createdAt,
       customFields: this.customFields,
@@ -1574,7 +1284,7 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
     );
   }
 
-  OrderLinePatch withDiscountedLinePriceWithTax(ZfaMoney value) {
+  OrderLinePatch withDiscountedLinePriceWithTax(double value) {
     return OrderLinePatch(
       createdAt: this.createdAt,
       customFields: this.customFields,
@@ -1607,7 +1317,7 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
     );
   }
 
-  OrderLinePatch withDiscountedUnitPrice(ZfaMoney value) {
+  OrderLinePatch withDiscountedUnitPrice(double value) {
     return OrderLinePatch(
       createdAt: this.createdAt,
       customFields: this.customFields,
@@ -1640,7 +1350,7 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
     );
   }
 
-  OrderLinePatch withDiscountedUnitPriceWithTax(ZfaMoney value) {
+  OrderLinePatch withDiscountedUnitPriceWithTax(double value) {
     return OrderLinePatch(
       createdAt: this.createdAt,
       customFields: this.customFields,
@@ -1805,7 +1515,7 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
     );
   }
 
-  OrderLinePatch withLinePrice(ZfaMoney value) {
+  OrderLinePatch withLinePrice(double value) {
     return OrderLinePatch(
       createdAt: this.createdAt,
       customFields: this.customFields,
@@ -1838,7 +1548,7 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
     );
   }
 
-  OrderLinePatch withLinePriceWithTax(ZfaMoney value) {
+  OrderLinePatch withLinePriceWithTax(double value) {
     return OrderLinePatch(
       createdAt: this.createdAt,
       customFields: this.customFields,
@@ -1871,7 +1581,7 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
     );
   }
 
-  OrderLinePatch withLineTax(ZfaMoney value) {
+  OrderLinePatch withLineTax(double value) {
     return OrderLinePatch(
       createdAt: this.createdAt,
       customFields: this.customFields,
@@ -2003,7 +1713,7 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
     );
   }
 
-  OrderLinePatch withProratedLinePrice(ZfaMoney value) {
+  OrderLinePatch withProratedLinePrice(double value) {
     return OrderLinePatch(
       createdAt: this.createdAt,
       customFields: this.customFields,
@@ -2036,7 +1746,7 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
     );
   }
 
-  OrderLinePatch withProratedLinePriceWithTax(ZfaMoney value) {
+  OrderLinePatch withProratedLinePriceWithTax(double value) {
     return OrderLinePatch(
       createdAt: this.createdAt,
       customFields: this.customFields,
@@ -2069,7 +1779,7 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
     );
   }
 
-  OrderLinePatch withProratedUnitPrice(ZfaMoney value) {
+  OrderLinePatch withProratedUnitPrice(double value) {
     return OrderLinePatch(
       createdAt: this.createdAt,
       customFields: this.customFields,
@@ -2102,7 +1812,7 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
     );
   }
 
-  OrderLinePatch withProratedUnitPriceWithTax(ZfaMoney value) {
+  OrderLinePatch withProratedUnitPriceWithTax(double value) {
     return OrderLinePatch(
       createdAt: this.createdAt,
       customFields: this.customFields,
@@ -2234,7 +1944,7 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
     );
   }
 
-  OrderLinePatch withUnitPrice(ZfaMoney value) {
+  OrderLinePatch withUnitPrice(double value) {
     return OrderLinePatch(
       createdAt: this.createdAt,
       customFields: this.customFields,
@@ -2267,7 +1977,7 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
     );
   }
 
-  OrderLinePatch withUnitPriceChangeSinceAdded(ZfaMoney value) {
+  OrderLinePatch withUnitPriceChangeSinceAdded(double value) {
     return OrderLinePatch(
       createdAt: this.createdAt,
       customFields: this.customFields,
@@ -2300,7 +2010,7 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
     );
   }
 
-  OrderLinePatch withUnitPriceWithTax(ZfaMoney value) {
+  OrderLinePatch withUnitPriceWithTax(double value) {
     return OrderLinePatch(
       createdAt: this.createdAt,
       customFields: this.customFields,
@@ -2333,7 +2043,7 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
     );
   }
 
-  OrderLinePatch withUnitPriceWithTaxChangeSinceAdded(ZfaMoney value) {
+  OrderLinePatch withUnitPriceWithTaxChangeSinceAdded(double value) {
     return OrderLinePatch(
       createdAt: this.createdAt,
       customFields: this.customFields,
@@ -2981,20 +2691,20 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
         : const PatchValue<Object?>.unchanged();
     final patch_discountedLinePrice =
         previous.discountedLinePrice != next.discountedLinePrice
-        ? PatchValue<ZfaMoney>.set(next.discountedLinePrice)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.discountedLinePrice)
+        : const PatchValue<double>.unchanged();
     final patch_discountedLinePriceWithTax =
         previous.discountedLinePriceWithTax != next.discountedLinePriceWithTax
-        ? PatchValue<ZfaMoney>.set(next.discountedLinePriceWithTax)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.discountedLinePriceWithTax)
+        : const PatchValue<double>.unchanged();
     final patch_discountedUnitPrice =
         previous.discountedUnitPrice != next.discountedUnitPrice
-        ? PatchValue<ZfaMoney>.set(next.discountedUnitPrice)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.discountedUnitPrice)
+        : const PatchValue<double>.unchanged();
     final patch_discountedUnitPriceWithTax =
         previous.discountedUnitPriceWithTax != next.discountedUnitPriceWithTax
-        ? PatchValue<ZfaMoney>.set(next.discountedUnitPriceWithTax)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.discountedUnitPriceWithTax)
+        : const PatchValue<double>.unchanged();
     final patch_discounts =
         !zorphyCollectionEquals(previous.discounts, next.discounts)
         ? PatchValue<List<Discount>>.set(next.discounts)
@@ -3013,15 +2723,15 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
         ? PatchValue<String>.set(next.id)
         : const PatchValue<String>.unchanged();
     final patch_linePrice = previous.linePrice != next.linePrice
-        ? PatchValue<ZfaMoney>.set(next.linePrice)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.linePrice)
+        : const PatchValue<double>.unchanged();
     final patch_linePriceWithTax =
         previous.linePriceWithTax != next.linePriceWithTax
-        ? PatchValue<ZfaMoney>.set(next.linePriceWithTax)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.linePriceWithTax)
+        : const PatchValue<double>.unchanged();
     final patch_lineTax = previous.lineTax != next.lineTax
-        ? PatchValue<ZfaMoney>.set(next.lineTax)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.lineTax)
+        : const PatchValue<double>.unchanged();
     final patch_order = previous.order != next.order
         ? PatchValue<Order>.set(next.order)
         : const PatchValue<Order>.unchanged();
@@ -3034,20 +2744,20 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
         : const PatchValue<ProductVariant>.unchanged();
     final patch_proratedLinePrice =
         previous.proratedLinePrice != next.proratedLinePrice
-        ? PatchValue<ZfaMoney>.set(next.proratedLinePrice)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.proratedLinePrice)
+        : const PatchValue<double>.unchanged();
     final patch_proratedLinePriceWithTax =
         previous.proratedLinePriceWithTax != next.proratedLinePriceWithTax
-        ? PatchValue<ZfaMoney>.set(next.proratedLinePriceWithTax)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.proratedLinePriceWithTax)
+        : const PatchValue<double>.unchanged();
     final patch_proratedUnitPrice =
         previous.proratedUnitPrice != next.proratedUnitPrice
-        ? PatchValue<ZfaMoney>.set(next.proratedUnitPrice)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.proratedUnitPrice)
+        : const PatchValue<double>.unchanged();
     final patch_proratedUnitPriceWithTax =
         previous.proratedUnitPriceWithTax != next.proratedUnitPriceWithTax
-        ? PatchValue<ZfaMoney>.set(next.proratedUnitPriceWithTax)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.proratedUnitPriceWithTax)
+        : const PatchValue<double>.unchanged();
     final patch_quantity = previous.quantity != next.quantity
         ? PatchValue<int>.set(next.quantity)
         : const PatchValue<int>.unchanged();
@@ -3059,21 +2769,21 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
         ? PatchValue<double>.set(next.taxRate)
         : const PatchValue<double>.unchanged();
     final patch_unitPrice = previous.unitPrice != next.unitPrice
-        ? PatchValue<ZfaMoney>.set(next.unitPrice)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.unitPrice)
+        : const PatchValue<double>.unchanged();
     final patch_unitPriceChangeSinceAdded =
         previous.unitPriceChangeSinceAdded != next.unitPriceChangeSinceAdded
-        ? PatchValue<ZfaMoney>.set(next.unitPriceChangeSinceAdded)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.unitPriceChangeSinceAdded)
+        : const PatchValue<double>.unchanged();
     final patch_unitPriceWithTax =
         previous.unitPriceWithTax != next.unitPriceWithTax
-        ? PatchValue<ZfaMoney>.set(next.unitPriceWithTax)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.unitPriceWithTax)
+        : const PatchValue<double>.unchanged();
     final patch_unitPriceWithTaxChangeSinceAdded =
         previous.unitPriceWithTaxChangeSinceAdded !=
             next.unitPriceWithTaxChangeSinceAdded
-        ? PatchValue<ZfaMoney>.set(next.unitPriceWithTaxChangeSinceAdded)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.unitPriceWithTaxChangeSinceAdded)
+        : const PatchValue<double>.unchanged();
     final patch_updatedAt = previous.updatedAt != next.updatedAt
         ? PatchValue<DateTime>.set(next.updatedAt)
         : const PatchValue<DateTime>.unchanged();
@@ -3152,7 +2862,7 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
             : PatchValue<Object?>.set(customFieldsDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? discountedLinePriceValue;
+    PatchValue<double>? discountedLinePriceValue;
     if (ops != null && ops.containsKey('discountedLinePrice')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['discountedLinePrice'],
@@ -3160,17 +2870,17 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
         violations,
       );
       discountedLinePriceValue = (() {
-        final discountedLinePriceDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final discountedLinePriceDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/discountedLinePrice',
           violations,
         );
         return discountedLinePriceDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(discountedLinePriceDecoded);
+            : PatchValue<double>.set(discountedLinePriceDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? discountedLinePriceWithTaxValue;
+    PatchValue<double>? discountedLinePriceWithTaxValue;
     if (ops != null && ops.containsKey('discountedLinePriceWithTax')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['discountedLinePriceWithTax'],
@@ -3178,17 +2888,17 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
         violations,
       );
       discountedLinePriceWithTaxValue = (() {
-        final discountedLinePriceWithTaxDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final discountedLinePriceWithTaxDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/discountedLinePriceWithTax',
           violations,
         );
         return discountedLinePriceWithTaxDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(discountedLinePriceWithTaxDecoded);
+            : PatchValue<double>.set(discountedLinePriceWithTaxDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? discountedUnitPriceValue;
+    PatchValue<double>? discountedUnitPriceValue;
     if (ops != null && ops.containsKey('discountedUnitPrice')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['discountedUnitPrice'],
@@ -3196,17 +2906,17 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
         violations,
       );
       discountedUnitPriceValue = (() {
-        final discountedUnitPriceDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final discountedUnitPriceDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/discountedUnitPrice',
           violations,
         );
         return discountedUnitPriceDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(discountedUnitPriceDecoded);
+            : PatchValue<double>.set(discountedUnitPriceDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? discountedUnitPriceWithTaxValue;
+    PatchValue<double>? discountedUnitPriceWithTaxValue;
     if (ops != null && ops.containsKey('discountedUnitPriceWithTax')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['discountedUnitPriceWithTax'],
@@ -3214,14 +2924,14 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
         violations,
       );
       discountedUnitPriceWithTaxValue = (() {
-        final discountedUnitPriceWithTaxDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final discountedUnitPriceWithTaxDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/discountedUnitPriceWithTax',
           violations,
         );
         return discountedUnitPriceWithTaxDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(discountedUnitPriceWithTaxDecoded);
+            : PatchValue<double>.set(discountedUnitPriceWithTaxDecoded);
       })();
     }
     PatchValue<List<Discount>>? discountsValue;
@@ -3344,7 +3054,7 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
         return idDecoded == null ? null : PatchValue<String>.set(idDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? linePriceValue;
+    PatchValue<double>? linePriceValue;
     if (ops != null && ops.containsKey('linePrice')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['linePrice'],
@@ -3352,17 +3062,17 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
         violations,
       );
       linePriceValue = (() {
-        final linePriceDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final linePriceDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/linePrice',
           violations,
         );
         return linePriceDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(linePriceDecoded);
+            : PatchValue<double>.set(linePriceDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? linePriceWithTaxValue;
+    PatchValue<double>? linePriceWithTaxValue;
     if (ops != null && ops.containsKey('linePriceWithTax')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['linePriceWithTax'],
@@ -3370,17 +3080,17 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
         violations,
       );
       linePriceWithTaxValue = (() {
-        final linePriceWithTaxDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final linePriceWithTaxDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/linePriceWithTax',
           violations,
         );
         return linePriceWithTaxDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(linePriceWithTaxDecoded);
+            : PatchValue<double>.set(linePriceWithTaxDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? lineTaxValue;
+    PatchValue<double>? lineTaxValue;
     if (ops != null && ops.containsKey('lineTax')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['lineTax'],
@@ -3388,14 +3098,14 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
         violations,
       );
       lineTaxValue = (() {
-        final lineTaxDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final lineTaxDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/lineTax',
           violations,
         );
         return lineTaxDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(lineTaxDecoded);
+            : PatchValue<double>.set(lineTaxDecoded);
       })();
     }
     PatchValue<Order>? orderValue;
@@ -3476,7 +3186,7 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
             : PatchValue<ProductVariant>.set(productVariantDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? proratedLinePriceValue;
+    PatchValue<double>? proratedLinePriceValue;
     if (ops != null && ops.containsKey('proratedLinePrice')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['proratedLinePrice'],
@@ -3484,17 +3194,17 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
         violations,
       );
       proratedLinePriceValue = (() {
-        final proratedLinePriceDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final proratedLinePriceDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/proratedLinePrice',
           violations,
         );
         return proratedLinePriceDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(proratedLinePriceDecoded);
+            : PatchValue<double>.set(proratedLinePriceDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? proratedLinePriceWithTaxValue;
+    PatchValue<double>? proratedLinePriceWithTaxValue;
     if (ops != null && ops.containsKey('proratedLinePriceWithTax')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['proratedLinePriceWithTax'],
@@ -3502,17 +3212,17 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
         violations,
       );
       proratedLinePriceWithTaxValue = (() {
-        final proratedLinePriceWithTaxDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final proratedLinePriceWithTaxDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/proratedLinePriceWithTax',
           violations,
         );
         return proratedLinePriceWithTaxDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(proratedLinePriceWithTaxDecoded);
+            : PatchValue<double>.set(proratedLinePriceWithTaxDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? proratedUnitPriceValue;
+    PatchValue<double>? proratedUnitPriceValue;
     if (ops != null && ops.containsKey('proratedUnitPrice')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['proratedUnitPrice'],
@@ -3520,17 +3230,17 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
         violations,
       );
       proratedUnitPriceValue = (() {
-        final proratedUnitPriceDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final proratedUnitPriceDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/proratedUnitPrice',
           violations,
         );
         return proratedUnitPriceDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(proratedUnitPriceDecoded);
+            : PatchValue<double>.set(proratedUnitPriceDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? proratedUnitPriceWithTaxValue;
+    PatchValue<double>? proratedUnitPriceWithTaxValue;
     if (ops != null && ops.containsKey('proratedUnitPriceWithTax')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['proratedUnitPriceWithTax'],
@@ -3538,14 +3248,14 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
         violations,
       );
       proratedUnitPriceWithTaxValue = (() {
-        final proratedUnitPriceWithTaxDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final proratedUnitPriceWithTaxDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/proratedUnitPriceWithTax',
           violations,
         );
         return proratedUnitPriceWithTaxDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(proratedUnitPriceWithTaxDecoded);
+            : PatchValue<double>.set(proratedUnitPriceWithTaxDecoded);
       })();
     }
     PatchValue<int>? quantityValue;
@@ -3618,7 +3328,7 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
             : PatchValue<double>.set(taxRateDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? unitPriceValue;
+    PatchValue<double>? unitPriceValue;
     if (ops != null && ops.containsKey('unitPrice')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['unitPrice'],
@@ -3626,17 +3336,17 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
         violations,
       );
       unitPriceValue = (() {
-        final unitPriceDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final unitPriceDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/unitPrice',
           violations,
         );
         return unitPriceDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(unitPriceDecoded);
+            : PatchValue<double>.set(unitPriceDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? unitPriceChangeSinceAddedValue;
+    PatchValue<double>? unitPriceChangeSinceAddedValue;
     if (ops != null && ops.containsKey('unitPriceChangeSinceAdded')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['unitPriceChangeSinceAdded'],
@@ -3644,17 +3354,17 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
         violations,
       );
       unitPriceChangeSinceAddedValue = (() {
-        final unitPriceChangeSinceAddedDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final unitPriceChangeSinceAddedDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/unitPriceChangeSinceAdded',
           violations,
         );
         return unitPriceChangeSinceAddedDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(unitPriceChangeSinceAddedDecoded);
+            : PatchValue<double>.set(unitPriceChangeSinceAddedDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? unitPriceWithTaxValue;
+    PatchValue<double>? unitPriceWithTaxValue;
     if (ops != null && ops.containsKey('unitPriceWithTax')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['unitPriceWithTax'],
@@ -3662,17 +3372,17 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
         violations,
       );
       unitPriceWithTaxValue = (() {
-        final unitPriceWithTaxDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final unitPriceWithTaxDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/unitPriceWithTax',
           violations,
         );
         return unitPriceWithTaxDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(unitPriceWithTaxDecoded);
+            : PatchValue<double>.set(unitPriceWithTaxDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? unitPriceWithTaxChangeSinceAddedValue;
+    PatchValue<double>? unitPriceWithTaxChangeSinceAddedValue;
     if (ops != null && ops.containsKey('unitPriceWithTaxChangeSinceAdded')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['unitPriceWithTaxChangeSinceAdded'],
@@ -3681,14 +3391,14 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
       );
       unitPriceWithTaxChangeSinceAddedValue = (() {
         final unitPriceWithTaxChangeSinceAddedDecoded =
-            ZorphyPatchWire.as<ZfaMoney>(
+            ZorphyPatchWire.asDouble(
               rawValue,
               '$prefix/unitPriceWithTaxChangeSinceAdded',
               violations,
             );
         return unitPriceWithTaxChangeSinceAddedDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(unitPriceWithTaxChangeSinceAddedDecoded);
+            : PatchValue<double>.set(unitPriceWithTaxChangeSinceAddedDecoded);
       })();
     }
     PatchValue<DateTime>? updatedAtValue;
@@ -3721,15 +3431,15 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
         customFields:
             customFieldsValue ?? const PatchValue<Object?>.unchanged(),
         discountedLinePrice:
-            discountedLinePriceValue ?? const PatchValue<ZfaMoney>.unchanged(),
+            discountedLinePriceValue ?? const PatchValue<double>.unchanged(),
         discountedLinePriceWithTax:
             discountedLinePriceWithTaxValue ??
-            const PatchValue<ZfaMoney>.unchanged(),
+            const PatchValue<double>.unchanged(),
         discountedUnitPrice:
-            discountedUnitPriceValue ?? const PatchValue<ZfaMoney>.unchanged(),
+            discountedUnitPriceValue ?? const PatchValue<double>.unchanged(),
         discountedUnitPriceWithTax:
             discountedUnitPriceWithTaxValue ??
-            const PatchValue<ZfaMoney>.unchanged(),
+            const PatchValue<double>.unchanged(),
         discounts:
             discountsValue ?? const PatchValue<List<Discount>>.unchanged(),
         featuredAsset:
@@ -3738,37 +3448,37 @@ final class OrderLinePatch implements ZorphyPatch<OrderLine> {
             fulfillmentLinesValue ??
             const PatchValue<List<FulfillmentLine>?>.unchanged(),
         id: idValue ?? const PatchValue<String>.unchanged(),
-        linePrice: linePriceValue ?? const PatchValue<ZfaMoney>.unchanged(),
+        linePrice: linePriceValue ?? const PatchValue<double>.unchanged(),
         linePriceWithTax:
-            linePriceWithTaxValue ?? const PatchValue<ZfaMoney>.unchanged(),
-        lineTax: lineTaxValue ?? const PatchValue<ZfaMoney>.unchanged(),
+            linePriceWithTaxValue ?? const PatchValue<double>.unchanged(),
+        lineTax: lineTaxValue ?? const PatchValue<double>.unchanged(),
         order: orderValue ?? const PatchValue<Order>.unchanged(),
         orderPlacedQuantity:
             orderPlacedQuantityValue ?? const PatchValue<int>.unchanged(),
         productVariant:
             productVariantValue ?? const PatchValue<ProductVariant>.unchanged(),
         proratedLinePrice:
-            proratedLinePriceValue ?? const PatchValue<ZfaMoney>.unchanged(),
+            proratedLinePriceValue ?? const PatchValue<double>.unchanged(),
         proratedLinePriceWithTax:
             proratedLinePriceWithTaxValue ??
-            const PatchValue<ZfaMoney>.unchanged(),
+            const PatchValue<double>.unchanged(),
         proratedUnitPrice:
-            proratedUnitPriceValue ?? const PatchValue<ZfaMoney>.unchanged(),
+            proratedUnitPriceValue ?? const PatchValue<double>.unchanged(),
         proratedUnitPriceWithTax:
             proratedUnitPriceWithTaxValue ??
-            const PatchValue<ZfaMoney>.unchanged(),
+            const PatchValue<double>.unchanged(),
         quantity: quantityValue ?? const PatchValue<int>.unchanged(),
         taxLines: taxLinesValue ?? const PatchValue<List<TaxLine>>.unchanged(),
         taxRate: taxRateValue ?? const PatchValue<double>.unchanged(),
-        unitPrice: unitPriceValue ?? const PatchValue<ZfaMoney>.unchanged(),
+        unitPrice: unitPriceValue ?? const PatchValue<double>.unchanged(),
         unitPriceChangeSinceAdded:
             unitPriceChangeSinceAddedValue ??
-            const PatchValue<ZfaMoney>.unchanged(),
+            const PatchValue<double>.unchanged(),
         unitPriceWithTax:
-            unitPriceWithTaxValue ?? const PatchValue<ZfaMoney>.unchanged(),
+            unitPriceWithTaxValue ?? const PatchValue<double>.unchanged(),
         unitPriceWithTaxChangeSinceAdded:
             unitPriceWithTaxChangeSinceAddedValue ??
-            const PatchValue<ZfaMoney>.unchanged(),
+            const PatchValue<double>.unchanged(),
         updatedAt: updatedAtValue ?? const PatchValue<DateTime>.unchanged(),
       ),
     );
@@ -3784,8 +3494,39 @@ class OrderLineMockData {
         'OrderLineMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
       );
     }
-    throw UnsupportedError(
-      'OrderLineMockData has no seedable value: discountedLinePrice is ZfaMoney, which this emitter cannot seed',
+    return OrderLine.fromTrusted(
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      discountedLinePrice: (seed % 97 + 365).toDouble() + 0.5,
+      discountedLinePriceWithTax: (seed % 97 + 168).toDouble() + 0.5,
+      discountedUnitPrice: (seed % 97 + 749).toDouble() + 0.5,
+      discountedUnitPriceWithTax: (seed % 97 + 792).toDouble() + 0.5,
+      discounts: [?DiscountMockData.maybeSingle(seed: seed, depth: depth + 1)],
+      featuredAsset: AssetMockData.maybeSingle(seed: seed, depth: depth + 1),
+      fulfillmentLines: [
+        ?FulfillmentLineMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
+      id: 'id-${seed}',
+      linePrice: (seed % 97 + 373).toDouble() + 0.5,
+      linePriceWithTax: (seed % 97 + 56).toDouble() + 0.5,
+      lineTax: (seed % 97 + 455).toDouble() + 0.5,
+      order: OrderMockData.single(seed: seed, depth: depth + 1),
+      orderPlacedQuantity: seed % 97 + 598,
+      productVariant: ProductVariantMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      proratedLinePrice: (seed % 97 + 766).toDouble() + 0.5,
+      proratedLinePriceWithTax: (seed % 97 + 679).toDouble() + 0.5,
+      proratedUnitPrice: (seed % 97 + 150).toDouble() + 0.5,
+      proratedUnitPriceWithTax: (seed % 97 + 303).toDouble() + 0.5,
+      quantity: seed % 97 + 555,
+      taxLines: [?TaxLineMockData.maybeSingle(seed: seed, depth: depth + 1)],
+      taxRate: (seed % 97 + 939).toDouble() + 0.5,
+      unitPrice: (seed % 97 + 757).toDouble() + 0.5,
+      unitPriceChangeSinceAdded: (seed % 97 + 923).toDouble() + 0.5,
+      unitPriceWithTax: (seed % 97 + 680).toDouble() + 0.5,
+      unitPriceWithTaxChangeSinceAdded: (seed % 97 + 886).toDouble() + 0.5,
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
     );
   }
 
@@ -3806,10 +3547,33 @@ class OrderLineMockData {
     patch = patch.withCreatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
     );
+    patch = patch.withDiscountedLinePrice((0 % 97 + 365).toDouble() + 0.5);
+    patch = patch.withDiscountedLinePriceWithTax(
+      (0 % 97 + 168).toDouble() + 0.5,
+    );
+    patch = patch.withDiscountedUnitPrice((0 % 97 + 749).toDouble() + 0.5);
+    patch = patch.withDiscountedUnitPriceWithTax(
+      (0 % 97 + 792).toDouble() + 0.5,
+    );
     patch = patch.withId('id-${0}');
+    patch = patch.withLinePrice((0 % 97 + 373).toDouble() + 0.5);
+    patch = patch.withLinePriceWithTax((0 % 97 + 56).toDouble() + 0.5);
+    patch = patch.withLineTax((0 % 97 + 455).toDouble() + 0.5);
     patch = patch.withOrderPlacedQuantity(0 % 97 + 598);
+    patch = patch.withProratedLinePrice((0 % 97 + 766).toDouble() + 0.5);
+    patch = patch.withProratedLinePriceWithTax((0 % 97 + 679).toDouble() + 0.5);
+    patch = patch.withProratedUnitPrice((0 % 97 + 150).toDouble() + 0.5);
+    patch = patch.withProratedUnitPriceWithTax((0 % 97 + 303).toDouble() + 0.5);
     patch = patch.withQuantity(0 % 97 + 555);
     patch = patch.withTaxRate((0 % 97 + 939).toDouble() + 0.5);
+    patch = patch.withUnitPrice((0 % 97 + 757).toDouble() + 0.5);
+    patch = patch.withUnitPriceChangeSinceAdded(
+      (0 % 97 + 923).toDouble() + 0.5,
+    );
+    patch = patch.withUnitPriceWithTax((0 % 97 + 680).toDouble() + 0.5);
+    patch = patch.withUnitPriceWithTaxChangeSinceAdded(
+      (0 % 97 + 886).toDouble() + 0.5,
+    );
     patch = patch.withUpdatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
     );
@@ -3831,11 +3595,25 @@ class OrderLineWireFixtures {
     maps.add(Map<String, Object?>.of(base)..['createdAt'] = 'not-a-datetime');
     maps.add(Map<String, Object?>.of(base)..remove('discountedLinePrice'));
     maps.add(
+      Map<String, Object?>.of(base)..['discountedLinePrice'] = 'not-a-number',
+    );
+    maps.add(
       Map<String, Object?>.of(base)..remove('discountedLinePriceWithTax'),
+    );
+    maps.add(
+      Map<String, Object?>.of(base)
+        ..['discountedLinePriceWithTax'] = 'not-a-number',
     );
     maps.add(Map<String, Object?>.of(base)..remove('discountedUnitPrice'));
     maps.add(
+      Map<String, Object?>.of(base)..['discountedUnitPrice'] = 'not-a-number',
+    );
+    maps.add(
       Map<String, Object?>.of(base)..remove('discountedUnitPriceWithTax'),
+    );
+    maps.add(
+      Map<String, Object?>.of(base)
+        ..['discountedUnitPriceWithTax'] = 'not-a-number',
     );
     maps.add(Map<String, Object?>.of(base)..remove('discounts'));
     maps.add(Map<String, Object?>.of(base)..['discounts'] = 'not-a-list');
@@ -3845,8 +3623,13 @@ class OrderLineWireFixtures {
     maps.add(Map<String, Object?>.of(base)..remove('id'));
     maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
     maps.add(Map<String, Object?>.of(base)..remove('linePrice'));
+    maps.add(Map<String, Object?>.of(base)..['linePrice'] = 'not-a-number');
     maps.add(Map<String, Object?>.of(base)..remove('linePriceWithTax'));
+    maps.add(
+      Map<String, Object?>.of(base)..['linePriceWithTax'] = 'not-a-number',
+    );
     maps.add(Map<String, Object?>.of(base)..remove('lineTax'));
+    maps.add(Map<String, Object?>.of(base)..['lineTax'] = 'not-a-number');
     maps.add(Map<String, Object?>.of(base)..remove('order'));
     maps.add(Map<String, Object?>.of(base)..remove('orderPlacedQuantity'));
     maps.add(
@@ -3854,9 +3637,23 @@ class OrderLineWireFixtures {
     );
     maps.add(Map<String, Object?>.of(base)..remove('productVariant'));
     maps.add(Map<String, Object?>.of(base)..remove('proratedLinePrice'));
+    maps.add(
+      Map<String, Object?>.of(base)..['proratedLinePrice'] = 'not-a-number',
+    );
     maps.add(Map<String, Object?>.of(base)..remove('proratedLinePriceWithTax'));
+    maps.add(
+      Map<String, Object?>.of(base)
+        ..['proratedLinePriceWithTax'] = 'not-a-number',
+    );
     maps.add(Map<String, Object?>.of(base)..remove('proratedUnitPrice'));
+    maps.add(
+      Map<String, Object?>.of(base)..['proratedUnitPrice'] = 'not-a-number',
+    );
     maps.add(Map<String, Object?>.of(base)..remove('proratedUnitPriceWithTax'));
+    maps.add(
+      Map<String, Object?>.of(base)
+        ..['proratedUnitPriceWithTax'] = 'not-a-number',
+    );
     maps.add(Map<String, Object?>.of(base)..remove('quantity'));
     maps.add(Map<String, Object?>.of(base)..['quantity'] = 'not-an-int');
     maps.add(Map<String, Object?>.of(base)..remove('taxLines'));
@@ -3864,12 +3661,24 @@ class OrderLineWireFixtures {
     maps.add(Map<String, Object?>.of(base)..remove('taxRate'));
     maps.add(Map<String, Object?>.of(base)..['taxRate'] = 'not-a-number');
     maps.add(Map<String, Object?>.of(base)..remove('unitPrice'));
+    maps.add(Map<String, Object?>.of(base)..['unitPrice'] = 'not-a-number');
     maps.add(
       Map<String, Object?>.of(base)..remove('unitPriceChangeSinceAdded'),
     );
+    maps.add(
+      Map<String, Object?>.of(base)
+        ..['unitPriceChangeSinceAdded'] = 'not-a-number',
+    );
     maps.add(Map<String, Object?>.of(base)..remove('unitPriceWithTax'));
     maps.add(
+      Map<String, Object?>.of(base)..['unitPriceWithTax'] = 'not-a-number',
+    );
+    maps.add(
       Map<String, Object?>.of(base)..remove('unitPriceWithTaxChangeSinceAdded'),
+    );
+    maps.add(
+      Map<String, Object?>.of(base)
+        ..['unitPriceWithTaxChangeSinceAdded'] = 'not-a-number',
     );
     maps.add(Map<String, Object?>.of(base)..remove('updatedAt'));
     maps.add(Map<String, Object?>.of(base)..['updatedAt'] = 'not-a-datetime');
@@ -4031,60 +3840,60 @@ final class OrderLineLenses {
   static OrderLine _setCustomFields(OrderLine root, Object? value) =>
       root.copyWith(customFields: value);
 
-  ZorphyLens<OrderLine, ZfaMoney> get discountedLinePrice =>
-      const ZorphyLens<OrderLine, ZfaMoney>(
+  ZorphyLens<OrderLine, double> get discountedLinePrice =>
+      const ZorphyLens<OrderLine, double>(
         path: OrderLine.discountedLinePricePointer,
         get: _getDiscountedLinePrice,
         set: _setDiscountedLinePrice,
       );
 
-  static ZfaMoney _getDiscountedLinePrice(OrderLine root) =>
+  static double _getDiscountedLinePrice(OrderLine root) =>
       root.discountedLinePrice;
 
-  static OrderLine _setDiscountedLinePrice(OrderLine root, ZfaMoney value) =>
+  static OrderLine _setDiscountedLinePrice(OrderLine root, double value) =>
       root.copyWith(discountedLinePrice: value);
 
-  ZorphyLens<OrderLine, ZfaMoney> get discountedLinePriceWithTax =>
-      const ZorphyLens<OrderLine, ZfaMoney>(
+  ZorphyLens<OrderLine, double> get discountedLinePriceWithTax =>
+      const ZorphyLens<OrderLine, double>(
         path: OrderLine.discountedLinePriceWithTaxPointer,
         get: _getDiscountedLinePriceWithTax,
         set: _setDiscountedLinePriceWithTax,
       );
 
-  static ZfaMoney _getDiscountedLinePriceWithTax(OrderLine root) =>
+  static double _getDiscountedLinePriceWithTax(OrderLine root) =>
       root.discountedLinePriceWithTax;
 
   static OrderLine _setDiscountedLinePriceWithTax(
     OrderLine root,
-    ZfaMoney value,
+    double value,
   ) => root.copyWith(discountedLinePriceWithTax: value);
 
-  ZorphyLens<OrderLine, ZfaMoney> get discountedUnitPrice =>
-      const ZorphyLens<OrderLine, ZfaMoney>(
+  ZorphyLens<OrderLine, double> get discountedUnitPrice =>
+      const ZorphyLens<OrderLine, double>(
         path: OrderLine.discountedUnitPricePointer,
         get: _getDiscountedUnitPrice,
         set: _setDiscountedUnitPrice,
       );
 
-  static ZfaMoney _getDiscountedUnitPrice(OrderLine root) =>
+  static double _getDiscountedUnitPrice(OrderLine root) =>
       root.discountedUnitPrice;
 
-  static OrderLine _setDiscountedUnitPrice(OrderLine root, ZfaMoney value) =>
+  static OrderLine _setDiscountedUnitPrice(OrderLine root, double value) =>
       root.copyWith(discountedUnitPrice: value);
 
-  ZorphyLens<OrderLine, ZfaMoney> get discountedUnitPriceWithTax =>
-      const ZorphyLens<OrderLine, ZfaMoney>(
+  ZorphyLens<OrderLine, double> get discountedUnitPriceWithTax =>
+      const ZorphyLens<OrderLine, double>(
         path: OrderLine.discountedUnitPriceWithTaxPointer,
         get: _getDiscountedUnitPriceWithTax,
         set: _setDiscountedUnitPriceWithTax,
       );
 
-  static ZfaMoney _getDiscountedUnitPriceWithTax(OrderLine root) =>
+  static double _getDiscountedUnitPriceWithTax(OrderLine root) =>
       root.discountedUnitPriceWithTax;
 
   static OrderLine _setDiscountedUnitPriceWithTax(
     OrderLine root,
-    ZfaMoney value,
+    double value,
   ) => root.copyWith(discountedUnitPriceWithTax: value);
 
   ZorphyLens<OrderLine, List<Discount>> get discounts =>
@@ -4137,40 +3946,40 @@ final class OrderLineLenses {
   static OrderLine _setId(OrderLine root, String value) =>
       root.copyWith(id: value);
 
-  ZorphyLens<OrderLine, ZfaMoney> get linePrice =>
-      const ZorphyLens<OrderLine, ZfaMoney>(
+  ZorphyLens<OrderLine, double> get linePrice =>
+      const ZorphyLens<OrderLine, double>(
         path: OrderLine.linePricePointer,
         get: _getLinePrice,
         set: _setLinePrice,
       );
 
-  static ZfaMoney _getLinePrice(OrderLine root) => root.linePrice;
+  static double _getLinePrice(OrderLine root) => root.linePrice;
 
-  static OrderLine _setLinePrice(OrderLine root, ZfaMoney value) =>
+  static OrderLine _setLinePrice(OrderLine root, double value) =>
       root.copyWith(linePrice: value);
 
-  ZorphyLens<OrderLine, ZfaMoney> get linePriceWithTax =>
-      const ZorphyLens<OrderLine, ZfaMoney>(
+  ZorphyLens<OrderLine, double> get linePriceWithTax =>
+      const ZorphyLens<OrderLine, double>(
         path: OrderLine.linePriceWithTaxPointer,
         get: _getLinePriceWithTax,
         set: _setLinePriceWithTax,
       );
 
-  static ZfaMoney _getLinePriceWithTax(OrderLine root) => root.linePriceWithTax;
+  static double _getLinePriceWithTax(OrderLine root) => root.linePriceWithTax;
 
-  static OrderLine _setLinePriceWithTax(OrderLine root, ZfaMoney value) =>
+  static OrderLine _setLinePriceWithTax(OrderLine root, double value) =>
       root.copyWith(linePriceWithTax: value);
 
-  ZorphyLens<OrderLine, ZfaMoney> get lineTax =>
-      const ZorphyLens<OrderLine, ZfaMoney>(
+  ZorphyLens<OrderLine, double> get lineTax =>
+      const ZorphyLens<OrderLine, double>(
         path: OrderLine.lineTaxPointer,
         get: _getLineTax,
         set: _setLineTax,
       );
 
-  static ZfaMoney _getLineTax(OrderLine root) => root.lineTax;
+  static double _getLineTax(OrderLine root) => root.lineTax;
 
-  static OrderLine _setLineTax(OrderLine root, ZfaMoney value) =>
+  static OrderLine _setLineTax(OrderLine root, double value) =>
       root.copyWith(lineTax: value);
 
   ZorphyLens<OrderLine, Order> get order => const ZorphyLens<OrderLine, Order>(
@@ -4210,61 +4019,55 @@ final class OrderLineLenses {
   static OrderLine _setProductVariant(OrderLine root, ProductVariant value) =>
       root.copyWith(productVariant: value);
 
-  ZorphyLens<OrderLine, ZfaMoney> get proratedLinePrice =>
-      const ZorphyLens<OrderLine, ZfaMoney>(
+  ZorphyLens<OrderLine, double> get proratedLinePrice =>
+      const ZorphyLens<OrderLine, double>(
         path: OrderLine.proratedLinePricePointer,
         get: _getProratedLinePrice,
         set: _setProratedLinePrice,
       );
 
-  static ZfaMoney _getProratedLinePrice(OrderLine root) =>
-      root.proratedLinePrice;
+  static double _getProratedLinePrice(OrderLine root) => root.proratedLinePrice;
 
-  static OrderLine _setProratedLinePrice(OrderLine root, ZfaMoney value) =>
+  static OrderLine _setProratedLinePrice(OrderLine root, double value) =>
       root.copyWith(proratedLinePrice: value);
 
-  ZorphyLens<OrderLine, ZfaMoney> get proratedLinePriceWithTax =>
-      const ZorphyLens<OrderLine, ZfaMoney>(
+  ZorphyLens<OrderLine, double> get proratedLinePriceWithTax =>
+      const ZorphyLens<OrderLine, double>(
         path: OrderLine.proratedLinePriceWithTaxPointer,
         get: _getProratedLinePriceWithTax,
         set: _setProratedLinePriceWithTax,
       );
 
-  static ZfaMoney _getProratedLinePriceWithTax(OrderLine root) =>
+  static double _getProratedLinePriceWithTax(OrderLine root) =>
       root.proratedLinePriceWithTax;
 
-  static OrderLine _setProratedLinePriceWithTax(
-    OrderLine root,
-    ZfaMoney value,
-  ) => root.copyWith(proratedLinePriceWithTax: value);
+  static OrderLine _setProratedLinePriceWithTax(OrderLine root, double value) =>
+      root.copyWith(proratedLinePriceWithTax: value);
 
-  ZorphyLens<OrderLine, ZfaMoney> get proratedUnitPrice =>
-      const ZorphyLens<OrderLine, ZfaMoney>(
+  ZorphyLens<OrderLine, double> get proratedUnitPrice =>
+      const ZorphyLens<OrderLine, double>(
         path: OrderLine.proratedUnitPricePointer,
         get: _getProratedUnitPrice,
         set: _setProratedUnitPrice,
       );
 
-  static ZfaMoney _getProratedUnitPrice(OrderLine root) =>
-      root.proratedUnitPrice;
+  static double _getProratedUnitPrice(OrderLine root) => root.proratedUnitPrice;
 
-  static OrderLine _setProratedUnitPrice(OrderLine root, ZfaMoney value) =>
+  static OrderLine _setProratedUnitPrice(OrderLine root, double value) =>
       root.copyWith(proratedUnitPrice: value);
 
-  ZorphyLens<OrderLine, ZfaMoney> get proratedUnitPriceWithTax =>
-      const ZorphyLens<OrderLine, ZfaMoney>(
+  ZorphyLens<OrderLine, double> get proratedUnitPriceWithTax =>
+      const ZorphyLens<OrderLine, double>(
         path: OrderLine.proratedUnitPriceWithTaxPointer,
         get: _getProratedUnitPriceWithTax,
         set: _setProratedUnitPriceWithTax,
       );
 
-  static ZfaMoney _getProratedUnitPriceWithTax(OrderLine root) =>
+  static double _getProratedUnitPriceWithTax(OrderLine root) =>
       root.proratedUnitPriceWithTax;
 
-  static OrderLine _setProratedUnitPriceWithTax(
-    OrderLine root,
-    ZfaMoney value,
-  ) => root.copyWith(proratedUnitPriceWithTax: value);
+  static OrderLine _setProratedUnitPriceWithTax(OrderLine root, double value) =>
+      root.copyWith(proratedUnitPriceWithTax: value);
 
   ZorphyLens<OrderLine, int> get quantity => const ZorphyLens<OrderLine, int>(
     path: OrderLine.quantityPointer,
@@ -4301,58 +4104,58 @@ final class OrderLineLenses {
   static OrderLine _setTaxRate(OrderLine root, double value) =>
       root.copyWith(taxRate: value);
 
-  ZorphyLens<OrderLine, ZfaMoney> get unitPrice =>
-      const ZorphyLens<OrderLine, ZfaMoney>(
+  ZorphyLens<OrderLine, double> get unitPrice =>
+      const ZorphyLens<OrderLine, double>(
         path: OrderLine.unitPricePointer,
         get: _getUnitPrice,
         set: _setUnitPrice,
       );
 
-  static ZfaMoney _getUnitPrice(OrderLine root) => root.unitPrice;
+  static double _getUnitPrice(OrderLine root) => root.unitPrice;
 
-  static OrderLine _setUnitPrice(OrderLine root, ZfaMoney value) =>
+  static OrderLine _setUnitPrice(OrderLine root, double value) =>
       root.copyWith(unitPrice: value);
 
-  ZorphyLens<OrderLine, ZfaMoney> get unitPriceChangeSinceAdded =>
-      const ZorphyLens<OrderLine, ZfaMoney>(
+  ZorphyLens<OrderLine, double> get unitPriceChangeSinceAdded =>
+      const ZorphyLens<OrderLine, double>(
         path: OrderLine.unitPriceChangeSinceAddedPointer,
         get: _getUnitPriceChangeSinceAdded,
         set: _setUnitPriceChangeSinceAdded,
       );
 
-  static ZfaMoney _getUnitPriceChangeSinceAdded(OrderLine root) =>
+  static double _getUnitPriceChangeSinceAdded(OrderLine root) =>
       root.unitPriceChangeSinceAdded;
 
   static OrderLine _setUnitPriceChangeSinceAdded(
     OrderLine root,
-    ZfaMoney value,
+    double value,
   ) => root.copyWith(unitPriceChangeSinceAdded: value);
 
-  ZorphyLens<OrderLine, ZfaMoney> get unitPriceWithTax =>
-      const ZorphyLens<OrderLine, ZfaMoney>(
+  ZorphyLens<OrderLine, double> get unitPriceWithTax =>
+      const ZorphyLens<OrderLine, double>(
         path: OrderLine.unitPriceWithTaxPointer,
         get: _getUnitPriceWithTax,
         set: _setUnitPriceWithTax,
       );
 
-  static ZfaMoney _getUnitPriceWithTax(OrderLine root) => root.unitPriceWithTax;
+  static double _getUnitPriceWithTax(OrderLine root) => root.unitPriceWithTax;
 
-  static OrderLine _setUnitPriceWithTax(OrderLine root, ZfaMoney value) =>
+  static OrderLine _setUnitPriceWithTax(OrderLine root, double value) =>
       root.copyWith(unitPriceWithTax: value);
 
-  ZorphyLens<OrderLine, ZfaMoney> get unitPriceWithTaxChangeSinceAdded =>
-      const ZorphyLens<OrderLine, ZfaMoney>(
+  ZorphyLens<OrderLine, double> get unitPriceWithTaxChangeSinceAdded =>
+      const ZorphyLens<OrderLine, double>(
         path: OrderLine.unitPriceWithTaxChangeSinceAddedPointer,
         get: _getUnitPriceWithTaxChangeSinceAdded,
         set: _setUnitPriceWithTaxChangeSinceAdded,
       );
 
-  static ZfaMoney _getUnitPriceWithTaxChangeSinceAdded(OrderLine root) =>
+  static double _getUnitPriceWithTaxChangeSinceAdded(OrderLine root) =>
       root.unitPriceWithTaxChangeSinceAdded;
 
   static OrderLine _setUnitPriceWithTaxChangeSinceAdded(
     OrderLine root,
-    ZfaMoney value,
+    double value,
   ) => root.copyWith(unitPriceWithTaxChangeSinceAdded: value);
 
   ZorphyLens<OrderLine, DateTime> get updatedAt =>
@@ -4394,8 +4197,8 @@ abstract final class OrderLineFields {
         set: _setCustomFields,
       );
 
-  static const ZorphyField<OrderLine, ZfaMoney> discountedLinePrice =
-      ZorphyField<OrderLine, ZfaMoney>(
+  static const ZorphyField<OrderLine, double> discountedLinePrice =
+      ZorphyField<OrderLine, double>(
         name: 'discountedLinePrice',
         jsonKey: 'discountedLinePrice',
         pointer: OrderLine.discountedLinePricePointer,
@@ -4403,8 +4206,8 @@ abstract final class OrderLineFields {
         set: _setDiscountedLinePrice,
       );
 
-  static const ZorphyField<OrderLine, ZfaMoney> discountedLinePriceWithTax =
-      ZorphyField<OrderLine, ZfaMoney>(
+  static const ZorphyField<OrderLine, double> discountedLinePriceWithTax =
+      ZorphyField<OrderLine, double>(
         name: 'discountedLinePriceWithTax',
         jsonKey: 'discountedLinePriceWithTax',
         pointer: OrderLine.discountedLinePriceWithTaxPointer,
@@ -4412,8 +4215,8 @@ abstract final class OrderLineFields {
         set: _setDiscountedLinePriceWithTax,
       );
 
-  static const ZorphyField<OrderLine, ZfaMoney> discountedUnitPrice =
-      ZorphyField<OrderLine, ZfaMoney>(
+  static const ZorphyField<OrderLine, double> discountedUnitPrice =
+      ZorphyField<OrderLine, double>(
         name: 'discountedUnitPrice',
         jsonKey: 'discountedUnitPrice',
         pointer: OrderLine.discountedUnitPricePointer,
@@ -4421,8 +4224,8 @@ abstract final class OrderLineFields {
         set: _setDiscountedUnitPrice,
       );
 
-  static const ZorphyField<OrderLine, ZfaMoney> discountedUnitPriceWithTax =
-      ZorphyField<OrderLine, ZfaMoney>(
+  static const ZorphyField<OrderLine, double> discountedUnitPriceWithTax =
+      ZorphyField<OrderLine, double>(
         name: 'discountedUnitPriceWithTax',
         jsonKey: 'discountedUnitPriceWithTax',
         pointer: OrderLine.discountedUnitPriceWithTaxPointer,
@@ -4466,8 +4269,8 @@ abstract final class OrderLineFields {
         set: _setId,
       );
 
-  static const ZorphyField<OrderLine, ZfaMoney> linePrice =
-      ZorphyField<OrderLine, ZfaMoney>(
+  static const ZorphyField<OrderLine, double> linePrice =
+      ZorphyField<OrderLine, double>(
         name: 'linePrice',
         jsonKey: 'linePrice',
         pointer: OrderLine.linePricePointer,
@@ -4475,8 +4278,8 @@ abstract final class OrderLineFields {
         set: _setLinePrice,
       );
 
-  static const ZorphyField<OrderLine, ZfaMoney> linePriceWithTax =
-      ZorphyField<OrderLine, ZfaMoney>(
+  static const ZorphyField<OrderLine, double> linePriceWithTax =
+      ZorphyField<OrderLine, double>(
         name: 'linePriceWithTax',
         jsonKey: 'linePriceWithTax',
         pointer: OrderLine.linePriceWithTaxPointer,
@@ -4484,8 +4287,8 @@ abstract final class OrderLineFields {
         set: _setLinePriceWithTax,
       );
 
-  static const ZorphyField<OrderLine, ZfaMoney> lineTax =
-      ZorphyField<OrderLine, ZfaMoney>(
+  static const ZorphyField<OrderLine, double> lineTax =
+      ZorphyField<OrderLine, double>(
         name: 'lineTax',
         jsonKey: 'lineTax',
         pointer: OrderLine.lineTaxPointer,
@@ -4520,8 +4323,8 @@ abstract final class OrderLineFields {
         set: _setProductVariant,
       );
 
-  static const ZorphyField<OrderLine, ZfaMoney> proratedLinePrice =
-      ZorphyField<OrderLine, ZfaMoney>(
+  static const ZorphyField<OrderLine, double> proratedLinePrice =
+      ZorphyField<OrderLine, double>(
         name: 'proratedLinePrice',
         jsonKey: 'proratedLinePrice',
         pointer: OrderLine.proratedLinePricePointer,
@@ -4529,8 +4332,8 @@ abstract final class OrderLineFields {
         set: _setProratedLinePrice,
       );
 
-  static const ZorphyField<OrderLine, ZfaMoney> proratedLinePriceWithTax =
-      ZorphyField<OrderLine, ZfaMoney>(
+  static const ZorphyField<OrderLine, double> proratedLinePriceWithTax =
+      ZorphyField<OrderLine, double>(
         name: 'proratedLinePriceWithTax',
         jsonKey: 'proratedLinePriceWithTax',
         pointer: OrderLine.proratedLinePriceWithTaxPointer,
@@ -4538,8 +4341,8 @@ abstract final class OrderLineFields {
         set: _setProratedLinePriceWithTax,
       );
 
-  static const ZorphyField<OrderLine, ZfaMoney> proratedUnitPrice =
-      ZorphyField<OrderLine, ZfaMoney>(
+  static const ZorphyField<OrderLine, double> proratedUnitPrice =
+      ZorphyField<OrderLine, double>(
         name: 'proratedUnitPrice',
         jsonKey: 'proratedUnitPrice',
         pointer: OrderLine.proratedUnitPricePointer,
@@ -4547,8 +4350,8 @@ abstract final class OrderLineFields {
         set: _setProratedUnitPrice,
       );
 
-  static const ZorphyField<OrderLine, ZfaMoney> proratedUnitPriceWithTax =
-      ZorphyField<OrderLine, ZfaMoney>(
+  static const ZorphyField<OrderLine, double> proratedUnitPriceWithTax =
+      ZorphyField<OrderLine, double>(
         name: 'proratedUnitPriceWithTax',
         jsonKey: 'proratedUnitPriceWithTax',
         pointer: OrderLine.proratedUnitPriceWithTaxPointer,
@@ -4583,8 +4386,8 @@ abstract final class OrderLineFields {
         set: _setTaxRate,
       );
 
-  static const ZorphyField<OrderLine, ZfaMoney> unitPrice =
-      ZorphyField<OrderLine, ZfaMoney>(
+  static const ZorphyField<OrderLine, double> unitPrice =
+      ZorphyField<OrderLine, double>(
         name: 'unitPrice',
         jsonKey: 'unitPrice',
         pointer: OrderLine.unitPricePointer,
@@ -4592,8 +4395,8 @@ abstract final class OrderLineFields {
         set: _setUnitPrice,
       );
 
-  static const ZorphyField<OrderLine, ZfaMoney> unitPriceChangeSinceAdded =
-      ZorphyField<OrderLine, ZfaMoney>(
+  static const ZorphyField<OrderLine, double> unitPriceChangeSinceAdded =
+      ZorphyField<OrderLine, double>(
         name: 'unitPriceChangeSinceAdded',
         jsonKey: 'unitPriceChangeSinceAdded',
         pointer: OrderLine.unitPriceChangeSinceAddedPointer,
@@ -4601,8 +4404,8 @@ abstract final class OrderLineFields {
         set: _setUnitPriceChangeSinceAdded,
       );
 
-  static const ZorphyField<OrderLine, ZfaMoney> unitPriceWithTax =
-      ZorphyField<OrderLine, ZfaMoney>(
+  static const ZorphyField<OrderLine, double> unitPriceWithTax =
+      ZorphyField<OrderLine, double>(
         name: 'unitPriceWithTax',
         jsonKey: 'unitPriceWithTax',
         pointer: OrderLine.unitPriceWithTaxPointer,
@@ -4610,14 +4413,14 @@ abstract final class OrderLineFields {
         set: _setUnitPriceWithTax,
       );
 
-  static const ZorphyField<OrderLine, ZfaMoney>
-  unitPriceWithTaxChangeSinceAdded = ZorphyField<OrderLine, ZfaMoney>(
-    name: 'unitPriceWithTaxChangeSinceAdded',
-    jsonKey: 'unitPriceWithTaxChangeSinceAdded',
-    pointer: OrderLine.unitPriceWithTaxChangeSinceAddedPointer,
-    get: _getUnitPriceWithTaxChangeSinceAdded,
-    set: _setUnitPriceWithTaxChangeSinceAdded,
-  );
+  static const ZorphyField<OrderLine, double> unitPriceWithTaxChangeSinceAdded =
+      ZorphyField<OrderLine, double>(
+        name: 'unitPriceWithTaxChangeSinceAdded',
+        jsonKey: 'unitPriceWithTaxChangeSinceAdded',
+        pointer: OrderLine.unitPriceWithTaxChangeSinceAddedPointer,
+        get: _getUnitPriceWithTaxChangeSinceAdded,
+        set: _setUnitPriceWithTaxChangeSinceAdded,
+      );
 
   static const ZorphyField<OrderLine, DateTime> updatedAt =
       ZorphyField<OrderLine, DateTime>(
@@ -4669,32 +4472,32 @@ abstract final class OrderLineFields {
   static OrderLine _setCustomFields(OrderLine root, Object? value) =>
       root.copyWith(customFields: value);
 
-  static ZfaMoney _getDiscountedLinePrice(OrderLine root) =>
+  static double _getDiscountedLinePrice(OrderLine root) =>
       root.discountedLinePrice;
 
-  static OrderLine _setDiscountedLinePrice(OrderLine root, ZfaMoney value) =>
+  static OrderLine _setDiscountedLinePrice(OrderLine root, double value) =>
       root.copyWith(discountedLinePrice: value);
 
-  static ZfaMoney _getDiscountedLinePriceWithTax(OrderLine root) =>
+  static double _getDiscountedLinePriceWithTax(OrderLine root) =>
       root.discountedLinePriceWithTax;
 
   static OrderLine _setDiscountedLinePriceWithTax(
     OrderLine root,
-    ZfaMoney value,
+    double value,
   ) => root.copyWith(discountedLinePriceWithTax: value);
 
-  static ZfaMoney _getDiscountedUnitPrice(OrderLine root) =>
+  static double _getDiscountedUnitPrice(OrderLine root) =>
       root.discountedUnitPrice;
 
-  static OrderLine _setDiscountedUnitPrice(OrderLine root, ZfaMoney value) =>
+  static OrderLine _setDiscountedUnitPrice(OrderLine root, double value) =>
       root.copyWith(discountedUnitPrice: value);
 
-  static ZfaMoney _getDiscountedUnitPriceWithTax(OrderLine root) =>
+  static double _getDiscountedUnitPriceWithTax(OrderLine root) =>
       root.discountedUnitPriceWithTax;
 
   static OrderLine _setDiscountedUnitPriceWithTax(
     OrderLine root,
-    ZfaMoney value,
+    double value,
   ) => root.copyWith(discountedUnitPriceWithTax: value);
 
   static List<Discount> _getDiscounts(OrderLine root) => root.discounts;
@@ -4720,19 +4523,19 @@ abstract final class OrderLineFields {
   static OrderLine _setId(OrderLine root, String value) =>
       root.copyWith(id: value);
 
-  static ZfaMoney _getLinePrice(OrderLine root) => root.linePrice;
+  static double _getLinePrice(OrderLine root) => root.linePrice;
 
-  static OrderLine _setLinePrice(OrderLine root, ZfaMoney value) =>
+  static OrderLine _setLinePrice(OrderLine root, double value) =>
       root.copyWith(linePrice: value);
 
-  static ZfaMoney _getLinePriceWithTax(OrderLine root) => root.linePriceWithTax;
+  static double _getLinePriceWithTax(OrderLine root) => root.linePriceWithTax;
 
-  static OrderLine _setLinePriceWithTax(OrderLine root, ZfaMoney value) =>
+  static OrderLine _setLinePriceWithTax(OrderLine root, double value) =>
       root.copyWith(linePriceWithTax: value);
 
-  static ZfaMoney _getLineTax(OrderLine root) => root.lineTax;
+  static double _getLineTax(OrderLine root) => root.lineTax;
 
-  static OrderLine _setLineTax(OrderLine root, ZfaMoney value) =>
+  static OrderLine _setLineTax(OrderLine root, double value) =>
       root.copyWith(lineTax: value);
 
   static Order _getOrder(OrderLine root) => root.order;
@@ -4752,33 +4555,27 @@ abstract final class OrderLineFields {
   static OrderLine _setProductVariant(OrderLine root, ProductVariant value) =>
       root.copyWith(productVariant: value);
 
-  static ZfaMoney _getProratedLinePrice(OrderLine root) =>
-      root.proratedLinePrice;
+  static double _getProratedLinePrice(OrderLine root) => root.proratedLinePrice;
 
-  static OrderLine _setProratedLinePrice(OrderLine root, ZfaMoney value) =>
+  static OrderLine _setProratedLinePrice(OrderLine root, double value) =>
       root.copyWith(proratedLinePrice: value);
 
-  static ZfaMoney _getProratedLinePriceWithTax(OrderLine root) =>
+  static double _getProratedLinePriceWithTax(OrderLine root) =>
       root.proratedLinePriceWithTax;
 
-  static OrderLine _setProratedLinePriceWithTax(
-    OrderLine root,
-    ZfaMoney value,
-  ) => root.copyWith(proratedLinePriceWithTax: value);
+  static OrderLine _setProratedLinePriceWithTax(OrderLine root, double value) =>
+      root.copyWith(proratedLinePriceWithTax: value);
 
-  static ZfaMoney _getProratedUnitPrice(OrderLine root) =>
-      root.proratedUnitPrice;
+  static double _getProratedUnitPrice(OrderLine root) => root.proratedUnitPrice;
 
-  static OrderLine _setProratedUnitPrice(OrderLine root, ZfaMoney value) =>
+  static OrderLine _setProratedUnitPrice(OrderLine root, double value) =>
       root.copyWith(proratedUnitPrice: value);
 
-  static ZfaMoney _getProratedUnitPriceWithTax(OrderLine root) =>
+  static double _getProratedUnitPriceWithTax(OrderLine root) =>
       root.proratedUnitPriceWithTax;
 
-  static OrderLine _setProratedUnitPriceWithTax(
-    OrderLine root,
-    ZfaMoney value,
-  ) => root.copyWith(proratedUnitPriceWithTax: value);
+  static OrderLine _setProratedUnitPriceWithTax(OrderLine root, double value) =>
+      root.copyWith(proratedUnitPriceWithTax: value);
 
   static int _getQuantity(OrderLine root) => root.quantity;
 
@@ -4795,30 +4592,30 @@ abstract final class OrderLineFields {
   static OrderLine _setTaxRate(OrderLine root, double value) =>
       root.copyWith(taxRate: value);
 
-  static ZfaMoney _getUnitPrice(OrderLine root) => root.unitPrice;
+  static double _getUnitPrice(OrderLine root) => root.unitPrice;
 
-  static OrderLine _setUnitPrice(OrderLine root, ZfaMoney value) =>
+  static OrderLine _setUnitPrice(OrderLine root, double value) =>
       root.copyWith(unitPrice: value);
 
-  static ZfaMoney _getUnitPriceChangeSinceAdded(OrderLine root) =>
+  static double _getUnitPriceChangeSinceAdded(OrderLine root) =>
       root.unitPriceChangeSinceAdded;
 
   static OrderLine _setUnitPriceChangeSinceAdded(
     OrderLine root,
-    ZfaMoney value,
+    double value,
   ) => root.copyWith(unitPriceChangeSinceAdded: value);
 
-  static ZfaMoney _getUnitPriceWithTax(OrderLine root) => root.unitPriceWithTax;
+  static double _getUnitPriceWithTax(OrderLine root) => root.unitPriceWithTax;
 
-  static OrderLine _setUnitPriceWithTax(OrderLine root, ZfaMoney value) =>
+  static OrderLine _setUnitPriceWithTax(OrderLine root, double value) =>
       root.copyWith(unitPriceWithTax: value);
 
-  static ZfaMoney _getUnitPriceWithTaxChangeSinceAdded(OrderLine root) =>
+  static double _getUnitPriceWithTaxChangeSinceAdded(OrderLine root) =>
       root.unitPriceWithTaxChangeSinceAdded;
 
   static OrderLine _setUnitPriceWithTaxChangeSinceAdded(
     OrderLine root,
-    ZfaMoney value,
+    double value,
   ) => root.copyWith(unitPriceWithTaxChangeSinceAdded: value);
 
   static DateTime _getUpdatedAt(OrderLine root) => root.updatedAt;
@@ -4928,25 +4725,25 @@ final class _OrderLineDescriptor
         'discountedLinePrice',
         (entity) => entity.discountedLinePrice,
         (entity, value) =>
-            entity.copyWith(discountedLinePrice: value as ZfaMoney),
+            entity.copyWith(discountedLinePrice: value as double),
       ),
       Field<OrderLine, Object?>(
         'discountedLinePriceWithTax',
         (entity) => entity.discountedLinePriceWithTax,
         (entity, value) =>
-            entity.copyWith(discountedLinePriceWithTax: value as ZfaMoney),
+            entity.copyWith(discountedLinePriceWithTax: value as double),
       ),
       Field<OrderLine, Object?>(
         'discountedUnitPrice',
         (entity) => entity.discountedUnitPrice,
         (entity, value) =>
-            entity.copyWith(discountedUnitPrice: value as ZfaMoney),
+            entity.copyWith(discountedUnitPrice: value as double),
       ),
       Field<OrderLine, Object?>(
         'discountedUnitPriceWithTax',
         (entity) => entity.discountedUnitPriceWithTax,
         (entity, value) =>
-            entity.copyWith(discountedUnitPriceWithTax: value as ZfaMoney),
+            entity.copyWith(discountedUnitPriceWithTax: value as double),
       ),
       Field<OrderLine, Object?>(
         'discounts',
@@ -4972,17 +4769,17 @@ final class _OrderLineDescriptor
       Field<OrderLine, Object?>(
         'linePrice',
         (entity) => entity.linePrice,
-        (entity, value) => entity.copyWith(linePrice: value as ZfaMoney),
+        (entity, value) => entity.copyWith(linePrice: value as double),
       ),
       Field<OrderLine, Object?>(
         'linePriceWithTax',
         (entity) => entity.linePriceWithTax,
-        (entity, value) => entity.copyWith(linePriceWithTax: value as ZfaMoney),
+        (entity, value) => entity.copyWith(linePriceWithTax: value as double),
       ),
       Field<OrderLine, Object?>(
         'lineTax',
         (entity) => entity.lineTax,
-        (entity, value) => entity.copyWith(lineTax: value as ZfaMoney),
+        (entity, value) => entity.copyWith(lineTax: value as double),
       ),
       Field<OrderLine, Object?>(
         'order',
@@ -5003,26 +4800,24 @@ final class _OrderLineDescriptor
       Field<OrderLine, Object?>(
         'proratedLinePrice',
         (entity) => entity.proratedLinePrice,
-        (entity, value) =>
-            entity.copyWith(proratedLinePrice: value as ZfaMoney),
+        (entity, value) => entity.copyWith(proratedLinePrice: value as double),
       ),
       Field<OrderLine, Object?>(
         'proratedLinePriceWithTax',
         (entity) => entity.proratedLinePriceWithTax,
         (entity, value) =>
-            entity.copyWith(proratedLinePriceWithTax: value as ZfaMoney),
+            entity.copyWith(proratedLinePriceWithTax: value as double),
       ),
       Field<OrderLine, Object?>(
         'proratedUnitPrice',
         (entity) => entity.proratedUnitPrice,
-        (entity, value) =>
-            entity.copyWith(proratedUnitPrice: value as ZfaMoney),
+        (entity, value) => entity.copyWith(proratedUnitPrice: value as double),
       ),
       Field<OrderLine, Object?>(
         'proratedUnitPriceWithTax',
         (entity) => entity.proratedUnitPriceWithTax,
         (entity, value) =>
-            entity.copyWith(proratedUnitPriceWithTax: value as ZfaMoney),
+            entity.copyWith(proratedUnitPriceWithTax: value as double),
       ),
       Field<OrderLine, Object?>(
         'quantity',
@@ -5042,25 +4837,24 @@ final class _OrderLineDescriptor
       Field<OrderLine, Object?>(
         'unitPrice',
         (entity) => entity.unitPrice,
-        (entity, value) => entity.copyWith(unitPrice: value as ZfaMoney),
+        (entity, value) => entity.copyWith(unitPrice: value as double),
       ),
       Field<OrderLine, Object?>(
         'unitPriceChangeSinceAdded',
         (entity) => entity.unitPriceChangeSinceAdded,
         (entity, value) =>
-            entity.copyWith(unitPriceChangeSinceAdded: value as ZfaMoney),
+            entity.copyWith(unitPriceChangeSinceAdded: value as double),
       ),
       Field<OrderLine, Object?>(
         'unitPriceWithTax',
         (entity) => entity.unitPriceWithTax,
-        (entity, value) => entity.copyWith(unitPriceWithTax: value as ZfaMoney),
+        (entity, value) => entity.copyWith(unitPriceWithTax: value as double),
       ),
       Field<OrderLine, Object?>(
         'unitPriceWithTaxChangeSinceAdded',
         (entity) => entity.unitPriceWithTaxChangeSinceAdded,
-        (entity, value) => entity.copyWith(
-          unitPriceWithTaxChangeSinceAdded: value as ZfaMoney,
-        ),
+        (entity, value) =>
+            entity.copyWith(unitPriceWithTaxChangeSinceAdded: value as double),
       ),
       Field<OrderLine, Object?>(
         'updatedAt',

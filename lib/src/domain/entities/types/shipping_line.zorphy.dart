@@ -14,17 +14,17 @@ final class ShippingLine
     required this.shippingMethod,
   }) : discounts = List<Discount>.unmodifiable(discounts);
 
-  final ZfaMoney discountedPrice;
+  final double discountedPrice;
 
-  final ZfaMoney discountedPriceWithTax;
+  final double discountedPriceWithTax;
 
   final List<Discount> discounts;
 
   final String id;
 
-  final ZfaMoney price;
+  final double price;
 
-  final ZfaMoney priceWithTax;
+  final double priceWithTax;
 
   final ShippingMethod shippingMethod;
 
@@ -146,49 +146,17 @@ final class ShippingLine
       }
     }
     final Object? raw_discountedPrice = rawMap['discountedPrice'];
-    ZfaMoney? _discountedPrice;
-    final map_discountedPrice = _boundaryObject(
+    final double? _discountedPrice = _boundaryDouble(
       raw_discountedPrice,
       discountedPricePointer,
       violations,
     );
-    if (map_discountedPrice != null) {
-      ZfaMoney.fromWire(
-        map_discountedPrice,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _discountedPrice = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, discountedPricePointer),
-        ),
-      );
-    }
     final Object? raw_discountedPriceWithTax = rawMap['discountedPriceWithTax'];
-    ZfaMoney? _discountedPriceWithTax;
-    final map_discountedPriceWithTax = _boundaryObject(
+    final double? _discountedPriceWithTax = _boundaryDouble(
       raw_discountedPriceWithTax,
       discountedPriceWithTaxPointer,
       violations,
     );
-    if (map_discountedPriceWithTax != null) {
-      ZfaMoney.fromWire(
-        map_discountedPriceWithTax,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _discountedPriceWithTax = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, discountedPriceWithTaxPointer),
-        ),
-      );
-    }
     final Object? raw_discounts = rawMap['discounts'];
     List<Discount>? _discounts;
     final list_discounts = _boundaryList(
@@ -224,44 +192,13 @@ final class ShippingLine
     final Object? raw_id = rawMap['id'];
     final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
     final Object? raw_price = rawMap['price'];
-    ZfaMoney? _price;
-    final map_price = _boundaryObject(raw_price, pricePointer, violations);
-    if (map_price != null) {
-      ZfaMoney.fromWire(
-        map_price,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _price = value;
-        },
-        (error) =>
-            violations.addAll(_boundaryPrefix(error.violations, pricePointer)),
-      );
-    }
+    final double? _price = _boundaryDouble(raw_price, pricePointer, violations);
     final Object? raw_priceWithTax = rawMap['priceWithTax'];
-    ZfaMoney? _priceWithTax;
-    final map_priceWithTax = _boundaryObject(
+    final double? _priceWithTax = _boundaryDouble(
       raw_priceWithTax,
       priceWithTaxPointer,
       violations,
     );
-    if (map_priceWithTax != null) {
-      ZfaMoney.fromWire(
-        map_priceWithTax,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _priceWithTax = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, priceWithTaxPointer),
-        ),
-      );
-    }
     final Object? raw_shippingMethod = rawMap['shippingMethod'];
     ShippingMethod? _shippingMethod;
     final map_shippingMethod = _boundaryObject(
@@ -310,23 +247,14 @@ final class ShippingLine
       );
     }
     final map = <String, Object?>{};
-    map['discountedPrice'] = this.discountedPrice.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
-    map['discountedPriceWithTax'] = this.discountedPriceWithTax.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
+    map['discountedPrice'] = this.discountedPrice;
+    map['discountedPriceWithTax'] = this.discountedPriceWithTax;
     map['discounts'] = this.discounts
         .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
         .toList();
     map['id'] = this.id;
-    map['price'] = this.price.toWire(depth: depth + 1, maxDepth: maxDepth);
-    map['priceWithTax'] = this.priceWithTax.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
+    map['price'] = this.price;
+    map['priceWithTax'] = this.priceWithTax;
     map['shippingMethod'] = this.shippingMethod.toWire(
       depth: depth + 1,
       maxDepth: maxDepth,
@@ -368,13 +296,13 @@ final class ShippingLine
       discountedPricePointer => ZorphyLens<ShippingLine, Object?>(
         path: discountedPricePointer,
         get: (root) => root.discountedPrice,
-        set: (root, value) => root.copyWith(discountedPrice: value as ZfaMoney),
+        set: (root, value) => root.copyWith(discountedPrice: value as double),
       ),
       discountedPriceWithTaxPointer => ZorphyLens<ShippingLine, Object?>(
         path: discountedPriceWithTaxPointer,
         get: (root) => root.discountedPriceWithTax,
         set: (root, value) =>
-            root.copyWith(discountedPriceWithTax: value as ZfaMoney),
+            root.copyWith(discountedPriceWithTax: value as double),
       ),
       discountsPointer => ZorphyLens<ShippingLine, Object?>(
         path: discountsPointer,
@@ -389,12 +317,12 @@ final class ShippingLine
       pricePointer => ZorphyLens<ShippingLine, Object?>(
         path: pricePointer,
         get: (root) => root.price,
-        set: (root, value) => root.copyWith(price: value as ZfaMoney),
+        set: (root, value) => root.copyWith(price: value as double),
       ),
       priceWithTaxPointer => ZorphyLens<ShippingLine, Object?>(
         path: priceWithTaxPointer,
         get: (root) => root.priceWithTax,
-        set: (root, value) => root.copyWith(priceWithTax: value as ZfaMoney),
+        set: (root, value) => root.copyWith(priceWithTax: value as double),
       ),
       shippingMethodPointer => ZorphyLens<ShippingLine, Object?>(
         path: shippingMethodPointer,
@@ -409,12 +337,12 @@ final class ShippingLine
 
 abstract interface class ShippingLineCopyWith {
   ShippingLine call({
-    ZfaMoney? discountedPrice,
-    ZfaMoney? discountedPriceWithTax,
+    double? discountedPrice,
+    double? discountedPriceWithTax,
     List<Discount>? discounts,
     String? id,
-    ZfaMoney? price,
-    ZfaMoney? priceWithTax,
+    double? price,
+    double? priceWithTax,
     ShippingMethod? shippingMethod,
   });
 }
@@ -438,18 +366,18 @@ final class _ShippingLineCopyWith implements ShippingLineCopyWith {
     return ShippingLine.fromTrusted(
       discountedPrice: discountedPrice == null
           ? _value.discountedPrice
-          : discountedPrice as ZfaMoney,
+          : discountedPrice as double,
       discountedPriceWithTax: discountedPriceWithTax == null
           ? _value.discountedPriceWithTax
-          : discountedPriceWithTax as ZfaMoney,
+          : discountedPriceWithTax as double,
       discounts: discounts == null
           ? _value.discounts
           : discounts as List<Discount>,
       id: id == null ? _value.id : id as String,
-      price: price == null ? _value.price : price as ZfaMoney,
+      price: price == null ? _value.price : price as double,
       priceWithTax: priceWithTax == null
           ? _value.priceWithTax
-          : priceWithTax as ZfaMoney,
+          : priceWithTax as double,
       shippingMethod: shippingMethod == null
           ? _value.shippingMethod
           : shippingMethod as ShippingMethod,
@@ -459,12 +387,12 @@ final class _ShippingLineCopyWith implements ShippingLineCopyWith {
 
 final class ShippingLinePatch implements ZorphyPatch<ShippingLine> {
   ShippingLinePatch({
-    PatchValue<ZfaMoney> discountedPrice = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> discountedPriceWithTax = const PatchValue.unchanged(),
+    PatchValue<double> discountedPrice = const PatchValue.unchanged(),
+    PatchValue<double> discountedPriceWithTax = const PatchValue.unchanged(),
     PatchValue<List<Discount>> discounts = const PatchValue.unchanged(),
     PatchValue<String> id = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> price = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> priceWithTax = const PatchValue.unchanged(),
+    PatchValue<double> price = const PatchValue.unchanged(),
+    PatchValue<double> priceWithTax = const PatchValue.unchanged(),
     PatchValue<ShippingMethod> shippingMethod = const PatchValue.unchanged(),
   }) : discountedPrice = discountedPrice,
        discountedPriceWithTax = discountedPriceWithTax,
@@ -474,21 +402,21 @@ final class ShippingLinePatch implements ZorphyPatch<ShippingLine> {
        priceWithTax = priceWithTax,
        shippingMethod = shippingMethod;
 
-  final PatchValue<ZfaMoney> discountedPrice;
+  final PatchValue<double> discountedPrice;
 
-  final PatchValue<ZfaMoney> discountedPriceWithTax;
+  final PatchValue<double> discountedPriceWithTax;
 
   final PatchValue<List<Discount>> discounts;
 
   final PatchValue<String> id;
 
-  final PatchValue<ZfaMoney> price;
+  final PatchValue<double> price;
 
-  final PatchValue<ZfaMoney> priceWithTax;
+  final PatchValue<double> priceWithTax;
 
   final PatchValue<ShippingMethod> shippingMethod;
 
-  ShippingLinePatch withDiscountedPrice(ZfaMoney value) {
+  ShippingLinePatch withDiscountedPrice(double value) {
     return ShippingLinePatch(
       discountedPrice: PatchValue.set(value),
       discountedPriceWithTax: this.discountedPriceWithTax,
@@ -500,7 +428,7 @@ final class ShippingLinePatch implements ZorphyPatch<ShippingLine> {
     );
   }
 
-  ShippingLinePatch withDiscountedPriceWithTax(ZfaMoney value) {
+  ShippingLinePatch withDiscountedPriceWithTax(double value) {
     return ShippingLinePatch(
       discountedPrice: this.discountedPrice,
       discountedPriceWithTax: PatchValue.set(value),
@@ -536,7 +464,7 @@ final class ShippingLinePatch implements ZorphyPatch<ShippingLine> {
     );
   }
 
-  ShippingLinePatch withPrice(ZfaMoney value) {
+  ShippingLinePatch withPrice(double value) {
     return ShippingLinePatch(
       discountedPrice: this.discountedPrice,
       discountedPriceWithTax: this.discountedPriceWithTax,
@@ -548,7 +476,7 @@ final class ShippingLinePatch implements ZorphyPatch<ShippingLine> {
     );
   }
 
-  ShippingLinePatch withPriceWithTax(ZfaMoney value) {
+  ShippingLinePatch withPriceWithTax(double value) {
     return ShippingLinePatch(
       discountedPrice: this.discountedPrice,
       discountedPriceWithTax: this.discountedPriceWithTax,
@@ -757,12 +685,12 @@ final class ShippingLinePatch implements ZorphyPatch<ShippingLine> {
     if (identical(previous, next)) return ShippingLinePatch();
     final patch_discountedPrice =
         previous.discountedPrice != next.discountedPrice
-        ? PatchValue<ZfaMoney>.set(next.discountedPrice)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.discountedPrice)
+        : const PatchValue<double>.unchanged();
     final patch_discountedPriceWithTax =
         previous.discountedPriceWithTax != next.discountedPriceWithTax
-        ? PatchValue<ZfaMoney>.set(next.discountedPriceWithTax)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.discountedPriceWithTax)
+        : const PatchValue<double>.unchanged();
     final patch_discounts =
         !zorphyCollectionEquals(previous.discounts, next.discounts)
         ? PatchValue<List<Discount>>.set(next.discounts)
@@ -771,11 +699,11 @@ final class ShippingLinePatch implements ZorphyPatch<ShippingLine> {
         ? PatchValue<String>.set(next.id)
         : const PatchValue<String>.unchanged();
     final patch_price = previous.price != next.price
-        ? PatchValue<ZfaMoney>.set(next.price)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.price)
+        : const PatchValue<double>.unchanged();
     final patch_priceWithTax = previous.priceWithTax != next.priceWithTax
-        ? PatchValue<ZfaMoney>.set(next.priceWithTax)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.priceWithTax)
+        : const PatchValue<double>.unchanged();
     final patch_shippingMethod = previous.shippingMethod != next.shippingMethod
         ? PatchValue<ShippingMethod>.set(next.shippingMethod)
         : const PatchValue<ShippingMethod>.unchanged();
@@ -796,7 +724,7 @@ final class ShippingLinePatch implements ZorphyPatch<ShippingLine> {
     final violations = <FieldViolation>[];
     final ops = ZorphyPatchWire.opsOf(raw, '', violations);
     final prefix = ZorphyPatchWire.opsPathOf(raw);
-    PatchValue<ZfaMoney>? discountedPriceValue;
+    PatchValue<double>? discountedPriceValue;
     if (ops != null && ops.containsKey('discountedPrice')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['discountedPrice'],
@@ -804,17 +732,17 @@ final class ShippingLinePatch implements ZorphyPatch<ShippingLine> {
         violations,
       );
       discountedPriceValue = (() {
-        final discountedPriceDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final discountedPriceDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/discountedPrice',
           violations,
         );
         return discountedPriceDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(discountedPriceDecoded);
+            : PatchValue<double>.set(discountedPriceDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? discountedPriceWithTaxValue;
+    PatchValue<double>? discountedPriceWithTaxValue;
     if (ops != null && ops.containsKey('discountedPriceWithTax')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['discountedPriceWithTax'],
@@ -822,14 +750,14 @@ final class ShippingLinePatch implements ZorphyPatch<ShippingLine> {
         violations,
       );
       discountedPriceWithTaxValue = (() {
-        final discountedPriceWithTaxDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final discountedPriceWithTaxDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/discountedPriceWithTax',
           violations,
         );
         return discountedPriceWithTaxDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(discountedPriceWithTaxDecoded);
+            : PatchValue<double>.set(discountedPriceWithTaxDecoded);
       })();
     }
     PatchValue<List<Discount>>? discountsValue;
@@ -882,7 +810,7 @@ final class ShippingLinePatch implements ZorphyPatch<ShippingLine> {
         return idDecoded == null ? null : PatchValue<String>.set(idDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? priceValue;
+    PatchValue<double>? priceValue;
     if (ops != null && ops.containsKey('price')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['price'],
@@ -890,17 +818,17 @@ final class ShippingLinePatch implements ZorphyPatch<ShippingLine> {
         violations,
       );
       priceValue = (() {
-        final priceDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final priceDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/price',
           violations,
         );
         return priceDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(priceDecoded);
+            : PatchValue<double>.set(priceDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? priceWithTaxValue;
+    PatchValue<double>? priceWithTaxValue;
     if (ops != null && ops.containsKey('priceWithTax')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['priceWithTax'],
@@ -908,14 +836,14 @@ final class ShippingLinePatch implements ZorphyPatch<ShippingLine> {
         violations,
       );
       priceWithTaxValue = (() {
-        final priceWithTaxDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final priceWithTaxDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/priceWithTax',
           violations,
         );
         return priceWithTaxDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(priceWithTaxDecoded);
+            : PatchValue<double>.set(priceWithTaxDecoded);
       })();
     }
     PatchValue<ShippingMethod>? shippingMethodValue;
@@ -959,16 +887,14 @@ final class ShippingLinePatch implements ZorphyPatch<ShippingLine> {
     return BoundaryOk<ShippingLinePatch>(
       ShippingLinePatch(
         discountedPrice:
-            discountedPriceValue ?? const PatchValue<ZfaMoney>.unchanged(),
+            discountedPriceValue ?? const PatchValue<double>.unchanged(),
         discountedPriceWithTax:
-            discountedPriceWithTaxValue ??
-            const PatchValue<ZfaMoney>.unchanged(),
+            discountedPriceWithTaxValue ?? const PatchValue<double>.unchanged(),
         discounts:
             discountsValue ?? const PatchValue<List<Discount>>.unchanged(),
         id: idValue ?? const PatchValue<String>.unchanged(),
-        price: priceValue ?? const PatchValue<ZfaMoney>.unchanged(),
-        priceWithTax:
-            priceWithTaxValue ?? const PatchValue<ZfaMoney>.unchanged(),
+        price: priceValue ?? const PatchValue<double>.unchanged(),
+        priceWithTax: priceWithTaxValue ?? const PatchValue<double>.unchanged(),
         shippingMethod:
             shippingMethodValue ?? const PatchValue<ShippingMethod>.unchanged(),
       ),
@@ -985,8 +911,17 @@ class ShippingLineMockData {
         'ShippingLineMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
       );
     }
-    throw UnsupportedError(
-      'ShippingLineMockData has no seedable value: discountedPrice is ZfaMoney, which this emitter cannot seed',
+    return ShippingLine.fromTrusted(
+      discountedPrice: (seed % 97 + 553).toDouble() + 0.5,
+      discountedPriceWithTax: (seed % 97 + 36).toDouble() + 0.5,
+      discounts: [?DiscountMockData.maybeSingle(seed: seed, depth: depth + 1)],
+      id: 'id-${seed}',
+      price: (seed % 97 + 601).toDouble() + 0.5,
+      priceWithTax: (seed % 97 + 364).toDouble() + 0.5,
+      shippingMethod: ShippingMethodMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
     );
   }
 
@@ -1004,7 +939,11 @@ class ShippingLineMockData {
 
   static ShippingLinePatch samplePatch() {
     var patch = ShippingLinePatch();
+    patch = patch.withDiscountedPrice((0 % 97 + 553).toDouble() + 0.5);
+    patch = patch.withDiscountedPriceWithTax((0 % 97 + 36).toDouble() + 0.5);
     patch = patch.withId('id-${0}');
+    patch = patch.withPrice((0 % 97 + 601).toDouble() + 0.5);
+    patch = patch.withPriceWithTax((0 % 97 + 364).toDouble() + 0.5);
     return patch;
   }
 }
@@ -1020,13 +959,22 @@ class ShippingLineWireFixtures {
     final base = validMap();
     final maps = <Map<String, Object?>>[];
     maps.add(Map<String, Object?>.of(base)..remove('discountedPrice'));
+    maps.add(
+      Map<String, Object?>.of(base)..['discountedPrice'] = 'not-a-number',
+    );
     maps.add(Map<String, Object?>.of(base)..remove('discountedPriceWithTax'));
+    maps.add(
+      Map<String, Object?>.of(base)
+        ..['discountedPriceWithTax'] = 'not-a-number',
+    );
     maps.add(Map<String, Object?>.of(base)..remove('discounts'));
     maps.add(Map<String, Object?>.of(base)..['discounts'] = 'not-a-list');
     maps.add(Map<String, Object?>.of(base)..remove('id'));
     maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
     maps.add(Map<String, Object?>.of(base)..remove('price'));
+    maps.add(Map<String, Object?>.of(base)..['price'] = 'not-a-number');
     maps.add(Map<String, Object?>.of(base)..remove('priceWithTax'));
+    maps.add(Map<String, Object?>.of(base)..['priceWithTax'] = 'not-a-number');
     maps.add(Map<String, Object?>.of(base)..remove('shippingMethod'));
     return maps;
   }
@@ -1110,6 +1058,27 @@ List<Object?>? _boundaryList(
   return null;
 }
 
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) {
+    return value;
+  }
+  if (value is num) {
+    return value.toDouble();
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
 /// Typed lenses over [ShippingLine] — one per writable field.
 ///
 /// Compose with `then` to reach a nested value:
@@ -1117,32 +1086,31 @@ List<Object?>? _boundaryList(
 final class ShippingLineLenses {
   const ShippingLineLenses();
 
-  ZorphyLens<ShippingLine, ZfaMoney> get discountedPrice =>
-      const ZorphyLens<ShippingLine, ZfaMoney>(
+  ZorphyLens<ShippingLine, double> get discountedPrice =>
+      const ZorphyLens<ShippingLine, double>(
         path: ShippingLine.discountedPricePointer,
         get: _getDiscountedPrice,
         set: _setDiscountedPrice,
       );
 
-  static ZfaMoney _getDiscountedPrice(ShippingLine root) =>
-      root.discountedPrice;
+  static double _getDiscountedPrice(ShippingLine root) => root.discountedPrice;
 
-  static ShippingLine _setDiscountedPrice(ShippingLine root, ZfaMoney value) =>
+  static ShippingLine _setDiscountedPrice(ShippingLine root, double value) =>
       root.copyWith(discountedPrice: value);
 
-  ZorphyLens<ShippingLine, ZfaMoney> get discountedPriceWithTax =>
-      const ZorphyLens<ShippingLine, ZfaMoney>(
+  ZorphyLens<ShippingLine, double> get discountedPriceWithTax =>
+      const ZorphyLens<ShippingLine, double>(
         path: ShippingLine.discountedPriceWithTaxPointer,
         get: _getDiscountedPriceWithTax,
         set: _setDiscountedPriceWithTax,
       );
 
-  static ZfaMoney _getDiscountedPriceWithTax(ShippingLine root) =>
+  static double _getDiscountedPriceWithTax(ShippingLine root) =>
       root.discountedPriceWithTax;
 
   static ShippingLine _setDiscountedPriceWithTax(
     ShippingLine root,
-    ZfaMoney value,
+    double value,
   ) => root.copyWith(discountedPriceWithTax: value);
 
   ZorphyLens<ShippingLine, List<Discount>> get discounts =>
@@ -1169,28 +1137,28 @@ final class ShippingLineLenses {
   static ShippingLine _setId(ShippingLine root, String value) =>
       root.copyWith(id: value);
 
-  ZorphyLens<ShippingLine, ZfaMoney> get price =>
-      const ZorphyLens<ShippingLine, ZfaMoney>(
+  ZorphyLens<ShippingLine, double> get price =>
+      const ZorphyLens<ShippingLine, double>(
         path: ShippingLine.pricePointer,
         get: _getPrice,
         set: _setPrice,
       );
 
-  static ZfaMoney _getPrice(ShippingLine root) => root.price;
+  static double _getPrice(ShippingLine root) => root.price;
 
-  static ShippingLine _setPrice(ShippingLine root, ZfaMoney value) =>
+  static ShippingLine _setPrice(ShippingLine root, double value) =>
       root.copyWith(price: value);
 
-  ZorphyLens<ShippingLine, ZfaMoney> get priceWithTax =>
-      const ZorphyLens<ShippingLine, ZfaMoney>(
+  ZorphyLens<ShippingLine, double> get priceWithTax =>
+      const ZorphyLens<ShippingLine, double>(
         path: ShippingLine.priceWithTaxPointer,
         get: _getPriceWithTax,
         set: _setPriceWithTax,
       );
 
-  static ZfaMoney _getPriceWithTax(ShippingLine root) => root.priceWithTax;
+  static double _getPriceWithTax(ShippingLine root) => root.priceWithTax;
 
-  static ShippingLine _setPriceWithTax(ShippingLine root, ZfaMoney value) =>
+  static ShippingLine _setPriceWithTax(ShippingLine root, double value) =>
       root.copyWith(priceWithTax: value);
 
   ZorphyLens<ShippingLine, ShippingMethod> get shippingMethod =>
@@ -1217,8 +1185,8 @@ final class ShippingLineLenses {
 /// `desc`, resolve wire pointers through
 /// `ShippingLineFields.all`.
 abstract final class ShippingLineFields {
-  static const ZorphyField<ShippingLine, ZfaMoney> discountedPrice =
-      ZorphyField<ShippingLine, ZfaMoney>(
+  static const ZorphyField<ShippingLine, double> discountedPrice =
+      ZorphyField<ShippingLine, double>(
         name: 'discountedPrice',
         jsonKey: 'discountedPrice',
         pointer: ShippingLine.discountedPricePointer,
@@ -1226,8 +1194,8 @@ abstract final class ShippingLineFields {
         set: _setDiscountedPrice,
       );
 
-  static const ZorphyField<ShippingLine, ZfaMoney> discountedPriceWithTax =
-      ZorphyField<ShippingLine, ZfaMoney>(
+  static const ZorphyField<ShippingLine, double> discountedPriceWithTax =
+      ZorphyField<ShippingLine, double>(
         name: 'discountedPriceWithTax',
         jsonKey: 'discountedPriceWithTax',
         pointer: ShippingLine.discountedPriceWithTaxPointer,
@@ -1253,8 +1221,8 @@ abstract final class ShippingLineFields {
         set: _setId,
       );
 
-  static const ZorphyField<ShippingLine, ZfaMoney> price =
-      ZorphyField<ShippingLine, ZfaMoney>(
+  static const ZorphyField<ShippingLine, double> price =
+      ZorphyField<ShippingLine, double>(
         name: 'price',
         jsonKey: 'price',
         pointer: ShippingLine.pricePointer,
@@ -1262,8 +1230,8 @@ abstract final class ShippingLineFields {
         set: _setPrice,
       );
 
-  static const ZorphyField<ShippingLine, ZfaMoney> priceWithTax =
-      ZorphyField<ShippingLine, ZfaMoney>(
+  static const ZorphyField<ShippingLine, double> priceWithTax =
+      ZorphyField<ShippingLine, double>(
         name: 'priceWithTax',
         jsonKey: 'priceWithTax',
         pointer: ShippingLine.priceWithTaxPointer,
@@ -1292,18 +1260,17 @@ abstract final class ShippingLineFields {
     ],
   );
 
-  static ZfaMoney _getDiscountedPrice(ShippingLine root) =>
-      root.discountedPrice;
+  static double _getDiscountedPrice(ShippingLine root) => root.discountedPrice;
 
-  static ShippingLine _setDiscountedPrice(ShippingLine root, ZfaMoney value) =>
+  static ShippingLine _setDiscountedPrice(ShippingLine root, double value) =>
       root.copyWith(discountedPrice: value);
 
-  static ZfaMoney _getDiscountedPriceWithTax(ShippingLine root) =>
+  static double _getDiscountedPriceWithTax(ShippingLine root) =>
       root.discountedPriceWithTax;
 
   static ShippingLine _setDiscountedPriceWithTax(
     ShippingLine root,
-    ZfaMoney value,
+    double value,
   ) => root.copyWith(discountedPriceWithTax: value);
 
   static List<Discount> _getDiscounts(ShippingLine root) => root.discounts;
@@ -1316,14 +1283,14 @@ abstract final class ShippingLineFields {
   static ShippingLine _setId(ShippingLine root, String value) =>
       root.copyWith(id: value);
 
-  static ZfaMoney _getPrice(ShippingLine root) => root.price;
+  static double _getPrice(ShippingLine root) => root.price;
 
-  static ShippingLine _setPrice(ShippingLine root, ZfaMoney value) =>
+  static ShippingLine _setPrice(ShippingLine root, double value) =>
       root.copyWith(price: value);
 
-  static ZfaMoney _getPriceWithTax(ShippingLine root) => root.priceWithTax;
+  static double _getPriceWithTax(ShippingLine root) => root.priceWithTax;
 
-  static ShippingLine _setPriceWithTax(ShippingLine root, ZfaMoney value) =>
+  static ShippingLine _setPriceWithTax(ShippingLine root, double value) =>
       root.copyWith(priceWithTax: value);
 
   static ShippingMethod _getShippingMethod(ShippingLine root) =>
@@ -1425,13 +1392,13 @@ final class _ShippingLineDescriptor
       Field<ShippingLine, Object?>(
         'discountedPrice',
         (entity) => entity.discountedPrice,
-        (entity, value) => entity.copyWith(discountedPrice: value as ZfaMoney),
+        (entity, value) => entity.copyWith(discountedPrice: value as double),
       ),
       Field<ShippingLine, Object?>(
         'discountedPriceWithTax',
         (entity) => entity.discountedPriceWithTax,
         (entity, value) =>
-            entity.copyWith(discountedPriceWithTax: value as ZfaMoney),
+            entity.copyWith(discountedPriceWithTax: value as double),
       ),
       Field<ShippingLine, Object?>(
         'discounts',
@@ -1446,12 +1413,12 @@ final class _ShippingLineDescriptor
       Field<ShippingLine, Object?>(
         'price',
         (entity) => entity.price,
-        (entity, value) => entity.copyWith(price: value as ZfaMoney),
+        (entity, value) => entity.copyWith(price: value as double),
       ),
       Field<ShippingLine, Object?>(
         'priceWithTax',
         (entity) => entity.priceWithTax,
-        (entity, value) => entity.copyWith(priceWithTax: value as ZfaMoney),
+        (entity, value) => entity.copyWith(priceWithTax: value as double),
       ),
       Field<ShippingLine, Object?>(
         'shippingMethod',

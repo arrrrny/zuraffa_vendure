@@ -1,6 +1,7 @@
 // The generated vocabulary's wire behavior: enums decode by their exact
 // Vendure wire names, entities decode through their Zorphy v3 boundary codecs,
-// error unions decode by `__typename`, and money fields keep exact minor units.
+// error unions decode by `__typename`, and money fields decode Vendure's
+// numeric `Money` scalar.
 //
 // Imports the entity libraries directly (not the package barrel) so this
 // slice runs independently of the v8 runtime's own state.
@@ -60,16 +61,16 @@ void main() {
       );
     });
 
-    test('a money-bearing entity keeps exact minor units', () {
+    test('a money-bearing entity decodes Vendure numeric Money', () {
+      // Vendure's `Money` scalar is an IEEE-754 number on the wire (the
+      // currency is the channel's, never in the payload) — see the SDL's
+      // `scalar Money`. Decode the shape a real server sends.
       final decoded = Surcharge.fromWire(<String, Object?>{
         'createdAt': '2026-01-01T00:00:00Z',
         'description': 'card fee',
         'id': 'surcharge-1',
-        'price': <String, Object?>{'amountMinor': 1234, 'currencyCode': 'USD'},
-        'priceWithTax': <String, Object?>{
-          'amountMinor': 1500,
-          'currencyCode': 'USD',
-        },
+        'price': 1234,
+        'priceWithTax': 1500,
         'sku': null,
         'taxLines': <Object?>[
           <String, Object?>{'description': 'tax', 'taxRate': 0.2},
@@ -78,9 +79,8 @@ void main() {
         'updatedAt': '2026-01-01T00:00:00Z',
       }).getOrThrow();
 
-      expect(decoded.price.amountMinor, 1234);
-      expect(decoded.price.currencyCode, 'USD');
-      expect(decoded.priceWithTax.amountMinor, 1500);
+      expect(decoded.price, 1234.0);
+      expect(decoded.priceWithTax, 1500.0);
     });
   });
 }

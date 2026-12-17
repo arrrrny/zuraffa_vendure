@@ -5,7 +5,7 @@ part of 'single_price.dart';
 final class SinglePrice implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const SinglePrice.fromTrusted({required this.value});
 
-  final ZfaMoney value;
+  final double value;
 
   static const SinglePriceLenses lenses = SinglePriceLenses();
 
@@ -84,22 +84,7 @@ final class SinglePrice implements ZorphyValueBase, ZorphyBoundedWireEncodable {
       }
     }
     final Object? raw_value = rawMap['value'];
-    ZfaMoney? _value;
-    final map_value = _boundaryObject(raw_value, valuePointer, violations);
-    if (map_value != null) {
-      ZfaMoney.fromWire(
-        map_value,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _value = value;
-        },
-        (error) =>
-            violations.addAll(_boundaryPrefix(error.violations, valuePointer)),
-      );
-    }
+    final double? _value = _boundaryDouble(raw_value, valuePointer, violations);
     if (violations.isNotEmpty) {
       return BoundaryErr<SinglePrice>(
         targetType: 'SinglePrice',
@@ -116,7 +101,7 @@ final class SinglePrice implements ZorphyValueBase, ZorphyBoundedWireEncodable {
       );
     }
     final map = <String, Object?>{};
-    map['value'] = this.value.toWire(depth: depth + 1, maxDepth: maxDepth);
+    map['value'] = this.value;
     return map;
   }
 
@@ -139,7 +124,7 @@ final class SinglePrice implements ZorphyValueBase, ZorphyBoundedWireEncodable {
       valuePointer => ZorphyLens<SinglePrice, Object?>(
         path: valuePointer,
         get: (root) => root.value,
-        set: (root, value) => root.copyWith(value: value as ZfaMoney),
+        set: (root, value) => root.copyWith(value: value as double),
       ),
       _ => null,
     };
@@ -147,7 +132,7 @@ final class SinglePrice implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class SinglePriceCopyWith {
-  SinglePrice call({ZfaMoney? value});
+  SinglePrice call({double? value});
 }
 
 final class _SinglePriceCopyWith implements SinglePriceCopyWith {
@@ -159,7 +144,7 @@ final class _SinglePriceCopyWith implements SinglePriceCopyWith {
   SinglePrice call({Object? value}) {
     _value;
     return SinglePrice.fromTrusted(
-      value: value == null ? _value.value : value as ZfaMoney,
+      value: value == null ? _value.value : value as double,
     );
   }
 }
@@ -168,9 +153,7 @@ class SinglePriceMockData {
   SinglePriceMockData._();
 
   static SinglePrice single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'SinglePriceMockData has no seedable value: value is ZfaMoney, which this emitter cannot seed',
-    );
+    return SinglePrice.fromTrusted(value: (seed % 97 + 721).toDouble() + 0.5);
   }
 
   static SinglePrice? maybeSingle({int seed = 0, int depth = 0}) {
@@ -195,34 +178,21 @@ String _boundaryDescribe(Object? value) {
   return '${value.runtimeType} ("$clipped")';
 }
 
-List<FieldViolation> _boundaryPrefix(
-  List<FieldViolation> violations,
-  String path,
-) {
-  return violations
-      .map(
-        (violation) => FieldViolation(
-          path: path + violation.path,
-          expected: violation.expected,
-          actual: violation.actual,
-          code: violation.code,
-        ),
-      )
-      .toList();
-}
-
-Map<String, Object?>? _boundaryObject(
+double? _boundaryDouble(
   Object? value,
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) {
+  if (value is double) {
     return value;
+  }
+  if (value is num) {
+    return value.toDouble();
   }
   violations.add(
     FieldViolation(
       path: path,
-      expected: 'Map<String, Object?>',
+      expected: 'double',
       actual: _boundaryDescribe(value),
     ),
   );
@@ -236,16 +206,16 @@ Map<String, Object?>? _boundaryObject(
 final class SinglePriceLenses {
   const SinglePriceLenses();
 
-  ZorphyLens<SinglePrice, ZfaMoney> get value =>
-      const ZorphyLens<SinglePrice, ZfaMoney>(
+  ZorphyLens<SinglePrice, double> get value =>
+      const ZorphyLens<SinglePrice, double>(
         path: SinglePrice.valuePointer,
         get: _getValue,
         set: _setValue,
       );
 
-  static ZfaMoney _getValue(SinglePrice root) => root.value;
+  static double _getValue(SinglePrice root) => root.value;
 
-  static SinglePrice _setValue(SinglePrice root, ZfaMoney value) =>
+  static SinglePrice _setValue(SinglePrice root, double value) =>
       root.copyWith(value: value);
 }
 
@@ -257,8 +227,8 @@ final class SinglePriceLenses {
 /// `desc`, resolve wire pointers through
 /// `SinglePriceFields.all`.
 abstract final class SinglePriceFields {
-  static const ZorphyField<SinglePrice, ZfaMoney> value =
-      ZorphyField<SinglePrice, ZfaMoney>(
+  static const ZorphyField<SinglePrice, double> value =
+      ZorphyField<SinglePrice, double>(
         name: 'value',
         jsonKey: 'value',
         pointer: SinglePrice.valuePointer,
@@ -270,8 +240,8 @@ abstract final class SinglePriceFields {
     value.asObject,
   ]);
 
-  static ZfaMoney _getValue(SinglePrice root) => root.value;
+  static double _getValue(SinglePrice root) => root.value;
 
-  static SinglePrice _setValue(SinglePrice root, ZfaMoney value) =>
+  static SinglePrice _setValue(SinglePrice root, double value) =>
       root.copyWith(value: value);
 }

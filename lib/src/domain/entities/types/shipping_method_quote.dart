@@ -1,5 +1,4 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
-import 'package:zuraffa_core/zuraffa_core.dart';
 part 'shipping_method_quote.zorphy.dart';
 
 @ZorphyEntity(principalKey: #id)
@@ -10,6 +9,6 @@ abstract class $ShippingMethodQuote {
   String get id;
   Object? get metadata;
   String get name;
-  ZfaMoney get price;
-  ZfaMoney get priceWithTax;
+  double get price;
+  double get priceWithTax;
 }

@@ -13,11 +13,11 @@ final class OrderTaxSummary
 
   final String description;
 
-  final ZfaMoney taxBase;
+  final double taxBase;
 
   final double taxRate;
 
-  final ZfaMoney taxTotal;
+  final double taxTotal;
 
   static const OrderTaxSummaryLenses lenses = OrderTaxSummaryLenses();
 
@@ -118,27 +118,11 @@ final class OrderTaxSummary
       violations,
     );
     final Object? raw_taxBase = rawMap['taxBase'];
-    ZfaMoney? _taxBase;
-    final map_taxBase = _boundaryObject(
+    final double? _taxBase = _boundaryDouble(
       raw_taxBase,
       taxBasePointer,
       violations,
     );
-    if (map_taxBase != null) {
-      ZfaMoney.fromWire(
-        map_taxBase,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _taxBase = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, taxBasePointer),
-        ),
-      );
-    }
     final Object? raw_taxRate = rawMap['taxRate'];
     final double? _taxRate = _boundaryDouble(
       raw_taxRate,
@@ -146,27 +130,11 @@ final class OrderTaxSummary
       violations,
     );
     final Object? raw_taxTotal = rawMap['taxTotal'];
-    ZfaMoney? _taxTotal;
-    final map_taxTotal = _boundaryObject(
+    final double? _taxTotal = _boundaryDouble(
       raw_taxTotal,
       taxTotalPointer,
       violations,
     );
-    if (map_taxTotal != null) {
-      ZfaMoney.fromWire(
-        map_taxTotal,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _taxTotal = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, taxTotalPointer),
-        ),
-      );
-    }
     if (violations.isNotEmpty) {
       return BoundaryErr<OrderTaxSummary>(
         targetType: 'OrderTaxSummary',
@@ -191,12 +159,9 @@ final class OrderTaxSummary
     }
     final map = <String, Object?>{};
     map['description'] = this.description;
-    map['taxBase'] = this.taxBase.toWire(depth: depth + 1, maxDepth: maxDepth);
+    map['taxBase'] = this.taxBase;
     map['taxRate'] = this.taxRate;
-    map['taxTotal'] = this.taxTotal.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
+    map['taxTotal'] = this.taxTotal;
     return map;
   }
 
@@ -226,7 +191,7 @@ final class OrderTaxSummary
       taxBasePointer => ZorphyLens<OrderTaxSummary, Object?>(
         path: taxBasePointer,
         get: (root) => root.taxBase,
-        set: (root, value) => root.copyWith(taxBase: value as ZfaMoney),
+        set: (root, value) => root.copyWith(taxBase: value as double),
       ),
       taxRatePointer => ZorphyLens<OrderTaxSummary, Object?>(
         path: taxRatePointer,
@@ -236,7 +201,7 @@ final class OrderTaxSummary
       taxTotalPointer => ZorphyLens<OrderTaxSummary, Object?>(
         path: taxTotalPointer,
         get: (root) => root.taxTotal,
-        set: (root, value) => root.copyWith(taxTotal: value as ZfaMoney),
+        set: (root, value) => root.copyWith(taxTotal: value as double),
       ),
       _ => null,
     };
@@ -246,9 +211,9 @@ final class OrderTaxSummary
 abstract interface class OrderTaxSummaryCopyWith {
   OrderTaxSummary call({
     String? description,
-    ZfaMoney? taxBase,
+    double? taxBase,
     double? taxRate,
-    ZfaMoney? taxTotal,
+    double? taxTotal,
   });
 }
 
@@ -269,9 +234,9 @@ final class _OrderTaxSummaryCopyWith implements OrderTaxSummaryCopyWith {
       description: description == null
           ? _value.description
           : description as String,
-      taxBase: taxBase == null ? _value.taxBase : taxBase as ZfaMoney,
+      taxBase: taxBase == null ? _value.taxBase : taxBase as double,
       taxRate: taxRate == null ? _value.taxRate : taxRate as double,
-      taxTotal: taxTotal == null ? _value.taxTotal : taxTotal as ZfaMoney,
+      taxTotal: taxTotal == null ? _value.taxTotal : taxTotal as double,
     );
   }
 }
@@ -280,8 +245,11 @@ class OrderTaxSummaryMockData {
   OrderTaxSummaryMockData._();
 
   static OrderTaxSummary single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'OrderTaxSummaryMockData has no seedable value: taxBase is ZfaMoney, which this emitter cannot seed',
+    return OrderTaxSummary.fromTrusted(
+      description: 'description-${seed}',
+      taxBase: (seed % 97 + 252).toDouble() + 0.5,
+      taxRate: (seed % 97 + 939).toDouble() + 0.5,
+      taxTotal: (seed % 97 + 209).toDouble() + 0.5,
     );
   }
 
@@ -310,22 +278,6 @@ String _boundaryDescribe(Object? value) {
   return '${value.runtimeType} ("$clipped")';
 }
 
-List<FieldViolation> _boundaryPrefix(
-  List<FieldViolation> violations,
-  String path,
-) {
-  return violations
-      .map(
-        (violation) => FieldViolation(
-          path: path + violation.path,
-          expected: violation.expected,
-          actual: violation.actual,
-          code: violation.code,
-        ),
-      )
-      .toList();
-}
-
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
   if (value is T) {
     return value;
@@ -334,24 +286,6 @@ T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
     FieldViolation(
       path: path,
       expected: '$T',
-      actual: _boundaryDescribe(value),
-    ),
-  );
-  return null;
-}
-
-Map<String, Object?>? _boundaryObject(
-  Object? value,
-  String path,
-  List<FieldViolation> violations,
-) {
-  if (value is Map<String, Object?>) {
-    return value;
-  }
-  violations.add(
-    FieldViolation(
-      path: path,
-      expected: 'Map<String, Object?>',
       actual: _boundaryDescribe(value),
     ),
   );
@@ -398,16 +332,16 @@ final class OrderTaxSummaryLenses {
   static OrderTaxSummary _setDescription(OrderTaxSummary root, String value) =>
       root.copyWith(description: value);
 
-  ZorphyLens<OrderTaxSummary, ZfaMoney> get taxBase =>
-      const ZorphyLens<OrderTaxSummary, ZfaMoney>(
+  ZorphyLens<OrderTaxSummary, double> get taxBase =>
+      const ZorphyLens<OrderTaxSummary, double>(
         path: OrderTaxSummary.taxBasePointer,
         get: _getTaxBase,
         set: _setTaxBase,
       );
 
-  static ZfaMoney _getTaxBase(OrderTaxSummary root) => root.taxBase;
+  static double _getTaxBase(OrderTaxSummary root) => root.taxBase;
 
-  static OrderTaxSummary _setTaxBase(OrderTaxSummary root, ZfaMoney value) =>
+  static OrderTaxSummary _setTaxBase(OrderTaxSummary root, double value) =>
       root.copyWith(taxBase: value);
 
   ZorphyLens<OrderTaxSummary, double> get taxRate =>
@@ -422,16 +356,16 @@ final class OrderTaxSummaryLenses {
   static OrderTaxSummary _setTaxRate(OrderTaxSummary root, double value) =>
       root.copyWith(taxRate: value);
 
-  ZorphyLens<OrderTaxSummary, ZfaMoney> get taxTotal =>
-      const ZorphyLens<OrderTaxSummary, ZfaMoney>(
+  ZorphyLens<OrderTaxSummary, double> get taxTotal =>
+      const ZorphyLens<OrderTaxSummary, double>(
         path: OrderTaxSummary.taxTotalPointer,
         get: _getTaxTotal,
         set: _setTaxTotal,
       );
 
-  static ZfaMoney _getTaxTotal(OrderTaxSummary root) => root.taxTotal;
+  static double _getTaxTotal(OrderTaxSummary root) => root.taxTotal;
 
-  static OrderTaxSummary _setTaxTotal(OrderTaxSummary root, ZfaMoney value) =>
+  static OrderTaxSummary _setTaxTotal(OrderTaxSummary root, double value) =>
       root.copyWith(taxTotal: value);
 }
 
@@ -452,8 +386,8 @@ abstract final class OrderTaxSummaryFields {
         set: _setDescription,
       );
 
-  static const ZorphyField<OrderTaxSummary, ZfaMoney> taxBase =
-      ZorphyField<OrderTaxSummary, ZfaMoney>(
+  static const ZorphyField<OrderTaxSummary, double> taxBase =
+      ZorphyField<OrderTaxSummary, double>(
         name: 'taxBase',
         jsonKey: 'taxBase',
         pointer: OrderTaxSummary.taxBasePointer,
@@ -470,8 +404,8 @@ abstract final class OrderTaxSummaryFields {
         set: _setTaxRate,
       );
 
-  static const ZorphyField<OrderTaxSummary, ZfaMoney> taxTotal =
-      ZorphyField<OrderTaxSummary, ZfaMoney>(
+  static const ZorphyField<OrderTaxSummary, double> taxTotal =
+      ZorphyField<OrderTaxSummary, double>(
         name: 'taxTotal',
         jsonKey: 'taxTotal',
         pointer: OrderTaxSummary.taxTotalPointer,
@@ -492,9 +426,9 @@ abstract final class OrderTaxSummaryFields {
   static OrderTaxSummary _setDescription(OrderTaxSummary root, String value) =>
       root.copyWith(description: value);
 
-  static ZfaMoney _getTaxBase(OrderTaxSummary root) => root.taxBase;
+  static double _getTaxBase(OrderTaxSummary root) => root.taxBase;
 
-  static OrderTaxSummary _setTaxBase(OrderTaxSummary root, ZfaMoney value) =>
+  static OrderTaxSummary _setTaxBase(OrderTaxSummary root, double value) =>
       root.copyWith(taxBase: value);
 
   static double _getTaxRate(OrderTaxSummary root) => root.taxRate;
@@ -502,8 +436,8 @@ abstract final class OrderTaxSummaryFields {
   static OrderTaxSummary _setTaxRate(OrderTaxSummary root, double value) =>
       root.copyWith(taxRate: value);
 
-  static ZfaMoney _getTaxTotal(OrderTaxSummary root) => root.taxTotal;
+  static double _getTaxTotal(OrderTaxSummary root) => root.taxTotal;
 
-  static OrderTaxSummary _setTaxTotal(OrderTaxSummary root, ZfaMoney value) =>
+  static OrderTaxSummary _setTaxTotal(OrderTaxSummary root, double value) =>
       root.copyWith(taxTotal: value);
 }

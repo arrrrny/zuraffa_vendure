@@ -1,13 +1,20 @@
 # Vendure Shop API SDL used to generate lib/src/domain/entities/types.
 #
 # Provenance: zuraffa_codegen's test fixture
-# (test/graphql/fixtures/vendure/vendure-shop-api.graphql, v8.0.0-dev.44), with
-# six members backported from this repo's own schema manifest
+# (test/graphql/fixtures/vendure/vendure-shop-api.graphql, v8.0.0-dev.45), with
+# ten members backported from this repo's own schema manifest
 # (specs/001-vendure-zuraffa-rewrite/entity-manifest.json) because the fixture
 # predates them:
 #   Facet.valueList: FacetValueList      FacetValue.facetId: ID!
 #   Product.enabled: Boolean!            Promotion.usageLimit: Int
 #   SearchResult.inStock: Boolean!       type FacetValueList { items: [FacetValue!]! totalItems: Int! }
+#   input FacetValueFilterParameter      input FacetValueListOptions
+#   input FacetValueSortParameter        type UserCustomFields
+#
+# Reduced coverage vs the manifest: the error typenames
+# CustomerNotVerifiedError, OrderInterceptorError and OrderTaxModeError have no
+# union variant in this fixture. The v8 commerce decoders handle them by name
+# in vendureErrorTypenames before any generated union decoder runs.
 # Regenerate the vocabulary with: dart run tool/generate_shop_api.dart
 # This file was generated. Do not edit manually.
 
@@ -1515,6 +1522,19 @@ type User implements Node {
     verified: Boolean!
 }
 
+type UserCustomFields {
+    city: String
+    deviceToken: String
+    email: String
+    fullName: String
+    neighborhood: String
+    os: String
+    osVersion: String
+    phoneBrand: String
+    phoneModel: String
+    town: String
+}
+
 """
 
 Returned if the verification token (used to verify a Customer's email address) is valid, but has
@@ -2680,6 +2700,18 @@ input FacetFilterParameter {
     updatedAt: DateOperators
 }
 
+input FacetValueFilterParameter {
+    and: [FacetValueFilterParameter]
+    or: [FacetValueFilterParameter]
+    code: StringOperators
+    createdAt: DateOperators
+    facetId: IDOperators
+    id: IDOperators
+    languageCode: StringOperators
+    name: StringOperators
+    updatedAt: DateOperators
+}
+
 input FacetListOptions {
     "Allows the results to be filtered"
     filter: FacetFilterParameter
@@ -2693,9 +2725,31 @@ input FacetListOptions {
     take: Int
 }
 
+input FacetValueListOptions {
+    "Allows the results to be filtered"
+    filter: FacetValueFilterParameter
+    "Specifies whether multiple \"filter\" arguments should be combines with a logical AND or OR operation. Defaults to AND."
+    filterOperator: LogicalOperator
+    "Skips the first n results, for use in pagination"
+    skip: Int
+    "Specifies which properties to sort the results by"
+    sort: FacetValueSortParameter
+    "Takes n results, for use in pagination"
+    take: Int
+}
+
 input FacetSortParameter {
     code: SortOrder
     createdAt: SortOrder
+    id: SortOrder
+    name: SortOrder
+    updatedAt: SortOrder
+}
+
+input FacetValueSortParameter {
+    code: SortOrder
+    createdAt: SortOrder
+    facetId: SortOrder
     id: SortOrder
     name: SortOrder
     updatedAt: SortOrder

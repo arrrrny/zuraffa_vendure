@@ -5,9 +5,9 @@ part of 'price_range.dart';
 final class PriceRange implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const PriceRange.fromTrusted({required this.max, required this.min});
 
-  final ZfaMoney max;
+  final double max;
 
-  final ZfaMoney min;
+  final double min;
 
   static const PriceRangeLenses lenses = PriceRangeLenses();
 
@@ -90,39 +90,9 @@ final class PriceRange implements ZorphyValueBase, ZorphyBoundedWireEncodable {
       }
     }
     final Object? raw_max = rawMap['max'];
-    ZfaMoney? _max;
-    final map_max = _boundaryObject(raw_max, maxPointer, violations);
-    if (map_max != null) {
-      ZfaMoney.fromWire(
-        map_max,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _max = value;
-        },
-        (error) =>
-            violations.addAll(_boundaryPrefix(error.violations, maxPointer)),
-      );
-    }
+    final double? _max = _boundaryDouble(raw_max, maxPointer, violations);
     final Object? raw_min = rawMap['min'];
-    ZfaMoney? _min;
-    final map_min = _boundaryObject(raw_min, minPointer, violations);
-    if (map_min != null) {
-      ZfaMoney.fromWire(
-        map_min,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _min = value;
-        },
-        (error) =>
-            violations.addAll(_boundaryPrefix(error.violations, minPointer)),
-      );
-    }
+    final double? _min = _boundaryDouble(raw_min, minPointer, violations);
     if (violations.isNotEmpty) {
       return BoundaryErr<PriceRange>(
         targetType: 'PriceRange',
@@ -141,8 +111,8 @@ final class PriceRange implements ZorphyValueBase, ZorphyBoundedWireEncodable {
       );
     }
     final map = <String, Object?>{};
-    map['max'] = this.max.toWire(depth: depth + 1, maxDepth: maxDepth);
-    map['min'] = this.min.toWire(depth: depth + 1, maxDepth: maxDepth);
+    map['max'] = this.max;
+    map['min'] = this.min;
     return map;
   }
 
@@ -165,12 +135,12 @@ final class PriceRange implements ZorphyValueBase, ZorphyBoundedWireEncodable {
       maxPointer => ZorphyLens<PriceRange, Object?>(
         path: maxPointer,
         get: (root) => root.max,
-        set: (root, value) => root.copyWith(max: value as ZfaMoney),
+        set: (root, value) => root.copyWith(max: value as double),
       ),
       minPointer => ZorphyLens<PriceRange, Object?>(
         path: minPointer,
         get: (root) => root.min,
-        set: (root, value) => root.copyWith(min: value as ZfaMoney),
+        set: (root, value) => root.copyWith(min: value as double),
       ),
       _ => null,
     };
@@ -178,7 +148,7 @@ final class PriceRange implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class PriceRangeCopyWith {
-  PriceRange call({ZfaMoney? max, ZfaMoney? min});
+  PriceRange call({double? max, double? min});
 }
 
 final class _PriceRangeCopyWith implements PriceRangeCopyWith {
@@ -190,8 +160,8 @@ final class _PriceRangeCopyWith implements PriceRangeCopyWith {
   PriceRange call({Object? max, Object? min}) {
     _value;
     return PriceRange.fromTrusted(
-      max: max == null ? _value.max : max as ZfaMoney,
-      min: min == null ? _value.min : min as ZfaMoney,
+      max: max == null ? _value.max : max as double,
+      min: min == null ? _value.min : min as double,
     );
   }
 }
@@ -200,8 +170,9 @@ class PriceRangeMockData {
   PriceRangeMockData._();
 
   static PriceRange single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'PriceRangeMockData has no seedable value: max is ZfaMoney, which this emitter cannot seed',
+    return PriceRange.fromTrusted(
+      max: (seed % 97 + 876).toDouble() + 0.5,
+      min: (seed % 97 + 114).toDouble() + 0.5,
     );
   }
 
@@ -227,34 +198,21 @@ String _boundaryDescribe(Object? value) {
   return '${value.runtimeType} ("$clipped")';
 }
 
-List<FieldViolation> _boundaryPrefix(
-  List<FieldViolation> violations,
-  String path,
-) {
-  return violations
-      .map(
-        (violation) => FieldViolation(
-          path: path + violation.path,
-          expected: violation.expected,
-          actual: violation.actual,
-          code: violation.code,
-        ),
-      )
-      .toList();
-}
-
-Map<String, Object?>? _boundaryObject(
+double? _boundaryDouble(
   Object? value,
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) {
+  if (value is double) {
     return value;
+  }
+  if (value is num) {
+    return value.toDouble();
   }
   violations.add(
     FieldViolation(
       path: path,
-      expected: 'Map<String, Object?>',
+      expected: 'double',
       actual: _boundaryDescribe(value),
     ),
   );
@@ -268,28 +226,28 @@ Map<String, Object?>? _boundaryObject(
 final class PriceRangeLenses {
   const PriceRangeLenses();
 
-  ZorphyLens<PriceRange, ZfaMoney> get max =>
-      const ZorphyLens<PriceRange, ZfaMoney>(
+  ZorphyLens<PriceRange, double> get max =>
+      const ZorphyLens<PriceRange, double>(
         path: PriceRange.maxPointer,
         get: _getMax,
         set: _setMax,
       );
 
-  static ZfaMoney _getMax(PriceRange root) => root.max;
+  static double _getMax(PriceRange root) => root.max;
 
-  static PriceRange _setMax(PriceRange root, ZfaMoney value) =>
+  static PriceRange _setMax(PriceRange root, double value) =>
       root.copyWith(max: value);
 
-  ZorphyLens<PriceRange, ZfaMoney> get min =>
-      const ZorphyLens<PriceRange, ZfaMoney>(
+  ZorphyLens<PriceRange, double> get min =>
+      const ZorphyLens<PriceRange, double>(
         path: PriceRange.minPointer,
         get: _getMin,
         set: _setMin,
       );
 
-  static ZfaMoney _getMin(PriceRange root) => root.min;
+  static double _getMin(PriceRange root) => root.min;
 
-  static PriceRange _setMin(PriceRange root, ZfaMoney value) =>
+  static PriceRange _setMin(PriceRange root, double value) =>
       root.copyWith(min: value);
 }
 
@@ -301,8 +259,8 @@ final class PriceRangeLenses {
 /// `desc`, resolve wire pointers through
 /// `PriceRangeFields.all`.
 abstract final class PriceRangeFields {
-  static const ZorphyField<PriceRange, ZfaMoney> max =
-      ZorphyField<PriceRange, ZfaMoney>(
+  static const ZorphyField<PriceRange, double> max =
+      ZorphyField<PriceRange, double>(
         name: 'max',
         jsonKey: 'max',
         pointer: PriceRange.maxPointer,
@@ -310,8 +268,8 @@ abstract final class PriceRangeFields {
         set: _setMax,
       );
 
-  static const ZorphyField<PriceRange, ZfaMoney> min =
-      ZorphyField<PriceRange, ZfaMoney>(
+  static const ZorphyField<PriceRange, double> min =
+      ZorphyField<PriceRange, double>(
         name: 'min',
         jsonKey: 'min',
         pointer: PriceRange.minPointer,
@@ -324,13 +282,13 @@ abstract final class PriceRangeFields {
     min.asObject,
   ]);
 
-  static ZfaMoney _getMax(PriceRange root) => root.max;
+  static double _getMax(PriceRange root) => root.max;
 
-  static PriceRange _setMax(PriceRange root, ZfaMoney value) =>
+  static PriceRange _setMax(PriceRange root, double value) =>
       root.copyWith(max: value);
 
-  static ZfaMoney _getMin(PriceRange root) => root.min;
+  static double _getMin(PriceRange root) => root.min;
 
-  static PriceRange _setMin(PriceRange root, ZfaMoney value) =>
+  static PriceRange _setMin(PriceRange root, double value) =>
       root.copyWith(min: value);
 }

@@ -90,29 +90,29 @@ final class Order
 
   final List<Promotion> promotions;
 
-  final ZfaMoney shipping;
+  final double shipping;
 
   final OrderAddress? shippingAddress;
 
   final List<ShippingLine> shippingLines;
 
-  final ZfaMoney shippingWithTax;
+  final double shippingWithTax;
 
   final String state;
 
-  final ZfaMoney subTotal;
+  final double subTotal;
 
-  final ZfaMoney subTotalWithTax;
+  final double subTotalWithTax;
 
   final List<Surcharge> surcharges;
 
   final List<OrderTaxSummary> taxSummary;
 
-  final ZfaMoney total;
+  final double total;
 
   final int totalQuantity;
 
-  final ZfaMoney totalWithTax;
+  final double totalWithTax;
 
   final OrderType type;
 
@@ -649,27 +649,11 @@ final class Order
       _promotions = decoded_promotions;
     }
     final Object? raw_shipping = rawMap['shipping'];
-    ZfaMoney? _shipping;
-    final map_shipping = _boundaryObject(
+    final double? _shipping = _boundaryDouble(
       raw_shipping,
       shippingPointer,
       violations,
     );
-    if (map_shipping != null) {
-      ZfaMoney.fromWire(
-        map_shipping,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _shipping = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, shippingPointer),
-        ),
-      );
-    }
     final Object? raw_shippingAddress = rawMap['shippingAddress'];
     OrderAddress? _shippingAddress;
     if (raw_shippingAddress != null) {
@@ -727,27 +711,11 @@ final class Order
       _shippingLines = decoded_shippingLines;
     }
     final Object? raw_shippingWithTax = rawMap['shippingWithTax'];
-    ZfaMoney? _shippingWithTax;
-    final map_shippingWithTax = _boundaryObject(
+    final double? _shippingWithTax = _boundaryDouble(
       raw_shippingWithTax,
       shippingWithTaxPointer,
       violations,
     );
-    if (map_shippingWithTax != null) {
-      ZfaMoney.fromWire(
-        map_shippingWithTax,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _shippingWithTax = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, shippingWithTaxPointer),
-        ),
-      );
-    }
     final Object? raw_state = rawMap['state'];
     final String? _state = _boundaryAs<String>(
       raw_state,
@@ -755,49 +723,17 @@ final class Order
       violations,
     );
     final Object? raw_subTotal = rawMap['subTotal'];
-    ZfaMoney? _subTotal;
-    final map_subTotal = _boundaryObject(
+    final double? _subTotal = _boundaryDouble(
       raw_subTotal,
       subTotalPointer,
       violations,
     );
-    if (map_subTotal != null) {
-      ZfaMoney.fromWire(
-        map_subTotal,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _subTotal = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, subTotalPointer),
-        ),
-      );
-    }
     final Object? raw_subTotalWithTax = rawMap['subTotalWithTax'];
-    ZfaMoney? _subTotalWithTax;
-    final map_subTotalWithTax = _boundaryObject(
+    final double? _subTotalWithTax = _boundaryDouble(
       raw_subTotalWithTax,
       subTotalWithTaxPointer,
       violations,
     );
-    if (map_subTotalWithTax != null) {
-      ZfaMoney.fromWire(
-        map_subTotalWithTax,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _subTotalWithTax = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, subTotalWithTaxPointer),
-        ),
-      );
-    }
     final Object? raw_surcharges = rawMap['surcharges'];
     List<Surcharge>? _surcharges;
     final list_surcharges = _boundaryList(
@@ -863,22 +799,7 @@ final class Order
       _taxSummary = decoded_taxSummary;
     }
     final Object? raw_total = rawMap['total'];
-    ZfaMoney? _total;
-    final map_total = _boundaryObject(raw_total, totalPointer, violations);
-    if (map_total != null) {
-      ZfaMoney.fromWire(
-        map_total,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _total = value;
-        },
-        (error) =>
-            violations.addAll(_boundaryPrefix(error.violations, totalPointer)),
-      );
-    }
+    final double? _total = _boundaryDouble(raw_total, totalPointer, violations);
     final Object? raw_totalQuantity = rawMap['totalQuantity'];
     final int? _totalQuantity = _boundaryAs<int>(
       raw_totalQuantity,
@@ -886,27 +807,11 @@ final class Order
       violations,
     );
     final Object? raw_totalWithTax = rawMap['totalWithTax'];
-    ZfaMoney? _totalWithTax;
-    final map_totalWithTax = _boundaryObject(
+    final double? _totalWithTax = _boundaryDouble(
       raw_totalWithTax,
       totalWithTaxPointer,
       violations,
     );
-    if (map_totalWithTax != null) {
-      ZfaMoney.fromWire(
-        map_totalWithTax,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _totalWithTax = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, totalWithTaxPointer),
-        ),
-      );
-    }
     final Object? raw_type = rawMap['type'];
     final OrderType? _type = ZorphyPatchWire.enumByName<OrderType>(
       OrderType.values,
@@ -1013,10 +918,7 @@ final class Order
     map['promotions'] = this.promotions
         .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
         .toList();
-    map['shipping'] = this.shipping.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
+    map['shipping'] = this.shipping;
     final _shippingAddress = this.shippingAddress;
     if (_shippingAddress != null) {
       map['shippingAddress'] = _shippingAddress.toWire(
@@ -1027,31 +929,19 @@ final class Order
     map['shippingLines'] = this.shippingLines
         .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
         .toList();
-    map['shippingWithTax'] = this.shippingWithTax.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
+    map['shippingWithTax'] = this.shippingWithTax;
     map['state'] = this.state;
-    map['subTotal'] = this.subTotal.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
-    map['subTotalWithTax'] = this.subTotalWithTax.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
+    map['subTotal'] = this.subTotal;
+    map['subTotalWithTax'] = this.subTotalWithTax;
     map['surcharges'] = this.surcharges
         .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
         .toList();
     map['taxSummary'] = this.taxSummary
         .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
         .toList();
-    map['total'] = this.total.toWire(depth: depth + 1, maxDepth: maxDepth);
+    map['total'] = this.total;
     map['totalQuantity'] = this.totalQuantity;
-    map['totalWithTax'] = this.totalWithTax.toWire(
-      depth: depth + 1,
-      maxDepth: maxDepth,
-    );
+    map['totalWithTax'] = this.totalWithTax;
     map['type'] = this.type.name;
     map['updatedAt'] = this.updatedAt.toIso8601String();
     return map;
@@ -1173,7 +1063,7 @@ final class Order
       shippingPointer => ZorphyLens<Order, Object?>(
         path: shippingPointer,
         get: (root) => root.shipping,
-        set: (root, value) => root.copyWith(shipping: value as ZfaMoney),
+        set: (root, value) => root.copyWith(shipping: value as double),
       ),
       shippingAddressPointer => ZorphyLens<Order, Object?>(
         path: shippingAddressPointer,
@@ -1190,7 +1080,7 @@ final class Order
       shippingWithTaxPointer => ZorphyLens<Order, Object?>(
         path: shippingWithTaxPointer,
         get: (root) => root.shippingWithTax,
-        set: (root, value) => root.copyWith(shippingWithTax: value as ZfaMoney),
+        set: (root, value) => root.copyWith(shippingWithTax: value as double),
       ),
       statePointer => ZorphyLens<Order, Object?>(
         path: statePointer,
@@ -1200,12 +1090,12 @@ final class Order
       subTotalPointer => ZorphyLens<Order, Object?>(
         path: subTotalPointer,
         get: (root) => root.subTotal,
-        set: (root, value) => root.copyWith(subTotal: value as ZfaMoney),
+        set: (root, value) => root.copyWith(subTotal: value as double),
       ),
       subTotalWithTaxPointer => ZorphyLens<Order, Object?>(
         path: subTotalWithTaxPointer,
         get: (root) => root.subTotalWithTax,
-        set: (root, value) => root.copyWith(subTotalWithTax: value as ZfaMoney),
+        set: (root, value) => root.copyWith(subTotalWithTax: value as double),
       ),
       surchargesPointer => ZorphyLens<Order, Object?>(
         path: surchargesPointer,
@@ -1222,7 +1112,7 @@ final class Order
       totalPointer => ZorphyLens<Order, Object?>(
         path: totalPointer,
         get: (root) => root.total,
-        set: (root, value) => root.copyWith(total: value as ZfaMoney),
+        set: (root, value) => root.copyWith(total: value as double),
       ),
       totalQuantityPointer => ZorphyLens<Order, Object?>(
         path: totalQuantityPointer,
@@ -1232,7 +1122,7 @@ final class Order
       totalWithTaxPointer => ZorphyLens<Order, Object?>(
         path: totalWithTaxPointer,
         get: (root) => root.totalWithTax,
-        set: (root, value) => root.copyWith(totalWithTax: value as ZfaMoney),
+        set: (root, value) => root.copyWith(totalWithTax: value as double),
       ),
       typePointer => ZorphyLens<Order, Object?>(
         path: typePointer,
@@ -1267,18 +1157,18 @@ abstract interface class OrderCopyWith {
     DateTime? orderPlacedAt,
     List<Payment>? payments,
     List<Promotion>? promotions,
-    ZfaMoney? shipping,
+    double? shipping,
     OrderAddress? shippingAddress,
     List<ShippingLine>? shippingLines,
-    ZfaMoney? shippingWithTax,
+    double? shippingWithTax,
     String? state,
-    ZfaMoney? subTotal,
-    ZfaMoney? subTotalWithTax,
+    double? subTotal,
+    double? subTotalWithTax,
     List<Surcharge>? surcharges,
     List<OrderTaxSummary>? taxSummary,
-    ZfaMoney? total,
+    double? total,
     int? totalQuantity,
-    ZfaMoney? totalWithTax,
+    double? totalWithTax,
     OrderType? type,
     DateTime? updatedAt,
   });
@@ -1360,7 +1250,7 @@ final class _OrderCopyWith implements OrderCopyWith {
       promotions: promotions == null
           ? _value.promotions
           : promotions as List<Promotion>,
-      shipping: shipping == null ? _value.shipping : shipping as ZfaMoney,
+      shipping: shipping == null ? _value.shipping : shipping as double,
       shippingAddress: _zorphyCopyWithIdentical(shippingAddress, _sentinel)
           ? _value.shippingAddress
           : shippingAddress as OrderAddress?,
@@ -1369,25 +1259,25 @@ final class _OrderCopyWith implements OrderCopyWith {
           : shippingLines as List<ShippingLine>,
       shippingWithTax: shippingWithTax == null
           ? _value.shippingWithTax
-          : shippingWithTax as ZfaMoney,
+          : shippingWithTax as double,
       state: state == null ? _value.state : state as String,
-      subTotal: subTotal == null ? _value.subTotal : subTotal as ZfaMoney,
+      subTotal: subTotal == null ? _value.subTotal : subTotal as double,
       subTotalWithTax: subTotalWithTax == null
           ? _value.subTotalWithTax
-          : subTotalWithTax as ZfaMoney,
+          : subTotalWithTax as double,
       surcharges: surcharges == null
           ? _value.surcharges
           : surcharges as List<Surcharge>,
       taxSummary: taxSummary == null
           ? _value.taxSummary
           : taxSummary as List<OrderTaxSummary>,
-      total: total == null ? _value.total : total as ZfaMoney,
+      total: total == null ? _value.total : total as double,
       totalQuantity: totalQuantity == null
           ? _value.totalQuantity
           : totalQuantity as int,
       totalWithTax: totalWithTax == null
           ? _value.totalWithTax
-          : totalWithTax as ZfaMoney,
+          : totalWithTax as double,
       type: type == null ? _value.type : type as OrderType,
       updatedAt: updatedAt == null ? _value.updatedAt : updatedAt as DateTime,
     );
@@ -1412,18 +1302,18 @@ final class OrderPatch implements ZorphyPatch<Order> {
     PatchValue<DateTime?> orderPlacedAt = const PatchValue.unchanged(),
     PatchValue<List<Payment>?> payments = const PatchValue.unchanged(),
     PatchValue<List<Promotion>> promotions = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> shipping = const PatchValue.unchanged(),
+    PatchValue<double> shipping = const PatchValue.unchanged(),
     PatchValue<OrderAddress?> shippingAddress = const PatchValue.unchanged(),
     PatchValue<List<ShippingLine>> shippingLines = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> shippingWithTax = const PatchValue.unchanged(),
+    PatchValue<double> shippingWithTax = const PatchValue.unchanged(),
     PatchValue<String> state = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> subTotal = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> subTotalWithTax = const PatchValue.unchanged(),
+    PatchValue<double> subTotal = const PatchValue.unchanged(),
+    PatchValue<double> subTotalWithTax = const PatchValue.unchanged(),
     PatchValue<List<Surcharge>> surcharges = const PatchValue.unchanged(),
     PatchValue<List<OrderTaxSummary>> taxSummary = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> total = const PatchValue.unchanged(),
+    PatchValue<double> total = const PatchValue.unchanged(),
     PatchValue<int> totalQuantity = const PatchValue.unchanged(),
-    PatchValue<ZfaMoney> totalWithTax = const PatchValue.unchanged(),
+    PatchValue<double> totalWithTax = const PatchValue.unchanged(),
     PatchValue<OrderType> type = const PatchValue.unchanged(),
     PatchValue<DateTime> updatedAt = const PatchValue.unchanged(),
   }) : active = active,
@@ -1489,29 +1379,29 @@ final class OrderPatch implements ZorphyPatch<Order> {
 
   final PatchValue<List<Promotion>> promotions;
 
-  final PatchValue<ZfaMoney> shipping;
+  final PatchValue<double> shipping;
 
   final PatchValue<OrderAddress?> shippingAddress;
 
   final PatchValue<List<ShippingLine>> shippingLines;
 
-  final PatchValue<ZfaMoney> shippingWithTax;
+  final PatchValue<double> shippingWithTax;
 
   final PatchValue<String> state;
 
-  final PatchValue<ZfaMoney> subTotal;
+  final PatchValue<double> subTotal;
 
-  final PatchValue<ZfaMoney> subTotalWithTax;
+  final PatchValue<double> subTotalWithTax;
 
   final PatchValue<List<Surcharge>> surcharges;
 
   final PatchValue<List<OrderTaxSummary>> taxSummary;
 
-  final PatchValue<ZfaMoney> total;
+  final PatchValue<double> total;
 
   final PatchValue<int> totalQuantity;
 
-  final PatchValue<ZfaMoney> totalWithTax;
+  final PatchValue<double> totalWithTax;
 
   final PatchValue<OrderType> type;
 
@@ -2077,7 +1967,7 @@ final class OrderPatch implements ZorphyPatch<Order> {
     );
   }
 
-  OrderPatch withShipping(ZfaMoney value) {
+  OrderPatch withShipping(double value) {
     return OrderPatch(
       active: this.active,
       billingAddress: this.billingAddress,
@@ -2182,7 +2072,7 @@ final class OrderPatch implements ZorphyPatch<Order> {
     );
   }
 
-  OrderPatch withShippingWithTax(ZfaMoney value) {
+  OrderPatch withShippingWithTax(double value) {
     return OrderPatch(
       active: this.active,
       billingAddress: this.billingAddress,
@@ -2252,7 +2142,7 @@ final class OrderPatch implements ZorphyPatch<Order> {
     );
   }
 
-  OrderPatch withSubTotal(ZfaMoney value) {
+  OrderPatch withSubTotal(double value) {
     return OrderPatch(
       active: this.active,
       billingAddress: this.billingAddress,
@@ -2287,7 +2177,7 @@ final class OrderPatch implements ZorphyPatch<Order> {
     );
   }
 
-  OrderPatch withSubTotalWithTax(ZfaMoney value) {
+  OrderPatch withSubTotalWithTax(double value) {
     return OrderPatch(
       active: this.active,
       billingAddress: this.billingAddress,
@@ -2392,7 +2282,7 @@ final class OrderPatch implements ZorphyPatch<Order> {
     );
   }
 
-  OrderPatch withTotal(ZfaMoney value) {
+  OrderPatch withTotal(double value) {
     return OrderPatch(
       active: this.active,
       billingAddress: this.billingAddress,
@@ -2462,7 +2352,7 @@ final class OrderPatch implements ZorphyPatch<Order> {
     );
   }
 
-  OrderPatch withTotalWithTax(ZfaMoney value) {
+  OrderPatch withTotalWithTax(double value) {
     return OrderPatch(
       active: this.active,
       billingAddress: this.billingAddress,
@@ -3315,8 +3205,8 @@ final class OrderPatch implements ZorphyPatch<Order> {
           )
         : const PatchValue<List<Promotion>>.unchanged();
     final patch_shipping = previous.shipping != next.shipping
-        ? PatchValue<ZfaMoney>.set(next.shipping)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.shipping)
+        : const PatchValue<double>.unchanged();
     final patch_shippingAddress =
         previous.shippingAddress != next.shippingAddress
         ? PatchValue<OrderAddress?>.set(next.shippingAddress)
@@ -3333,18 +3223,18 @@ final class OrderPatch implements ZorphyPatch<Order> {
         : const PatchValue<List<ShippingLine>>.unchanged();
     final patch_shippingWithTax =
         previous.shippingWithTax != next.shippingWithTax
-        ? PatchValue<ZfaMoney>.set(next.shippingWithTax)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.shippingWithTax)
+        : const PatchValue<double>.unchanged();
     final patch_state = previous.state != next.state
         ? PatchValue<String>.set(next.state)
         : const PatchValue<String>.unchanged();
     final patch_subTotal = previous.subTotal != next.subTotal
-        ? PatchValue<ZfaMoney>.set(next.subTotal)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.subTotal)
+        : const PatchValue<double>.unchanged();
     final patch_subTotalWithTax =
         previous.subTotalWithTax != next.subTotalWithTax
-        ? PatchValue<ZfaMoney>.set(next.subTotalWithTax)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.subTotalWithTax)
+        : const PatchValue<double>.unchanged();
     final patch_surcharges =
         !zorphyCollectionEquals(previous.surcharges, next.surcharges)
         ? PatchValue<List<Surcharge>>.delta(
@@ -3360,14 +3250,14 @@ final class OrderPatch implements ZorphyPatch<Order> {
         ? PatchValue<List<OrderTaxSummary>>.set(next.taxSummary)
         : const PatchValue<List<OrderTaxSummary>>.unchanged();
     final patch_total = previous.total != next.total
-        ? PatchValue<ZfaMoney>.set(next.total)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.total)
+        : const PatchValue<double>.unchanged();
     final patch_totalQuantity = previous.totalQuantity != next.totalQuantity
         ? PatchValue<int>.set(next.totalQuantity)
         : const PatchValue<int>.unchanged();
     final patch_totalWithTax = previous.totalWithTax != next.totalWithTax
-        ? PatchValue<ZfaMoney>.set(next.totalWithTax)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.totalWithTax)
+        : const PatchValue<double>.unchanged();
     final patch_type = previous.type != next.type
         ? PatchValue<OrderType>.set(next.type)
         : const PatchValue<OrderType>.unchanged();
@@ -3905,7 +3795,7 @@ final class OrderPatch implements ZorphyPatch<Order> {
         return null;
       })();
     }
-    PatchValue<ZfaMoney>? shippingValue;
+    PatchValue<double>? shippingValue;
     if (ops != null && ops.containsKey('shipping')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['shipping'],
@@ -3913,14 +3803,14 @@ final class OrderPatch implements ZorphyPatch<Order> {
         violations,
       );
       shippingValue = (() {
-        final shippingDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final shippingDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/shipping',
           violations,
         );
         return shippingDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(shippingDecoded);
+            : PatchValue<double>.set(shippingDecoded);
       })();
     }
     PatchValue<OrderAddress?>? shippingAddressValue;
@@ -4030,7 +3920,7 @@ final class OrderPatch implements ZorphyPatch<Order> {
         return null;
       })();
     }
-    PatchValue<ZfaMoney>? shippingWithTaxValue;
+    PatchValue<double>? shippingWithTaxValue;
     if (ops != null && ops.containsKey('shippingWithTax')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['shippingWithTax'],
@@ -4038,14 +3928,14 @@ final class OrderPatch implements ZorphyPatch<Order> {
         violations,
       );
       shippingWithTaxValue = (() {
-        final shippingWithTaxDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final shippingWithTaxDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/shippingWithTax',
           violations,
         );
         return shippingWithTaxDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(shippingWithTaxDecoded);
+            : PatchValue<double>.set(shippingWithTaxDecoded);
       })();
     }
     PatchValue<String>? stateValue;
@@ -4066,7 +3956,7 @@ final class OrderPatch implements ZorphyPatch<Order> {
             : PatchValue<String>.set(stateDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? subTotalValue;
+    PatchValue<double>? subTotalValue;
     if (ops != null && ops.containsKey('subTotal')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['subTotal'],
@@ -4074,17 +3964,17 @@ final class OrderPatch implements ZorphyPatch<Order> {
         violations,
       );
       subTotalValue = (() {
-        final subTotalDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final subTotalDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/subTotal',
           violations,
         );
         return subTotalDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(subTotalDecoded);
+            : PatchValue<double>.set(subTotalDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? subTotalWithTaxValue;
+    PatchValue<double>? subTotalWithTaxValue;
     if (ops != null && ops.containsKey('subTotalWithTax')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['subTotalWithTax'],
@@ -4092,14 +3982,14 @@ final class OrderPatch implements ZorphyPatch<Order> {
         violations,
       );
       subTotalWithTaxValue = (() {
-        final subTotalWithTaxDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final subTotalWithTaxDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/subTotalWithTax',
           violations,
         );
         return subTotalWithTaxDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(subTotalWithTaxDecoded);
+            : PatchValue<double>.set(subTotalWithTaxDecoded);
       })();
     }
     PatchValue<List<Surcharge>>? surchargesValue;
@@ -4210,7 +4100,7 @@ final class OrderPatch implements ZorphyPatch<Order> {
             : PatchValue<List<OrderTaxSummary>>.set(taxSummaryDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? totalValue;
+    PatchValue<double>? totalValue;
     if (ops != null && ops.containsKey('total')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['total'],
@@ -4218,14 +4108,14 @@ final class OrderPatch implements ZorphyPatch<Order> {
         violations,
       );
       totalValue = (() {
-        final totalDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final totalDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/total',
           violations,
         );
         return totalDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(totalDecoded);
+            : PatchValue<double>.set(totalDecoded);
       })();
     }
     PatchValue<int>? totalQuantityValue;
@@ -4246,7 +4136,7 @@ final class OrderPatch implements ZorphyPatch<Order> {
             : PatchValue<int>.set(totalQuantityDecoded);
       })();
     }
-    PatchValue<ZfaMoney>? totalWithTaxValue;
+    PatchValue<double>? totalWithTaxValue;
     if (ops != null && ops.containsKey('totalWithTax')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['totalWithTax'],
@@ -4254,14 +4144,14 @@ final class OrderPatch implements ZorphyPatch<Order> {
         violations,
       );
       totalWithTaxValue = (() {
-        final totalWithTaxDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final totalWithTaxDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/totalWithTax',
           violations,
         );
         return totalWithTaxDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(totalWithTaxDecoded);
+            : PatchValue<double>.set(totalWithTaxDecoded);
       })();
     }
     PatchValue<OrderType>? typeValue;
@@ -4334,27 +4224,26 @@ final class OrderPatch implements ZorphyPatch<Order> {
         payments: paymentsValue ?? const PatchValue<List<Payment>?>.unchanged(),
         promotions:
             promotionsValue ?? const PatchValue<List<Promotion>>.unchanged(),
-        shipping: shippingValue ?? const PatchValue<ZfaMoney>.unchanged(),
+        shipping: shippingValue ?? const PatchValue<double>.unchanged(),
         shippingAddress:
             shippingAddressValue ?? const PatchValue<OrderAddress?>.unchanged(),
         shippingLines:
             shippingLinesValue ??
             const PatchValue<List<ShippingLine>>.unchanged(),
         shippingWithTax:
-            shippingWithTaxValue ?? const PatchValue<ZfaMoney>.unchanged(),
+            shippingWithTaxValue ?? const PatchValue<double>.unchanged(),
         state: stateValue ?? const PatchValue<String>.unchanged(),
-        subTotal: subTotalValue ?? const PatchValue<ZfaMoney>.unchanged(),
+        subTotal: subTotalValue ?? const PatchValue<double>.unchanged(),
         subTotalWithTax:
-            subTotalWithTaxValue ?? const PatchValue<ZfaMoney>.unchanged(),
+            subTotalWithTaxValue ?? const PatchValue<double>.unchanged(),
         surcharges:
             surchargesValue ?? const PatchValue<List<Surcharge>>.unchanged(),
         taxSummary:
             taxSummaryValue ??
             const PatchValue<List<OrderTaxSummary>>.unchanged(),
-        total: totalValue ?? const PatchValue<ZfaMoney>.unchanged(),
+        total: totalValue ?? const PatchValue<double>.unchanged(),
         totalQuantity: totalQuantityValue ?? const PatchValue<int>.unchanged(),
-        totalWithTax:
-            totalWithTaxValue ?? const PatchValue<ZfaMoney>.unchanged(),
+        totalWithTax: totalWithTaxValue ?? const PatchValue<double>.unchanged(),
         type: typeValue ?? const PatchValue<OrderType>.unchanged(),
         updatedAt: updatedAtValue ?? const PatchValue<DateTime>.unchanged(),
       ),
@@ -4371,8 +4260,52 @@ class OrderMockData {
         'OrderMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
       );
     }
-    throw UnsupportedError(
-      'OrderMockData has no seedable value: shipping is ZfaMoney, which this emitter cannot seed',
+    return Order.fromTrusted(
+      active: seed.isEven,
+      billingAddress: OrderAddressMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      code: 'code-${seed}',
+      couponCodes: ['couponcodes-${seed}'],
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      currencyCode: CurrencyCode.values[seed % CurrencyCode.values.length],
+      customer: CustomerMockData.maybeSingle(seed: seed, depth: depth + 1),
+      discounts: [?DiscountMockData.maybeSingle(seed: seed, depth: depth + 1)],
+      fulfillments: [
+        ?FulfillmentMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
+      history: HistoryEntryListMockData.single(seed: seed, depth: depth + 1),
+      id: 'id-${seed}',
+      lines: [?OrderLineMockData.maybeSingle(seed: seed, depth: depth + 1)],
+      orderPlacedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 126)),
+      payments: [?PaymentMockData.maybeSingle(seed: seed, depth: depth + 1)],
+      promotions: [
+        ?PromotionMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
+      shipping: (seed % 97 + 806).toDouble() + 0.5,
+      shippingAddress: OrderAddressMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      shippingLines: [
+        ?ShippingLineMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
+      shippingWithTax: (seed % 97 + 119).toDouble() + 0.5,
+      state: 'state-${seed}',
+      subTotal: (seed % 97 + 396).toDouble() + 0.5,
+      subTotalWithTax: (seed % 97 + 609).toDouble() + 0.5,
+      surcharges: [
+        ?SurchargeMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
+      taxSummary: [
+        ?OrderTaxSummaryMockData.maybeSingle(seed: seed, depth: depth + 1),
+      ],
+      total: (seed % 97 + 828).toDouble() + 0.5,
+      totalQuantity: seed % 97 + 151,
+      totalWithTax: (seed % 97 + 561).toDouble() + 0.5,
+      type: OrderType.values[seed % OrderType.values.length],
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
     );
   }
 
@@ -4403,8 +4336,14 @@ class OrderMockData {
     patch = patch.withOrderPlacedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 126)),
     );
+    patch = patch.withShipping((0 % 97 + 806).toDouble() + 0.5);
+    patch = patch.withShippingWithTax((0 % 97 + 119).toDouble() + 0.5);
     patch = patch.withState('state-${0}');
+    patch = patch.withSubTotal((0 % 97 + 396).toDouble() + 0.5);
+    patch = patch.withSubTotalWithTax((0 % 97 + 609).toDouble() + 0.5);
+    patch = patch.withTotal((0 % 97 + 828).toDouble() + 0.5);
     patch = patch.withTotalQuantity(0 % 97 + 151);
+    patch = patch.withTotalWithTax((0 % 97 + 561).toDouble() + 0.5);
     patch = patch.withType(OrderType.values[0 % OrderType.values.length]);
     patch = patch.withUpdatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 334)),
@@ -4447,21 +4386,31 @@ class OrderWireFixtures {
     maps.add(Map<String, Object?>.of(base)..remove('promotions'));
     maps.add(Map<String, Object?>.of(base)..['promotions'] = 'not-a-list');
     maps.add(Map<String, Object?>.of(base)..remove('shipping'));
+    maps.add(Map<String, Object?>.of(base)..['shipping'] = 'not-a-number');
     maps.add(Map<String, Object?>.of(base)..remove('shippingLines'));
     maps.add(Map<String, Object?>.of(base)..['shippingLines'] = 'not-a-list');
     maps.add(Map<String, Object?>.of(base)..remove('shippingWithTax'));
+    maps.add(
+      Map<String, Object?>.of(base)..['shippingWithTax'] = 'not-a-number',
+    );
     maps.add(Map<String, Object?>.of(base)..remove('state'));
     maps.add(Map<String, Object?>.of(base)..['state'] = 12345);
     maps.add(Map<String, Object?>.of(base)..remove('subTotal'));
+    maps.add(Map<String, Object?>.of(base)..['subTotal'] = 'not-a-number');
     maps.add(Map<String, Object?>.of(base)..remove('subTotalWithTax'));
+    maps.add(
+      Map<String, Object?>.of(base)..['subTotalWithTax'] = 'not-a-number',
+    );
     maps.add(Map<String, Object?>.of(base)..remove('surcharges'));
     maps.add(Map<String, Object?>.of(base)..['surcharges'] = 'not-a-list');
     maps.add(Map<String, Object?>.of(base)..remove('taxSummary'));
     maps.add(Map<String, Object?>.of(base)..['taxSummary'] = 'not-a-list');
     maps.add(Map<String, Object?>.of(base)..remove('total'));
+    maps.add(Map<String, Object?>.of(base)..['total'] = 'not-a-number');
     maps.add(Map<String, Object?>.of(base)..remove('totalQuantity'));
     maps.add(Map<String, Object?>.of(base)..['totalQuantity'] = 'not-an-int');
     maps.add(Map<String, Object?>.of(base)..remove('totalWithTax'));
+    maps.add(Map<String, Object?>.of(base)..['totalWithTax'] = 'not-a-number');
     maps.add(Map<String, Object?>.of(base)..remove('type'));
     maps.add(Map<String, Object?>.of(base)..remove('updatedAt'));
     maps.add(Map<String, Object?>.of(base)..['updatedAt'] = 'not-a-datetime');
@@ -4541,6 +4490,27 @@ List<Object?>? _boundaryList(
     FieldViolation(
       path: path,
       expected: 'List<Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) {
+    return value;
+  }
+  if (value is num) {
+    return value.toDouble();
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
       actual: _boundaryDescribe(value),
     ),
   );
@@ -4765,15 +4735,15 @@ final class OrderLenses {
   static Order _setPromotions(Order root, List<Promotion> value) =>
       root.copyWith(promotions: value);
 
-  ZorphyLens<Order, ZfaMoney> get shipping => const ZorphyLens<Order, ZfaMoney>(
+  ZorphyLens<Order, double> get shipping => const ZorphyLens<Order, double>(
     path: Order.shippingPointer,
     get: _getShipping,
     set: _setShipping,
   );
 
-  static ZfaMoney _getShipping(Order root) => root.shipping;
+  static double _getShipping(Order root) => root.shipping;
 
-  static Order _setShipping(Order root, ZfaMoney value) =>
+  static Order _setShipping(Order root, double value) =>
       root.copyWith(shipping: value);
 
   ZorphyLens<Order, OrderAddress?> get shippingAddress =>
@@ -4800,16 +4770,16 @@ final class OrderLenses {
   static Order _setShippingLines(Order root, List<ShippingLine> value) =>
       root.copyWith(shippingLines: value);
 
-  ZorphyLens<Order, ZfaMoney> get shippingWithTax =>
-      const ZorphyLens<Order, ZfaMoney>(
+  ZorphyLens<Order, double> get shippingWithTax =>
+      const ZorphyLens<Order, double>(
         path: Order.shippingWithTaxPointer,
         get: _getShippingWithTax,
         set: _setShippingWithTax,
       );
 
-  static ZfaMoney _getShippingWithTax(Order root) => root.shippingWithTax;
+  static double _getShippingWithTax(Order root) => root.shippingWithTax;
 
-  static Order _setShippingWithTax(Order root, ZfaMoney value) =>
+  static Order _setShippingWithTax(Order root, double value) =>
       root.copyWith(shippingWithTax: value);
 
   ZorphyLens<Order, String> get state => const ZorphyLens<Order, String>(
@@ -4823,27 +4793,27 @@ final class OrderLenses {
   static Order _setState(Order root, String value) =>
       root.copyWith(state: value);
 
-  ZorphyLens<Order, ZfaMoney> get subTotal => const ZorphyLens<Order, ZfaMoney>(
+  ZorphyLens<Order, double> get subTotal => const ZorphyLens<Order, double>(
     path: Order.subTotalPointer,
     get: _getSubTotal,
     set: _setSubTotal,
   );
 
-  static ZfaMoney _getSubTotal(Order root) => root.subTotal;
+  static double _getSubTotal(Order root) => root.subTotal;
 
-  static Order _setSubTotal(Order root, ZfaMoney value) =>
+  static Order _setSubTotal(Order root, double value) =>
       root.copyWith(subTotal: value);
 
-  ZorphyLens<Order, ZfaMoney> get subTotalWithTax =>
-      const ZorphyLens<Order, ZfaMoney>(
+  ZorphyLens<Order, double> get subTotalWithTax =>
+      const ZorphyLens<Order, double>(
         path: Order.subTotalWithTaxPointer,
         get: _getSubTotalWithTax,
         set: _setSubTotalWithTax,
       );
 
-  static ZfaMoney _getSubTotalWithTax(Order root) => root.subTotalWithTax;
+  static double _getSubTotalWithTax(Order root) => root.subTotalWithTax;
 
-  static Order _setSubTotalWithTax(Order root, ZfaMoney value) =>
+  static Order _setSubTotalWithTax(Order root, double value) =>
       root.copyWith(subTotalWithTax: value);
 
   ZorphyLens<Order, List<Surcharge>> get surcharges =>
@@ -4870,15 +4840,15 @@ final class OrderLenses {
   static Order _setTaxSummary(Order root, List<OrderTaxSummary> value) =>
       root.copyWith(taxSummary: value);
 
-  ZorphyLens<Order, ZfaMoney> get total => const ZorphyLens<Order, ZfaMoney>(
+  ZorphyLens<Order, double> get total => const ZorphyLens<Order, double>(
     path: Order.totalPointer,
     get: _getTotal,
     set: _setTotal,
   );
 
-  static ZfaMoney _getTotal(Order root) => root.total;
+  static double _getTotal(Order root) => root.total;
 
-  static Order _setTotal(Order root, ZfaMoney value) =>
+  static Order _setTotal(Order root, double value) =>
       root.copyWith(total: value);
 
   ZorphyLens<Order, int> get totalQuantity => const ZorphyLens<Order, int>(
@@ -4892,16 +4862,15 @@ final class OrderLenses {
   static Order _setTotalQuantity(Order root, int value) =>
       root.copyWith(totalQuantity: value);
 
-  ZorphyLens<Order, ZfaMoney> get totalWithTax =>
-      const ZorphyLens<Order, ZfaMoney>(
-        path: Order.totalWithTaxPointer,
-        get: _getTotalWithTax,
-        set: _setTotalWithTax,
-      );
+  ZorphyLens<Order, double> get totalWithTax => const ZorphyLens<Order, double>(
+    path: Order.totalWithTaxPointer,
+    get: _getTotalWithTax,
+    set: _setTotalWithTax,
+  );
 
-  static ZfaMoney _getTotalWithTax(Order root) => root.totalWithTax;
+  static double _getTotalWithTax(Order root) => root.totalWithTax;
 
-  static Order _setTotalWithTax(Order root, ZfaMoney value) =>
+  static Order _setTotalWithTax(Order root, double value) =>
       root.copyWith(totalWithTax: value);
 
   ZorphyLens<Order, OrderType> get type => const ZorphyLens<Order, OrderType>(
@@ -5077,14 +5046,13 @@ abstract final class OrderFields {
         set: _setPromotions,
       );
 
-  static const ZorphyField<Order, ZfaMoney> shipping =
-      ZorphyField<Order, ZfaMoney>(
-        name: 'shipping',
-        jsonKey: 'shipping',
-        pointer: Order.shippingPointer,
-        get: _getShipping,
-        set: _setShipping,
-      );
+  static const ZorphyField<Order, double> shipping = ZorphyField<Order, double>(
+    name: 'shipping',
+    jsonKey: 'shipping',
+    pointer: Order.shippingPointer,
+    get: _getShipping,
+    set: _setShipping,
+  );
 
   static const ZorphyField<Order, OrderAddress?> shippingAddress =
       ZorphyField<Order, OrderAddress?>(
@@ -5104,8 +5072,8 @@ abstract final class OrderFields {
         set: _setShippingLines,
       );
 
-  static const ZorphyField<Order, ZfaMoney> shippingWithTax =
-      ZorphyField<Order, ZfaMoney>(
+  static const ZorphyField<Order, double> shippingWithTax =
+      ZorphyField<Order, double>(
         name: 'shippingWithTax',
         jsonKey: 'shippingWithTax',
         pointer: Order.shippingWithTaxPointer,
@@ -5121,17 +5089,16 @@ abstract final class OrderFields {
     set: _setState,
   );
 
-  static const ZorphyField<Order, ZfaMoney> subTotal =
-      ZorphyField<Order, ZfaMoney>(
-        name: 'subTotal',
-        jsonKey: 'subTotal',
-        pointer: Order.subTotalPointer,
-        get: _getSubTotal,
-        set: _setSubTotal,
-      );
+  static const ZorphyField<Order, double> subTotal = ZorphyField<Order, double>(
+    name: 'subTotal',
+    jsonKey: 'subTotal',
+    pointer: Order.subTotalPointer,
+    get: _getSubTotal,
+    set: _setSubTotal,
+  );
 
-  static const ZorphyField<Order, ZfaMoney> subTotalWithTax =
-      ZorphyField<Order, ZfaMoney>(
+  static const ZorphyField<Order, double> subTotalWithTax =
+      ZorphyField<Order, double>(
         name: 'subTotalWithTax',
         jsonKey: 'subTotalWithTax',
         pointer: Order.subTotalWithTaxPointer,
@@ -5157,14 +5124,13 @@ abstract final class OrderFields {
         set: _setTaxSummary,
       );
 
-  static const ZorphyField<Order, ZfaMoney> total =
-      ZorphyField<Order, ZfaMoney>(
-        name: 'total',
-        jsonKey: 'total',
-        pointer: Order.totalPointer,
-        get: _getTotal,
-        set: _setTotal,
-      );
+  static const ZorphyField<Order, double> total = ZorphyField<Order, double>(
+    name: 'total',
+    jsonKey: 'total',
+    pointer: Order.totalPointer,
+    get: _getTotal,
+    set: _setTotal,
+  );
 
   static const ZorphyField<Order, int> totalQuantity = ZorphyField<Order, int>(
     name: 'totalQuantity',
@@ -5174,8 +5140,8 @@ abstract final class OrderFields {
     set: _setTotalQuantity,
   );
 
-  static const ZorphyField<Order, ZfaMoney> totalWithTax =
-      ZorphyField<Order, ZfaMoney>(
+  static const ZorphyField<Order, double> totalWithTax =
+      ZorphyField<Order, double>(
         name: 'totalWithTax',
         jsonKey: 'totalWithTax',
         pointer: Order.totalWithTaxPointer,
@@ -5312,9 +5278,9 @@ abstract final class OrderFields {
   static Order _setPromotions(Order root, List<Promotion> value) =>
       root.copyWith(promotions: value);
 
-  static ZfaMoney _getShipping(Order root) => root.shipping;
+  static double _getShipping(Order root) => root.shipping;
 
-  static Order _setShipping(Order root, ZfaMoney value) =>
+  static Order _setShipping(Order root, double value) =>
       root.copyWith(shipping: value);
 
   static OrderAddress? _getShippingAddress(Order root) => root.shippingAddress;
@@ -5327,9 +5293,9 @@ abstract final class OrderFields {
   static Order _setShippingLines(Order root, List<ShippingLine> value) =>
       root.copyWith(shippingLines: value);
 
-  static ZfaMoney _getShippingWithTax(Order root) => root.shippingWithTax;
+  static double _getShippingWithTax(Order root) => root.shippingWithTax;
 
-  static Order _setShippingWithTax(Order root, ZfaMoney value) =>
+  static Order _setShippingWithTax(Order root, double value) =>
       root.copyWith(shippingWithTax: value);
 
   static String _getState(Order root) => root.state;
@@ -5337,14 +5303,14 @@ abstract final class OrderFields {
   static Order _setState(Order root, String value) =>
       root.copyWith(state: value);
 
-  static ZfaMoney _getSubTotal(Order root) => root.subTotal;
+  static double _getSubTotal(Order root) => root.subTotal;
 
-  static Order _setSubTotal(Order root, ZfaMoney value) =>
+  static Order _setSubTotal(Order root, double value) =>
       root.copyWith(subTotal: value);
 
-  static ZfaMoney _getSubTotalWithTax(Order root) => root.subTotalWithTax;
+  static double _getSubTotalWithTax(Order root) => root.subTotalWithTax;
 
-  static Order _setSubTotalWithTax(Order root, ZfaMoney value) =>
+  static Order _setSubTotalWithTax(Order root, double value) =>
       root.copyWith(subTotalWithTax: value);
 
   static List<Surcharge> _getSurcharges(Order root) => root.surcharges;
@@ -5357,9 +5323,9 @@ abstract final class OrderFields {
   static Order _setTaxSummary(Order root, List<OrderTaxSummary> value) =>
       root.copyWith(taxSummary: value);
 
-  static ZfaMoney _getTotal(Order root) => root.total;
+  static double _getTotal(Order root) => root.total;
 
-  static Order _setTotal(Order root, ZfaMoney value) =>
+  static Order _setTotal(Order root, double value) =>
       root.copyWith(total: value);
 
   static int _getTotalQuantity(Order root) => root.totalQuantity;
@@ -5367,9 +5333,9 @@ abstract final class OrderFields {
   static Order _setTotalQuantity(Order root, int value) =>
       root.copyWith(totalQuantity: value);
 
-  static ZfaMoney _getTotalWithTax(Order root) => root.totalWithTax;
+  static double _getTotalWithTax(Order root) => root.totalWithTax;
 
-  static Order _setTotalWithTax(Order root, ZfaMoney value) =>
+  static Order _setTotalWithTax(Order root, double value) =>
       root.copyWith(totalWithTax: value);
 
   static OrderType _getType(Order root) => root.type;
@@ -5555,7 +5521,7 @@ final class _OrderDescriptor implements ZorphySingleKeyDescriptor<Order> {
       Field<Order, Object?>(
         'shipping',
         (entity) => entity.shipping,
-        (entity, value) => entity.copyWith(shipping: value as ZfaMoney),
+        (entity, value) => entity.copyWith(shipping: value as double),
       ),
       Field<Order, Object?>(
         'shippingAddress',
@@ -5572,7 +5538,7 @@ final class _OrderDescriptor implements ZorphySingleKeyDescriptor<Order> {
       Field<Order, Object?>(
         'shippingWithTax',
         (entity) => entity.shippingWithTax,
-        (entity, value) => entity.copyWith(shippingWithTax: value as ZfaMoney),
+        (entity, value) => entity.copyWith(shippingWithTax: value as double),
       ),
       Field<Order, Object?>(
         'state',
@@ -5582,12 +5548,12 @@ final class _OrderDescriptor implements ZorphySingleKeyDescriptor<Order> {
       Field<Order, Object?>(
         'subTotal',
         (entity) => entity.subTotal,
-        (entity, value) => entity.copyWith(subTotal: value as ZfaMoney),
+        (entity, value) => entity.copyWith(subTotal: value as double),
       ),
       Field<Order, Object?>(
         'subTotalWithTax',
         (entity) => entity.subTotalWithTax,
-        (entity, value) => entity.copyWith(subTotalWithTax: value as ZfaMoney),
+        (entity, value) => entity.copyWith(subTotalWithTax: value as double),
       ),
       Field<Order, Object?>(
         'surcharges',
@@ -5604,7 +5570,7 @@ final class _OrderDescriptor implements ZorphySingleKeyDescriptor<Order> {
       Field<Order, Object?>(
         'total',
         (entity) => entity.total,
-        (entity, value) => entity.copyWith(total: value as ZfaMoney),
+        (entity, value) => entity.copyWith(total: value as double),
       ),
       Field<Order, Object?>(
         'totalQuantity',
@@ -5614,7 +5580,7 @@ final class _OrderDescriptor implements ZorphySingleKeyDescriptor<Order> {
       Field<Order, Object?>(
         'totalWithTax',
         (entity) => entity.totalWithTax,
-        (entity, value) => entity.copyWith(totalWithTax: value as ZfaMoney),
+        (entity, value) => entity.copyWith(totalWithTax: value as double),
       ),
       Field<Order, Object?>(
         'type',

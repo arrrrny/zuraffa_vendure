@@ -69,13 +69,21 @@ layer is gone.
 
 Issue #29's second acceptance criterion asks for the Shop API entity layer,
 error unions and pre-printed `GraphqlOperation<V, D>` descriptors to be
-**generated** by `zuraffa_codegen` over Zorphy v3 and `ZfaMoney`.
+**generated** by `zuraffa_codegen` over Zorphy v3.
 
 The entity and error-union half is delivered: `lib/src/domain/entities/types/`
 is generated from the committed Shop API SDL
 (`tool/fixtures/vendure-shop-api.graphql`) by `tool/generate_shop_api.dart`
 (zuraffa_codegen's GraphQL slice generator), as Zorphy v3 archetypes with
-`ZfaMoney` money fields and `fromWire` boundary codecs.
+Vendure's numeric `Money` scalar mapped to `double` and `fromWire` boundary
+codecs. `ZfaMoney` cannot model this wire: Vendure sends a bare number and the
+currency is the channel's, never in the payload.
+
+The SDL fixture is zuraffa_codegen's test fixture with ten members backported
+from this repo's schema manifest. Reduced coverage remains for three error
+typenames the v8 runtime handles by name (`CustomerNotVerifiedError`,
+`OrderInterceptorError`, `OrderTaxModeError`): they have no union variant in
+the fixture.
 
 The descriptor half is still blocked upstream on `zuraffa_codegen`'s operation
 emitter, measured at 8.0.0-dev.44 (and still present on master): the printed

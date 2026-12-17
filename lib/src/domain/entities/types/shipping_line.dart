@@ -1,5 +1,4 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
-import 'package:zuraffa_core/zuraffa_core.dart';
 
 import './discount.dart';
 import './shipping_method.dart';
@@ -7,11 +6,11 @@ part 'shipping_line.zorphy.dart';
 
 @ZorphyEntity(principalKey: #id)
 abstract class $ShippingLine {
-  ZfaMoney get discountedPrice;
-  ZfaMoney get discountedPriceWithTax;
+  double get discountedPrice;
+  double get discountedPriceWithTax;
   List<$Discount> get discounts;
   String get id;
-  ZfaMoney get price;
-  ZfaMoney get priceWithTax;
+  double get price;
+  double get priceWithTax;
   $ShippingMethod get shippingMethod;
 }

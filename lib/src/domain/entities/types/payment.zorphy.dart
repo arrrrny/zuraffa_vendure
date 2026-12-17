@@ -26,7 +26,7 @@ final class Payment
     required this.updatedAt,
   }) : refunds = List<Refund>.unmodifiable(refunds);
 
-  final ZfaMoney amount;
+  final double amount;
 
   final DateTime createdAt;
 
@@ -179,22 +179,11 @@ final class Payment
       }
     }
     final Object? raw_amount = rawMap['amount'];
-    ZfaMoney? _amount;
-    final map_amount = _boundaryObject(raw_amount, amountPointer, violations);
-    if (map_amount != null) {
-      ZfaMoney.fromWire(
-        map_amount,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _amount = value;
-        },
-        (error) =>
-            violations.addAll(_boundaryPrefix(error.violations, amountPointer)),
-      );
-    }
+    final double? _amount = _boundaryDouble(
+      raw_amount,
+      amountPointer,
+      violations,
+    );
     final Object? raw_createdAt = rawMap['createdAt'];
     final DateTime? _createdAt = _boundaryDateTime(
       raw_createdAt,
@@ -305,7 +294,7 @@ final class Payment
       );
     }
     final map = <String, Object?>{};
-    map['amount'] = this.amount.toWire(depth: depth + 1, maxDepth: maxDepth);
+    map['amount'] = this.amount;
     map['createdAt'] = this.createdAt.toIso8601String();
     final _errorMessage = this.errorMessage;
     if (_errorMessage != null) {
@@ -348,7 +337,7 @@ final class Payment
       amountPointer => ZorphyLens<Payment, Object?>(
         path: amountPointer,
         get: (root) => root.amount,
-        set: (root, value) => root.copyWith(amount: value as ZfaMoney),
+        set: (root, value) => root.copyWith(amount: value as double),
       ),
       createdAtPointer => ZorphyLens<Payment, Object?>(
         path: createdAtPointer,
@@ -402,7 +391,7 @@ final class Payment
 
 abstract interface class PaymentCopyWith {
   Payment call({
-    ZfaMoney? amount,
+    double? amount,
     DateTime? createdAt,
     String? errorMessage,
     String? id,
@@ -435,7 +424,7 @@ final class _PaymentCopyWith implements PaymentCopyWith {
   }) {
     _value;
     return Payment.fromTrusted(
-      amount: amount == null ? _value.amount : amount as ZfaMoney,
+      amount: amount == null ? _value.amount : amount as double,
       createdAt: createdAt == null ? _value.createdAt : createdAt as DateTime,
       errorMessage: _zorphyCopyWithIdentical(errorMessage, _sentinel)
           ? _value.errorMessage
@@ -457,7 +446,7 @@ final class _PaymentCopyWith implements PaymentCopyWith {
 
 final class PaymentPatch implements ZorphyPatch<Payment> {
   PaymentPatch({
-    PatchValue<ZfaMoney> amount = const PatchValue.unchanged(),
+    PatchValue<double> amount = const PatchValue.unchanged(),
     PatchValue<DateTime> createdAt = const PatchValue.unchanged(),
     PatchValue<String?> errorMessage = const PatchValue.unchanged(),
     PatchValue<String> id = const PatchValue.unchanged(),
@@ -478,7 +467,7 @@ final class PaymentPatch implements ZorphyPatch<Payment> {
        transactionId = transactionId,
        updatedAt = updatedAt;
 
-  final PatchValue<ZfaMoney> amount;
+  final PatchValue<double> amount;
 
   final PatchValue<DateTime> createdAt;
 
@@ -498,7 +487,7 @@ final class PaymentPatch implements ZorphyPatch<Payment> {
 
   final PatchValue<DateTime> updatedAt;
 
-  PaymentPatch withAmount(ZfaMoney value) {
+  PaymentPatch withAmount(double value) {
     return PaymentPatch(
       amount: PatchValue.set(value),
       createdAt: this.createdAt,
@@ -890,8 +879,8 @@ final class PaymentPatch implements ZorphyPatch<Payment> {
   static PaymentPatch diff(Payment previous, Payment next) {
     if (identical(previous, next)) return PaymentPatch();
     final patch_amount = previous.amount != next.amount
-        ? PatchValue<ZfaMoney>.set(next.amount)
-        : const PatchValue<ZfaMoney>.unchanged();
+        ? PatchValue<double>.set(next.amount)
+        : const PatchValue<double>.unchanged();
     final patch_createdAt = previous.createdAt != next.createdAt
         ? PatchValue<DateTime>.set(next.createdAt)
         : const PatchValue<DateTime>.unchanged();
@@ -944,7 +933,7 @@ final class PaymentPatch implements ZorphyPatch<Payment> {
     final violations = <FieldViolation>[];
     final ops = ZorphyPatchWire.opsOf(raw, '', violations);
     final prefix = ZorphyPatchWire.opsPathOf(raw);
-    PatchValue<ZfaMoney>? amountValue;
+    PatchValue<double>? amountValue;
     if (ops != null && ops.containsKey('amount')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['amount'],
@@ -952,14 +941,14 @@ final class PaymentPatch implements ZorphyPatch<Payment> {
         violations,
       );
       amountValue = (() {
-        final amountDecoded = ZorphyPatchWire.as<ZfaMoney>(
+        final amountDecoded = ZorphyPatchWire.asDouble(
           rawValue,
           '$prefix/amount',
           violations,
         );
         return amountDecoded == null
             ? null
-            : PatchValue<ZfaMoney>.set(amountDecoded);
+            : PatchValue<double>.set(amountDecoded);
       })();
     }
     PatchValue<DateTime>? createdAtValue;
@@ -1185,7 +1174,7 @@ final class PaymentPatch implements ZorphyPatch<Payment> {
     }
     return BoundaryOk<PaymentPatch>(
       PaymentPatch(
-        amount: amountValue ?? const PatchValue<ZfaMoney>.unchanged(),
+        amount: amountValue ?? const PatchValue<double>.unchanged(),
         createdAt: createdAtValue ?? const PatchValue<DateTime>.unchanged(),
         errorMessage:
             errorMessageValue ?? const PatchValue<String?>.unchanged(),
@@ -1211,8 +1200,16 @@ class PaymentMockData {
         'PaymentMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
       );
     }
-    throw UnsupportedError(
-      'PaymentMockData has no seedable value: amount is ZfaMoney, which this emitter cannot seed',
+    return Payment.fromTrusted(
+      amount: (seed % 97 + 200).toDouble() + 0.5,
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      errorMessage: 'errormessage-${seed}',
+      id: 'id-${seed}',
+      method: 'method-${seed}',
+      refunds: [?RefundMockData.maybeSingle(seed: seed, depth: depth + 1)],
+      state: 'state-${seed}',
+      transactionId: 'transactionid-${seed}',
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
     );
   }
 
@@ -1230,6 +1227,7 @@ class PaymentMockData {
 
   static PaymentPatch samplePatch() {
     var patch = PaymentPatch();
+    patch = patch.withAmount((0 % 97 + 200).toDouble() + 0.5);
     patch = patch.withCreatedAt(
       DateTime.utc(2026, 1, 1).add(Duration(hours: 0 + 299)),
     );
@@ -1256,6 +1254,7 @@ class PaymentWireFixtures {
     final base = validMap();
     final maps = <Map<String, Object?>>[];
     maps.add(Map<String, Object?>.of(base)..remove('amount'));
+    maps.add(Map<String, Object?>.of(base)..['amount'] = 'not-a-number');
     maps.add(Map<String, Object?>.of(base)..remove('createdAt'));
     maps.add(Map<String, Object?>.of(base)..['createdAt'] = 'not-a-datetime');
     maps.add(Map<String, Object?>.of(base)..['errorMessage'] = 12345);
@@ -1352,6 +1351,27 @@ List<Object?>? _boundaryList(
   return null;
 }
 
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) {
+    return value;
+  }
+  if (value is num) {
+    return value.toDouble();
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
 DateTime? _boundaryDateTime(
   Object? value,
   String path,
@@ -1383,16 +1403,15 @@ DateTime? _boundaryDateTime(
 final class PaymentLenses {
   const PaymentLenses();
 
-  ZorphyLens<Payment, ZfaMoney> get amount =>
-      const ZorphyLens<Payment, ZfaMoney>(
-        path: Payment.amountPointer,
-        get: _getAmount,
-        set: _setAmount,
-      );
+  ZorphyLens<Payment, double> get amount => const ZorphyLens<Payment, double>(
+    path: Payment.amountPointer,
+    get: _getAmount,
+    set: _setAmount,
+  );
 
-  static ZfaMoney _getAmount(Payment root) => root.amount;
+  static double _getAmount(Payment root) => root.amount;
 
-  static Payment _setAmount(Payment root, ZfaMoney value) =>
+  static Payment _setAmount(Payment root, double value) =>
       root.copyWith(amount: value);
 
   ZorphyLens<Payment, DateTime> get createdAt =>
@@ -1508,8 +1527,8 @@ final class PaymentLenses {
 /// `desc`, resolve wire pointers through
 /// `PaymentFields.all`.
 abstract final class PaymentFields {
-  static const ZorphyField<Payment, ZfaMoney> amount =
-      ZorphyField<Payment, ZfaMoney>(
+  static const ZorphyField<Payment, double> amount =
+      ZorphyField<Payment, double>(
         name: 'amount',
         jsonKey: 'amount',
         pointer: Payment.amountPointer,
@@ -1610,9 +1629,9 @@ abstract final class PaymentFields {
     updatedAt.asObject,
   ]);
 
-  static ZfaMoney _getAmount(Payment root) => root.amount;
+  static double _getAmount(Payment root) => root.amount;
 
-  static Payment _setAmount(Payment root, ZfaMoney value) =>
+  static Payment _setAmount(Payment root, double value) =>
       root.copyWith(amount: value);
 
   static DateTime _getCreatedAt(Payment root) => root.createdAt;
@@ -1749,7 +1768,7 @@ final class _PaymentDescriptor implements ZorphySingleKeyDescriptor<Payment> {
       Field<Payment, Object?>(
         'amount',
         (entity) => entity.amount,
-        (entity, value) => entity.copyWith(amount: value as ZfaMoney),
+        (entity, value) => entity.copyWith(amount: value as double),
       ),
       Field<Payment, Object?>(
         'createdAt',
