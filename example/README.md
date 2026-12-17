@@ -8,7 +8,9 @@ Zorphy v3 entities.
 
 ```dart
 import 'package:vendure/vendure.dart';
+import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
+import 'package:zuraffa_graphql/zuraffa_graphql.dart';
 
 Future<void> main() async {
   final module = VendureModule(
@@ -29,14 +31,17 @@ Future<void> main() async {
   );
   await module.start(context);
 
-  final products = await module.client.query<Map<String, dynamic>>(
-    'query { products { totalItems } }',
+  final products = await module.client.execute(
+    GraphqlOperation<Map<String, Object?>, Map<String, Object?>>(
+      document: 'query { products { totalItems } }',
+      decodeData: (data) =>
+          BoundaryOk(data['products'] as Map<String, Object?>),
+    ),
     context: context,
-    parse: (data) => data['products'] as Map<String, dynamic>,
   );
 
   products.fold(
-    (page) => print(page['totalItems']),
+    (envelope) => print(envelope.data?['totalItems']),
     (failure) => print(failure.message),
   );
   await module.stop();
@@ -50,12 +55,16 @@ interceptor captures it, persists it and republishes it on
 `module.client.session`:
 
 ```dart
-await module.client.mutate<Map<String, dynamic>>(
-  r'mutation Login($username: String!, $password: String!) {'
-  ' login(username: $username, password: $password) { __typename } }',
-  variables: <String, dynamic>{'username': 'a@b.com', 'password': 'secret'},
+await module.client.execute(
+  GraphqlOperation<Map<String, Object?>, Map<String, Object?>>(
+    document:
+        r'mutation Login($username: String!, $password: String!) {'
+        ' login(username: $username, password: $password) { __typename } }',
+    kind: GraphqlOperationKind.mutation,
+    decodeData: (data) => BoundaryOk(data),
+  ),
+  variables: <String, Object?>{'username': 'a@b.com', 'password': 'secret'},
   context: context,
-  parse: (data) => data,
 );
 print(module.client.session.value.isAuthenticated); // true
 ```

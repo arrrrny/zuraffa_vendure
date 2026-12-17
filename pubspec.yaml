@@ -18,7 +18,10 @@ dependencies:
   meta: ^1.16.0
   zorphy_annotation: ^3.9.5
   zuraffa_core: ^8.0.0-dev.45
-  zuraffa_graphql: ^8.0.0-dev.46
+  # Pinned exactly: the GraphqlPort contract moves between dev builds (dev.45
+  # replaced the document helpers with execute/subscribe), so a caret would
+  # silently adopt an incompatible port.
+  zuraffa_graphql: 8.0.0-dev.45
 
 dev_dependencies:
   analyzer: ^14.8.0

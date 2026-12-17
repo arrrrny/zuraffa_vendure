@@ -1,9 +1,10 @@
 import 'dart:async';
 
+import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/durable.dart'
     show ZfaFlightRecorder, ZfaIdempotencyStore, ZfaReplayPolicy;
 import 'package:zuraffa_core/runtime.dart';
-import 'package:zuraffa_graphql/zuraffa_graphql.dart' show GraphqlPort;
+import 'package:zuraffa_graphql/zuraffa_graphql.dart' as gql;
 
 import 'vendure_commerce_intent.dart';
 import 'vendure_commerce_operation.dart';
@@ -20,7 +21,7 @@ typedef VendureCommercePayload = Map<String, Object?>;
 ///    endpoint),
 ///  * any caller-supplied middlewares (rate limit, bulkhead, telemetry),
 ///  * idempotency for a replay-safe intent that carries an idempotency key,
-///  * the [GraphqlPort] call itself (the v8 runtime's typed
+///  * the [gql.GraphqlPort] call itself (the v8 runtime's typed
 ///    `Result<T, AppFailure>` contract: cancellation, deadline and transport
 ///    failures all cross the port as failures, never raw exceptions).
 ///
@@ -29,7 +30,7 @@ typedef VendureCommercePayload = Map<String, Object?>;
 /// commerce layer sent.
 final class VendureCommerceGateway {
   factory VendureCommerceGateway({
-    required GraphqlPort port,
+    required gql.GraphqlPort port,
     ZfaClock kernelClock = const ZfaSystemClock(),
     List<ZfaMiddleware<VendureCommerceIntent, VendureCommercePayload>>
         middlewares =
@@ -77,7 +78,7 @@ final class VendureCommerceGateway {
   /// Deduplicates keyed mutations, when the app wires one.
   final ZfaIdempotencyStore? idempotency;
 
-  final GraphqlPort _port;
+  final gql.GraphqlPort _port;
   final ZfaPipeline<VendureCommerceIntent, VendureCommercePayload> _pipeline;
 
   /// Dispatches [intent] under [context] and decodes the payload with [decode].
@@ -155,24 +156,14 @@ final class VendureCommerceGateway {
     );
 
     final Result<VendureCommercePayload, AppFailure> result;
+    final operation = _operationFor(intent);
     switch (intent.effectiveKind) {
       case VendureCommerceKind.mutation:
-        result = await _port.mutate<VendureCommercePayload>(
-          intent.document,
-          variables: intent.variables,
-          context: context,
-          parse: (data) => data,
-        );
-      case VendureCommerceKind.subscription:
-        result = await _firstEvent(intent, context);
       case VendureCommerceKind.query:
       case VendureCommerceKind.list:
-        result = await _port.query<VendureCommercePayload>(
-          intent.document,
-          variables: intent.variables,
-          context: context,
-          parse: (data) => data,
-        );
+        result = await _execute(operation, intent.variables, context);
+      case VendureCommerceKind.subscription:
+        result = await _firstEvent(operation, intent.variables, context);
     }
 
     final failure = result.errorOrNull;
@@ -187,18 +178,46 @@ final class VendureCommerceGateway {
     return result;
   }
 
+  /// The runtime operation for [intent]: its document, kind and operation name,
+  /// with an identity decode (the commerce layer decodes the envelope itself).
+  gql.GraphqlOperation<Map<String, Object?>, VendureCommercePayload>
+  _operationFor(VendureCommerceIntent intent) =>
+      gql.GraphqlOperation<Map<String, Object?>, VendureCommercePayload>(
+        document: intent.document,
+        operationName: intent.effectiveOperationName,
+        kind: switch (intent.effectiveKind) {
+          VendureCommerceKind.mutation => gql.GraphqlOperationKind.mutation,
+          VendureCommerceKind.subscription =>
+            gql.GraphqlOperationKind.subscription,
+          VendureCommerceKind.query ||
+          VendureCommerceKind.list => gql.GraphqlOperationKind.query,
+        },
+        decodeData: (data) => BoundaryOk<VendureCommercePayload>(data),
+      );
+
+  Future<Result<VendureCommercePayload, AppFailure>> _execute(
+    gql.GraphqlOperation<Map<String, Object?>, VendureCommercePayload>
+    operation,
+    Map<String, Object?> variables,
+    ZfaContext context,
+  ) async {
+    final answer = await _port.execute(
+      operation,
+      variables: variables,
+      context: context,
+    );
+    return answer.map((envelope) => envelope.data ?? const <String, Object?>{});
+  }
+
   /// The first event of a subscription, or a typed failure when it ends empty.
   Future<Result<VendureCommercePayload, AppFailure>> _firstEvent(
-    VendureCommerceIntent intent,
+    gql.GraphqlOperation<Map<String, Object?>, VendureCommercePayload>
+    operation,
+    Map<String, Object?> variables,
     ZfaContext context,
   ) async {
     final events = await _port
-        .subscribe<VendureCommercePayload>(
-          intent.document,
-          variables: intent.variables,
-          context: context,
-          parse: (data) => data,
-        )
+        .subscribe(operation, variables: variables, context: context)
         .take(1)
         .toList();
     if (events.isEmpty) {
@@ -209,6 +228,8 @@ final class VendureCommerceGateway {
         ),
       );
     }
-    return events.first;
+    return events.first.map(
+      (envelope) => envelope.data ?? const <String, Object?>{},
+    );
   }
 }

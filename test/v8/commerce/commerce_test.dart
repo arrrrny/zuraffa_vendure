@@ -501,6 +501,57 @@ void main() {
   });
 
   group('store repository', () {
+    test(
+      'watch emits the cached entity first and on every store change',
+      () async {
+        final client = FakeVendureClient();
+        final repository = client.commerce.catalog.productStore;
+        final first = ProductMockData.single(seed: 0);
+        final updated = first.copyWith(enabled: !first.enabled);
+        repository.put(first);
+
+        final events = <Product?>[];
+        final subscription = repository.watch(first.id).listen(events.add);
+        await pumpEventQueue();
+        expect(events, <Product?>[first]);
+
+        repository.put(updated);
+        await pumpEventQueue();
+        expect(events, <Product?>[first, updated]);
+
+        await subscription.cancel();
+      },
+    );
+
+    test('evicting a singleton key stops it retargeting', () async {
+      final client = FakeVendureClient();
+      final repository = client.commerce.catalog.productStore;
+      final first = ProductMockData.single(seed: 0);
+      final second = ProductMockData.single(seed: 1);
+      final third = ProductMockData.single(seed: 2);
+
+      valueOf(
+        await repository.readThrough(
+          'active-product',
+          () async => Ok<Product, AppFailure>(first),
+          singleton: true,
+        ),
+      );
+      repository.evict('active-product');
+
+      // A later non-singleton read of the same logical key must not
+      // re-register the slot evict just dropped.
+      valueOf(
+        await repository.readThrough(
+          'active-product',
+          () async => Ok<Product, AppFailure>(second),
+        ),
+      );
+      repository.put(third);
+
+      expect(repository.cached('active-product'), isNull);
+    });
+
     test('a page write never retargets a singleton slot', () async {
       final client = FakeVendureClient();
       final repository = client.commerce.catalog.productStore;

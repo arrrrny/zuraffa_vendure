@@ -1,7 +1,9 @@
 import 'package:test/test.dart';
 import 'package:vendure/testing.dart';
-import 'package:vendure/vendure.dart';
+import 'package:vendure/vendure.dart' hide GraphqlOperation;
+import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/runtime.dart';
+import 'package:zuraffa_graphql/zuraffa_graphql.dart';
 
 ZfaContext contextOf(FakeVendureClient client) =>
     ZfaContext.root(clock: client.clock);
@@ -375,33 +377,40 @@ void main() {
   });
 
   group('fake port', () {
+    GraphqlOperation<Map<String, Object?>, Map<String, Object?>> probe() =>
+        GraphqlOperation<Map<String, Object?>, Map<String, Object?>>(
+          document: 'query Probe { probe }',
+          decodeData: (Map<String, Object?> data) =>
+              BoundaryOk<Map<String, Object?>>(data),
+        );
+
     test('scripts responses and failures per root field', () async {
       final port = FakeGraphqlPort();
       final context = ZfaContext.root();
       port.enqueue('probe', const <String, Object?>{'probe': 1});
 
-      final answer = await port.query<Map<String, Object?>>(
-        'query Probe { probe }',
-        context: context,
-        parse: (data) => data,
-      );
-      expect(answer.valueOrNull, <String, Object?>{'probe': 1});
+      final answer = await port
+          .execute<Map<String, Object?>, Map<String, Object?>>(
+            probe(),
+            context: context,
+          );
+      expect(answer.valueOrNull?.data, <String, Object?>{'probe': 1});
 
       port.enqueueFailure('probe', AppFailure.network(message: 'boom'));
-      final failure = await port.query<Map<String, Object?>>(
-        'query Probe { probe }',
-        context: context,
-        parse: (data) => data,
-      );
+      final failure = await port
+          .execute<Map<String, Object?>, Map<String, Object?>>(
+            probe(),
+            context: context,
+          );
       expect(failure.errorOrNull, isA<NetworkFailure>());
       expect(port.count('probe'), 2);
 
       port.clearScript();
-      final fallback = await port.query<Map<String, Object?>>(
-        'query Probe { probe }',
-        context: context,
-        parse: (data) => data,
-      );
+      final fallback = await port
+          .execute<Map<String, Object?>, Map<String, Object?>>(
+            probe(),
+            context: context,
+          );
       expect(fallback.errorOrNull, isA<NotFoundFailure>());
     });
   });

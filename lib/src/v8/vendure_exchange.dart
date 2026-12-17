@@ -12,6 +12,7 @@ final class VendureRequest {
   const VendureRequest({
     required this.kind,
     required this.document,
+    this.operationName,
     this.variables = const <String, Object?>{},
     this.headers = const <String, String>{},
   });
@@ -21,6 +22,9 @@ final class VendureRequest {
 
   /// The GraphQL document.
   final String document;
+
+  /// The operation to run when [document] carries several.
+  final String? operationName;
 
   /// The document's variables.
   final Map<String, Object?> variables;
@@ -35,6 +39,7 @@ final class VendureRequest {
   }) => VendureRequest(
     kind: kind,
     document: document,
+    operationName: operationName,
     variables: <String, Object?>{...this.variables, ...?variables},
     headers: <String, String>{...this.headers, ...?headers},
   );

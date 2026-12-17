@@ -12,7 +12,7 @@ instance-scoped client on `zuraffa_core` + `zuraffa_graphql`.
 | `Vendure.initialize…` + `static Vendure? _instance` + static setters | `VendureModule(config: …)` → `module.start(context)` → `module.client` |
 | `VendureContext`, `VendureExecutionContext`, `VendureCancellationToken`, `VendureDeadline` | `ZfaContext` / `CancellationToken` / `ZfaMarketContext` from `zuraffa_core` |
 | `VendureFailure`, `VendureOutcome`, `VendureResult`, `VendureWireResult` | `AppFailure` / `Result<T, AppFailure>` |
-| `VendureIntent`, `VendureTransport`, `VendureV8DataSource` | `GraphqlPort` (`query` / `mutate` / `subscribe`) implemented by `VendureClient` |
+| `VendureIntent`, `VendureTransport`, `VendureV8DataSource` | `GraphqlPort` (`execute` / `subscribe` over a `GraphqlOperation`) implemented by `VendureClient` |
 | `VendureRetryPolicy`, `VendureClock` | the kernel's retry/clock seams (`zuraffa_core`) |
 | `TokenManager`, `sessionEnded` callbacks | `VendureSessionInterceptor` + `ZfaSignal<VendureSessionState>` + `SecureCredentialService` |
 | `Vendure.instance` singleton | one `VendureClient` per `VendureModule` instance, no static state |
@@ -36,8 +36,14 @@ generic commerce SDK; they belong to the consumer.
    through the port (or your generated operation descriptor):
 
    ```dart
-   final result = await module.client.mutate<Map<String, dynamic>>(
-     document, variables: variables, context: context, parse: (data) => data,
+   final result = await module.client.execute(
+     GraphqlOperation<Map<String, Object?>, Map<String, Object?>>(
+       document: document,
+       kind: GraphqlOperationKind.mutation,
+       decodeData: (data) => BoundaryOk(data),
+     ),
+     variables: variables,
+     context: context,
    );
    ```
 
@@ -105,7 +111,8 @@ $ dart test -j 2 test/entity_enum_wire_test.dart test/api_surface_test.dart
 00:09 +6: All tests passed!
 ```
 
-The full `dart test -j 2` suite is red on this branch's base for an unrelated,
-pre-existing reason: the v8 runtime was written against `zuraffa_graphql`
-8.0.0-dev.33 and the repo now resolves 8.0.0-dev.45, whose `GraphqlPort`
-takes `GraphqlOperation` objects (`execute`) instead of raw documents.
+The full suite is green on the current `zuraffa_graphql 8.0.0-dev.45`:
+`dart test -j 2` → `+94: All tests passed!`. The v8 runtime was originally
+written against 8.0.0-dev.33, whose `GraphqlPort` took raw documents; the
+`execute` / `subscribe` alignment landed with
+[arrrrny/zuraffa_vendure#35](https://github.com/arrrrny/zuraffa_vendure/issues/35).
