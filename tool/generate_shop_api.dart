@@ -14,8 +14,8 @@
 /// The `GraphqlOperation<V, D>` descriptor half of issue 32 is not generated
 /// here: the released operation emitter prints its document constant as a
 /// non-raw Dart string, so `$variable` interpolates and the file does not
-/// compile, and it emits `__typename` as an entity field zorphy cannot
-/// generate cleanly. Both are tracked upstream on zuraffa_codegen.
+/// compile (zuraffa_codegen#866), and it emits `__typename` as an entity field
+/// zorphy cannot generate cleanly (zuraffa_codegen#867).
 library;
 
 import 'dart:io';

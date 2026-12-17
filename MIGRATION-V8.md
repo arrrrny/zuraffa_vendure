@@ -82,7 +82,8 @@ emitter, measured at 8.0.0-dev.44 (and still present on master): the printed
 document constant is emitted as a non-raw Dart string, so `$variable`
 interpolates and every operation with variables fails to compile
 (`undefined_identifier`), and `__typename` is emitted as a data-class field
-which zorphy turns into invalid private named parameters. No
+which zorphy turns into invalid private named parameters
+(zuraffa_codegen#866 and #867). No
 `GraphqlOperation<V, D>` descriptors are generated here until those are fixed;
 the generated operation files are not committed.
 
