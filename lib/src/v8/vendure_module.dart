@@ -80,11 +80,9 @@ final class VendureModule extends ZfaModule {
     final wsEndpoint = config.wsEndpoint;
     if (wsEndpoint != null) {
       final graphqlModule = GraphqlModule(
-        config: GraphQLClientConfig(
-          endpoint: config.endpoint,
-          subscriptions: true,
-          wsEndpoint: wsEndpoint,
-          headers: <String, String>{
+        transport: WsGraphqlTransport(
+          endpoint: Uri.parse(wsEndpoint),
+          connectionParams: <String, Object?>{
             if (config.channelToken != null)
               'vendure-token': config.channelToken!,
             if (config.apiKey != null) config.apiKeyHeaderKey: config.apiKey!,
@@ -98,7 +96,7 @@ final class VendureModule extends ZfaModule {
         return Err<void, AppFailure>(failure);
       }
       _subscriptionModule = graphqlModule;
-      subscriptionPort = GraphqlClientAdapter(graphqlModule.client);
+      subscriptionPort = graphqlModule.port;
     }
 
     final session = VendureSessionInterceptor(

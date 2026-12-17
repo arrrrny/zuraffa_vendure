@@ -4,9 +4,28 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:test/test.dart';
-import 'package:vendure/v8.dart';
+import 'package:vendure/v8.dart' hide GraphqlOperation;
+import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
+
+/// Test shorthand: run [document] through the port as a query, decoding with
+/// [parse]. It builds the [GraphqlOperation] the port contract takes.
+extension on VendureClient {
+  Future<Result<GraphqlResponseEnvelope<T>, AppFailure>> query<T>(
+    String document, {
+    Map<String, Object?> variables = const <String, Object?>{},
+    required ZfaContext context,
+    required T Function(Map<String, Object?> data) parse,
+  }) => execute(
+    GraphqlOperation<Map<String, Object?>, T>(
+      document: document,
+      decodeData: (Map<String, Object?> data) => BoundaryOk<T>(parse(data)),
+    ),
+    variables: variables,
+    context: context,
+  );
+}
 
 const ZfaMarketContext _europe = ZfaMarketContext(
   languageTag: 'de_AT',
@@ -26,39 +45,43 @@ final ZfaContext _context = ZfaContext.root(market: _europe);
 /// A subscription port that records what the client handed it.
 final class _RecordingSubscriptionPort implements GraphqlPort {
   String? document;
-  Map<String, dynamic>? variables;
+  Map<String, Object?>? variables;
   ZfaContext? context;
 
   @override
-  Stream<Result<T, AppFailure>> subscribe<T>(
-    String document, {
-    Map<String, dynamic> variables = const <String, dynamic>{},
+  Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
+  subscribe<TVariables, TData>(
+    GraphqlOperation<TVariables, TData> operation, {
+    TVariables? variables,
     required ZfaContext context,
-    required T Function(Map<String, dynamic> data) parse,
   }) {
-    this.document = document;
-    this.variables = variables;
+    document = operation.document;
+    this.variables = operation.encode(variables);
     this.context = context;
-    return Stream<Result<T, AppFailure>>.value(
-      Ok<T, AppFailure>(parse(<String, dynamic>{'ok': true})),
-    );
+    final decoded = operation.decodeData(<String, Object?>{'ok': true});
+    return switch (decoded) {
+      BoundaryOk<TData>(:final value) =>
+        Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>.value(
+          Ok<GraphqlResponseEnvelope<TData>, AppFailure>(
+            GraphqlResponseEnvelope<TData>(data: value),
+          ),
+        ),
+      BoundaryErr<TData>() =>
+        Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>.value(
+          Err<GraphqlResponseEnvelope<TData>, AppFailure>(
+            AppFailure.unexpected(message: 'decode failed'),
+          ),
+        ),
+    };
   }
 
   @override
-  Future<Result<T, AppFailure>> query<T>(
-    String document, {
-    Map<String, dynamic> variables = const <String, dynamic>{},
+  Future<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
+  execute<TVariables, TData>(
+    GraphqlOperation<TVariables, TData> operation, {
+    TVariables? variables,
     required ZfaContext context,
-    required T Function(Map<String, dynamic> data) parse,
-  }) => throw UnsupportedError('query is not the port under test');
-
-  @override
-  Future<Result<T, AppFailure>> mutate<T>(
-    String document, {
-    Map<String, dynamic> variables = const <String, dynamic>{},
-    required ZfaContext context,
-    required T Function(Map<String, dynamic> data) parse,
-  }) => throw UnsupportedError('mutate is not the port under test');
+  }) => throw UnsupportedError('execute is not the port under test');
 }
 
 /// A client plus the session interceptor it runs, so a test can seed or read
@@ -104,7 +127,7 @@ void main() {
         parse: (data) => data['activeOrder'] as Map<String, dynamic>,
       );
 
-      expect(result.valueOrNull, <String, dynamic>{'id': 'o1'});
+      expect(result.valueOrNull?.data, <String, dynamic>{'id': 'o1'});
       expect(sent.headers['vendure-token'], 'channel-eu');
       expect(sent.headers['accept-language'], 'de_AT');
       expect(sent.url.queryParameters['languageCode'], 'de_AT');
@@ -253,10 +276,12 @@ void main() {
       );
 
       final results = await built.client
-          .subscribe<bool>(
-            'subscription { ok }',
+          .subscribe(
+            GraphqlOperation<Map<String, Object?>, bool>(
+              document: 'subscription { ok }',
+              decodeData: (data) => BoundaryOk(data['ok'] as bool),
+            ),
             context: _context,
-            parse: (data) => data['ok'] as bool,
           )
           .toList();
 
@@ -345,16 +370,19 @@ void main() {
         await built.session.restore();
 
         final results = await built.client
-            .subscribe<bool>(
-              r'subscription Watch($languageCode: LanguageCode) { ok }',
+            .subscribe(
+              GraphqlOperation<Map<String, Object?>, bool>(
+                document:
+                    r'subscription Watch($languageCode: LanguageCode) { ok }',
+                decodeData: (data) => BoundaryOk(data['ok'] as bool),
+              ),
               context: _context,
-              parse: (data) => data['ok'] as bool,
             )
             .toList();
 
-        expect(results.single.valueOrNull, isTrue);
+        expect(results.single.valueOrNull?.data, isTrue);
         expect(port.document, contains('Watch'));
-        expect(port.variables, <String, dynamic>{'languageCode': 'de_AT'});
+        expect(port.variables, <String, Object?>{'languageCode': 'de_AT'});
         expect(port.context, same(_context));
         // The documented guest-only contract: a subscription never borrows
         // the HTTP pipeline, so the session token cannot ride it.

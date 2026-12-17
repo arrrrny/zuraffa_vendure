@@ -13,10 +13,13 @@
 ///   ),
 /// );
 /// await module.start(ZfaContext.root(market: marketContext));
-/// final order = await module.client.query(
-///   'query ActiveOrder($languageCode: LanguageCode) { activeOrder { id } }',
+/// final order = await module.client.execute(
+///   GraphqlOperation<Map<String, Object?>, Object?>(
+///     document:
+///         'query ActiveOrder($languageCode: LanguageCode) { activeOrder { id } }',
+///     decodeData: (data) => BoundaryOk(data['activeOrder']),
+///   ),
 ///   context: context,
-///   parse: (data) => data['activeOrder'],
 /// );
 /// ```
 library;

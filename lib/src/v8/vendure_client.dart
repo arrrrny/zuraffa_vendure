@@ -4,8 +4,15 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
-import 'package:zuraffa_graphql/zuraffa_graphql.dart' show GraphqlPort;
+import 'package:zuraffa_graphql/zuraffa_graphql.dart'
+    show
+        GraphqlError,
+        GraphqlOperation,
+        GraphqlOperationKind,
+        GraphqlPort,
+        GraphqlResponseEnvelope;
 
 import 'vendure_channel_interceptor.dart';
 import 'vendure_config.dart';
@@ -71,48 +78,42 @@ final class VendureClient implements GraphqlPort {
       _sessionInterceptor.clear();
 
   @override
-  Future<Result<T, AppFailure>> query<T>(
-    String document, {
-    Map<String, dynamic> variables = const <String, dynamic>{},
+  Future<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
+  execute<TVariables, TData>(
+    GraphqlOperation<TVariables, TData> operation, {
+    TVariables? variables,
     required ZfaContext context,
-    required T Function(Map<String, dynamic> data) parse,
-  }) =>
-      _execute(VendureOperationKind.query, document, variables, context, parse);
+  }) async {
+    final request = VendureRequest(
+      kind: _kindOf(operation.kind),
+      document: operation.document,
+      variables: operation.encode(variables),
+    );
+    final result = await _pipeline.run(request, context, handler: _send);
+    return result.flatMap((response) => _decode(operation, response));
+  }
 
-  @override
-  Future<Result<T, AppFailure>> mutate<T>(
-    String document, {
-    Map<String, dynamic> variables = const <String, dynamic>{},
-    required ZfaContext context,
-    required T Function(Map<String, dynamic> data) parse,
-  }) => _execute(
-    VendureOperationKind.mutation,
-    document,
-    variables,
-    context,
-    parse,
-  );
-
-  /// Runs [document] as a subscription through the WebSocket transport.
+  /// Runs [operation] as a subscription through the WebSocket transport.
   ///
   /// The channel's market variables (`languageCode` / `currencyCode`) are
-  /// applied exactly as they are for a query. The subscription connection is
-  /// opened by [VendureModule] when the module starts, so the rotating session
-  /// token and the per-call headers do NOT cross this port: a subscription
-  /// runs as a guest, while queries and mutations carry the session. A
-  /// subscription that needs the authenticated identity must establish it on
-  /// the connection itself.
+  /// applied exactly as they are for a query: the operation is re-wrapped with
+  /// an encoder that merges them into its variables. The subscription
+  /// connection is opened by [VendureModule] when the module starts, so the
+  /// rotating session token and the per-call headers do NOT cross this port: a
+  /// subscription runs as a guest, while queries and mutations carry the
+  /// session. A subscription that needs the authenticated identity must
+  /// establish it on the connection itself.
   @override
-  Stream<Result<T, AppFailure>> subscribe<T>(
-    String document, {
-    Map<String, dynamic> variables = const <String, dynamic>{},
+  Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
+  subscribe<TVariables, TData>(
+    GraphqlOperation<TVariables, TData> operation, {
+    TVariables? variables,
     required ZfaContext context,
-    required T Function(Map<String, dynamic> data) parse,
   }) {
     final port = _subscriptionPort;
     if (port == null) {
-      return Stream<Result<T, AppFailure>>.value(
-        Err<T, AppFailure>(
+      return Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>.value(
+        Err<GraphqlResponseEnvelope<TData>, AppFailure>(
           AppFailure.unexpected(
             message:
                 'Subscriptions need a WebSocket transport: construct '
@@ -123,52 +124,93 @@ final class VendureClient implements GraphqlPort {
         ),
       );
     }
+    final Map<String, Object?> mergedVariables;
+    try {
+      mergedVariables = _channelInterceptor.variablesFor(
+        context,
+        operation.document,
+        operation.encode(variables),
+      );
+    } catch (error, stackTrace) {
+      return Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>.value(
+        Err<GraphqlResponseEnvelope<TData>, AppFailure>(
+          AppFailure.from(error, stackTrace),
+        ),
+      );
+    }
+    final enriched = GraphqlOperation<Map<String, Object?>, TData>(
+      document: operation.document,
+      operationName: operation.operationName,
+      kind: operation.kind,
+      retryable: operation.retryable,
+      decodeData: operation.decodeData,
+    );
     return port.subscribe(
-      document,
-      variables: _channelInterceptor.variablesFor(context, document, variables),
+      enriched,
+      variables: mergedVariables,
       context: context,
-      parse: parse,
     );
   }
 
-  Future<Result<T, AppFailure>> _execute<T>(
-    VendureOperationKind kind,
-    String document,
-    Map<String, dynamic> variables,
-    ZfaContext context,
-    T Function(Map<String, dynamic> data) parse,
-  ) async {
-    final request = VendureRequest(
-      kind: kind,
-      document: document,
-      variables: variables,
-    );
-    final result = await _pipeline.run(request, context, handler: _send);
-    return result.flatMap((response) {
-      if (response.data.isEmpty && response.errors.isNotEmpty) {
-        return Err<T, AppFailure>(_failureFor(response));
+  static VendureOperationKind _kindOf(GraphqlOperationKind kind) =>
+      switch (kind) {
+        GraphqlOperationKind.query => VendureOperationKind.query,
+        GraphqlOperationKind.mutation => VendureOperationKind.mutation,
+        GraphqlOperationKind.subscription => VendureOperationKind.subscription,
+      };
+
+  Result<GraphqlResponseEnvelope<TData>, AppFailure> _decode<TVariables, TData>(
+    GraphqlOperation<TVariables, TData> operation,
+    VendureResponse response,
+  ) {
+    if (response.data.isEmpty && response.errors.isNotEmpty) {
+      return Err<GraphqlResponseEnvelope<TData>, AppFailure>(
+        _failureFor(response),
+      );
+    }
+    try {
+      final decoded = operation.decodeData(response.data);
+      switch (decoded) {
+        case BoundaryOk<TData>(:final value):
+          return Ok<GraphqlResponseEnvelope<TData>, AppFailure>(
+            GraphqlResponseEnvelope<TData>(
+              data: value,
+              errors: response.errors.map(_graphqlError).toList(),
+              headers: response.headers,
+              statusCode: response.statusCode,
+            ),
+          );
+        case BoundaryErr<TData>(:final violations, :final targetType):
+          return Err<GraphqlResponseEnvelope<TData>, AppFailure>(
+            AppFailure.boundaryViolation(
+              message:
+                  'Vendure response did not decode to $targetType '
+                  '(${violations.length} field violations)',
+              violations: violations,
+            ),
+          );
       }
-      try {
-        return Ok<T, AppFailure>(
-          parse(Map<String, dynamic>.from(response.data)),
-        );
-      } catch (error) {
-        return Err<T, AppFailure>(
-          AppFailure.boundaryViolation(
-            message:
-                'Vendure response did not match the requested shape: $error',
-            violations: <FieldViolation>[
-              FieldViolation(
-                path: '/',
-                expected: 'a decodable GraphQL payload',
-                actual: error.runtimeType.toString(),
-              ),
-            ],
-          ),
-        );
-      }
-    });
+    } catch (error) {
+      return Err<GraphqlResponseEnvelope<TData>, AppFailure>(
+        AppFailure.boundaryViolation(
+          message: 'Vendure response did not match the requested shape: $error',
+          violations: <FieldViolation>[
+            FieldViolation(
+              path: '/',
+              expected: 'a decodable GraphQL payload',
+              actual: error.runtimeType.toString(),
+            ),
+          ],
+        ),
+      );
+    }
   }
+
+  static GraphqlError _graphqlError(VendureGraphqlError error) => GraphqlError(
+    message: error.message,
+    path: error.path,
+    extensions: error.extensions,
+  );
 
   /// Maps a GraphQL error envelope onto the v8 failure vocabulary.
   AppFailure _failureFor(VendureResponse response) {

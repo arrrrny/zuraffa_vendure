@@ -6041,9 +6041,8 @@ class FakeGraphqlPort
   method count(String operation) -> int
   method enqueue(String operation, Map<String, Object?> response) -> void
   method enqueueFailure(String operation, AppFailure error) -> void
-  method mutate<T>(String document, {required ZfaContext context, required T Function(Map<String, dynamic>) parse, Map<String, dynamic> variables = const <String, dynamic>{}}) -> Future<Result<T, AppFailure>>
-  method query<T>(String document, {required ZfaContext context, required T Function(Map<String, dynamic>) parse, Map<String, dynamic> variables = const <String, dynamic>{}}) -> Future<Result<T, AppFailure>>
-  method subscribe<T>(String document, {required ZfaContext context, required T Function(Map<String, dynamic>) parse, Map<String, dynamic> variables = const <String, dynamic>{}}) -> Stream<Result<T, AppFailure>>
+  method execute<TVariables, TData>(GraphqlOperation<TVariables, TData> operation, {required ZfaContext context, TVariables? variables}) -> Future<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
+  method subscribe<TVariables, TData>(GraphqlOperation<TVariables, TData> operation, {required ZfaContext context, TVariables? variables}) -> Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
 class FakeVendureClient
   constructor FakeVendureClient.new({ZfaVirtualClock? clock, InMemoryOutboxStorage? outboxStorage, ZfaStore? store, bool withFlightRecorder = true, bool withIdempotency = true})
   field final FakeGraphqlPort port
@@ -14731,10 +14730,9 @@ class VendureClient
   field ZfaSignal<VendureSessionState> session
   field final VendureConfig config
   method clearSession() -> Future<Result<void, AppFailure>>
-  method mutate<T>(String document, {required ZfaContext context, required T Function(Map<String, dynamic>) parse, Map<String, dynamic> variables = const <String, dynamic>{}}) -> Future<Result<T, AppFailure>>
-  method query<T>(String document, {required ZfaContext context, required T Function(Map<String, dynamic>) parse, Map<String, dynamic> variables = const <String, dynamic>{}}) -> Future<Result<T, AppFailure>>
+  method execute<TVariables, TData>(GraphqlOperation<TVariables, TData> operation, {required ZfaContext context, TVariables? variables}) -> Future<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
   method restoreSession() -> Future<Result<void, AppFailure>>
-  method subscribe<T>(String document, {required ZfaContext context, required T Function(Map<String, dynamic>) parse, Map<String, dynamic> variables = const <String, dynamic>{}}) -> Stream<Result<T, AppFailure>>
+  method subscribe<TVariables, TData>(GraphqlOperation<TVariables, TData> operation, {required ZfaContext context, TVariables? variables}) -> Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
 class VendureCommerce
   constructor VendureCommerce.create({ZfaFlightRecorder? flightRecorder, ZfaIdempotencyStore? idempotency, ZfaClock kernelClock = const ZfaSystemClock(), List<ZfaMiddleware<VendureCommerceIntent, Map<String, Object?>>> middlewares = const [], VendureOrderOutbox? outbox, required GraphqlPort port, VendureAuthSession? session, ZfaStore? store})
   field final VendureAuth auth

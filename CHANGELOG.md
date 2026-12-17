@@ -7,6 +7,13 @@ feat(store): ZfaTypeRegistry, ZfaStore & ZorphyField-typed ZfaQuery<T> (#2156)
 Zuraffa 8.0.0-dev.45: zorphy ^3.9.5, zuraffa_core ^8.0.0-dev.45
 
 ## Unreleased
+- v8 port alignment (issue #35): `VendureClient` and `FakeGraphqlPort`
+  implement `zuraffa_graphql`'s `GraphqlPort` (`execute` / `subscribe` over a
+  `GraphqlOperation`, answering a `GraphqlResponseEnvelope<T>`),
+  `VendureCommerceGateway` runs every intent as an operation,
+  `VendureModule` builds its subscription port from `WsGraphqlTransport` +
+  `GraphqlModule.port`, and `zuraffa_graphql` is pinned to the published
+  `^8.0.0-dev.45`.
 - Entity vocabulary regenerated from the Vendure Shop API SDL
   (`tool/generate_shop_api.dart`): `lib/src/domain/entities/types/` is now
   zuraffa_codegen's GraphQL slice output over Zorphy v3 with `ZfaMoney` money

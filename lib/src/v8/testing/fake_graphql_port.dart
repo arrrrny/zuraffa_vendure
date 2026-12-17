@@ -1,7 +1,13 @@
 import 'dart:async';
 
+import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/runtime.dart';
-import 'package:zuraffa_graphql/zuraffa_graphql.dart' show GraphqlPort;
+import 'package:zuraffa_graphql/zuraffa_graphql.dart'
+    show
+        GraphqlOperation,
+        GraphqlOperationKind,
+        GraphqlPort,
+        GraphqlResponseEnvelope;
 
 /// One request a [FakeGraphqlPort] received.
 final class FakeGraphqlCall {
@@ -88,44 +94,42 @@ final class FakeGraphqlPort implements GraphqlPort {
       sent.where((call) => call.rootField == operation).length;
 
   @override
-  Future<Result<T, AppFailure>> query<T>(
-    String document, {
-    Map<String, dynamic> variables = const <String, dynamic>{},
+  Future<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
+  execute<TVariables, TData>(
+    GraphqlOperation<TVariables, TData> operation, {
+    TVariables? variables,
     required ZfaContext context,
-    required T Function(Map<String, dynamic> data) parse,
-  }) => _run('query', document, variables, context, parse);
+  }) => _run(_kindName(operation.kind), operation, variables);
 
   @override
-  Future<Result<T, AppFailure>> mutate<T>(
-    String document, {
-    Map<String, dynamic> variables = const <String, dynamic>{},
+  Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
+  subscribe<TVariables, TData>(
+    GraphqlOperation<TVariables, TData> operation, {
+    TVariables? variables,
     required ZfaContext context,
-    required T Function(Map<String, dynamic> data) parse,
-  }) => _run('mutation', document, variables, context, parse);
-
-  @override
-  Stream<Result<T, AppFailure>> subscribe<T>(
-    String document, {
-    Map<String, dynamic> variables = const <String, dynamic>{},
-    required ZfaContext context,
-    required T Function(Map<String, dynamic> data) parse,
   }) async* {
-    yield await _run('subscription', document, variables, context, parse);
+    yield await _run('subscription', operation, variables);
   }
 
-  Future<Result<T, AppFailure>> _run<T>(
+  static String _kindName(GraphqlOperationKind kind) => switch (kind) {
+    GraphqlOperationKind.query => 'query',
+    GraphqlOperationKind.mutation => 'mutation',
+    GraphqlOperationKind.subscription => 'subscription',
+  };
+
+  Future<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
+  _run<TVariables, TData>(
     String kind,
-    String document,
-    Map<String, dynamic> variables,
-    ZfaContext context,
-    T Function(Map<String, dynamic> data) parse,
+    GraphqlOperation<TVariables, TData> operation,
+    TVariables? variables,
   ) async {
-    final rootField = rootFieldOf(document);
+    final encoded = operation.encode(variables);
+    final rootField = rootFieldOf(operation.document);
     sent.add(
       FakeGraphqlCall(
         kind: kind,
-        document: document,
-        variables: Map<String, Object?>.from(variables),
+        document: operation.document,
+        variables: Map<String, Object?>.from(encoded),
         rootField: rootField,
         token: tokenProvider?.call(),
       ),
@@ -142,13 +146,15 @@ final class FakeGraphqlPort implements GraphqlPort {
 
     final offline = offlineError;
     if (offline != null) {
-      return Err<T, AppFailure>(offline);
+      return Err<GraphqlResponseEnvelope<TData>, AppFailure>(offline);
     }
 
     final key = rootField ?? '';
     final failures = _failures[key];
     if (failures != null && failures.isNotEmpty) {
-      return Err<T, AppFailure>(failures.removeAt(0));
+      return Err<GraphqlResponseEnvelope<TData>, AppFailure>(
+        failures.removeAt(0),
+      );
     }
 
     Map<String, Object?>? data;
@@ -162,18 +168,18 @@ final class FakeGraphqlPort implements GraphqlPort {
         data = fallback(
           FakeGraphqlCall(
             kind: kind,
-            document: document,
-            variables: Map<String, Object?>.from(variables),
+            document: operation.document,
+            variables: Map<String, Object?>.from(encoded),
             rootField: rootField,
             token: tokenProvider?.call(),
           ),
         );
       } on AppFailure catch (failure) {
-        return Err<T, AppFailure>(failure);
+        return Err<GraphqlResponseEnvelope<TData>, AppFailure>(failure);
       }
     }
     if (data == null) {
-      return Err<T, AppFailure>(
+      return Err<GraphqlResponseEnvelope<TData>, AppFailure>(
         AppFailure.notFound(
           message:
               'FakeGraphqlPort has no script for '
@@ -184,11 +190,26 @@ final class FakeGraphqlPort implements GraphqlPort {
     }
 
     try {
-      return Ok<T, AppFailure>(parse(Map<String, dynamic>.from(data)));
+      final decoded = operation.decodeData(Map<String, Object?>.from(data));
+      switch (decoded) {
+        case BoundaryOk<TData>(:final value):
+          return Ok<GraphqlResponseEnvelope<TData>, AppFailure>(
+            GraphqlResponseEnvelope<TData>(data: value),
+          );
+        case BoundaryErr<TData>(:final violations, :final targetType):
+          return Err<GraphqlResponseEnvelope<TData>, AppFailure>(
+            AppFailure.boundaryViolation(
+              message:
+                  'Fake payload did not decode to $targetType '
+                  '(${violations.length} field violations)',
+              violations: violations,
+            ),
+          );
+      }
     } on AppFailure catch (failure) {
-      return Err<T, AppFailure>(failure);
+      return Err<GraphqlResponseEnvelope<TData>, AppFailure>(failure);
     } on Object catch (error) {
-      return Err<T, AppFailure>(
+      return Err<GraphqlResponseEnvelope<TData>, AppFailure>(
         AppFailure.unexpected(
           message: 'Fake payload could not be decoded: $error',
           code: 'vendure.boundary',
