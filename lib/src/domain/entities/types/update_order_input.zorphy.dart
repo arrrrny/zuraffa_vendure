@@ -19,6 +19,9 @@ final class UpdateOrderInput
 
   static const UpdateOrderInputLenses lenses = UpdateOrderInputLenses();
 
+  static const ZorphyValueDescriptor<UpdateOrderInput> descriptor =
+      _UpdateOrderInputDescriptor._();
+
   static const String customFieldsPointer = '/customFields';
 
   UpdateOrderInputCopyWith get copyWith => _UpdateOrderInputCopyWith(this);
@@ -269,4 +272,45 @@ abstract final class UpdateOrderInputFields {
     UpdateOrderInput root,
     Object? value,
   ) => root.copyWith(customFields: value);
+}
+
+/// The reflection-free value descriptor for [UpdateOrderInput] (arrrrny/zorphy#1167).
+final class _UpdateOrderInputDescriptor
+    implements ZorphyValueDescriptor<UpdateOrderInput> {
+  const _UpdateOrderInputDescriptor._();
+
+  String get typeName {
+    return 'UpdateOrderInput';
+  }
+
+  List<Field<UpdateOrderInput, Object?>> get fields {
+    return [
+      Field<UpdateOrderInput, Object?>(
+        'customFields',
+        (entity) => entity.customFields,
+        (entity, value) => entity.copyWith(customFields: value),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(UpdateOrderInput entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<UpdateOrderInput> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return UpdateOrderInput.fromWire(raw, mode: mode);
+  }
+
+  Field<UpdateOrderInput, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

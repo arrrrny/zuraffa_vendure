@@ -46,6 +46,9 @@ final class CollectionFilterParameter
   static const CollectionFilterParameterLenses lenses =
       CollectionFilterParameterLenses();
 
+  static const ZorphyValueDescriptor<CollectionFilterParameter> descriptor =
+      _CollectionFilterParameterDescriptor._();
+
   static const String createdAtPointer = '/createdAt';
 
   static const String descriptionPointer = '/description';
@@ -991,4 +994,87 @@ abstract final class CollectionFilterParameterFields {
     CollectionFilterParameter root,
     DateOperators? value,
   ) => root.copyWith(updatedAt: value);
+}
+
+/// The reflection-free value descriptor for [CollectionFilterParameter] (arrrrny/zorphy#1167).
+final class _CollectionFilterParameterDescriptor
+    implements ZorphyValueDescriptor<CollectionFilterParameter> {
+  const _CollectionFilterParameterDescriptor._();
+
+  String get typeName {
+    return 'CollectionFilterParameter';
+  }
+
+  List<Field<CollectionFilterParameter, Object?>> get fields {
+    return [
+      Field<CollectionFilterParameter, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as DateOperators?),
+      ),
+      Field<CollectionFilterParameter, Object?>(
+        'description',
+        (entity) => entity.description,
+        (entity, value) =>
+            entity.copyWith(description: value as StringOperators?),
+      ),
+      Field<CollectionFilterParameter, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as IDOperators?),
+      ),
+      Field<CollectionFilterParameter, Object?>(
+        'languageCode',
+        (entity) => entity.languageCode,
+        (entity, value) =>
+            entity.copyWith(languageCode: value as StringOperators?),
+      ),
+      Field<CollectionFilterParameter, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as StringOperators?),
+      ),
+      Field<CollectionFilterParameter, Object?>(
+        'parentId',
+        (entity) => entity.parentId,
+        (entity, value) => entity.copyWith(parentId: value as IDOperators?),
+      ),
+      Field<CollectionFilterParameter, Object?>(
+        'position',
+        (entity) => entity.position,
+        (entity, value) => entity.copyWith(position: value as NumberOperators?),
+      ),
+      Field<CollectionFilterParameter, Object?>(
+        'slug',
+        (entity) => entity.slug,
+        (entity, value) => entity.copyWith(slug: value as StringOperators?),
+      ),
+      Field<CollectionFilterParameter, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as DateOperators?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(CollectionFilterParameter entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<CollectionFilterParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return CollectionFilterParameter.fromWire(raw, mode: mode);
+  }
+
+  Field<CollectionFilterParameter, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

@@ -10,6 +10,9 @@ final class DateListOperators
 
   static const DateListOperatorsLenses lenses = DateListOperatorsLenses();
 
+  static const ZorphyValueDescriptor<DateListOperators> descriptor =
+      _DateListOperatorsDescriptor._();
+
   static const String inListPointer = '/inList';
 
   DateListOperatorsCopyWith get copyWith => _DateListOperatorsCopyWith(this);
@@ -260,4 +263,45 @@ abstract final class DateListOperatorsFields {
 
   static DateListOperators _setInList(DateListOperators root, DateTime value) =>
       root.copyWith(inList: value);
+}
+
+/// The reflection-free value descriptor for [DateListOperators] (arrrrny/zorphy#1167).
+final class _DateListOperatorsDescriptor
+    implements ZorphyValueDescriptor<DateListOperators> {
+  const _DateListOperatorsDescriptor._();
+
+  String get typeName {
+    return 'DateListOperators';
+  }
+
+  List<Field<DateListOperators, Object?>> get fields {
+    return [
+      Field<DateListOperators, Object?>(
+        'inList',
+        (entity) => entity.inList,
+        (entity, value) => entity.copyWith(inList: value as DateTime),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(DateListOperators entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<DateListOperators> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return DateListOperators.fromWire(raw, mode: mode);
+  }
+
+  Field<DateListOperators, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

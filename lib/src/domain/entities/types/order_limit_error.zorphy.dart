@@ -18,6 +18,9 @@ final class OrderLimitError
 
   static const OrderLimitErrorLenses lenses = OrderLimitErrorLenses();
 
+  static const ZorphyValueDescriptor<OrderLimitError> descriptor =
+      _OrderLimitErrorDescriptor._();
+
   static const String errorCodePointer = '/errorCode';
 
   static const String maxItemsPointer = '/maxItems';
@@ -355,4 +358,55 @@ abstract final class OrderLimitErrorFields {
 
   static OrderLimitError _setMessage(OrderLimitError root, String value) =>
       root.copyWith(message: value);
+}
+
+/// The reflection-free value descriptor for [OrderLimitError] (arrrrny/zorphy#1167).
+final class _OrderLimitErrorDescriptor
+    implements ZorphyValueDescriptor<OrderLimitError> {
+  const _OrderLimitErrorDescriptor._();
+
+  String get typeName {
+    return 'OrderLimitError';
+  }
+
+  List<Field<OrderLimitError, Object?>> get fields {
+    return [
+      Field<OrderLimitError, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<OrderLimitError, Object?>(
+        'maxItems',
+        (entity) => entity.maxItems,
+        (entity, value) => entity.copyWith(maxItems: value as int),
+      ),
+      Field<OrderLimitError, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(OrderLimitError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<OrderLimitError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return OrderLimitError.fromWire(raw, mode: mode);
+  }
+
+  Field<OrderLimitError, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

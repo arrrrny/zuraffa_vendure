@@ -15,6 +15,9 @@ final class NativeAuthInput
 
   static const NativeAuthInputLenses lenses = NativeAuthInputLenses();
 
+  static const ZorphyValueDescriptor<NativeAuthInput> descriptor =
+      _NativeAuthInputDescriptor._();
+
   static const String passwordPointer = '/password';
 
   static const String usernamePointer = '/username';
@@ -300,4 +303,50 @@ abstract final class NativeAuthInputFields {
 
   static NativeAuthInput _setUsername(NativeAuthInput root, String value) =>
       root.copyWith(username: value);
+}
+
+/// The reflection-free value descriptor for [NativeAuthInput] (arrrrny/zorphy#1167).
+final class _NativeAuthInputDescriptor
+    implements ZorphyValueDescriptor<NativeAuthInput> {
+  const _NativeAuthInputDescriptor._();
+
+  String get typeName {
+    return 'NativeAuthInput';
+  }
+
+  List<Field<NativeAuthInput, Object?>> get fields {
+    return [
+      Field<NativeAuthInput, Object?>(
+        'password',
+        (entity) => entity.password,
+        (entity, value) => entity.copyWith(password: value as String),
+      ),
+      Field<NativeAuthInput, Object?>(
+        'username',
+        (entity) => entity.username,
+        (entity, value) => entity.copyWith(username: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(NativeAuthInput entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<NativeAuthInput> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return NativeAuthInput.fromWire(raw, mode: mode);
+  }
+
+  Field<NativeAuthInput, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

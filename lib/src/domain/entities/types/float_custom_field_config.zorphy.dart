@@ -58,6 +58,9 @@ final class FloatCustomFieldConfig
   static const FloatCustomFieldConfigLenses lenses =
       FloatCustomFieldConfigLenses();
 
+  static const ZorphyValueDescriptor<FloatCustomFieldConfig> descriptor =
+      _FloatCustomFieldConfigDescriptor._();
+
   static const String descriptionPointer = '/description';
 
   static const String internalPointer = '/internal';
@@ -1082,4 +1085,102 @@ abstract final class FloatCustomFieldConfigFields {
     FloatCustomFieldConfig root,
     Object? value,
   ) => root.copyWith(ui: value);
+}
+
+/// The reflection-free value descriptor for [FloatCustomFieldConfig] (arrrrny/zorphy#1167).
+final class _FloatCustomFieldConfigDescriptor
+    implements ZorphyValueDescriptor<FloatCustomFieldConfig> {
+  const _FloatCustomFieldConfigDescriptor._();
+
+  String get typeName {
+    return 'FloatCustomFieldConfig';
+  }
+
+  List<Field<FloatCustomFieldConfig, Object?>> get fields {
+    return [
+      Field<FloatCustomFieldConfig, Object?>(
+        'description',
+        (entity) => entity.description,
+        (entity, value) =>
+            entity.copyWith(description: value as List<LocalizedString>?),
+      ),
+      Field<FloatCustomFieldConfig, Object?>(
+        'internal',
+        (entity) => entity.internal,
+        (entity, value) => entity.copyWith(internal: value as bool?),
+      ),
+      Field<FloatCustomFieldConfig, Object?>(
+        'label',
+        (entity) => entity.label,
+        (entity, value) =>
+            entity.copyWith(label: value as List<LocalizedString>?),
+      ),
+      Field<FloatCustomFieldConfig, Object?>(
+        'list\$',
+        (entity) => entity.list$,
+        (entity, value) => entity.copyWith(list$: value as bool),
+      ),
+      Field<FloatCustomFieldConfig, Object?>(
+        'max',
+        (entity) => entity.max,
+        (entity, value) => entity.copyWith(max: value as double?),
+      ),
+      Field<FloatCustomFieldConfig, Object?>(
+        'min',
+        (entity) => entity.min,
+        (entity, value) => entity.copyWith(min: value as double?),
+      ),
+      Field<FloatCustomFieldConfig, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as String),
+      ),
+      Field<FloatCustomFieldConfig, Object?>(
+        'nullable',
+        (entity) => entity.nullable,
+        (entity, value) => entity.copyWith(nullable: value as bool?),
+      ),
+      Field<FloatCustomFieldConfig, Object?>(
+        'readonly',
+        (entity) => entity.readonly,
+        (entity, value) => entity.copyWith(readonly: value as bool?),
+      ),
+      Field<FloatCustomFieldConfig, Object?>(
+        'step',
+        (entity) => entity.step,
+        (entity, value) => entity.copyWith(step: value as double?),
+      ),
+      Field<FloatCustomFieldConfig, Object?>(
+        'type',
+        (entity) => entity.type,
+        (entity, value) => entity.copyWith(type: value as String),
+      ),
+      Field<FloatCustomFieldConfig, Object?>(
+        'ui',
+        (entity) => entity.ui,
+        (entity, value) => entity.copyWith(ui: value),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(FloatCustomFieldConfig entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<FloatCustomFieldConfig> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return FloatCustomFieldConfig.fromWire(raw, mode: mode);
+  }
+
+  Field<FloatCustomFieldConfig, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

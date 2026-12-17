@@ -56,6 +56,9 @@ final class RelationCustomFieldConfig
   static const RelationCustomFieldConfigLenses lenses =
       RelationCustomFieldConfigLenses();
 
+  static const ZorphyValueDescriptor<RelationCustomFieldConfig> descriptor =
+      _RelationCustomFieldConfigDescriptor._();
+
   static const String descriptionPointer = '/description';
 
   static const String entityPointer = '/entity';
@@ -1018,4 +1021,97 @@ abstract final class RelationCustomFieldConfigFields {
     RelationCustomFieldConfig root,
     Object? value,
   ) => root.copyWith(ui: value);
+}
+
+/// The reflection-free value descriptor for [RelationCustomFieldConfig] (arrrrny/zorphy#1167).
+final class _RelationCustomFieldConfigDescriptor
+    implements ZorphyValueDescriptor<RelationCustomFieldConfig> {
+  const _RelationCustomFieldConfigDescriptor._();
+
+  String get typeName {
+    return 'RelationCustomFieldConfig';
+  }
+
+  List<Field<RelationCustomFieldConfig, Object?>> get fields {
+    return [
+      Field<RelationCustomFieldConfig, Object?>(
+        'description',
+        (entity) => entity.description,
+        (entity, value) =>
+            entity.copyWith(description: value as List<LocalizedString>?),
+      ),
+      Field<RelationCustomFieldConfig, Object?>(
+        'entity',
+        (entity) => entity.entity,
+        (entity, value) => entity.copyWith(entity: value as String),
+      ),
+      Field<RelationCustomFieldConfig, Object?>(
+        'internal',
+        (entity) => entity.internal,
+        (entity, value) => entity.copyWith(internal: value as bool?),
+      ),
+      Field<RelationCustomFieldConfig, Object?>(
+        'label',
+        (entity) => entity.label,
+        (entity, value) =>
+            entity.copyWith(label: value as List<LocalizedString>?),
+      ),
+      Field<RelationCustomFieldConfig, Object?>(
+        'list\$',
+        (entity) => entity.list$,
+        (entity, value) => entity.copyWith(list$: value as bool),
+      ),
+      Field<RelationCustomFieldConfig, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as String),
+      ),
+      Field<RelationCustomFieldConfig, Object?>(
+        'nullable',
+        (entity) => entity.nullable,
+        (entity, value) => entity.copyWith(nullable: value as bool?),
+      ),
+      Field<RelationCustomFieldConfig, Object?>(
+        'readonly',
+        (entity) => entity.readonly,
+        (entity, value) => entity.copyWith(readonly: value as bool?),
+      ),
+      Field<RelationCustomFieldConfig, Object?>(
+        'scalarFields',
+        (entity) => entity.scalarFields,
+        (entity, value) => entity.copyWith(scalarFields: value as List<String>),
+      ),
+      Field<RelationCustomFieldConfig, Object?>(
+        'type',
+        (entity) => entity.type,
+        (entity, value) => entity.copyWith(type: value as String),
+      ),
+      Field<RelationCustomFieldConfig, Object?>(
+        'ui',
+        (entity) => entity.ui,
+        (entity, value) => entity.copyWith(ui: value),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(RelationCustomFieldConfig entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<RelationCustomFieldConfig> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return RelationCustomFieldConfig.fromWire(raw, mode: mode);
+  }
+
+  Field<RelationCustomFieldConfig, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

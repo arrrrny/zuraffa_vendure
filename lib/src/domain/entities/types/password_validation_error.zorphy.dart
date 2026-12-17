@@ -19,6 +19,9 @@ final class PasswordValidationError
   static const PasswordValidationErrorLenses lenses =
       PasswordValidationErrorLenses();
 
+  static const ZorphyValueDescriptor<PasswordValidationError> descriptor =
+      _PasswordValidationErrorDescriptor._();
+
   static const String errorCodePointer = '/errorCode';
 
   static const String messagePointer = '/message';
@@ -393,4 +396,56 @@ abstract final class PasswordValidationErrorFields {
     PasswordValidationError root,
     String value,
   ) => root.copyWith(validationErrorMessage: value);
+}
+
+/// The reflection-free value descriptor for [PasswordValidationError] (arrrrny/zorphy#1167).
+final class _PasswordValidationErrorDescriptor
+    implements ZorphyValueDescriptor<PasswordValidationError> {
+  const _PasswordValidationErrorDescriptor._();
+
+  String get typeName {
+    return 'PasswordValidationError';
+  }
+
+  List<Field<PasswordValidationError, Object?>> get fields {
+    return [
+      Field<PasswordValidationError, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<PasswordValidationError, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+      Field<PasswordValidationError, Object?>(
+        'validationErrorMessage',
+        (entity) => entity.validationErrorMessage,
+        (entity, value) =>
+            entity.copyWith(validationErrorMessage: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(PasswordValidationError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<PasswordValidationError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return PasswordValidationError.fromWire(raw, mode: mode);
+  }
+
+  Field<PasswordValidationError, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

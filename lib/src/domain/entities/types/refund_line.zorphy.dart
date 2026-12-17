@@ -23,6 +23,9 @@ final class RefundLine implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
   static const RefundLineLenses lenses = RefundLineLenses();
 
+  static const ZorphyValueDescriptor<RefundLine> descriptor =
+      _RefundLineDescriptor._();
+
   static const String orderLinePointer = '/orderLine';
 
   static const String orderLineIdPointer = '/orderLineId';
@@ -554,4 +557,64 @@ abstract final class RefundLineFields {
 
   static RefundLine _setRefundId(RefundLine root, String value) =>
       root.copyWith(refundId: value);
+}
+
+/// The reflection-free value descriptor for [RefundLine] (arrrrny/zorphy#1167).
+final class _RefundLineDescriptor implements ZorphyValueDescriptor<RefundLine> {
+  const _RefundLineDescriptor._();
+
+  String get typeName {
+    return 'RefundLine';
+  }
+
+  List<Field<RefundLine, Object?>> get fields {
+    return [
+      Field<RefundLine, Object?>(
+        'orderLine',
+        (entity) => entity.orderLine,
+        (entity, value) => entity.copyWith(orderLine: value as OrderLine),
+      ),
+      Field<RefundLine, Object?>(
+        'orderLineId',
+        (entity) => entity.orderLineId,
+        (entity, value) => entity.copyWith(orderLineId: value as String),
+      ),
+      Field<RefundLine, Object?>(
+        'quantity',
+        (entity) => entity.quantity,
+        (entity, value) => entity.copyWith(quantity: value as int),
+      ),
+      Field<RefundLine, Object?>(
+        'refund',
+        (entity) => entity.refund,
+        (entity, value) => entity.copyWith(refund: value as Refund),
+      ),
+      Field<RefundLine, Object?>(
+        'refundId',
+        (entity) => entity.refundId,
+        (entity, value) => entity.copyWith(refundId: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(RefundLine entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<RefundLine> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return RefundLine.fromWire(raw, mode: mode);
+  }
+
+  Field<RefundLine, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

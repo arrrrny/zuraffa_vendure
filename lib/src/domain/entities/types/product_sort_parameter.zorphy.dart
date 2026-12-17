@@ -36,6 +36,9 @@ final class ProductSortParameter
 
   static const ProductSortParameterLenses lenses = ProductSortParameterLenses();
 
+  static const ZorphyValueDescriptor<ProductSortParameter> descriptor =
+      _ProductSortParameterDescriptor._();
+
   static const String createdAtPointer = '/createdAt';
 
   static const String descriptionPointer = '/description';
@@ -599,4 +602,70 @@ abstract final class ProductSortParameterFields {
     ProductSortParameter root,
     SortOrder? value,
   ) => root.copyWith(updatedAt: value);
+}
+
+/// The reflection-free value descriptor for [ProductSortParameter] (arrrrny/zorphy#1167).
+final class _ProductSortParameterDescriptor
+    implements ZorphyValueDescriptor<ProductSortParameter> {
+  const _ProductSortParameterDescriptor._();
+
+  String get typeName {
+    return 'ProductSortParameter';
+  }
+
+  List<Field<ProductSortParameter, Object?>> get fields {
+    return [
+      Field<ProductSortParameter, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as SortOrder?),
+      ),
+      Field<ProductSortParameter, Object?>(
+        'description',
+        (entity) => entity.description,
+        (entity, value) => entity.copyWith(description: value as SortOrder?),
+      ),
+      Field<ProductSortParameter, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as SortOrder?),
+      ),
+      Field<ProductSortParameter, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as SortOrder?),
+      ),
+      Field<ProductSortParameter, Object?>(
+        'slug',
+        (entity) => entity.slug,
+        (entity, value) => entity.copyWith(slug: value as SortOrder?),
+      ),
+      Field<ProductSortParameter, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as SortOrder?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(ProductSortParameter entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ProductSortParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ProductSortParameter.fromWire(raw, mode: mode);
+  }
+
+  Field<ProductSortParameter, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

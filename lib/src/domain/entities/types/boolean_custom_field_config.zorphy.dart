@@ -49,6 +49,9 @@ final class BooleanCustomFieldConfig
   static const BooleanCustomFieldConfigLenses lenses =
       BooleanCustomFieldConfigLenses();
 
+  static const ZorphyValueDescriptor<BooleanCustomFieldConfig> descriptor =
+      _BooleanCustomFieldConfigDescriptor._();
+
   static const String descriptionPointer = '/description';
 
   static const String internalPointer = '/internal';
@@ -884,4 +887,87 @@ abstract final class BooleanCustomFieldConfigFields {
     BooleanCustomFieldConfig root,
     Object? value,
   ) => root.copyWith(ui: value);
+}
+
+/// The reflection-free value descriptor for [BooleanCustomFieldConfig] (arrrrny/zorphy#1167).
+final class _BooleanCustomFieldConfigDescriptor
+    implements ZorphyValueDescriptor<BooleanCustomFieldConfig> {
+  const _BooleanCustomFieldConfigDescriptor._();
+
+  String get typeName {
+    return 'BooleanCustomFieldConfig';
+  }
+
+  List<Field<BooleanCustomFieldConfig, Object?>> get fields {
+    return [
+      Field<BooleanCustomFieldConfig, Object?>(
+        'description',
+        (entity) => entity.description,
+        (entity, value) =>
+            entity.copyWith(description: value as List<LocalizedString>?),
+      ),
+      Field<BooleanCustomFieldConfig, Object?>(
+        'internal',
+        (entity) => entity.internal,
+        (entity, value) => entity.copyWith(internal: value as bool?),
+      ),
+      Field<BooleanCustomFieldConfig, Object?>(
+        'label',
+        (entity) => entity.label,
+        (entity, value) =>
+            entity.copyWith(label: value as List<LocalizedString>?),
+      ),
+      Field<BooleanCustomFieldConfig, Object?>(
+        'list\$',
+        (entity) => entity.list$,
+        (entity, value) => entity.copyWith(list$: value as bool),
+      ),
+      Field<BooleanCustomFieldConfig, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as String),
+      ),
+      Field<BooleanCustomFieldConfig, Object?>(
+        'nullable',
+        (entity) => entity.nullable,
+        (entity, value) => entity.copyWith(nullable: value as bool?),
+      ),
+      Field<BooleanCustomFieldConfig, Object?>(
+        'readonly',
+        (entity) => entity.readonly,
+        (entity, value) => entity.copyWith(readonly: value as bool?),
+      ),
+      Field<BooleanCustomFieldConfig, Object?>(
+        'type',
+        (entity) => entity.type,
+        (entity, value) => entity.copyWith(type: value as String),
+      ),
+      Field<BooleanCustomFieldConfig, Object?>(
+        'ui',
+        (entity) => entity.ui,
+        (entity, value) => entity.copyWith(ui: value),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(BooleanCustomFieldConfig entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<BooleanCustomFieldConfig> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return BooleanCustomFieldConfig.fromWire(raw, mode: mode);
+  }
+
+  Field<BooleanCustomFieldConfig, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

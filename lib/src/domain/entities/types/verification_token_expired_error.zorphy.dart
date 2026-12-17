@@ -16,6 +16,9 @@ final class VerificationTokenExpiredError
   static const VerificationTokenExpiredErrorLenses lenses =
       VerificationTokenExpiredErrorLenses();
 
+  static const ZorphyValueDescriptor<VerificationTokenExpiredError> descriptor =
+      _VerificationTokenExpiredErrorDescriptor._();
+
   static const String errorCodePointer = '/errorCode';
 
   static const String messagePointer = '/message';
@@ -322,4 +325,52 @@ abstract final class VerificationTokenExpiredErrorFields {
     VerificationTokenExpiredError root,
     String value,
   ) => root.copyWith(message: value);
+}
+
+/// The reflection-free value descriptor for [VerificationTokenExpiredError] (arrrrny/zorphy#1167).
+final class _VerificationTokenExpiredErrorDescriptor
+    implements ZorphyValueDescriptor<VerificationTokenExpiredError> {
+  const _VerificationTokenExpiredErrorDescriptor._();
+
+  String get typeName {
+    return 'VerificationTokenExpiredError';
+  }
+
+  List<Field<VerificationTokenExpiredError, Object?>> get fields {
+    return [
+      Field<VerificationTokenExpiredError, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<VerificationTokenExpiredError, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(VerificationTokenExpiredError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<VerificationTokenExpiredError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return VerificationTokenExpiredError.fromWire(raw, mode: mode);
+  }
+
+  Field<VerificationTokenExpiredError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

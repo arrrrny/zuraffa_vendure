@@ -202,6 +202,12 @@ final class RequestUpdateCustomerEmailAddressResultEmailAddressConflictError
   lenses =
       RequestUpdateCustomerEmailAddressResultEmailAddressConflictErrorLenses();
 
+  static const ZorphyValueDescriptor<
+    RequestUpdateCustomerEmailAddressResultEmailAddressConflictError
+  >
+  descriptor =
+      _RequestUpdateCustomerEmailAddressResultEmailAddressConflictErrorDescriptor._();
+
   static const String emailAddressConflictErrorPointer =
       '/emailAddressConflictError';
 
@@ -446,6 +452,12 @@ final class RequestUpdateCustomerEmailAddressResultInvalidCredentialsError
   static const RequestUpdateCustomerEmailAddressResultInvalidCredentialsErrorLenses
   lenses =
       RequestUpdateCustomerEmailAddressResultInvalidCredentialsErrorLenses();
+
+  static const ZorphyValueDescriptor<
+    RequestUpdateCustomerEmailAddressResultInvalidCredentialsError
+  >
+  descriptor =
+      _RequestUpdateCustomerEmailAddressResultInvalidCredentialsErrorDescriptor._();
 
   static const String invalidCredentialsErrorPointer =
       '/invalidCredentialsError';
@@ -692,6 +704,12 @@ final class RequestUpdateCustomerEmailAddressResultNativeAuthStrategyError
   lenses =
       RequestUpdateCustomerEmailAddressResultNativeAuthStrategyErrorLenses();
 
+  static const ZorphyValueDescriptor<
+    RequestUpdateCustomerEmailAddressResultNativeAuthStrategyError
+  >
+  descriptor =
+      _RequestUpdateCustomerEmailAddressResultNativeAuthStrategyErrorDescriptor._();
+
   static const String nativeAuthStrategyErrorPointer =
       '/nativeAuthStrategyError';
 
@@ -935,6 +953,11 @@ final class RequestUpdateCustomerEmailAddressResultSuccess
 
   static const RequestUpdateCustomerEmailAddressResultSuccessLenses lenses =
       RequestUpdateCustomerEmailAddressResultSuccessLenses();
+
+  static const ZorphyValueDescriptor<
+    RequestUpdateCustomerEmailAddressResultSuccess
+  >
+  descriptor = _RequestUpdateCustomerEmailAddressResultSuccessDescriptor._();
 
   static const String successPointer = '/success';
 
@@ -1658,6 +1681,257 @@ abstract final class RequestUpdateCustomerEmailAddressResultSuccessFields {
     RequestUpdateCustomerEmailAddressResultSuccess root,
     Success value,
   ) => root.copyWith(success: value);
+}
+
+/// The reflection-free value descriptor for [RequestUpdateCustomerEmailAddressResultEmailAddressConflictError] (arrrrny/zorphy#1167).
+final class _RequestUpdateCustomerEmailAddressResultEmailAddressConflictErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          RequestUpdateCustomerEmailAddressResultEmailAddressConflictError
+        > {
+  const _RequestUpdateCustomerEmailAddressResultEmailAddressConflictErrorDescriptor._();
+
+  String get typeName {
+    return 'RequestUpdateCustomerEmailAddressResultEmailAddressConflictError';
+  }
+
+  List<
+    Field<
+      RequestUpdateCustomerEmailAddressResultEmailAddressConflictError,
+      Object?
+    >
+  >
+  get fields {
+    return [
+      Field<
+        RequestUpdateCustomerEmailAddressResultEmailAddressConflictError,
+        Object?
+      >(
+        'emailAddressConflictError',
+        (entity) => entity.emailAddressConflictError,
+        (entity, value) => entity.copyWith(
+          emailAddressConflictError: value as EmailAddressConflictError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    RequestUpdateCustomerEmailAddressResultEmailAddressConflictError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<
+    RequestUpdateCustomerEmailAddressResultEmailAddressConflictError
+  >
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return RequestUpdateCustomerEmailAddressResultEmailAddressConflictError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<
+    RequestUpdateCustomerEmailAddressResultEmailAddressConflictError,
+    Object?
+  >?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [RequestUpdateCustomerEmailAddressResultInvalidCredentialsError] (arrrrny/zorphy#1167).
+final class _RequestUpdateCustomerEmailAddressResultInvalidCredentialsErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          RequestUpdateCustomerEmailAddressResultInvalidCredentialsError
+        > {
+  const _RequestUpdateCustomerEmailAddressResultInvalidCredentialsErrorDescriptor._();
+
+  String get typeName {
+    return 'RequestUpdateCustomerEmailAddressResultInvalidCredentialsError';
+  }
+
+  List<
+    Field<
+      RequestUpdateCustomerEmailAddressResultInvalidCredentialsError,
+      Object?
+    >
+  >
+  get fields {
+    return [
+      Field<
+        RequestUpdateCustomerEmailAddressResultInvalidCredentialsError,
+        Object?
+      >(
+        'invalidCredentialsError',
+        (entity) => entity.invalidCredentialsError,
+        (entity, value) => entity.copyWith(
+          invalidCredentialsError: value as InvalidCredentialsError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    RequestUpdateCustomerEmailAddressResultInvalidCredentialsError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<
+    RequestUpdateCustomerEmailAddressResultInvalidCredentialsError
+  >
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return RequestUpdateCustomerEmailAddressResultInvalidCredentialsError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<
+    RequestUpdateCustomerEmailAddressResultInvalidCredentialsError,
+    Object?
+  >?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [RequestUpdateCustomerEmailAddressResultNativeAuthStrategyError] (arrrrny/zorphy#1167).
+final class _RequestUpdateCustomerEmailAddressResultNativeAuthStrategyErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          RequestUpdateCustomerEmailAddressResultNativeAuthStrategyError
+        > {
+  const _RequestUpdateCustomerEmailAddressResultNativeAuthStrategyErrorDescriptor._();
+
+  String get typeName {
+    return 'RequestUpdateCustomerEmailAddressResultNativeAuthStrategyError';
+  }
+
+  List<
+    Field<
+      RequestUpdateCustomerEmailAddressResultNativeAuthStrategyError,
+      Object?
+    >
+  >
+  get fields {
+    return [
+      Field<
+        RequestUpdateCustomerEmailAddressResultNativeAuthStrategyError,
+        Object?
+      >(
+        'nativeAuthStrategyError',
+        (entity) => entity.nativeAuthStrategyError,
+        (entity, value) => entity.copyWith(
+          nativeAuthStrategyError: value as NativeAuthStrategyError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    RequestUpdateCustomerEmailAddressResultNativeAuthStrategyError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<
+    RequestUpdateCustomerEmailAddressResultNativeAuthStrategyError
+  >
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return RequestUpdateCustomerEmailAddressResultNativeAuthStrategyError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<
+    RequestUpdateCustomerEmailAddressResultNativeAuthStrategyError,
+    Object?
+  >?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [RequestUpdateCustomerEmailAddressResultSuccess] (arrrrny/zorphy#1167).
+final class _RequestUpdateCustomerEmailAddressResultSuccessDescriptor
+    implements
+        ZorphyValueDescriptor<RequestUpdateCustomerEmailAddressResultSuccess> {
+  const _RequestUpdateCustomerEmailAddressResultSuccessDescriptor._();
+
+  String get typeName {
+    return 'RequestUpdateCustomerEmailAddressResultSuccess';
+  }
+
+  List<Field<RequestUpdateCustomerEmailAddressResultSuccess, Object?>>
+  get fields {
+    return [
+      Field<RequestUpdateCustomerEmailAddressResultSuccess, Object?>(
+        'success',
+        (entity) => entity.success,
+        (entity, value) => entity.copyWith(success: value as Success),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    RequestUpdateCustomerEmailAddressResultSuccess entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<RequestUpdateCustomerEmailAddressResultSuccess> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return RequestUpdateCustomerEmailAddressResultSuccess.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<RequestUpdateCustomerEmailAddressResultSuccess, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }
 
 extension RequestUpdateCustomerEmailAddressResultWhenE

@@ -118,6 +118,9 @@ final class ActiveOrderResultNoActiveOrderError extends ActiveOrderResult
   static const ActiveOrderResultNoActiveOrderErrorLenses lenses =
       ActiveOrderResultNoActiveOrderErrorLenses();
 
+  static const ZorphyValueDescriptor<ActiveOrderResultNoActiveOrderError>
+  descriptor = _ActiveOrderResultNoActiveOrderErrorDescriptor._();
+
   static const String noActiveOrderErrorPointer = '/noActiveOrderError';
 
   ActiveOrderResultNoActiveOrderErrorCopyWith get copyWith =>
@@ -326,6 +329,9 @@ final class ActiveOrderResultOrder extends ActiveOrderResult
 
   static const ActiveOrderResultOrderLenses lenses =
       ActiveOrderResultOrderLenses();
+
+  static const ZorphyValueDescriptor<ActiveOrderResultOrder> descriptor =
+      _ActiveOrderResultOrderDescriptor._();
 
   static const String orderPointer = '/order';
 
@@ -752,6 +758,91 @@ abstract final class ActiveOrderResultOrderFields {
     ActiveOrderResultOrder root,
     Order value,
   ) => root.copyWith(order: value);
+}
+
+/// The reflection-free value descriptor for [ActiveOrderResultNoActiveOrderError] (arrrrny/zorphy#1167).
+final class _ActiveOrderResultNoActiveOrderErrorDescriptor
+    implements ZorphyValueDescriptor<ActiveOrderResultNoActiveOrderError> {
+  const _ActiveOrderResultNoActiveOrderErrorDescriptor._();
+
+  String get typeName {
+    return 'ActiveOrderResultNoActiveOrderError';
+  }
+
+  List<Field<ActiveOrderResultNoActiveOrderError, Object?>> get fields {
+    return [
+      Field<ActiveOrderResultNoActiveOrderError, Object?>(
+        'noActiveOrderError',
+        (entity) => entity.noActiveOrderError,
+        (entity, value) =>
+            entity.copyWith(noActiveOrderError: value as NoActiveOrderError),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(ActiveOrderResultNoActiveOrderError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ActiveOrderResultNoActiveOrderError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ActiveOrderResultNoActiveOrderError.fromWire(raw, mode: mode);
+  }
+
+  Field<ActiveOrderResultNoActiveOrderError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [ActiveOrderResultOrder] (arrrrny/zorphy#1167).
+final class _ActiveOrderResultOrderDescriptor
+    implements ZorphyValueDescriptor<ActiveOrderResultOrder> {
+  const _ActiveOrderResultOrderDescriptor._();
+
+  String get typeName {
+    return 'ActiveOrderResultOrder';
+  }
+
+  List<Field<ActiveOrderResultOrder, Object?>> get fields {
+    return [
+      Field<ActiveOrderResultOrder, Object?>(
+        'order',
+        (entity) => entity.order,
+        (entity, value) => entity.copyWith(order: value as Order),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(ActiveOrderResultOrder entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ActiveOrderResultOrder> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ActiveOrderResultOrder.fromWire(raw, mode: mode);
+  }
+
+  Field<ActiveOrderResultOrder, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }
 
 extension ActiveOrderResultWhenE on ActiveOrderResult {

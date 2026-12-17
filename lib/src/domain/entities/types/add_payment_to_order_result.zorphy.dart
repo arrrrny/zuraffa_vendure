@@ -279,6 +279,12 @@ final class AddPaymentToOrderResultIneligiblePaymentMethodError
   static const AddPaymentToOrderResultIneligiblePaymentMethodErrorLenses
   lenses = AddPaymentToOrderResultIneligiblePaymentMethodErrorLenses();
 
+  static const ZorphyValueDescriptor<
+    AddPaymentToOrderResultIneligiblePaymentMethodError
+  >
+  descriptor =
+      _AddPaymentToOrderResultIneligiblePaymentMethodErrorDescriptor._();
+
   static const String ineligiblePaymentMethodErrorPointer =
       '/ineligiblePaymentMethodError';
 
@@ -509,6 +515,9 @@ final class AddPaymentToOrderResultNoActiveOrderError
   static const AddPaymentToOrderResultNoActiveOrderErrorLenses lenses =
       AddPaymentToOrderResultNoActiveOrderErrorLenses();
 
+  static const ZorphyValueDescriptor<AddPaymentToOrderResultNoActiveOrderError>
+  descriptor = _AddPaymentToOrderResultNoActiveOrderErrorDescriptor._();
+
   static const String noActiveOrderErrorPointer = '/noActiveOrderError';
 
   AddPaymentToOrderResultNoActiveOrderErrorCopyWith get copyWith =>
@@ -717,6 +726,9 @@ final class AddPaymentToOrderResultOrder extends AddPaymentToOrderResult
   static const AddPaymentToOrderResultOrderLenses lenses =
       AddPaymentToOrderResultOrderLenses();
 
+  static const ZorphyValueDescriptor<AddPaymentToOrderResultOrder> descriptor =
+      _AddPaymentToOrderResultOrderDescriptor._();
+
   static const String orderPointer = '/order';
 
   AddPaymentToOrderResultOrderCopyWith get copyWith =>
@@ -904,6 +916,11 @@ final class AddPaymentToOrderResultOrderPaymentStateError
 
   static const AddPaymentToOrderResultOrderPaymentStateErrorLenses lenses =
       AddPaymentToOrderResultOrderPaymentStateErrorLenses();
+
+  static const ZorphyValueDescriptor<
+    AddPaymentToOrderResultOrderPaymentStateError
+  >
+  descriptor = _AddPaymentToOrderResultOrderPaymentStateErrorDescriptor._();
 
   static const String orderPaymentStateErrorPointer = '/orderPaymentStateError';
 
@@ -1119,6 +1136,11 @@ final class AddPaymentToOrderResultOrderStateTransitionError
 
   static const AddPaymentToOrderResultOrderStateTransitionErrorLenses lenses =
       AddPaymentToOrderResultOrderStateTransitionErrorLenses();
+
+  static const ZorphyValueDescriptor<
+    AddPaymentToOrderResultOrderStateTransitionError
+  >
+  descriptor = _AddPaymentToOrderResultOrderStateTransitionErrorDescriptor._();
 
   static const String orderStateTransitionErrorPointer =
       '/orderStateTransitionError';
@@ -1337,6 +1359,11 @@ final class AddPaymentToOrderResultPaymentDeclinedError
   static const AddPaymentToOrderResultPaymentDeclinedErrorLenses lenses =
       AddPaymentToOrderResultPaymentDeclinedErrorLenses();
 
+  static const ZorphyValueDescriptor<
+    AddPaymentToOrderResultPaymentDeclinedError
+  >
+  descriptor = _AddPaymentToOrderResultPaymentDeclinedErrorDescriptor._();
+
   static const String paymentDeclinedErrorPointer = '/paymentDeclinedError';
 
   AddPaymentToOrderResultPaymentDeclinedErrorCopyWith get copyWith =>
@@ -1550,6 +1577,9 @@ final class AddPaymentToOrderResultPaymentFailedError
 
   static const AddPaymentToOrderResultPaymentFailedErrorLenses lenses =
       AddPaymentToOrderResultPaymentFailedErrorLenses();
+
+  static const ZorphyValueDescriptor<AddPaymentToOrderResultPaymentFailedError>
+  descriptor = _AddPaymentToOrderResultPaymentFailedErrorDescriptor._();
 
   static const String paymentFailedErrorPointer = '/paymentFailedError';
 
@@ -2602,6 +2632,355 @@ abstract final class AddPaymentToOrderResultPaymentFailedErrorFields {
     AddPaymentToOrderResultPaymentFailedError root,
     PaymentFailedError value,
   ) => root.copyWith(paymentFailedError: value);
+}
+
+/// The reflection-free value descriptor for [AddPaymentToOrderResultIneligiblePaymentMethodError] (arrrrny/zorphy#1167).
+final class _AddPaymentToOrderResultIneligiblePaymentMethodErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          AddPaymentToOrderResultIneligiblePaymentMethodError
+        > {
+  const _AddPaymentToOrderResultIneligiblePaymentMethodErrorDescriptor._();
+
+  String get typeName {
+    return 'AddPaymentToOrderResultIneligiblePaymentMethodError';
+  }
+
+  List<Field<AddPaymentToOrderResultIneligiblePaymentMethodError, Object?>>
+  get fields {
+    return [
+      Field<AddPaymentToOrderResultIneligiblePaymentMethodError, Object?>(
+        'ineligiblePaymentMethodError',
+        (entity) => entity.ineligiblePaymentMethodError,
+        (entity, value) => entity.copyWith(
+          ineligiblePaymentMethodError: value as IneligiblePaymentMethodError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    AddPaymentToOrderResultIneligiblePaymentMethodError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<AddPaymentToOrderResultIneligiblePaymentMethodError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return AddPaymentToOrderResultIneligiblePaymentMethodError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<AddPaymentToOrderResultIneligiblePaymentMethodError, Object?>?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [AddPaymentToOrderResultNoActiveOrderError] (arrrrny/zorphy#1167).
+final class _AddPaymentToOrderResultNoActiveOrderErrorDescriptor
+    implements
+        ZorphyValueDescriptor<AddPaymentToOrderResultNoActiveOrderError> {
+  const _AddPaymentToOrderResultNoActiveOrderErrorDescriptor._();
+
+  String get typeName {
+    return 'AddPaymentToOrderResultNoActiveOrderError';
+  }
+
+  List<Field<AddPaymentToOrderResultNoActiveOrderError, Object?>> get fields {
+    return [
+      Field<AddPaymentToOrderResultNoActiveOrderError, Object?>(
+        'noActiveOrderError',
+        (entity) => entity.noActiveOrderError,
+        (entity, value) =>
+            entity.copyWith(noActiveOrderError: value as NoActiveOrderError),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    AddPaymentToOrderResultNoActiveOrderError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<AddPaymentToOrderResultNoActiveOrderError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return AddPaymentToOrderResultNoActiveOrderError.fromWire(raw, mode: mode);
+  }
+
+  Field<AddPaymentToOrderResultNoActiveOrderError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [AddPaymentToOrderResultOrder] (arrrrny/zorphy#1167).
+final class _AddPaymentToOrderResultOrderDescriptor
+    implements ZorphyValueDescriptor<AddPaymentToOrderResultOrder> {
+  const _AddPaymentToOrderResultOrderDescriptor._();
+
+  String get typeName {
+    return 'AddPaymentToOrderResultOrder';
+  }
+
+  List<Field<AddPaymentToOrderResultOrder, Object?>> get fields {
+    return [
+      Field<AddPaymentToOrderResultOrder, Object?>(
+        'order',
+        (entity) => entity.order,
+        (entity, value) => entity.copyWith(order: value as Order),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(AddPaymentToOrderResultOrder entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<AddPaymentToOrderResultOrder> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return AddPaymentToOrderResultOrder.fromWire(raw, mode: mode);
+  }
+
+  Field<AddPaymentToOrderResultOrder, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [AddPaymentToOrderResultOrderPaymentStateError] (arrrrny/zorphy#1167).
+final class _AddPaymentToOrderResultOrderPaymentStateErrorDescriptor
+    implements
+        ZorphyValueDescriptor<AddPaymentToOrderResultOrderPaymentStateError> {
+  const _AddPaymentToOrderResultOrderPaymentStateErrorDescriptor._();
+
+  String get typeName {
+    return 'AddPaymentToOrderResultOrderPaymentStateError';
+  }
+
+  List<Field<AddPaymentToOrderResultOrderPaymentStateError, Object?>>
+  get fields {
+    return [
+      Field<AddPaymentToOrderResultOrderPaymentStateError, Object?>(
+        'orderPaymentStateError',
+        (entity) => entity.orderPaymentStateError,
+        (entity, value) => entity.copyWith(
+          orderPaymentStateError: value as OrderPaymentStateError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    AddPaymentToOrderResultOrderPaymentStateError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<AddPaymentToOrderResultOrderPaymentStateError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return AddPaymentToOrderResultOrderPaymentStateError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<AddPaymentToOrderResultOrderPaymentStateError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [AddPaymentToOrderResultOrderStateTransitionError] (arrrrny/zorphy#1167).
+final class _AddPaymentToOrderResultOrderStateTransitionErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          AddPaymentToOrderResultOrderStateTransitionError
+        > {
+  const _AddPaymentToOrderResultOrderStateTransitionErrorDescriptor._();
+
+  String get typeName {
+    return 'AddPaymentToOrderResultOrderStateTransitionError';
+  }
+
+  List<Field<AddPaymentToOrderResultOrderStateTransitionError, Object?>>
+  get fields {
+    return [
+      Field<AddPaymentToOrderResultOrderStateTransitionError, Object?>(
+        'orderStateTransitionError',
+        (entity) => entity.orderStateTransitionError,
+        (entity, value) => entity.copyWith(
+          orderStateTransitionError: value as OrderStateTransitionError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    AddPaymentToOrderResultOrderStateTransitionError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<AddPaymentToOrderResultOrderStateTransitionError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return AddPaymentToOrderResultOrderStateTransitionError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<AddPaymentToOrderResultOrderStateTransitionError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [AddPaymentToOrderResultPaymentDeclinedError] (arrrrny/zorphy#1167).
+final class _AddPaymentToOrderResultPaymentDeclinedErrorDescriptor
+    implements
+        ZorphyValueDescriptor<AddPaymentToOrderResultPaymentDeclinedError> {
+  const _AddPaymentToOrderResultPaymentDeclinedErrorDescriptor._();
+
+  String get typeName {
+    return 'AddPaymentToOrderResultPaymentDeclinedError';
+  }
+
+  List<Field<AddPaymentToOrderResultPaymentDeclinedError, Object?>> get fields {
+    return [
+      Field<AddPaymentToOrderResultPaymentDeclinedError, Object?>(
+        'paymentDeclinedError',
+        (entity) => entity.paymentDeclinedError,
+        (entity, value) => entity.copyWith(
+          paymentDeclinedError: value as PaymentDeclinedError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    AddPaymentToOrderResultPaymentDeclinedError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<AddPaymentToOrderResultPaymentDeclinedError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return AddPaymentToOrderResultPaymentDeclinedError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<AddPaymentToOrderResultPaymentDeclinedError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [AddPaymentToOrderResultPaymentFailedError] (arrrrny/zorphy#1167).
+final class _AddPaymentToOrderResultPaymentFailedErrorDescriptor
+    implements
+        ZorphyValueDescriptor<AddPaymentToOrderResultPaymentFailedError> {
+  const _AddPaymentToOrderResultPaymentFailedErrorDescriptor._();
+
+  String get typeName {
+    return 'AddPaymentToOrderResultPaymentFailedError';
+  }
+
+  List<Field<AddPaymentToOrderResultPaymentFailedError, Object?>> get fields {
+    return [
+      Field<AddPaymentToOrderResultPaymentFailedError, Object?>(
+        'paymentFailedError',
+        (entity) => entity.paymentFailedError,
+        (entity, value) =>
+            entity.copyWith(paymentFailedError: value as PaymentFailedError),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    AddPaymentToOrderResultPaymentFailedError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<AddPaymentToOrderResultPaymentFailedError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return AddPaymentToOrderResultPaymentFailedError.fromWire(raw, mode: mode);
+  }
+
+  Field<AddPaymentToOrderResultPaymentFailedError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }
 
 extension AddPaymentToOrderResultWhenE on AddPaymentToOrderResult {

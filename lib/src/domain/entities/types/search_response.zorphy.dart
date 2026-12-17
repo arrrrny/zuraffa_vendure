@@ -23,6 +23,9 @@ final class SearchResponse
 
   static const SearchResponseLenses lenses = SearchResponseLenses();
 
+  static const ZorphyValueDescriptor<SearchResponse> descriptor =
+      _SearchResponseDescriptor._();
+
   static const String collectionsPointer = '/collections';
 
   static const String facetValuesPointer = '/facetValues';
@@ -587,4 +590,62 @@ abstract final class SearchResponseFields {
 
   static SearchResponse _setTotalItems(SearchResponse root, int value) =>
       root.copyWith(totalItems: value);
+}
+
+/// The reflection-free value descriptor for [SearchResponse] (arrrrny/zorphy#1167).
+final class _SearchResponseDescriptor
+    implements ZorphyValueDescriptor<SearchResponse> {
+  const _SearchResponseDescriptor._();
+
+  String get typeName {
+    return 'SearchResponse';
+  }
+
+  List<Field<SearchResponse, Object?>> get fields {
+    return [
+      Field<SearchResponse, Object?>(
+        'collections',
+        (entity) => entity.collections,
+        (entity, value) =>
+            entity.copyWith(collections: value as List<CollectionResult>),
+      ),
+      Field<SearchResponse, Object?>(
+        'facetValues',
+        (entity) => entity.facetValues,
+        (entity, value) =>
+            entity.copyWith(facetValues: value as List<FacetValueResult>),
+      ),
+      Field<SearchResponse, Object?>(
+        'items',
+        (entity) => entity.items,
+        (entity, value) => entity.copyWith(items: value as List<SearchResult>),
+      ),
+      Field<SearchResponse, Object?>(
+        'totalItems',
+        (entity) => entity.totalItems,
+        (entity, value) => entity.copyWith(totalItems: value as int),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(SearchResponse entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<SearchResponse> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return SearchResponse.fromWire(raw, mode: mode);
+  }
+
+  Field<SearchResponse, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

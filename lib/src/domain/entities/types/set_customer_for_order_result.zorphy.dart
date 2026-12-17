@@ -218,6 +218,11 @@ final class SetCustomerForOrderResultAlreadyLoggedInError
   static const SetCustomerForOrderResultAlreadyLoggedInErrorLenses lenses =
       SetCustomerForOrderResultAlreadyLoggedInErrorLenses();
 
+  static const ZorphyValueDescriptor<
+    SetCustomerForOrderResultAlreadyLoggedInError
+  >
+  descriptor = _SetCustomerForOrderResultAlreadyLoggedInErrorDescriptor._();
+
   static const String alreadyLoggedInErrorPointer = '/alreadyLoggedInError';
 
   SetCustomerForOrderResultAlreadyLoggedInErrorCopyWith get copyWith =>
@@ -431,6 +436,12 @@ final class SetCustomerForOrderResultEmailAddressConflictError
 
   static const SetCustomerForOrderResultEmailAddressConflictErrorLenses lenses =
       SetCustomerForOrderResultEmailAddressConflictErrorLenses();
+
+  static const ZorphyValueDescriptor<
+    SetCustomerForOrderResultEmailAddressConflictError
+  >
+  descriptor =
+      _SetCustomerForOrderResultEmailAddressConflictErrorDescriptor._();
 
   static const String emailAddressConflictErrorPointer =
       '/emailAddressConflictError';
@@ -658,6 +669,11 @@ final class SetCustomerForOrderResultGuestCheckoutError
   static const SetCustomerForOrderResultGuestCheckoutErrorLenses lenses =
       SetCustomerForOrderResultGuestCheckoutErrorLenses();
 
+  static const ZorphyValueDescriptor<
+    SetCustomerForOrderResultGuestCheckoutError
+  >
+  descriptor = _SetCustomerForOrderResultGuestCheckoutErrorDescriptor._();
+
   static const String guestCheckoutErrorPointer = '/guestCheckoutError';
 
   SetCustomerForOrderResultGuestCheckoutErrorCopyWith get copyWith =>
@@ -871,6 +887,11 @@ final class SetCustomerForOrderResultNoActiveOrderError
   static const SetCustomerForOrderResultNoActiveOrderErrorLenses lenses =
       SetCustomerForOrderResultNoActiveOrderErrorLenses();
 
+  static const ZorphyValueDescriptor<
+    SetCustomerForOrderResultNoActiveOrderError
+  >
+  descriptor = _SetCustomerForOrderResultNoActiveOrderErrorDescriptor._();
+
   static const String noActiveOrderErrorPointer = '/noActiveOrderError';
 
   SetCustomerForOrderResultNoActiveOrderErrorCopyWith get copyWith =>
@@ -1080,6 +1101,9 @@ final class SetCustomerForOrderResultOrder extends SetCustomerForOrderResult
 
   static const SetCustomerForOrderResultOrderLenses lenses =
       SetCustomerForOrderResultOrderLenses();
+
+  static const ZorphyValueDescriptor<SetCustomerForOrderResultOrder>
+  descriptor = _SetCustomerForOrderResultOrderDescriptor._();
 
   static const String orderPointer = '/order';
 
@@ -1876,6 +1900,255 @@ abstract final class SetCustomerForOrderResultOrderFields {
     SetCustomerForOrderResultOrder root,
     Order value,
   ) => root.copyWith(order: value);
+}
+
+/// The reflection-free value descriptor for [SetCustomerForOrderResultAlreadyLoggedInError] (arrrrny/zorphy#1167).
+final class _SetCustomerForOrderResultAlreadyLoggedInErrorDescriptor
+    implements
+        ZorphyValueDescriptor<SetCustomerForOrderResultAlreadyLoggedInError> {
+  const _SetCustomerForOrderResultAlreadyLoggedInErrorDescriptor._();
+
+  String get typeName {
+    return 'SetCustomerForOrderResultAlreadyLoggedInError';
+  }
+
+  List<Field<SetCustomerForOrderResultAlreadyLoggedInError, Object?>>
+  get fields {
+    return [
+      Field<SetCustomerForOrderResultAlreadyLoggedInError, Object?>(
+        'alreadyLoggedInError',
+        (entity) => entity.alreadyLoggedInError,
+        (entity, value) => entity.copyWith(
+          alreadyLoggedInError: value as AlreadyLoggedInError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    SetCustomerForOrderResultAlreadyLoggedInError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<SetCustomerForOrderResultAlreadyLoggedInError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return SetCustomerForOrderResultAlreadyLoggedInError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<SetCustomerForOrderResultAlreadyLoggedInError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [SetCustomerForOrderResultEmailAddressConflictError] (arrrrny/zorphy#1167).
+final class _SetCustomerForOrderResultEmailAddressConflictErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          SetCustomerForOrderResultEmailAddressConflictError
+        > {
+  const _SetCustomerForOrderResultEmailAddressConflictErrorDescriptor._();
+
+  String get typeName {
+    return 'SetCustomerForOrderResultEmailAddressConflictError';
+  }
+
+  List<Field<SetCustomerForOrderResultEmailAddressConflictError, Object?>>
+  get fields {
+    return [
+      Field<SetCustomerForOrderResultEmailAddressConflictError, Object?>(
+        'emailAddressConflictError',
+        (entity) => entity.emailAddressConflictError,
+        (entity, value) => entity.copyWith(
+          emailAddressConflictError: value as EmailAddressConflictError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    SetCustomerForOrderResultEmailAddressConflictError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<SetCustomerForOrderResultEmailAddressConflictError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return SetCustomerForOrderResultEmailAddressConflictError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<SetCustomerForOrderResultEmailAddressConflictError, Object?>?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [SetCustomerForOrderResultGuestCheckoutError] (arrrrny/zorphy#1167).
+final class _SetCustomerForOrderResultGuestCheckoutErrorDescriptor
+    implements
+        ZorphyValueDescriptor<SetCustomerForOrderResultGuestCheckoutError> {
+  const _SetCustomerForOrderResultGuestCheckoutErrorDescriptor._();
+
+  String get typeName {
+    return 'SetCustomerForOrderResultGuestCheckoutError';
+  }
+
+  List<Field<SetCustomerForOrderResultGuestCheckoutError, Object?>> get fields {
+    return [
+      Field<SetCustomerForOrderResultGuestCheckoutError, Object?>(
+        'guestCheckoutError',
+        (entity) => entity.guestCheckoutError,
+        (entity, value) =>
+            entity.copyWith(guestCheckoutError: value as GuestCheckoutError),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    SetCustomerForOrderResultGuestCheckoutError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<SetCustomerForOrderResultGuestCheckoutError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return SetCustomerForOrderResultGuestCheckoutError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<SetCustomerForOrderResultGuestCheckoutError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [SetCustomerForOrderResultNoActiveOrderError] (arrrrny/zorphy#1167).
+final class _SetCustomerForOrderResultNoActiveOrderErrorDescriptor
+    implements
+        ZorphyValueDescriptor<SetCustomerForOrderResultNoActiveOrderError> {
+  const _SetCustomerForOrderResultNoActiveOrderErrorDescriptor._();
+
+  String get typeName {
+    return 'SetCustomerForOrderResultNoActiveOrderError';
+  }
+
+  List<Field<SetCustomerForOrderResultNoActiveOrderError, Object?>> get fields {
+    return [
+      Field<SetCustomerForOrderResultNoActiveOrderError, Object?>(
+        'noActiveOrderError',
+        (entity) => entity.noActiveOrderError,
+        (entity, value) =>
+            entity.copyWith(noActiveOrderError: value as NoActiveOrderError),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    SetCustomerForOrderResultNoActiveOrderError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<SetCustomerForOrderResultNoActiveOrderError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return SetCustomerForOrderResultNoActiveOrderError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<SetCustomerForOrderResultNoActiveOrderError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [SetCustomerForOrderResultOrder] (arrrrny/zorphy#1167).
+final class _SetCustomerForOrderResultOrderDescriptor
+    implements ZorphyValueDescriptor<SetCustomerForOrderResultOrder> {
+  const _SetCustomerForOrderResultOrderDescriptor._();
+
+  String get typeName {
+    return 'SetCustomerForOrderResultOrder';
+  }
+
+  List<Field<SetCustomerForOrderResultOrder, Object?>> get fields {
+    return [
+      Field<SetCustomerForOrderResultOrder, Object?>(
+        'order',
+        (entity) => entity.order,
+        (entity, value) => entity.copyWith(order: value as Order),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(SetCustomerForOrderResultOrder entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<SetCustomerForOrderResultOrder> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return SetCustomerForOrderResultOrder.fromWire(raw, mode: mode);
+  }
+
+  Field<SetCustomerForOrderResultOrder, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }
 
 extension SetCustomerForOrderResultWhenE on SetCustomerForOrderResult {

@@ -11,6 +11,9 @@ final class SearchReindexResponse
   static const SearchReindexResponseLenses lenses =
       SearchReindexResponseLenses();
 
+  static const ZorphyValueDescriptor<SearchReindexResponse> descriptor =
+      _SearchReindexResponseDescriptor._();
+
   static const String successPointer = '/success';
 
   SearchReindexResponseCopyWith get copyWith =>
@@ -257,4 +260,45 @@ abstract final class SearchReindexResponseFields {
     SearchReindexResponse root,
     bool value,
   ) => root.copyWith(success: value);
+}
+
+/// The reflection-free value descriptor for [SearchReindexResponse] (arrrrny/zorphy#1167).
+final class _SearchReindexResponseDescriptor
+    implements ZorphyValueDescriptor<SearchReindexResponse> {
+  const _SearchReindexResponseDescriptor._();
+
+  String get typeName {
+    return 'SearchReindexResponse';
+  }
+
+  List<Field<SearchReindexResponse, Object?>> get fields {
+    return [
+      Field<SearchReindexResponse, Object?>(
+        'success',
+        (entity) => entity.success,
+        (entity, value) => entity.copyWith(success: value as bool),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(SearchReindexResponse entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<SearchReindexResponse> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return SearchReindexResponse.fromWire(raw, mode: mode);
+  }
+
+  Field<SearchReindexResponse, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

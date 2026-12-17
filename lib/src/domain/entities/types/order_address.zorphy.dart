@@ -51,6 +51,9 @@ final class OrderAddress
 
   static const OrderAddressLenses lenses = OrderAddressLenses();
 
+  static const ZorphyValueDescriptor<OrderAddress> descriptor =
+      _OrderAddressDescriptor._();
+
   static const String cityPointer = '/city';
 
   static const String companyPointer = '/company';
@@ -868,4 +871,95 @@ abstract final class OrderAddressFields {
 
   static OrderAddress _setStreetLine2(OrderAddress root, String? value) =>
       root.copyWith(streetLine2: value);
+}
+
+/// The reflection-free value descriptor for [OrderAddress] (arrrrny/zorphy#1167).
+final class _OrderAddressDescriptor
+    implements ZorphyValueDescriptor<OrderAddress> {
+  const _OrderAddressDescriptor._();
+
+  String get typeName {
+    return 'OrderAddress';
+  }
+
+  List<Field<OrderAddress, Object?>> get fields {
+    return [
+      Field<OrderAddress, Object?>(
+        'city',
+        (entity) => entity.city,
+        (entity, value) => entity.copyWith(city: value as String?),
+      ),
+      Field<OrderAddress, Object?>(
+        'company',
+        (entity) => entity.company,
+        (entity, value) => entity.copyWith(company: value as String?),
+      ),
+      Field<OrderAddress, Object?>(
+        'country',
+        (entity) => entity.country,
+        (entity, value) => entity.copyWith(country: value as String?),
+      ),
+      Field<OrderAddress, Object?>(
+        'countryCode',
+        (entity) => entity.countryCode,
+        (entity, value) => entity.copyWith(countryCode: value as String?),
+      ),
+      Field<OrderAddress, Object?>(
+        'customFields',
+        (entity) => entity.customFields,
+        (entity, value) => entity.copyWith(customFields: value),
+      ),
+      Field<OrderAddress, Object?>(
+        'fullName',
+        (entity) => entity.fullName,
+        (entity, value) => entity.copyWith(fullName: value as String?),
+      ),
+      Field<OrderAddress, Object?>(
+        'phoneNumber',
+        (entity) => entity.phoneNumber,
+        (entity, value) => entity.copyWith(phoneNumber: value as String?),
+      ),
+      Field<OrderAddress, Object?>(
+        'postalCode',
+        (entity) => entity.postalCode,
+        (entity, value) => entity.copyWith(postalCode: value as String?),
+      ),
+      Field<OrderAddress, Object?>(
+        'province',
+        (entity) => entity.province,
+        (entity, value) => entity.copyWith(province: value as String?),
+      ),
+      Field<OrderAddress, Object?>(
+        'streetLine1',
+        (entity) => entity.streetLine1,
+        (entity, value) => entity.copyWith(streetLine1: value as String?),
+      ),
+      Field<OrderAddress, Object?>(
+        'streetLine2',
+        (entity) => entity.streetLine2,
+        (entity, value) => entity.copyWith(streetLine2: value as String?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(OrderAddress entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<OrderAddress> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return OrderAddress.fromWire(raw, mode: mode);
+  }
+
+  Field<OrderAddress, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

@@ -24,6 +24,9 @@ final class StringFieldOption
 
   static const StringFieldOptionLenses lenses = StringFieldOptionLenses();
 
+  static const ZorphyValueDescriptor<StringFieldOption> descriptor =
+      _StringFieldOptionDescriptor._();
+
   static const String labelPointer = '/label';
 
   static const String valuePointer = '/value';
@@ -406,4 +409,51 @@ abstract final class StringFieldOptionFields {
 
   static StringFieldOption _setValue(StringFieldOption root, String value) =>
       root.copyWith(value: value);
+}
+
+/// The reflection-free value descriptor for [StringFieldOption] (arrrrny/zorphy#1167).
+final class _StringFieldOptionDescriptor
+    implements ZorphyValueDescriptor<StringFieldOption> {
+  const _StringFieldOptionDescriptor._();
+
+  String get typeName {
+    return 'StringFieldOption';
+  }
+
+  List<Field<StringFieldOption, Object?>> get fields {
+    return [
+      Field<StringFieldOption, Object?>(
+        'label',
+        (entity) => entity.label,
+        (entity, value) =>
+            entity.copyWith(label: value as List<LocalizedString>?),
+      ),
+      Field<StringFieldOption, Object?>(
+        'value',
+        (entity) => entity.value,
+        (entity, value) => entity.copyWith(value: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(StringFieldOption entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<StringFieldOption> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return StringFieldOption.fromWire(raw, mode: mode);
+  }
+
+  Field<StringFieldOption, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

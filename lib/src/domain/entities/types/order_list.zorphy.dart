@@ -12,6 +12,9 @@ final class OrderList implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
   static const OrderListLenses lenses = OrderListLenses();
 
+  static const ZorphyValueDescriptor<OrderList> descriptor =
+      _OrderListDescriptor._();
+
   static const String itemsPointer = '/items';
 
   static const String totalItemsPointer = '/totalItems';
@@ -377,4 +380,49 @@ abstract final class OrderListFields {
 
   static OrderList _setTotalItems(OrderList root, int value) =>
       root.copyWith(totalItems: value);
+}
+
+/// The reflection-free value descriptor for [OrderList] (arrrrny/zorphy#1167).
+final class _OrderListDescriptor implements ZorphyValueDescriptor<OrderList> {
+  const _OrderListDescriptor._();
+
+  String get typeName {
+    return 'OrderList';
+  }
+
+  List<Field<OrderList, Object?>> get fields {
+    return [
+      Field<OrderList, Object?>(
+        'items',
+        (entity) => entity.items,
+        (entity, value) => entity.copyWith(items: value as List<Order>),
+      ),
+      Field<OrderList, Object?>(
+        'totalItems',
+        (entity) => entity.totalItems,
+        (entity, value) => entity.copyWith(totalItems: value as int),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(OrderList entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<OrderList> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return OrderList.fromWire(raw, mode: mode);
+  }
+
+  Field<OrderList, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

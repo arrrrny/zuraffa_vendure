@@ -125,6 +125,9 @@ final class TransitionOrderToStateResultOrder
   static const TransitionOrderToStateResultOrderLenses lenses =
       TransitionOrderToStateResultOrderLenses();
 
+  static const ZorphyValueDescriptor<TransitionOrderToStateResultOrder>
+  descriptor = _TransitionOrderToStateResultOrderDescriptor._();
+
   static const String orderPointer = '/order';
 
   TransitionOrderToStateResultOrderCopyWith get copyWith =>
@@ -315,6 +318,12 @@ final class TransitionOrderToStateResultOrderStateTransitionError
 
   static const TransitionOrderToStateResultOrderStateTransitionErrorLenses
   lenses = TransitionOrderToStateResultOrderStateTransitionErrorLenses();
+
+  static const ZorphyValueDescriptor<
+    TransitionOrderToStateResultOrderStateTransitionError
+  >
+  descriptor =
+      _TransitionOrderToStateResultOrderStateTransitionErrorDescriptor._();
 
   static const String orderStateTransitionErrorPointer =
       '/orderStateTransitionError';
@@ -811,6 +820,103 @@ abstract final class TransitionOrderToStateResultOrderStateTransitionErrorFields
     TransitionOrderToStateResultOrderStateTransitionError root,
     OrderStateTransitionError value,
   ) => root.copyWith(orderStateTransitionError: value);
+}
+
+/// The reflection-free value descriptor for [TransitionOrderToStateResultOrder] (arrrrny/zorphy#1167).
+final class _TransitionOrderToStateResultOrderDescriptor
+    implements ZorphyValueDescriptor<TransitionOrderToStateResultOrder> {
+  const _TransitionOrderToStateResultOrderDescriptor._();
+
+  String get typeName {
+    return 'TransitionOrderToStateResultOrder';
+  }
+
+  List<Field<TransitionOrderToStateResultOrder, Object?>> get fields {
+    return [
+      Field<TransitionOrderToStateResultOrder, Object?>(
+        'order',
+        (entity) => entity.order,
+        (entity, value) => entity.copyWith(order: value as Order),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(TransitionOrderToStateResultOrder entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<TransitionOrderToStateResultOrder> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return TransitionOrderToStateResultOrder.fromWire(raw, mode: mode);
+  }
+
+  Field<TransitionOrderToStateResultOrder, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [TransitionOrderToStateResultOrderStateTransitionError] (arrrrny/zorphy#1167).
+final class _TransitionOrderToStateResultOrderStateTransitionErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          TransitionOrderToStateResultOrderStateTransitionError
+        > {
+  const _TransitionOrderToStateResultOrderStateTransitionErrorDescriptor._();
+
+  String get typeName {
+    return 'TransitionOrderToStateResultOrderStateTransitionError';
+  }
+
+  List<Field<TransitionOrderToStateResultOrderStateTransitionError, Object?>>
+  get fields {
+    return [
+      Field<TransitionOrderToStateResultOrderStateTransitionError, Object?>(
+        'orderStateTransitionError',
+        (entity) => entity.orderStateTransitionError,
+        (entity, value) => entity.copyWith(
+          orderStateTransitionError: value as OrderStateTransitionError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    TransitionOrderToStateResultOrderStateTransitionError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<TransitionOrderToStateResultOrderStateTransitionError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return TransitionOrderToStateResultOrderStateTransitionError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<TransitionOrderToStateResultOrderStateTransitionError, Object?>?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }
 
 extension TransitionOrderToStateResultWhenE on TransitionOrderToStateResult {

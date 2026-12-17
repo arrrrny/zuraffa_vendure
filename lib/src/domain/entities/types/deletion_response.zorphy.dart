@@ -21,6 +21,9 @@ final class DeletionResponse
 
   static const DeletionResponseLenses lenses = DeletionResponseLenses();
 
+  static const ZorphyValueDescriptor<DeletionResponse> descriptor =
+      _DeletionResponseDescriptor._();
+
   static const String messagePointer = '/message';
 
   static const String resultPointer = '/result';
@@ -315,4 +318,50 @@ abstract final class DeletionResponseFields {
     DeletionResponse root,
     DeletionResult value,
   ) => root.copyWith(result: value);
+}
+
+/// The reflection-free value descriptor for [DeletionResponse] (arrrrny/zorphy#1167).
+final class _DeletionResponseDescriptor
+    implements ZorphyValueDescriptor<DeletionResponse> {
+  const _DeletionResponseDescriptor._();
+
+  String get typeName {
+    return 'DeletionResponse';
+  }
+
+  List<Field<DeletionResponse, Object?>> get fields {
+    return [
+      Field<DeletionResponse, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String?),
+      ),
+      Field<DeletionResponse, Object?>(
+        'result',
+        (entity) => entity.result,
+        (entity, value) => entity.copyWith(result: value as DeletionResult),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(DeletionResponse entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<DeletionResponse> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return DeletionResponse.fromWire(raw, mode: mode);
+  }
+
+  Field<DeletionResponse, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

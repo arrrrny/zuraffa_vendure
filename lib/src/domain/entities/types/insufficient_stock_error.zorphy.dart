@@ -22,6 +22,9 @@ final class InsufficientStockError
   static const InsufficientStockErrorLenses lenses =
       InsufficientStockErrorLenses();
 
+  static const ZorphyValueDescriptor<InsufficientStockError> descriptor =
+      _InsufficientStockErrorDescriptor._();
+
   static const String errorCodePointer = '/errorCode';
 
   static const String messagePointer = '/message';
@@ -507,4 +510,60 @@ abstract final class InsufficientStockErrorFields {
     InsufficientStockError root,
     int value,
   ) => root.copyWith(quantityAvailable: value);
+}
+
+/// The reflection-free value descriptor for [InsufficientStockError] (arrrrny/zorphy#1167).
+final class _InsufficientStockErrorDescriptor
+    implements ZorphyValueDescriptor<InsufficientStockError> {
+  const _InsufficientStockErrorDescriptor._();
+
+  String get typeName {
+    return 'InsufficientStockError';
+  }
+
+  List<Field<InsufficientStockError, Object?>> get fields {
+    return [
+      Field<InsufficientStockError, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<InsufficientStockError, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+      Field<InsufficientStockError, Object?>(
+        'order',
+        (entity) => entity.order,
+        (entity, value) => entity.copyWith(order: value as Order),
+      ),
+      Field<InsufficientStockError, Object?>(
+        'quantityAvailable',
+        (entity) => entity.quantityAvailable,
+        (entity, value) => entity.copyWith(quantityAvailable: value as int),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(InsufficientStockError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<InsufficientStockError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return InsufficientStockError.fromWire(raw, mode: mode);
+  }
+
+  Field<InsufficientStockError, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

@@ -23,6 +23,9 @@ final class FacetValueFilterInput
   static const FacetValueFilterInputLenses lenses =
       FacetValueFilterInputLenses();
 
+  static const ZorphyValueDescriptor<FacetValueFilterInput> descriptor =
+      _FacetValueFilterInputDescriptor._();
+
   static const String andPointer = '/and';
 
   static const String orPointer = '/or';
@@ -366,4 +369,50 @@ abstract final class FacetValueFilterInputFields {
     FacetValueFilterInput root,
     List<String>? value,
   ) => root.copyWith(or: value);
+}
+
+/// The reflection-free value descriptor for [FacetValueFilterInput] (arrrrny/zorphy#1167).
+final class _FacetValueFilterInputDescriptor
+    implements ZorphyValueDescriptor<FacetValueFilterInput> {
+  const _FacetValueFilterInputDescriptor._();
+
+  String get typeName {
+    return 'FacetValueFilterInput';
+  }
+
+  List<Field<FacetValueFilterInput, Object?>> get fields {
+    return [
+      Field<FacetValueFilterInput, Object?>(
+        'and',
+        (entity) => entity.and,
+        (entity, value) => entity.copyWith(and: value as String?),
+      ),
+      Field<FacetValueFilterInput, Object?>(
+        'or',
+        (entity) => entity.or,
+        (entity, value) => entity.copyWith(or: value as List<String>?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(FacetValueFilterInput entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<FacetValueFilterInput> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return FacetValueFilterInput.fromWire(raw, mode: mode);
+  }
+
+  Field<FacetValueFilterInput, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

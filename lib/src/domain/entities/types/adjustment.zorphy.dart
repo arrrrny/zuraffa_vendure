@@ -32,6 +32,9 @@ final class Adjustment implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
   static const AdjustmentLenses lenses = AdjustmentLenses();
 
+  static const ZorphyValueDescriptor<Adjustment> descriptor =
+      _AdjustmentDescriptor._();
+
   static const String adjustmentSourcePointer = '/adjustmentSource';
 
   static const String amountPointer = '/amount';
@@ -498,4 +501,64 @@ abstract final class AdjustmentFields {
 
   static Adjustment _setType(Adjustment root, AdjustmentType value) =>
       root.copyWith(type: value);
+}
+
+/// The reflection-free value descriptor for [Adjustment] (arrrrny/zorphy#1167).
+final class _AdjustmentDescriptor implements ZorphyValueDescriptor<Adjustment> {
+  const _AdjustmentDescriptor._();
+
+  String get typeName {
+    return 'Adjustment';
+  }
+
+  List<Field<Adjustment, Object?>> get fields {
+    return [
+      Field<Adjustment, Object?>(
+        'adjustmentSource',
+        (entity) => entity.adjustmentSource,
+        (entity, value) => entity.copyWith(adjustmentSource: value as String),
+      ),
+      Field<Adjustment, Object?>(
+        'amount',
+        (entity) => entity.amount,
+        (entity, value) => entity.copyWith(amount: value as double),
+      ),
+      Field<Adjustment, Object?>(
+        'data',
+        (entity) => entity.data,
+        (entity, value) => entity.copyWith(data: value),
+      ),
+      Field<Adjustment, Object?>(
+        'description',
+        (entity) => entity.description,
+        (entity, value) => entity.copyWith(description: value as String),
+      ),
+      Field<Adjustment, Object?>(
+        'type',
+        (entity) => entity.type,
+        (entity, value) => entity.copyWith(type: value as AdjustmentType),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(Adjustment entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<Adjustment> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return Adjustment.fromWire(raw, mode: mode);
+  }
+
+  Field<Adjustment, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

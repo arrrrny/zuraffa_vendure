@@ -33,6 +33,9 @@ final class DateOperators
 
   static const DateOperatorsLenses lenses = DateOperatorsLenses();
 
+  static const ZorphyValueDescriptor<DateOperators> descriptor =
+      _DateOperatorsDescriptor._();
+
   static const String afterPointer = '/after';
 
   static const String beforePointer = '/before';
@@ -574,4 +577,65 @@ abstract final class DateOperatorsFields {
 
   static DateOperators _setIsNull(DateOperators root, bool? value) =>
       root.copyWith(isNull: value);
+}
+
+/// The reflection-free value descriptor for [DateOperators] (arrrrny/zorphy#1167).
+final class _DateOperatorsDescriptor
+    implements ZorphyValueDescriptor<DateOperators> {
+  const _DateOperatorsDescriptor._();
+
+  String get typeName {
+    return 'DateOperators';
+  }
+
+  List<Field<DateOperators, Object?>> get fields {
+    return [
+      Field<DateOperators, Object?>(
+        'after',
+        (entity) => entity.after,
+        (entity, value) => entity.copyWith(after: value as DateTime?),
+      ),
+      Field<DateOperators, Object?>(
+        'before',
+        (entity) => entity.before,
+        (entity, value) => entity.copyWith(before: value as DateTime?),
+      ),
+      Field<DateOperators, Object?>(
+        'between',
+        (entity) => entity.between,
+        (entity, value) => entity.copyWith(between: value as DateRange?),
+      ),
+      Field<DateOperators, Object?>(
+        'eq',
+        (entity) => entity.eq,
+        (entity, value) => entity.copyWith(eq: value as DateTime?),
+      ),
+      Field<DateOperators, Object?>(
+        'isNull',
+        (entity) => entity.isNull,
+        (entity, value) => entity.copyWith(isNull: value as bool?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(DateOperators entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<DateOperators> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return DateOperators.fromWire(raw, mode: mode);
+  }
+
+  Field<DateOperators, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

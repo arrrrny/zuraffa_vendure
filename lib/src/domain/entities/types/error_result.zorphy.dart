@@ -14,6 +14,9 @@ final class ErrorResult implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
   static const ErrorResultLenses lenses = ErrorResultLenses();
 
+  static const ZorphyValueDescriptor<ErrorResult> descriptor =
+      _ErrorResultDescriptor._();
+
   static const String errorCodePointer = '/errorCode';
 
   static const String messagePointer = '/message';
@@ -297,4 +300,50 @@ abstract final class ErrorResultFields {
 
   static ErrorResult _setMessage(ErrorResult root, String value) =>
       root.copyWith(message: value);
+}
+
+/// The reflection-free value descriptor for [ErrorResult] (arrrrny/zorphy#1167).
+final class _ErrorResultDescriptor
+    implements ZorphyValueDescriptor<ErrorResult> {
+  const _ErrorResultDescriptor._();
+
+  String get typeName {
+    return 'ErrorResult';
+  }
+
+  List<Field<ErrorResult, Object?>> get fields {
+    return [
+      Field<ErrorResult, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<ErrorResult, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(ErrorResult entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ErrorResult> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ErrorResult.fromWire(raw, mode: mode);
+  }
+
+  Field<ErrorResult, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

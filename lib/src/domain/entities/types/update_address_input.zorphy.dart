@@ -57,6 +57,9 @@ final class UpdateAddressInput
 
   static const UpdateAddressInputLenses lenses = UpdateAddressInputLenses();
 
+  static const ZorphyValueDescriptor<UpdateAddressInput> descriptor =
+      _UpdateAddressInputDescriptor._();
+
   static const String cityPointer = '/city';
 
   static const String companyPointer = '/company';
@@ -1034,4 +1037,107 @@ abstract final class UpdateAddressInputFields {
     UpdateAddressInput root,
     String? value,
   ) => root.copyWith(streetLine2: value);
+}
+
+/// The reflection-free value descriptor for [UpdateAddressInput] (arrrrny/zorphy#1167).
+final class _UpdateAddressInputDescriptor
+    implements ZorphyValueDescriptor<UpdateAddressInput> {
+  const _UpdateAddressInputDescriptor._();
+
+  String get typeName {
+    return 'UpdateAddressInput';
+  }
+
+  List<Field<UpdateAddressInput, Object?>> get fields {
+    return [
+      Field<UpdateAddressInput, Object?>(
+        'city',
+        (entity) => entity.city,
+        (entity, value) => entity.copyWith(city: value as String?),
+      ),
+      Field<UpdateAddressInput, Object?>(
+        'company',
+        (entity) => entity.company,
+        (entity, value) => entity.copyWith(company: value as String?),
+      ),
+      Field<UpdateAddressInput, Object?>(
+        'countryCode',
+        (entity) => entity.countryCode,
+        (entity, value) => entity.copyWith(countryCode: value as String?),
+      ),
+      Field<UpdateAddressInput, Object?>(
+        'customFields',
+        (entity) => entity.customFields,
+        (entity, value) => entity.copyWith(customFields: value),
+      ),
+      Field<UpdateAddressInput, Object?>(
+        'defaultBillingAddress',
+        (entity) => entity.defaultBillingAddress,
+        (entity, value) =>
+            entity.copyWith(defaultBillingAddress: value as bool?),
+      ),
+      Field<UpdateAddressInput, Object?>(
+        'defaultShippingAddress',
+        (entity) => entity.defaultShippingAddress,
+        (entity, value) =>
+            entity.copyWith(defaultShippingAddress: value as bool?),
+      ),
+      Field<UpdateAddressInput, Object?>(
+        'fullName',
+        (entity) => entity.fullName,
+        (entity, value) => entity.copyWith(fullName: value as String?),
+      ),
+      Field<UpdateAddressInput, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+      Field<UpdateAddressInput, Object?>(
+        'phoneNumber',
+        (entity) => entity.phoneNumber,
+        (entity, value) => entity.copyWith(phoneNumber: value as String?),
+      ),
+      Field<UpdateAddressInput, Object?>(
+        'postalCode',
+        (entity) => entity.postalCode,
+        (entity, value) => entity.copyWith(postalCode: value as String?),
+      ),
+      Field<UpdateAddressInput, Object?>(
+        'province',
+        (entity) => entity.province,
+        (entity, value) => entity.copyWith(province: value as String?),
+      ),
+      Field<UpdateAddressInput, Object?>(
+        'streetLine1',
+        (entity) => entity.streetLine1,
+        (entity, value) => entity.copyWith(streetLine1: value as String?),
+      ),
+      Field<UpdateAddressInput, Object?>(
+        'streetLine2',
+        (entity) => entity.streetLine2,
+        (entity, value) => entity.copyWith(streetLine2: value as String?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(UpdateAddressInput entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<UpdateAddressInput> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return UpdateAddressInput.fromWire(raw, mode: mode);
+  }
+
+  Field<UpdateAddressInput, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

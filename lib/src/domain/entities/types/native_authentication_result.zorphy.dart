@@ -189,6 +189,9 @@ final class NativeAuthenticationResultCurrentUser
   static const NativeAuthenticationResultCurrentUserLenses lenses =
       NativeAuthenticationResultCurrentUserLenses();
 
+  static const ZorphyValueDescriptor<NativeAuthenticationResultCurrentUser>
+  descriptor = _NativeAuthenticationResultCurrentUserDescriptor._();
+
   static const String currentUserPointer = '/currentUser';
 
   NativeAuthenticationResultCurrentUserCopyWith get copyWith =>
@@ -393,6 +396,11 @@ final class NativeAuthenticationResultInvalidCredentialsError
 
   static const NativeAuthenticationResultInvalidCredentialsErrorLenses lenses =
       NativeAuthenticationResultInvalidCredentialsErrorLenses();
+
+  static const ZorphyValueDescriptor<
+    NativeAuthenticationResultInvalidCredentialsError
+  >
+  descriptor = _NativeAuthenticationResultInvalidCredentialsErrorDescriptor._();
 
   static const String invalidCredentialsErrorPointer =
       '/invalidCredentialsError';
@@ -611,6 +619,11 @@ final class NativeAuthenticationResultNativeAuthStrategyError
   static const NativeAuthenticationResultNativeAuthStrategyErrorLenses lenses =
       NativeAuthenticationResultNativeAuthStrategyErrorLenses();
 
+  static const ZorphyValueDescriptor<
+    NativeAuthenticationResultNativeAuthStrategyError
+  >
+  descriptor = _NativeAuthenticationResultNativeAuthStrategyErrorDescriptor._();
+
   static const String nativeAuthStrategyErrorPointer =
       '/nativeAuthStrategyError';
 
@@ -827,6 +840,9 @@ final class NativeAuthenticationResultNotVerifiedError
 
   static const NativeAuthenticationResultNotVerifiedErrorLenses lenses =
       NativeAuthenticationResultNotVerifiedErrorLenses();
+
+  static const ZorphyValueDescriptor<NativeAuthenticationResultNotVerifiedError>
+  descriptor = _NativeAuthenticationResultNotVerifiedErrorDescriptor._();
 
   static const String notVerifiedErrorPointer = '/notVerifiedError';
 
@@ -1540,6 +1556,204 @@ abstract final class NativeAuthenticationResultNotVerifiedErrorFields {
     NativeAuthenticationResultNotVerifiedError root,
     NotVerifiedError value,
   ) => root.copyWith(notVerifiedError: value);
+}
+
+/// The reflection-free value descriptor for [NativeAuthenticationResultCurrentUser] (arrrrny/zorphy#1167).
+final class _NativeAuthenticationResultCurrentUserDescriptor
+    implements ZorphyValueDescriptor<NativeAuthenticationResultCurrentUser> {
+  const _NativeAuthenticationResultCurrentUserDescriptor._();
+
+  String get typeName {
+    return 'NativeAuthenticationResultCurrentUser';
+  }
+
+  List<Field<NativeAuthenticationResultCurrentUser, Object?>> get fields {
+    return [
+      Field<NativeAuthenticationResultCurrentUser, Object?>(
+        'currentUser',
+        (entity) => entity.currentUser,
+        (entity, value) => entity.copyWith(currentUser: value as CurrentUser),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(NativeAuthenticationResultCurrentUser entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<NativeAuthenticationResultCurrentUser> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return NativeAuthenticationResultCurrentUser.fromWire(raw, mode: mode);
+  }
+
+  Field<NativeAuthenticationResultCurrentUser, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [NativeAuthenticationResultInvalidCredentialsError] (arrrrny/zorphy#1167).
+final class _NativeAuthenticationResultInvalidCredentialsErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          NativeAuthenticationResultInvalidCredentialsError
+        > {
+  const _NativeAuthenticationResultInvalidCredentialsErrorDescriptor._();
+
+  String get typeName {
+    return 'NativeAuthenticationResultInvalidCredentialsError';
+  }
+
+  List<Field<NativeAuthenticationResultInvalidCredentialsError, Object?>>
+  get fields {
+    return [
+      Field<NativeAuthenticationResultInvalidCredentialsError, Object?>(
+        'invalidCredentialsError',
+        (entity) => entity.invalidCredentialsError,
+        (entity, value) => entity.copyWith(
+          invalidCredentialsError: value as InvalidCredentialsError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    NativeAuthenticationResultInvalidCredentialsError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<NativeAuthenticationResultInvalidCredentialsError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return NativeAuthenticationResultInvalidCredentialsError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<NativeAuthenticationResultInvalidCredentialsError, Object?>?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [NativeAuthenticationResultNativeAuthStrategyError] (arrrrny/zorphy#1167).
+final class _NativeAuthenticationResultNativeAuthStrategyErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          NativeAuthenticationResultNativeAuthStrategyError
+        > {
+  const _NativeAuthenticationResultNativeAuthStrategyErrorDescriptor._();
+
+  String get typeName {
+    return 'NativeAuthenticationResultNativeAuthStrategyError';
+  }
+
+  List<Field<NativeAuthenticationResultNativeAuthStrategyError, Object?>>
+  get fields {
+    return [
+      Field<NativeAuthenticationResultNativeAuthStrategyError, Object?>(
+        'nativeAuthStrategyError',
+        (entity) => entity.nativeAuthStrategyError,
+        (entity, value) => entity.copyWith(
+          nativeAuthStrategyError: value as NativeAuthStrategyError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    NativeAuthenticationResultNativeAuthStrategyError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<NativeAuthenticationResultNativeAuthStrategyError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return NativeAuthenticationResultNativeAuthStrategyError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<NativeAuthenticationResultNativeAuthStrategyError, Object?>?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [NativeAuthenticationResultNotVerifiedError] (arrrrny/zorphy#1167).
+final class _NativeAuthenticationResultNotVerifiedErrorDescriptor
+    implements
+        ZorphyValueDescriptor<NativeAuthenticationResultNotVerifiedError> {
+  const _NativeAuthenticationResultNotVerifiedErrorDescriptor._();
+
+  String get typeName {
+    return 'NativeAuthenticationResultNotVerifiedError';
+  }
+
+  List<Field<NativeAuthenticationResultNotVerifiedError, Object?>> get fields {
+    return [
+      Field<NativeAuthenticationResultNotVerifiedError, Object?>(
+        'notVerifiedError',
+        (entity) => entity.notVerifiedError,
+        (entity, value) =>
+            entity.copyWith(notVerifiedError: value as NotVerifiedError),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    NativeAuthenticationResultNotVerifiedError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<NativeAuthenticationResultNotVerifiedError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return NativeAuthenticationResultNotVerifiedError.fromWire(raw, mode: mode);
+  }
+
+  Field<NativeAuthenticationResultNotVerifiedError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }
 
 extension NativeAuthenticationResultWhenE on NativeAuthenticationResult {

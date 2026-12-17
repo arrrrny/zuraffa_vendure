@@ -16,6 +16,9 @@ final class ConfigurableOperation
   static const ConfigurableOperationLenses lenses =
       ConfigurableOperationLenses();
 
+  static const ZorphyValueDescriptor<ConfigurableOperation> descriptor =
+      _ConfigurableOperationDescriptor._();
+
   static const String argsPointer = '/args';
 
   static const String codePointer = '/code';
@@ -395,4 +398,50 @@ abstract final class ConfigurableOperationFields {
     ConfigurableOperation root,
     String value,
   ) => root.copyWith(code: value);
+}
+
+/// The reflection-free value descriptor for [ConfigurableOperation] (arrrrny/zorphy#1167).
+final class _ConfigurableOperationDescriptor
+    implements ZorphyValueDescriptor<ConfigurableOperation> {
+  const _ConfigurableOperationDescriptor._();
+
+  String get typeName {
+    return 'ConfigurableOperation';
+  }
+
+  List<Field<ConfigurableOperation, Object?>> get fields {
+    return [
+      Field<ConfigurableOperation, Object?>(
+        'args',
+        (entity) => entity.args,
+        (entity, value) => entity.copyWith(args: value as List<ConfigArg>),
+      ),
+      Field<ConfigurableOperation, Object?>(
+        'code',
+        (entity) => entity.code,
+        (entity, value) => entity.copyWith(code: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(ConfigurableOperation entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ConfigurableOperation> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ConfigurableOperation.fromWire(raw, mode: mode);
+  }
+
+  Field<ConfigurableOperation, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

@@ -16,6 +16,9 @@ final class OrderModificationError
   static const OrderModificationErrorLenses lenses =
       OrderModificationErrorLenses();
 
+  static const ZorphyValueDescriptor<OrderModificationError> descriptor =
+      _OrderModificationErrorDescriptor._();
+
   static const String errorCodePointer = '/errorCode';
 
   static const String messagePointer = '/message';
@@ -317,4 +320,50 @@ abstract final class OrderModificationErrorFields {
     OrderModificationError root,
     String value,
   ) => root.copyWith(message: value);
+}
+
+/// The reflection-free value descriptor for [OrderModificationError] (arrrrny/zorphy#1167).
+final class _OrderModificationErrorDescriptor
+    implements ZorphyValueDescriptor<OrderModificationError> {
+  const _OrderModificationErrorDescriptor._();
+
+  String get typeName {
+    return 'OrderModificationError';
+  }
+
+  List<Field<OrderModificationError, Object?>> get fields {
+    return [
+      Field<OrderModificationError, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<OrderModificationError, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(OrderModificationError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<OrderModificationError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return OrderModificationError.fromWire(raw, mode: mode);
+  }
+
+  Field<OrderModificationError, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

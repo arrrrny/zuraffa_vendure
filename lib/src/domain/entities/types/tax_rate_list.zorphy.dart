@@ -14,6 +14,9 @@ final class TaxRateList implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
   static const TaxRateListLenses lenses = TaxRateListLenses();
 
+  static const ZorphyValueDescriptor<TaxRateList> descriptor =
+      _TaxRateListDescriptor._();
+
   static const String itemsPointer = '/items';
 
   static const String totalItemsPointer = '/totalItems';
@@ -381,4 +384,50 @@ abstract final class TaxRateListFields {
 
   static TaxRateList _setTotalItems(TaxRateList root, int value) =>
       root.copyWith(totalItems: value);
+}
+
+/// The reflection-free value descriptor for [TaxRateList] (arrrrny/zorphy#1167).
+final class _TaxRateListDescriptor
+    implements ZorphyValueDescriptor<TaxRateList> {
+  const _TaxRateListDescriptor._();
+
+  String get typeName {
+    return 'TaxRateList';
+  }
+
+  List<Field<TaxRateList, Object?>> get fields {
+    return [
+      Field<TaxRateList, Object?>(
+        'items',
+        (entity) => entity.items,
+        (entity, value) => entity.copyWith(items: value as List<TaxRate>),
+      ),
+      Field<TaxRateList, Object?>(
+        'totalItems',
+        (entity) => entity.totalItems,
+        (entity, value) => entity.copyWith(totalItems: value as int),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(TaxRateList entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<TaxRateList> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return TaxRateList.fromWire(raw, mode: mode);
+  }
+
+  Field<TaxRateList, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

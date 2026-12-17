@@ -1,8 +1,10 @@
 /// The Vendure entity barrel — every schema entity generated from the
 /// Vendure Shop API SDL by zuraffa_codegen's GraphQL slice generator
-/// (Zorphy v3 archetypes; `Money` is the numeric wire scalar).
+/// (Zorphy v3 archetypes; `Money` is the numeric wire scalar), and the
+/// typed operation descriptors over them.
 library;
 
+export 'operations/exports.dart';
 export 'types/active_order_result.dart';
 export 'types/add_payment_to_order_result.dart';
 export 'types/address.dart';

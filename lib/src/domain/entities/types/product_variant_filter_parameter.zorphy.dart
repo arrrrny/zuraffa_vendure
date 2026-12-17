@@ -52,6 +52,9 @@ final class ProductVariantFilterParameter
   static const ProductVariantFilterParameterLenses lenses =
       ProductVariantFilterParameterLenses();
 
+  static const ZorphyValueDescriptor<ProductVariantFilterParameter> descriptor =
+      _ProductVariantFilterParameterDescriptor._();
+
   static const String createdAtPointer = '/createdAt';
 
   static const String currencyCodePointer = '/currencyCode';
@@ -1178,4 +1181,101 @@ abstract final class ProductVariantFilterParameterFields {
     ProductVariantFilterParameter root,
     DateOperators? value,
   ) => root.copyWith(updatedAt: value);
+}
+
+/// The reflection-free value descriptor for [ProductVariantFilterParameter] (arrrrny/zorphy#1167).
+final class _ProductVariantFilterParameterDescriptor
+    implements ZorphyValueDescriptor<ProductVariantFilterParameter> {
+  const _ProductVariantFilterParameterDescriptor._();
+
+  String get typeName {
+    return 'ProductVariantFilterParameter';
+  }
+
+  List<Field<ProductVariantFilterParameter, Object?>> get fields {
+    return [
+      Field<ProductVariantFilterParameter, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as DateOperators?),
+      ),
+      Field<ProductVariantFilterParameter, Object?>(
+        'currencyCode',
+        (entity) => entity.currencyCode,
+        (entity, value) =>
+            entity.copyWith(currencyCode: value as StringOperators?),
+      ),
+      Field<ProductVariantFilterParameter, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as IDOperators?),
+      ),
+      Field<ProductVariantFilterParameter, Object?>(
+        'languageCode',
+        (entity) => entity.languageCode,
+        (entity, value) =>
+            entity.copyWith(languageCode: value as StringOperators?),
+      ),
+      Field<ProductVariantFilterParameter, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as StringOperators?),
+      ),
+      Field<ProductVariantFilterParameter, Object?>(
+        'price',
+        (entity) => entity.price,
+        (entity, value) => entity.copyWith(price: value as NumberOperators?),
+      ),
+      Field<ProductVariantFilterParameter, Object?>(
+        'priceWithTax',
+        (entity) => entity.priceWithTax,
+        (entity, value) =>
+            entity.copyWith(priceWithTax: value as NumberOperators?),
+      ),
+      Field<ProductVariantFilterParameter, Object?>(
+        'productId',
+        (entity) => entity.productId,
+        (entity, value) => entity.copyWith(productId: value as IDOperators?),
+      ),
+      Field<ProductVariantFilterParameter, Object?>(
+        'sku',
+        (entity) => entity.sku,
+        (entity, value) => entity.copyWith(sku: value as StringOperators?),
+      ),
+      Field<ProductVariantFilterParameter, Object?>(
+        'stockLevel',
+        (entity) => entity.stockLevel,
+        (entity, value) =>
+            entity.copyWith(stockLevel: value as StringOperators?),
+      ),
+      Field<ProductVariantFilterParameter, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as DateOperators?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(ProductVariantFilterParameter entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ProductVariantFilterParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ProductVariantFilterParameter.fromWire(raw, mode: mode);
+  }
+
+  Field<ProductVariantFilterParameter, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

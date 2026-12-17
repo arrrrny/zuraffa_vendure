@@ -25,6 +25,9 @@ final class OrderStateTransitionError
   static const OrderStateTransitionErrorLenses lenses =
       OrderStateTransitionErrorLenses();
 
+  static const ZorphyValueDescriptor<OrderStateTransitionError> descriptor =
+      _OrderStateTransitionErrorDescriptor._();
+
   static const String errorCodePointer = '/errorCode';
 
   static const String fromStatePointer = '/fromState';
@@ -501,4 +504,65 @@ abstract final class OrderStateTransitionErrorFields {
     OrderStateTransitionError root,
     String value,
   ) => root.copyWith(transitionError: value);
+}
+
+/// The reflection-free value descriptor for [OrderStateTransitionError] (arrrrny/zorphy#1167).
+final class _OrderStateTransitionErrorDescriptor
+    implements ZorphyValueDescriptor<OrderStateTransitionError> {
+  const _OrderStateTransitionErrorDescriptor._();
+
+  String get typeName {
+    return 'OrderStateTransitionError';
+  }
+
+  List<Field<OrderStateTransitionError, Object?>> get fields {
+    return [
+      Field<OrderStateTransitionError, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<OrderStateTransitionError, Object?>(
+        'fromState',
+        (entity) => entity.fromState,
+        (entity, value) => entity.copyWith(fromState: value as String),
+      ),
+      Field<OrderStateTransitionError, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+      Field<OrderStateTransitionError, Object?>(
+        'toState',
+        (entity) => entity.toState,
+        (entity, value) => entity.copyWith(toState: value as String),
+      ),
+      Field<OrderStateTransitionError, Object?>(
+        'transitionError',
+        (entity) => entity.transitionError,
+        (entity, value) => entity.copyWith(transitionError: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(OrderStateTransitionError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<OrderStateTransitionError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return OrderStateTransitionError.fromWire(raw, mode: mode);
+  }
+
+  Field<OrderStateTransitionError, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

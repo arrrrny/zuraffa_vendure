@@ -43,6 +43,9 @@ final class SearchInput implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
   static const SearchInputLenses lenses = SearchInputLenses();
 
+  static const ZorphyValueDescriptor<SearchInput> descriptor =
+      _SearchInputDescriptor._();
+
   static const String collectionIdPointer = '/collectionId';
 
   static const String collectionSlugPointer = '/collectionSlug';
@@ -805,4 +808,83 @@ abstract final class SearchInputFields {
 
   static SearchInput _setTerm(SearchInput root, String? value) =>
       root.copyWith(term: value);
+}
+
+/// The reflection-free value descriptor for [SearchInput] (arrrrny/zorphy#1167).
+final class _SearchInputDescriptor
+    implements ZorphyValueDescriptor<SearchInput> {
+  const _SearchInputDescriptor._();
+
+  String get typeName {
+    return 'SearchInput';
+  }
+
+  List<Field<SearchInput, Object?>> get fields {
+    return [
+      Field<SearchInput, Object?>(
+        'collectionId',
+        (entity) => entity.collectionId,
+        (entity, value) => entity.copyWith(collectionId: value as String?),
+      ),
+      Field<SearchInput, Object?>(
+        'collectionSlug',
+        (entity) => entity.collectionSlug,
+        (entity, value) => entity.copyWith(collectionSlug: value as String?),
+      ),
+      Field<SearchInput, Object?>(
+        'facetValueFilters',
+        (entity) => entity.facetValueFilters,
+        (entity, value) => entity.copyWith(
+          facetValueFilters: value as List<FacetValueFilterInput>?,
+        ),
+      ),
+      Field<SearchInput, Object?>(
+        'groupByProduct',
+        (entity) => entity.groupByProduct,
+        (entity, value) => entity.copyWith(groupByProduct: value as bool?),
+      ),
+      Field<SearchInput, Object?>(
+        'skip',
+        (entity) => entity.skip,
+        (entity, value) => entity.copyWith(skip: value as int?),
+      ),
+      Field<SearchInput, Object?>(
+        'sort',
+        (entity) => entity.sort,
+        (entity, value) =>
+            entity.copyWith(sort: value as SearchResultSortParameter?),
+      ),
+      Field<SearchInput, Object?>(
+        'take',
+        (entity) => entity.take,
+        (entity, value) => entity.copyWith(take: value as int?),
+      ),
+      Field<SearchInput, Object?>(
+        'term',
+        (entity) => entity.term,
+        (entity, value) => entity.copyWith(term: value as String?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(SearchInput entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<SearchInput> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return SearchInput.fromWire(raw, mode: mode);
+  }
+
+  Field<SearchInput, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

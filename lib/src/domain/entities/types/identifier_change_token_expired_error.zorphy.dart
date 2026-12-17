@@ -16,6 +16,9 @@ final class IdentifierChangeTokenExpiredError
   static const IdentifierChangeTokenExpiredErrorLenses lenses =
       IdentifierChangeTokenExpiredErrorLenses();
 
+  static const ZorphyValueDescriptor<IdentifierChangeTokenExpiredError>
+  descriptor = _IdentifierChangeTokenExpiredErrorDescriptor._();
+
   static const String errorCodePointer = '/errorCode';
 
   static const String messagePointer = '/message';
@@ -331,4 +334,52 @@ abstract final class IdentifierChangeTokenExpiredErrorFields {
     IdentifierChangeTokenExpiredError root,
     String value,
   ) => root.copyWith(message: value);
+}
+
+/// The reflection-free value descriptor for [IdentifierChangeTokenExpiredError] (arrrrny/zorphy#1167).
+final class _IdentifierChangeTokenExpiredErrorDescriptor
+    implements ZorphyValueDescriptor<IdentifierChangeTokenExpiredError> {
+  const _IdentifierChangeTokenExpiredErrorDescriptor._();
+
+  String get typeName {
+    return 'IdentifierChangeTokenExpiredError';
+  }
+
+  List<Field<IdentifierChangeTokenExpiredError, Object?>> get fields {
+    return [
+      Field<IdentifierChangeTokenExpiredError, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<IdentifierChangeTokenExpiredError, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(IdentifierChangeTokenExpiredError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<IdentifierChangeTokenExpiredError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return IdentifierChangeTokenExpiredError.fromWire(raw, mode: mode);
+  }
+
+  Field<IdentifierChangeTokenExpiredError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

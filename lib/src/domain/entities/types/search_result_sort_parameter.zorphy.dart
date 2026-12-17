@@ -22,6 +22,9 @@ final class SearchResultSortParameter
   static const SearchResultSortParameterLenses lenses =
       SearchResultSortParameterLenses();
 
+  static const ZorphyValueDescriptor<SearchResultSortParameter> descriptor =
+      _SearchResultSortParameterDescriptor._();
+
   static const String namePointer = '/name';
 
   static const String pricePointer = '/price';
@@ -326,4 +329,50 @@ abstract final class SearchResultSortParameterFields {
     SearchResultSortParameter root,
     SortOrder? value,
   ) => root.copyWith(price: value);
+}
+
+/// The reflection-free value descriptor for [SearchResultSortParameter] (arrrrny/zorphy#1167).
+final class _SearchResultSortParameterDescriptor
+    implements ZorphyValueDescriptor<SearchResultSortParameter> {
+  const _SearchResultSortParameterDescriptor._();
+
+  String get typeName {
+    return 'SearchResultSortParameter';
+  }
+
+  List<Field<SearchResultSortParameter, Object?>> get fields {
+    return [
+      Field<SearchResultSortParameter, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as SortOrder?),
+      ),
+      Field<SearchResultSortParameter, Object?>(
+        'price',
+        (entity) => entity.price,
+        (entity, value) => entity.copyWith(price: value as SortOrder?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(SearchResultSortParameter entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<SearchResultSortParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return SearchResultSortParameter.fromWire(raw, mode: mode);
+  }
+
+  Field<SearchResultSortParameter, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

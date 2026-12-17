@@ -33,6 +33,9 @@ final class UpdateCustomerInput
 
   static const UpdateCustomerInputLenses lenses = UpdateCustomerInputLenses();
 
+  static const ZorphyValueDescriptor<UpdateCustomerInput> descriptor =
+      _UpdateCustomerInputDescriptor._();
+
   static const String customFieldsPointer = '/customFields';
 
   static const String firstNamePointer = '/firstName';
@@ -537,4 +540,65 @@ abstract final class UpdateCustomerInputFields {
     UpdateCustomerInput root,
     String? value,
   ) => root.copyWith(title: value);
+}
+
+/// The reflection-free value descriptor for [UpdateCustomerInput] (arrrrny/zorphy#1167).
+final class _UpdateCustomerInputDescriptor
+    implements ZorphyValueDescriptor<UpdateCustomerInput> {
+  const _UpdateCustomerInputDescriptor._();
+
+  String get typeName {
+    return 'UpdateCustomerInput';
+  }
+
+  List<Field<UpdateCustomerInput, Object?>> get fields {
+    return [
+      Field<UpdateCustomerInput, Object?>(
+        'customFields',
+        (entity) => entity.customFields,
+        (entity, value) => entity.copyWith(customFields: value),
+      ),
+      Field<UpdateCustomerInput, Object?>(
+        'firstName',
+        (entity) => entity.firstName,
+        (entity, value) => entity.copyWith(firstName: value as String?),
+      ),
+      Field<UpdateCustomerInput, Object?>(
+        'lastName',
+        (entity) => entity.lastName,
+        (entity, value) => entity.copyWith(lastName: value as String?),
+      ),
+      Field<UpdateCustomerInput, Object?>(
+        'phoneNumber',
+        (entity) => entity.phoneNumber,
+        (entity, value) => entity.copyWith(phoneNumber: value as String?),
+      ),
+      Field<UpdateCustomerInput, Object?>(
+        'title',
+        (entity) => entity.title,
+        (entity, value) => entity.copyWith(title: value as String?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(UpdateCustomerInput entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<UpdateCustomerInput> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return UpdateCustomerInput.fromWire(raw, mode: mode);
+  }
+
+  Field<UpdateCustomerInput, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

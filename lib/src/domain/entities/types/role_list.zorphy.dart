@@ -12,6 +12,9 @@ final class RoleList implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
   static const RoleListLenses lenses = RoleListLenses();
 
+  static const ZorphyValueDescriptor<RoleList> descriptor =
+      _RoleListDescriptor._();
+
   static const String itemsPointer = '/items';
 
   static const String totalItemsPointer = '/totalItems';
@@ -377,4 +380,49 @@ abstract final class RoleListFields {
 
   static RoleList _setTotalItems(RoleList root, int value) =>
       root.copyWith(totalItems: value);
+}
+
+/// The reflection-free value descriptor for [RoleList] (arrrrny/zorphy#1167).
+final class _RoleListDescriptor implements ZorphyValueDescriptor<RoleList> {
+  const _RoleListDescriptor._();
+
+  String get typeName {
+    return 'RoleList';
+  }
+
+  List<Field<RoleList, Object?>> get fields {
+    return [
+      Field<RoleList, Object?>(
+        'items',
+        (entity) => entity.items,
+        (entity, value) => entity.copyWith(items: value as List<Role>),
+      ),
+      Field<RoleList, Object?>(
+        'totalItems',
+        (entity) => entity.totalItems,
+        (entity, value) => entity.copyWith(totalItems: value as int),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(RoleList entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<RoleList> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return RoleList.fromWire(raw, mode: mode);
+  }
+
+  Field<RoleList, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

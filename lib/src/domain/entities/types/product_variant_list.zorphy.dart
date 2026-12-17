@@ -15,6 +15,9 @@ final class ProductVariantList
 
   static const ProductVariantListLenses lenses = ProductVariantListLenses();
 
+  static const ZorphyValueDescriptor<ProductVariantList> descriptor =
+      _ProductVariantListDescriptor._();
+
   static const String itemsPointer = '/items';
 
   static const String totalItemsPointer = '/totalItems';
@@ -396,4 +399,51 @@ abstract final class ProductVariantListFields {
     ProductVariantList root,
     int value,
   ) => root.copyWith(totalItems: value);
+}
+
+/// The reflection-free value descriptor for [ProductVariantList] (arrrrny/zorphy#1167).
+final class _ProductVariantListDescriptor
+    implements ZorphyValueDescriptor<ProductVariantList> {
+  const _ProductVariantListDescriptor._();
+
+  String get typeName {
+    return 'ProductVariantList';
+  }
+
+  List<Field<ProductVariantList, Object?>> get fields {
+    return [
+      Field<ProductVariantList, Object?>(
+        'items',
+        (entity) => entity.items,
+        (entity, value) =>
+            entity.copyWith(items: value as List<ProductVariant>),
+      ),
+      Field<ProductVariantList, Object?>(
+        'totalItems',
+        (entity) => entity.totalItems,
+        (entity, value) => entity.copyWith(totalItems: value as int),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(ProductVariantList entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ProductVariantList> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ProductVariantList.fromWire(raw, mode: mode);
+  }
+
+  Field<ProductVariantList, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

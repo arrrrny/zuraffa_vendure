@@ -48,6 +48,9 @@ final class UserCustomFields
 
   static const UserCustomFieldsLenses lenses = UserCustomFieldsLenses();
 
+  static const ZorphyValueDescriptor<UserCustomFields> descriptor =
+      _UserCustomFieldsDescriptor._();
+
   static const String cityPointer = '/city';
 
   static const String deviceTokenPointer = '/deviceToken';
@@ -821,4 +824,90 @@ abstract final class UserCustomFieldsFields {
 
   static UserCustomFields _setTown(UserCustomFields root, String? value) =>
       root.copyWith(town: value);
+}
+
+/// The reflection-free value descriptor for [UserCustomFields] (arrrrny/zorphy#1167).
+final class _UserCustomFieldsDescriptor
+    implements ZorphyValueDescriptor<UserCustomFields> {
+  const _UserCustomFieldsDescriptor._();
+
+  String get typeName {
+    return 'UserCustomFields';
+  }
+
+  List<Field<UserCustomFields, Object?>> get fields {
+    return [
+      Field<UserCustomFields, Object?>(
+        'city',
+        (entity) => entity.city,
+        (entity, value) => entity.copyWith(city: value as String?),
+      ),
+      Field<UserCustomFields, Object?>(
+        'deviceToken',
+        (entity) => entity.deviceToken,
+        (entity, value) => entity.copyWith(deviceToken: value as String?),
+      ),
+      Field<UserCustomFields, Object?>(
+        'email',
+        (entity) => entity.email,
+        (entity, value) => entity.copyWith(email: value as String?),
+      ),
+      Field<UserCustomFields, Object?>(
+        'fullName',
+        (entity) => entity.fullName,
+        (entity, value) => entity.copyWith(fullName: value as String?),
+      ),
+      Field<UserCustomFields, Object?>(
+        'neighborhood',
+        (entity) => entity.neighborhood,
+        (entity, value) => entity.copyWith(neighborhood: value as String?),
+      ),
+      Field<UserCustomFields, Object?>(
+        'os',
+        (entity) => entity.os,
+        (entity, value) => entity.copyWith(os: value as String?),
+      ),
+      Field<UserCustomFields, Object?>(
+        'osVersion',
+        (entity) => entity.osVersion,
+        (entity, value) => entity.copyWith(osVersion: value as String?),
+      ),
+      Field<UserCustomFields, Object?>(
+        'phoneBrand',
+        (entity) => entity.phoneBrand,
+        (entity, value) => entity.copyWith(phoneBrand: value as String?),
+      ),
+      Field<UserCustomFields, Object?>(
+        'phoneModel',
+        (entity) => entity.phoneModel,
+        (entity, value) => entity.copyWith(phoneModel: value as String?),
+      ),
+      Field<UserCustomFields, Object?>(
+        'town',
+        (entity) => entity.town,
+        (entity, value) => entity.copyWith(town: value as String?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(UserCustomFields entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<UserCustomFields> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return UserCustomFields.fromWire(raw, mode: mode);
+  }
+
+  Field<UserCustomFields, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

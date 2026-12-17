@@ -15,6 +15,9 @@ final class LocalizedString
 
   static const LocalizedStringLenses lenses = LocalizedStringLenses();
 
+  static const ZorphyValueDescriptor<LocalizedString> descriptor =
+      _LocalizedStringDescriptor._();
+
   static const String languageCodePointer = '/languageCode';
 
   static const String valuePointer = '/value';
@@ -311,4 +314,50 @@ abstract final class LocalizedStringFields {
 
   static LocalizedString _setValue(LocalizedString root, String value) =>
       root.copyWith(value: value);
+}
+
+/// The reflection-free value descriptor for [LocalizedString] (arrrrny/zorphy#1167).
+final class _LocalizedStringDescriptor
+    implements ZorphyValueDescriptor<LocalizedString> {
+  const _LocalizedStringDescriptor._();
+
+  String get typeName {
+    return 'LocalizedString';
+  }
+
+  List<Field<LocalizedString, Object?>> get fields {
+    return [
+      Field<LocalizedString, Object?>(
+        'languageCode',
+        (entity) => entity.languageCode,
+        (entity, value) => entity.copyWith(languageCode: value as LanguageCode),
+      ),
+      Field<LocalizedString, Object?>(
+        'value',
+        (entity) => entity.value,
+        (entity, value) => entity.copyWith(value: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(LocalizedString entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<LocalizedString> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return LocalizedString.fromWire(raw, mode: mode);
+  }
+
+  Field<LocalizedString, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

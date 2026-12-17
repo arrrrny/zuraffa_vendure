@@ -123,6 +123,9 @@ final class RemoveOrderItemsResultOrder extends RemoveOrderItemsResult
   static const RemoveOrderItemsResultOrderLenses lenses =
       RemoveOrderItemsResultOrderLenses();
 
+  static const ZorphyValueDescriptor<RemoveOrderItemsResultOrder> descriptor =
+      _RemoveOrderItemsResultOrderDescriptor._();
+
   static const String orderPointer = '/order';
 
   RemoveOrderItemsResultOrderCopyWith get copyWith =>
@@ -310,6 +313,11 @@ final class RemoveOrderItemsResultOrderModificationError
 
   static const RemoveOrderItemsResultOrderModificationErrorLenses lenses =
       RemoveOrderItemsResultOrderModificationErrorLenses();
+
+  static const ZorphyValueDescriptor<
+    RemoveOrderItemsResultOrderModificationError
+  >
+  descriptor = _RemoveOrderItemsResultOrderModificationErrorDescriptor._();
 
   static const String orderModificationErrorPointer = '/orderModificationError';
 
@@ -783,6 +791,99 @@ abstract final class RemoveOrderItemsResultOrderModificationErrorFields {
     RemoveOrderItemsResultOrderModificationError root,
     OrderModificationError value,
   ) => root.copyWith(orderModificationError: value);
+}
+
+/// The reflection-free value descriptor for [RemoveOrderItemsResultOrder] (arrrrny/zorphy#1167).
+final class _RemoveOrderItemsResultOrderDescriptor
+    implements ZorphyValueDescriptor<RemoveOrderItemsResultOrder> {
+  const _RemoveOrderItemsResultOrderDescriptor._();
+
+  String get typeName {
+    return 'RemoveOrderItemsResultOrder';
+  }
+
+  List<Field<RemoveOrderItemsResultOrder, Object?>> get fields {
+    return [
+      Field<RemoveOrderItemsResultOrder, Object?>(
+        'order',
+        (entity) => entity.order,
+        (entity, value) => entity.copyWith(order: value as Order),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(RemoveOrderItemsResultOrder entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<RemoveOrderItemsResultOrder> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return RemoveOrderItemsResultOrder.fromWire(raw, mode: mode);
+  }
+
+  Field<RemoveOrderItemsResultOrder, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [RemoveOrderItemsResultOrderModificationError] (arrrrny/zorphy#1167).
+final class _RemoveOrderItemsResultOrderModificationErrorDescriptor
+    implements
+        ZorphyValueDescriptor<RemoveOrderItemsResultOrderModificationError> {
+  const _RemoveOrderItemsResultOrderModificationErrorDescriptor._();
+
+  String get typeName {
+    return 'RemoveOrderItemsResultOrderModificationError';
+  }
+
+  List<Field<RemoveOrderItemsResultOrderModificationError, Object?>>
+  get fields {
+    return [
+      Field<RemoveOrderItemsResultOrderModificationError, Object?>(
+        'orderModificationError',
+        (entity) => entity.orderModificationError,
+        (entity, value) => entity.copyWith(
+          orderModificationError: value as OrderModificationError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    RemoveOrderItemsResultOrderModificationError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<RemoveOrderItemsResultOrderModificationError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return RemoveOrderItemsResultOrderModificationError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<RemoveOrderItemsResultOrderModificationError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }
 
 extension RemoveOrderItemsResultWhenE on RemoveOrderItemsResult {

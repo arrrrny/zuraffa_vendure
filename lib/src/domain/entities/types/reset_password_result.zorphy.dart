@@ -246,6 +246,9 @@ final class ResetPasswordResultCurrentUser extends ResetPasswordResult
   static const ResetPasswordResultCurrentUserLenses lenses =
       ResetPasswordResultCurrentUserLenses();
 
+  static const ZorphyValueDescriptor<ResetPasswordResultCurrentUser>
+  descriptor = _ResetPasswordResultCurrentUserDescriptor._();
+
   static const String currentUserPointer = '/currentUser';
 
   ResetPasswordResultCurrentUserCopyWith get copyWith =>
@@ -445,6 +448,9 @@ final class ResetPasswordResultNativeAuthStrategyError
 
   static const ResetPasswordResultNativeAuthStrategyErrorLenses lenses =
       ResetPasswordResultNativeAuthStrategyErrorLenses();
+
+  static const ZorphyValueDescriptor<ResetPasswordResultNativeAuthStrategyError>
+  descriptor = _ResetPasswordResultNativeAuthStrategyErrorDescriptor._();
 
   static const String nativeAuthStrategyErrorPointer =
       '/nativeAuthStrategyError';
@@ -662,6 +668,9 @@ final class ResetPasswordResultNotVerifiedError extends ResetPasswordResult
   static const ResetPasswordResultNotVerifiedErrorLenses lenses =
       ResetPasswordResultNotVerifiedErrorLenses();
 
+  static const ZorphyValueDescriptor<ResetPasswordResultNotVerifiedError>
+  descriptor = _ResetPasswordResultNotVerifiedErrorDescriptor._();
+
   static const String notVerifiedErrorPointer = '/notVerifiedError';
 
   ResetPasswordResultNotVerifiedErrorCopyWith get copyWith =>
@@ -873,6 +882,11 @@ final class ResetPasswordResultPasswordResetTokenExpiredError
 
   static const ResetPasswordResultPasswordResetTokenExpiredErrorLenses lenses =
       ResetPasswordResultPasswordResetTokenExpiredErrorLenses();
+
+  static const ZorphyValueDescriptor<
+    ResetPasswordResultPasswordResetTokenExpiredError
+  >
+  descriptor = _ResetPasswordResultPasswordResetTokenExpiredErrorDescriptor._();
 
   static const String passwordResetTokenExpiredErrorPointer =
       '/passwordResetTokenExpiredError';
@@ -1094,6 +1108,11 @@ final class ResetPasswordResultPasswordResetTokenInvalidError
   static const ResetPasswordResultPasswordResetTokenInvalidErrorLenses lenses =
       ResetPasswordResultPasswordResetTokenInvalidErrorLenses();
 
+  static const ZorphyValueDescriptor<
+    ResetPasswordResultPasswordResetTokenInvalidError
+  >
+  descriptor = _ResetPasswordResultPasswordResetTokenInvalidErrorDescriptor._();
+
   static const String passwordResetTokenInvalidErrorPointer =
       '/passwordResetTokenInvalidError';
 
@@ -1313,6 +1332,9 @@ final class ResetPasswordResultPasswordValidationError
 
   static const ResetPasswordResultPasswordValidationErrorLenses lenses =
       ResetPasswordResultPasswordValidationErrorLenses();
+
+  static const ZorphyValueDescriptor<ResetPasswordResultPasswordValidationError>
+  descriptor = _ResetPasswordResultPasswordValidationErrorDescriptor._();
 
   static const String passwordValidationErrorPointer =
       '/passwordValidationError';
@@ -2250,6 +2272,299 @@ abstract final class ResetPasswordResultPasswordValidationErrorFields {
     ResetPasswordResultPasswordValidationError root,
     PasswordValidationError value,
   ) => root.copyWith(passwordValidationError: value);
+}
+
+/// The reflection-free value descriptor for [ResetPasswordResultCurrentUser] (arrrrny/zorphy#1167).
+final class _ResetPasswordResultCurrentUserDescriptor
+    implements ZorphyValueDescriptor<ResetPasswordResultCurrentUser> {
+  const _ResetPasswordResultCurrentUserDescriptor._();
+
+  String get typeName {
+    return 'ResetPasswordResultCurrentUser';
+  }
+
+  List<Field<ResetPasswordResultCurrentUser, Object?>> get fields {
+    return [
+      Field<ResetPasswordResultCurrentUser, Object?>(
+        'currentUser',
+        (entity) => entity.currentUser,
+        (entity, value) => entity.copyWith(currentUser: value as CurrentUser),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(ResetPasswordResultCurrentUser entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ResetPasswordResultCurrentUser> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ResetPasswordResultCurrentUser.fromWire(raw, mode: mode);
+  }
+
+  Field<ResetPasswordResultCurrentUser, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [ResetPasswordResultNativeAuthStrategyError] (arrrrny/zorphy#1167).
+final class _ResetPasswordResultNativeAuthStrategyErrorDescriptor
+    implements
+        ZorphyValueDescriptor<ResetPasswordResultNativeAuthStrategyError> {
+  const _ResetPasswordResultNativeAuthStrategyErrorDescriptor._();
+
+  String get typeName {
+    return 'ResetPasswordResultNativeAuthStrategyError';
+  }
+
+  List<Field<ResetPasswordResultNativeAuthStrategyError, Object?>> get fields {
+    return [
+      Field<ResetPasswordResultNativeAuthStrategyError, Object?>(
+        'nativeAuthStrategyError',
+        (entity) => entity.nativeAuthStrategyError,
+        (entity, value) => entity.copyWith(
+          nativeAuthStrategyError: value as NativeAuthStrategyError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    ResetPasswordResultNativeAuthStrategyError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ResetPasswordResultNativeAuthStrategyError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ResetPasswordResultNativeAuthStrategyError.fromWire(raw, mode: mode);
+  }
+
+  Field<ResetPasswordResultNativeAuthStrategyError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [ResetPasswordResultNotVerifiedError] (arrrrny/zorphy#1167).
+final class _ResetPasswordResultNotVerifiedErrorDescriptor
+    implements ZorphyValueDescriptor<ResetPasswordResultNotVerifiedError> {
+  const _ResetPasswordResultNotVerifiedErrorDescriptor._();
+
+  String get typeName {
+    return 'ResetPasswordResultNotVerifiedError';
+  }
+
+  List<Field<ResetPasswordResultNotVerifiedError, Object?>> get fields {
+    return [
+      Field<ResetPasswordResultNotVerifiedError, Object?>(
+        'notVerifiedError',
+        (entity) => entity.notVerifiedError,
+        (entity, value) =>
+            entity.copyWith(notVerifiedError: value as NotVerifiedError),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(ResetPasswordResultNotVerifiedError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ResetPasswordResultNotVerifiedError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ResetPasswordResultNotVerifiedError.fromWire(raw, mode: mode);
+  }
+
+  Field<ResetPasswordResultNotVerifiedError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [ResetPasswordResultPasswordResetTokenExpiredError] (arrrrny/zorphy#1167).
+final class _ResetPasswordResultPasswordResetTokenExpiredErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          ResetPasswordResultPasswordResetTokenExpiredError
+        > {
+  const _ResetPasswordResultPasswordResetTokenExpiredErrorDescriptor._();
+
+  String get typeName {
+    return 'ResetPasswordResultPasswordResetTokenExpiredError';
+  }
+
+  List<Field<ResetPasswordResultPasswordResetTokenExpiredError, Object?>>
+  get fields {
+    return [
+      Field<ResetPasswordResultPasswordResetTokenExpiredError, Object?>(
+        'passwordResetTokenExpiredError',
+        (entity) => entity.passwordResetTokenExpiredError,
+        (entity, value) => entity.copyWith(
+          passwordResetTokenExpiredError:
+              value as PasswordResetTokenExpiredError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    ResetPasswordResultPasswordResetTokenExpiredError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ResetPasswordResultPasswordResetTokenExpiredError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ResetPasswordResultPasswordResetTokenExpiredError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<ResetPasswordResultPasswordResetTokenExpiredError, Object?>?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [ResetPasswordResultPasswordResetTokenInvalidError] (arrrrny/zorphy#1167).
+final class _ResetPasswordResultPasswordResetTokenInvalidErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          ResetPasswordResultPasswordResetTokenInvalidError
+        > {
+  const _ResetPasswordResultPasswordResetTokenInvalidErrorDescriptor._();
+
+  String get typeName {
+    return 'ResetPasswordResultPasswordResetTokenInvalidError';
+  }
+
+  List<Field<ResetPasswordResultPasswordResetTokenInvalidError, Object?>>
+  get fields {
+    return [
+      Field<ResetPasswordResultPasswordResetTokenInvalidError, Object?>(
+        'passwordResetTokenInvalidError',
+        (entity) => entity.passwordResetTokenInvalidError,
+        (entity, value) => entity.copyWith(
+          passwordResetTokenInvalidError:
+              value as PasswordResetTokenInvalidError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    ResetPasswordResultPasswordResetTokenInvalidError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ResetPasswordResultPasswordResetTokenInvalidError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ResetPasswordResultPasswordResetTokenInvalidError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<ResetPasswordResultPasswordResetTokenInvalidError, Object?>?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [ResetPasswordResultPasswordValidationError] (arrrrny/zorphy#1167).
+final class _ResetPasswordResultPasswordValidationErrorDescriptor
+    implements
+        ZorphyValueDescriptor<ResetPasswordResultPasswordValidationError> {
+  const _ResetPasswordResultPasswordValidationErrorDescriptor._();
+
+  String get typeName {
+    return 'ResetPasswordResultPasswordValidationError';
+  }
+
+  List<Field<ResetPasswordResultPasswordValidationError, Object?>> get fields {
+    return [
+      Field<ResetPasswordResultPasswordValidationError, Object?>(
+        'passwordValidationError',
+        (entity) => entity.passwordValidationError,
+        (entity, value) => entity.copyWith(
+          passwordValidationError: value as PasswordValidationError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    ResetPasswordResultPasswordValidationError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ResetPasswordResultPasswordValidationError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ResetPasswordResultPasswordValidationError.fromWire(raw, mode: mode);
+  }
+
+  Field<ResetPasswordResultPasswordValidationError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }
 
 extension ResetPasswordResultWhenE on ResetPasswordResult {

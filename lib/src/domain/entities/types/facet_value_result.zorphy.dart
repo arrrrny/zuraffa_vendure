@@ -15,6 +15,9 @@ final class FacetValueResult
 
   static const FacetValueResultLenses lenses = FacetValueResultLenses();
 
+  static const ZorphyValueDescriptor<FacetValueResult> descriptor =
+      _FacetValueResultDescriptor._();
+
   static const String countPointer = '/count';
 
   static const String facetValuePointer = '/facetValue';
@@ -373,4 +376,50 @@ abstract final class FacetValueResultFields {
     FacetValueResult root,
     FacetValue value,
   ) => root.copyWith(facetValue: value);
+}
+
+/// The reflection-free value descriptor for [FacetValueResult] (arrrrny/zorphy#1167).
+final class _FacetValueResultDescriptor
+    implements ZorphyValueDescriptor<FacetValueResult> {
+  const _FacetValueResultDescriptor._();
+
+  String get typeName {
+    return 'FacetValueResult';
+  }
+
+  List<Field<FacetValueResult, Object?>> get fields {
+    return [
+      Field<FacetValueResult, Object?>(
+        'count',
+        (entity) => entity.count,
+        (entity, value) => entity.copyWith(count: value as int),
+      ),
+      Field<FacetValueResult, Object?>(
+        'facetValue',
+        (entity) => entity.facetValue,
+        (entity, value) => entity.copyWith(facetValue: value as FacetValue),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(FacetValueResult entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<FacetValueResult> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return FacetValueResult.fromWire(raw, mode: mode);
+  }
+
+  Field<FacetValueResult, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

@@ -19,6 +19,9 @@ final class CouponCodeExpiredError
   static const CouponCodeExpiredErrorLenses lenses =
       CouponCodeExpiredErrorLenses();
 
+  static const ZorphyValueDescriptor<CouponCodeExpiredError> descriptor =
+      _CouponCodeExpiredErrorDescriptor._();
+
   static const String couponCodePointer = '/couponCode';
 
   static const String errorCodePointer = '/errorCode';
@@ -380,4 +383,55 @@ abstract final class CouponCodeExpiredErrorFields {
     CouponCodeExpiredError root,
     String value,
   ) => root.copyWith(message: value);
+}
+
+/// The reflection-free value descriptor for [CouponCodeExpiredError] (arrrrny/zorphy#1167).
+final class _CouponCodeExpiredErrorDescriptor
+    implements ZorphyValueDescriptor<CouponCodeExpiredError> {
+  const _CouponCodeExpiredErrorDescriptor._();
+
+  String get typeName {
+    return 'CouponCodeExpiredError';
+  }
+
+  List<Field<CouponCodeExpiredError, Object?>> get fields {
+    return [
+      Field<CouponCodeExpiredError, Object?>(
+        'couponCode',
+        (entity) => entity.couponCode,
+        (entity, value) => entity.copyWith(couponCode: value as String),
+      ),
+      Field<CouponCodeExpiredError, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<CouponCodeExpiredError, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(CouponCodeExpiredError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<CouponCodeExpiredError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return CouponCodeExpiredError.fromWire(raw, mode: mode);
+  }
+
+  Field<CouponCodeExpiredError, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

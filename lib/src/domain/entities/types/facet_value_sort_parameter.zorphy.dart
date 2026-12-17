@@ -37,6 +37,9 @@ final class FacetValueSortParameter
   static const FacetValueSortParameterLenses lenses =
       FacetValueSortParameterLenses();
 
+  static const ZorphyValueDescriptor<FacetValueSortParameter> descriptor =
+      _FacetValueSortParameterDescriptor._();
+
   static const String codePointer = '/code';
 
   static const String createdAtPointer = '/createdAt';
@@ -602,4 +605,70 @@ abstract final class FacetValueSortParameterFields {
     FacetValueSortParameter root,
     SortOrder? value,
   ) => root.copyWith(updatedAt: value);
+}
+
+/// The reflection-free value descriptor for [FacetValueSortParameter] (arrrrny/zorphy#1167).
+final class _FacetValueSortParameterDescriptor
+    implements ZorphyValueDescriptor<FacetValueSortParameter> {
+  const _FacetValueSortParameterDescriptor._();
+
+  String get typeName {
+    return 'FacetValueSortParameter';
+  }
+
+  List<Field<FacetValueSortParameter, Object?>> get fields {
+    return [
+      Field<FacetValueSortParameter, Object?>(
+        'code',
+        (entity) => entity.code,
+        (entity, value) => entity.copyWith(code: value as SortOrder?),
+      ),
+      Field<FacetValueSortParameter, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as SortOrder?),
+      ),
+      Field<FacetValueSortParameter, Object?>(
+        'facetId',
+        (entity) => entity.facetId,
+        (entity, value) => entity.copyWith(facetId: value as SortOrder?),
+      ),
+      Field<FacetValueSortParameter, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as SortOrder?),
+      ),
+      Field<FacetValueSortParameter, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as SortOrder?),
+      ),
+      Field<FacetValueSortParameter, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as SortOrder?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(FacetValueSortParameter entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<FacetValueSortParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return FacetValueSortParameter.fromWire(raw, mode: mode);
+  }
+
+  Field<FacetValueSortParameter, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

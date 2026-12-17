@@ -19,6 +19,9 @@ final class ConfigurableOperationDefinition
   static const ConfigurableOperationDefinitionLenses lenses =
       ConfigurableOperationDefinitionLenses();
 
+  static const ZorphyValueDescriptor<ConfigurableOperationDefinition>
+  descriptor = _ConfigurableOperationDefinitionDescriptor._();
+
   static const String argsPointer = '/args';
 
   static const String codePointer = '/code';
@@ -482,4 +485,58 @@ abstract final class ConfigurableOperationDefinitionFields {
     ConfigurableOperationDefinition root,
     String value,
   ) => root.copyWith(description: value);
+}
+
+/// The reflection-free value descriptor for [ConfigurableOperationDefinition] (arrrrny/zorphy#1167).
+final class _ConfigurableOperationDefinitionDescriptor
+    implements ZorphyValueDescriptor<ConfigurableOperationDefinition> {
+  const _ConfigurableOperationDefinitionDescriptor._();
+
+  String get typeName {
+    return 'ConfigurableOperationDefinition';
+  }
+
+  List<Field<ConfigurableOperationDefinition, Object?>> get fields {
+    return [
+      Field<ConfigurableOperationDefinition, Object?>(
+        'args',
+        (entity) => entity.args,
+        (entity, value) =>
+            entity.copyWith(args: value as List<ConfigArgDefinition>),
+      ),
+      Field<ConfigurableOperationDefinition, Object?>(
+        'code',
+        (entity) => entity.code,
+        (entity, value) => entity.copyWith(code: value as String),
+      ),
+      Field<ConfigurableOperationDefinition, Object?>(
+        'description',
+        (entity) => entity.description,
+        (entity, value) => entity.copyWith(description: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(ConfigurableOperationDefinition entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ConfigurableOperationDefinition> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ConfigurableOperationDefinition.fromWire(raw, mode: mode);
+  }
+
+  Field<ConfigurableOperationDefinition, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

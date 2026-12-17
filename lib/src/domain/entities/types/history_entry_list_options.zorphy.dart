@@ -34,6 +34,9 @@ final class HistoryEntryListOptions
   static const HistoryEntryListOptionsLenses lenses =
       HistoryEntryListOptionsLenses();
 
+  static const ZorphyValueDescriptor<HistoryEntryListOptions> descriptor =
+      _HistoryEntryListOptionsDescriptor._();
+
   static const String filterPointer = '/filter';
 
   static const String filterOperatorPointer = '/filterOperator';
@@ -618,4 +621,68 @@ abstract final class HistoryEntryListOptionsFields {
     HistoryEntryListOptions root,
     int? value,
   ) => root.copyWith(take: value);
+}
+
+/// The reflection-free value descriptor for [HistoryEntryListOptions] (arrrrny/zorphy#1167).
+final class _HistoryEntryListOptionsDescriptor
+    implements ZorphyValueDescriptor<HistoryEntryListOptions> {
+  const _HistoryEntryListOptionsDescriptor._();
+
+  String get typeName {
+    return 'HistoryEntryListOptions';
+  }
+
+  List<Field<HistoryEntryListOptions, Object?>> get fields {
+    return [
+      Field<HistoryEntryListOptions, Object?>(
+        'filter',
+        (entity) => entity.filter,
+        (entity, value) =>
+            entity.copyWith(filter: value as HistoryEntryFilterParameter?),
+      ),
+      Field<HistoryEntryListOptions, Object?>(
+        'filterOperator',
+        (entity) => entity.filterOperator,
+        (entity, value) =>
+            entity.copyWith(filterOperator: value as LogicalOperator?),
+      ),
+      Field<HistoryEntryListOptions, Object?>(
+        'skip',
+        (entity) => entity.skip,
+        (entity, value) => entity.copyWith(skip: value as int?),
+      ),
+      Field<HistoryEntryListOptions, Object?>(
+        'sort',
+        (entity) => entity.sort,
+        (entity, value) =>
+            entity.copyWith(sort: value as HistoryEntrySortParameter?),
+      ),
+      Field<HistoryEntryListOptions, Object?>(
+        'take',
+        (entity) => entity.take,
+        (entity, value) => entity.copyWith(take: value as int?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(HistoryEntryListOptions entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<HistoryEntryListOptions> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return HistoryEntryListOptions.fromWire(raw, mode: mode);
+  }
+
+  Field<HistoryEntryListOptions, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

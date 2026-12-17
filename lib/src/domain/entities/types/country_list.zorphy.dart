@@ -14,6 +14,9 @@ final class CountryList implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
   static const CountryListLenses lenses = CountryListLenses();
 
+  static const ZorphyValueDescriptor<CountryList> descriptor =
+      _CountryListDescriptor._();
+
   static const String itemsPointer = '/items';
 
   static const String totalItemsPointer = '/totalItems';
@@ -381,4 +384,50 @@ abstract final class CountryListFields {
 
   static CountryList _setTotalItems(CountryList root, int value) =>
       root.copyWith(totalItems: value);
+}
+
+/// The reflection-free value descriptor for [CountryList] (arrrrny/zorphy#1167).
+final class _CountryListDescriptor
+    implements ZorphyValueDescriptor<CountryList> {
+  const _CountryListDescriptor._();
+
+  String get typeName {
+    return 'CountryList';
+  }
+
+  List<Field<CountryList, Object?>> get fields {
+    return [
+      Field<CountryList, Object?>(
+        'items',
+        (entity) => entity.items,
+        (entity, value) => entity.copyWith(items: value as List<Country>),
+      ),
+      Field<CountryList, Object?>(
+        'totalItems',
+        (entity) => entity.totalItems,
+        (entity, value) => entity.copyWith(totalItems: value as int),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(CountryList entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<CountryList> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return CountryList.fromWire(raw, mode: mode);
+  }
+
+  Field<CountryList, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

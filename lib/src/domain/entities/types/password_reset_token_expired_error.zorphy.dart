@@ -16,6 +16,9 @@ final class PasswordResetTokenExpiredError
   static const PasswordResetTokenExpiredErrorLenses lenses =
       PasswordResetTokenExpiredErrorLenses();
 
+  static const ZorphyValueDescriptor<PasswordResetTokenExpiredError>
+  descriptor = _PasswordResetTokenExpiredErrorDescriptor._();
+
   static const String errorCodePointer = '/errorCode';
 
   static const String messagePointer = '/message';
@@ -324,4 +327,52 @@ abstract final class PasswordResetTokenExpiredErrorFields {
     PasswordResetTokenExpiredError root,
     String value,
   ) => root.copyWith(message: value);
+}
+
+/// The reflection-free value descriptor for [PasswordResetTokenExpiredError] (arrrrny/zorphy#1167).
+final class _PasswordResetTokenExpiredErrorDescriptor
+    implements ZorphyValueDescriptor<PasswordResetTokenExpiredError> {
+  const _PasswordResetTokenExpiredErrorDescriptor._();
+
+  String get typeName {
+    return 'PasswordResetTokenExpiredError';
+  }
+
+  List<Field<PasswordResetTokenExpiredError, Object?>> get fields {
+    return [
+      Field<PasswordResetTokenExpiredError, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<PasswordResetTokenExpiredError, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(PasswordResetTokenExpiredError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<PasswordResetTokenExpiredError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return PasswordResetTokenExpiredError.fromWire(raw, mode: mode);
+  }
+
+  Field<PasswordResetTokenExpiredError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

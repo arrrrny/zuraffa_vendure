@@ -15,6 +15,9 @@ final class PromotionList
 
   static const PromotionListLenses lenses = PromotionListLenses();
 
+  static const ZorphyValueDescriptor<PromotionList> descriptor =
+      _PromotionListDescriptor._();
+
   static const String itemsPointer = '/items';
 
   static const String totalItemsPointer = '/totalItems';
@@ -382,4 +385,50 @@ abstract final class PromotionListFields {
 
   static PromotionList _setTotalItems(PromotionList root, int value) =>
       root.copyWith(totalItems: value);
+}
+
+/// The reflection-free value descriptor for [PromotionList] (arrrrny/zorphy#1167).
+final class _PromotionListDescriptor
+    implements ZorphyValueDescriptor<PromotionList> {
+  const _PromotionListDescriptor._();
+
+  String get typeName {
+    return 'PromotionList';
+  }
+
+  List<Field<PromotionList, Object?>> get fields {
+    return [
+      Field<PromotionList, Object?>(
+        'items',
+        (entity) => entity.items,
+        (entity, value) => entity.copyWith(items: value as List<Promotion>),
+      ),
+      Field<PromotionList, Object?>(
+        'totalItems',
+        (entity) => entity.totalItems,
+        (entity, value) => entity.copyWith(totalItems: value as int),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(PromotionList entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<PromotionList> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return PromotionList.fromWire(raw, mode: mode);
+  }
+
+  Field<PromotionList, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

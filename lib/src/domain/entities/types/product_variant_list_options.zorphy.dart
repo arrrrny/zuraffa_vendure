@@ -34,6 +34,9 @@ final class ProductVariantListOptions
   static const ProductVariantListOptionsLenses lenses =
       ProductVariantListOptionsLenses();
 
+  static const ZorphyValueDescriptor<ProductVariantListOptions> descriptor =
+      _ProductVariantListOptionsDescriptor._();
+
   static const String filterPointer = '/filter';
 
   static const String filterOperatorPointer = '/filterOperator';
@@ -628,4 +631,68 @@ abstract final class ProductVariantListOptionsFields {
     ProductVariantListOptions root,
     int? value,
   ) => root.copyWith(take: value);
+}
+
+/// The reflection-free value descriptor for [ProductVariantListOptions] (arrrrny/zorphy#1167).
+final class _ProductVariantListOptionsDescriptor
+    implements ZorphyValueDescriptor<ProductVariantListOptions> {
+  const _ProductVariantListOptionsDescriptor._();
+
+  String get typeName {
+    return 'ProductVariantListOptions';
+  }
+
+  List<Field<ProductVariantListOptions, Object?>> get fields {
+    return [
+      Field<ProductVariantListOptions, Object?>(
+        'filter',
+        (entity) => entity.filter,
+        (entity, value) =>
+            entity.copyWith(filter: value as ProductVariantFilterParameter?),
+      ),
+      Field<ProductVariantListOptions, Object?>(
+        'filterOperator',
+        (entity) => entity.filterOperator,
+        (entity, value) =>
+            entity.copyWith(filterOperator: value as LogicalOperator?),
+      ),
+      Field<ProductVariantListOptions, Object?>(
+        'skip',
+        (entity) => entity.skip,
+        (entity, value) => entity.copyWith(skip: value as int?),
+      ),
+      Field<ProductVariantListOptions, Object?>(
+        'sort',
+        (entity) => entity.sort,
+        (entity, value) =>
+            entity.copyWith(sort: value as ProductVariantSortParameter?),
+      ),
+      Field<ProductVariantListOptions, Object?>(
+        'take',
+        (entity) => entity.take,
+        (entity, value) => entity.copyWith(take: value as int?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(ProductVariantListOptions entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ProductVariantListOptions> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ProductVariantListOptions.fromWire(raw, mode: mode);
+  }
+
+  Field<ProductVariantListOptions, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

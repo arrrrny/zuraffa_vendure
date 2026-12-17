@@ -9,6 +9,9 @@ final class SinglePrice implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
   static const SinglePriceLenses lenses = SinglePriceLenses();
 
+  static const ZorphyValueDescriptor<SinglePrice> descriptor =
+      _SinglePriceDescriptor._();
+
   static const String valuePointer = '/value';
 
   SinglePriceCopyWith get copyWith => _SinglePriceCopyWith(this);
@@ -244,4 +247,45 @@ abstract final class SinglePriceFields {
 
   static SinglePrice _setValue(SinglePrice root, double value) =>
       root.copyWith(value: value);
+}
+
+/// The reflection-free value descriptor for [SinglePrice] (arrrrny/zorphy#1167).
+final class _SinglePriceDescriptor
+    implements ZorphyValueDescriptor<SinglePrice> {
+  const _SinglePriceDescriptor._();
+
+  String get typeName {
+    return 'SinglePrice';
+  }
+
+  List<Field<SinglePrice, Object?>> get fields {
+    return [
+      Field<SinglePrice, Object?>(
+        'value',
+        (entity) => entity.value,
+        (entity, value) => entity.copyWith(value: value as double),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(SinglePrice entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<SinglePrice> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return SinglePrice.fromWire(raw, mode: mode);
+  }
+
+  Field<SinglePrice, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

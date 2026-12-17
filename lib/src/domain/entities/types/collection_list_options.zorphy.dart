@@ -37,6 +37,9 @@ final class CollectionListOptions
   static const CollectionListOptionsLenses lenses =
       CollectionListOptionsLenses();
 
+  static const ZorphyValueDescriptor<CollectionListOptions> descriptor =
+      _CollectionListOptionsDescriptor._();
+
   static const String filterPointer = '/filter';
 
   static const String filterOperatorPointer = '/filterOperator';
@@ -677,4 +680,73 @@ abstract final class CollectionListOptionsFields {
     CollectionListOptions root,
     bool? value,
   ) => root.copyWith(topLevelOnly: value);
+}
+
+/// The reflection-free value descriptor for [CollectionListOptions] (arrrrny/zorphy#1167).
+final class _CollectionListOptionsDescriptor
+    implements ZorphyValueDescriptor<CollectionListOptions> {
+  const _CollectionListOptionsDescriptor._();
+
+  String get typeName {
+    return 'CollectionListOptions';
+  }
+
+  List<Field<CollectionListOptions, Object?>> get fields {
+    return [
+      Field<CollectionListOptions, Object?>(
+        'filter',
+        (entity) => entity.filter,
+        (entity, value) =>
+            entity.copyWith(filter: value as CollectionFilterParameter?),
+      ),
+      Field<CollectionListOptions, Object?>(
+        'filterOperator',
+        (entity) => entity.filterOperator,
+        (entity, value) =>
+            entity.copyWith(filterOperator: value as LogicalOperator?),
+      ),
+      Field<CollectionListOptions, Object?>(
+        'skip',
+        (entity) => entity.skip,
+        (entity, value) => entity.copyWith(skip: value as int?),
+      ),
+      Field<CollectionListOptions, Object?>(
+        'sort',
+        (entity) => entity.sort,
+        (entity, value) =>
+            entity.copyWith(sort: value as CollectionSortParameter?),
+      ),
+      Field<CollectionListOptions, Object?>(
+        'take',
+        (entity) => entity.take,
+        (entity, value) => entity.copyWith(take: value as int?),
+      ),
+      Field<CollectionListOptions, Object?>(
+        'topLevelOnly',
+        (entity) => entity.topLevelOnly,
+        (entity, value) => entity.copyWith(topLevelOnly: value as bool?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(CollectionListOptions entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<CollectionListOptions> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return CollectionListOptions.fromWire(raw, mode: mode);
+  }
+
+  Field<CollectionListOptions, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }
