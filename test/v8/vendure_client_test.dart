@@ -443,5 +443,56 @@ void main() {
       expect(result.errorOrNull, isA<NetworkFailure>());
       expect(result.errorOrNull!.isRetryable, isTrue);
     });
+
+    test('K17: the operation name reaches the HTTP body', () async {
+      final bodies = <Map<String, dynamic>>[];
+      final built = _build(
+        MockClient((request) async {
+          bodies.add(jsonDecode(request.body) as Map<String, dynamic>);
+          return http.Response('{"data": {"ok": true}}', 200);
+        }),
+      );
+
+      await built.client.execute(
+        GraphqlOperation<Map<String, Object?>, bool>(
+          document: 'query First { ok } query Second { ok }',
+          operationName: 'Second',
+          decodeData: (data) => BoundaryOk(data['ok'] as bool),
+        ),
+        context: _context,
+      );
+      await built.client.query<bool>(
+        'query { ok }',
+        context: _context,
+        parse: (data) => data['ok'] as bool,
+      );
+
+      expect(bodies.first['operationName'], 'Second');
+      expect(bodies.last.containsKey('operationName'), isFalse);
+    });
+
+    test('K18: a non-map variable type without an encoder is a typed '
+        'failure', () async {
+      var called = false;
+      final built = _build(
+        MockClient((request) async {
+          called = true;
+          return http.Response('{"data": {"ok": true}}', 200);
+        }),
+      );
+
+      final result = await built.client.execute(
+        GraphqlOperation<List<int>, bool>(
+          document: 'query { ok }',
+          decodeData: (data) => BoundaryOk(data['ok'] as bool),
+        ),
+        variables: <int>[1, 2],
+        context: _context,
+      );
+
+      expect(result.errorOrNull, isA<UnexpectedFailure>());
+      expect(result.errorOrNull!.message, contains('encodeVariables'));
+      expect(called, isFalse);
+    });
   });
 }

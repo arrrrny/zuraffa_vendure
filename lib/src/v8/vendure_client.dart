@@ -84,10 +84,19 @@ final class VendureClient implements GraphqlPort {
     TVariables? variables,
     required ZfaContext context,
   }) async {
+    final Map<String, Object?> encoded;
+    try {
+      encoded = operation.encode(variables);
+    } catch (error, stackTrace) {
+      return Err<GraphqlResponseEnvelope<TData>, AppFailure>(
+        AppFailure.from(error, stackTrace),
+      );
+    }
     final request = VendureRequest(
       kind: _kindOf(operation.kind),
       document: operation.document,
-      variables: operation.encode(variables),
+      operationName: operation.operationName,
+      variables: encoded,
     );
     final result = await _pipeline.run(request, context, handler: _send);
     return result.flatMap((response) => _decode(operation, response));
@@ -241,6 +250,7 @@ final class VendureClient implements GraphqlPort {
     final uri = config.endpointFor(context);
     final body = jsonEncode(<String, Object?>{
       'query': request.document,
+      if (request.operationName != null) 'operationName': request.operationName,
       'variables': request.variables,
     });
     final http.Response response;
