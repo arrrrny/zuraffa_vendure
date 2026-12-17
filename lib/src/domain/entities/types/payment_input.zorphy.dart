@@ -15,6 +15,9 @@ final class PaymentInput
 
   static const PaymentInputLenses lenses = PaymentInputLenses();
 
+  static const ZorphyValueDescriptor<PaymentInput> descriptor =
+      _PaymentInputDescriptor._();
+
   static const String metadataPointer = '/metadata';
 
   static const String methodPointer = '/method';
@@ -296,4 +299,50 @@ abstract final class PaymentInputFields {
 
   static PaymentInput _setMethod(PaymentInput root, String value) =>
       root.copyWith(method: value);
+}
+
+/// The reflection-free value descriptor for [PaymentInput] (arrrrny/zorphy#1167).
+final class _PaymentInputDescriptor
+    implements ZorphyValueDescriptor<PaymentInput> {
+  const _PaymentInputDescriptor._();
+
+  String get typeName {
+    return 'PaymentInput';
+  }
+
+  List<Field<PaymentInput, Object?>> get fields {
+    return [
+      Field<PaymentInput, Object?>(
+        'metadata',
+        (entity) => entity.metadata,
+        (entity, value) => entity.copyWith(metadata: value as Object),
+      ),
+      Field<PaymentInput, Object?>(
+        'method',
+        (entity) => entity.method,
+        (entity, value) => entity.copyWith(method: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(PaymentInput entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<PaymentInput> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return PaymentInput.fromWire(raw, mode: mode);
+  }
+
+  Field<PaymentInput, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

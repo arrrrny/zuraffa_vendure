@@ -19,6 +19,9 @@ final class AuthenticationInput
 
   static const AuthenticationInputLenses lenses = AuthenticationInputLenses();
 
+  static const ZorphyValueDescriptor<AuthenticationInput> descriptor =
+      _AuthenticationInputDescriptor._();
+
   static const String nativePointer = '/native';
 
   AuthenticationInputCopyWith get copyWith =>
@@ -309,4 +312,45 @@ abstract final class AuthenticationInputFields {
     AuthenticationInput root,
     NativeAuthInput? value,
   ) => root.copyWith(native: value);
+}
+
+/// The reflection-free value descriptor for [AuthenticationInput] (arrrrny/zorphy#1167).
+final class _AuthenticationInputDescriptor
+    implements ZorphyValueDescriptor<AuthenticationInput> {
+  const _AuthenticationInputDescriptor._();
+
+  String get typeName {
+    return 'AuthenticationInput';
+  }
+
+  List<Field<AuthenticationInput, Object?>> get fields {
+    return [
+      Field<AuthenticationInput, Object?>(
+        'native',
+        (entity) => entity.native,
+        (entity, value) => entity.copyWith(native: value as NativeAuthInput?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(AuthenticationInput entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<AuthenticationInput> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return AuthenticationInput.fromWire(raw, mode: mode);
+  }
+
+  Field<AuthenticationInput, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

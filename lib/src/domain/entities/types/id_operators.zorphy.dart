@@ -33,6 +33,9 @@ final class IDOperators implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
   static const IDOperatorsLenses lenses = IDOperatorsLenses();
 
+  static const ZorphyValueDescriptor<IDOperators> descriptor =
+      _IDOperatorsDescriptor._();
+
   static const String eqPointer = '/eq';
 
   static const String in$Pointer = '/in';
@@ -541,4 +544,65 @@ abstract final class IDOperatorsFields {
 
   static IDOperators _setNotIn(IDOperators root, List<String>? value) =>
       root.copyWith(notIn: value);
+}
+
+/// The reflection-free value descriptor for [IDOperators] (arrrrny/zorphy#1167).
+final class _IDOperatorsDescriptor
+    implements ZorphyValueDescriptor<IDOperators> {
+  const _IDOperatorsDescriptor._();
+
+  String get typeName {
+    return 'IDOperators';
+  }
+
+  List<Field<IDOperators, Object?>> get fields {
+    return [
+      Field<IDOperators, Object?>(
+        'eq',
+        (entity) => entity.eq,
+        (entity, value) => entity.copyWith(eq: value as String?),
+      ),
+      Field<IDOperators, Object?>(
+        'in\$',
+        (entity) => entity.in$,
+        (entity, value) => entity.copyWith(in$: value as List<String>?),
+      ),
+      Field<IDOperators, Object?>(
+        'isNull',
+        (entity) => entity.isNull,
+        (entity, value) => entity.copyWith(isNull: value as bool?),
+      ),
+      Field<IDOperators, Object?>(
+        'notEq',
+        (entity) => entity.notEq,
+        (entity, value) => entity.copyWith(notEq: value as String?),
+      ),
+      Field<IDOperators, Object?>(
+        'notIn',
+        (entity) => entity.notIn,
+        (entity, value) => entity.copyWith(notIn: value as List<String>?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(IDOperators entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<IDOperators> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return IDOperators.fromWire(raw, mode: mode);
+  }
+
+  Field<IDOperators, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

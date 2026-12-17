@@ -71,6 +71,9 @@ final class SearchResult
 
   static const SearchResultLenses lenses = SearchResultLenses();
 
+  static const ZorphyValueDescriptor<SearchResult> descriptor =
+      _SearchResultDescriptor._();
+
   static const String inStockPointer = '/inStock';
 
   static const String collectionIdsPointer = '/collectionIds';
@@ -1401,4 +1404,130 @@ abstract final class SearchResultFields {
 
   static SearchResult _setSlug(SearchResult root, String value) =>
       root.copyWith(slug: value);
+}
+
+/// The reflection-free value descriptor for [SearchResult] (arrrrny/zorphy#1167).
+final class _SearchResultDescriptor
+    implements ZorphyValueDescriptor<SearchResult> {
+  const _SearchResultDescriptor._();
+
+  String get typeName {
+    return 'SearchResult';
+  }
+
+  List<Field<SearchResult, Object?>> get fields {
+    return [
+      Field<SearchResult, Object?>(
+        'inStock',
+        (entity) => entity.inStock,
+        (entity, value) => entity.copyWith(inStock: value as bool),
+      ),
+      Field<SearchResult, Object?>(
+        'collectionIds',
+        (entity) => entity.collectionIds,
+        (entity, value) =>
+            entity.copyWith(collectionIds: value as List<String>),
+      ),
+      Field<SearchResult, Object?>(
+        'currencyCode',
+        (entity) => entity.currencyCode,
+        (entity, value) => entity.copyWith(currencyCode: value as CurrencyCode),
+      ),
+      Field<SearchResult, Object?>(
+        'description',
+        (entity) => entity.description,
+        (entity, value) => entity.copyWith(description: value as String),
+      ),
+      Field<SearchResult, Object?>(
+        'facetIds',
+        (entity) => entity.facetIds,
+        (entity, value) => entity.copyWith(facetIds: value as List<String>),
+      ),
+      Field<SearchResult, Object?>(
+        'facetValueIds',
+        (entity) => entity.facetValueIds,
+        (entity, value) =>
+            entity.copyWith(facetValueIds: value as List<String>),
+      ),
+      Field<SearchResult, Object?>(
+        'price',
+        (entity) => entity.price,
+        (entity, value) => entity.copyWith(price: value as SearchResultPrice),
+      ),
+      Field<SearchResult, Object?>(
+        'priceWithTax',
+        (entity) => entity.priceWithTax,
+        (entity, value) =>
+            entity.copyWith(priceWithTax: value as SearchResultPrice),
+      ),
+      Field<SearchResult, Object?>(
+        'productAsset',
+        (entity) => entity.productAsset,
+        (entity, value) =>
+            entity.copyWith(productAsset: value as SearchResultAsset?),
+      ),
+      Field<SearchResult, Object?>(
+        'productId',
+        (entity) => entity.productId,
+        (entity, value) => entity.copyWith(productId: value as String),
+      ),
+      Field<SearchResult, Object?>(
+        'productName',
+        (entity) => entity.productName,
+        (entity, value) => entity.copyWith(productName: value as String),
+      ),
+      Field<SearchResult, Object?>(
+        'productVariantAsset',
+        (entity) => entity.productVariantAsset,
+        (entity, value) =>
+            entity.copyWith(productVariantAsset: value as SearchResultAsset?),
+      ),
+      Field<SearchResult, Object?>(
+        'productVariantId',
+        (entity) => entity.productVariantId,
+        (entity, value) => entity.copyWith(productVariantId: value as String),
+      ),
+      Field<SearchResult, Object?>(
+        'productVariantName',
+        (entity) => entity.productVariantName,
+        (entity, value) => entity.copyWith(productVariantName: value as String),
+      ),
+      Field<SearchResult, Object?>(
+        'score',
+        (entity) => entity.score,
+        (entity, value) => entity.copyWith(score: value as double),
+      ),
+      Field<SearchResult, Object?>(
+        'sku',
+        (entity) => entity.sku,
+        (entity, value) => entity.copyWith(sku: value as String),
+      ),
+      Field<SearchResult, Object?>(
+        'slug',
+        (entity) => entity.slug,
+        (entity, value) => entity.copyWith(slug: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(SearchResult entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<SearchResult> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return SearchResult.fromWire(raw, mode: mode);
+  }
+
+  Field<SearchResult, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

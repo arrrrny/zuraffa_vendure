@@ -16,6 +16,9 @@ final class IneligibleShippingMethodError
   static const IneligibleShippingMethodErrorLenses lenses =
       IneligibleShippingMethodErrorLenses();
 
+  static const ZorphyValueDescriptor<IneligibleShippingMethodError> descriptor =
+      _IneligibleShippingMethodErrorDescriptor._();
+
   static const String errorCodePointer = '/errorCode';
 
   static const String messagePointer = '/message';
@@ -322,4 +325,52 @@ abstract final class IneligibleShippingMethodErrorFields {
     IneligibleShippingMethodError root,
     String value,
   ) => root.copyWith(message: value);
+}
+
+/// The reflection-free value descriptor for [IneligibleShippingMethodError] (arrrrny/zorphy#1167).
+final class _IneligibleShippingMethodErrorDescriptor
+    implements ZorphyValueDescriptor<IneligibleShippingMethodError> {
+  const _IneligibleShippingMethodErrorDescriptor._();
+
+  String get typeName {
+    return 'IneligibleShippingMethodError';
+  }
+
+  List<Field<IneligibleShippingMethodError, Object?>> get fields {
+    return [
+      Field<IneligibleShippingMethodError, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<IneligibleShippingMethodError, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(IneligibleShippingMethodError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<IneligibleShippingMethodError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return IneligibleShippingMethodError.fromWire(raw, mode: mode);
+  }
+
+  Field<IneligibleShippingMethodError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

@@ -339,6 +339,9 @@ final class CustomFieldConfigBooleanCustomFieldConfig extends CustomFieldConfig
   static const CustomFieldConfigBooleanCustomFieldConfigLenses lenses =
       CustomFieldConfigBooleanCustomFieldConfigLenses();
 
+  static const ZorphyValueDescriptor<CustomFieldConfigBooleanCustomFieldConfig>
+  descriptor = _CustomFieldConfigBooleanCustomFieldConfigDescriptor._();
+
   static const String booleanCustomFieldConfigPointer =
       '/booleanCustomFieldConfig';
 
@@ -554,6 +557,9 @@ final class CustomFieldConfigDateTimeCustomFieldConfig extends CustomFieldConfig
 
   static const CustomFieldConfigDateTimeCustomFieldConfigLenses lenses =
       CustomFieldConfigDateTimeCustomFieldConfigLenses();
+
+  static const ZorphyValueDescriptor<CustomFieldConfigDateTimeCustomFieldConfig>
+  descriptor = _CustomFieldConfigDateTimeCustomFieldConfigDescriptor._();
 
   static const String dateTimeCustomFieldConfigPointer =
       '/dateTimeCustomFieldConfig';
@@ -771,6 +777,9 @@ final class CustomFieldConfigFloatCustomFieldConfig extends CustomFieldConfig
   static const CustomFieldConfigFloatCustomFieldConfigLenses lenses =
       CustomFieldConfigFloatCustomFieldConfigLenses();
 
+  static const ZorphyValueDescriptor<CustomFieldConfigFloatCustomFieldConfig>
+  descriptor = _CustomFieldConfigFloatCustomFieldConfigDescriptor._();
+
   static const String floatCustomFieldConfigPointer = '/floatCustomFieldConfig';
 
   CustomFieldConfigFloatCustomFieldConfigCopyWith get copyWith =>
@@ -985,6 +994,9 @@ final class CustomFieldConfigIntCustomFieldConfig extends CustomFieldConfig
   static const CustomFieldConfigIntCustomFieldConfigLenses lenses =
       CustomFieldConfigIntCustomFieldConfigLenses();
 
+  static const ZorphyValueDescriptor<CustomFieldConfigIntCustomFieldConfig>
+  descriptor = _CustomFieldConfigIntCustomFieldConfigDescriptor._();
+
   static const String intCustomFieldConfigPointer = '/intCustomFieldConfig';
 
   CustomFieldConfigIntCustomFieldConfigCopyWith get copyWith =>
@@ -1196,6 +1208,11 @@ final class CustomFieldConfigLocaleStringCustomFieldConfig
 
   static const CustomFieldConfigLocaleStringCustomFieldConfigLenses lenses =
       CustomFieldConfigLocaleStringCustomFieldConfigLenses();
+
+  static const ZorphyValueDescriptor<
+    CustomFieldConfigLocaleStringCustomFieldConfig
+  >
+  descriptor = _CustomFieldConfigLocaleStringCustomFieldConfigDescriptor._();
 
   static const String localeStringCustomFieldConfigPointer =
       '/localeStringCustomFieldConfig';
@@ -1417,6 +1434,11 @@ final class CustomFieldConfigLocaleTextCustomFieldConfig
   static const CustomFieldConfigLocaleTextCustomFieldConfigLenses lenses =
       CustomFieldConfigLocaleTextCustomFieldConfigLenses();
 
+  static const ZorphyValueDescriptor<
+    CustomFieldConfigLocaleTextCustomFieldConfig
+  >
+  descriptor = _CustomFieldConfigLocaleTextCustomFieldConfigDescriptor._();
+
   static const String localeTextCustomFieldConfigPointer =
       '/localeTextCustomFieldConfig';
 
@@ -1630,6 +1652,9 @@ final class CustomFieldConfigRelationCustomFieldConfig extends CustomFieldConfig
 
   static const CustomFieldConfigRelationCustomFieldConfigLenses lenses =
       CustomFieldConfigRelationCustomFieldConfigLenses();
+
+  static const ZorphyValueDescriptor<CustomFieldConfigRelationCustomFieldConfig>
+  descriptor = _CustomFieldConfigRelationCustomFieldConfigDescriptor._();
 
   static const String relationCustomFieldConfigPointer =
       '/relationCustomFieldConfig';
@@ -1847,6 +1872,9 @@ final class CustomFieldConfigStringCustomFieldConfig extends CustomFieldConfig
   static const CustomFieldConfigStringCustomFieldConfigLenses lenses =
       CustomFieldConfigStringCustomFieldConfigLenses();
 
+  static const ZorphyValueDescriptor<CustomFieldConfigStringCustomFieldConfig>
+  descriptor = _CustomFieldConfigStringCustomFieldConfigDescriptor._();
+
   static const String stringCustomFieldConfigPointer =
       '/stringCustomFieldConfig';
 
@@ -2062,6 +2090,9 @@ final class CustomFieldConfigTextCustomFieldConfig extends CustomFieldConfig
 
   static const CustomFieldConfigTextCustomFieldConfigLenses lenses =
       CustomFieldConfigTextCustomFieldConfigLenses();
+
+  static const ZorphyValueDescriptor<CustomFieldConfigTextCustomFieldConfig>
+  descriptor = _CustomFieldConfigTextCustomFieldConfigDescriptor._();
 
   static const String textCustomFieldConfigPointer = '/textCustomFieldConfig';
 
@@ -3365,6 +3396,434 @@ abstract final class CustomFieldConfigTextCustomFieldConfigFields {
     CustomFieldConfigTextCustomFieldConfig root,
     TextCustomFieldConfig value,
   ) => root.copyWith(textCustomFieldConfig: value);
+}
+
+/// The reflection-free value descriptor for [CustomFieldConfigBooleanCustomFieldConfig] (arrrrny/zorphy#1167).
+final class _CustomFieldConfigBooleanCustomFieldConfigDescriptor
+    implements
+        ZorphyValueDescriptor<CustomFieldConfigBooleanCustomFieldConfig> {
+  const _CustomFieldConfigBooleanCustomFieldConfigDescriptor._();
+
+  String get typeName {
+    return 'CustomFieldConfigBooleanCustomFieldConfig';
+  }
+
+  List<Field<CustomFieldConfigBooleanCustomFieldConfig, Object?>> get fields {
+    return [
+      Field<CustomFieldConfigBooleanCustomFieldConfig, Object?>(
+        'booleanCustomFieldConfig',
+        (entity) => entity.booleanCustomFieldConfig,
+        (entity, value) => entity.copyWith(
+          booleanCustomFieldConfig: value as BooleanCustomFieldConfig,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    CustomFieldConfigBooleanCustomFieldConfig entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<CustomFieldConfigBooleanCustomFieldConfig> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return CustomFieldConfigBooleanCustomFieldConfig.fromWire(raw, mode: mode);
+  }
+
+  Field<CustomFieldConfigBooleanCustomFieldConfig, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [CustomFieldConfigDateTimeCustomFieldConfig] (arrrrny/zorphy#1167).
+final class _CustomFieldConfigDateTimeCustomFieldConfigDescriptor
+    implements
+        ZorphyValueDescriptor<CustomFieldConfigDateTimeCustomFieldConfig> {
+  const _CustomFieldConfigDateTimeCustomFieldConfigDescriptor._();
+
+  String get typeName {
+    return 'CustomFieldConfigDateTimeCustomFieldConfig';
+  }
+
+  List<Field<CustomFieldConfigDateTimeCustomFieldConfig, Object?>> get fields {
+    return [
+      Field<CustomFieldConfigDateTimeCustomFieldConfig, Object?>(
+        'dateTimeCustomFieldConfig',
+        (entity) => entity.dateTimeCustomFieldConfig,
+        (entity, value) => entity.copyWith(
+          dateTimeCustomFieldConfig: value as DateTimeCustomFieldConfig,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    CustomFieldConfigDateTimeCustomFieldConfig entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<CustomFieldConfigDateTimeCustomFieldConfig> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return CustomFieldConfigDateTimeCustomFieldConfig.fromWire(raw, mode: mode);
+  }
+
+  Field<CustomFieldConfigDateTimeCustomFieldConfig, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [CustomFieldConfigFloatCustomFieldConfig] (arrrrny/zorphy#1167).
+final class _CustomFieldConfigFloatCustomFieldConfigDescriptor
+    implements ZorphyValueDescriptor<CustomFieldConfigFloatCustomFieldConfig> {
+  const _CustomFieldConfigFloatCustomFieldConfigDescriptor._();
+
+  String get typeName {
+    return 'CustomFieldConfigFloatCustomFieldConfig';
+  }
+
+  List<Field<CustomFieldConfigFloatCustomFieldConfig, Object?>> get fields {
+    return [
+      Field<CustomFieldConfigFloatCustomFieldConfig, Object?>(
+        'floatCustomFieldConfig',
+        (entity) => entity.floatCustomFieldConfig,
+        (entity, value) => entity.copyWith(
+          floatCustomFieldConfig: value as FloatCustomFieldConfig,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(CustomFieldConfigFloatCustomFieldConfig entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<CustomFieldConfigFloatCustomFieldConfig> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return CustomFieldConfigFloatCustomFieldConfig.fromWire(raw, mode: mode);
+  }
+
+  Field<CustomFieldConfigFloatCustomFieldConfig, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [CustomFieldConfigIntCustomFieldConfig] (arrrrny/zorphy#1167).
+final class _CustomFieldConfigIntCustomFieldConfigDescriptor
+    implements ZorphyValueDescriptor<CustomFieldConfigIntCustomFieldConfig> {
+  const _CustomFieldConfigIntCustomFieldConfigDescriptor._();
+
+  String get typeName {
+    return 'CustomFieldConfigIntCustomFieldConfig';
+  }
+
+  List<Field<CustomFieldConfigIntCustomFieldConfig, Object?>> get fields {
+    return [
+      Field<CustomFieldConfigIntCustomFieldConfig, Object?>(
+        'intCustomFieldConfig',
+        (entity) => entity.intCustomFieldConfig,
+        (entity, value) => entity.copyWith(
+          intCustomFieldConfig: value as IntCustomFieldConfig,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(CustomFieldConfigIntCustomFieldConfig entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<CustomFieldConfigIntCustomFieldConfig> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return CustomFieldConfigIntCustomFieldConfig.fromWire(raw, mode: mode);
+  }
+
+  Field<CustomFieldConfigIntCustomFieldConfig, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [CustomFieldConfigLocaleStringCustomFieldConfig] (arrrrny/zorphy#1167).
+final class _CustomFieldConfigLocaleStringCustomFieldConfigDescriptor
+    implements
+        ZorphyValueDescriptor<CustomFieldConfigLocaleStringCustomFieldConfig> {
+  const _CustomFieldConfigLocaleStringCustomFieldConfigDescriptor._();
+
+  String get typeName {
+    return 'CustomFieldConfigLocaleStringCustomFieldConfig';
+  }
+
+  List<Field<CustomFieldConfigLocaleStringCustomFieldConfig, Object?>>
+  get fields {
+    return [
+      Field<CustomFieldConfigLocaleStringCustomFieldConfig, Object?>(
+        'localeStringCustomFieldConfig',
+        (entity) => entity.localeStringCustomFieldConfig,
+        (entity, value) => entity.copyWith(
+          localeStringCustomFieldConfig: value as LocaleStringCustomFieldConfig,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    CustomFieldConfigLocaleStringCustomFieldConfig entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<CustomFieldConfigLocaleStringCustomFieldConfig> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return CustomFieldConfigLocaleStringCustomFieldConfig.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<CustomFieldConfigLocaleStringCustomFieldConfig, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [CustomFieldConfigLocaleTextCustomFieldConfig] (arrrrny/zorphy#1167).
+final class _CustomFieldConfigLocaleTextCustomFieldConfigDescriptor
+    implements
+        ZorphyValueDescriptor<CustomFieldConfigLocaleTextCustomFieldConfig> {
+  const _CustomFieldConfigLocaleTextCustomFieldConfigDescriptor._();
+
+  String get typeName {
+    return 'CustomFieldConfigLocaleTextCustomFieldConfig';
+  }
+
+  List<Field<CustomFieldConfigLocaleTextCustomFieldConfig, Object?>>
+  get fields {
+    return [
+      Field<CustomFieldConfigLocaleTextCustomFieldConfig, Object?>(
+        'localeTextCustomFieldConfig',
+        (entity) => entity.localeTextCustomFieldConfig,
+        (entity, value) => entity.copyWith(
+          localeTextCustomFieldConfig: value as LocaleTextCustomFieldConfig,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    CustomFieldConfigLocaleTextCustomFieldConfig entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<CustomFieldConfigLocaleTextCustomFieldConfig> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return CustomFieldConfigLocaleTextCustomFieldConfig.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<CustomFieldConfigLocaleTextCustomFieldConfig, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [CustomFieldConfigRelationCustomFieldConfig] (arrrrny/zorphy#1167).
+final class _CustomFieldConfigRelationCustomFieldConfigDescriptor
+    implements
+        ZorphyValueDescriptor<CustomFieldConfigRelationCustomFieldConfig> {
+  const _CustomFieldConfigRelationCustomFieldConfigDescriptor._();
+
+  String get typeName {
+    return 'CustomFieldConfigRelationCustomFieldConfig';
+  }
+
+  List<Field<CustomFieldConfigRelationCustomFieldConfig, Object?>> get fields {
+    return [
+      Field<CustomFieldConfigRelationCustomFieldConfig, Object?>(
+        'relationCustomFieldConfig',
+        (entity) => entity.relationCustomFieldConfig,
+        (entity, value) => entity.copyWith(
+          relationCustomFieldConfig: value as RelationCustomFieldConfig,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    CustomFieldConfigRelationCustomFieldConfig entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<CustomFieldConfigRelationCustomFieldConfig> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return CustomFieldConfigRelationCustomFieldConfig.fromWire(raw, mode: mode);
+  }
+
+  Field<CustomFieldConfigRelationCustomFieldConfig, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [CustomFieldConfigStringCustomFieldConfig] (arrrrny/zorphy#1167).
+final class _CustomFieldConfigStringCustomFieldConfigDescriptor
+    implements ZorphyValueDescriptor<CustomFieldConfigStringCustomFieldConfig> {
+  const _CustomFieldConfigStringCustomFieldConfigDescriptor._();
+
+  String get typeName {
+    return 'CustomFieldConfigStringCustomFieldConfig';
+  }
+
+  List<Field<CustomFieldConfigStringCustomFieldConfig, Object?>> get fields {
+    return [
+      Field<CustomFieldConfigStringCustomFieldConfig, Object?>(
+        'stringCustomFieldConfig',
+        (entity) => entity.stringCustomFieldConfig,
+        (entity, value) => entity.copyWith(
+          stringCustomFieldConfig: value as StringCustomFieldConfig,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(CustomFieldConfigStringCustomFieldConfig entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<CustomFieldConfigStringCustomFieldConfig> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return CustomFieldConfigStringCustomFieldConfig.fromWire(raw, mode: mode);
+  }
+
+  Field<CustomFieldConfigStringCustomFieldConfig, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [CustomFieldConfigTextCustomFieldConfig] (arrrrny/zorphy#1167).
+final class _CustomFieldConfigTextCustomFieldConfigDescriptor
+    implements ZorphyValueDescriptor<CustomFieldConfigTextCustomFieldConfig> {
+  const _CustomFieldConfigTextCustomFieldConfigDescriptor._();
+
+  String get typeName {
+    return 'CustomFieldConfigTextCustomFieldConfig';
+  }
+
+  List<Field<CustomFieldConfigTextCustomFieldConfig, Object?>> get fields {
+    return [
+      Field<CustomFieldConfigTextCustomFieldConfig, Object?>(
+        'textCustomFieldConfig',
+        (entity) => entity.textCustomFieldConfig,
+        (entity, value) => entity.copyWith(
+          textCustomFieldConfig: value as TextCustomFieldConfig,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(CustomFieldConfigTextCustomFieldConfig entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<CustomFieldConfigTextCustomFieldConfig> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return CustomFieldConfigTextCustomFieldConfig.fromWire(raw, mode: mode);
+  }
+
+  Field<CustomFieldConfigTextCustomFieldConfig, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }
 
 extension CustomFieldConfigWhenE on CustomFieldConfig {

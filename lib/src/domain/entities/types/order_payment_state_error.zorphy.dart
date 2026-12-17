@@ -16,6 +16,9 @@ final class OrderPaymentStateError
   static const OrderPaymentStateErrorLenses lenses =
       OrderPaymentStateErrorLenses();
 
+  static const ZorphyValueDescriptor<OrderPaymentStateError> descriptor =
+      _OrderPaymentStateErrorDescriptor._();
+
   static const String errorCodePointer = '/errorCode';
 
   static const String messagePointer = '/message';
@@ -317,4 +320,50 @@ abstract final class OrderPaymentStateErrorFields {
     OrderPaymentStateError root,
     String value,
   ) => root.copyWith(message: value);
+}
+
+/// The reflection-free value descriptor for [OrderPaymentStateError] (arrrrny/zorphy#1167).
+final class _OrderPaymentStateErrorDescriptor
+    implements ZorphyValueDescriptor<OrderPaymentStateError> {
+  const _OrderPaymentStateErrorDescriptor._();
+
+  String get typeName {
+    return 'OrderPaymentStateError';
+  }
+
+  List<Field<OrderPaymentStateError, Object?>> get fields {
+    return [
+      Field<OrderPaymentStateError, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<OrderPaymentStateError, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(OrderPaymentStateError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<OrderPaymentStateError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return OrderPaymentStateError.fromWire(raw, mode: mode);
+  }
+
+  Field<OrderPaymentStateError, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

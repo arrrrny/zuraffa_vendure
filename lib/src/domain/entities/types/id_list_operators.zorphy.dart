@@ -10,6 +10,9 @@ final class IDListOperators
 
   static const IDListOperatorsLenses lenses = IDListOperatorsLenses();
 
+  static const ZorphyValueDescriptor<IDListOperators> descriptor =
+      _IDListOperatorsDescriptor._();
+
   static const String inListPointer = '/inList';
 
   IDListOperatorsCopyWith get copyWith => _IDListOperatorsCopyWith(this);
@@ -248,4 +251,45 @@ abstract final class IDListOperatorsFields {
 
   static IDListOperators _setInList(IDListOperators root, String value) =>
       root.copyWith(inList: value);
+}
+
+/// The reflection-free value descriptor for [IDListOperators] (arrrrny/zorphy#1167).
+final class _IDListOperatorsDescriptor
+    implements ZorphyValueDescriptor<IDListOperators> {
+  const _IDListOperatorsDescriptor._();
+
+  String get typeName {
+    return 'IDListOperators';
+  }
+
+  List<Field<IDListOperators, Object?>> get fields {
+    return [
+      Field<IDListOperators, Object?>(
+        'inList',
+        (entity) => entity.inList,
+        (entity, value) => entity.copyWith(inList: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(IDListOperators entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<IDListOperators> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return IDListOperators.fromWire(raw, mode: mode);
+  }
+
+  Field<IDListOperators, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

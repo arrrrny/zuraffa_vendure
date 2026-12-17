@@ -1,0 +1,688 @@
+// dart format width=80
+part of 'verify_customer_account_operation.dart';
+
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
+
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class VerifyCustomerAccountVariables
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const VerifyCustomerAccountVariables.fromTrusted({
+    required this.token,
+    this.password,
+  });
+
+  final String token;
+
+  final String? password;
+
+  static const VerifyCustomerAccountVariablesLenses lenses =
+      VerifyCustomerAccountVariablesLenses();
+
+  static const ZorphyValueDescriptor<VerifyCustomerAccountVariables>
+  descriptor = _VerifyCustomerAccountVariablesDescriptor._();
+
+  static const String tokenPointer = '/token';
+
+  static const String passwordPointer = '/password';
+
+  VerifyCustomerAccountVariablesCopyWith get copyWith =>
+      _VerifyCustomerAccountVariablesCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is VerifyCustomerAccountVariables &&
+        this.token == other.token &&
+        this.password == other.password;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([token, password]);
+
+  @override
+  String toString() =>
+      'VerifyCustomerAccountVariables(token: ${token}, password: ${password})';
+
+  static ZorphyBoundaryResult<VerifyCustomerAccountVariables> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<VerifyCustomerAccountVariables>(
+        targetType: 'VerifyCustomerAccountVariables',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'token', 'password'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_token = rawMap['token'];
+    final String? _token = _boundaryAs<String>(
+      raw_token,
+      tokenPointer,
+      violations,
+    );
+    final Object? raw_password = rawMap['password'];
+    String? _password;
+    if (raw_password != null) {
+      _password = _boundaryAs<String>(
+        raw_password,
+        passwordPointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<VerifyCustomerAccountVariables>(
+        targetType: 'VerifyCustomerAccountVariables',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<VerifyCustomerAccountVariables>(
+      VerifyCustomerAccountVariables.fromTrusted(
+        token: _token!,
+        password: _password,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding VerifyCustomerAccountVariables',
+      );
+    }
+    final map = <String, Object?>{};
+    map['token'] = this.token;
+    final _password = this.password;
+    if (_password != null) {
+      map['password'] = _password;
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<VerifyCustomerAccountVariables> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return VerifyCustomerAccountVariables.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [VerifyCustomerAccountVariables].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<VerifyCustomerAccountVariables, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      tokenPointer => ZorphyLens<VerifyCustomerAccountVariables, Object?>(
+        path: tokenPointer,
+        get: (root) => root.token,
+        set: (root, value) => root.copyWith(token: value as String),
+      ),
+      passwordPointer => ZorphyLens<VerifyCustomerAccountVariables, Object?>(
+        path: passwordPointer,
+        get: (root) => root.password,
+        set: (root, value) => root.copyWith(password: value as String?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class VerifyCustomerAccountVariablesCopyWith {
+  VerifyCustomerAccountVariables call({String? token, String? password});
+}
+
+final class _VerifyCustomerAccountVariablesCopyWith
+    implements VerifyCustomerAccountVariablesCopyWith {
+  const _VerifyCustomerAccountVariablesCopyWith(this._value);
+
+  final VerifyCustomerAccountVariables _value;
+
+  @override
+  VerifyCustomerAccountVariables call({
+    Object? token,
+    Object? password = _sentinel,
+  }) {
+    _value;
+    return VerifyCustomerAccountVariables.fromTrusted(
+      token: token == null ? _value.token : token as String,
+      password: _zorphyCopyWithIdentical(password, _sentinel)
+          ? _value.password
+          : password as String?,
+    );
+  }
+}
+
+class VerifyCustomerAccountVariablesMockData {
+  VerifyCustomerAccountVariablesMockData._();
+
+  static VerifyCustomerAccountVariables single({int seed = 0, int depth = 0}) {
+    return VerifyCustomerAccountVariables.fromTrusted(
+      token: 'token-${seed}',
+      password: 'password-${seed}',
+    );
+  }
+
+  static VerifyCustomerAccountVariables? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<VerifyCustomerAccountVariables> list({int count = 10}) {
+    return List<VerifyCustomerAccountVariables>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+final class VerifyCustomerAccountData
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const VerifyCustomerAccountData.fromTrusted({
+    required this.verifyCustomerAccount,
+  });
+
+  final Object verifyCustomerAccount;
+
+  static const VerifyCustomerAccountDataLenses lenses =
+      VerifyCustomerAccountDataLenses();
+
+  static const ZorphyValueDescriptor<VerifyCustomerAccountData> descriptor =
+      _VerifyCustomerAccountDataDescriptor._();
+
+  static const String verifyCustomerAccountPointer = '/verifyCustomerAccount';
+
+  VerifyCustomerAccountDataCopyWith get copyWith =>
+      _VerifyCustomerAccountDataCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is VerifyCustomerAccountData &&
+        this.verifyCustomerAccount == other.verifyCustomerAccount;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([verifyCustomerAccount]);
+
+  @override
+  String toString() =>
+      'VerifyCustomerAccountData(verifyCustomerAccount: ${verifyCustomerAccount})';
+
+  static ZorphyBoundaryResult<VerifyCustomerAccountData> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<VerifyCustomerAccountData>(
+        targetType: 'VerifyCustomerAccountData',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'verifyCustomerAccount'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_verifyCustomerAccount = rawMap['verifyCustomerAccount'];
+    final Object? _verifyCustomerAccount = _boundaryAs<Object>(
+      raw_verifyCustomerAccount,
+      verifyCustomerAccountPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<VerifyCustomerAccountData>(
+        targetType: 'VerifyCustomerAccountData',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<VerifyCustomerAccountData>(
+      VerifyCustomerAccountData.fromTrusted(
+        verifyCustomerAccount: _verifyCustomerAccount!,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding VerifyCustomerAccountData',
+      );
+    }
+    final map = <String, Object?>{};
+    map['verifyCustomerAccount'] = this.verifyCustomerAccount;
+    return map;
+  }
+
+  static ZorphyBoundaryResult<VerifyCustomerAccountData> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return VerifyCustomerAccountData.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [VerifyCustomerAccountData].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<VerifyCustomerAccountData, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      verifyCustomerAccountPointer =>
+        ZorphyLens<VerifyCustomerAccountData, Object?>(
+          path: verifyCustomerAccountPointer,
+          get: (root) => root.verifyCustomerAccount,
+          set: (root, value) =>
+              root.copyWith(verifyCustomerAccount: value as Object),
+        ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class VerifyCustomerAccountDataCopyWith {
+  VerifyCustomerAccountData call({Object? verifyCustomerAccount});
+}
+
+final class _VerifyCustomerAccountDataCopyWith
+    implements VerifyCustomerAccountDataCopyWith {
+  const _VerifyCustomerAccountDataCopyWith(this._value);
+
+  final VerifyCustomerAccountData _value;
+
+  @override
+  VerifyCustomerAccountData call({Object? verifyCustomerAccount}) {
+    _value;
+    return VerifyCustomerAccountData.fromTrusted(
+      verifyCustomerAccount: verifyCustomerAccount == null
+          ? _value.verifyCustomerAccount
+          : verifyCustomerAccount,
+    );
+  }
+}
+
+class VerifyCustomerAccountDataMockData {
+  VerifyCustomerAccountDataMockData._();
+
+  static VerifyCustomerAccountData single({int seed = 0, int depth = 0}) {
+    throw UnsupportedError(
+      'VerifyCustomerAccountDataMockData has no seedable value: verifyCustomerAccount is Object, which this emitter cannot seed',
+    );
+  }
+
+  static VerifyCustomerAccountData? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<VerifyCustomerAccountData> list({int count = 10}) {
+    return List<VerifyCustomerAccountData>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) {
+    return 'null';
+  }
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) {
+    return value;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [VerifyCustomerAccountVariables] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `VerifyCustomerAccountVariables.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class VerifyCustomerAccountVariablesLenses {
+  const VerifyCustomerAccountVariablesLenses();
+
+  ZorphyLens<VerifyCustomerAccountVariables, String> get token =>
+      const ZorphyLens<VerifyCustomerAccountVariables, String>(
+        path: VerifyCustomerAccountVariables.tokenPointer,
+        get: _getToken,
+        set: _setToken,
+      );
+
+  static String _getToken(VerifyCustomerAccountVariables root) => root.token;
+
+  static VerifyCustomerAccountVariables _setToken(
+    VerifyCustomerAccountVariables root,
+    String value,
+  ) => root.copyWith(token: value);
+
+  ZorphyLens<VerifyCustomerAccountVariables, String?> get password =>
+      const ZorphyLens<VerifyCustomerAccountVariables, String?>(
+        path: VerifyCustomerAccountVariables.passwordPointer,
+        get: _getPassword,
+        set: _setPassword,
+      );
+
+  static String? _getPassword(VerifyCustomerAccountVariables root) =>
+      root.password;
+
+  static VerifyCustomerAccountVariables _setPassword(
+    VerifyCustomerAccountVariables root,
+    String? value,
+  ) => root.copyWith(password: value);
+}
+
+/// Typed lenses over [VerifyCustomerAccountData] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `VerifyCustomerAccountData.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class VerifyCustomerAccountDataLenses {
+  const VerifyCustomerAccountDataLenses();
+
+  ZorphyLens<VerifyCustomerAccountData, Object> get verifyCustomerAccount =>
+      const ZorphyLens<VerifyCustomerAccountData, Object>(
+        path: VerifyCustomerAccountData.verifyCustomerAccountPointer,
+        get: _getVerifyCustomerAccount,
+        set: _setVerifyCustomerAccount,
+      );
+
+  static Object _getVerifyCustomerAccount(VerifyCustomerAccountData root) =>
+      root.verifyCustomerAccount;
+
+  static VerifyCustomerAccountData _setVerifyCustomerAccount(
+    VerifyCustomerAccountData root,
+    Object value,
+  ) => root.copyWith(verifyCustomerAccount: value);
+}
+
+/// Typed field descriptors over [VerifyCustomerAccountVariables] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `VerifyCustomerAccountVariablesFields.all`.
+abstract final class VerifyCustomerAccountVariablesFields {
+  static const ZorphyField<VerifyCustomerAccountVariables, String> token =
+      ZorphyField<VerifyCustomerAccountVariables, String>(
+        name: 'token',
+        jsonKey: 'token',
+        pointer: VerifyCustomerAccountVariables.tokenPointer,
+        get: _getToken,
+        set: _setToken,
+      );
+
+  static const ZorphyField<VerifyCustomerAccountVariables, String?> password =
+      ZorphyField<VerifyCustomerAccountVariables, String?>(
+        name: 'password',
+        jsonKey: 'password',
+        pointer: VerifyCustomerAccountVariables.passwordPointer,
+        get: _getPassword,
+        set: _setPassword,
+      );
+
+  static final List<ZorphyField<VerifyCustomerAccountVariables, Object?>> all =
+      List.unmodifiable([token.asObject, password.asObject]);
+
+  static String _getToken(VerifyCustomerAccountVariables root) => root.token;
+
+  static VerifyCustomerAccountVariables _setToken(
+    VerifyCustomerAccountVariables root,
+    String value,
+  ) => root.copyWith(token: value);
+
+  static String? _getPassword(VerifyCustomerAccountVariables root) =>
+      root.password;
+
+  static VerifyCustomerAccountVariables _setPassword(
+    VerifyCustomerAccountVariables root,
+    String? value,
+  ) => root.copyWith(password: value);
+}
+
+/// Typed field descriptors over [VerifyCustomerAccountData] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `VerifyCustomerAccountDataFields.all`.
+abstract final class VerifyCustomerAccountDataFields {
+  static const ZorphyField<VerifyCustomerAccountData, Object>
+  verifyCustomerAccount = ZorphyField<VerifyCustomerAccountData, Object>(
+    name: 'verifyCustomerAccount',
+    jsonKey: 'verifyCustomerAccount',
+    pointer: VerifyCustomerAccountData.verifyCustomerAccountPointer,
+    get: _getVerifyCustomerAccount,
+    set: _setVerifyCustomerAccount,
+  );
+
+  static final List<ZorphyField<VerifyCustomerAccountData, Object?>> all =
+      List.unmodifiable([verifyCustomerAccount.asObject]);
+
+  static Object _getVerifyCustomerAccount(VerifyCustomerAccountData root) =>
+      root.verifyCustomerAccount;
+
+  static VerifyCustomerAccountData _setVerifyCustomerAccount(
+    VerifyCustomerAccountData root,
+    Object value,
+  ) => root.copyWith(verifyCustomerAccount: value);
+}
+
+/// The reflection-free value descriptor for [VerifyCustomerAccountVariables] (arrrrny/zorphy#1167).
+final class _VerifyCustomerAccountVariablesDescriptor
+    implements ZorphyValueDescriptor<VerifyCustomerAccountVariables> {
+  const _VerifyCustomerAccountVariablesDescriptor._();
+
+  String get typeName {
+    return 'VerifyCustomerAccountVariables';
+  }
+
+  List<Field<VerifyCustomerAccountVariables, Object?>> get fields {
+    return [
+      Field<VerifyCustomerAccountVariables, Object?>(
+        'token',
+        (entity) => entity.token,
+        (entity, value) => entity.copyWith(token: value as String),
+      ),
+      Field<VerifyCustomerAccountVariables, Object?>(
+        'password',
+        (entity) => entity.password,
+        (entity, value) => entity.copyWith(password: value as String?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(VerifyCustomerAccountVariables entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<VerifyCustomerAccountVariables> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return VerifyCustomerAccountVariables.fromWire(raw, mode: mode);
+  }
+
+  Field<VerifyCustomerAccountVariables, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [VerifyCustomerAccountData] (arrrrny/zorphy#1167).
+final class _VerifyCustomerAccountDataDescriptor
+    implements ZorphyValueDescriptor<VerifyCustomerAccountData> {
+  const _VerifyCustomerAccountDataDescriptor._();
+
+  String get typeName {
+    return 'VerifyCustomerAccountData';
+  }
+
+  List<Field<VerifyCustomerAccountData, Object?>> get fields {
+    return [
+      Field<VerifyCustomerAccountData, Object?>(
+        'verifyCustomerAccount',
+        (entity) => entity.verifyCustomerAccount,
+        (entity, value) =>
+            entity.copyWith(verifyCustomerAccount: value as Object),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(VerifyCustomerAccountData entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<VerifyCustomerAccountData> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return VerifyCustomerAccountData.fromWire(raw, mode: mode);
+  }
+
+  Field<VerifyCustomerAccountData, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}

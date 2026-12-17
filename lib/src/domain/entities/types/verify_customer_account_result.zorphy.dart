@@ -288,6 +288,9 @@ final class VerifyCustomerAccountResultCurrentUser
   static const VerifyCustomerAccountResultCurrentUserLenses lenses =
       VerifyCustomerAccountResultCurrentUserLenses();
 
+  static const ZorphyValueDescriptor<VerifyCustomerAccountResultCurrentUser>
+  descriptor = _VerifyCustomerAccountResultCurrentUserDescriptor._();
+
   static const String currentUserPointer = '/currentUser';
 
   VerifyCustomerAccountResultCurrentUserCopyWith get copyWith =>
@@ -492,6 +495,11 @@ final class VerifyCustomerAccountResultMissingPasswordError
 
   static const VerifyCustomerAccountResultMissingPasswordErrorLenses lenses =
       VerifyCustomerAccountResultMissingPasswordErrorLenses();
+
+  static const ZorphyValueDescriptor<
+    VerifyCustomerAccountResultMissingPasswordError
+  >
+  descriptor = _VerifyCustomerAccountResultMissingPasswordErrorDescriptor._();
 
   static const String missingPasswordErrorPointer = '/missingPasswordError';
 
@@ -706,6 +714,12 @@ final class VerifyCustomerAccountResultNativeAuthStrategyError
 
   static const VerifyCustomerAccountResultNativeAuthStrategyErrorLenses lenses =
       VerifyCustomerAccountResultNativeAuthStrategyErrorLenses();
+
+  static const ZorphyValueDescriptor<
+    VerifyCustomerAccountResultNativeAuthStrategyError
+  >
+  descriptor =
+      _VerifyCustomerAccountResultNativeAuthStrategyErrorDescriptor._();
 
   static const String nativeAuthStrategyErrorPointer =
       '/nativeAuthStrategyError';
@@ -933,6 +947,12 @@ final class VerifyCustomerAccountResultPasswordAlreadySetError
   static const VerifyCustomerAccountResultPasswordAlreadySetErrorLenses lenses =
       VerifyCustomerAccountResultPasswordAlreadySetErrorLenses();
 
+  static const ZorphyValueDescriptor<
+    VerifyCustomerAccountResultPasswordAlreadySetError
+  >
+  descriptor =
+      _VerifyCustomerAccountResultPasswordAlreadySetErrorDescriptor._();
+
   static const String passwordAlreadySetErrorPointer =
       '/passwordAlreadySetError';
 
@@ -1159,6 +1179,12 @@ final class VerifyCustomerAccountResultPasswordValidationError
   static const VerifyCustomerAccountResultPasswordValidationErrorLenses lenses =
       VerifyCustomerAccountResultPasswordValidationErrorLenses();
 
+  static const ZorphyValueDescriptor<
+    VerifyCustomerAccountResultPasswordValidationError
+  >
+  descriptor =
+      _VerifyCustomerAccountResultPasswordValidationErrorDescriptor._();
+
   static const String passwordValidationErrorPointer =
       '/passwordValidationError';
 
@@ -1384,6 +1410,12 @@ final class VerifyCustomerAccountResultVerificationTokenExpiredError
 
   static const VerifyCustomerAccountResultVerificationTokenExpiredErrorLenses
   lenses = VerifyCustomerAccountResultVerificationTokenExpiredErrorLenses();
+
+  static const ZorphyValueDescriptor<
+    VerifyCustomerAccountResultVerificationTokenExpiredError
+  >
+  descriptor =
+      _VerifyCustomerAccountResultVerificationTokenExpiredErrorDescriptor._();
 
   static const String verificationTokenExpiredErrorPointer =
       '/verificationTokenExpiredError';
@@ -1624,6 +1656,12 @@ final class VerifyCustomerAccountResultVerificationTokenInvalidError
 
   static const VerifyCustomerAccountResultVerificationTokenInvalidErrorLenses
   lenses = VerifyCustomerAccountResultVerificationTokenInvalidErrorLenses();
+
+  static const ZorphyValueDescriptor<
+    VerifyCustomerAccountResultVerificationTokenInvalidError
+  >
+  descriptor =
+      _VerifyCustomerAccountResultVerificationTokenInvalidErrorDescriptor._();
 
   static const String verificationTokenInvalidErrorPointer =
       '/verificationTokenInvalidError';
@@ -2742,6 +2780,372 @@ abstract final class VerifyCustomerAccountResultVerificationTokenInvalidErrorFie
     VerifyCustomerAccountResultVerificationTokenInvalidError root,
     VerificationTokenInvalidError value,
   ) => root.copyWith(verificationTokenInvalidError: value);
+}
+
+/// The reflection-free value descriptor for [VerifyCustomerAccountResultCurrentUser] (arrrrny/zorphy#1167).
+final class _VerifyCustomerAccountResultCurrentUserDescriptor
+    implements ZorphyValueDescriptor<VerifyCustomerAccountResultCurrentUser> {
+  const _VerifyCustomerAccountResultCurrentUserDescriptor._();
+
+  String get typeName {
+    return 'VerifyCustomerAccountResultCurrentUser';
+  }
+
+  List<Field<VerifyCustomerAccountResultCurrentUser, Object?>> get fields {
+    return [
+      Field<VerifyCustomerAccountResultCurrentUser, Object?>(
+        'currentUser',
+        (entity) => entity.currentUser,
+        (entity, value) => entity.copyWith(currentUser: value as CurrentUser),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(VerifyCustomerAccountResultCurrentUser entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<VerifyCustomerAccountResultCurrentUser> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return VerifyCustomerAccountResultCurrentUser.fromWire(raw, mode: mode);
+  }
+
+  Field<VerifyCustomerAccountResultCurrentUser, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [VerifyCustomerAccountResultMissingPasswordError] (arrrrny/zorphy#1167).
+final class _VerifyCustomerAccountResultMissingPasswordErrorDescriptor
+    implements
+        ZorphyValueDescriptor<VerifyCustomerAccountResultMissingPasswordError> {
+  const _VerifyCustomerAccountResultMissingPasswordErrorDescriptor._();
+
+  String get typeName {
+    return 'VerifyCustomerAccountResultMissingPasswordError';
+  }
+
+  List<Field<VerifyCustomerAccountResultMissingPasswordError, Object?>>
+  get fields {
+    return [
+      Field<VerifyCustomerAccountResultMissingPasswordError, Object?>(
+        'missingPasswordError',
+        (entity) => entity.missingPasswordError,
+        (entity, value) => entity.copyWith(
+          missingPasswordError: value as MissingPasswordError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    VerifyCustomerAccountResultMissingPasswordError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<VerifyCustomerAccountResultMissingPasswordError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return VerifyCustomerAccountResultMissingPasswordError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<VerifyCustomerAccountResultMissingPasswordError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [VerifyCustomerAccountResultNativeAuthStrategyError] (arrrrny/zorphy#1167).
+final class _VerifyCustomerAccountResultNativeAuthStrategyErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          VerifyCustomerAccountResultNativeAuthStrategyError
+        > {
+  const _VerifyCustomerAccountResultNativeAuthStrategyErrorDescriptor._();
+
+  String get typeName {
+    return 'VerifyCustomerAccountResultNativeAuthStrategyError';
+  }
+
+  List<Field<VerifyCustomerAccountResultNativeAuthStrategyError, Object?>>
+  get fields {
+    return [
+      Field<VerifyCustomerAccountResultNativeAuthStrategyError, Object?>(
+        'nativeAuthStrategyError',
+        (entity) => entity.nativeAuthStrategyError,
+        (entity, value) => entity.copyWith(
+          nativeAuthStrategyError: value as NativeAuthStrategyError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    VerifyCustomerAccountResultNativeAuthStrategyError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<VerifyCustomerAccountResultNativeAuthStrategyError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return VerifyCustomerAccountResultNativeAuthStrategyError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<VerifyCustomerAccountResultNativeAuthStrategyError, Object?>?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [VerifyCustomerAccountResultPasswordAlreadySetError] (arrrrny/zorphy#1167).
+final class _VerifyCustomerAccountResultPasswordAlreadySetErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          VerifyCustomerAccountResultPasswordAlreadySetError
+        > {
+  const _VerifyCustomerAccountResultPasswordAlreadySetErrorDescriptor._();
+
+  String get typeName {
+    return 'VerifyCustomerAccountResultPasswordAlreadySetError';
+  }
+
+  List<Field<VerifyCustomerAccountResultPasswordAlreadySetError, Object?>>
+  get fields {
+    return [
+      Field<VerifyCustomerAccountResultPasswordAlreadySetError, Object?>(
+        'passwordAlreadySetError',
+        (entity) => entity.passwordAlreadySetError,
+        (entity, value) => entity.copyWith(
+          passwordAlreadySetError: value as PasswordAlreadySetError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    VerifyCustomerAccountResultPasswordAlreadySetError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<VerifyCustomerAccountResultPasswordAlreadySetError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return VerifyCustomerAccountResultPasswordAlreadySetError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<VerifyCustomerAccountResultPasswordAlreadySetError, Object?>?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [VerifyCustomerAccountResultPasswordValidationError] (arrrrny/zorphy#1167).
+final class _VerifyCustomerAccountResultPasswordValidationErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          VerifyCustomerAccountResultPasswordValidationError
+        > {
+  const _VerifyCustomerAccountResultPasswordValidationErrorDescriptor._();
+
+  String get typeName {
+    return 'VerifyCustomerAccountResultPasswordValidationError';
+  }
+
+  List<Field<VerifyCustomerAccountResultPasswordValidationError, Object?>>
+  get fields {
+    return [
+      Field<VerifyCustomerAccountResultPasswordValidationError, Object?>(
+        'passwordValidationError',
+        (entity) => entity.passwordValidationError,
+        (entity, value) => entity.copyWith(
+          passwordValidationError: value as PasswordValidationError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    VerifyCustomerAccountResultPasswordValidationError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<VerifyCustomerAccountResultPasswordValidationError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return VerifyCustomerAccountResultPasswordValidationError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<VerifyCustomerAccountResultPasswordValidationError, Object?>?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [VerifyCustomerAccountResultVerificationTokenExpiredError] (arrrrny/zorphy#1167).
+final class _VerifyCustomerAccountResultVerificationTokenExpiredErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          VerifyCustomerAccountResultVerificationTokenExpiredError
+        > {
+  const _VerifyCustomerAccountResultVerificationTokenExpiredErrorDescriptor._();
+
+  String get typeName {
+    return 'VerifyCustomerAccountResultVerificationTokenExpiredError';
+  }
+
+  List<Field<VerifyCustomerAccountResultVerificationTokenExpiredError, Object?>>
+  get fields {
+    return [
+      Field<VerifyCustomerAccountResultVerificationTokenExpiredError, Object?>(
+        'verificationTokenExpiredError',
+        (entity) => entity.verificationTokenExpiredError,
+        (entity, value) => entity.copyWith(
+          verificationTokenExpiredError: value as VerificationTokenExpiredError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    VerifyCustomerAccountResultVerificationTokenExpiredError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<VerifyCustomerAccountResultVerificationTokenExpiredError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return VerifyCustomerAccountResultVerificationTokenExpiredError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<VerifyCustomerAccountResultVerificationTokenExpiredError, Object?>?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [VerifyCustomerAccountResultVerificationTokenInvalidError] (arrrrny/zorphy#1167).
+final class _VerifyCustomerAccountResultVerificationTokenInvalidErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          VerifyCustomerAccountResultVerificationTokenInvalidError
+        > {
+  const _VerifyCustomerAccountResultVerificationTokenInvalidErrorDescriptor._();
+
+  String get typeName {
+    return 'VerifyCustomerAccountResultVerificationTokenInvalidError';
+  }
+
+  List<Field<VerifyCustomerAccountResultVerificationTokenInvalidError, Object?>>
+  get fields {
+    return [
+      Field<VerifyCustomerAccountResultVerificationTokenInvalidError, Object?>(
+        'verificationTokenInvalidError',
+        (entity) => entity.verificationTokenInvalidError,
+        (entity, value) => entity.copyWith(
+          verificationTokenInvalidError: value as VerificationTokenInvalidError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    VerifyCustomerAccountResultVerificationTokenInvalidError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<VerifyCustomerAccountResultVerificationTokenInvalidError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return VerifyCustomerAccountResultVerificationTokenInvalidError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<VerifyCustomerAccountResultVerificationTokenInvalidError, Object?>?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }
 
 extension VerifyCustomerAccountResultWhenE on VerifyCustomerAccountResult {

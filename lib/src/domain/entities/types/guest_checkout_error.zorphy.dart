@@ -18,6 +18,9 @@ final class GuestCheckoutError
 
   static const GuestCheckoutErrorLenses lenses = GuestCheckoutErrorLenses();
 
+  static const ZorphyValueDescriptor<GuestCheckoutError> descriptor =
+      _GuestCheckoutErrorDescriptor._();
+
   static const String errorCodePointer = '/errorCode';
 
   static const String errorDetailPointer = '/errorDetail';
@@ -377,4 +380,55 @@ abstract final class GuestCheckoutErrorFields {
     GuestCheckoutError root,
     String value,
   ) => root.copyWith(message: value);
+}
+
+/// The reflection-free value descriptor for [GuestCheckoutError] (arrrrny/zorphy#1167).
+final class _GuestCheckoutErrorDescriptor
+    implements ZorphyValueDescriptor<GuestCheckoutError> {
+  const _GuestCheckoutErrorDescriptor._();
+
+  String get typeName {
+    return 'GuestCheckoutError';
+  }
+
+  List<Field<GuestCheckoutError, Object?>> get fields {
+    return [
+      Field<GuestCheckoutError, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<GuestCheckoutError, Object?>(
+        'errorDetail',
+        (entity) => entity.errorDetail,
+        (entity, value) => entity.copyWith(errorDetail: value as String),
+      ),
+      Field<GuestCheckoutError, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(GuestCheckoutError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<GuestCheckoutError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return GuestCheckoutError.fromWire(raw, mode: mode);
+  }
+
+  Field<GuestCheckoutError, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

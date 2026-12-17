@@ -58,6 +58,9 @@ final class DateTimeCustomFieldConfig
   static const DateTimeCustomFieldConfigLenses lenses =
       DateTimeCustomFieldConfigLenses();
 
+  static const ZorphyValueDescriptor<DateTimeCustomFieldConfig> descriptor =
+      _DateTimeCustomFieldConfigDescriptor._();
+
   static const String descriptionPointer = '/description';
 
   static const String internalPointer = '/internal';
@@ -1064,4 +1067,102 @@ abstract final class DateTimeCustomFieldConfigFields {
     DateTimeCustomFieldConfig root,
     Object? value,
   ) => root.copyWith(ui: value);
+}
+
+/// The reflection-free value descriptor for [DateTimeCustomFieldConfig] (arrrrny/zorphy#1167).
+final class _DateTimeCustomFieldConfigDescriptor
+    implements ZorphyValueDescriptor<DateTimeCustomFieldConfig> {
+  const _DateTimeCustomFieldConfigDescriptor._();
+
+  String get typeName {
+    return 'DateTimeCustomFieldConfig';
+  }
+
+  List<Field<DateTimeCustomFieldConfig, Object?>> get fields {
+    return [
+      Field<DateTimeCustomFieldConfig, Object?>(
+        'description',
+        (entity) => entity.description,
+        (entity, value) =>
+            entity.copyWith(description: value as List<LocalizedString>?),
+      ),
+      Field<DateTimeCustomFieldConfig, Object?>(
+        'internal',
+        (entity) => entity.internal,
+        (entity, value) => entity.copyWith(internal: value as bool?),
+      ),
+      Field<DateTimeCustomFieldConfig, Object?>(
+        'label',
+        (entity) => entity.label,
+        (entity, value) =>
+            entity.copyWith(label: value as List<LocalizedString>?),
+      ),
+      Field<DateTimeCustomFieldConfig, Object?>(
+        'list\$',
+        (entity) => entity.list$,
+        (entity, value) => entity.copyWith(list$: value as bool),
+      ),
+      Field<DateTimeCustomFieldConfig, Object?>(
+        'max',
+        (entity) => entity.max,
+        (entity, value) => entity.copyWith(max: value as String?),
+      ),
+      Field<DateTimeCustomFieldConfig, Object?>(
+        'min',
+        (entity) => entity.min,
+        (entity, value) => entity.copyWith(min: value as String?),
+      ),
+      Field<DateTimeCustomFieldConfig, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as String),
+      ),
+      Field<DateTimeCustomFieldConfig, Object?>(
+        'nullable',
+        (entity) => entity.nullable,
+        (entity, value) => entity.copyWith(nullable: value as bool?),
+      ),
+      Field<DateTimeCustomFieldConfig, Object?>(
+        'readonly',
+        (entity) => entity.readonly,
+        (entity, value) => entity.copyWith(readonly: value as bool?),
+      ),
+      Field<DateTimeCustomFieldConfig, Object?>(
+        'step',
+        (entity) => entity.step,
+        (entity, value) => entity.copyWith(step: value as int?),
+      ),
+      Field<DateTimeCustomFieldConfig, Object?>(
+        'type',
+        (entity) => entity.type,
+        (entity, value) => entity.copyWith(type: value as String),
+      ),
+      Field<DateTimeCustomFieldConfig, Object?>(
+        'ui',
+        (entity) => entity.ui,
+        (entity, value) => entity.copyWith(ui: value),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(DateTimeCustomFieldConfig entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<DateTimeCustomFieldConfig> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return DateTimeCustomFieldConfig.fromWire(raw, mode: mode);
+  }
+
+  Field<DateTimeCustomFieldConfig, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

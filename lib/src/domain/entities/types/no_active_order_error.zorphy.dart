@@ -15,6 +15,9 @@ final class NoActiveOrderError
 
   static const NoActiveOrderErrorLenses lenses = NoActiveOrderErrorLenses();
 
+  static const ZorphyValueDescriptor<NoActiveOrderError> descriptor =
+      _NoActiveOrderErrorDescriptor._();
+
   static const String errorCodePointer = '/errorCode';
 
   static const String messagePointer = '/message';
@@ -312,4 +315,50 @@ abstract final class NoActiveOrderErrorFields {
     NoActiveOrderError root,
     String value,
   ) => root.copyWith(message: value);
+}
+
+/// The reflection-free value descriptor for [NoActiveOrderError] (arrrrny/zorphy#1167).
+final class _NoActiveOrderErrorDescriptor
+    implements ZorphyValueDescriptor<NoActiveOrderError> {
+  const _NoActiveOrderErrorDescriptor._();
+
+  String get typeName {
+    return 'NoActiveOrderError';
+  }
+
+  List<Field<NoActiveOrderError, Object?>> get fields {
+    return [
+      Field<NoActiveOrderError, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<NoActiveOrderError, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(NoActiveOrderError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<NoActiveOrderError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return NoActiveOrderError.fromWire(raw, mode: mode);
+  }
+
+  Field<NoActiveOrderError, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

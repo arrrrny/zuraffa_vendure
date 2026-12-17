@@ -21,6 +21,9 @@ final class BooleanOperators
 
   static const BooleanOperatorsLenses lenses = BooleanOperatorsLenses();
 
+  static const ZorphyValueDescriptor<BooleanOperators> descriptor =
+      _BooleanOperatorsDescriptor._();
+
   static const String eqPointer = '/eq';
 
   static const String isNullPointer = '/isNull';
@@ -311,4 +314,50 @@ abstract final class BooleanOperatorsFields {
 
   static BooleanOperators _setIsNull(BooleanOperators root, bool? value) =>
       root.copyWith(isNull: value);
+}
+
+/// The reflection-free value descriptor for [BooleanOperators] (arrrrny/zorphy#1167).
+final class _BooleanOperatorsDescriptor
+    implements ZorphyValueDescriptor<BooleanOperators> {
+  const _BooleanOperatorsDescriptor._();
+
+  String get typeName {
+    return 'BooleanOperators';
+  }
+
+  List<Field<BooleanOperators, Object?>> get fields {
+    return [
+      Field<BooleanOperators, Object?>(
+        'eq',
+        (entity) => entity.eq,
+        (entity, value) => entity.copyWith(eq: value as bool?),
+      ),
+      Field<BooleanOperators, Object?>(
+        'isNull',
+        (entity) => entity.isNull,
+        (entity, value) => entity.copyWith(isNull: value as bool?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(BooleanOperators entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<BooleanOperators> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return BooleanOperators.fromWire(raw, mode: mode);
+  }
+
+  Field<BooleanOperators, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

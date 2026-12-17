@@ -21,6 +21,9 @@ final class OrderTaxSummary
 
   static const OrderTaxSummaryLenses lenses = OrderTaxSummaryLenses();
 
+  static const ZorphyValueDescriptor<OrderTaxSummary> descriptor =
+      _OrderTaxSummaryDescriptor._();
+
   static const String descriptionPointer = '/description';
 
   static const String taxBasePointer = '/taxBase';
@@ -440,4 +443,60 @@ abstract final class OrderTaxSummaryFields {
 
   static OrderTaxSummary _setTaxTotal(OrderTaxSummary root, double value) =>
       root.copyWith(taxTotal: value);
+}
+
+/// The reflection-free value descriptor for [OrderTaxSummary] (arrrrny/zorphy#1167).
+final class _OrderTaxSummaryDescriptor
+    implements ZorphyValueDescriptor<OrderTaxSummary> {
+  const _OrderTaxSummaryDescriptor._();
+
+  String get typeName {
+    return 'OrderTaxSummary';
+  }
+
+  List<Field<OrderTaxSummary, Object?>> get fields {
+    return [
+      Field<OrderTaxSummary, Object?>(
+        'description',
+        (entity) => entity.description,
+        (entity, value) => entity.copyWith(description: value as String),
+      ),
+      Field<OrderTaxSummary, Object?>(
+        'taxBase',
+        (entity) => entity.taxBase,
+        (entity, value) => entity.copyWith(taxBase: value as double),
+      ),
+      Field<OrderTaxSummary, Object?>(
+        'taxRate',
+        (entity) => entity.taxRate,
+        (entity, value) => entity.copyWith(taxRate: value as double),
+      ),
+      Field<OrderTaxSummary, Object?>(
+        'taxTotal',
+        (entity) => entity.taxTotal,
+        (entity, value) => entity.copyWith(taxTotal: value as double),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(OrderTaxSummary entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<OrderTaxSummary> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return OrderTaxSummary.fromWire(raw, mode: mode);
+  }
+
+  Field<OrderTaxSummary, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

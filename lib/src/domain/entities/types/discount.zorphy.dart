@@ -23,6 +23,9 @@ final class Discount implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
   static const DiscountLenses lenses = DiscountLenses();
 
+  static const ZorphyValueDescriptor<Discount> descriptor =
+      _DiscountDescriptor._();
+
   static const String adjustmentSourcePointer = '/adjustmentSource';
 
   static const String amountPointer = '/amount';
@@ -494,4 +497,64 @@ abstract final class DiscountFields {
 
   static Discount _setType(Discount root, AdjustmentType value) =>
       root.copyWith(type: value);
+}
+
+/// The reflection-free value descriptor for [Discount] (arrrrny/zorphy#1167).
+final class _DiscountDescriptor implements ZorphyValueDescriptor<Discount> {
+  const _DiscountDescriptor._();
+
+  String get typeName {
+    return 'Discount';
+  }
+
+  List<Field<Discount, Object?>> get fields {
+    return [
+      Field<Discount, Object?>(
+        'adjustmentSource',
+        (entity) => entity.adjustmentSource,
+        (entity, value) => entity.copyWith(adjustmentSource: value as String),
+      ),
+      Field<Discount, Object?>(
+        'amount',
+        (entity) => entity.amount,
+        (entity, value) => entity.copyWith(amount: value as double),
+      ),
+      Field<Discount, Object?>(
+        'amountWithTax',
+        (entity) => entity.amountWithTax,
+        (entity, value) => entity.copyWith(amountWithTax: value as double),
+      ),
+      Field<Discount, Object?>(
+        'description',
+        (entity) => entity.description,
+        (entity, value) => entity.copyWith(description: value as String),
+      ),
+      Field<Discount, Object?>(
+        'type',
+        (entity) => entity.type,
+        (entity, value) => entity.copyWith(type: value as AdjustmentType),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(Discount entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<Discount> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return Discount.fromWire(raw, mode: mode);
+  }
+
+  Field<Discount, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

@@ -15,6 +15,9 @@ final class AlreadyLoggedInError
 
   static const AlreadyLoggedInErrorLenses lenses = AlreadyLoggedInErrorLenses();
 
+  static const ZorphyValueDescriptor<AlreadyLoggedInError> descriptor =
+      _AlreadyLoggedInErrorDescriptor._();
+
   static const String errorCodePointer = '/errorCode';
 
   static const String messagePointer = '/message';
@@ -316,4 +319,50 @@ abstract final class AlreadyLoggedInErrorFields {
     AlreadyLoggedInError root,
     String value,
   ) => root.copyWith(message: value);
+}
+
+/// The reflection-free value descriptor for [AlreadyLoggedInError] (arrrrny/zorphy#1167).
+final class _AlreadyLoggedInErrorDescriptor
+    implements ZorphyValueDescriptor<AlreadyLoggedInError> {
+  const _AlreadyLoggedInErrorDescriptor._();
+
+  String get typeName {
+    return 'AlreadyLoggedInError';
+  }
+
+  List<Field<AlreadyLoggedInError, Object?>> get fields {
+    return [
+      Field<AlreadyLoggedInError, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<AlreadyLoggedInError, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(AlreadyLoggedInError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<AlreadyLoggedInError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return AlreadyLoggedInError.fromWire(raw, mode: mode);
+  }
+
+  Field<AlreadyLoggedInError, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

@@ -11,6 +11,9 @@ final class Coordinate implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
   static const CoordinateLenses lenses = CoordinateLenses();
 
+  static const ZorphyValueDescriptor<Coordinate> descriptor =
+      _CoordinateDescriptor._();
+
   static const String xPointer = '/x';
 
   static const String yPointer = '/y';
@@ -285,4 +288,49 @@ abstract final class CoordinateFields {
 
   static Coordinate _setY(Coordinate root, double value) =>
       root.copyWith(y: value);
+}
+
+/// The reflection-free value descriptor for [Coordinate] (arrrrny/zorphy#1167).
+final class _CoordinateDescriptor implements ZorphyValueDescriptor<Coordinate> {
+  const _CoordinateDescriptor._();
+
+  String get typeName {
+    return 'Coordinate';
+  }
+
+  List<Field<Coordinate, Object?>> get fields {
+    return [
+      Field<Coordinate, Object?>(
+        'x',
+        (entity) => entity.x,
+        (entity, value) => entity.copyWith(x: value as double),
+      ),
+      Field<Coordinate, Object?>(
+        'y',
+        (entity) => entity.y,
+        (entity, value) => entity.copyWith(y: value as double),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(Coordinate entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<Coordinate> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return Coordinate.fromWire(raw, mode: mode);
+  }
+
+  Field<Coordinate, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

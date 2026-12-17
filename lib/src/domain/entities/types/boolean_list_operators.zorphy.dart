@@ -10,6 +10,9 @@ final class BooleanListOperators
 
   static const BooleanListOperatorsLenses lenses = BooleanListOperatorsLenses();
 
+  static const ZorphyValueDescriptor<BooleanListOperators> descriptor =
+      _BooleanListOperatorsDescriptor._();
+
   static const String inListPointer = '/inList';
 
   BooleanListOperatorsCopyWith get copyWith =>
@@ -256,4 +259,45 @@ abstract final class BooleanListOperatorsFields {
     BooleanListOperators root,
     bool value,
   ) => root.copyWith(inList: value);
+}
+
+/// The reflection-free value descriptor for [BooleanListOperators] (arrrrny/zorphy#1167).
+final class _BooleanListOperatorsDescriptor
+    implements ZorphyValueDescriptor<BooleanListOperators> {
+  const _BooleanListOperatorsDescriptor._();
+
+  String get typeName {
+    return 'BooleanListOperators';
+  }
+
+  List<Field<BooleanListOperators, Object?>> get fields {
+    return [
+      Field<BooleanListOperators, Object?>(
+        'inList',
+        (entity) => entity.inList,
+        (entity, value) => entity.copyWith(inList: value as bool),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(BooleanListOperators entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<BooleanListOperators> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return BooleanListOperators.fromWire(raw, mode: mode);
+  }
+
+  Field<BooleanListOperators, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

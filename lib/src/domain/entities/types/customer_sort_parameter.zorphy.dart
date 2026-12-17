@@ -43,6 +43,9 @@ final class CustomerSortParameter
   static const CustomerSortParameterLenses lenses =
       CustomerSortParameterLenses();
 
+  static const ZorphyValueDescriptor<CustomerSortParameter> descriptor =
+      _CustomerSortParameterDescriptor._();
+
   static const String createdAtPointer = '/createdAt';
 
   static const String emailAddressPointer = '/emailAddress';
@@ -738,4 +741,80 @@ abstract final class CustomerSortParameterFields {
     CustomerSortParameter root,
     SortOrder? value,
   ) => root.copyWith(updatedAt: value);
+}
+
+/// The reflection-free value descriptor for [CustomerSortParameter] (arrrrny/zorphy#1167).
+final class _CustomerSortParameterDescriptor
+    implements ZorphyValueDescriptor<CustomerSortParameter> {
+  const _CustomerSortParameterDescriptor._();
+
+  String get typeName {
+    return 'CustomerSortParameter';
+  }
+
+  List<Field<CustomerSortParameter, Object?>> get fields {
+    return [
+      Field<CustomerSortParameter, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as SortOrder?),
+      ),
+      Field<CustomerSortParameter, Object?>(
+        'emailAddress',
+        (entity) => entity.emailAddress,
+        (entity, value) => entity.copyWith(emailAddress: value as SortOrder?),
+      ),
+      Field<CustomerSortParameter, Object?>(
+        'firstName',
+        (entity) => entity.firstName,
+        (entity, value) => entity.copyWith(firstName: value as SortOrder?),
+      ),
+      Field<CustomerSortParameter, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as SortOrder?),
+      ),
+      Field<CustomerSortParameter, Object?>(
+        'lastName',
+        (entity) => entity.lastName,
+        (entity, value) => entity.copyWith(lastName: value as SortOrder?),
+      ),
+      Field<CustomerSortParameter, Object?>(
+        'phoneNumber',
+        (entity) => entity.phoneNumber,
+        (entity, value) => entity.copyWith(phoneNumber: value as SortOrder?),
+      ),
+      Field<CustomerSortParameter, Object?>(
+        'title',
+        (entity) => entity.title,
+        (entity, value) => entity.copyWith(title: value as SortOrder?),
+      ),
+      Field<CustomerSortParameter, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as SortOrder?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(CustomerSortParameter entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<CustomerSortParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return CustomerSortParameter.fromWire(raw, mode: mode);
+  }
+
+  Field<CustomerSortParameter, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

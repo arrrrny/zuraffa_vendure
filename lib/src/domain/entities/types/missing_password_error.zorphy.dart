@@ -15,6 +15,9 @@ final class MissingPasswordError
 
   static const MissingPasswordErrorLenses lenses = MissingPasswordErrorLenses();
 
+  static const ZorphyValueDescriptor<MissingPasswordError> descriptor =
+      _MissingPasswordErrorDescriptor._();
+
   static const String errorCodePointer = '/errorCode';
 
   static const String messagePointer = '/message';
@@ -316,4 +319,50 @@ abstract final class MissingPasswordErrorFields {
     MissingPasswordError root,
     String value,
   ) => root.copyWith(message: value);
+}
+
+/// The reflection-free value descriptor for [MissingPasswordError] (arrrrny/zorphy#1167).
+final class _MissingPasswordErrorDescriptor
+    implements ZorphyValueDescriptor<MissingPasswordError> {
+  const _MissingPasswordErrorDescriptor._();
+
+  String get typeName {
+    return 'MissingPasswordError';
+  }
+
+  List<Field<MissingPasswordError, Object?>> get fields {
+    return [
+      Field<MissingPasswordError, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<MissingPasswordError, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(MissingPasswordError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<MissingPasswordError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return MissingPasswordError.fromWire(raw, mode: mode);
+  }
+
+  Field<MissingPasswordError, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

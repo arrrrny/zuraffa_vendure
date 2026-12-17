@@ -57,6 +57,9 @@ final class OrderSortParameter
 
   static const OrderSortParameterLenses lenses = OrderSortParameterLenses();
 
+  static const ZorphyValueDescriptor<OrderSortParameter> descriptor =
+      _OrderSortParameterDescriptor._();
+
   static const String codePointer = '/code';
 
   static const String createdAtPointer = '/createdAt';
@@ -1062,4 +1065,107 @@ abstract final class OrderSortParameterFields {
     OrderSortParameter root,
     SortOrder? value,
   ) => root.copyWith(updatedAt: value);
+}
+
+/// The reflection-free value descriptor for [OrderSortParameter] (arrrrny/zorphy#1167).
+final class _OrderSortParameterDescriptor
+    implements ZorphyValueDescriptor<OrderSortParameter> {
+  const _OrderSortParameterDescriptor._();
+
+  String get typeName {
+    return 'OrderSortParameter';
+  }
+
+  List<Field<OrderSortParameter, Object?>> get fields {
+    return [
+      Field<OrderSortParameter, Object?>(
+        'code',
+        (entity) => entity.code,
+        (entity, value) => entity.copyWith(code: value as SortOrder?),
+      ),
+      Field<OrderSortParameter, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as SortOrder?),
+      ),
+      Field<OrderSortParameter, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as SortOrder?),
+      ),
+      Field<OrderSortParameter, Object?>(
+        'orderPlacedAt',
+        (entity) => entity.orderPlacedAt,
+        (entity, value) => entity.copyWith(orderPlacedAt: value as SortOrder?),
+      ),
+      Field<OrderSortParameter, Object?>(
+        'shipping',
+        (entity) => entity.shipping,
+        (entity, value) => entity.copyWith(shipping: value as SortOrder?),
+      ),
+      Field<OrderSortParameter, Object?>(
+        'shippingWithTax',
+        (entity) => entity.shippingWithTax,
+        (entity, value) =>
+            entity.copyWith(shippingWithTax: value as SortOrder?),
+      ),
+      Field<OrderSortParameter, Object?>(
+        'state',
+        (entity) => entity.state,
+        (entity, value) => entity.copyWith(state: value as SortOrder?),
+      ),
+      Field<OrderSortParameter, Object?>(
+        'subTotal',
+        (entity) => entity.subTotal,
+        (entity, value) => entity.copyWith(subTotal: value as SortOrder?),
+      ),
+      Field<OrderSortParameter, Object?>(
+        'subTotalWithTax',
+        (entity) => entity.subTotalWithTax,
+        (entity, value) =>
+            entity.copyWith(subTotalWithTax: value as SortOrder?),
+      ),
+      Field<OrderSortParameter, Object?>(
+        'total',
+        (entity) => entity.total,
+        (entity, value) => entity.copyWith(total: value as SortOrder?),
+      ),
+      Field<OrderSortParameter, Object?>(
+        'totalQuantity',
+        (entity) => entity.totalQuantity,
+        (entity, value) => entity.copyWith(totalQuantity: value as SortOrder?),
+      ),
+      Field<OrderSortParameter, Object?>(
+        'totalWithTax',
+        (entity) => entity.totalWithTax,
+        (entity, value) => entity.copyWith(totalWithTax: value as SortOrder?),
+      ),
+      Field<OrderSortParameter, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as SortOrder?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(OrderSortParameter entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<OrderSortParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return OrderSortParameter.fromWire(raw, mode: mode);
+  }
+
+  Field<OrderSortParameter, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

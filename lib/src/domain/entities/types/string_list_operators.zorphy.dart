@@ -10,6 +10,9 @@ final class StringListOperators
 
   static const StringListOperatorsLenses lenses = StringListOperatorsLenses();
 
+  static const ZorphyValueDescriptor<StringListOperators> descriptor =
+      _StringListOperatorsDescriptor._();
+
   static const String inListPointer = '/inList';
 
   StringListOperatorsCopyWith get copyWith =>
@@ -254,4 +257,45 @@ abstract final class StringListOperatorsFields {
     StringListOperators root,
     String value,
   ) => root.copyWith(inList: value);
+}
+
+/// The reflection-free value descriptor for [StringListOperators] (arrrrny/zorphy#1167).
+final class _StringListOperatorsDescriptor
+    implements ZorphyValueDescriptor<StringListOperators> {
+  const _StringListOperatorsDescriptor._();
+
+  String get typeName {
+    return 'StringListOperators';
+  }
+
+  List<Field<StringListOperators, Object?>> get fields {
+    return [
+      Field<StringListOperators, Object?>(
+        'inList',
+        (entity) => entity.inList,
+        (entity, value) => entity.copyWith(inList: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(StringListOperators entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<StringListOperators> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return StringListOperators.fromWire(raw, mode: mode);
+  }
+
+  Field<StringListOperators, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

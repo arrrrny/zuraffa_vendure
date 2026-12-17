@@ -15,6 +15,9 @@ final class HistoryEntryList
 
   static const HistoryEntryListLenses lenses = HistoryEntryListLenses();
 
+  static const ZorphyValueDescriptor<HistoryEntryList> descriptor =
+      _HistoryEntryListDescriptor._();
+
   static const String itemsPointer = '/items';
 
   static const String totalItemsPointer = '/totalItems';
@@ -389,4 +392,50 @@ abstract final class HistoryEntryListFields {
 
   static HistoryEntryList _setTotalItems(HistoryEntryList root, int value) =>
       root.copyWith(totalItems: value);
+}
+
+/// The reflection-free value descriptor for [HistoryEntryList] (arrrrny/zorphy#1167).
+final class _HistoryEntryListDescriptor
+    implements ZorphyValueDescriptor<HistoryEntryList> {
+  const _HistoryEntryListDescriptor._();
+
+  String get typeName {
+    return 'HistoryEntryList';
+  }
+
+  List<Field<HistoryEntryList, Object?>> get fields {
+    return [
+      Field<HistoryEntryList, Object?>(
+        'items',
+        (entity) => entity.items,
+        (entity, value) => entity.copyWith(items: value as List<HistoryEntry>),
+      ),
+      Field<HistoryEntryList, Object?>(
+        'totalItems',
+        (entity) => entity.totalItems,
+        (entity, value) => entity.copyWith(totalItems: value as int),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(HistoryEntryList entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<HistoryEntryList> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return HistoryEntryList.fromWire(raw, mode: mode);
+  }
+
+  Field<HistoryEntryList, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

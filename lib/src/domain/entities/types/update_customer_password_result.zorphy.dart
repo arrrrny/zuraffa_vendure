@@ -191,6 +191,12 @@ final class UpdateCustomerPasswordResultInvalidCredentialsError
   static const UpdateCustomerPasswordResultInvalidCredentialsErrorLenses
   lenses = UpdateCustomerPasswordResultInvalidCredentialsErrorLenses();
 
+  static const ZorphyValueDescriptor<
+    UpdateCustomerPasswordResultInvalidCredentialsError
+  >
+  descriptor =
+      _UpdateCustomerPasswordResultInvalidCredentialsErrorDescriptor._();
+
   static const String invalidCredentialsErrorPointer =
       '/invalidCredentialsError';
 
@@ -419,6 +425,12 @@ final class UpdateCustomerPasswordResultNativeAuthStrategyError
 
   static const UpdateCustomerPasswordResultNativeAuthStrategyErrorLenses
   lenses = UpdateCustomerPasswordResultNativeAuthStrategyErrorLenses();
+
+  static const ZorphyValueDescriptor<
+    UpdateCustomerPasswordResultNativeAuthStrategyError
+  >
+  descriptor =
+      _UpdateCustomerPasswordResultNativeAuthStrategyErrorDescriptor._();
 
   static const String nativeAuthStrategyErrorPointer =
       '/nativeAuthStrategyError';
@@ -649,6 +661,12 @@ final class UpdateCustomerPasswordResultPasswordValidationError
   static const UpdateCustomerPasswordResultPasswordValidationErrorLenses
   lenses = UpdateCustomerPasswordResultPasswordValidationErrorLenses();
 
+  static const ZorphyValueDescriptor<
+    UpdateCustomerPasswordResultPasswordValidationError
+  >
+  descriptor =
+      _UpdateCustomerPasswordResultPasswordValidationErrorDescriptor._();
+
   static const String passwordValidationErrorPointer =
       '/passwordValidationError';
 
@@ -877,6 +895,9 @@ final class UpdateCustomerPasswordResultSuccess
 
   static const UpdateCustomerPasswordResultSuccessLenses lenses =
       UpdateCustomerPasswordResultSuccessLenses();
+
+  static const ZorphyValueDescriptor<UpdateCustomerPasswordResultSuccess>
+  descriptor = _UpdateCustomerPasswordResultSuccessDescriptor._();
 
   static const String successPointer = '/success';
 
@@ -1582,6 +1603,211 @@ abstract final class UpdateCustomerPasswordResultSuccessFields {
     UpdateCustomerPasswordResultSuccess root,
     Success value,
   ) => root.copyWith(success: value);
+}
+
+/// The reflection-free value descriptor for [UpdateCustomerPasswordResultInvalidCredentialsError] (arrrrny/zorphy#1167).
+final class _UpdateCustomerPasswordResultInvalidCredentialsErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          UpdateCustomerPasswordResultInvalidCredentialsError
+        > {
+  const _UpdateCustomerPasswordResultInvalidCredentialsErrorDescriptor._();
+
+  String get typeName {
+    return 'UpdateCustomerPasswordResultInvalidCredentialsError';
+  }
+
+  List<Field<UpdateCustomerPasswordResultInvalidCredentialsError, Object?>>
+  get fields {
+    return [
+      Field<UpdateCustomerPasswordResultInvalidCredentialsError, Object?>(
+        'invalidCredentialsError',
+        (entity) => entity.invalidCredentialsError,
+        (entity, value) => entity.copyWith(
+          invalidCredentialsError: value as InvalidCredentialsError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    UpdateCustomerPasswordResultInvalidCredentialsError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<UpdateCustomerPasswordResultInvalidCredentialsError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return UpdateCustomerPasswordResultInvalidCredentialsError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<UpdateCustomerPasswordResultInvalidCredentialsError, Object?>?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [UpdateCustomerPasswordResultNativeAuthStrategyError] (arrrrny/zorphy#1167).
+final class _UpdateCustomerPasswordResultNativeAuthStrategyErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          UpdateCustomerPasswordResultNativeAuthStrategyError
+        > {
+  const _UpdateCustomerPasswordResultNativeAuthStrategyErrorDescriptor._();
+
+  String get typeName {
+    return 'UpdateCustomerPasswordResultNativeAuthStrategyError';
+  }
+
+  List<Field<UpdateCustomerPasswordResultNativeAuthStrategyError, Object?>>
+  get fields {
+    return [
+      Field<UpdateCustomerPasswordResultNativeAuthStrategyError, Object?>(
+        'nativeAuthStrategyError',
+        (entity) => entity.nativeAuthStrategyError,
+        (entity, value) => entity.copyWith(
+          nativeAuthStrategyError: value as NativeAuthStrategyError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    UpdateCustomerPasswordResultNativeAuthStrategyError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<UpdateCustomerPasswordResultNativeAuthStrategyError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return UpdateCustomerPasswordResultNativeAuthStrategyError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<UpdateCustomerPasswordResultNativeAuthStrategyError, Object?>?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [UpdateCustomerPasswordResultPasswordValidationError] (arrrrny/zorphy#1167).
+final class _UpdateCustomerPasswordResultPasswordValidationErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          UpdateCustomerPasswordResultPasswordValidationError
+        > {
+  const _UpdateCustomerPasswordResultPasswordValidationErrorDescriptor._();
+
+  String get typeName {
+    return 'UpdateCustomerPasswordResultPasswordValidationError';
+  }
+
+  List<Field<UpdateCustomerPasswordResultPasswordValidationError, Object?>>
+  get fields {
+    return [
+      Field<UpdateCustomerPasswordResultPasswordValidationError, Object?>(
+        'passwordValidationError',
+        (entity) => entity.passwordValidationError,
+        (entity, value) => entity.copyWith(
+          passwordValidationError: value as PasswordValidationError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    UpdateCustomerPasswordResultPasswordValidationError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<UpdateCustomerPasswordResultPasswordValidationError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return UpdateCustomerPasswordResultPasswordValidationError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<UpdateCustomerPasswordResultPasswordValidationError, Object?>?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [UpdateCustomerPasswordResultSuccess] (arrrrny/zorphy#1167).
+final class _UpdateCustomerPasswordResultSuccessDescriptor
+    implements ZorphyValueDescriptor<UpdateCustomerPasswordResultSuccess> {
+  const _UpdateCustomerPasswordResultSuccessDescriptor._();
+
+  String get typeName {
+    return 'UpdateCustomerPasswordResultSuccess';
+  }
+
+  List<Field<UpdateCustomerPasswordResultSuccess, Object?>> get fields {
+    return [
+      Field<UpdateCustomerPasswordResultSuccess, Object?>(
+        'success',
+        (entity) => entity.success,
+        (entity, value) => entity.copyWith(success: value as Success),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(UpdateCustomerPasswordResultSuccess entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<UpdateCustomerPasswordResultSuccess> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return UpdateCustomerPasswordResultSuccess.fromWire(raw, mode: mode);
+  }
+
+  Field<UpdateCustomerPasswordResultSuccess, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }
 
 extension UpdateCustomerPasswordResultWhenE on UpdateCustomerPasswordResult {

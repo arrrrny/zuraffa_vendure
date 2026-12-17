@@ -16,6 +16,9 @@ final class ConfigurableOperationInput
   static const ConfigurableOperationInputLenses lenses =
       ConfigurableOperationInputLenses();
 
+  static const ZorphyValueDescriptor<ConfigurableOperationInput> descriptor =
+      _ConfigurableOperationInputDescriptor._();
+
   static const String argumentsPointer = '/arguments';
 
   static const String codePointer = '/code';
@@ -417,4 +420,51 @@ abstract final class ConfigurableOperationInputFields {
     ConfigurableOperationInput root,
     String value,
   ) => root.copyWith(code: value);
+}
+
+/// The reflection-free value descriptor for [ConfigurableOperationInput] (arrrrny/zorphy#1167).
+final class _ConfigurableOperationInputDescriptor
+    implements ZorphyValueDescriptor<ConfigurableOperationInput> {
+  const _ConfigurableOperationInputDescriptor._();
+
+  String get typeName {
+    return 'ConfigurableOperationInput';
+  }
+
+  List<Field<ConfigurableOperationInput, Object?>> get fields {
+    return [
+      Field<ConfigurableOperationInput, Object?>(
+        'arguments',
+        (entity) => entity.arguments,
+        (entity, value) =>
+            entity.copyWith(arguments: value as List<ConfigArgInput>),
+      ),
+      Field<ConfigurableOperationInput, Object?>(
+        'code',
+        (entity) => entity.code,
+        (entity, value) => entity.copyWith(code: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(ConfigurableOperationInput entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ConfigurableOperationInput> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ConfigurableOperationInput.fromWire(raw, mode: mode);
+  }
+
+  Field<ConfigurableOperationInput, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

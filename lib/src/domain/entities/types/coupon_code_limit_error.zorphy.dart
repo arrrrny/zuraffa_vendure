@@ -21,6 +21,9 @@ final class CouponCodeLimitError
 
   static const CouponCodeLimitErrorLenses lenses = CouponCodeLimitErrorLenses();
 
+  static const ZorphyValueDescriptor<CouponCodeLimitError> descriptor =
+      _CouponCodeLimitErrorDescriptor._();
+
   static const String couponCodePointer = '/couponCode';
 
   static const String errorCodePointer = '/errorCode';
@@ -430,4 +433,60 @@ abstract final class CouponCodeLimitErrorFields {
     CouponCodeLimitError root,
     String value,
   ) => root.copyWith(message: value);
+}
+
+/// The reflection-free value descriptor for [CouponCodeLimitError] (arrrrny/zorphy#1167).
+final class _CouponCodeLimitErrorDescriptor
+    implements ZorphyValueDescriptor<CouponCodeLimitError> {
+  const _CouponCodeLimitErrorDescriptor._();
+
+  String get typeName {
+    return 'CouponCodeLimitError';
+  }
+
+  List<Field<CouponCodeLimitError, Object?>> get fields {
+    return [
+      Field<CouponCodeLimitError, Object?>(
+        'couponCode',
+        (entity) => entity.couponCode,
+        (entity, value) => entity.copyWith(couponCode: value as String),
+      ),
+      Field<CouponCodeLimitError, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<CouponCodeLimitError, Object?>(
+        'limit',
+        (entity) => entity.limit,
+        (entity, value) => entity.copyWith(limit: value as int),
+      ),
+      Field<CouponCodeLimitError, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(CouponCodeLimitError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<CouponCodeLimitError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return CouponCodeLimitError.fromWire(raw, mode: mode);
+  }
+
+  Field<CouponCodeLimitError, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

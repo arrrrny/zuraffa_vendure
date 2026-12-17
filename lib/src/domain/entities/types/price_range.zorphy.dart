@@ -11,6 +11,9 @@ final class PriceRange implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
   static const PriceRangeLenses lenses = PriceRangeLenses();
 
+  static const ZorphyValueDescriptor<PriceRange> descriptor =
+      _PriceRangeDescriptor._();
+
   static const String maxPointer = '/max';
 
   static const String minPointer = '/min';
@@ -291,4 +294,49 @@ abstract final class PriceRangeFields {
 
   static PriceRange _setMin(PriceRange root, double value) =>
       root.copyWith(min: value);
+}
+
+/// The reflection-free value descriptor for [PriceRange] (arrrrny/zorphy#1167).
+final class _PriceRangeDescriptor implements ZorphyValueDescriptor<PriceRange> {
+  const _PriceRangeDescriptor._();
+
+  String get typeName {
+    return 'PriceRange';
+  }
+
+  List<Field<PriceRange, Object?>> get fields {
+    return [
+      Field<PriceRange, Object?>(
+        'max',
+        (entity) => entity.max,
+        (entity, value) => entity.copyWith(max: value as double),
+      ),
+      Field<PriceRange, Object?>(
+        'min',
+        (entity) => entity.min,
+        (entity, value) => entity.copyWith(min: value as double),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(PriceRange entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<PriceRange> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return PriceRange.fromWire(raw, mode: mode);
+  }
+
+  Field<PriceRange, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

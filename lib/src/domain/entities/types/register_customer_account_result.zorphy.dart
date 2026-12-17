@@ -190,6 +190,11 @@ final class RegisterCustomerAccountResultMissingPasswordError
   static const RegisterCustomerAccountResultMissingPasswordErrorLenses lenses =
       RegisterCustomerAccountResultMissingPasswordErrorLenses();
 
+  static const ZorphyValueDescriptor<
+    RegisterCustomerAccountResultMissingPasswordError
+  >
+  descriptor = _RegisterCustomerAccountResultMissingPasswordErrorDescriptor._();
+
   static const String missingPasswordErrorPointer = '/missingPasswordError';
 
   RegisterCustomerAccountResultMissingPasswordErrorCopyWith get copyWith =>
@@ -403,6 +408,12 @@ final class RegisterCustomerAccountResultNativeAuthStrategyError
 
   static const RegisterCustomerAccountResultNativeAuthStrategyErrorLenses
   lenses = RegisterCustomerAccountResultNativeAuthStrategyErrorLenses();
+
+  static const ZorphyValueDescriptor<
+    RegisterCustomerAccountResultNativeAuthStrategyError
+  >
+  descriptor =
+      _RegisterCustomerAccountResultNativeAuthStrategyErrorDescriptor._();
 
   static const String nativeAuthStrategyErrorPointer =
       '/nativeAuthStrategyError';
@@ -633,6 +644,12 @@ final class RegisterCustomerAccountResultPasswordValidationError
   static const RegisterCustomerAccountResultPasswordValidationErrorLenses
   lenses = RegisterCustomerAccountResultPasswordValidationErrorLenses();
 
+  static const ZorphyValueDescriptor<
+    RegisterCustomerAccountResultPasswordValidationError
+  >
+  descriptor =
+      _RegisterCustomerAccountResultPasswordValidationErrorDescriptor._();
+
   static const String passwordValidationErrorPointer =
       '/passwordValidationError';
 
@@ -861,6 +878,9 @@ final class RegisterCustomerAccountResultSuccess
 
   static const RegisterCustomerAccountResultSuccessLenses lenses =
       RegisterCustomerAccountResultSuccessLenses();
+
+  static const ZorphyValueDescriptor<RegisterCustomerAccountResultSuccess>
+  descriptor = _RegisterCustomerAccountResultSuccessDescriptor._();
 
   static const String successPointer = '/success';
 
@@ -1566,6 +1586,211 @@ abstract final class RegisterCustomerAccountResultSuccessFields {
     RegisterCustomerAccountResultSuccess root,
     Success value,
   ) => root.copyWith(success: value);
+}
+
+/// The reflection-free value descriptor for [RegisterCustomerAccountResultMissingPasswordError] (arrrrny/zorphy#1167).
+final class _RegisterCustomerAccountResultMissingPasswordErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          RegisterCustomerAccountResultMissingPasswordError
+        > {
+  const _RegisterCustomerAccountResultMissingPasswordErrorDescriptor._();
+
+  String get typeName {
+    return 'RegisterCustomerAccountResultMissingPasswordError';
+  }
+
+  List<Field<RegisterCustomerAccountResultMissingPasswordError, Object?>>
+  get fields {
+    return [
+      Field<RegisterCustomerAccountResultMissingPasswordError, Object?>(
+        'missingPasswordError',
+        (entity) => entity.missingPasswordError,
+        (entity, value) => entity.copyWith(
+          missingPasswordError: value as MissingPasswordError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    RegisterCustomerAccountResultMissingPasswordError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<RegisterCustomerAccountResultMissingPasswordError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return RegisterCustomerAccountResultMissingPasswordError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<RegisterCustomerAccountResultMissingPasswordError, Object?>?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [RegisterCustomerAccountResultNativeAuthStrategyError] (arrrrny/zorphy#1167).
+final class _RegisterCustomerAccountResultNativeAuthStrategyErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          RegisterCustomerAccountResultNativeAuthStrategyError
+        > {
+  const _RegisterCustomerAccountResultNativeAuthStrategyErrorDescriptor._();
+
+  String get typeName {
+    return 'RegisterCustomerAccountResultNativeAuthStrategyError';
+  }
+
+  List<Field<RegisterCustomerAccountResultNativeAuthStrategyError, Object?>>
+  get fields {
+    return [
+      Field<RegisterCustomerAccountResultNativeAuthStrategyError, Object?>(
+        'nativeAuthStrategyError',
+        (entity) => entity.nativeAuthStrategyError,
+        (entity, value) => entity.copyWith(
+          nativeAuthStrategyError: value as NativeAuthStrategyError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    RegisterCustomerAccountResultNativeAuthStrategyError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<RegisterCustomerAccountResultNativeAuthStrategyError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return RegisterCustomerAccountResultNativeAuthStrategyError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<RegisterCustomerAccountResultNativeAuthStrategyError, Object?>?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [RegisterCustomerAccountResultPasswordValidationError] (arrrrny/zorphy#1167).
+final class _RegisterCustomerAccountResultPasswordValidationErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          RegisterCustomerAccountResultPasswordValidationError
+        > {
+  const _RegisterCustomerAccountResultPasswordValidationErrorDescriptor._();
+
+  String get typeName {
+    return 'RegisterCustomerAccountResultPasswordValidationError';
+  }
+
+  List<Field<RegisterCustomerAccountResultPasswordValidationError, Object?>>
+  get fields {
+    return [
+      Field<RegisterCustomerAccountResultPasswordValidationError, Object?>(
+        'passwordValidationError',
+        (entity) => entity.passwordValidationError,
+        (entity, value) => entity.copyWith(
+          passwordValidationError: value as PasswordValidationError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    RegisterCustomerAccountResultPasswordValidationError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<RegisterCustomerAccountResultPasswordValidationError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return RegisterCustomerAccountResultPasswordValidationError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<RegisterCustomerAccountResultPasswordValidationError, Object?>?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [RegisterCustomerAccountResultSuccess] (arrrrny/zorphy#1167).
+final class _RegisterCustomerAccountResultSuccessDescriptor
+    implements ZorphyValueDescriptor<RegisterCustomerAccountResultSuccess> {
+  const _RegisterCustomerAccountResultSuccessDescriptor._();
+
+  String get typeName {
+    return 'RegisterCustomerAccountResultSuccess';
+  }
+
+  List<Field<RegisterCustomerAccountResultSuccess, Object?>> get fields {
+    return [
+      Field<RegisterCustomerAccountResultSuccess, Object?>(
+        'success',
+        (entity) => entity.success,
+        (entity, value) => entity.copyWith(success: value as Success),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(RegisterCustomerAccountResultSuccess entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<RegisterCustomerAccountResultSuccess> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return RegisterCustomerAccountResultSuccess.fromWire(raw, mode: mode);
+  }
+
+  Field<RegisterCustomerAccountResultSuccess, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }
 
 extension RegisterCustomerAccountResultWhenE on RegisterCustomerAccountResult {

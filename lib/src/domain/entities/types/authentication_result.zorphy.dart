@@ -153,6 +153,9 @@ final class AuthenticationResultCurrentUser extends AuthenticationResult
   static const AuthenticationResultCurrentUserLenses lenses =
       AuthenticationResultCurrentUserLenses();
 
+  static const ZorphyValueDescriptor<AuthenticationResultCurrentUser>
+  descriptor = _AuthenticationResultCurrentUserDescriptor._();
+
   static const String currentUserPointer = '/currentUser';
 
   AuthenticationResultCurrentUserCopyWith get copyWith =>
@@ -354,6 +357,11 @@ final class AuthenticationResultInvalidCredentialsError
 
   static const AuthenticationResultInvalidCredentialsErrorLenses lenses =
       AuthenticationResultInvalidCredentialsErrorLenses();
+
+  static const ZorphyValueDescriptor<
+    AuthenticationResultInvalidCredentialsError
+  >
+  descriptor = _AuthenticationResultInvalidCredentialsErrorDescriptor._();
 
   static const String invalidCredentialsErrorPointer =
       '/invalidCredentialsError';
@@ -570,6 +578,9 @@ final class AuthenticationResultNotVerifiedError extends AuthenticationResult
 
   static const AuthenticationResultNotVerifiedErrorLenses lenses =
       AuthenticationResultNotVerifiedErrorLenses();
+
+  static const ZorphyValueDescriptor<AuthenticationResultNotVerifiedError>
+  descriptor = _AuthenticationResultNotVerifiedErrorDescriptor._();
 
   static const String notVerifiedErrorPointer = '/notVerifiedError';
 
@@ -1147,6 +1158,144 @@ abstract final class AuthenticationResultNotVerifiedErrorFields {
     AuthenticationResultNotVerifiedError root,
     NotVerifiedError value,
   ) => root.copyWith(notVerifiedError: value);
+}
+
+/// The reflection-free value descriptor for [AuthenticationResultCurrentUser] (arrrrny/zorphy#1167).
+final class _AuthenticationResultCurrentUserDescriptor
+    implements ZorphyValueDescriptor<AuthenticationResultCurrentUser> {
+  const _AuthenticationResultCurrentUserDescriptor._();
+
+  String get typeName {
+    return 'AuthenticationResultCurrentUser';
+  }
+
+  List<Field<AuthenticationResultCurrentUser, Object?>> get fields {
+    return [
+      Field<AuthenticationResultCurrentUser, Object?>(
+        'currentUser',
+        (entity) => entity.currentUser,
+        (entity, value) => entity.copyWith(currentUser: value as CurrentUser),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(AuthenticationResultCurrentUser entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<AuthenticationResultCurrentUser> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return AuthenticationResultCurrentUser.fromWire(raw, mode: mode);
+  }
+
+  Field<AuthenticationResultCurrentUser, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [AuthenticationResultInvalidCredentialsError] (arrrrny/zorphy#1167).
+final class _AuthenticationResultInvalidCredentialsErrorDescriptor
+    implements
+        ZorphyValueDescriptor<AuthenticationResultInvalidCredentialsError> {
+  const _AuthenticationResultInvalidCredentialsErrorDescriptor._();
+
+  String get typeName {
+    return 'AuthenticationResultInvalidCredentialsError';
+  }
+
+  List<Field<AuthenticationResultInvalidCredentialsError, Object?>> get fields {
+    return [
+      Field<AuthenticationResultInvalidCredentialsError, Object?>(
+        'invalidCredentialsError',
+        (entity) => entity.invalidCredentialsError,
+        (entity, value) => entity.copyWith(
+          invalidCredentialsError: value as InvalidCredentialsError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    AuthenticationResultInvalidCredentialsError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<AuthenticationResultInvalidCredentialsError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return AuthenticationResultInvalidCredentialsError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<AuthenticationResultInvalidCredentialsError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [AuthenticationResultNotVerifiedError] (arrrrny/zorphy#1167).
+final class _AuthenticationResultNotVerifiedErrorDescriptor
+    implements ZorphyValueDescriptor<AuthenticationResultNotVerifiedError> {
+  const _AuthenticationResultNotVerifiedErrorDescriptor._();
+
+  String get typeName {
+    return 'AuthenticationResultNotVerifiedError';
+  }
+
+  List<Field<AuthenticationResultNotVerifiedError, Object?>> get fields {
+    return [
+      Field<AuthenticationResultNotVerifiedError, Object?>(
+        'notVerifiedError',
+        (entity) => entity.notVerifiedError,
+        (entity, value) =>
+            entity.copyWith(notVerifiedError: value as NotVerifiedError),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(AuthenticationResultNotVerifiedError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<AuthenticationResultNotVerifiedError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return AuthenticationResultNotVerifiedError.fromWire(raw, mode: mode);
+  }
+
+  Field<AuthenticationResultNotVerifiedError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }
 
 extension AuthenticationResultWhenE on AuthenticationResult {

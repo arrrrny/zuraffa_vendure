@@ -11,6 +11,9 @@ final class NumberRange implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
   static const NumberRangeLenses lenses = NumberRangeLenses();
 
+  static const ZorphyValueDescriptor<NumberRange> descriptor =
+      _NumberRangeDescriptor._();
+
   static const String endPointer = '/end';
 
   static const String startPointer = '/start';
@@ -291,4 +294,50 @@ abstract final class NumberRangeFields {
 
   static NumberRange _setStart(NumberRange root, double value) =>
       root.copyWith(start: value);
+}
+
+/// The reflection-free value descriptor for [NumberRange] (arrrrny/zorphy#1167).
+final class _NumberRangeDescriptor
+    implements ZorphyValueDescriptor<NumberRange> {
+  const _NumberRangeDescriptor._();
+
+  String get typeName {
+    return 'NumberRange';
+  }
+
+  List<Field<NumberRange, Object?>> get fields {
+    return [
+      Field<NumberRange, Object?>(
+        'end',
+        (entity) => entity.end,
+        (entity, value) => entity.copyWith(end: value as double),
+      ),
+      Field<NumberRange, Object?>(
+        'start',
+        (entity) => entity.start,
+        (entity, value) => entity.copyWith(start: value as double),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(NumberRange entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<NumberRange> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return NumberRange.fromWire(raw, mode: mode);
+  }
+
+  Field<NumberRange, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

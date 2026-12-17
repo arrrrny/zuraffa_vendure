@@ -66,6 +66,9 @@ final class OrderFilterParameter
 
   static const OrderFilterParameterLenses lenses = OrderFilterParameterLenses();
 
+  static const ZorphyValueDescriptor<OrderFilterParameter> descriptor =
+      _OrderFilterParameterDescriptor._();
+
   static const String activePointer = '/active';
 
   static const String codePointer = '/code';
@@ -1574,4 +1577,126 @@ abstract final class OrderFilterParameterFields {
     OrderFilterParameter root,
     DateOperators? value,
   ) => root.copyWith(updatedAt: value);
+}
+
+/// The reflection-free value descriptor for [OrderFilterParameter] (arrrrny/zorphy#1167).
+final class _OrderFilterParameterDescriptor
+    implements ZorphyValueDescriptor<OrderFilterParameter> {
+  const _OrderFilterParameterDescriptor._();
+
+  String get typeName {
+    return 'OrderFilterParameter';
+  }
+
+  List<Field<OrderFilterParameter, Object?>> get fields {
+    return [
+      Field<OrderFilterParameter, Object?>(
+        'active',
+        (entity) => entity.active,
+        (entity, value) => entity.copyWith(active: value as BooleanOperators?),
+      ),
+      Field<OrderFilterParameter, Object?>(
+        'code',
+        (entity) => entity.code,
+        (entity, value) => entity.copyWith(code: value as StringOperators?),
+      ),
+      Field<OrderFilterParameter, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as DateOperators?),
+      ),
+      Field<OrderFilterParameter, Object?>(
+        'currencyCode',
+        (entity) => entity.currencyCode,
+        (entity, value) =>
+            entity.copyWith(currencyCode: value as StringOperators?),
+      ),
+      Field<OrderFilterParameter, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as IDOperators?),
+      ),
+      Field<OrderFilterParameter, Object?>(
+        'orderPlacedAt',
+        (entity) => entity.orderPlacedAt,
+        (entity, value) =>
+            entity.copyWith(orderPlacedAt: value as DateOperators?),
+      ),
+      Field<OrderFilterParameter, Object?>(
+        'shipping',
+        (entity) => entity.shipping,
+        (entity, value) => entity.copyWith(shipping: value as NumberOperators?),
+      ),
+      Field<OrderFilterParameter, Object?>(
+        'shippingWithTax',
+        (entity) => entity.shippingWithTax,
+        (entity, value) =>
+            entity.copyWith(shippingWithTax: value as NumberOperators?),
+      ),
+      Field<OrderFilterParameter, Object?>(
+        'state',
+        (entity) => entity.state,
+        (entity, value) => entity.copyWith(state: value as StringOperators?),
+      ),
+      Field<OrderFilterParameter, Object?>(
+        'subTotal',
+        (entity) => entity.subTotal,
+        (entity, value) => entity.copyWith(subTotal: value as NumberOperators?),
+      ),
+      Field<OrderFilterParameter, Object?>(
+        'subTotalWithTax',
+        (entity) => entity.subTotalWithTax,
+        (entity, value) =>
+            entity.copyWith(subTotalWithTax: value as NumberOperators?),
+      ),
+      Field<OrderFilterParameter, Object?>(
+        'total',
+        (entity) => entity.total,
+        (entity, value) => entity.copyWith(total: value as NumberOperators?),
+      ),
+      Field<OrderFilterParameter, Object?>(
+        'totalQuantity',
+        (entity) => entity.totalQuantity,
+        (entity, value) =>
+            entity.copyWith(totalQuantity: value as NumberOperators?),
+      ),
+      Field<OrderFilterParameter, Object?>(
+        'totalWithTax',
+        (entity) => entity.totalWithTax,
+        (entity, value) =>
+            entity.copyWith(totalWithTax: value as NumberOperators?),
+      ),
+      Field<OrderFilterParameter, Object?>(
+        'type',
+        (entity) => entity.type,
+        (entity, value) => entity.copyWith(type: value as StringOperators?),
+      ),
+      Field<OrderFilterParameter, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as DateOperators?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(OrderFilterParameter entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<OrderFilterParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return OrderFilterParameter.fromWire(raw, mode: mode);
+  }
+
+  Field<OrderFilterParameter, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

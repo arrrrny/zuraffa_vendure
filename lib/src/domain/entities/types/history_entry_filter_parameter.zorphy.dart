@@ -31,6 +31,9 @@ final class HistoryEntryFilterParameter
   static const HistoryEntryFilterParameterLenses lenses =
       HistoryEntryFilterParameterLenses();
 
+  static const ZorphyValueDescriptor<HistoryEntryFilterParameter> descriptor =
+      _HistoryEntryFilterParameterDescriptor._();
+
   static const String createdAtPointer = '/createdAt';
 
   static const String idPointer = '/id';
@@ -570,4 +573,60 @@ abstract final class HistoryEntryFilterParameterFields {
     HistoryEntryFilterParameter root,
     DateOperators? value,
   ) => root.copyWith(updatedAt: value);
+}
+
+/// The reflection-free value descriptor for [HistoryEntryFilterParameter] (arrrrny/zorphy#1167).
+final class _HistoryEntryFilterParameterDescriptor
+    implements ZorphyValueDescriptor<HistoryEntryFilterParameter> {
+  const _HistoryEntryFilterParameterDescriptor._();
+
+  String get typeName {
+    return 'HistoryEntryFilterParameter';
+  }
+
+  List<Field<HistoryEntryFilterParameter, Object?>> get fields {
+    return [
+      Field<HistoryEntryFilterParameter, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as DateOperators?),
+      ),
+      Field<HistoryEntryFilterParameter, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as IDOperators?),
+      ),
+      Field<HistoryEntryFilterParameter, Object?>(
+        'type',
+        (entity) => entity.type,
+        (entity, value) => entity.copyWith(type: value as StringOperators?),
+      ),
+      Field<HistoryEntryFilterParameter, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as DateOperators?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(HistoryEntryFilterParameter entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<HistoryEntryFilterParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return HistoryEntryFilterParameter.fromWire(raw, mode: mode);
+  }
+
+  Field<HistoryEntryFilterParameter, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

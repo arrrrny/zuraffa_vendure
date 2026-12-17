@@ -127,6 +127,11 @@ final class RequestPasswordResetResultNativeAuthStrategyError
   static const RequestPasswordResetResultNativeAuthStrategyErrorLenses lenses =
       RequestPasswordResetResultNativeAuthStrategyErrorLenses();
 
+  static const ZorphyValueDescriptor<
+    RequestPasswordResetResultNativeAuthStrategyError
+  >
+  descriptor = _RequestPasswordResetResultNativeAuthStrategyErrorDescriptor._();
+
   static const String nativeAuthStrategyErrorPointer =
       '/nativeAuthStrategyError';
 
@@ -340,6 +345,9 @@ final class RequestPasswordResetResultSuccess extends RequestPasswordResetResult
 
   static const RequestPasswordResetResultSuccessLenses lenses =
       RequestPasswordResetResultSuccessLenses();
+
+  static const ZorphyValueDescriptor<RequestPasswordResetResultSuccess>
+  descriptor = _RequestPasswordResetResultSuccessDescriptor._();
 
   static const String successPointer = '/success';
 
@@ -805,6 +813,103 @@ abstract final class RequestPasswordResetResultSuccessFields {
     RequestPasswordResetResultSuccess root,
     Success value,
   ) => root.copyWith(success: value);
+}
+
+/// The reflection-free value descriptor for [RequestPasswordResetResultNativeAuthStrategyError] (arrrrny/zorphy#1167).
+final class _RequestPasswordResetResultNativeAuthStrategyErrorDescriptor
+    implements
+        ZorphyValueDescriptor<
+          RequestPasswordResetResultNativeAuthStrategyError
+        > {
+  const _RequestPasswordResetResultNativeAuthStrategyErrorDescriptor._();
+
+  String get typeName {
+    return 'RequestPasswordResetResultNativeAuthStrategyError';
+  }
+
+  List<Field<RequestPasswordResetResultNativeAuthStrategyError, Object?>>
+  get fields {
+    return [
+      Field<RequestPasswordResetResultNativeAuthStrategyError, Object?>(
+        'nativeAuthStrategyError',
+        (entity) => entity.nativeAuthStrategyError,
+        (entity, value) => entity.copyWith(
+          nativeAuthStrategyError: value as NativeAuthStrategyError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    RequestPasswordResetResultNativeAuthStrategyError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<RequestPasswordResetResultNativeAuthStrategyError>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return RequestPasswordResetResultNativeAuthStrategyError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<RequestPasswordResetResultNativeAuthStrategyError, Object?>?
+  fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [RequestPasswordResetResultSuccess] (arrrrny/zorphy#1167).
+final class _RequestPasswordResetResultSuccessDescriptor
+    implements ZorphyValueDescriptor<RequestPasswordResetResultSuccess> {
+  const _RequestPasswordResetResultSuccessDescriptor._();
+
+  String get typeName {
+    return 'RequestPasswordResetResultSuccess';
+  }
+
+  List<Field<RequestPasswordResetResultSuccess, Object?>> get fields {
+    return [
+      Field<RequestPasswordResetResultSuccess, Object?>(
+        'success',
+        (entity) => entity.success,
+        (entity, value) => entity.copyWith(success: value as Success),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(RequestPasswordResetResultSuccess entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<RequestPasswordResetResultSuccess> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return RequestPasswordResetResultSuccess.fromWire(raw, mode: mode);
+  }
+
+  Field<RequestPasswordResetResultSuccess, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }
 
 extension RequestPasswordResetResultWhenE on RequestPasswordResetResult {

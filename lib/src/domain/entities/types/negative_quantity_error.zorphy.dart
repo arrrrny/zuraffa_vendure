@@ -16,6 +16,9 @@ final class NegativeQuantityError
   static const NegativeQuantityErrorLenses lenses =
       NegativeQuantityErrorLenses();
 
+  static const ZorphyValueDescriptor<NegativeQuantityError> descriptor =
+      _NegativeQuantityErrorDescriptor._();
+
   static const String errorCodePointer = '/errorCode';
 
   static const String messagePointer = '/message';
@@ -317,4 +320,50 @@ abstract final class NegativeQuantityErrorFields {
     NegativeQuantityError root,
     String value,
   ) => root.copyWith(message: value);
+}
+
+/// The reflection-free value descriptor for [NegativeQuantityError] (arrrrny/zorphy#1167).
+final class _NegativeQuantityErrorDescriptor
+    implements ZorphyValueDescriptor<NegativeQuantityError> {
+  const _NegativeQuantityErrorDescriptor._();
+
+  String get typeName {
+    return 'NegativeQuantityError';
+  }
+
+  List<Field<NegativeQuantityError, Object?>> get fields {
+    return [
+      Field<NegativeQuantityError, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<NegativeQuantityError, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(NegativeQuantityError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<NegativeQuantityError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return NegativeQuantityError.fromWire(raw, mode: mode);
+  }
+
+  Field<NegativeQuantityError, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

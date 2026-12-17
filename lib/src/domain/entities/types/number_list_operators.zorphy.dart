@@ -10,6 +10,9 @@ final class NumberListOperators
 
   static const NumberListOperatorsLenses lenses = NumberListOperatorsLenses();
 
+  static const ZorphyValueDescriptor<NumberListOperators> descriptor =
+      _NumberListOperatorsDescriptor._();
+
   static const String inListPointer = '/inList';
 
   NumberListOperatorsCopyWith get copyWith =>
@@ -263,4 +266,45 @@ abstract final class NumberListOperatorsFields {
     NumberListOperators root,
     double value,
   ) => root.copyWith(inList: value);
+}
+
+/// The reflection-free value descriptor for [NumberListOperators] (arrrrny/zorphy#1167).
+final class _NumberListOperatorsDescriptor
+    implements ZorphyValueDescriptor<NumberListOperators> {
+  const _NumberListOperatorsDescriptor._();
+
+  String get typeName {
+    return 'NumberListOperators';
+  }
+
+  List<Field<NumberListOperators, Object?>> get fields {
+    return [
+      Field<NumberListOperators, Object?>(
+        'inList',
+        (entity) => entity.inList,
+        (entity, value) => entity.copyWith(inList: value as double),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(NumberListOperators entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<NumberListOperators> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return NumberListOperators.fromWire(raw, mode: mode);
+  }
+
+  Field<NumberListOperators, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

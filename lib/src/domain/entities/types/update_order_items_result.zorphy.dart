@@ -215,6 +215,11 @@ final class UpdateOrderItemsResultInsufficientStockError
   static const UpdateOrderItemsResultInsufficientStockErrorLenses lenses =
       UpdateOrderItemsResultInsufficientStockErrorLenses();
 
+  static const ZorphyValueDescriptor<
+    UpdateOrderItemsResultInsufficientStockError
+  >
+  descriptor = _UpdateOrderItemsResultInsufficientStockErrorDescriptor._();
+
   static const String insufficientStockErrorPointer = '/insufficientStockError';
 
   UpdateOrderItemsResultInsufficientStockErrorCopyWith get copyWith =>
@@ -430,6 +435,11 @@ final class UpdateOrderItemsResultNegativeQuantityError
   static const UpdateOrderItemsResultNegativeQuantityErrorLenses lenses =
       UpdateOrderItemsResultNegativeQuantityErrorLenses();
 
+  static const ZorphyValueDescriptor<
+    UpdateOrderItemsResultNegativeQuantityError
+  >
+  descriptor = _UpdateOrderItemsResultNegativeQuantityErrorDescriptor._();
+
   static const String negativeQuantityErrorPointer = '/negativeQuantityError';
 
   UpdateOrderItemsResultNegativeQuantityErrorCopyWith get copyWith =>
@@ -641,6 +651,9 @@ final class UpdateOrderItemsResultOrder extends UpdateOrderItemsResult
   static const UpdateOrderItemsResultOrderLenses lenses =
       UpdateOrderItemsResultOrderLenses();
 
+  static const ZorphyValueDescriptor<UpdateOrderItemsResultOrder> descriptor =
+      _UpdateOrderItemsResultOrderDescriptor._();
+
   static const String orderPointer = '/order';
 
   UpdateOrderItemsResultOrderCopyWith get copyWith =>
@@ -827,6 +840,9 @@ final class UpdateOrderItemsResultOrderLimitError extends UpdateOrderItemsResult
 
   static const UpdateOrderItemsResultOrderLimitErrorLenses lenses =
       UpdateOrderItemsResultOrderLimitErrorLenses();
+
+  static const ZorphyValueDescriptor<UpdateOrderItemsResultOrderLimitError>
+  descriptor = _UpdateOrderItemsResultOrderLimitErrorDescriptor._();
 
   static const String orderLimitErrorPointer = '/orderLimitError';
 
@@ -1038,6 +1054,11 @@ final class UpdateOrderItemsResultOrderModificationError
 
   static const UpdateOrderItemsResultOrderModificationErrorLenses lenses =
       UpdateOrderItemsResultOrderModificationErrorLenses();
+
+  static const ZorphyValueDescriptor<
+    UpdateOrderItemsResultOrderModificationError
+  >
+  descriptor = _UpdateOrderItemsResultOrderModificationErrorDescriptor._();
 
   static const String orderModificationErrorPointer = '/orderModificationError';
 
@@ -1846,6 +1867,246 @@ abstract final class UpdateOrderItemsResultOrderModificationErrorFields {
     UpdateOrderItemsResultOrderModificationError root,
     OrderModificationError value,
   ) => root.copyWith(orderModificationError: value);
+}
+
+/// The reflection-free value descriptor for [UpdateOrderItemsResultInsufficientStockError] (arrrrny/zorphy#1167).
+final class _UpdateOrderItemsResultInsufficientStockErrorDescriptor
+    implements
+        ZorphyValueDescriptor<UpdateOrderItemsResultInsufficientStockError> {
+  const _UpdateOrderItemsResultInsufficientStockErrorDescriptor._();
+
+  String get typeName {
+    return 'UpdateOrderItemsResultInsufficientStockError';
+  }
+
+  List<Field<UpdateOrderItemsResultInsufficientStockError, Object?>>
+  get fields {
+    return [
+      Field<UpdateOrderItemsResultInsufficientStockError, Object?>(
+        'insufficientStockError',
+        (entity) => entity.insufficientStockError,
+        (entity, value) => entity.copyWith(
+          insufficientStockError: value as InsufficientStockError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    UpdateOrderItemsResultInsufficientStockError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<UpdateOrderItemsResultInsufficientStockError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return UpdateOrderItemsResultInsufficientStockError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<UpdateOrderItemsResultInsufficientStockError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [UpdateOrderItemsResultNegativeQuantityError] (arrrrny/zorphy#1167).
+final class _UpdateOrderItemsResultNegativeQuantityErrorDescriptor
+    implements
+        ZorphyValueDescriptor<UpdateOrderItemsResultNegativeQuantityError> {
+  const _UpdateOrderItemsResultNegativeQuantityErrorDescriptor._();
+
+  String get typeName {
+    return 'UpdateOrderItemsResultNegativeQuantityError';
+  }
+
+  List<Field<UpdateOrderItemsResultNegativeQuantityError, Object?>> get fields {
+    return [
+      Field<UpdateOrderItemsResultNegativeQuantityError, Object?>(
+        'negativeQuantityError',
+        (entity) => entity.negativeQuantityError,
+        (entity, value) => entity.copyWith(
+          negativeQuantityError: value as NegativeQuantityError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    UpdateOrderItemsResultNegativeQuantityError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<UpdateOrderItemsResultNegativeQuantityError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return UpdateOrderItemsResultNegativeQuantityError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<UpdateOrderItemsResultNegativeQuantityError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [UpdateOrderItemsResultOrder] (arrrrny/zorphy#1167).
+final class _UpdateOrderItemsResultOrderDescriptor
+    implements ZorphyValueDescriptor<UpdateOrderItemsResultOrder> {
+  const _UpdateOrderItemsResultOrderDescriptor._();
+
+  String get typeName {
+    return 'UpdateOrderItemsResultOrder';
+  }
+
+  List<Field<UpdateOrderItemsResultOrder, Object?>> get fields {
+    return [
+      Field<UpdateOrderItemsResultOrder, Object?>(
+        'order',
+        (entity) => entity.order,
+        (entity, value) => entity.copyWith(order: value as Order),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(UpdateOrderItemsResultOrder entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<UpdateOrderItemsResultOrder> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return UpdateOrderItemsResultOrder.fromWire(raw, mode: mode);
+  }
+
+  Field<UpdateOrderItemsResultOrder, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [UpdateOrderItemsResultOrderLimitError] (arrrrny/zorphy#1167).
+final class _UpdateOrderItemsResultOrderLimitErrorDescriptor
+    implements ZorphyValueDescriptor<UpdateOrderItemsResultOrderLimitError> {
+  const _UpdateOrderItemsResultOrderLimitErrorDescriptor._();
+
+  String get typeName {
+    return 'UpdateOrderItemsResultOrderLimitError';
+  }
+
+  List<Field<UpdateOrderItemsResultOrderLimitError, Object?>> get fields {
+    return [
+      Field<UpdateOrderItemsResultOrderLimitError, Object?>(
+        'orderLimitError',
+        (entity) => entity.orderLimitError,
+        (entity, value) =>
+            entity.copyWith(orderLimitError: value as OrderLimitError),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(UpdateOrderItemsResultOrderLimitError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<UpdateOrderItemsResultOrderLimitError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return UpdateOrderItemsResultOrderLimitError.fromWire(raw, mode: mode);
+  }
+
+  Field<UpdateOrderItemsResultOrderLimitError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [UpdateOrderItemsResultOrderModificationError] (arrrrny/zorphy#1167).
+final class _UpdateOrderItemsResultOrderModificationErrorDescriptor
+    implements
+        ZorphyValueDescriptor<UpdateOrderItemsResultOrderModificationError> {
+  const _UpdateOrderItemsResultOrderModificationErrorDescriptor._();
+
+  String get typeName {
+    return 'UpdateOrderItemsResultOrderModificationError';
+  }
+
+  List<Field<UpdateOrderItemsResultOrderModificationError, Object?>>
+  get fields {
+    return [
+      Field<UpdateOrderItemsResultOrderModificationError, Object?>(
+        'orderModificationError',
+        (entity) => entity.orderModificationError,
+        (entity, value) => entity.copyWith(
+          orderModificationError: value as OrderModificationError,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    UpdateOrderItemsResultOrderModificationError entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<UpdateOrderItemsResultOrderModificationError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return UpdateOrderItemsResultOrderModificationError.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<UpdateOrderItemsResultOrderModificationError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }
 
 extension UpdateOrderItemsResultWhenE on UpdateOrderItemsResult {

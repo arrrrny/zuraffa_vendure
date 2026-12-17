@@ -15,6 +15,9 @@ final class ProvinceList
 
   static const ProvinceListLenses lenses = ProvinceListLenses();
 
+  static const ZorphyValueDescriptor<ProvinceList> descriptor =
+      _ProvinceListDescriptor._();
+
   static const String itemsPointer = '/items';
 
   static const String totalItemsPointer = '/totalItems';
@@ -383,4 +386,50 @@ abstract final class ProvinceListFields {
 
   static ProvinceList _setTotalItems(ProvinceList root, int value) =>
       root.copyWith(totalItems: value);
+}
+
+/// The reflection-free value descriptor for [ProvinceList] (arrrrny/zorphy#1167).
+final class _ProvinceListDescriptor
+    implements ZorphyValueDescriptor<ProvinceList> {
+  const _ProvinceListDescriptor._();
+
+  String get typeName {
+    return 'ProvinceList';
+  }
+
+  List<Field<ProvinceList, Object?>> get fields {
+    return [
+      Field<ProvinceList, Object?>(
+        'items',
+        (entity) => entity.items,
+        (entity, value) => entity.copyWith(items: value as List<Province>),
+      ),
+      Field<ProvinceList, Object?>(
+        'totalItems',
+        (entity) => entity.totalItems,
+        (entity, value) => entity.copyWith(totalItems: value as int),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(ProvinceList entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ProvinceList> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ProvinceList.fromWire(raw, mode: mode);
+  }
+
+  Field<ProvinceList, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

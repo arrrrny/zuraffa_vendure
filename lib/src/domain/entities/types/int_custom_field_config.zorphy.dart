@@ -57,6 +57,9 @@ final class IntCustomFieldConfig
 
   static const IntCustomFieldConfigLenses lenses = IntCustomFieldConfigLenses();
 
+  static const ZorphyValueDescriptor<IntCustomFieldConfig> descriptor =
+      _IntCustomFieldConfigDescriptor._();
+
   static const String descriptionPointer = '/description';
 
   static const String internalPointer = '/internal';
@@ -1044,4 +1047,102 @@ abstract final class IntCustomFieldConfigFields {
     IntCustomFieldConfig root,
     Object? value,
   ) => root.copyWith(ui: value);
+}
+
+/// The reflection-free value descriptor for [IntCustomFieldConfig] (arrrrny/zorphy#1167).
+final class _IntCustomFieldConfigDescriptor
+    implements ZorphyValueDescriptor<IntCustomFieldConfig> {
+  const _IntCustomFieldConfigDescriptor._();
+
+  String get typeName {
+    return 'IntCustomFieldConfig';
+  }
+
+  List<Field<IntCustomFieldConfig, Object?>> get fields {
+    return [
+      Field<IntCustomFieldConfig, Object?>(
+        'description',
+        (entity) => entity.description,
+        (entity, value) =>
+            entity.copyWith(description: value as List<LocalizedString>?),
+      ),
+      Field<IntCustomFieldConfig, Object?>(
+        'internal',
+        (entity) => entity.internal,
+        (entity, value) => entity.copyWith(internal: value as bool?),
+      ),
+      Field<IntCustomFieldConfig, Object?>(
+        'label',
+        (entity) => entity.label,
+        (entity, value) =>
+            entity.copyWith(label: value as List<LocalizedString>?),
+      ),
+      Field<IntCustomFieldConfig, Object?>(
+        'list\$',
+        (entity) => entity.list$,
+        (entity, value) => entity.copyWith(list$: value as bool),
+      ),
+      Field<IntCustomFieldConfig, Object?>(
+        'max',
+        (entity) => entity.max,
+        (entity, value) => entity.copyWith(max: value as int?),
+      ),
+      Field<IntCustomFieldConfig, Object?>(
+        'min',
+        (entity) => entity.min,
+        (entity, value) => entity.copyWith(min: value as int?),
+      ),
+      Field<IntCustomFieldConfig, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as String),
+      ),
+      Field<IntCustomFieldConfig, Object?>(
+        'nullable',
+        (entity) => entity.nullable,
+        (entity, value) => entity.copyWith(nullable: value as bool?),
+      ),
+      Field<IntCustomFieldConfig, Object?>(
+        'readonly',
+        (entity) => entity.readonly,
+        (entity, value) => entity.copyWith(readonly: value as bool?),
+      ),
+      Field<IntCustomFieldConfig, Object?>(
+        'step',
+        (entity) => entity.step,
+        (entity, value) => entity.copyWith(step: value as int?),
+      ),
+      Field<IntCustomFieldConfig, Object?>(
+        'type',
+        (entity) => entity.type,
+        (entity, value) => entity.copyWith(type: value as String),
+      ),
+      Field<IntCustomFieldConfig, Object?>(
+        'ui',
+        (entity) => entity.ui,
+        (entity, value) => entity.copyWith(ui: value),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(IntCustomFieldConfig entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<IntCustomFieldConfig> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return IntCustomFieldConfig.fromWire(raw, mode: mode);
+  }
+
+  Field<IntCustomFieldConfig, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

@@ -15,6 +15,9 @@ final class CollectionList
 
   static const CollectionListLenses lenses = CollectionListLenses();
 
+  static const ZorphyValueDescriptor<CollectionList> descriptor =
+      _CollectionListDescriptor._();
+
   static const String itemsPointer = '/items';
 
   static const String totalItemsPointer = '/totalItems';
@@ -386,4 +389,50 @@ abstract final class CollectionListFields {
 
   static CollectionList _setTotalItems(CollectionList root, int value) =>
       root.copyWith(totalItems: value);
+}
+
+/// The reflection-free value descriptor for [CollectionList] (arrrrny/zorphy#1167).
+final class _CollectionListDescriptor
+    implements ZorphyValueDescriptor<CollectionList> {
+  const _CollectionListDescriptor._();
+
+  String get typeName {
+    return 'CollectionList';
+  }
+
+  List<Field<CollectionList, Object?>> get fields {
+    return [
+      Field<CollectionList, Object?>(
+        'items',
+        (entity) => entity.items,
+        (entity, value) => entity.copyWith(items: value as List<Collection>),
+      ),
+      Field<CollectionList, Object?>(
+        'totalItems',
+        (entity) => entity.totalItems,
+        (entity, value) => entity.copyWith(totalItems: value as int),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(CollectionList entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<CollectionList> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return CollectionList.fromWire(raw, mode: mode);
+  }
+
+  Field<CollectionList, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

@@ -24,6 +24,9 @@ final class FulfillmentLine
 
   static const FulfillmentLineLenses lenses = FulfillmentLineLenses();
 
+  static const ZorphyValueDescriptor<FulfillmentLine> descriptor =
+      _FulfillmentLineDescriptor._();
+
   static const String fulfillmentPointer = '/fulfillment';
 
   static const String fulfillmentIdPointer = '/fulfillmentId';
@@ -587,4 +590,65 @@ abstract final class FulfillmentLineFields {
 
   static FulfillmentLine _setQuantity(FulfillmentLine root, int value) =>
       root.copyWith(quantity: value);
+}
+
+/// The reflection-free value descriptor for [FulfillmentLine] (arrrrny/zorphy#1167).
+final class _FulfillmentLineDescriptor
+    implements ZorphyValueDescriptor<FulfillmentLine> {
+  const _FulfillmentLineDescriptor._();
+
+  String get typeName {
+    return 'FulfillmentLine';
+  }
+
+  List<Field<FulfillmentLine, Object?>> get fields {
+    return [
+      Field<FulfillmentLine, Object?>(
+        'fulfillment',
+        (entity) => entity.fulfillment,
+        (entity, value) => entity.copyWith(fulfillment: value as Fulfillment),
+      ),
+      Field<FulfillmentLine, Object?>(
+        'fulfillmentId',
+        (entity) => entity.fulfillmentId,
+        (entity, value) => entity.copyWith(fulfillmentId: value as String),
+      ),
+      Field<FulfillmentLine, Object?>(
+        'orderLine',
+        (entity) => entity.orderLine,
+        (entity, value) => entity.copyWith(orderLine: value as OrderLine),
+      ),
+      Field<FulfillmentLine, Object?>(
+        'orderLineId',
+        (entity) => entity.orderLineId,
+        (entity, value) => entity.copyWith(orderLineId: value as String),
+      ),
+      Field<FulfillmentLine, Object?>(
+        'quantity',
+        (entity) => entity.quantity,
+        (entity, value) => entity.copyWith(quantity: value as int),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(FulfillmentLine entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<FulfillmentLine> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return FulfillmentLine.fromWire(raw, mode: mode);
+  }
+
+  Field<FulfillmentLine, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

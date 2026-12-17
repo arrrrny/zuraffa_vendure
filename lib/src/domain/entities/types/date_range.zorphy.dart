@@ -11,6 +11,9 @@ final class DateRange implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
   static const DateRangeLenses lenses = DateRangeLenses();
 
+  static const ZorphyValueDescriptor<DateRange> descriptor =
+      _DateRangeDescriptor._();
+
   static const String endPointer = '/end';
 
   static const String startPointer = '/start';
@@ -298,4 +301,49 @@ abstract final class DateRangeFields {
 
   static DateRange _setStart(DateRange root, DateTime value) =>
       root.copyWith(start: value);
+}
+
+/// The reflection-free value descriptor for [DateRange] (arrrrny/zorphy#1167).
+final class _DateRangeDescriptor implements ZorphyValueDescriptor<DateRange> {
+  const _DateRangeDescriptor._();
+
+  String get typeName {
+    return 'DateRange';
+  }
+
+  List<Field<DateRange, Object?>> get fields {
+    return [
+      Field<DateRange, Object?>(
+        'end',
+        (entity) => entity.end,
+        (entity, value) => entity.copyWith(end: value as DateTime),
+      ),
+      Field<DateRange, Object?>(
+        'start',
+        (entity) => entity.start,
+        (entity, value) => entity.copyWith(start: value as DateTime),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(DateRange entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<DateRange> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return DateRange.fromWire(raw, mode: mode);
+  }
+
+  Field<DateRange, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

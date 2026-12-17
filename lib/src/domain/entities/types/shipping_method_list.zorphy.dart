@@ -15,6 +15,9 @@ final class ShippingMethodList
 
   static const ShippingMethodListLenses lenses = ShippingMethodListLenses();
 
+  static const ZorphyValueDescriptor<ShippingMethodList> descriptor =
+      _ShippingMethodListDescriptor._();
+
   static const String itemsPointer = '/items';
 
   static const String totalItemsPointer = '/totalItems';
@@ -396,4 +399,51 @@ abstract final class ShippingMethodListFields {
     ShippingMethodList root,
     int value,
   ) => root.copyWith(totalItems: value);
+}
+
+/// The reflection-free value descriptor for [ShippingMethodList] (arrrrny/zorphy#1167).
+final class _ShippingMethodListDescriptor
+    implements ZorphyValueDescriptor<ShippingMethodList> {
+  const _ShippingMethodListDescriptor._();
+
+  String get typeName {
+    return 'ShippingMethodList';
+  }
+
+  List<Field<ShippingMethodList, Object?>> get fields {
+    return [
+      Field<ShippingMethodList, Object?>(
+        'items',
+        (entity) => entity.items,
+        (entity, value) =>
+            entity.copyWith(items: value as List<ShippingMethod>),
+      ),
+      Field<ShippingMethodList, Object?>(
+        'totalItems',
+        (entity) => entity.totalItems,
+        (entity, value) => entity.copyWith(totalItems: value as int),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(ShippingMethodList entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ShippingMethodList> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ShippingMethodList.fromWire(raw, mode: mode);
+  }
+
+  Field<ShippingMethodList, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

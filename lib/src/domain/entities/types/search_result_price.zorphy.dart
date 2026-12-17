@@ -118,6 +118,9 @@ final class SearchResultPricePriceRange extends SearchResultPrice
   static const SearchResultPricePriceRangeLenses lenses =
       SearchResultPricePriceRangeLenses();
 
+  static const ZorphyValueDescriptor<SearchResultPricePriceRange> descriptor =
+      _SearchResultPricePriceRangeDescriptor._();
+
   static const String priceRangePointer = '/priceRange';
 
   SearchResultPricePriceRangeCopyWith get copyWith =>
@@ -313,6 +316,9 @@ final class SearchResultPriceSinglePrice extends SearchResultPrice
 
   static const SearchResultPriceSinglePriceLenses lenses =
       SearchResultPriceSinglePriceLenses();
+
+  static const ZorphyValueDescriptor<SearchResultPriceSinglePrice> descriptor =
+      _SearchResultPriceSinglePriceDescriptor._();
 
   static const String singlePricePointer = '/singlePrice';
 
@@ -743,6 +749,90 @@ abstract final class SearchResultPriceSinglePriceFields {
     SearchResultPriceSinglePrice root,
     SinglePrice value,
   ) => root.copyWith(singlePrice: value);
+}
+
+/// The reflection-free value descriptor for [SearchResultPricePriceRange] (arrrrny/zorphy#1167).
+final class _SearchResultPricePriceRangeDescriptor
+    implements ZorphyValueDescriptor<SearchResultPricePriceRange> {
+  const _SearchResultPricePriceRangeDescriptor._();
+
+  String get typeName {
+    return 'SearchResultPricePriceRange';
+  }
+
+  List<Field<SearchResultPricePriceRange, Object?>> get fields {
+    return [
+      Field<SearchResultPricePriceRange, Object?>(
+        'priceRange',
+        (entity) => entity.priceRange,
+        (entity, value) => entity.copyWith(priceRange: value as PriceRange),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(SearchResultPricePriceRange entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<SearchResultPricePriceRange> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return SearchResultPricePriceRange.fromWire(raw, mode: mode);
+  }
+
+  Field<SearchResultPricePriceRange, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [SearchResultPriceSinglePrice] (arrrrny/zorphy#1167).
+final class _SearchResultPriceSinglePriceDescriptor
+    implements ZorphyValueDescriptor<SearchResultPriceSinglePrice> {
+  const _SearchResultPriceSinglePriceDescriptor._();
+
+  String get typeName {
+    return 'SearchResultPriceSinglePrice';
+  }
+
+  List<Field<SearchResultPriceSinglePrice, Object?>> get fields {
+    return [
+      Field<SearchResultPriceSinglePrice, Object?>(
+        'singlePrice',
+        (entity) => entity.singlePrice,
+        (entity, value) => entity.copyWith(singlePrice: value as SinglePrice),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(SearchResultPriceSinglePrice entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<SearchResultPriceSinglePrice> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return SearchResultPriceSinglePrice.fromWire(raw, mode: mode);
+  }
+
+  Field<SearchResultPriceSinglePrice, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }
 
 extension SearchResultPriceWhenE on SearchResultPrice {

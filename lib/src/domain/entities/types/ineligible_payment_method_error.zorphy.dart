@@ -28,6 +28,9 @@ final class IneligiblePaymentMethodError
   static const IneligiblePaymentMethodErrorLenses lenses =
       IneligiblePaymentMethodErrorLenses();
 
+  static const ZorphyValueDescriptor<IneligiblePaymentMethodError> descriptor =
+      _IneligiblePaymentMethodErrorDescriptor._();
+
   static const String eligibilityCheckerMessagePointer =
       '/eligibilityCheckerMessage';
 
@@ -418,4 +421,58 @@ abstract final class IneligiblePaymentMethodErrorFields {
     IneligiblePaymentMethodError root,
     String value,
   ) => root.copyWith(message: value);
+}
+
+/// The reflection-free value descriptor for [IneligiblePaymentMethodError] (arrrrny/zorphy#1167).
+final class _IneligiblePaymentMethodErrorDescriptor
+    implements ZorphyValueDescriptor<IneligiblePaymentMethodError> {
+  const _IneligiblePaymentMethodErrorDescriptor._();
+
+  String get typeName {
+    return 'IneligiblePaymentMethodError';
+  }
+
+  List<Field<IneligiblePaymentMethodError, Object?>> get fields {
+    return [
+      Field<IneligiblePaymentMethodError, Object?>(
+        'eligibilityCheckerMessage',
+        (entity) => entity.eligibilityCheckerMessage,
+        (entity, value) =>
+            entity.copyWith(eligibilityCheckerMessage: value as String?),
+      ),
+      Field<IneligiblePaymentMethodError, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<IneligiblePaymentMethodError, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(IneligiblePaymentMethodError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<IneligiblePaymentMethodError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return IneligiblePaymentMethodError.fromWire(raw, mode: mode);
+  }
+
+  Field<IneligiblePaymentMethodError, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

@@ -42,6 +42,9 @@ final class ConfigArgDefinition
 
   static const ConfigArgDefinitionLenses lenses = ConfigArgDefinitionLenses();
 
+  static const ZorphyValueDescriptor<ConfigArgDefinition> descriptor =
+      _ConfigArgDefinitionDescriptor._();
+
   static const String defaultValuePointer = '/defaultValue';
 
   static const String descriptionPointer = '/description';
@@ -677,4 +680,80 @@ abstract final class ConfigArgDefinitionFields {
 
   static ConfigArgDefinition _setUi(ConfigArgDefinition root, Object? value) =>
       root.copyWith(ui: value);
+}
+
+/// The reflection-free value descriptor for [ConfigArgDefinition] (arrrrny/zorphy#1167).
+final class _ConfigArgDefinitionDescriptor
+    implements ZorphyValueDescriptor<ConfigArgDefinition> {
+  const _ConfigArgDefinitionDescriptor._();
+
+  String get typeName {
+    return 'ConfigArgDefinition';
+  }
+
+  List<Field<ConfigArgDefinition, Object?>> get fields {
+    return [
+      Field<ConfigArgDefinition, Object?>(
+        'defaultValue',
+        (entity) => entity.defaultValue,
+        (entity, value) => entity.copyWith(defaultValue: value),
+      ),
+      Field<ConfigArgDefinition, Object?>(
+        'description',
+        (entity) => entity.description,
+        (entity, value) => entity.copyWith(description: value as String?),
+      ),
+      Field<ConfigArgDefinition, Object?>(
+        'label',
+        (entity) => entity.label,
+        (entity, value) => entity.copyWith(label: value as String?),
+      ),
+      Field<ConfigArgDefinition, Object?>(
+        'list\$',
+        (entity) => entity.list$,
+        (entity, value) => entity.copyWith(list$: value as bool),
+      ),
+      Field<ConfigArgDefinition, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as String),
+      ),
+      Field<ConfigArgDefinition, Object?>(
+        'required\$',
+        (entity) => entity.required$,
+        (entity, value) => entity.copyWith(required$: value as bool),
+      ),
+      Field<ConfigArgDefinition, Object?>(
+        'type',
+        (entity) => entity.type,
+        (entity, value) => entity.copyWith(type: value as String),
+      ),
+      Field<ConfigArgDefinition, Object?>(
+        'ui',
+        (entity) => entity.ui,
+        (entity, value) => entity.copyWith(ui: value),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(ConfigArgDefinition entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ConfigArgDefinition> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ConfigArgDefinition.fromWire(raw, mode: mode);
+  }
+
+  Field<ConfigArgDefinition, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

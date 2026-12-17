@@ -28,6 +28,9 @@ final class HistoryEntrySortParameter
   static const HistoryEntrySortParameterLenses lenses =
       HistoryEntrySortParameterLenses();
 
+  static const ZorphyValueDescriptor<HistoryEntrySortParameter> descriptor =
+      _HistoryEntrySortParameterDescriptor._();
+
   static const String createdAtPointer = '/createdAt';
 
   static const String idPointer = '/id';
@@ -401,4 +404,55 @@ abstract final class HistoryEntrySortParameterFields {
     HistoryEntrySortParameter root,
     SortOrder? value,
   ) => root.copyWith(updatedAt: value);
+}
+
+/// The reflection-free value descriptor for [HistoryEntrySortParameter] (arrrrny/zorphy#1167).
+final class _HistoryEntrySortParameterDescriptor
+    implements ZorphyValueDescriptor<HistoryEntrySortParameter> {
+  const _HistoryEntrySortParameterDescriptor._();
+
+  String get typeName {
+    return 'HistoryEntrySortParameter';
+  }
+
+  List<Field<HistoryEntrySortParameter, Object?>> get fields {
+    return [
+      Field<HistoryEntrySortParameter, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as SortOrder?),
+      ),
+      Field<HistoryEntrySortParameter, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as SortOrder?),
+      ),
+      Field<HistoryEntrySortParameter, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as SortOrder?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(HistoryEntrySortParameter entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<HistoryEntrySortParameter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return HistoryEntrySortParameter.fromWire(raw, mode: mode);
+  }
+
+  Field<HistoryEntrySortParameter, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

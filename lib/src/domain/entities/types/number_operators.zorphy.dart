@@ -39,6 +39,9 @@ final class NumberOperators
 
   static const NumberOperatorsLenses lenses = NumberOperatorsLenses();
 
+  static const ZorphyValueDescriptor<NumberOperators> descriptor =
+      _NumberOperatorsDescriptor._();
+
   static const String betweenPointer = '/between';
 
   static const String eqPointer = '/eq';
@@ -684,4 +687,75 @@ abstract final class NumberOperatorsFields {
 
   static NumberOperators _setLte(NumberOperators root, double? value) =>
       root.copyWith(lte: value);
+}
+
+/// The reflection-free value descriptor for [NumberOperators] (arrrrny/zorphy#1167).
+final class _NumberOperatorsDescriptor
+    implements ZorphyValueDescriptor<NumberOperators> {
+  const _NumberOperatorsDescriptor._();
+
+  String get typeName {
+    return 'NumberOperators';
+  }
+
+  List<Field<NumberOperators, Object?>> get fields {
+    return [
+      Field<NumberOperators, Object?>(
+        'between',
+        (entity) => entity.between,
+        (entity, value) => entity.copyWith(between: value as NumberRange?),
+      ),
+      Field<NumberOperators, Object?>(
+        'eq',
+        (entity) => entity.eq,
+        (entity, value) => entity.copyWith(eq: value as double?),
+      ),
+      Field<NumberOperators, Object?>(
+        'gt',
+        (entity) => entity.gt,
+        (entity, value) => entity.copyWith(gt: value as double?),
+      ),
+      Field<NumberOperators, Object?>(
+        'gte',
+        (entity) => entity.gte,
+        (entity, value) => entity.copyWith(gte: value as double?),
+      ),
+      Field<NumberOperators, Object?>(
+        'isNull',
+        (entity) => entity.isNull,
+        (entity, value) => entity.copyWith(isNull: value as bool?),
+      ),
+      Field<NumberOperators, Object?>(
+        'lt',
+        (entity) => entity.lt,
+        (entity, value) => entity.copyWith(lt: value as double?),
+      ),
+      Field<NumberOperators, Object?>(
+        'lte',
+        (entity) => entity.lte,
+        (entity, value) => entity.copyWith(lte: value as double?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(NumberOperators entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<NumberOperators> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return NumberOperators.fromWire(raw, mode: mode);
+  }
+
+  Field<NumberOperators, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

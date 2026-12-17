@@ -15,6 +15,9 @@ final class NotVerifiedError
 
   static const NotVerifiedErrorLenses lenses = NotVerifiedErrorLenses();
 
+  static const ZorphyValueDescriptor<NotVerifiedError> descriptor =
+      _NotVerifiedErrorDescriptor._();
+
   static const String errorCodePointer = '/errorCode';
 
   static const String messagePointer = '/message';
@@ -305,4 +308,50 @@ abstract final class NotVerifiedErrorFields {
 
   static NotVerifiedError _setMessage(NotVerifiedError root, String value) =>
       root.copyWith(message: value);
+}
+
+/// The reflection-free value descriptor for [NotVerifiedError] (arrrrny/zorphy#1167).
+final class _NotVerifiedErrorDescriptor
+    implements ZorphyValueDescriptor<NotVerifiedError> {
+  const _NotVerifiedErrorDescriptor._();
+
+  String get typeName {
+    return 'NotVerifiedError';
+  }
+
+  List<Field<NotVerifiedError, Object?>> get fields {
+    return [
+      Field<NotVerifiedError, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<NotVerifiedError, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(NotVerifiedError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<NotVerifiedError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return NotVerifiedError.fromWire(raw, mode: mode);
+  }
+
+  Field<NotVerifiedError, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

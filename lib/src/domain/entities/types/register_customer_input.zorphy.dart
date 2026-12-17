@@ -37,6 +37,9 @@ final class RegisterCustomerInput
   static const RegisterCustomerInputLenses lenses =
       RegisterCustomerInputLenses();
 
+  static const ZorphyValueDescriptor<RegisterCustomerInput> descriptor =
+      _RegisterCustomerInputDescriptor._();
+
   static const String emailAddressPointer = '/emailAddress';
 
   static const String firstNamePointer = '/firstName';
@@ -606,4 +609,70 @@ abstract final class RegisterCustomerInputFields {
     RegisterCustomerInput root,
     String? value,
   ) => root.copyWith(title: value);
+}
+
+/// The reflection-free value descriptor for [RegisterCustomerInput] (arrrrny/zorphy#1167).
+final class _RegisterCustomerInputDescriptor
+    implements ZorphyValueDescriptor<RegisterCustomerInput> {
+  const _RegisterCustomerInputDescriptor._();
+
+  String get typeName {
+    return 'RegisterCustomerInput';
+  }
+
+  List<Field<RegisterCustomerInput, Object?>> get fields {
+    return [
+      Field<RegisterCustomerInput, Object?>(
+        'emailAddress',
+        (entity) => entity.emailAddress,
+        (entity, value) => entity.copyWith(emailAddress: value as String),
+      ),
+      Field<RegisterCustomerInput, Object?>(
+        'firstName',
+        (entity) => entity.firstName,
+        (entity, value) => entity.copyWith(firstName: value as String?),
+      ),
+      Field<RegisterCustomerInput, Object?>(
+        'lastName',
+        (entity) => entity.lastName,
+        (entity, value) => entity.copyWith(lastName: value as String?),
+      ),
+      Field<RegisterCustomerInput, Object?>(
+        'password',
+        (entity) => entity.password,
+        (entity, value) => entity.copyWith(password: value as String?),
+      ),
+      Field<RegisterCustomerInput, Object?>(
+        'phoneNumber',
+        (entity) => entity.phoneNumber,
+        (entity, value) => entity.copyWith(phoneNumber: value as String?),
+      ),
+      Field<RegisterCustomerInput, Object?>(
+        'title',
+        (entity) => entity.title,
+        (entity, value) => entity.copyWith(title: value as String?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(RegisterCustomerInput entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<RegisterCustomerInput> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return RegisterCustomerInput.fromWire(raw, mode: mode);
+  }
+
+  Field<RegisterCustomerInput, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

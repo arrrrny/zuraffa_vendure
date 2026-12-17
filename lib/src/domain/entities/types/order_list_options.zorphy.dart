@@ -33,6 +33,9 @@ final class OrderListOptions
 
   static const OrderListOptionsLenses lenses = OrderListOptionsLenses();
 
+  static const ZorphyValueDescriptor<OrderListOptions> descriptor =
+      _OrderListOptionsDescriptor._();
+
   static const String filterPointer = '/filter';
 
   static const String filterOperatorPointer = '/filterOperator';
@@ -594,4 +597,67 @@ abstract final class OrderListOptionsFields {
 
   static OrderListOptions _setTake(OrderListOptions root, int? value) =>
       root.copyWith(take: value);
+}
+
+/// The reflection-free value descriptor for [OrderListOptions] (arrrrny/zorphy#1167).
+final class _OrderListOptionsDescriptor
+    implements ZorphyValueDescriptor<OrderListOptions> {
+  const _OrderListOptionsDescriptor._();
+
+  String get typeName {
+    return 'OrderListOptions';
+  }
+
+  List<Field<OrderListOptions, Object?>> get fields {
+    return [
+      Field<OrderListOptions, Object?>(
+        'filter',
+        (entity) => entity.filter,
+        (entity, value) =>
+            entity.copyWith(filter: value as OrderFilterParameter?),
+      ),
+      Field<OrderListOptions, Object?>(
+        'filterOperator',
+        (entity) => entity.filterOperator,
+        (entity, value) =>
+            entity.copyWith(filterOperator: value as LogicalOperator?),
+      ),
+      Field<OrderListOptions, Object?>(
+        'skip',
+        (entity) => entity.skip,
+        (entity, value) => entity.copyWith(skip: value as int?),
+      ),
+      Field<OrderListOptions, Object?>(
+        'sort',
+        (entity) => entity.sort,
+        (entity, value) => entity.copyWith(sort: value as OrderSortParameter?),
+      ),
+      Field<OrderListOptions, Object?>(
+        'take',
+        (entity) => entity.take,
+        (entity, value) => entity.copyWith(take: value as int?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(OrderListOptions entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<OrderListOptions> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return OrderListOptions.fromWire(raw, mode: mode);
+  }
+
+  Field<OrderListOptions, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

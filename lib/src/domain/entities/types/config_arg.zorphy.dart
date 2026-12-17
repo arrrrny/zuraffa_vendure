@@ -11,6 +11,9 @@ final class ConfigArg implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
   static const ConfigArgLenses lenses = ConfigArgLenses();
 
+  static const ZorphyValueDescriptor<ConfigArg> descriptor =
+      _ConfigArgDescriptor._();
+
   static const String namePointer = '/name';
 
   static const String valuePointer = '/value';
@@ -288,4 +291,49 @@ abstract final class ConfigArgFields {
 
   static ConfigArg _setValue(ConfigArg root, String value) =>
       root.copyWith(value: value);
+}
+
+/// The reflection-free value descriptor for [ConfigArg] (arrrrny/zorphy#1167).
+final class _ConfigArgDescriptor implements ZorphyValueDescriptor<ConfigArg> {
+  const _ConfigArgDescriptor._();
+
+  String get typeName {
+    return 'ConfigArg';
+  }
+
+  List<Field<ConfigArg, Object?>> get fields {
+    return [
+      Field<ConfigArg, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as String),
+      ),
+      Field<ConfigArg, Object?>(
+        'value',
+        (entity) => entity.value,
+        (entity, value) => entity.copyWith(value: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(ConfigArg entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<ConfigArg> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return ConfigArg.fromWire(raw, mode: mode);
+  }
+
+  Field<ConfigArg, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

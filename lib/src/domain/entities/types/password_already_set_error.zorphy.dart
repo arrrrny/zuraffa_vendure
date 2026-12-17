@@ -16,6 +16,9 @@ final class PasswordAlreadySetError
   static const PasswordAlreadySetErrorLenses lenses =
       PasswordAlreadySetErrorLenses();
 
+  static const ZorphyValueDescriptor<PasswordAlreadySetError> descriptor =
+      _PasswordAlreadySetErrorDescriptor._();
+
   static const String errorCodePointer = '/errorCode';
 
   static const String messagePointer = '/message';
@@ -319,4 +322,50 @@ abstract final class PasswordAlreadySetErrorFields {
     PasswordAlreadySetError root,
     String value,
   ) => root.copyWith(message: value);
+}
+
+/// The reflection-free value descriptor for [PasswordAlreadySetError] (arrrrny/zorphy#1167).
+final class _PasswordAlreadySetErrorDescriptor
+    implements ZorphyValueDescriptor<PasswordAlreadySetError> {
+  const _PasswordAlreadySetErrorDescriptor._();
+
+  String get typeName {
+    return 'PasswordAlreadySetError';
+  }
+
+  List<Field<PasswordAlreadySetError, Object?>> get fields {
+    return [
+      Field<PasswordAlreadySetError, Object?>(
+        'errorCode',
+        (entity) => entity.errorCode,
+        (entity, value) => entity.copyWith(errorCode: value as ErrorCode),
+      ),
+      Field<PasswordAlreadySetError, Object?>(
+        'message',
+        (entity) => entity.message,
+        (entity, value) => entity.copyWith(message: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(PasswordAlreadySetError entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<PasswordAlreadySetError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return PasswordAlreadySetError.fromWire(raw, mode: mode);
+  }
+
+  Field<PasswordAlreadySetError, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

@@ -12,6 +12,9 @@ final class AssetList implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
   static const AssetListLenses lenses = AssetListLenses();
 
+  static const ZorphyValueDescriptor<AssetList> descriptor =
+      _AssetListDescriptor._();
+
   static const String itemsPointer = '/items';
 
   static const String totalItemsPointer = '/totalItems';
@@ -377,4 +380,49 @@ abstract final class AssetListFields {
 
   static AssetList _setTotalItems(AssetList root, int value) =>
       root.copyWith(totalItems: value);
+}
+
+/// The reflection-free value descriptor for [AssetList] (arrrrny/zorphy#1167).
+final class _AssetListDescriptor implements ZorphyValueDescriptor<AssetList> {
+  const _AssetListDescriptor._();
+
+  String get typeName {
+    return 'AssetList';
+  }
+
+  List<Field<AssetList, Object?>> get fields {
+    return [
+      Field<AssetList, Object?>(
+        'items',
+        (entity) => entity.items,
+        (entity, value) => entity.copyWith(items: value as List<Asset>),
+      ),
+      Field<AssetList, Object?>(
+        'totalItems',
+        (entity) => entity.totalItems,
+        (entity, value) => entity.copyWith(totalItems: value as int),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(AssetList entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<AssetList> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return AssetList.fromWire(raw, mode: mode);
+  }
+
+  Field<AssetList, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

@@ -34,6 +34,9 @@ final class FacetValueListOptions
   static const FacetValueListOptionsLenses lenses =
       FacetValueListOptionsLenses();
 
+  static const ZorphyValueDescriptor<FacetValueListOptions> descriptor =
+      _FacetValueListOptionsDescriptor._();
+
   static const String filterPointer = '/filter';
 
   static const String filterOperatorPointer = '/filterOperator';
@@ -612,4 +615,68 @@ abstract final class FacetValueListOptionsFields {
     FacetValueListOptions root,
     int? value,
   ) => root.copyWith(take: value);
+}
+
+/// The reflection-free value descriptor for [FacetValueListOptions] (arrrrny/zorphy#1167).
+final class _FacetValueListOptionsDescriptor
+    implements ZorphyValueDescriptor<FacetValueListOptions> {
+  const _FacetValueListOptionsDescriptor._();
+
+  String get typeName {
+    return 'FacetValueListOptions';
+  }
+
+  List<Field<FacetValueListOptions, Object?>> get fields {
+    return [
+      Field<FacetValueListOptions, Object?>(
+        'filter',
+        (entity) => entity.filter,
+        (entity, value) =>
+            entity.copyWith(filter: value as FacetValueFilterParameter?),
+      ),
+      Field<FacetValueListOptions, Object?>(
+        'filterOperator',
+        (entity) => entity.filterOperator,
+        (entity, value) =>
+            entity.copyWith(filterOperator: value as LogicalOperator?),
+      ),
+      Field<FacetValueListOptions, Object?>(
+        'skip',
+        (entity) => entity.skip,
+        (entity, value) => entity.copyWith(skip: value as int?),
+      ),
+      Field<FacetValueListOptions, Object?>(
+        'sort',
+        (entity) => entity.sort,
+        (entity, value) =>
+            entity.copyWith(sort: value as FacetValueSortParameter?),
+      ),
+      Field<FacetValueListOptions, Object?>(
+        'take',
+        (entity) => entity.take,
+        (entity, value) => entity.copyWith(take: value as int?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(FacetValueListOptions entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<FacetValueListOptions> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return FacetValueListOptions.fromWire(raw, mode: mode);
+  }
+
+  Field<FacetValueListOptions, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }
