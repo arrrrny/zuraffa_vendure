@@ -17,11 +17,11 @@ dependencies:
   http: ^1.0.0
   meta: ^1.16.0
   zorphy_annotation: ^3.9.6
-  zuraffa_core: ^8.0.0-dev.45
+  zuraffa_core: ^8.0.0-dev.51
   # Pinned exactly: the GraphqlPort contract moves between dev builds (dev.45
   # replaced the document helpers with execute/subscribe), so a caret would
   # silently adopt an incompatible port.
-  zuraffa_graphql: ^8.0.0-dev.47
+  zuraffa_graphql: ^8.0.0-dev.51
 
 dev_dependencies:
   analyzer: ^14.8.0
@@ -33,8 +33,8 @@ dev_dependencies:
   # Pinned exactly: tool/generate_shop_api.dart imports zuraffa_codegen's
   # src/graphql libraries (not exported by its public barrel), so a patch bump
   # can move them and break the only path that regenerates the entity tree.
-  zuraffa_codegen: 8.0.0-dev.47
-  zuraffa_mutation_gate: ^0.12.0
+  zuraffa_codegen: ^8.0.0-dev.51
+  zuraffa_mutation_gate: ^0.12.2
   test: ^1.34.0
 
 # Fleet dev policy: xml pinned to the latest release; sibling fleet
