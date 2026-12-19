@@ -777,7 +777,31 @@ mutation DeleteCustomerAddress($id: ID!) {
 }
 ''';
 
-const String channelFragment = r'''
+const String regionFragment = r'''
+fragment Region on Region {
+  __typename
+  id
+  name
+  code
+  type
+  enabled
+  languageCode
+  createdAt
+  updatedAt
+  translations {
+    id
+    languageCode
+    name
+    createdAt
+    updatedAt
+  }
+}
+
+''';
+
+const String channelFragment =
+    regionFragment +
+    r'''
 fragment Channel on Channel {
   __typename
   id
@@ -791,12 +815,18 @@ fragment Channel on Channel {
     name
     createdAt
     updatedAt
+    members {
+      ...Region
+    }
   }
   defaultShippingZone {
     id
     name
     createdAt
     updatedAt
+    members {
+      ...Region
+    }
   }
   defaultLanguageCode
   availableLanguageCodes
