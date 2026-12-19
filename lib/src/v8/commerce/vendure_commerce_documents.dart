@@ -777,6 +777,8 @@ mutation DeleteCustomerAddress($id: ID!) {
 }
 ''';
 
+// Region.parent is a recursive interface selection and is deliberately
+// omitted; parentId (a scalar) carries the hierarchy without recursion.
 const String regionFragment = r'''
 fragment Region on Region {
   __typename
@@ -788,6 +790,7 @@ fragment Region on Region {
   languageCode
   createdAt
   updatedAt
+  parentId
   translations {
     id
     languageCode
