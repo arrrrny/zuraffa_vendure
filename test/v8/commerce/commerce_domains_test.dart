@@ -143,7 +143,7 @@ void main() {
   });
 
   group('catalog flows', () {
-    test('collections and facets pages decode into the store', () async {
+    test('collections decode the page without caching a summary', () async {
       final client = FakeVendureClient();
       client.server.set(
         'collections',
@@ -160,7 +160,9 @@ void main() {
       );
 
       expect(page.items, hasLength(1));
-      expect(client.commerce.catalog.collectionStore.cachedAll(), hasLength(1));
+      // A lean list summary is not a full Collection: it stays out of the
+      // store so a cache-first read never serves it as one.
+      expect(client.commerce.catalog.collectionStore.cachedAll(), isEmpty);
     });
 
     test('productBySlug writes the product into the store', () async {

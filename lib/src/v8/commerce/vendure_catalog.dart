@@ -1,15 +1,18 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/runtime.dart';
 
+import '../../domain/entities/operations/search_catalog_operation.dart';
 import '../../domain/entities/types/collection.dart';
 import '../../domain/entities/types/facet.dart';
 import '../../domain/entities/types/product.dart';
 import '../../domain/entities/types/search_response.dart';
+import 'vendure_catalog_mapping.dart';
 import 'vendure_commerce_decode.dart';
 import 'vendure_commerce_gateway.dart';
 import 'vendure_commerce_intent.dart';
 import 'vendure_commerce_operation.dart';
 import 'vendure_commerce_usecase.dart';
+import 'vendure_search_mapping.dart';
 import 'vendure_store_repository.dart';
 
 /// A paginated answer: the page's items and the server's total count.
@@ -58,10 +61,12 @@ VendurePage<T> decodeConnection<T>(
 /// The catalog domain: products, collections, facets and search, read through
 /// the [ZfaStore].
 ///
-/// List answers write every decoded entity into the store (so a screen can
-/// watch them without re-fetching), and detail answers are true read-through:
-/// a cached entity is served without a request, and [VendureCachedUseCase]
-/// replaces it on refresh.
+/// List answers decode the lean list documents into summaries and do NOT
+/// write them into the full-entity store: a summary has the unselected
+/// relations empty, and a cache-first detail read must never serve it as the
+/// detail. Detail answers are true read-through: a cached full entity is
+/// served without a request, and [VendureCachedUseCase] replaces it on
+/// refresh.
 final class VendureCatalog {
   /// Wires the catalog use cases over [gateway].
   VendureCatalog({
@@ -72,16 +77,11 @@ final class VendureCatalog {
   }) : getProducts = VendureCommerceUseCase<VendurePage<Product>>(
          gateway: gateway,
          operation: VendureCommerceOperation.products,
-         decode: (payload) {
-           final page = decodeConnection(
-             commerceField(payload, 'products'),
-             path: '/products',
-             decodeItem: (item, path) =>
-                 commerceEntity(Product.fromWire(item), path: path),
-           );
-           productStore.putAll(page.items);
-           return page;
-         },
+         decode: (payload) => decodeConnection(
+           commerceField(payload, 'products'),
+           path: '/products',
+           decodeItem: (item, path) => productSummaryFromWire(item, path: path),
+         ),
        ),
        getProductById = VendureCachedUseCase<Product>(
          gateway: gateway,
@@ -107,30 +107,21 @@ final class VendureCatalog {
        getCollections = VendureCommerceUseCase<VendurePage<Collection>>(
          gateway: gateway,
          operation: VendureCommerceOperation.collections,
-         decode: (payload) {
-           final page = decodeConnection(
-             commerceField(payload, 'collections'),
-             path: '/collections',
-             decodeItem: (item, path) =>
-                 commerceEntity(Collection.fromWire(item), path: path),
-           );
-           collectionStore.putAll(page.items);
-           return page;
-         },
+         decode: (payload) => decodeConnection(
+           commerceField(payload, 'collections'),
+           path: '/collections',
+           decodeItem: (item, path) =>
+               collectionSummaryFromWire(item, path: path),
+         ),
        ),
        getFacets = VendureCommerceUseCase<VendurePage<Facet>>(
          gateway: gateway,
          operation: VendureCommerceOperation.facets,
-         decode: (payload) {
-           final page = decodeConnection(
-             commerceField(payload, 'facets'),
-             path: '/facets',
-             decodeItem: (item, path) =>
-                 commerceEntity(Facet.fromWire(item), path: path),
-           );
-           facetStore.putAll(page.items);
-           return page;
-         },
+         decode: (payload) => decodeConnection(
+           commerceField(payload, 'facets'),
+           path: '/facets',
+           decodeItem: (item, path) => facetSummaryFromWire(item, path: path),
+         ),
        ),
        getFacet = VendureCachedUseCase<Facet>(
          gateway: gateway,
@@ -143,9 +134,11 @@ final class VendureCatalog {
        searchCatalog = VendureCommerceUseCase<SearchResponse>(
          gateway: gateway,
          operation: VendureCommerceOperation.search,
-         decode: (payload) => commerceEntity(
-           SearchResponse.fromWire(commerceField(payload, 'search')),
-           path: '/search',
+         // The document selects exactly the generated SearchCatalogData DTO;
+         // decoding the full-schema SearchResponse straight from it fails at
+         // the boundary on every relation the document does not select.
+         decode: (payload) => mapSearchCatalogData(
+           commerceEntity(SearchCatalogData.fromWire(payload), path: '/search'),
          ),
        );
 
