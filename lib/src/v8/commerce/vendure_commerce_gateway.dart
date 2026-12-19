@@ -184,7 +184,12 @@ final class VendureCommerceGateway {
   _operationFor(VendureCommerceIntent intent) =>
       gql.GraphqlOperation<Map<String, Object?>, VendureCommercePayload>(
         document: intent.document,
-        operationName: intent.effectiveOperationName,
+        // The enum name is a log label, not the document's operation name:
+        // a built-in document declares its own (e.g. `GetProducts`), and
+        // sending `products` makes Vendure answer HTTP 500
+        // "Invalid AST Node: undefined." Only a custom document, whose
+        // caller supplied the name, carries one on the wire.
+        operationName: intent.operationName,
         kind: switch (intent.effectiveKind) {
           VendureCommerceKind.mutation => gql.GraphqlOperationKind.mutation,
           VendureCommerceKind.subscription =>

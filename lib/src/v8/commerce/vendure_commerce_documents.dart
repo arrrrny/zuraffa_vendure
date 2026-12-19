@@ -777,7 +777,34 @@ mutation DeleteCustomerAddress($id: ID!) {
 }
 ''';
 
-const String channelFragment = r'''
+// Region.parent is a recursive interface selection and is deliberately
+// omitted; parentId (a scalar) carries the hierarchy without recursion.
+const String regionFragment = r'''
+fragment Region on Region {
+  __typename
+  id
+  name
+  code
+  type
+  enabled
+  languageCode
+  createdAt
+  updatedAt
+  parentId
+  translations {
+    id
+    languageCode
+    name
+    createdAt
+    updatedAt
+  }
+}
+
+''';
+
+const String channelFragment =
+    regionFragment +
+    r'''
 fragment Channel on Channel {
   __typename
   id
@@ -791,12 +818,18 @@ fragment Channel on Channel {
     name
     createdAt
     updatedAt
+    members {
+      ...Region
+    }
   }
   defaultShippingZone {
     id
     name
     createdAt
     updatedAt
+    members {
+      ...Region
+    }
   }
   defaultLanguageCode
   availableLanguageCodes
