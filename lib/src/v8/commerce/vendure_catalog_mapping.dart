@@ -19,9 +19,15 @@ import '../../domain/entities/types/product_variant_list.dart';
 /// with the entity's own `fromWire`.
 
 /// One ProductSummary selection as a domain [Product].
-Product productSummaryFromWire(Map<String, Object?> raw) {
-  final wire = _Wire(raw, '/products');
-  final variantList = wire.optionalObject('variantList');
+Product productSummaryFromWire(
+  Map<String, Object?> raw, {
+  required String path,
+}) {
+  final wire = _Wire(raw, path);
+  final variantList = _Wire(
+    wire.object('variantList'),
+    '${wire.path}/variantList',
+  );
   return Product.fromTrusted(
     assets: const [],
     collections: const [],
@@ -38,20 +44,18 @@ Product productSummaryFromWire(Map<String, Object?> raw) {
     updatedAt: wire.dateTime('updatedAt'),
     variantList: ProductVariantList.fromTrusted(
       items: const [],
-      totalItems: variantList == null
-          ? 0
-          : _Wire(
-              variantList,
-              '${wire.path}/variantList',
-            ).integer('totalItems'),
+      totalItems: variantList.integer('totalItems'),
     ),
     variants: const [],
   );
 }
 
 /// One CollectionSummary selection as a domain [Collection].
-Collection collectionSummaryFromWire(Map<String, Object?> raw) {
-  final wire = _Wire(raw, '/collections');
+Collection collectionSummaryFromWire(
+  Map<String, Object?> raw, {
+  required String path,
+}) {
+  final wire = _Wire(raw, path);
   return Collection.fromTrusted(
     assets: const [],
     breadcrumbs: <CollectionBreadcrumb>[
@@ -96,8 +100,8 @@ Collection collectionSummaryFromWire(Map<String, Object?> raw) {
 }
 
 /// One FacetSummary selection as a domain [Facet].
-Facet facetSummaryFromWire(Map<String, Object?> raw) {
-  final wire = _Wire(raw, '/facets');
+Facet facetSummaryFromWire(Map<String, Object?> raw, {required String path}) {
+  final wire = _Wire(raw, path);
   return Facet.fromTrusted(
     code: wire.string('code'),
     createdAt: wire.dateTime('createdAt'),
@@ -149,7 +153,7 @@ final class _Wire {
   int integer(String key) {
     final value = map[key];
     if (value is int) return value;
-    if (value is num) return value.toInt();
+    if (value is num && value == value.truncateToDouble()) return value.toInt();
     throw _violation(key, 'int', value);
   }
 
@@ -167,6 +171,12 @@ final class _Wire {
       if (parsed != null) return parsed;
     }
     throw _violation(key, 'DateTime', value);
+  }
+
+  Map<String, Object?> object(String key) {
+    final value = optionalObject(key);
+    if (value == null) throw _violation(key, 'Map', value);
+    return value;
   }
 
   Map<String, Object?>? optionalObject(String key) {

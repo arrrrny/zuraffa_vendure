@@ -80,7 +80,7 @@ final class VendureCatalog {
          decode: (payload) => decodeConnection(
            commerceField(payload, 'products'),
            path: '/products',
-           decodeItem: (item, path) => productSummaryFromWire(item),
+           decodeItem: (item, path) => productSummaryFromWire(item, path: path),
          ),
        ),
        getProductById = VendureCachedUseCase<Product>(
@@ -110,7 +110,8 @@ final class VendureCatalog {
          decode: (payload) => decodeConnection(
            commerceField(payload, 'collections'),
            path: '/collections',
-           decodeItem: (item, path) => collectionSummaryFromWire(item),
+           decodeItem: (item, path) =>
+               collectionSummaryFromWire(item, path: path),
          ),
        ),
        getFacets = VendureCommerceUseCase<VendurePage<Facet>>(
@@ -119,7 +120,7 @@ final class VendureCatalog {
          decode: (payload) => decodeConnection(
            commerceField(payload, 'facets'),
            path: '/facets',
-           decodeItem: (item, path) => facetSummaryFromWire(item),
+           decodeItem: (item, path) => facetSummaryFromWire(item, path: path),
          ),
        ),
        getFacet = VendureCachedUseCase<Facet>(
