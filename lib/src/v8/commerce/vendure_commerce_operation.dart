@@ -157,7 +157,7 @@ enum VendureCommerceOperation {
 
   // ---- catalog ------------------------------------------------------------
   products(
-    document: getProductsQuery,
+    document: getProductsSummaryQuery,
     rootField: 'products',
     kind: VendureCommerceKind.list,
   ),
@@ -172,12 +172,12 @@ enum VendureCommerceOperation {
     kind: VendureCommerceKind.query,
   ),
   collections(
-    document: getCollectionsQuery,
+    document: getCollectionsSummaryQuery,
     rootField: 'collections',
     kind: VendureCommerceKind.list,
   ),
   facets(
-    document: getFacetsQuery,
+    document: getFacetsSummaryQuery,
     rootField: 'facets',
     kind: VendureCommerceKind.list,
   ),

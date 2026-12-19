@@ -94,7 +94,7 @@ void main() {
   });
 
   group('catalog', () {
-    test('products decode the page and write it into the ZfaStore', () async {
+    test('products decode the page without caching a hollow summary', () async {
       final client = FakeVendureClient();
       final wire = VendureFixtures.productWire();
       client.server.set(
@@ -107,7 +107,9 @@ void main() {
       expect(page.items, hasLength(1));
       expect(page.totalItems, 1);
       expect(client.port.count('products'), 1);
-      expect(client.commerce.catalog.productStore.cachedAll(), hasLength(1));
+      // The list document is lean: its summary must not enter the
+      // full-entity cache, or a detail read would serve it as the product.
+      expect(client.commerce.catalog.productStore.cachedAll(), isEmpty);
     });
 
     test(

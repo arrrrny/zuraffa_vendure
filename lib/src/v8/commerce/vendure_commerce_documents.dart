@@ -1794,3 +1794,121 @@ mutation VerifyCustomerAccount($token: String!, $password: String) {
   }
 }
 ''';
+
+// ---- lean list documents ------------------------------------------------
+//
+// The full-entity fragments above satisfy every `fromWire` decoder, but a
+// list query built from them is deep enough for a Vendure server to reject
+// with HTTP 500 `Query is too complex`. These list selections carry only the
+// fields a list renders; the matching mapping in
+// `vendure_catalog_mapping.dart` turns them into domain entities with the
+// unselected relations empty. Deep expansions stay on the detail operations
+// (`getProductByIdQuery`, `getProductBySlugQuery`, `getFacetQuery`,
+// `getActiveOrderQuery`, `getOrderByCodeQuery`).
+
+const String productSummaryFragment = r'''
+fragment ProductSummary on Product {
+  __typename
+  id
+  createdAt
+  updatedAt
+  languageCode
+  name
+  slug
+  description
+  enabled
+  variantList {
+    totalItems
+  }
+}
+
+''';
+
+const String getProductsSummaryQuery =
+    productSummaryFragment +
+    r'''
+query GetProductsSummary($options: ProductListOptions) {
+  products(options: $options) {
+    items {
+      ...ProductSummary
+    }
+    totalItems
+  }
+}
+''';
+
+const String collectionSummaryFragment = r'''
+fragment CollectionSummary on Collection {
+  __typename
+  id
+  createdAt
+  updatedAt
+  languageCode
+  name
+  slug
+  description
+  position
+  parentId
+  breadcrumbs {
+    id
+    name
+    slug
+  }
+  translations {
+    createdAt
+    updatedAt
+    id
+    languageCode
+    name
+    slug
+    description
+  }
+}
+
+''';
+
+const String getCollectionsSummaryQuery =
+    collectionSummaryFragment +
+    r'''
+query GetCollectionsSummary($options: CollectionListOptions) {
+  collections(options: $options) {
+    items {
+      ...CollectionSummary
+    }
+    totalItems
+  }
+}
+''';
+
+const String facetSummaryFragment = r'''
+fragment FacetSummary on Facet {
+  __typename
+  id
+  createdAt
+  updatedAt
+  languageCode
+  code
+  name
+  translations {
+    id
+    languageCode
+    name
+    createdAt
+    updatedAt
+  }
+}
+
+''';
+
+const String getFacetsSummaryQuery =
+    facetSummaryFragment +
+    r'''
+query GetFacetsSummary($options: FacetListOptions) {
+  facets(options: $options) {
+    items {
+      ...FacetSummary
+    }
+    totalItems
+  }
+}
+''';
