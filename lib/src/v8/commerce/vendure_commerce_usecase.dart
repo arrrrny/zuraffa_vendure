@@ -57,6 +57,7 @@ final class VendureCommerceUseCase<O>
     required this.gateway,
     required this.operation,
     required this.decode,
+    this.onValue,
   });
 
   /// The network path this use case dispatches through.
@@ -68,12 +69,21 @@ final class VendureCommerceUseCase<O>
   /// The wire-boundary decoder.
   final O Function(VendureCommercePayload payload) decode;
 
+  /// Side effect for a decoded value, run with the executing context.
+  ///
+  /// It is how a mutation result reaches the store: the use case is the layer
+  /// that holds the [ZfaContext], so a store write happens here instead of
+  /// inside the context-free decoder.
+  final void Function(O value, ZfaContext context)? onValue;
+
   @override
   Future<O> execute(VendureCommerceIntent intent, ZfaContext ctx) async {
     checkCommerceOperation(intent, operation);
-    return unwrapCommerceResult(
+    final value = unwrapCommerceResult(
       await gateway.dispatch(intent, ctx, decode: decode),
     );
+    onValue?.call(value, ctx);
+    return value;
   }
 }
 
@@ -119,14 +129,17 @@ final class VendureCachedUseCase<T extends ZorphyEntityBase<Object?>>
   @override
   Future<T> execute(VendureCommerceIntent intent, ZfaContext ctx) async {
     checkCommerceOperation(intent, operation);
-    return unwrapCommerceResult(
-      await repository.readThrough(
-        keyOf(intent),
-        () => gateway.dispatch(intent, ctx, decode: decode),
-        refresh: refresh || intent.refresh,
-        singleton: singleton,
-      ),
-    );
+    final key = keyOf(intent);
+    Future<Result<T, AppFailure>> fetch() =>
+        gateway.dispatch(intent, ctx, decode: decode);
+    final refreshed = refresh || intent.refresh;
+    final result = await switch ((refreshed, singleton)) {
+      (true, true) => repository.refreshThroughSingleton(key, fetch, ctx),
+      (true, false) => repository.refreshThrough(key, fetch, ctx),
+      (false, true) => repository.readThroughSingleton(key, fetch, ctx),
+      (false, false) => repository.readThrough(key, fetch, ctx),
+    };
+    return unwrapCommerceResult(result);
   }
 }
 

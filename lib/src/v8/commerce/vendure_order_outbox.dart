@@ -144,7 +144,7 @@ final class VendureOrderOutbox {
         );
         return Err<int, AppFailure>(failure);
       }
-      final intent = VendureCommerceIntent(
+      final intent = vendureIntent(
         operation,
         variables: mutation.variables?.cast<String, Object?>() ?? const {},
         // An entry queued without an explicit key is identified by the queue's

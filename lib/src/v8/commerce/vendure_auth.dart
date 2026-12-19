@@ -200,7 +200,7 @@ final class VendureAuth {
     Future<String?> Function()? renewToken,
   }) async {
     final result = await authenticate(
-      VendureCommerceIntent(
+      vendureIntent(
         VendureCommerceOperation.authenticate,
         variables: <String, Object?>{
           'username': username,
@@ -209,7 +209,7 @@ final class VendureAuth {
       ),
       context,
     );
-    return _adopt(result, renewToken: renewToken);
+    return _adopt(result, context: context, renewToken: renewToken);
   }
 
   /// Logs in, caches the user and rotates the session token.
@@ -220,7 +220,7 @@ final class VendureAuth {
     Future<String?> Function()? renewToken,
   }) async {
     final result = await login(
-      VendureCommerceIntent(
+      vendureIntent(
         VendureCommerceOperation.login,
         variables: <String, Object?>{
           'username': username,
@@ -229,7 +229,7 @@ final class VendureAuth {
       ),
       context,
     );
-    return _adopt(result, renewToken: renewToken);
+    return _adopt(result, context: context, renewToken: renewToken);
   }
 
   /// Registers an account and, when [password] is given, the credentials it is
@@ -241,7 +241,7 @@ final class VendureAuth {
     String? lastName,
     String? password,
   }) => registerCustomerAccount(
-    VendureCommerceIntent(
+    vendureIntent(
       VendureCommerceOperation.registerCustomerAccount,
       variables: <String, Object?>{
         'input': <String, Object?>{
@@ -258,7 +258,7 @@ final class VendureAuth {
   /// Logs out, clears the session and forgets the cached current user.
   Future<Result<bool, AppFailure>> logoutAndClear(ZfaContext context) async {
     final result = await logout(
-      const VendureCommerceIntent(VendureCommerceOperation.logout),
+      vendureIntent(VendureCommerceOperation.logout),
       context,
     );
     if (result is Ok<bool, AppFailure>) {
@@ -269,10 +269,11 @@ final class VendureAuth {
 
   Future<Result<CurrentUser, AppFailure>> _adopt(
     Result<CurrentUser, AppFailure> result, {
+    required ZfaContext context,
     Future<String?> Function()? renewToken,
   }) async {
     if (result case Ok<CurrentUser, AppFailure>(:final value)) {
-      currentUsers.put(value);
+      currentUsers.put(value, context);
       final renewed = await renewToken?.call();
       if (renewed != null) session.rotate(renewed);
     }

@@ -1,78 +1,98 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
-import 'package:zuraffa_core/durable.dart' show zfaCanonicalDigest;
 
 import 'vendure_commerce_operation.dart';
+
+part 'vendure_commerce_intent.zorphy.dart';
 
 /// One typed commerce request: the operation it names, its GraphQL variables
 /// and the idempotency key a mutating operation is deduplicated by.
 ///
-/// The intent is the `ZfaUseCase` input (it implements [ZorphyIntentBase]), so
-/// every commerce use case is `ZfaUseCase<VendureCommerceIntent, T>` and the
+/// The intent is the `ZfaUseCase` input (a Zorphy intent archetype), so every
+/// commerce use case is `ZfaUseCase<VendureCommerceIntent, T>` and the
 /// kernel's cancellation/`Result` contract applies unchanged.
-final class VendureCommerceIntent
-    implements ZorphyIntentBase, ZorphyWireEncodable, ZorphyIntentDigestible {
-  const VendureCommerceIntent(
-    this.operation, {
-    this.variables = const {},
-    this.idempotencyKey,
-    this.rootField,
-    this.customDocument,
-    this.kind,
-    this.operationName,
-    this.refresh = false,
-  });
-
-  /// An intent for a caller-supplied document (the custom-operations escape
-  /// hatch): [VendureCommerceOperation.custom] plus the real root field.
-  const VendureCommerceIntent.custom({
-    required String document,
-    required String rootField,
-    Map<String, Object?> variables = const {},
-    String? idempotencyKey,
-    VendureCommerceKind kind = VendureCommerceKind.query,
-    String? operationName,
-  }) : this(
-         VendureCommerceOperation.custom,
-         variables: variables,
-         idempotencyKey: idempotencyKey,
-         rootField: rootField,
-         customDocument: document,
-         kind: kind,
-         operationName: operationName,
-       );
-
+@ZorphyIntent(replaySafe: true, discriminator: 'intentKind')
+abstract class $VendureCommerceIntent {
   /// The operation this intent asks for.
-  final VendureCommerceOperation operation;
+  VendureCommerceOperation get operation;
 
   /// The document's variables.
-  final Map<String, Object?> variables;
+  Map<String, Object?> get variables;
 
   /// A stable key for a mutating operation.
   ///
   /// Two intents with the same key are the same request: the idempotency
   /// middleware replays the first answer instead of sending the mutation
   /// twice (a retried checkout must not create two payments).
-  final String? idempotencyKey;
+  String? get idempotencyKey;
 
   /// The envelope key to read, when it differs from the operation's own.
-  final String? rootField;
+  String? get rootField;
 
   /// The document for a [VendureCommerceOperation.custom] intent.
-  final String? customDocument;
+  String? get customDocument;
 
   /// A kind override for a custom document (a mutation document rides
   /// [VendureCommerceOperation.custom] with this set).
-  final VendureCommerceKind? kind;
+  VendureCommerceKind? get kind;
 
   /// The GraphQL operation name for a custom document.
   ///
   /// Two custom documents share [VendureCommerceOperation.custom], so without
   /// this name logs and flight records cannot tell them apart.
-  final String? operationName;
+  String? get operationName;
 
   /// Whether a cache-first use case must bypass its cache for this request.
-  final bool refresh;
+  bool get refresh;
+}
 
+/// The positional convenience constructor every call site reads.
+///
+/// `replaySafe` is derived here, at construction, because it is a property of
+/// the request's meaning: a query is always safe to replay, a mutation only
+/// when its idempotency key makes a re-send a no-op.
+VendureCommerceIntent vendureIntent(
+  VendureCommerceOperation operation, {
+  Map<String, Object?> variables = const {},
+  String? idempotencyKey,
+  String? rootField,
+  String? customDocument,
+  VendureCommerceKind? kind,
+  String? operationName,
+  bool refresh = false,
+}) => VendureCommerceIntent(
+  operation: operation,
+  variables: variables,
+  idempotencyKey: idempotencyKey,
+  rootField: rootField,
+  customDocument: customDocument,
+  kind: kind,
+  operationName: operationName,
+  refresh: refresh,
+);
+
+/// An intent for a caller-supplied document (the custom-operations escape
+/// hatch): [VendureCommerceOperation.custom] plus the real root field.
+VendureCommerceIntent vendureCustomIntent({
+  required String document,
+  required String rootField,
+  Map<String, Object?> variables = const {},
+  String? idempotencyKey,
+  VendureCommerceKind kind = VendureCommerceKind.query,
+  String? operationName,
+}) => vendureIntent(
+  VendureCommerceOperation.custom,
+  variables: variables,
+  idempotencyKey: idempotencyKey,
+  rootField: rootField,
+  customDocument: document,
+  kind: kind,
+  operationName: operationName,
+);
+
+/// The intent's derived semantics: everything that is a pure function of its
+/// fields, kept off the archetype so no derived value is ever stored or
+/// decoded from the wire.
+extension VendureCommerceIntentSemantics on VendureCommerceIntent {
   /// The GraphQL document to execute.
   String get document => customDocument ?? operation.document;
 
@@ -101,37 +121,16 @@ final class VendureCommerceIntent
   /// Whether the same intent may be replayed after a crash without a second
   /// side effect (queries yes; mutations only when they carry an idempotency
   /// key).
-  bool get replaySafe => !isMutation || idempotencyKey != null;
+  ///
+  /// The archetype's own `replaySafe` is the type-level declaration; this is
+  /// the per-request answer the gateway and the outbox act on.
+  bool get isReplaySafe => !isMutation || idempotencyKey != null;
 
-  @override
-  String toString() =>
+  /// A one-line description for logs: the operation and, when present, the
+  /// idempotency key.
+  String describe() =>
       'VendureCommerceIntent($effectiveOperationName'
       '${idempotencyKey == null ? '' : ', key: $idempotencyKey'})';
-
-  /// The wire form the flight recorder redacts and stores.
-  @override
-  Map<String, Object?> toWire() => <String, Object?>{
-    'operation': operation.name,
-    'operationName': effectiveOperationName,
-    'kind': effectiveKind.name,
-    'rootField': effectiveRootField,
-    'variables': variables,
-    if (customDocument != null) 'customDocument': customDocument,
-    if (idempotencyKey != null) 'idempotencyKey': idempotencyKey,
-  };
-
-  /// The canonical digest of this intent's meaning.
-  ///
-  /// Two intents for the same operation, root field, variables and
-  /// idempotency key digest identically, so a replay is recognized by what the
-  /// request means, never by the object's identity.
-  @override
-  String intentDigest() => zfaCanonicalDigest(<String, Object?>{
-    'operation': operation.name,
-    'rootField': effectiveRootField,
-    'variables': variables,
-    'idempotencyKey': idempotencyKey,
-  });
 }
 
 /// A consumer-generated GraphQL operation: the typed escape hatch.

@@ -128,7 +128,7 @@ final class VendureCommerceGateway {
   ) {
     final requestId = intent.idempotencyKey;
     final store = idempotency;
-    if (requestId == null || store == null || !intent.replaySafe) {
+    if (requestId == null || store == null || !intent.isReplaySafe) {
       return _pipeline.run(intent, context, handler: _send);
     }
     return store.executeOnce<VendureCommercePayload>(

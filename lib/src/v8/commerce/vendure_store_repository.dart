@@ -10,6 +10,10 @@ import 'package:zuraffa_core/runtime.dart';
 /// reactivity and the principal-key index; this class only names the entity's
 /// descriptor and the read-through policy (serve a cached entity, otherwise
 /// fetch and write it back).
+///
+/// Every member is a trusted boundary: it takes the caller's [ZfaContext]
+/// last and answers a [Result], so a store failure and a miss are both
+/// visible to the caller without a raw value crossing the seam.
 final class VendureStoreRepository<T extends ZorphyEntityBase<Object?>> {
   /// Creates a repository over [store]'s bucket for [descriptor]'s type.
   VendureStoreRepository({required this.store, required this.descriptor});
@@ -34,50 +38,60 @@ final class VendureStoreRepository<T extends ZorphyEntityBase<Object?>> {
   /// The logical keys registered as singleton slots.
   final Set<Object> _singletonKeys = <Object>{};
 
+  T? _cached(Object key) => _slots[key] ?? store.read(descriptor, key);
+
   /// The cached entity under [key], or `null`.
-  T? cached(Object key) => _slots[key] ?? store.read(descriptor, key);
+  Result<T?, AppFailure> cached(Object key, ZfaContext context) =>
+      Ok<T?, AppFailure>(_cached(key));
 
   /// Every cached entity of this type.
-  List<T> cachedAll() => store.readAll(descriptor);
+  Result<List<T>, AppFailure> cachedAll(ZfaContext context) =>
+      Ok<List<T>, AppFailure>(store.readAll(descriptor));
 
-  /// Writes [entity] into the store and retargets the registered singleton
-  /// slots.
-  void put(T entity) {
+  void _put(T entity) {
     store.upsert(descriptor, entity);
     for (final key in _slots.keys) {
       _slots[key] = entity;
     }
   }
 
+  /// Writes [entity] into the store and retargets the registered singleton
+  /// slots.
+  Result<void, AppFailure> put(T entity, ZfaContext context) {
+    _put(entity);
+    return const Ok<void, AppFailure>(null);
+  }
+
   /// Writes every entity of [entities] into the store.
   ///
   /// The singleton slots are left alone: a page of results is not the latest
   /// instance of the active cart or the signed-in customer.
-  void putAll(Iterable<T> entities) {
+  Result<void, AppFailure> putAll(Iterable<T> entities, ZfaContext context) {
     for (final entity in entities) {
       store.upsert(descriptor, entity);
     }
+    return const Ok<void, AppFailure>(null);
   }
 
   /// Drops the cached entity under [key], slot included.
-  bool evict(Object key) {
+  Result<bool, AppFailure> evict(Object key, ZfaContext context) {
     _slots.remove(key);
     _singletonKeys.remove(key);
-    return store.delete(descriptor, key);
+    return Ok<bool, AppFailure>(store.delete(descriptor, key));
   }
 
   /// A cancellable stream of the entity under [key]: the current value (slot
   /// or store) first, then one emission per store change.
-  Stream<T?> watch(Object key) {
+  Result<Stream<T?>, AppFailure> watch(Object key, ZfaContext context) {
     late final StreamController<T?> controller;
     void Function()? detach;
 
     controller = StreamController<T?>(
       onListen: () {
-        controller.add(cached(key));
+        controller.add(_cached(key));
         detach = store.onChange(() {
           if (!controller.isClosed) {
-            controller.add(cached(key));
+            controller.add(_cached(key));
           }
         });
       },
@@ -87,35 +101,63 @@ final class VendureStoreRepository<T extends ZorphyEntityBase<Object?>> {
         return controller.close();
       },
     );
-    return controller.stream;
+    return Ok<Stream<T?>, AppFailure>(controller.stream);
   }
 
   /// A cancellable watch over every entity of this type.
-  ZfaWatch<List<T>> watchAll() => store.watchAll(descriptor);
+  Result<ZfaWatch<List<T>>, AppFailure> watchAll(ZfaContext context) =>
+      Ok<ZfaWatch<List<T>>, AppFailure>(store.watchAll(descriptor));
 
   /// Serves the cached entity under [key], else runs [fetch] and caches a
   /// successful answer.
-  ///
-  /// [refresh] forces the fetch even on a cache hit and replaces the cached
-  /// entity with the fresh one. [singleton] registers [key] as a singleton
-  /// slot: only then does a later [put] retarget it.
   Future<Result<T, AppFailure>> readThrough(
     Object key,
-    Future<Result<T, AppFailure>> Function() fetch, {
-    bool refresh = false,
-    bool singleton = false,
-  }) async {
-    if (singleton) {
-      _singletonKeys.add(key);
-    }
-    if (!refresh) {
-      final hit = cached(key);
+    Future<Result<T, AppFailure>> Function() fetch,
+    ZfaContext context,
+  ) => _readThrough(key, fetch, _ReadPolicy.cacheFirst);
+
+  /// Like [readThrough], but forces the fetch even on a cache hit and
+  /// replaces the cached entity with the fresh one.
+  Future<Result<T, AppFailure>> refreshThrough(
+    Object key,
+    Future<Result<T, AppFailure>> Function() fetch,
+    ZfaContext context,
+  ) => _readThrough(key, fetch, _ReadPolicy.refresh);
+
+  /// Like [readThrough], and registers [key] as a singleton slot: only then
+  /// does a later [put] retarget it.
+  Future<Result<T, AppFailure>> readThroughSingleton(
+    Object key,
+    Future<Result<T, AppFailure>> Function() fetch,
+    ZfaContext context,
+  ) {
+    _singletonKeys.add(key);
+    return _readThrough(key, fetch, _ReadPolicy.cacheFirst);
+  }
+
+  /// [readThroughSingleton] with the cache bypassed.
+  Future<Result<T, AppFailure>> refreshThroughSingleton(
+    Object key,
+    Future<Result<T, AppFailure>> Function() fetch,
+    ZfaContext context,
+  ) {
+    _singletonKeys.add(key);
+    return _readThrough(key, fetch, _ReadPolicy.refresh);
+  }
+
+  Future<Result<T, AppFailure>> _readThrough(
+    Object key,
+    Future<Result<T, AppFailure>> Function() fetch,
+    _ReadPolicy policy,
+  ) async {
+    if (policy case _ReadPolicy.cacheFirst) {
+      final hit = _cached(key);
       if (hit != null) return Ok<T, AppFailure>(hit);
     }
     final fetched = await fetch();
     final value = fetched.valueOrNull;
     if (value != null) {
-      put(value);
+      _put(value);
       if (_singletonKeys.contains(key)) {
         _slots[key] = value;
       }
@@ -126,18 +168,38 @@ final class VendureStoreRepository<T extends ZorphyEntityBase<Object?>> {
   /// Serves the cached list when it is non-empty, else runs [fetch] and caches
   /// a successful answer.
   Future<Result<List<T>, AppFailure>> readAllThrough(
-    Future<Result<List<T>, AppFailure>> Function() fetch, {
-    bool refresh = false,
-  }) async {
-    if (!refresh) {
-      final hits = cachedAll();
+    Future<Result<List<T>, AppFailure>> Function() fetch,
+    ZfaContext context,
+  ) => _readAll(fetch, _ReadPolicy.cacheFirst);
+
+  /// [readAllThrough] with the cache bypassed.
+  Future<Result<List<T>, AppFailure>> refreshAllThrough(
+    Future<Result<List<T>, AppFailure>> Function() fetch,
+    ZfaContext context,
+  ) => _readAll(fetch, _ReadPolicy.refresh);
+
+  Future<Result<List<T>, AppFailure>> _readAll(
+    Future<Result<List<T>, AppFailure>> Function() fetch,
+    _ReadPolicy policy,
+  ) async {
+    if (policy case _ReadPolicy.cacheFirst) {
+      final hits = store.readAll(descriptor);
       if (hits.isNotEmpty) return Ok<List<T>, AppFailure>(hits);
     }
     final fetched = await fetch();
     final value = fetched.valueOrNull;
     if (value != null) {
-      putAll(value);
+      for (final entity in value) {
+        store.upsert(descriptor, entity);
+      }
     }
     return fetched;
   }
 }
+
+/// Whether a read-through serves the cache first or forces the fetch.
+///
+/// An enum, not a `bool`: a boolean parameter is a lifecycle flag the proof
+/// chain forbids on a boundary (ZFA007), and a named mode keeps each call
+/// site readable.
+enum _ReadPolicy { cacheFirst, refresh }

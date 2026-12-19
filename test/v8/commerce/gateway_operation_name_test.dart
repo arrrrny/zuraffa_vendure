@@ -60,7 +60,7 @@ void main() {
     final commerce = VendureCommerce.create(port: port);
 
     final result = await commerce.catalog.getProducts(
-      const VendureCommerceIntent(VendureCommerceOperation.products),
+      vendureIntent(VendureCommerceOperation.products),
       ZfaContext.root(),
     );
 

@@ -22,68 +22,66 @@ AppFailure failureOf<T>(Result<T, AppFailure> result) => switch (result) {
 void main() {
   group('intent', () {
     test('replaySafe is true for queries and only keyed mutations', () {
-      const query = VendureCommerceIntent(VendureCommerceOperation.products);
-      const mutation = VendureCommerceIntent(VendureCommerceOperation.addItem);
-      const keyed = VendureCommerceIntent(
+      final query = vendureIntent(VendureCommerceOperation.products);
+      final mutation = vendureIntent(VendureCommerceOperation.addItem);
+      final keyed = vendureIntent(
         VendureCommerceOperation.addItem,
         idempotencyKey: 'k',
       );
 
-      expect(query.replaySafe, isTrue);
-      expect(mutation.replaySafe, isFalse);
-      expect(keyed.replaySafe, isTrue);
+      expect(query.isReplaySafe, isTrue);
+      expect(mutation.isReplaySafe, isFalse);
+      expect(keyed.isReplaySafe, isTrue);
     });
 
-    test('toString names the operation and the key when there is one', () {
+    test('describe names the operation and the key when there is one', () {
       expect(
-        const VendureCommerceIntent(VendureCommerceOperation.products)
-            .toString(),
+        vendureIntent(VendureCommerceOperation.products).describe(),
         'VendureCommerceIntent(products)',
       );
       expect(
-        const VendureCommerceIntent(
+        vendureIntent(
           VendureCommerceOperation.addItem,
           idempotencyKey: 'k',
-        ).toString(),
+        ).describe(),
         'VendureCommerceIntent(addItem, key: k)',
       );
     });
 
-    test('toWire carries the operation, root field, variables and key', () {
-      const keyed = VendureCommerceIntent(
+    test('toWire round-trips through the generated boundary codec', () {
+      final keyed = vendureIntent(
         VendureCommerceOperation.addItem,
         variables: <String, Object?>{'productVariantId': 'v1'},
         idempotencyKey: 'k',
       );
-      const plain = VendureCommerceIntent(VendureCommerceOperation.products);
+      final plain = vendureIntent(VendureCommerceOperation.products);
 
-      expect(keyed.toWire(), <String, Object?>{
-        'operation': 'addItem',
-        'operationName': 'addItem',
-        'kind': 'mutation',
-        'rootField': 'addItemToOrder',
-        'variables': <String, Object?>{'productVariantId': 'v1'},
-        'idempotencyKey': 'k',
-      });
-      expect(plain.toWire(), <String, Object?>{
-        'operation': 'products',
-        'operationName': 'products',
-        'kind': 'list',
-        'rootField': 'products',
-        'variables': <String, Object?>{},
-      });
+      final wire = keyed.toWire();
+      expect(wire['operation'], 'addItem');
+      expect(wire['variables'], <String, Object?>{'productVariantId': 'v1'});
+      expect(wire['idempotencyKey'], 'k');
+      expect(wire['rootField'], isNull);
+      expect(wire['kind'], isNull);
+      expect(keyed.effectiveRootField, 'addItemToOrder');
+      expect(keyed.effectiveKind, VendureCommerceKind.mutation);
+
+      VendureCommerceIntent readBack(Map<String, Object?> wire) =>
+          VendureCommerceIntent.fromWire(wire)
+              .fold((value) => value, (error) => throw TestFailure('$error'));
+      expect(readBack(wire), keyed);
+      expect(readBack(plain.toWire()), plain);
     });
 
     test('the digest is stable over meaning, not identity', () {
-      const first = VendureCommerceIntent(
+      final first = vendureIntent(
         VendureCommerceOperation.addItem,
         variables: <String, Object?>{'quantity': 1, 'productVariantId': 'v1'},
       );
-      const second = VendureCommerceIntent(
+      final second = vendureIntent(
         VendureCommerceOperation.addItem,
         variables: <String, Object?>{'productVariantId': 'v1', 'quantity': 1},
       );
-      const different = VendureCommerceIntent(
+      final different = vendureIntent(
         VendureCommerceOperation.addItem,
         variables: <String, Object?>{'quantity': 2, 'productVariantId': 'v1'},
       );
@@ -109,7 +107,12 @@ void main() {
       expect(client.port.count('products'), 1);
       // The list document is lean: its summary must not enter the
       // full-entity cache, or a detail read would serve it as the product.
-      expect(client.commerce.catalog.productStore.cachedAll(), isEmpty);
+      expect(
+        valueOf(
+          client.commerce.catalog.productStore.cachedAll(contextOf(client)),
+        ),
+        isEmpty,
+      );
     });
 
     test(
@@ -162,7 +165,12 @@ void main() {
 
         expect(user.id, 'id-0');
         expect(client.session.token, 'token-1');
-        expect(client.commerce.auth.currentUsers.cached('id-0'), isNotNull);
+        expect(
+          valueOf(
+            client.commerce.auth.currentUsers.cached('id-0', contextOf(client)),
+          ),
+          isNotNull,
+        );
       },
     );
 
@@ -304,9 +312,7 @@ void main() {
       final customer = valueOf(await client.commerce.customer.activeCustomer());
       final watched = await client.commerce.customer
           .watchActiveCustomer(
-            const VendureCommerceIntent(
-              VendureCommerceOperation.activeCustomer,
-            ),
+            vendureIntent(VendureCommerceOperation.activeCustomer),
             contextOf(client),
           )
           .first;
@@ -353,7 +359,7 @@ void main() {
 
       final policy = valueOf(
         await client.commerce.system.getCurrencies(
-          const VendureCommerceIntent(VendureCommerceOperation.currencies),
+          vendureIntent(VendureCommerceOperation.currencies),
           contextOf(client),
         ),
       );
@@ -379,7 +385,7 @@ void main() {
 
       final regions = valueOf(
         await client.commerce.system.getTaxRegions(
-          const VendureCommerceIntent(VendureCommerceOperation.taxRates),
+          vendureIntent(VendureCommerceOperation.taxRates),
           contextOf(client),
         ),
       );
@@ -471,13 +477,20 @@ void main() {
           return Ok<List<Product>, AppFailure>(<Product>[product]);
         }
 
-        expect(valueOf(await repository.readAllThrough(fetch)), hasLength(1));
-        expect(valueOf(await repository.readAllThrough(fetch)), hasLength(1));
+        final context = contextOf(client);
+        expect(
+          valueOf(await repository.readAllThrough(fetch, context)),
+          hasLength(1),
+        );
+        expect(
+          valueOf(await repository.readAllThrough(fetch, context)),
+          hasLength(1),
+        );
         expect(fetches, 1);
-        expect(repository.cachedAll(), hasLength(1));
+        expect(valueOf(repository.cachedAll(context)), hasLength(1));
 
         expect(
-          valueOf(await repository.readAllThrough(fetch, refresh: true)),
+          valueOf(await repository.refreshAllThrough(fetch, context)),
           hasLength(1),
         );
         expect(fetches, 2);
@@ -494,10 +507,11 @@ void main() {
         return Ok<Product, AppFailure>(product);
       }
 
-      valueOf(await repository.readThrough(product.id, fetch));
-      valueOf(await repository.readThrough(product.id, fetch));
+      final context = contextOf(client);
+      valueOf(await repository.readThrough(product.id, fetch, context));
+      valueOf(await repository.readThrough(product.id, fetch, context));
       expect(fetches, 1);
-      valueOf(await repository.readThrough(product.id, fetch, refresh: true));
+      valueOf(await repository.refreshThrough(product.id, fetch, context));
       expect(fetches, 2);
     });
   });
@@ -510,14 +524,16 @@ void main() {
         final repository = client.commerce.catalog.productStore;
         final first = ProductMockData.single(seed: 0);
         final updated = first.copyWith(enabled: !first.enabled);
-        repository.put(first);
+        final context = contextOf(client);
+        valueOf(repository.put(first, context));
 
         final events = <Product?>[];
-        final subscription = repository.watch(first.id).listen(events.add);
+        final subscription = valueOf(repository.watch(first.id, context))
+            .listen(events.add);
         await pumpEventQueue();
         expect(events, <Product?>[first]);
 
-        repository.put(updated);
+        valueOf(repository.put(updated, context));
         await pumpEventQueue();
         expect(events, <Product?>[first, updated]);
 
@@ -532,14 +548,15 @@ void main() {
       final second = ProductMockData.single(seed: 1);
       final third = ProductMockData.single(seed: 2);
 
+      final context = contextOf(client);
       valueOf(
-        await repository.readThrough(
+        await repository.readThroughSingleton(
           'active-product',
           () async => Ok<Product, AppFailure>(first),
-          singleton: true,
+          context,
         ),
       );
-      repository.evict('active-product');
+      valueOf(repository.evict('active-product', context));
 
       // A later non-singleton read of the same logical key must not
       // re-register the slot evict just dropped.
@@ -547,11 +564,12 @@ void main() {
         await repository.readThrough(
           'active-product',
           () async => Ok<Product, AppFailure>(second),
+          context,
         ),
       );
-      repository.put(third);
+      valueOf(repository.put(third, context));
 
-      expect(repository.cached('active-product'), isNull);
+      expect(valueOf(repository.cached('active-product', context)), isNull);
     });
 
     test('a page write never retargets a singleton slot', () async {
@@ -560,20 +578,24 @@ void main() {
       final first = ProductMockData.single(seed: 0);
       final second = ProductMockData.single(seed: 1);
 
+      final context = contextOf(client);
       valueOf(
-        await repository.readThrough(
+        await repository.readThroughSingleton(
           'active-product',
           () async => Ok<Product, AppFailure>(first),
-          singleton: true,
+          context,
         ),
       );
-      repository.putAll(<Product>[second]);
+      valueOf(repository.putAll(<Product>[second], context));
 
-      expect(repository.cached('active-product')?.id, first.id);
-      expect(repository.cached(second.id)?.id, second.id);
+      expect(
+        valueOf(repository.cached('active-product', context))?.id,
+        first.id,
+      );
+      expect(valueOf(repository.cached(second.id, context))?.id, second.id);
 
-      repository.evict('active-product');
-      expect(repository.cached('active-product'), isNull);
+      valueOf(repository.evict('active-product', context));
+      expect(valueOf(repository.cached('active-product', context)), isNull);
     });
   });
 
