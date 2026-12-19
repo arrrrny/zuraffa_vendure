@@ -123,9 +123,9 @@ void main() {
     });
   });
 
-  group('VendureMemoryCredentialStore', () {
+  group('VendureMemoryCredentialProvider', () {
     test('S8: reads, writes and deletes a secret', () async {
-      final store = VendureMemoryCredentialStore(<String, String>{'k': 'v'});
+      final store = VendureMemoryCredentialProvider(<String, String>{'k': 'v'});
 
       expect((await store.read('k')).valueOrNull, 'v');
       await store.write('k', 'v2');

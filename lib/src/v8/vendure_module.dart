@@ -1,5 +1,3 @@
-// ignore_for_file: prefer_initializing_formals
-// (named parameters cannot be initializing formals for private fields)
 import 'package:http/http.dart' as http;
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
@@ -9,6 +7,7 @@ import '../domain/entities/exports.dart';
 import 'vendure_channel_interceptor.dart';
 import 'vendure_client.dart';
 import 'vendure_config.dart';
+import 'data/providers/vendure_memory_credential_provider.dart';
 import 'vendure_session_interceptor.dart';
 
 /// The Vendure composition unit of the durable substrate.
@@ -26,12 +25,13 @@ import 'vendure_session_interceptor.dart';
 /// There is no static instance: a second `VendureModule` is a second isolated
 /// channel/client.
 final class VendureModule extends ZfaModule {
-  VendureModule({
-    required this.config,
+  factory VendureModule({
+    required VendureConfig config,
     http.Client? httpClient,
     SecureCredentialService? credentialStore,
-  }) : _injectedHttpClient = httpClient,
-       _credentialStore = credentialStore;
+  }) => VendureModule._(config, httpClient, credentialStore);
+
+  VendureModule._(this.config, this._injectedHttpClient, this._credentialStore);
 
   /// The channel configuration the owned client is built from.
   final VendureConfig config;
@@ -100,7 +100,7 @@ final class VendureModule extends ZfaModule {
     }
 
     final session = VendureSessionInterceptor(
-      credentialStore: _credentialStore ?? VendureMemoryCredentialStore(),
+      credentialStore: _credentialStore ?? VendureMemoryCredentialProvider(),
       owner: this,
       storageKey: config.sessionStorageKey,
     );

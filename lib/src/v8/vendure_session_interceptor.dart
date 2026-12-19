@@ -126,28 +126,3 @@ final class VendureSessionInterceptor
     return result;
   }
 }
-
-/// A [SecureCredentialService] held in memory: the test/dev store, and the
-/// default when a module is started without a platform one.
-final class VendureMemoryCredentialStore implements SecureCredentialService {
-  VendureMemoryCredentialStore([Map<String, String>? seed])
-    : _secrets = <String, String>{...?seed};
-
-  final Map<String, String> _secrets;
-
-  @override
-  Future<Result<String?, AppFailure>> read(String key) async =>
-      Ok<String?, AppFailure>(_secrets[key]);
-
-  @override
-  Future<Result<void, AppFailure>> write(String key, String secret) async {
-    _secrets[key] = secret;
-    return const Ok<void, AppFailure>(null);
-  }
-
-  @override
-  Future<Result<void, AppFailure>> delete(String key) async {
-    _secrets.remove(key);
-    return const Ok<void, AppFailure>(null);
-  }
-}

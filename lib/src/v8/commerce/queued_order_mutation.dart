@@ -12,7 +12,7 @@ part 'queued_order_mutation.zorphy.dart';
 abstract class $QueuedOrderMutation {
   String get id;
   String get operation;
-  Map<String, dynamic>? get variables;
+  Map<String, Object?>? get variables;
   String? get idempotencyKey;
   int get queuedAtMillis;
 }

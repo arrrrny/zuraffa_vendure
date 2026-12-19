@@ -89,11 +89,11 @@ final class _RecordingSubscriptionPort implements GraphqlPort {
 ({VendureClient client, VendureSessionInterceptor session}) _build(
   MockClient httpClient, {
   VendureConfig config = _config,
-  VendureMemoryCredentialStore? store,
+  VendureMemoryCredentialProvider? store,
   GraphqlPort? subscriptionPort,
 }) {
   final session = VendureSessionInterceptor(
-    credentialStore: store ?? VendureMemoryCredentialStore(),
+    credentialStore: store ?? VendureMemoryCredentialProvider(),
     owner: Object(),
   );
   return (
@@ -146,7 +146,7 @@ void main() {
           sent = request;
           return http.Response('{"data": {"ok": true}}', 200);
         }),
-        store: VendureMemoryCredentialStore(<String, String>{
+        store: VendureMemoryCredentialProvider(<String, String>{
           'vendure.authToken': 'persisted',
         }),
       );
@@ -362,7 +362,7 @@ void main() {
             httpCalled = true;
             return http.Response('{"data": {"ok": true}}', 200);
           }),
-          store: VendureMemoryCredentialStore(<String, String>{
+          store: VendureMemoryCredentialProvider(<String, String>{
             'vendure.authToken': 'persisted',
           }),
           subscriptionPort: port,

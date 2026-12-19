@@ -74,9 +74,7 @@ final class VendureOrderOutbox {
     final patch = QueuedOrderMutationPatch(
       id: PatchValue<String>.set(requestId),
       operation: PatchValue<String>.set(intent.operation.name),
-      variables: PatchValue<Map<String, dynamic>?>.set(
-        intent.variables.map((key, value) => MapEntry(key, value)),
-      ),
+      variables: PatchValue<Map<String, Object?>?>.set(intent.variables),
       queuedAtMillis: PatchValue<int>.set(context.clock.nowMillis),
       idempotencyKey: intent.idempotencyKey == null
           ? const PatchValue<String?>.unchanged()
@@ -146,7 +144,7 @@ final class VendureOrderOutbox {
       }
       final intent = vendureIntent(
         operation,
-        variables: mutation.variables?.cast<String, Object?>() ?? const {},
+        variables: mutation.variables ?? const {},
         // An entry queued without an explicit key is identified by the queue's
         // request id: carrying it makes a re-send deduplicable instead of a
         // second side effect.

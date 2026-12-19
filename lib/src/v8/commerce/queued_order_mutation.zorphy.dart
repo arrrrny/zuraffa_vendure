@@ -16,18 +16,18 @@ final class QueuedOrderMutation
   QueuedOrderMutation.fromTrusted({
     required this.id,
     required this.operation,
-    Map<String, dynamic>? variables,
+    Map<String, Object?>? variables,
     this.idempotencyKey,
     required this.queuedAtMillis,
   }) : variables = variables == null
            ? null
-           : Map<String, dynamic>.unmodifiable(variables);
+           : Map<String, Object?>.unmodifiable(variables);
 
   final String id;
 
   final String operation;
 
-  final Map<String, dynamic>? variables;
+  final Map<String, Object?>? variables;
 
   final String? idempotencyKey;
 
@@ -150,7 +150,7 @@ final class QueuedOrderMutation
       violations,
     );
     final Object? raw_variables = rawMap['variables'];
-    Map<String, dynamic>? _variables;
+    Map<String, Object?>? _variables;
     if (raw_variables != null) {
       final map_variables = _boundaryObject(
         raw_variables,
@@ -158,14 +158,14 @@ final class QueuedOrderMutation
         violations,
       );
       if (map_variables != null) {
-        final decoded_variables = <String, dynamic>{};
+        final decoded_variables = <String, Object?>{};
         for (final entry in map_variables.entries) {
           final path_variables =
               variablesPointer + '/' + ZorphyPatchWire.pointerToken(entry.key);
           if (map_variables[entry.key] == null) {
             decoded_variables[entry.key] = null;
           } else {
-            final element_variables = _boundaryAs<dynamic>(
+            final element_variables = _boundaryAs<Object?>(
               map_variables[entry.key],
               path_variables,
               violations,
@@ -263,7 +263,7 @@ final class QueuedOrderMutation
         path: variablesPointer,
         get: (root) => root.variables,
         set: (root, value) =>
-            root.copyWith(variables: value as Map<String, dynamic>?),
+            root.copyWith(variables: value as Map<String, Object?>?),
       ),
       idempotencyKeyPointer => ZorphyLens<QueuedOrderMutation, Object?>(
         path: idempotencyKeyPointer,
@@ -284,7 +284,7 @@ abstract interface class QueuedOrderMutationCopyWith {
   QueuedOrderMutation call({
     String? id,
     String? operation,
-    Map<String, dynamic>? variables,
+    Map<String, Object?>? variables,
     String? idempotencyKey,
     int? queuedAtMillis,
   });
@@ -310,7 +310,7 @@ final class _QueuedOrderMutationCopyWith
       operation: operation == null ? _value.operation : operation as String,
       variables: _zorphyCopyWithIdentical(variables, _sentinel)
           ? _value.variables
-          : variables as Map<String, dynamic>?,
+          : variables as Map<String, Object?>?,
       idempotencyKey: _zorphyCopyWithIdentical(idempotencyKey, _sentinel)
           ? _value.idempotencyKey
           : idempotencyKey as String?,
@@ -326,7 +326,7 @@ final class QueuedOrderMutationPatch
   QueuedOrderMutationPatch({
     PatchValue<String> id = const PatchValue.unchanged(),
     PatchValue<String> operation = const PatchValue.unchanged(),
-    PatchValue<Map<String, dynamic>?> variables = const PatchValue.unchanged(),
+    PatchValue<Map<String, Object?>?> variables = const PatchValue.unchanged(),
     PatchValue<String?> idempotencyKey = const PatchValue.unchanged(),
     PatchValue<int> queuedAtMillis = const PatchValue.unchanged(),
   }) : id = id,
@@ -339,7 +339,7 @@ final class QueuedOrderMutationPatch
 
   final PatchValue<String> operation;
 
-  final PatchValue<Map<String, dynamic>?> variables;
+  final PatchValue<Map<String, Object?>?> variables;
 
   final PatchValue<String?> idempotencyKey;
 
@@ -365,7 +365,7 @@ final class QueuedOrderMutationPatch
     );
   }
 
-  QueuedOrderMutationPatch withVariables(Map<String, dynamic>? value) {
+  QueuedOrderMutationPatch withVariables(Map<String, Object?>? value) {
     return QueuedOrderMutationPatch(
       id: this.id,
       operation: this.operation,
@@ -553,8 +553,8 @@ final class QueuedOrderMutationPatch
         : const PatchValue<String>.unchanged();
     final patch_variables =
         !zorphyCollectionEquals(previous.variables, next.variables)
-        ? PatchValue<Map<String, dynamic>?>.set(next.variables)
-        : const PatchValue<Map<String, dynamic>?>.unchanged();
+        ? PatchValue<Map<String, Object?>?>.set(next.variables)
+        : const PatchValue<Map<String, Object?>?>.unchanged();
     final patch_idempotencyKey = previous.idempotencyKey != next.idempotencyKey
         ? PatchValue<String?>.set(next.idempotencyKey)
         : const PatchValue<String?>.unchanged();
@@ -610,7 +610,7 @@ final class QueuedOrderMutationPatch
             : PatchValue<String>.set(operationDecoded);
       })();
     }
-    PatchValue<Map<String, dynamic>?>? variablesValue;
+    PatchValue<Map<String, Object?>?>? variablesValue;
     if (ops != null && ops.containsKey('variables')) {
       final Object? rawValue = ZorphyPatchWire.fieldValue(
         ops['variables'],
@@ -619,24 +619,20 @@ final class QueuedOrderMutationPatch
       );
       variablesValue = (() {
         if (rawValue == null)
-          return PatchValue<Map<String, dynamic>?>.set(null);
-        final variablesDecoded = ZorphyPatchWire.mapValue<String, dynamic>(
+          return PatchValue<Map<String, Object?>?>.set(null);
+        final variablesDecoded = ZorphyPatchWire.mapValue<String, Object?>(
           rawValue,
           '$prefix/variables',
           violations,
           decodeKey: (key, keyPath, violations) =>
               ZorphyPatchWire.as<String>(key, keyPath, violations),
-          decodeValue: (entry, entryPath, violations) =>
-              ZorphyPatchWire.as<dynamic>(
-                entry,
-                entryPath,
-                violations,
-                nullable: true,
-              ),
+          decodeValue: (entry, entryPath, violations) => (entry == null
+              ? null
+              : ZorphyPatchWire.as<Object>(entry, entryPath, violations)),
         );
         return variablesDecoded == null
             ? null
-            : PatchValue<Map<String, dynamic>?>.set(variablesDecoded);
+            : PatchValue<Map<String, Object?>?>.set(variablesDecoded);
       })();
     }
     PatchValue<String?>? idempotencyKeyValue;
@@ -688,7 +684,7 @@ final class QueuedOrderMutationPatch
         operation: operationValue ?? const PatchValue<String>.unchanged(),
         variables:
             variablesValue ??
-            const PatchValue<Map<String, dynamic>?>.unchanged(),
+            const PatchValue<Map<String, Object?>?>.unchanged(),
         idempotencyKey:
             idempotencyKeyValue ?? const PatchValue<String?>.unchanged(),
         queuedAtMillis:
@@ -833,19 +829,19 @@ final class QueuedOrderMutationLenses {
     String value,
   ) => root.copyWith(operation: value);
 
-  ZorphyLens<QueuedOrderMutation, Map<String, dynamic>?> get variables =>
-      const ZorphyLens<QueuedOrderMutation, Map<String, dynamic>?>(
+  ZorphyLens<QueuedOrderMutation, Map<String, Object?>?> get variables =>
+      const ZorphyLens<QueuedOrderMutation, Map<String, Object?>?>(
         path: QueuedOrderMutation.variablesPointer,
         get: _getVariables,
         set: _setVariables,
       );
 
-  static Map<String, dynamic>? _getVariables(QueuedOrderMutation root) =>
+  static Map<String, Object?>? _getVariables(QueuedOrderMutation root) =>
       root.variables;
 
   static QueuedOrderMutation _setVariables(
     QueuedOrderMutation root,
-    Map<String, dynamic>? value,
+    Map<String, Object?>? value,
   ) => root.copyWith(variables: value);
 
   ZorphyLens<QueuedOrderMutation, String?> get idempotencyKey =>
@@ -905,8 +901,8 @@ abstract final class QueuedOrderMutationFields {
         set: _setOperation,
       );
 
-  static const ZorphyField<QueuedOrderMutation, Map<String, dynamic>?>
-  variables = ZorphyField<QueuedOrderMutation, Map<String, dynamic>?>(
+  static const ZorphyField<QueuedOrderMutation, Map<String, Object?>?>
+  variables = ZorphyField<QueuedOrderMutation, Map<String, Object?>?>(
     name: 'variables',
     jsonKey: 'variables',
     pointer: QueuedOrderMutation.variablesPointer,
@@ -953,12 +949,12 @@ abstract final class QueuedOrderMutationFields {
     String value,
   ) => root.copyWith(operation: value);
 
-  static Map<String, dynamic>? _getVariables(QueuedOrderMutation root) =>
+  static Map<String, Object?>? _getVariables(QueuedOrderMutation root) =>
       root.variables;
 
   static QueuedOrderMutation _setVariables(
     QueuedOrderMutation root,
-    Map<String, dynamic>? value,
+    Map<String, Object?>? value,
   ) => root.copyWith(variables: value);
 
   static String? _getIdempotencyKey(QueuedOrderMutation root) =>
@@ -1079,7 +1075,7 @@ final class _QueuedOrderMutationDescriptor
         'variables',
         (entity) => entity.variables,
         (entity, value) =>
-            entity.copyWith(variables: value as Map<String, dynamic>?),
+            entity.copyWith(variables: value as Map<String, Object?>?),
       ),
       Field<QueuedOrderMutation, Object?>(
         'idempotencyKey',

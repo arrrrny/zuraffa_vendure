@@ -3890,7 +3890,7 @@ class $ProvinceList
   field int totalItems
 class $QueuedOrderMutation
   constructor $QueuedOrderMutation.new()
-  field Map<String, dynamic>? variables
+  field Map<String, Object?>? variables
   field String id
   field String operation
   field String? idempotencyKey
@@ -31024,10 +31024,10 @@ class ProvinceWireFixtures
   method static corruptMaps() -> List<Map<String, Object?>>
   method static validMap({int seed = 0}) -> Map<String, Object?>
 class QueuedOrderMutation
-  constructor QueuedOrderMutation.fromTrusted({required String id, String? idempotencyKey, required String operation, required int queuedAtMillis, Map<String, dynamic>? variables})
+  constructor QueuedOrderMutation.fromTrusted({required String id, String? idempotencyKey, required String operation, required int queuedAtMillis, Map<String, Object?>? variables})
   field QueuedOrderMutationCopyWith copyWith
   field String principalKey
-  field final Map<String, dynamic>? variables
+  field final Map<String, Object?>? variables
   field final String id
   field final String operation
   field final String? idempotencyKey
@@ -31049,10 +31049,10 @@ class QueuedOrderMutation
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class QueuedOrderMutationCopyWith
   constructor QueuedOrderMutationCopyWith.new()
-  method call({String? id, String? idempotencyKey, String? operation, int? queuedAtMillis, Map<String, dynamic>? variables}) -> QueuedOrderMutation
+  method call({String? id, String? idempotencyKey, String? operation, int? queuedAtMillis, Map<String, Object?>? variables}) -> QueuedOrderMutation
 class QueuedOrderMutationFields
   constructor QueuedOrderMutationFields.new()
-  field static ZorphyField<QueuedOrderMutation, Map<String, dynamic>?> variables
+  field static ZorphyField<QueuedOrderMutation, Map<String, Object?>?> variables
   field static ZorphyField<QueuedOrderMutation, String> id
   field static ZorphyField<QueuedOrderMutation, String> operation
   field static ZorphyField<QueuedOrderMutation, String?> idempotencyKey
@@ -31060,7 +31060,7 @@ class QueuedOrderMutationFields
   field static final List<ZorphyField<QueuedOrderMutation, Object?>> all
 class QueuedOrderMutationLenses
   constructor QueuedOrderMutationLenses.new()
-  field ZorphyLens<QueuedOrderMutation, Map<String, dynamic>?> variables
+  field ZorphyLens<QueuedOrderMutation, Map<String, Object?>?> variables
   field ZorphyLens<QueuedOrderMutation, String> id
   field ZorphyLens<QueuedOrderMutation, String> operation
   field ZorphyLens<QueuedOrderMutation, String?> idempotencyKey
@@ -31071,11 +31071,11 @@ class QueuedOrderMutationMockData
   method static samplePatch() -> QueuedOrderMutationPatch
   method static single({int depth = 0, int seed = 0}) -> QueuedOrderMutation
 class QueuedOrderMutationPatch
-  constructor QueuedOrderMutationPatch.new({PatchValue<String> id = const PatchValue.unchanged(), PatchValue<String?> idempotencyKey = const PatchValue.unchanged(), PatchValue<String> operation = const PatchValue.unchanged(), PatchValue<int> queuedAtMillis = const PatchValue.unchanged(), PatchValue<Map<String, dynamic>?> variables = const PatchValue.unchanged()})
+  constructor QueuedOrderMutationPatch.new({PatchValue<String> id = const PatchValue.unchanged(), PatchValue<String?> idempotencyKey = const PatchValue.unchanged(), PatchValue<String> operation = const PatchValue.unchanged(), PatchValue<int> queuedAtMillis = const PatchValue.unchanged(), PatchValue<Map<String, Object?>?> variables = const PatchValue.unchanged()})
   field Set<String> changedPaths
   field bool isEmpty
   field bool isNotEmpty
-  field final PatchValue<Map<String, dynamic>?> variables
+  field final PatchValue<Map<String, Object?>?> variables
   field final PatchValue<String> id
   field final PatchValue<String> operation
   field final PatchValue<String?> idempotencyKey
@@ -31091,7 +31091,7 @@ class QueuedOrderMutationPatch
   method withIdempotencyKey(String? value) -> QueuedOrderMutationPatch
   method withOperation(String value) -> QueuedOrderMutationPatch
   method withQueuedAtMillis(int value) -> QueuedOrderMutationPatch
-  method withVariables(Map<String, dynamic>? value) -> QueuedOrderMutationPatch
+  method withVariables(Map<String, Object?>? value) -> QueuedOrderMutationPatch
 class QueuedOrderMutationWireFixtures
   method static corruptMaps() -> List<Map<String, Object?>>
   method static validMap({int seed = 0}) -> Map<String, Object?>
@@ -40410,8 +40410,8 @@ class VendureGraphqlError
   field final Map<String, Object?> extensions
   field final String message
   method toString() -> String
-class VendureMemoryCredentialStore
-  constructor VendureMemoryCredentialStore.new([, Map<String, String>? seed, ])
+class VendureMemoryCredentialProvider
+  constructor VendureMemoryCredentialProvider.new([, Map<String, String>? seed, ])
   method delete(String key) -> Future<Result<void, AppFailure>>
   method read(String key) -> Future<Result<String?, AppFailure>>
   method write(String key, String secret) -> Future<Result<void, AppFailure>>
