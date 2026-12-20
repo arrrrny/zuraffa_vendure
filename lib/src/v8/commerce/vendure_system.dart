@@ -120,10 +120,7 @@ final class VendureSystem {
     bool refresh = false,
     ZfaContext? context,
   }) => getActiveChannel(
-    VendureCommerceIntent(
-      VendureCommerceOperation.activeChannel,
-      refresh: refresh,
-    ),
+    vendureIntent(VendureCommerceOperation.activeChannel, refresh: refresh),
     context ?? ZfaContext.root(),
   );
 }

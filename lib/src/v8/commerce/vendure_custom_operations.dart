@@ -61,7 +61,7 @@ final class VendureCustomOperations {
       ),
     );
     return useCase(
-      VendureCommerceIntent.custom(
+      vendureCustomIntent(
         document: operation.document,
         rootField: rootField ?? '',
         variables: operation.encodeVariables(operation.variables),

@@ -1,5 +1,3 @@
-// ignore_for_file: prefer_initializing_formals
-// (named parameters cannot be initializing formals for private fields)
 import 'dart:async';
 import 'dart:convert';
 
@@ -31,22 +29,34 @@ import 'vendure_session_interceptor.dart';
 /// Every failure crosses the port as a typed [AppFailure] in an [Err] — a
 /// transport exception never escapes raw.
 final class VendureClient implements GraphqlPort {
-  VendureClient({
-    required this.config,
+  factory VendureClient({
+    required VendureConfig config,
     required http.Client httpClient,
     required VendureChannelInterceptor channelInterceptor,
     required VendureSessionInterceptor sessionInterceptor,
     GraphqlPort? subscriptionPort,
-  }) : _httpClient = httpClient,
-       _channelInterceptor = channelInterceptor,
-       _sessionInterceptor = sessionInterceptor,
-       _subscriptionPort = subscriptionPort,
-       _pipeline = ZfaPipeline<VendureRequest, VendureResponse>(
-         middlewares: <ZfaMiddleware<VendureRequest, VendureResponse>>[
-           channelInterceptor,
-           sessionInterceptor,
-         ],
-       );
+  }) => VendureClient._(
+    config,
+    httpClient,
+    channelInterceptor,
+    sessionInterceptor,
+    subscriptionPort,
+    ZfaPipeline<VendureRequest, VendureResponse>(
+      middlewares: <ZfaMiddleware<VendureRequest, VendureResponse>>[
+        channelInterceptor,
+        sessionInterceptor,
+      ],
+    ),
+  );
+
+  VendureClient._(
+    this.config,
+    this._httpClient,
+    this._channelInterceptor,
+    this._sessionInterceptor,
+    this._subscriptionPort,
+    this._pipeline,
+  );
 
   /// The channel this client talks to.
   final VendureConfig config;

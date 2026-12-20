@@ -94,15 +94,9 @@ final class VendureCatalog {
        getProductBySlug = VendureCommerceUseCase<Product>(
          gateway: gateway,
          operation: VendureCommerceOperation.productBySlug,
-         decode: (payload) {
-           final product = _decodeOne<Product>(
-             payload,
-             'product',
-             Product.fromWire,
-           );
-           productStore.put(product);
-           return product;
-         },
+         onValue: (product, ctx) => productStore.put(product, ctx),
+         decode: (payload) =>
+             _decodeOne<Product>(payload, 'product', Product.fromWire),
        ),
        getCollections = VendureCommerceUseCase<VendurePage<Collection>>(
          gateway: gateway,
@@ -180,7 +174,7 @@ final class VendureCatalog {
     Map<String, Object?>? sort,
     ZfaContext? context,
   }) => getProducts(
-    VendureCommerceIntent(
+    vendureIntent(
       VendureCommerceOperation.products,
       variables: <String, Object?>{
         'options': pruneNulls(<String, Object?>{
@@ -200,7 +194,7 @@ final class VendureCatalog {
     bool refresh = false,
     ZfaContext? context,
   }) => getProductById(
-    VendureCommerceIntent(
+    vendureIntent(
       VendureCommerceOperation.productById,
       variables: <String, Object?>{'id': id},
     ),
@@ -212,7 +206,7 @@ final class VendureCatalog {
     String slug, {
     ZfaContext? context,
   }) => getProductBySlug(
-    VendureCommerceIntent(
+    vendureIntent(
       VendureCommerceOperation.productBySlug,
       variables: <String, Object?>{'slug': slug},
     ),
@@ -224,7 +218,7 @@ final class VendureCatalog {
     Map<String, Object?> input, {
     ZfaContext? context,
   }) => searchCatalog(
-    VendureCommerceIntent(
+    vendureIntent(
       VendureCommerceOperation.search,
       variables: <String, Object?>{'input': input},
     ),

@@ -121,7 +121,7 @@ void main() {
 
         final page = valueOf(
           await client.commerce.catalog.getCollections(
-            const VendureCommerceIntent(VendureCommerceOperation.collections),
+            vendureIntent(VendureCommerceOperation.collections),
             ZfaContext.root(),
           ),
         );
@@ -164,7 +164,7 @@ void main() {
 
       final page = valueOf(
         await client.commerce.catalog.getFacets(
-          const VendureCommerceIntent(VendureCommerceOperation.facets),
+          vendureIntent(VendureCommerceOperation.facets),
           ZfaContext.root(),
         ),
       );

@@ -3890,7 +3890,7 @@ class $ProvinceList
   field int totalItems
 class $QueuedOrderMutation
   constructor $QueuedOrderMutation.new()
-  field Map<String, dynamic>? variables
+  field Map<String, Object?>? variables
   field String id
   field String operation
   field String? idempotencyKey
@@ -5166,6 +5166,16 @@ class $UserCustomFields
   field String? phoneBrand
   field String? phoneModel
   field String? town
+class $VendureCommerceIntent
+  constructor $VendureCommerceIntent.new()
+  field Map<String, Object?> variables
+  field String? customDocument
+  field String? idempotencyKey
+  field String? operationName
+  field String? rootField
+  field VendureCommerceKind? kind
+  field VendureCommerceOperation operation
+  field bool refresh
 class $VerificationTokenExpiredError
   constructor $VerificationTokenExpiredError.new()
   field ErrorCode errorCode
@@ -31014,10 +31024,10 @@ class ProvinceWireFixtures
   method static corruptMaps() -> List<Map<String, Object?>>
   method static validMap({int seed = 0}) -> Map<String, Object?>
 class QueuedOrderMutation
-  constructor QueuedOrderMutation.fromTrusted({required String id, String? idempotencyKey, required String operation, required int queuedAtMillis, Map<String, dynamic>? variables})
+  constructor QueuedOrderMutation.fromTrusted({required String id, String? idempotencyKey, required String operation, required int queuedAtMillis, Map<String, Object?>? variables})
   field QueuedOrderMutationCopyWith copyWith
   field String principalKey
-  field final Map<String, dynamic>? variables
+  field final Map<String, Object?>? variables
   field final String id
   field final String operation
   field final String? idempotencyKey
@@ -31039,10 +31049,10 @@ class QueuedOrderMutation
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class QueuedOrderMutationCopyWith
   constructor QueuedOrderMutationCopyWith.new()
-  method call({String? id, String? idempotencyKey, String? operation, int? queuedAtMillis, Map<String, dynamic>? variables}) -> QueuedOrderMutation
+  method call({String? id, String? idempotencyKey, String? operation, int? queuedAtMillis, Map<String, Object?>? variables}) -> QueuedOrderMutation
 class QueuedOrderMutationFields
   constructor QueuedOrderMutationFields.new()
-  field static ZorphyField<QueuedOrderMutation, Map<String, dynamic>?> variables
+  field static ZorphyField<QueuedOrderMutation, Map<String, Object?>?> variables
   field static ZorphyField<QueuedOrderMutation, String> id
   field static ZorphyField<QueuedOrderMutation, String> operation
   field static ZorphyField<QueuedOrderMutation, String?> idempotencyKey
@@ -31050,7 +31060,7 @@ class QueuedOrderMutationFields
   field static final List<ZorphyField<QueuedOrderMutation, Object?>> all
 class QueuedOrderMutationLenses
   constructor QueuedOrderMutationLenses.new()
-  field ZorphyLens<QueuedOrderMutation, Map<String, dynamic>?> variables
+  field ZorphyLens<QueuedOrderMutation, Map<String, Object?>?> variables
   field ZorphyLens<QueuedOrderMutation, String> id
   field ZorphyLens<QueuedOrderMutation, String> operation
   field ZorphyLens<QueuedOrderMutation, String?> idempotencyKey
@@ -31061,11 +31071,11 @@ class QueuedOrderMutationMockData
   method static samplePatch() -> QueuedOrderMutationPatch
   method static single({int depth = 0, int seed = 0}) -> QueuedOrderMutation
 class QueuedOrderMutationPatch
-  constructor QueuedOrderMutationPatch.new({PatchValue<String> id = const PatchValue.unchanged(), PatchValue<String?> idempotencyKey = const PatchValue.unchanged(), PatchValue<String> operation = const PatchValue.unchanged(), PatchValue<int> queuedAtMillis = const PatchValue.unchanged(), PatchValue<Map<String, dynamic>?> variables = const PatchValue.unchanged()})
+  constructor QueuedOrderMutationPatch.new({PatchValue<String> id = const PatchValue.unchanged(), PatchValue<String?> idempotencyKey = const PatchValue.unchanged(), PatchValue<String> operation = const PatchValue.unchanged(), PatchValue<int> queuedAtMillis = const PatchValue.unchanged(), PatchValue<Map<String, Object?>?> variables = const PatchValue.unchanged()})
   field Set<String> changedPaths
   field bool isEmpty
   field bool isNotEmpty
-  field final PatchValue<Map<String, dynamic>?> variables
+  field final PatchValue<Map<String, Object?>?> variables
   field final PatchValue<String> id
   field final PatchValue<String> operation
   field final PatchValue<String?> idempotencyKey
@@ -31081,7 +31091,7 @@ class QueuedOrderMutationPatch
   method withIdempotencyKey(String? value) -> QueuedOrderMutationPatch
   method withOperation(String value) -> QueuedOrderMutationPatch
   method withQueuedAtMillis(int value) -> QueuedOrderMutationPatch
-  method withVariables(Map<String, dynamic>? value) -> QueuedOrderMutationPatch
+  method withVariables(Map<String, Object?>? value) -> QueuedOrderMutationPatch
 class QueuedOrderMutationWireFixtures
   method static corruptMaps() -> List<Map<String, Object?>>
   method static validMap({int seed = 0}) -> Map<String, Object?>
@@ -40284,14 +40294,9 @@ class VendureCommerceGateway
   field final ZfaIdempotencyStore? idempotency
   method dispatch<T>(VendureCommerceIntent intent, ZfaContext context, {required T Function(Map<String, Object?>) decode}) -> Future<Result<T, AppFailure>>
 class VendureCommerceIntent
-  constructor VendureCommerceIntent.custom({required String document, String? idempotencyKey, VendureCommerceKind kind = VendureCommerceKind.query, String? operationName, required String rootField, Map<String, Object?> variables = const {}})
-  constructor VendureCommerceIntent.new(VendureCommerceOperation operation, {String? customDocument, String? idempotencyKey, VendureCommerceKind? kind, String? operationName, bool refresh = false, String? rootField, Map<String, Object?> variables = const {}})
-  field String document
-  field String effectiveOperationName
-  field String? effectiveRootField
-  field VendureCommerceKind effectiveKind
-  field bool isMutation
-  field bool isOfflineQueueable
+  constructor VendureCommerceIntent.new({String? customDocument, String? idempotencyKey, VendureCommerceKind? kind, required VendureCommerceOperation operation, String? operationName, required bool refresh, String? rootField, required Map<String, Object?> variables})
+  field String intentName
+  field VendureCommerceIntentCopyWith copyWith
   field bool replaySafe
   field final Map<String, Object?> variables
   field final String? customDocument
@@ -40301,19 +40306,53 @@ class VendureCommerceIntent
   field final VendureCommerceKind? kind
   field final VendureCommerceOperation operation
   field final bool refresh
+  field int hashCode
+  field static String customDocumentPointer
+  field static String idempotencyKeyPointer
+  field static String kindPointer
+  field static String operationNamePointer
+  field static String operationPointer
+  field static String refreshPointer
+  field static String rootFieldPointer
+  field static String variablesPointer
+  field static VendureCommerceIntentLenses lenses
+  field static ZorphyIntentDescriptor<VendureCommerceIntent> descriptor
+  method ==(Object other) -> bool
   method intentDigest() -> String
-  method toString() -> String
-  method toWire() -> Map<String, Object?>
+  method static fromWire(Map<String, Object?> raw, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<VendureCommerceIntent>
+  method static resolvePath(String pointer) -> ZorphyLens<VendureCommerceIntent, Object?>?
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class VendureCommerceIntentCopyWith
+  constructor VendureCommerceIntentCopyWith.new()
+  method call({String? customDocument, String? idempotencyKey, VendureCommerceKind? kind, VendureCommerceOperation? operation, String? operationName, bool? refresh, String? rootField, Map<String, Object?>? variables}) -> VendureCommerceIntent
+class VendureCommerceIntentLenses
+  constructor VendureCommerceIntentLenses.new()
+  field ZorphyLens<VendureCommerceIntent, Map<String, Object?>> variables
+  field ZorphyLens<VendureCommerceIntent, String?> customDocument
+  field ZorphyLens<VendureCommerceIntent, String?> idempotencyKey
+  field ZorphyLens<VendureCommerceIntent, String?> operationName
+  field ZorphyLens<VendureCommerceIntent, String?> rootField
+  field ZorphyLens<VendureCommerceIntent, VendureCommerceKind?> kind
+  field ZorphyLens<VendureCommerceIntent, VendureCommerceOperation> operation
+  field ZorphyLens<VendureCommerceIntent, bool> refresh
+class VendureCommerceIntentMockData
+  method static list({int count = 10}) -> List<VendureCommerceIntent>
+  method static maybeSingle({int depth = 0, int seed = 0}) -> VendureCommerceIntent?
+  method static single({int depth = 0, int seed = 0}) -> VendureCommerceIntent
+class VendureCommerceIntentWireFixtures
+  method static corruptMaps() -> List<Map<String, Object?>>
+  method static validMap({int seed = 0}) -> Map<String, Object?>
 class VendureCommerceStreamUseCase
   constructor VendureCommerceStreamUseCase.new({required VendureCommerceOperation operation, required Stream<O> Function(VendureCommerceIntent, ZfaContext) source})
   field final Stream<O> Function(VendureCommerceIntent, ZfaContext) source
   field final VendureCommerceOperation operation
   method execute(VendureCommerceIntent intent, ZfaContext ctx) -> Stream<O>
 class VendureCommerceUseCase
-  constructor VendureCommerceUseCase.new({required O Function(Map<String, Object?>) decode, required VendureCommerceGateway gateway, required VendureCommerceOperation operation})
+  constructor VendureCommerceUseCase.new({required O Function(Map<String, Object?>) decode, required VendureCommerceGateway gateway, void Function(O, ZfaContext)? onValue, required VendureCommerceOperation operation})
   field final O Function(Map<String, Object?>) decode
   field final VendureCommerceGateway gateway
   field final VendureCommerceOperation operation
+  field final void Function(O, ZfaContext)? onValue
   method execute(VendureCommerceIntent intent, ZfaContext ctx) -> Future<O>
 class VendureConfig
   constructor VendureConfig.new({String? apiKey, String apiKeyHeaderKey = 'vendure-api-key', String appCheckHeaderName = 'X-Firebase-AppCheck', Future<String?> Function(ZfaContext)? appCheckTokenProvider, String? channelToken, String? defaultLanguageCode, required String endpoint, String sessionStorageKey = 'vendure.authToken', Duration timeout = const Duration(seconds: 30), String? wsEndpoint})
@@ -40371,8 +40410,8 @@ class VendureGraphqlError
   field final Map<String, Object?> extensions
   field final String message
   method toString() -> String
-class VendureMemoryCredentialStore
-  constructor VendureMemoryCredentialStore.new([, Map<String, String>? seed, ])
+class VendureMemoryCredentialProvider
+  constructor VendureMemoryCredentialProvider.new([, Map<String, String>? seed, ])
   method delete(String key) -> Future<Result<void, AppFailure>>
   method read(String key) -> Future<Result<String?, AppFailure>>
   method write(String key, String secret) -> Future<Result<void, AppFailure>>
@@ -40468,15 +40507,19 @@ class VendureStoreRepository
   constructor VendureStoreRepository.new({required ZorphyEntityDescriptor<T> descriptor, required ZfaStore store})
   field final ZfaStore store
   field final ZorphyEntityDescriptor<T> descriptor
-  method cached(Object key) -> T?
-  method cachedAll() -> List<T>
-  method evict(Object key) -> bool
-  method put(T entity) -> void
-  method putAll(Iterable<T> entities) -> void
-  method readAllThrough(Future<Result<List<T>, AppFailure>> Function() fetch, {bool refresh = false}) -> Future<Result<List<T>, AppFailure>>
-  method readThrough(Object key, Future<Result<T, AppFailure>> Function() fetch, {bool refresh = false, bool singleton = false}) -> Future<Result<T, AppFailure>>
-  method watch(Object key) -> Stream<T?>
-  method watchAll() -> ZfaWatch<List<T>>
+  method cached(Object key, ZfaContext context) -> Result<T?, AppFailure>
+  method cachedAll(ZfaContext context) -> Result<List<T>, AppFailure>
+  method evict(Object key, ZfaContext context) -> Result<bool, AppFailure>
+  method put(T entity, ZfaContext context) -> Result<void, AppFailure>
+  method putAll(Iterable<T> entities, ZfaContext context) -> Result<void, AppFailure>
+  method readAllThrough(Future<Result<List<T>, AppFailure>> Function() fetch, ZfaContext context) -> Future<Result<List<T>, AppFailure>>
+  method readThrough(Object key, Future<Result<T, AppFailure>> Function() fetch, ZfaContext context) -> Future<Result<T, AppFailure>>
+  method readThroughSingleton(Object key, Future<Result<T, AppFailure>> Function() fetch, ZfaContext context) -> Future<Result<T, AppFailure>>
+  method refreshAllThrough(Future<Result<List<T>, AppFailure>> Function() fetch, ZfaContext context) -> Future<Result<List<T>, AppFailure>>
+  method refreshThrough(Object key, Future<Result<T, AppFailure>> Function() fetch, ZfaContext context) -> Future<Result<T, AppFailure>>
+  method refreshThroughSingleton(Object key, Future<Result<T, AppFailure>> Function() fetch, ZfaContext context) -> Future<Result<T, AppFailure>>
+  method watch(Object key, ZfaContext context) -> Result<Stream<T?>, AppFailure>
+  method watchAll(ZfaContext context) -> Result<ZfaWatch<List<T>>, AppFailure>
 class VendureSystem
   constructor VendureSystem.new({required VendureStoreRepository<Channel> channelStore, required VendureCommerceGateway gateway})
   field final VendureCachedUseCase<Channel> getActiveChannel
@@ -41952,6 +41995,15 @@ extension UpdateOrderItemsResultOrderMorphing
 extension UpdateOrderItemsResultWhenE
   method maybeWhen<T>({required T Function() orElse, T Function(UpdateOrderItemsResultInsufficientStockError)? updateOrderItemsResultInsufficientStockError, T Function(UpdateOrderItemsResultNegativeQuantityError)? updateOrderItemsResultNegativeQuantityError, T Function(UpdateOrderItemsResultOrder)? updateOrderItemsResultOrder, T Function(UpdateOrderItemsResultOrderLimitError)? updateOrderItemsResultOrderLimitError, T Function(UpdateOrderItemsResultOrderModificationError)? updateOrderItemsResultOrderModificationError}) -> T
   method when<T>({required T Function(UpdateOrderItemsResultInsufficientStockError) updateOrderItemsResultInsufficientStockError, required T Function(UpdateOrderItemsResultNegativeQuantityError) updateOrderItemsResultNegativeQuantityError, required T Function(UpdateOrderItemsResultOrder) updateOrderItemsResultOrder, required T Function(UpdateOrderItemsResultOrderLimitError) updateOrderItemsResultOrderLimitError, required T Function(UpdateOrderItemsResultOrderModificationError) updateOrderItemsResultOrderModificationError}) -> T
+extension VendureCommerceIntentSemantics
+  field String document
+  field String effectiveOperationName
+  field String? effectiveRootField
+  field VendureCommerceKind effectiveKind
+  field bool isMutation
+  field bool isOfflineQueueable
+  field bool isReplaySafe
+  method describe() -> String
 extension VerifyCustomerAccountResultCurrentUserMorphing
   method changeToVerifyCustomerAccountResultMissingPasswordError({required MissingPasswordError missingPasswordError}) -> VerifyCustomerAccountResultMissingPasswordError
   method changeToVerifyCustomerAccountResultNativeAuthStrategyError({required NativeAuthStrategyError nativeAuthStrategyError}) -> VerifyCustomerAccountResultNativeAuthStrategyError
@@ -42078,6 +42130,12 @@ function rootFieldOf
   rootFieldOf(String document) -> String?
 function unwrapCommerceResult
   unwrapCommerceResult<T>(Result<T, AppFailure> result) -> T
+function vendureCustomIntent
+  vendureCustomIntent({required String document, String? idempotencyKey, VendureCommerceKind kind = VendureCommerceKind.query, String? operationName, required String rootField, Map<String, Object?> variables = const {}}) -> VendureCommerceIntent
+function vendureIntent
+  vendureIntent(VendureCommerceOperation operation, {String? customDocument, String? idempotencyKey, VendureCommerceKind? kind, String? operationName, bool refresh = false, String? rootField, Map<String, Object?> variables = const {}}) -> VendureCommerceIntent
+function vendureIntentFromWire
+  vendureIntentFromWire(Map<String, Object?> wire) -> VendureCommerceIntent
 function watchAsStream
   watchAsStream<T>(ZfaWatch<T> watch, ZfaStore store) -> Stream<T>
 getter addItemToOrderApqHash

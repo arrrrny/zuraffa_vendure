@@ -207,10 +207,7 @@ final class VendureOrder {
     ZfaContext? context,
   }) async => emptyAsNull(
     await getActiveOrder(
-      VendureCommerceIntent(
-        VendureCommerceOperation.activeOrder,
-        refresh: refresh,
-      ),
+      vendureIntent(VendureCommerceOperation.activeOrder, refresh: refresh),
       context ?? ZfaContext.root(),
     ),
   );
@@ -223,7 +220,7 @@ final class VendureOrder {
     String? idempotencyKey,
     bool queueWhenOffline = true,
   }) {
-    final intent = VendureCommerceIntent(
+    final intent = vendureIntent(
       VendureCommerceOperation.addItem,
       variables: <String, Object?>{
         'productVariantId': variantId,
@@ -246,7 +243,7 @@ final class VendureOrder {
     String? idempotencyKey,
     bool queueWhenOffline = true,
   }) {
-    final intent = VendureCommerceIntent(
+    final intent = vendureIntent(
       VendureCommerceOperation.applyCoupon,
       variables: <String, Object?>{'couponCode': couponCode},
       idempotencyKey: idempotencyKey,
@@ -266,7 +263,7 @@ final class VendureOrder {
     String? idempotencyKey,
     bool queueWhenOffline = true,
   }) {
-    final intent = VendureCommerceIntent(
+    final intent = vendureIntent(
       VendureCommerceOperation.setShippingMethod,
       variables: <String, Object?>{
         'shippingMethodId': <String>[shippingMethodId],
@@ -343,18 +340,15 @@ VendureCommerceUseCase<Order> _orderMutation(
 ) => VendureCommerceUseCase<Order>(
   gateway: gateway,
   operation: operation,
-  decode: (payload) {
-    final order = commerceUnion(
-      commerceField(payload, operation.rootField),
-      operation: operation.name,
-      decode: (success) => commerceEntity(
-        Order.fromWire(success),
-        path: '/${operation.rootField}',
-      ),
-    );
-    store.put(order);
-    return order;
-  },
+  onValue: (order, ctx) => store.put(order, ctx),
+  decode: (payload) => commerceUnion(
+    commerceField(payload, operation.rootField),
+    operation: operation.name,
+    decode: (success) => commerceEntity(
+      Order.fromWire(success),
+      path: '/${operation.rootField}',
+    ),
+  ),
 );
 
 Order _decodeNullableOrder(VendureCommercePayload payload, String field) {

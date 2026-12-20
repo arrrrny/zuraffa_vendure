@@ -89,7 +89,7 @@ final class _FailingReadCredentialStore implements SecureCredentialService {
 void main() {
   group('VendureModule', () {
     test('M1: start builds the client and restores the session', () async {
-      final store = VendureMemoryCredentialStore(<String, String>{
+      final store = VendureMemoryCredentialProvider(<String, String>{
         'vendure.authToken': 'persisted',
       });
       final module = VendureModule(
@@ -113,7 +113,7 @@ void main() {
         httpClient: MockClient(
           (request) async => http.Response('{"data": {}}', 200),
         ),
-        credentialStore: VendureMemoryCredentialStore(),
+        credentialStore: VendureMemoryCredentialProvider(),
       );
 
       await module.start(ZfaContext.root());
@@ -131,7 +131,7 @@ void main() {
         httpClient: MockClient(
           (request) async => http.Response('{"data": {}}', 200),
         ),
-        credentialStore: VendureMemoryCredentialStore(),
+        credentialStore: VendureMemoryCredentialProvider(),
       );
       await module.start(ZfaContext.root());
 
@@ -144,7 +144,7 @@ void main() {
     test('M4: registerDescriptors registers the entity vocabulary', () {
       final module = VendureModule(
         config: _config,
-        credentialStore: VendureMemoryCredentialStore(),
+        credentialStore: VendureMemoryCredentialProvider(),
       );
       final registry = ZfaTypeRegistry();
 
@@ -162,7 +162,7 @@ void main() {
         httpClient: MockClient(
           (request) async => http.Response('{"data": {}}', 200),
         ),
-        credentialStore: VendureMemoryCredentialStore(),
+        credentialStore: VendureMemoryCredentialProvider(),
       );
       final second = VendureModule(
         config: const VendureConfig(
@@ -172,7 +172,7 @@ void main() {
         httpClient: MockClient(
           (request) async => http.Response('{"data": {}}', 200),
         ),
-        credentialStore: VendureMemoryCredentialStore(),
+        credentialStore: VendureMemoryCredentialProvider(),
       );
       await first.start(ZfaContext.root());
       await second.start(ZfaContext.root());

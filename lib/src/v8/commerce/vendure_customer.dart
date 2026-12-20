@@ -49,18 +49,15 @@ final class VendureCustomer {
        updateCustomer = VendureCommerceUseCase<Customer>(
          gateway: gateway,
          operation: VendureCommerceOperation.updateCustomer,
-         decode: (payload) {
-           final customer = commerceUnion(
-             commerceField(payload, 'updateCustomer'),
-             operation: 'updateCustomer',
-             decode: (success) => commerceEntity(
-               Customer.fromWire(success),
-               path: '/updateCustomer',
-             ),
-           );
-           customerStore.put(customer);
-           return customer;
-         },
+         onValue: (customer, ctx) => customerStore.put(customer, ctx),
+         decode: (payload) => commerceUnion(
+           commerceField(payload, 'updateCustomer'),
+           operation: 'updateCustomer',
+           decode: (success) => commerceEntity(
+             Customer.fromWire(success),
+             path: '/updateCustomer',
+           ),
+         ),
        ),
        createAddress = VendureCommerceUseCase<Address>(
          gateway: gateway,
@@ -135,8 +132,8 @@ final class VendureCustomer {
        ),
        watchActiveCustomer = VendureCommerceStreamUseCase<Customer?>(
          operation: VendureCommerceOperation.activeCustomer,
-         source: (_, _) => watchAsStream(
-           customerStore.watchAll(),
+         source: (_, ctx) => watchAsStream(
+           unwrapCommerceResult(customerStore.watchAll(ctx)),
            customerStore.store,
          ).map((customers) => customers.isEmpty ? null : customers.first),
        );
@@ -186,10 +183,7 @@ final class VendureCustomer {
     ZfaContext? context,
   }) async => emptyAsNull(
     await getActiveCustomer(
-      VendureCommerceIntent(
-        VendureCommerceOperation.activeCustomer,
-        refresh: refresh,
-      ),
+      vendureIntent(VendureCommerceOperation.activeCustomer, refresh: refresh),
       context ?? ZfaContext.root(),
     ),
   );
@@ -200,10 +194,7 @@ final class VendureCustomer {
     ZfaContext? context,
   }) async => emptyAsNull(
     await getCurrentUser(
-      VendureCommerceIntent(
-        VendureCommerceOperation.currentUser,
-        refresh: refresh,
-      ),
+      vendureIntent(VendureCommerceOperation.currentUser, refresh: refresh),
       context ?? ZfaContext.root(),
     ),
   );
@@ -213,7 +204,7 @@ final class VendureCustomer {
     Map<String, Object?> input, {
     ZfaContext? context,
   }) => updateCustomer(
-    VendureCommerceIntent(
+    vendureIntent(
       VendureCommerceOperation.updateCustomer,
       variables: <String, Object?>{'input': input},
     ),

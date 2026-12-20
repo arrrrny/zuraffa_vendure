@@ -23,7 +23,7 @@ AppFailure failureOf<T>(Result<T, AppFailure> result) => switch (result) {
 VendureCommerceIntent intentOf(
   VendureCommerceOperation operation, [
   Map<String, Object?> variables = const {},
-]) => VendureCommerceIntent(operation, variables: variables);
+]) => vendureIntent(operation, variables: variables);
 
 void main() {
   group('auth flows', () {
@@ -162,7 +162,12 @@ void main() {
       expect(page.items, hasLength(1));
       // A lean list summary is not a full Collection: it stays out of the
       // store so a cache-first read never serves it as one.
-      expect(client.commerce.catalog.collectionStore.cachedAll(), isEmpty);
+      expect(
+        valueOf(
+          client.commerce.catalog.collectionStore.cachedAll(contextOf(client)),
+        ),
+        isEmpty,
+      );
     });
 
     test('productBySlug writes the product into the store', () async {
@@ -176,7 +181,12 @@ void main() {
 
       expect(decoded.id, product.id);
       expect(
-        client.commerce.catalog.productStore.cached(product.id),
+        valueOf(
+          client.commerce.catalog.productStore.cached(
+            product.id,
+            contextOf(client),
+          ),
+        ),
         isNotNull,
       );
     });
@@ -248,7 +258,10 @@ void main() {
         );
         expect(decoded.id, order.id, reason: entry.key.name);
       }
-      expect(client.commerce.order.orderStore.cachedAll(), isNotEmpty);
+      expect(
+        valueOf(client.commerce.order.orderStore.cachedAll(contextOf(client))),
+        isNotEmpty,
+      );
     });
 
     registerErrorUnionTests();
@@ -267,7 +280,12 @@ void main() {
       );
 
       expect(decoded.id, '${customer['id']}');
-      expect(client.commerce.customer.customerStore.cachedAll(), hasLength(1));
+      expect(
+        valueOf(
+          client.commerce.customer.customerStore.cachedAll(contextOf(client)),
+        ),
+        hasLength(1),
+      );
     });
 
     test('addresses decode from the creation and update mutations', () async {
@@ -336,7 +354,12 @@ void main() {
 
       expect(user?.id, 'id-0');
       expect(
-        client.commerce.customer.currentUserStore.cached('id-0'),
+        valueOf(
+          client.commerce.customer.currentUserStore.cached(
+            'id-0',
+            contextOf(client),
+          ),
+        ),
         isNotNull,
       );
     });
@@ -351,7 +374,12 @@ void main() {
       final decoded = valueOf(await client.commerce.system.activeChannel());
 
       expect(decoded.id, channel.id);
-      expect(client.commerce.system.channelStore.cachedAll(), hasLength(1));
+      expect(
+        valueOf(
+          client.commerce.system.channelStore.cachedAll(contextOf(client)),
+        ),
+        hasLength(1),
+      );
 
       valueOf(await client.commerce.system.activeChannel());
       expect(client.port.count('activeChannel'), 1);
