@@ -9,6 +9,7 @@ import 'vendure_commerce_gateway.dart';
 import 'vendure_commerce_intent.dart';
 import 'vendure_commerce_operation.dart';
 import 'vendure_commerce_usecase.dart';
+import 'vendure_order_mapping.dart';
 import 'vendure_order_outbox.dart';
 import 'vendure_store_repository.dart';
 
@@ -344,10 +345,8 @@ VendureCommerceUseCase<Order> _orderMutation(
   decode: (payload) => commerceUnion(
     commerceField(payload, operation.rootField),
     operation: operation.name,
-    decode: (success) => commerceEntity(
-      Order.fromWire(success),
-      path: '/${operation.rootField}',
-    ),
+    decode: (success) =>
+        cartOrderFromWire(success, path: '/${operation.rootField}'),
   ),
 );
 
