@@ -414,7 +414,7 @@ final class VendureCommerceIntent
 
   String get intentName => r'VendureCommerceIntent';
 
-  bool get replaySafe => true;
+  bool get replaySafe => false;
 
   Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
     if (depth > maxDepth) {
@@ -627,7 +627,7 @@ class _VendureCommerceIntentDescriptor
 
   String get intentName => r'VendureCommerceIntent';
 
-  bool get replaySafe => true;
+  bool get replaySafe => false;
 
   String get discriminator => r'intentKind';
 

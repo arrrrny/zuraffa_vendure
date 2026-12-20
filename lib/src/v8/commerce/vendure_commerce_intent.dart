@@ -10,7 +10,14 @@ part 'vendure_commerce_intent.zorphy.dart';
 /// The intent is the `ZfaUseCase` input (a Zorphy intent archetype), so every
 /// commerce use case is `ZfaUseCase<VendureCommerceIntent, T>` and the
 /// kernel's cancellation/`Result` contract applies unchanged.
-@ZorphyIntent(replaySafe: true, discriminator: 'intentKind')
+/// The archetype declares itself replay-unsafe on purpose.
+///
+/// This getter is the type-level answer the WAL reads at dispatch
+/// (`ZfaReplayDeclaringIntent.replaySafeOf`), and it cannot vary per request:
+/// an unkeyed mutation journaled replayable would be re-sent after a crash.
+/// The per-request answer [VendureCommerceIntentSemantics.isReplaySafe] stays
+/// for the gateway's idempotency middleware, which sees the actual key.
+@ZorphyIntent(replaySafe: false, discriminator: 'intentKind')
 abstract class $VendureCommerceIntent {
   /// The operation this intent asks for.
   VendureCommerceOperation get operation;
@@ -88,6 +95,26 @@ VendureCommerceIntent vendureCustomIntent({
   kind: kind,
   operationName: operationName,
 );
+
+/// Decodes a persisted [VendureCommerceIntent] payload of either wire shape.
+///
+/// The pre-archetype shape wrote `operation`, `operationName`, `kind`,
+/// `rootField`, `variables`, … but neither the `intentKind` discriminator nor
+/// `refresh`, and the generated boundary codec requires both. Filling exactly
+/// those two keys leaves every other field untouched and still runs the full
+/// generated validation, so this is the decoder to register in the WAL
+/// recovery registry for records written by either version.
+VendureCommerceIntent vendureIntentFromWire(Map<String, Object?> wire) {
+  final normalized = <String, Object?>{
+    'intentKind': 'vendure_commerce_intent',
+    'refresh': false,
+    ...wire,
+  };
+  return VendureCommerceIntent.fromWire(normalized).fold(
+    (intent) => intent,
+    (error) => throw StateError('VendureCommerceIntent: $error'),
+  );
+}
 
 /// The intent's derived semantics: everything that is a pure function of its
 /// fields, kept off the archetype so no derived value is ever stored or

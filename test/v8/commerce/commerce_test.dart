@@ -72,6 +72,38 @@ void main() {
       expect(readBack(plain.toWire()), plain);
     });
 
+    test('the legacy wire shape rehydrates through the migration decoder', () {
+      final legacy = <String, Object?>{
+        'operation': 'addItem',
+        'operationName': 'addItemToOrder',
+        'kind': 'mutation',
+        'rootField': 'addItemToOrder',
+        'variables': <String, Object?>{'productVariantId': 'v1'},
+        'idempotencyKey': 'k',
+      };
+
+      final intent = vendureIntentFromWire(legacy);
+
+      expect(intent, isA<VendureCommerceIntent>());
+      expect(intent.operation, VendureCommerceOperation.addItem);
+      expect(intent.idempotencyKey, 'k');
+      expect(intent.refresh, isFalse);
+      expect(intent.effectiveKind, VendureCommerceKind.mutation);
+      expect(vendureIntentFromWire(intent.toWire()), intent);
+    });
+
+    test('the archetype replay declaration is fail-closed', () {
+      expect(VendureCommerceIntent.descriptor.replaySafe, isFalse);
+      expect(
+        vendureIntent(VendureCommerceOperation.products).replaySafe,
+        isFalse,
+      );
+      expect(
+        vendureIntent(VendureCommerceOperation.addItem).isReplaySafe,
+        isFalse,
+      );
+    });
+
     test('the digest is stable over meaning, not identity', () {
       final first = vendureIntent(
         VendureCommerceOperation.addItem,

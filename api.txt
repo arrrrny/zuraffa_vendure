@@ -42134,6 +42134,8 @@ function vendureCustomIntent
   vendureCustomIntent({required String document, String? idempotencyKey, VendureCommerceKind kind = VendureCommerceKind.query, String? operationName, required String rootField, Map<String, Object?> variables = const {}}) -> VendureCommerceIntent
 function vendureIntent
   vendureIntent(VendureCommerceOperation operation, {String? customDocument, String? idempotencyKey, VendureCommerceKind? kind, String? operationName, bool refresh = false, String? rootField, Map<String, Object?> variables = const {}}) -> VendureCommerceIntent
+function vendureIntentFromWire
+  vendureIntentFromWire(Map<String, Object?> wire) -> VendureCommerceIntent
 function watchAsStream
   watchAsStream<T>(ZfaWatch<T> watch, ZfaStore store) -> Stream<T>
 getter addItemToOrderApqHash
