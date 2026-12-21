@@ -12,6 +12,7 @@ import '../../domain/entities/types/order.dart';
 import '../../domain/entities/types/product.dart';
 import 'vendure_auth.dart';
 import 'vendure_auth_session.dart';
+import 'vendure_admin_registry.dart';
 import 'vendure_catalog.dart';
 import 'vendure_commerce_gateway.dart';
 import 'vendure_commerce_intent.dart';
@@ -23,6 +24,7 @@ import 'vendure_store_repository.dart';
 import 'vendure_system.dart';
 
 export 'queued_order_mutation.dart';
+export 'vendure_admin_registry.dart';
 export 'vendure_auth.dart';
 export 'vendure_auth_session.dart';
 export 'vendure_catalog.dart';
@@ -38,7 +40,7 @@ export 'vendure_order_outbox.dart';
 export 'vendure_store_repository.dart';
 export 'vendure_system.dart';
 
-/// The six commerce domains wired over one gateway, one [ZfaStore] and one
+/// The commerce domains wired over one gateway, one [ZfaStore] and one
 /// rotating credential.
 ///
 /// [create] is the composition root: it registers the entity descriptors the
@@ -55,16 +57,25 @@ final class VendureCommerce {
     required this.order,
     required this.customer,
     required this.system,
+    required this.registry,
     required this.custom,
   });
 
   /// Builds the commerce layer over [port].
+  ///
+  /// [adminPort] is the port the Admin API registry dispatches over. Vendure
+  /// serves admin operations (`channels`, `getAllUrlEndpoints`, …) only on
+  /// `/admin-api` with an admin credential, while [port] is normally the
+  /// shop-api client; pass a second port for the admin endpoint when the app
+  /// needs both. Omitted, the registry shares [port] and its calls only work
+  /// when that endpoint is admin-capable.
   ///
   /// Pass [store] only when it was built over a registry carrying the
   /// descriptors of [defaultCommerceDescriptors]; otherwise the composition
   /// root mints the store itself.
   factory VendureCommerce.create({
     required GraphqlPort port,
+    GraphqlPort? adminPort,
     ZfaClock kernelClock = const ZfaSystemClock(),
     ZfaStore? store,
     VendureAuthSession? session,
@@ -96,6 +107,15 @@ final class VendureCommerce {
       flightRecorder: flightRecorder,
       idempotency: idempotency,
     );
+    final adminGateway = adminPort == null
+        ? gateway
+        : VendureCommerceGateway(
+            port: adminPort,
+            kernelClock: kernelClock,
+            middlewares: middlewares,
+            flightRecorder: flightRecorder,
+            idempotency: idempotency,
+          );
     final products = VendureStoreRepository<Product>(
       store: resolvedStore,
       descriptor: Product.descriptor,
@@ -146,6 +166,7 @@ final class VendureCommerce {
         currentUserStore: currentUsers,
       ),
       system: VendureSystem(gateway: gateway, channelStore: channels),
+      registry: VendureAdminRegistry(gateway: adminGateway),
       custom: VendureCustomOperations(gateway: gateway),
     );
   }
@@ -173,6 +194,9 @@ final class VendureCommerce {
 
   /// Channel, countries, currencies and tax regions.
   final VendureSystem system;
+
+  /// Channels and URL endpoints through the Admin API.
+  final VendureAdminRegistry registry;
 
   /// The typed escape hatch for consumer-authored documents.
   final VendureCustomOperations custom;

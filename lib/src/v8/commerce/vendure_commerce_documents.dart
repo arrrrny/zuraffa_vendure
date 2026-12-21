@@ -1912,3 +1912,180 @@ query GetFacetsSummary($options: FacetListOptions) {
   }
 }
 ''';
+
+// ---- admin registry -------------------------------------------------------
+//
+// The Admin API operations the config registry calls. They are generated from
+// tool/fixtures/vendure-admin-api.graphql (the Admin API slice) exactly like
+// the shop documents above, so a consumer calls a typed operation instead of
+// authoring a GraphQL document.
+
+/// Every field the v7 playground read off one URL endpoint.
+///
+/// The selection is the v7 `GetAllUrlEndpoints` query verbatim: the template
+/// union (with the product-template regexes), the parser tree, the request /
+/// response / payload types, the timeout and the boundary fields. A field the
+/// server stops declaring is a compile-time error at the generated boundary,
+/// never a runtime "400 on every server".
+const String urlEndpointFragment = r'''
+fragment UrlEndpoint on UrlEndpoint {
+  id
+  name
+  urlPattern
+  pathPatterns
+  version
+  channel
+  priority
+  patternType
+  spaceEncoding
+  parameterMappings
+  additionalParams
+  queryFormat
+  maxQueryLength
+  isParsedOnClient
+  requiresHtml
+  pageType
+  useSparkUrlForParsing
+  forceRefresh
+  clientType
+  userAgent
+  globalSlots
+  body
+  headers
+  cookies
+  requestType
+  responseType
+  timeout
+  payloadType
+  urlCleaner {
+    cleanerName
+    whitelistParams
+    blacklistParams
+    appendParams
+  }
+  countryCode
+  channelSlug
+  channels {
+    id
+    code
+  }
+  parsers {
+    id
+    type
+    parents
+    selectors
+    cleanerName
+    multiple
+    isPrivate
+    unwrapOutput
+    hideFields
+    parserOptions
+    transformationOptions
+    filteringOptions
+    isRequired
+    range {
+      start
+      end
+      limit
+    }
+    cleaningOptions {
+      type
+      divideBy
+      multiplyBy
+      rejectZero
+      rejectPrefix
+      rejectContains
+      mapKeyValue
+      extractFields
+      mapKeyField
+      mapValueField
+      matchUrlParam
+      multiple
+      nth
+      cleanerName
+    }
+  }
+  template {
+    id
+    type
+    ... on ProductUrlTemplate {
+      skuRegex
+      slugRegex
+      productIdRegex
+      identifierRegex
+      categorySlugRegex
+    }
+    channelConfig {
+      id
+      website
+      displayName
+    }
+  }
+  createdAt
+  updatedAt
+}
+''';
+
+/// The Vendure channels a server serves.
+const String getChannelListQuery = r'''
+query GetChannelList {
+  channels {
+    items {
+      id
+      code
+      token
+      defaultLanguageCode
+      availableLanguageCodes
+      defaultCurrencyCode
+      availableCurrencyCodes
+      pricesIncludeTax
+      defaultTaxZone {
+        id
+        name
+      }
+      defaultShippingZone {
+        id
+        name
+      }
+      seller {
+        id
+        name
+      }
+    }
+    totalItems
+  }
+}
+''';
+
+/// Every URL endpoint of the server.
+const String getAllUrlEndpointsQuery =
+    urlEndpointFragment +
+    r'''
+query GetAllUrlEndpoints {
+  getAllUrlEndpoints {
+    ...UrlEndpoint
+  }
+}
+''';
+
+/// One URL endpoint by id.
+const String getUrlEndpointQuery =
+    urlEndpointFragment +
+    r'''
+query GetUrlEndpoint($id: ID!) {
+  getUrlEndpoint(id: $id) {
+    ...UrlEndpoint
+  }
+}
+''';
+
+/// Updates one URL endpoint by id.
+const String updateUrlEndpointMutation =
+    urlEndpointFragment +
+    r'''
+mutation UpdateUrlEndpoint($id: ID!, $input: UpdateUrlEndpointInput!) {
+  updateUrlEndpoint(id: $id, input: $input) {
+    ...UrlEndpoint
+  }
+}
+''';

@@ -19,7 +19,9 @@ final List<GraphqlOperation<dynamic, dynamic>> _operations = [
   getActiveChannelOperation,
   getActiveCustomerOperation,
   getActiveOrderOperation,
+  getAllUrlEndpointsOperation,
   getAvailableCountriesOperation,
+  getChannelListOperation,
   getCollectionsOperation,
   getCurrentUserOperation,
   getFacetOperation,
@@ -31,6 +33,7 @@ final List<GraphqlOperation<dynamic, dynamic>> _operations = [
   getProductBySlugOperation,
   getProductsOperation,
   getShippingMethodsOperation,
+  getUrlEndpointOperation,
   loginOperation,
   logoutOperation,
   refreshCustomerVerificationOperation,
@@ -51,14 +54,15 @@ final List<GraphqlOperation<dynamic, dynamic>> _operations = [
   updateCustomerEmailAddressOperation,
   updateCustomerOperation,
   updateCustomerPasswordOperation,
+  updateUrlEndpointOperation,
   verifyCustomerAccountOperation,
 ];
 
 void main() {
   test('every commerce document has one descriptor', () {
-    expect(_operations, hasLength(43));
+    expect(_operations, hasLength(47));
     final names = _operations.map((operation) => operation.operationName);
-    expect(names.toSet(), hasLength(43), reason: 'operation names are unique');
+    expect(names.toSet(), hasLength(47), reason: 'operation names are unique');
     expect(names, everyElement(isNotNull));
   });
 
