@@ -3,7 +3,10 @@ part of 'reset_password_result.dart';
 
 // ignore_for_file: type=lint
 sealed class ResetPasswordResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        ResetPasswordResultGraphqlWire {
   const ResetPasswordResult();
 
   static const String currentUserPointer = '/currentUser';
@@ -2913,4 +2916,65 @@ extension ResetPasswordResultPasswordValidationErrorMorphing
       passwordResetTokenInvalidError: passwordResetTokenInvalidError,
     );
   }
+}
+
+final class ResetPasswordResultWireCodecs {
+  ResetPasswordResultWireCodecs._();
+
+  static final ZorphyWireCodecTable<ResetPasswordResult>
+  table = ZorphyWireCodecTable<ResetPasswordResult>(
+    <ZorphyWireCodecEntry<ResetPasswordResult>>[
+      ZorphyWireCodecEntry<ResetPasswordResult>(
+        typeName: 'reset_password_result_current_user',
+        matches: (Object? value) => value is ResetPasswordResultCurrentUser,
+        encode: (ResetPasswordResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            ResetPasswordResultCurrentUser.fromWire(wire).valueOrNull,
+      ),
+      ZorphyWireCodecEntry<ResetPasswordResult>(
+        typeName: 'reset_password_result_native_auth_strategy_error',
+        matches: (Object? value) =>
+            value is ResetPasswordResultNativeAuthStrategyError,
+        encode: (ResetPasswordResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            ResetPasswordResultNativeAuthStrategyError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<ResetPasswordResult>(
+        typeName: 'reset_password_result_not_verified_error',
+        matches: (Object? value) =>
+            value is ResetPasswordResultNotVerifiedError,
+        encode: (ResetPasswordResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            ResetPasswordResultNotVerifiedError.fromWire(wire).valueOrNull,
+      ),
+      ZorphyWireCodecEntry<ResetPasswordResult>(
+        typeName: 'reset_password_result_password_reset_token_expired_error',
+        matches: (Object? value) =>
+            value is ResetPasswordResultPasswordResetTokenExpiredError,
+        encode: (ResetPasswordResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            ResetPasswordResultPasswordResetTokenExpiredError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<ResetPasswordResult>(
+        typeName: 'reset_password_result_password_reset_token_invalid_error',
+        matches: (Object? value) =>
+            value is ResetPasswordResultPasswordResetTokenInvalidError,
+        encode: (ResetPasswordResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            ResetPasswordResultPasswordResetTokenInvalidError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<ResetPasswordResult>(
+        typeName: 'reset_password_result_password_validation_error',
+        matches: (Object? value) =>
+            value is ResetPasswordResultPasswordValidationError,
+        encode: (ResetPasswordResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            ResetPasswordResultPasswordValidationError.fromWire(wire)
+                .valueOrNull,
+      ),
+    ],
+  );
 }

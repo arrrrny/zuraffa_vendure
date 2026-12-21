@@ -3,7 +3,10 @@ part of 'transition_order_to_state_result.dart';
 
 // ignore_for_file: type=lint
 sealed class TransitionOrderToStateResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        TransitionOrderToStateResultGraphqlWire {
   const TransitionOrderToStateResult();
 
   static const String orderPointer = '/order';
@@ -973,4 +976,33 @@ extension TransitionOrderToStateResultOrderStateTransitionErrorMorphing
   }) {
     return TransitionOrderToStateResultOrder.fromTrusted(order: order);
   }
+}
+
+final class TransitionOrderToStateResultWireCodecs {
+  TransitionOrderToStateResultWireCodecs._();
+
+  static final ZorphyWireCodecTable<TransitionOrderToStateResult> table =
+      ZorphyWireCodecTable<TransitionOrderToStateResult>(
+        <ZorphyWireCodecEntry<TransitionOrderToStateResult>>[
+          ZorphyWireCodecEntry<TransitionOrderToStateResult>(
+            typeName: 'transition_order_to_state_result_order',
+            matches: (Object? value) =>
+                value is TransitionOrderToStateResultOrder,
+            encode: (TransitionOrderToStateResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                TransitionOrderToStateResultOrder.fromWire(wire).valueOrNull,
+          ),
+          ZorphyWireCodecEntry<TransitionOrderToStateResult>(
+            typeName:
+                'transition_order_to_state_result_order_state_transition_error',
+            matches: (Object? value) =>
+                value is TransitionOrderToStateResultOrderStateTransitionError,
+            encode: (TransitionOrderToStateResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                TransitionOrderToStateResultOrderStateTransitionError.fromWire(
+                  wire,
+                ).valueOrNull,
+          ),
+        ],
+      );
 }

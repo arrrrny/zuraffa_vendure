@@ -3,7 +3,10 @@ part of 'authentication_result.dart';
 
 // ignore_for_file: type=lint
 sealed class AuthenticationResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        AuthenticationResultGraphqlWire {
   const AuthenticationResult();
 
   static const String currentUserPointer = '/currentUser';
@@ -1403,4 +1406,39 @@ extension AuthenticationResultNotVerifiedErrorMorphing
       invalidCredentialsError: invalidCredentialsError,
     );
   }
+}
+
+final class AuthenticationResultWireCodecs {
+  AuthenticationResultWireCodecs._();
+
+  static final ZorphyWireCodecTable<AuthenticationResult> table =
+      ZorphyWireCodecTable<AuthenticationResult>(
+        <ZorphyWireCodecEntry<AuthenticationResult>>[
+          ZorphyWireCodecEntry<AuthenticationResult>(
+            typeName: 'authentication_result_current_user',
+            matches: (Object? value) =>
+                value is AuthenticationResultCurrentUser,
+            encode: (AuthenticationResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                AuthenticationResultCurrentUser.fromWire(wire).valueOrNull,
+          ),
+          ZorphyWireCodecEntry<AuthenticationResult>(
+            typeName: 'authentication_result_invalid_credentials_error',
+            matches: (Object? value) =>
+                value is AuthenticationResultInvalidCredentialsError,
+            encode: (AuthenticationResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                AuthenticationResultInvalidCredentialsError.fromWire(wire)
+                    .valueOrNull,
+          ),
+          ZorphyWireCodecEntry<AuthenticationResult>(
+            typeName: 'authentication_result_not_verified_error',
+            matches: (Object? value) =>
+                value is AuthenticationResultNotVerifiedError,
+            encode: (AuthenticationResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                AuthenticationResultNotVerifiedError.fromWire(wire).valueOrNull,
+          ),
+        ],
+      );
 }

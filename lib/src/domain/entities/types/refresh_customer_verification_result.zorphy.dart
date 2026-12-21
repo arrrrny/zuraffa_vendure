@@ -3,7 +3,10 @@ part of 'refresh_customer_verification_result.dart';
 
 // ignore_for_file: type=lint
 sealed class RefreshCustomerVerificationResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        RefreshCustomerVerificationResultGraphqlWire {
   const RefreshCustomerVerificationResult();
 
   static const String nativeAuthStrategyErrorPointer =
@@ -1003,4 +1006,33 @@ extension RefreshCustomerVerificationResultSuccessMorphing
       nativeAuthStrategyError: nativeAuthStrategyError,
     );
   }
+}
+
+final class RefreshCustomerVerificationResultWireCodecs {
+  RefreshCustomerVerificationResultWireCodecs._();
+
+  static final ZorphyWireCodecTable<RefreshCustomerVerificationResult>
+  table = ZorphyWireCodecTable<RefreshCustomerVerificationResult>(
+    <ZorphyWireCodecEntry<RefreshCustomerVerificationResult>>[
+      ZorphyWireCodecEntry<RefreshCustomerVerificationResult>(
+        typeName:
+            'refresh_customer_verification_result_native_auth_strategy_error',
+        matches: (Object? value) =>
+            value is RefreshCustomerVerificationResultNativeAuthStrategyError,
+        encode: (RefreshCustomerVerificationResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            RefreshCustomerVerificationResultNativeAuthStrategyError.fromWire(
+              wire,
+            ).valueOrNull,
+      ),
+      ZorphyWireCodecEntry<RefreshCustomerVerificationResult>(
+        typeName: 'refresh_customer_verification_result_success',
+        matches: (Object? value) =>
+            value is RefreshCustomerVerificationResultSuccess,
+        encode: (RefreshCustomerVerificationResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            RefreshCustomerVerificationResultSuccess.fromWire(wire).valueOrNull,
+      ),
+    ],
+  );
 }

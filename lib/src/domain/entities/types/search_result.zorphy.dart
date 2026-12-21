@@ -47,9 +47,9 @@ final class SearchResult
 
   final List<String> facetValueIds;
 
-  final SearchResultPrice price;
+  final SearchResultPriceGraphqlWire price;
 
-  final SearchResultPrice priceWithTax;
+  final SearchResultPriceGraphqlWire priceWithTax;
 
   final SearchResultAsset? productAsset;
 
@@ -321,10 +321,10 @@ final class SearchResult
       _facetValueIds = decoded_facetValueIds;
     }
     final Object? raw_price = rawMap['price'];
-    SearchResultPrice? _price;
+    SearchResultPriceGraphqlWire? _price;
     final map_price = _boundaryObject(raw_price, pricePointer, violations);
     if (map_price != null) {
-      SearchResultPrice.fromWire(
+      SearchResultPriceGraphqlWire.fromWire(
         map_price,
         mode: mode,
         depth: depth + 1,
@@ -338,14 +338,14 @@ final class SearchResult
       );
     }
     final Object? raw_priceWithTax = rawMap['priceWithTax'];
-    SearchResultPrice? _priceWithTax;
+    SearchResultPriceGraphqlWire? _priceWithTax;
     final map_priceWithTax = _boundaryObject(
       raw_priceWithTax,
       priceWithTaxPointer,
       violations,
     );
     if (map_priceWithTax != null) {
-      SearchResultPrice.fromWire(
+      SearchResultPriceGraphqlWire.fromWire(
         map_priceWithTax,
         mode: mode,
         depth: depth + 1,
@@ -529,28 +529,6 @@ final class SearchResult
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<SearchResult, Object?>? resolvePath(String pointer) {
-    final separator = pointer.indexOf('/', 1);
-    if (separator > 0) {
-      final remainder = pointer.substring(separator);
-      if (pointer.startsWith('/price/')) {
-        final nested = SearchResultPrice.resolvePath(remainder);
-        if (nested == null) return null;
-        return ZorphyLens<SearchResult, SearchResultPrice>(
-          path: pricePointer,
-          get: (root) => root.price,
-          set: (root, value) => root.copyWith(price: value),
-        ).then(nested);
-      }
-      if (pointer.startsWith('/priceWithTax/')) {
-        final nested = SearchResultPrice.resolvePath(remainder);
-        if (nested == null) return null;
-        return ZorphyLens<SearchResult, SearchResultPrice>(
-          path: priceWithTaxPointer,
-          get: (root) => root.priceWithTax,
-          set: (root, value) => root.copyWith(priceWithTax: value),
-        ).then(nested);
-      }
-    }
     return switch (pointer) {
       inStockPointer => ZorphyLens<SearchResult, Object?>(
         path: inStockPointer,
@@ -588,13 +566,14 @@ final class SearchResult
       pricePointer => ZorphyLens<SearchResult, Object?>(
         path: pricePointer,
         get: (root) => root.price,
-        set: (root, value) => root.copyWith(price: value as SearchResultPrice),
+        set: (root, value) =>
+            root.copyWith(price: value as SearchResultPriceGraphqlWire),
       ),
       priceWithTaxPointer => ZorphyLens<SearchResult, Object?>(
         path: priceWithTaxPointer,
         get: (root) => root.priceWithTax,
         set: (root, value) =>
-            root.copyWith(priceWithTax: value as SearchResultPrice),
+            root.copyWith(priceWithTax: value as SearchResultPriceGraphqlWire),
       ),
       productAssetPointer => ZorphyLens<SearchResult, Object?>(
         path: productAssetPointer,
@@ -657,8 +636,8 @@ abstract interface class SearchResultCopyWith {
     String? description,
     List<String>? facetIds,
     List<String>? facetValueIds,
-    SearchResultPrice? price,
-    SearchResultPrice? priceWithTax,
+    SearchResultPriceGraphqlWire? price,
+    SearchResultPriceGraphqlWire? priceWithTax,
     SearchResultAsset? productAsset,
     String? productId,
     String? productName,
@@ -712,10 +691,12 @@ final class _SearchResultCopyWith implements SearchResultCopyWith {
       facetValueIds: facetValueIds == null
           ? _value.facetValueIds
           : facetValueIds as List<String>,
-      price: price == null ? _value.price : price as SearchResultPrice,
+      price: price == null
+          ? _value.price
+          : price as SearchResultPriceGraphqlWire,
       priceWithTax: priceWithTax == null
           ? _value.priceWithTax
-          : priceWithTax as SearchResultPrice,
+          : priceWithTax as SearchResultPriceGraphqlWire,
       productAsset: _zorphyCopyWithIdentical(productAsset, _sentinel)
           ? _value.productAsset
           : productAsset as SearchResultAsset?,
@@ -749,33 +730,8 @@ class SearchResultMockData {
         'SearchResultMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
       );
     }
-    return SearchResult.fromTrusted(
-      inStock: (seed + 961) % 2 == 0,
-      collectionIds: ['collectionids-${seed}'],
-      currencyCode: CurrencyCode.values[seed % CurrencyCode.values.length],
-      description: 'description-${seed}',
-      facetIds: ['facetids-${seed}'],
-      facetValueIds: ['facetvalueids-${seed}'],
-      price: SearchResultPriceMockData.single(seed: seed, depth: depth + 1),
-      priceWithTax: SearchResultPriceMockData.single(
-        seed: seed,
-        depth: depth + 1,
-      ),
-      productAsset: SearchResultAssetMockData.maybeSingle(
-        seed: seed,
-        depth: depth + 1,
-      ),
-      productId: 'productid-${seed}',
-      productName: 'productname-${seed}',
-      productVariantAsset: SearchResultAssetMockData.maybeSingle(
-        seed: seed,
-        depth: depth + 1,
-      ),
-      productVariantId: 'productvariantid-${seed}',
-      productVariantName: 'productvariantname-${seed}',
-      score: (seed % 97 + 530).toDouble() + 0.5,
-      sku: 'sku-${seed}',
-      slug: 'slug-${seed}',
+    throw UnsupportedError(
+      'SearchResultMockData has no seedable value: price is SearchResultPriceGraphqlWire, which this emitter cannot seed',
     );
   }
 
@@ -976,31 +932,34 @@ final class SearchResultLenses {
     List<String> value,
   ) => root.copyWith(facetValueIds: value);
 
-  ZorphyLens<SearchResult, SearchResultPrice> get price =>
-      const ZorphyLens<SearchResult, SearchResultPrice>(
+  ZorphyLens<SearchResult, SearchResultPriceGraphqlWire> get price =>
+      const ZorphyLens<SearchResult, SearchResultPriceGraphqlWire>(
         path: SearchResult.pricePointer,
         get: _getPrice,
         set: _setPrice,
       );
 
-  static SearchResultPrice _getPrice(SearchResult root) => root.price;
+  static SearchResultPriceGraphqlWire _getPrice(SearchResult root) =>
+      root.price;
 
-  static SearchResult _setPrice(SearchResult root, SearchResultPrice value) =>
-      root.copyWith(price: value);
+  static SearchResult _setPrice(
+    SearchResult root,
+    SearchResultPriceGraphqlWire value,
+  ) => root.copyWith(price: value);
 
-  ZorphyLens<SearchResult, SearchResultPrice> get priceWithTax =>
-      const ZorphyLens<SearchResult, SearchResultPrice>(
+  ZorphyLens<SearchResult, SearchResultPriceGraphqlWire> get priceWithTax =>
+      const ZorphyLens<SearchResult, SearchResultPriceGraphqlWire>(
         path: SearchResult.priceWithTaxPointer,
         get: _getPriceWithTax,
         set: _setPriceWithTax,
       );
 
-  static SearchResultPrice _getPriceWithTax(SearchResult root) =>
+  static SearchResultPriceGraphqlWire _getPriceWithTax(SearchResult root) =>
       root.priceWithTax;
 
   static SearchResult _setPriceWithTax(
     SearchResult root,
-    SearchResultPrice value,
+    SearchResultPriceGraphqlWire value,
   ) => root.copyWith(priceWithTax: value);
 
   ZorphyLens<SearchResult, SearchResultAsset?> get productAsset =>
@@ -1182,8 +1141,8 @@ abstract final class SearchResultFields {
         set: _setFacetValueIds,
       );
 
-  static const ZorphyField<SearchResult, SearchResultPrice> price =
-      ZorphyField<SearchResult, SearchResultPrice>(
+  static const ZorphyField<SearchResult, SearchResultPriceGraphqlWire> price =
+      ZorphyField<SearchResult, SearchResultPriceGraphqlWire>(
         name: 'price',
         jsonKey: 'price',
         pointer: SearchResult.pricePointer,
@@ -1191,14 +1150,14 @@ abstract final class SearchResultFields {
         set: _setPrice,
       );
 
-  static const ZorphyField<SearchResult, SearchResultPrice> priceWithTax =
-      ZorphyField<SearchResult, SearchResultPrice>(
-        name: 'priceWithTax',
-        jsonKey: 'priceWithTax',
-        pointer: SearchResult.priceWithTaxPointer,
-        get: _getPriceWithTax,
-        set: _setPriceWithTax,
-      );
+  static const ZorphyField<SearchResult, SearchResultPriceGraphqlWire>
+  priceWithTax = ZorphyField<SearchResult, SearchResultPriceGraphqlWire>(
+    name: 'priceWithTax',
+    jsonKey: 'priceWithTax',
+    pointer: SearchResult.priceWithTaxPointer,
+    get: _getPriceWithTax,
+    set: _setPriceWithTax,
+  );
 
   static const ZorphyField<SearchResult, SearchResultAsset?> productAsset =
       ZorphyField<SearchResult, SearchResultAsset?>(
@@ -1339,17 +1298,20 @@ abstract final class SearchResultFields {
     List<String> value,
   ) => root.copyWith(facetValueIds: value);
 
-  static SearchResultPrice _getPrice(SearchResult root) => root.price;
+  static SearchResultPriceGraphqlWire _getPrice(SearchResult root) =>
+      root.price;
 
-  static SearchResult _setPrice(SearchResult root, SearchResultPrice value) =>
-      root.copyWith(price: value);
+  static SearchResult _setPrice(
+    SearchResult root,
+    SearchResultPriceGraphqlWire value,
+  ) => root.copyWith(price: value);
 
-  static SearchResultPrice _getPriceWithTax(SearchResult root) =>
+  static SearchResultPriceGraphqlWire _getPriceWithTax(SearchResult root) =>
       root.priceWithTax;
 
   static SearchResult _setPriceWithTax(
     SearchResult root,
-    SearchResultPrice value,
+    SearchResultPriceGraphqlWire value,
   ) => root.copyWith(priceWithTax: value);
 
   static SearchResultAsset? _getProductAsset(SearchResult root) =>
@@ -1452,13 +1414,15 @@ final class _SearchResultDescriptor
       Field<SearchResult, Object?>(
         'price',
         (entity) => entity.price,
-        (entity, value) => entity.copyWith(price: value as SearchResultPrice),
+        (entity, value) =>
+            entity.copyWith(price: value as SearchResultPriceGraphqlWire),
       ),
       Field<SearchResult, Object?>(
         'priceWithTax',
         (entity) => entity.priceWithTax,
-        (entity, value) =>
-            entity.copyWith(priceWithTax: value as SearchResultPrice),
+        (entity, value) => entity.copyWith(
+          priceWithTax: value as SearchResultPriceGraphqlWire,
+        ),
       ),
       Field<SearchResult, Object?>(
         'productAsset',

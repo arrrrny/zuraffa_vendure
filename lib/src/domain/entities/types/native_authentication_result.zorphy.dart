@@ -3,7 +3,10 @@ part of 'native_authentication_result.dart';
 
 // ignore_for_file: type=lint
 sealed class NativeAuthenticationResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        NativeAuthenticationResultGraphqlWire {
   const NativeAuthenticationResult();
 
   static const String currentUserPointer = '/currentUser';
@@ -1929,4 +1932,50 @@ extension NativeAuthenticationResultNotVerifiedErrorMorphing
       nativeAuthStrategyError: nativeAuthStrategyError,
     );
   }
+}
+
+final class NativeAuthenticationResultWireCodecs {
+  NativeAuthenticationResultWireCodecs._();
+
+  static final ZorphyWireCodecTable<NativeAuthenticationResult> table =
+      ZorphyWireCodecTable<NativeAuthenticationResult>(
+        <ZorphyWireCodecEntry<NativeAuthenticationResult>>[
+          ZorphyWireCodecEntry<NativeAuthenticationResult>(
+            typeName: 'native_authentication_result_current_user',
+            matches: (Object? value) =>
+                value is NativeAuthenticationResultCurrentUser,
+            encode: (NativeAuthenticationResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                NativeAuthenticationResultCurrentUser.fromWire(wire)
+                    .valueOrNull,
+          ),
+          ZorphyWireCodecEntry<NativeAuthenticationResult>(
+            typeName: 'native_authentication_result_invalid_credentials_error',
+            matches: (Object? value) =>
+                value is NativeAuthenticationResultInvalidCredentialsError,
+            encode: (NativeAuthenticationResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                NativeAuthenticationResultInvalidCredentialsError.fromWire(wire)
+                    .valueOrNull,
+          ),
+          ZorphyWireCodecEntry<NativeAuthenticationResult>(
+            typeName: 'native_authentication_result_native_auth_strategy_error',
+            matches: (Object? value) =>
+                value is NativeAuthenticationResultNativeAuthStrategyError,
+            encode: (NativeAuthenticationResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                NativeAuthenticationResultNativeAuthStrategyError.fromWire(wire)
+                    .valueOrNull,
+          ),
+          ZorphyWireCodecEntry<NativeAuthenticationResult>(
+            typeName: 'native_authentication_result_not_verified_error',
+            matches: (Object? value) =>
+                value is NativeAuthenticationResultNotVerifiedError,
+            encode: (NativeAuthenticationResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                NativeAuthenticationResultNotVerifiedError.fromWire(wire)
+                    .valueOrNull,
+          ),
+        ],
+      );
 }

@@ -3,7 +3,10 @@ part of 'request_update_customer_email_address_result.dart';
 
 // ignore_for_file: type=lint
 sealed class RequestUpdateCustomerEmailAddressResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        RequestUpdateCustomerEmailAddressResultGraphqlWire {
   const RequestUpdateCustomerEmailAddressResult();
 
   static const String emailAddressConflictErrorPointer =
@@ -2122,4 +2125,56 @@ extension RequestUpdateCustomerEmailAddressResultSuccessMorphing
       nativeAuthStrategyError: nativeAuthStrategyError,
     );
   }
+}
+
+final class RequestUpdateCustomerEmailAddressResultWireCodecs {
+  RequestUpdateCustomerEmailAddressResultWireCodecs._();
+
+  static final ZorphyWireCodecTable<RequestUpdateCustomerEmailAddressResult>
+  table = ZorphyWireCodecTable<RequestUpdateCustomerEmailAddressResult>(<
+    ZorphyWireCodecEntry<RequestUpdateCustomerEmailAddressResult>
+  >[
+    ZorphyWireCodecEntry<RequestUpdateCustomerEmailAddressResult>(
+      typeName: 'request_update_customer_email_address_result_email_address_conflict_error',
+      matches: (Object? value) =>
+          value
+              is RequestUpdateCustomerEmailAddressResultEmailAddressConflictError,
+      encode: (RequestUpdateCustomerEmailAddressResult value) => value.toWire(),
+      decode: (Map<String, Object?> wire) =>
+          RequestUpdateCustomerEmailAddressResultEmailAddressConflictError.fromWire(
+            wire,
+          ).valueOrNull,
+    ),
+    ZorphyWireCodecEntry<RequestUpdateCustomerEmailAddressResult>(
+      typeName: 'request_update_customer_email_address_result_invalid_credentials_error',
+      matches: (Object? value) =>
+          value
+              is RequestUpdateCustomerEmailAddressResultInvalidCredentialsError,
+      encode: (RequestUpdateCustomerEmailAddressResult value) => value.toWire(),
+      decode: (Map<String, Object?> wire) =>
+          RequestUpdateCustomerEmailAddressResultInvalidCredentialsError.fromWire(
+            wire,
+          ).valueOrNull,
+    ),
+    ZorphyWireCodecEntry<RequestUpdateCustomerEmailAddressResult>(
+      typeName: 'request_update_customer_email_address_result_native_auth_strategy_error',
+      matches: (Object? value) =>
+          value
+              is RequestUpdateCustomerEmailAddressResultNativeAuthStrategyError,
+      encode: (RequestUpdateCustomerEmailAddressResult value) => value.toWire(),
+      decode: (Map<String, Object?> wire) =>
+          RequestUpdateCustomerEmailAddressResultNativeAuthStrategyError.fromWire(
+            wire,
+          ).valueOrNull,
+    ),
+    ZorphyWireCodecEntry<RequestUpdateCustomerEmailAddressResult>(
+      typeName: 'request_update_customer_email_address_result_success',
+      matches: (Object? value) =>
+          value is RequestUpdateCustomerEmailAddressResultSuccess,
+      encode: (RequestUpdateCustomerEmailAddressResult value) => value.toWire(),
+      decode: (Map<String, Object?> wire) =>
+          RequestUpdateCustomerEmailAddressResultSuccess.fromWire(wire)
+              .valueOrNull,
+    ),
+  ]);
 }

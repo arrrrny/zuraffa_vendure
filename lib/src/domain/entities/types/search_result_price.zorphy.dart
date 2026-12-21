@@ -3,7 +3,10 @@ part of 'search_result_price.dart';
 
 // ignore_for_file: type=lint
 sealed class SearchResultPrice
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        SearchResultPriceGraphqlWire {
   const SearchResultPrice();
 
   static const String priceRangePointer = '/priceRange';
@@ -880,4 +883,28 @@ extension SearchResultPriceSinglePriceMorphing on SearchResultPriceSinglePrice {
   }) {
     return SearchResultPricePriceRange.fromTrusted(priceRange: priceRange);
   }
+}
+
+final class SearchResultPriceWireCodecs {
+  SearchResultPriceWireCodecs._();
+
+  static final ZorphyWireCodecTable<SearchResultPrice> table =
+      ZorphyWireCodecTable<SearchResultPrice>(
+        <ZorphyWireCodecEntry<SearchResultPrice>>[
+          ZorphyWireCodecEntry<SearchResultPrice>(
+            typeName: 'search_result_price_price_range',
+            matches: (Object? value) => value is SearchResultPricePriceRange,
+            encode: (SearchResultPrice value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                SearchResultPricePriceRange.fromWire(wire).valueOrNull,
+          ),
+          ZorphyWireCodecEntry<SearchResultPrice>(
+            typeName: 'search_result_price_single_price',
+            matches: (Object? value) => value is SearchResultPriceSinglePrice,
+            encode: (SearchResultPrice value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                SearchResultPriceSinglePrice.fromWire(wire).valueOrNull,
+          ),
+        ],
+      );
 }

@@ -3,7 +3,10 @@ part of 'set_order_shipping_method_result.dart';
 
 // ignore_for_file: type=lint
 sealed class SetOrderShippingMethodResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        SetOrderShippingMethodResultGraphqlWire {
   const SetOrderShippingMethodResult();
 
   static const String ineligibleShippingMethodErrorPointer =
@@ -1953,4 +1956,50 @@ extension SetOrderShippingMethodResultOrderModificationErrorMorphing
   }) {
     return SetOrderShippingMethodResultOrder.fromTrusted(order: order);
   }
+}
+
+final class SetOrderShippingMethodResultWireCodecs {
+  SetOrderShippingMethodResultWireCodecs._();
+
+  static final ZorphyWireCodecTable<SetOrderShippingMethodResult>
+  table = ZorphyWireCodecTable<SetOrderShippingMethodResult>(
+    <ZorphyWireCodecEntry<SetOrderShippingMethodResult>>[
+      ZorphyWireCodecEntry<SetOrderShippingMethodResult>(
+        typeName:
+            'set_order_shipping_method_result_ineligible_shipping_method_error',
+        matches: (Object? value) =>
+            value is SetOrderShippingMethodResultIneligibleShippingMethodError,
+        encode: (SetOrderShippingMethodResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            SetOrderShippingMethodResultIneligibleShippingMethodError.fromWire(
+              wire,
+            ).valueOrNull,
+      ),
+      ZorphyWireCodecEntry<SetOrderShippingMethodResult>(
+        typeName: 'set_order_shipping_method_result_no_active_order_error',
+        matches: (Object? value) =>
+            value is SetOrderShippingMethodResultNoActiveOrderError,
+        encode: (SetOrderShippingMethodResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            SetOrderShippingMethodResultNoActiveOrderError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<SetOrderShippingMethodResult>(
+        typeName: 'set_order_shipping_method_result_order',
+        matches: (Object? value) => value is SetOrderShippingMethodResultOrder,
+        encode: (SetOrderShippingMethodResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            SetOrderShippingMethodResultOrder.fromWire(wire).valueOrNull,
+      ),
+      ZorphyWireCodecEntry<SetOrderShippingMethodResult>(
+        typeName: 'set_order_shipping_method_result_order_modification_error',
+        matches: (Object? value) =>
+            value is SetOrderShippingMethodResultOrderModificationError,
+        encode: (SetOrderShippingMethodResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            SetOrderShippingMethodResultOrderModificationError.fromWire(wire)
+                .valueOrNull,
+      ),
+    ],
+  );
 }

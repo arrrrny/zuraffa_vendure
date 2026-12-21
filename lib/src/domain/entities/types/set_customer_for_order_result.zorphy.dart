@@ -3,7 +3,10 @@ part of 'set_customer_for_order_result.dart';
 
 // ignore_for_file: type=lint
 sealed class SetCustomerForOrderResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        SetCustomerForOrderResultGraphqlWire {
   const SetCustomerForOrderResult();
 
   static const String alreadyLoggedInErrorPointer = '/alreadyLoggedInError';
@@ -2397,4 +2400,57 @@ extension SetCustomerForOrderResultOrderMorphing
       noActiveOrderError: noActiveOrderError,
     );
   }
+}
+
+final class SetCustomerForOrderResultWireCodecs {
+  SetCustomerForOrderResultWireCodecs._();
+
+  static final ZorphyWireCodecTable<SetCustomerForOrderResult>
+  table = ZorphyWireCodecTable<SetCustomerForOrderResult>(
+    <ZorphyWireCodecEntry<SetCustomerForOrderResult>>[
+      ZorphyWireCodecEntry<SetCustomerForOrderResult>(
+        typeName: 'set_customer_for_order_result_already_logged_in_error',
+        matches: (Object? value) =>
+            value is SetCustomerForOrderResultAlreadyLoggedInError,
+        encode: (SetCustomerForOrderResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            SetCustomerForOrderResultAlreadyLoggedInError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<SetCustomerForOrderResult>(
+        typeName: 'set_customer_for_order_result_email_address_conflict_error',
+        matches: (Object? value) =>
+            value is SetCustomerForOrderResultEmailAddressConflictError,
+        encode: (SetCustomerForOrderResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            SetCustomerForOrderResultEmailAddressConflictError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<SetCustomerForOrderResult>(
+        typeName: 'set_customer_for_order_result_guest_checkout_error',
+        matches: (Object? value) =>
+            value is SetCustomerForOrderResultGuestCheckoutError,
+        encode: (SetCustomerForOrderResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            SetCustomerForOrderResultGuestCheckoutError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<SetCustomerForOrderResult>(
+        typeName: 'set_customer_for_order_result_no_active_order_error',
+        matches: (Object? value) =>
+            value is SetCustomerForOrderResultNoActiveOrderError,
+        encode: (SetCustomerForOrderResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            SetCustomerForOrderResultNoActiveOrderError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<SetCustomerForOrderResult>(
+        typeName: 'set_customer_for_order_result_order',
+        matches: (Object? value) => value is SetCustomerForOrderResultOrder,
+        encode: (SetCustomerForOrderResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            SetCustomerForOrderResultOrder.fromWire(wire).valueOrNull,
+      ),
+    ],
+  );
 }

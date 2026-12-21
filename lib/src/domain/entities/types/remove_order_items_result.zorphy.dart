@@ -3,7 +3,10 @@ part of 'remove_order_items_result.dart';
 
 // ignore_for_file: type=lint
 sealed class RemoveOrderItemsResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        RemoveOrderItemsResultGraphqlWire {
   const RemoveOrderItemsResult();
 
   static const String orderPointer = '/order';
@@ -937,4 +940,30 @@ extension RemoveOrderItemsResultOrderModificationErrorMorphing
   }) {
     return RemoveOrderItemsResultOrder.fromTrusted(order: order);
   }
+}
+
+final class RemoveOrderItemsResultWireCodecs {
+  RemoveOrderItemsResultWireCodecs._();
+
+  static final ZorphyWireCodecTable<RemoveOrderItemsResult> table =
+      ZorphyWireCodecTable<RemoveOrderItemsResult>(
+        <ZorphyWireCodecEntry<RemoveOrderItemsResult>>[
+          ZorphyWireCodecEntry<RemoveOrderItemsResult>(
+            typeName: 'remove_order_items_result_order',
+            matches: (Object? value) => value is RemoveOrderItemsResultOrder,
+            encode: (RemoveOrderItemsResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                RemoveOrderItemsResultOrder.fromWire(wire).valueOrNull,
+          ),
+          ZorphyWireCodecEntry<RemoveOrderItemsResult>(
+            typeName: 'remove_order_items_result_order_modification_error',
+            matches: (Object? value) =>
+                value is RemoveOrderItemsResultOrderModificationError,
+            encode: (RemoveOrderItemsResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                RemoveOrderItemsResultOrderModificationError.fromWire(wire)
+                    .valueOrNull,
+          ),
+        ],
+      );
 }

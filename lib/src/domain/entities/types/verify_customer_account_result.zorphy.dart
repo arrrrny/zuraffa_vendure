@@ -3,7 +3,10 @@ part of 'verify_customer_account_result.dart';
 
 // ignore_for_file: type=lint
 sealed class VerifyCustomerAccountResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        VerifyCustomerAccountResultGraphqlWire {
   const VerifyCustomerAccountResult();
 
   static const String currentUserPointer = '/currentUser';
@@ -3634,4 +3637,80 @@ extension VerifyCustomerAccountResultVerificationTokenInvalidErrorMorphing
       verificationTokenExpiredError: verificationTokenExpiredError,
     );
   }
+}
+
+final class VerifyCustomerAccountResultWireCodecs {
+  VerifyCustomerAccountResultWireCodecs._();
+
+  static final ZorphyWireCodecTable<VerifyCustomerAccountResult>
+  table = ZorphyWireCodecTable<VerifyCustomerAccountResult>(
+    <ZorphyWireCodecEntry<VerifyCustomerAccountResult>>[
+      ZorphyWireCodecEntry<VerifyCustomerAccountResult>(
+        typeName: 'verify_customer_account_result_current_user',
+        matches: (Object? value) =>
+            value is VerifyCustomerAccountResultCurrentUser,
+        encode: (VerifyCustomerAccountResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            VerifyCustomerAccountResultCurrentUser.fromWire(wire).valueOrNull,
+      ),
+      ZorphyWireCodecEntry<VerifyCustomerAccountResult>(
+        typeName: 'verify_customer_account_result_missing_password_error',
+        matches: (Object? value) =>
+            value is VerifyCustomerAccountResultMissingPasswordError,
+        encode: (VerifyCustomerAccountResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            VerifyCustomerAccountResultMissingPasswordError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<VerifyCustomerAccountResult>(
+        typeName: 'verify_customer_account_result_native_auth_strategy_error',
+        matches: (Object? value) =>
+            value is VerifyCustomerAccountResultNativeAuthStrategyError,
+        encode: (VerifyCustomerAccountResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            VerifyCustomerAccountResultNativeAuthStrategyError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<VerifyCustomerAccountResult>(
+        typeName: 'verify_customer_account_result_password_already_set_error',
+        matches: (Object? value) =>
+            value is VerifyCustomerAccountResultPasswordAlreadySetError,
+        encode: (VerifyCustomerAccountResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            VerifyCustomerAccountResultPasswordAlreadySetError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<VerifyCustomerAccountResult>(
+        typeName: 'verify_customer_account_result_password_validation_error',
+        matches: (Object? value) =>
+            value is VerifyCustomerAccountResultPasswordValidationError,
+        encode: (VerifyCustomerAccountResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            VerifyCustomerAccountResultPasswordValidationError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<VerifyCustomerAccountResult>(
+        typeName:
+            'verify_customer_account_result_verification_token_expired_error',
+        matches: (Object? value) =>
+            value is VerifyCustomerAccountResultVerificationTokenExpiredError,
+        encode: (VerifyCustomerAccountResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            VerifyCustomerAccountResultVerificationTokenExpiredError.fromWire(
+              wire,
+            ).valueOrNull,
+      ),
+      ZorphyWireCodecEntry<VerifyCustomerAccountResult>(
+        typeName:
+            'verify_customer_account_result_verification_token_invalid_error',
+        matches: (Object? value) =>
+            value is VerifyCustomerAccountResultVerificationTokenInvalidError,
+        encode: (VerifyCustomerAccountResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            VerifyCustomerAccountResultVerificationTokenInvalidError.fromWire(
+              wire,
+            ).valueOrNull,
+      ),
+    ],
+  );
 }

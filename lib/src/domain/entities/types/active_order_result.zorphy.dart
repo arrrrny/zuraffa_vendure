@@ -3,7 +3,10 @@ part of 'active_order_result.dart';
 
 // ignore_for_file: type=lint
 sealed class ActiveOrderResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        ActiveOrderResultGraphqlWire {
   const ActiveOrderResult();
 
   static const String noActiveOrderErrorPointer = '/noActiveOrderError';
@@ -895,4 +898,29 @@ extension ActiveOrderResultOrderMorphing on ActiveOrderResultOrder {
       noActiveOrderError: noActiveOrderError,
     );
   }
+}
+
+final class ActiveOrderResultWireCodecs {
+  ActiveOrderResultWireCodecs._();
+
+  static final ZorphyWireCodecTable<ActiveOrderResult> table =
+      ZorphyWireCodecTable<ActiveOrderResult>(
+        <ZorphyWireCodecEntry<ActiveOrderResult>>[
+          ZorphyWireCodecEntry<ActiveOrderResult>(
+            typeName: 'active_order_result_no_active_order_error',
+            matches: (Object? value) =>
+                value is ActiveOrderResultNoActiveOrderError,
+            encode: (ActiveOrderResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                ActiveOrderResultNoActiveOrderError.fromWire(wire).valueOrNull,
+          ),
+          ZorphyWireCodecEntry<ActiveOrderResult>(
+            typeName: 'active_order_result_order',
+            matches: (Object? value) => value is ActiveOrderResultOrder,
+            encode: (ActiveOrderResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                ActiveOrderResultOrder.fromWire(wire).valueOrNull,
+          ),
+        ],
+      );
 }

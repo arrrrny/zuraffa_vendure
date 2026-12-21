@@ -3,7 +3,10 @@ part of 'register_customer_account_result.dart';
 
 // ignore_for_file: type=lint
 sealed class RegisterCustomerAccountResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        RegisterCustomerAccountResultGraphqlWire {
   const RegisterCustomerAccountResult();
 
   static const String missingPasswordErrorPointer = '/missingPasswordError';
@@ -1954,4 +1957,49 @@ extension RegisterCustomerAccountResultSuccessMorphing
       passwordValidationError: passwordValidationError,
     );
   }
+}
+
+final class RegisterCustomerAccountResultWireCodecs {
+  RegisterCustomerAccountResultWireCodecs._();
+
+  static final ZorphyWireCodecTable<RegisterCustomerAccountResult>
+  table = ZorphyWireCodecTable<RegisterCustomerAccountResult>(
+    <ZorphyWireCodecEntry<RegisterCustomerAccountResult>>[
+      ZorphyWireCodecEntry<RegisterCustomerAccountResult>(
+        typeName: 'register_customer_account_result_missing_password_error',
+        matches: (Object? value) =>
+            value is RegisterCustomerAccountResultMissingPasswordError,
+        encode: (RegisterCustomerAccountResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            RegisterCustomerAccountResultMissingPasswordError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<RegisterCustomerAccountResult>(
+        typeName: 'register_customer_account_result_native_auth_strategy_error',
+        matches: (Object? value) =>
+            value is RegisterCustomerAccountResultNativeAuthStrategyError,
+        encode: (RegisterCustomerAccountResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            RegisterCustomerAccountResultNativeAuthStrategyError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<RegisterCustomerAccountResult>(
+        typeName: 'register_customer_account_result_password_validation_error',
+        matches: (Object? value) =>
+            value is RegisterCustomerAccountResultPasswordValidationError,
+        encode: (RegisterCustomerAccountResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            RegisterCustomerAccountResultPasswordValidationError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<RegisterCustomerAccountResult>(
+        typeName: 'register_customer_account_result_success',
+        matches: (Object? value) =>
+            value is RegisterCustomerAccountResultSuccess,
+        encode: (RegisterCustomerAccountResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            RegisterCustomerAccountResultSuccess.fromWire(wire).valueOrNull,
+      ),
+    ],
+  );
 }

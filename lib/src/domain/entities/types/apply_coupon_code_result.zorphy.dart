@@ -3,7 +3,10 @@ part of 'apply_coupon_code_result.dart';
 
 // ignore_for_file: type=lint
 sealed class ApplyCouponCodeResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        ApplyCouponCodeResultGraphqlWire {
   const ApplyCouponCodeResult();
 
   static const String couponCodeExpiredErrorPointer = '/couponCodeExpiredError';
@@ -1868,4 +1871,48 @@ extension ApplyCouponCodeResultOrderMorphing on ApplyCouponCodeResultOrder {
       couponCodeLimitError: couponCodeLimitError,
     );
   }
+}
+
+final class ApplyCouponCodeResultWireCodecs {
+  ApplyCouponCodeResultWireCodecs._();
+
+  static final ZorphyWireCodecTable<ApplyCouponCodeResult> table =
+      ZorphyWireCodecTable<ApplyCouponCodeResult>(
+        <ZorphyWireCodecEntry<ApplyCouponCodeResult>>[
+          ZorphyWireCodecEntry<ApplyCouponCodeResult>(
+            typeName: 'apply_coupon_code_result_coupon_code_expired_error',
+            matches: (Object? value) =>
+                value is ApplyCouponCodeResultCouponCodeExpiredError,
+            encode: (ApplyCouponCodeResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                ApplyCouponCodeResultCouponCodeExpiredError.fromWire(wire)
+                    .valueOrNull,
+          ),
+          ZorphyWireCodecEntry<ApplyCouponCodeResult>(
+            typeName: 'apply_coupon_code_result_coupon_code_invalid_error',
+            matches: (Object? value) =>
+                value is ApplyCouponCodeResultCouponCodeInvalidError,
+            encode: (ApplyCouponCodeResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                ApplyCouponCodeResultCouponCodeInvalidError.fromWire(wire)
+                    .valueOrNull,
+          ),
+          ZorphyWireCodecEntry<ApplyCouponCodeResult>(
+            typeName: 'apply_coupon_code_result_coupon_code_limit_error',
+            matches: (Object? value) =>
+                value is ApplyCouponCodeResultCouponCodeLimitError,
+            encode: (ApplyCouponCodeResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                ApplyCouponCodeResultCouponCodeLimitError.fromWire(wire)
+                    .valueOrNull,
+          ),
+          ZorphyWireCodecEntry<ApplyCouponCodeResult>(
+            typeName: 'apply_coupon_code_result_order',
+            matches: (Object? value) => value is ApplyCouponCodeResultOrder,
+            encode: (ApplyCouponCodeResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                ApplyCouponCodeResultOrder.fromWire(wire).valueOrNull,
+          ),
+        ],
+      );
 }

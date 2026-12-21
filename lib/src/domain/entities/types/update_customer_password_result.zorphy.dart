@@ -3,7 +3,10 @@ part of 'update_customer_password_result.dart';
 
 // ignore_for_file: type=lint
 sealed class UpdateCustomerPasswordResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        UpdateCustomerPasswordResultGraphqlWire {
   const UpdateCustomerPasswordResult();
 
   static const String invalidCredentialsErrorPointer =
@@ -1971,4 +1974,49 @@ extension UpdateCustomerPasswordResultSuccessMorphing
       passwordValidationError: passwordValidationError,
     );
   }
+}
+
+final class UpdateCustomerPasswordResultWireCodecs {
+  UpdateCustomerPasswordResultWireCodecs._();
+
+  static final ZorphyWireCodecTable<UpdateCustomerPasswordResult>
+  table = ZorphyWireCodecTable<UpdateCustomerPasswordResult>(
+    <ZorphyWireCodecEntry<UpdateCustomerPasswordResult>>[
+      ZorphyWireCodecEntry<UpdateCustomerPasswordResult>(
+        typeName: 'update_customer_password_result_invalid_credentials_error',
+        matches: (Object? value) =>
+            value is UpdateCustomerPasswordResultInvalidCredentialsError,
+        encode: (UpdateCustomerPasswordResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            UpdateCustomerPasswordResultInvalidCredentialsError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<UpdateCustomerPasswordResult>(
+        typeName: 'update_customer_password_result_native_auth_strategy_error',
+        matches: (Object? value) =>
+            value is UpdateCustomerPasswordResultNativeAuthStrategyError,
+        encode: (UpdateCustomerPasswordResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            UpdateCustomerPasswordResultNativeAuthStrategyError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<UpdateCustomerPasswordResult>(
+        typeName: 'update_customer_password_result_password_validation_error',
+        matches: (Object? value) =>
+            value is UpdateCustomerPasswordResultPasswordValidationError,
+        encode: (UpdateCustomerPasswordResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            UpdateCustomerPasswordResultPasswordValidationError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<UpdateCustomerPasswordResult>(
+        typeName: 'update_customer_password_result_success',
+        matches: (Object? value) =>
+            value is UpdateCustomerPasswordResultSuccess,
+        encode: (UpdateCustomerPasswordResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            UpdateCustomerPasswordResultSuccess.fromWire(wire).valueOrNull,
+      ),
+    ],
+  );
 }
