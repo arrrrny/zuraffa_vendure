@@ -8,6 +8,7 @@ import 'vendure_commerce_gateway.dart';
 import 'vendure_commerce_intent.dart';
 import 'vendure_commerce_operation.dart';
 import 'vendure_commerce_usecase.dart';
+import 'vendure_order_mapping.dart';
 import 'vendure_store_repository.dart';
 
 /// Decodes a `CurrentUser` union branch, raising the error branch's typed
@@ -142,10 +143,8 @@ final class VendureAuth {
          decode: (payload) => commerceUnion(
            commerceField(payload, 'setCustomerForOrder'),
            operation: 'setCustomerForOrder',
-           decode: (success) => commerceEntity(
-             Order.fromWire(success),
-             path: '/setCustomerForOrder',
-           ),
+           decode: (success) =>
+               cartOrderFromWire(success, path: '/setCustomerForOrder'),
          ),
        );
 
