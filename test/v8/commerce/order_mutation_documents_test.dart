@@ -95,16 +95,19 @@ Map<String, Object?> cartOrderWire() => <String, Object?>{
       '__typename': 'OrderLine',
       'id': 'line-1',
       'quantity': 2,
+      'orderPlacedQuantity': 2,
       'unitPrice': 5.0,
       'unitPriceWithTax': 5.5,
       'discountedUnitPrice': 4.5,
       'discountedUnitPriceWithTax': 5.0,
       'proratedUnitPrice': 4.5,
+      'proratedUnitPriceWithTax': 4.95,
       'linePrice': 10.0,
       'linePriceWithTax': 11.0,
       'discountedLinePrice': 9.0,
       'discountedLinePriceWithTax': 10.0,
       'proratedLinePrice': 9.0,
+      'proratedLinePriceWithTax': 9.9,
       'lineTax': 1.0,
       'taxRate': 10.0,
       'productVariant': <String, Object?>{
@@ -225,7 +228,16 @@ void main() {
       expect(order.discounts.single.description, 'Ten off');
       expect(order.taxSummary.single.taxTotal, 3.0);
       expect(order.lines.single.quantity, 2);
+      expect(order.lines.single.orderPlacedQuantity, 2);
       expect(order.lines.single.linePriceWithTax, 11.0);
+      expect(order.lines.single.proratedUnitPrice, 4.5);
+      expect(order.lines.single.proratedUnitPriceWithTax, 4.95);
+      expect(order.lines.single.proratedLinePrice, 9.0);
+      expect(order.lines.single.proratedLinePriceWithTax, 9.9);
+      expect(
+        order.lines.single.proratedUnitPriceWithTax,
+        greaterThanOrEqualTo(order.lines.single.proratedUnitPrice),
+      );
       expect(order.lines.single.productVariant.name, 'Variant One');
       expect(
         order.lines.single.productVariant.featuredAsset?.preview,

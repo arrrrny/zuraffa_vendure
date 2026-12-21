@@ -100,21 +100,18 @@ OrderLine _orderLineFromWire(_Wire wire, Order order) => OrderLine.fromTrusted(
   // `OrderLine.order` would recurse through `lines` forever. The shell carries
   // the same principal key so the back-reference still identifies the order.
   order: order,
-  orderPlacedQuantity: wire.integer('quantity'),
+  orderPlacedQuantity: wire.integer('orderPlacedQuantity'),
   productVariant: _productVariantFromWire(
     _Wire(wire.object('productVariant'), '${wire.path}/productVariant'),
   ),
   proratedLinePrice: wire.number('proratedLinePrice'),
-  proratedLinePriceWithTax: wire.number('proratedLinePrice'),
+  proratedLinePriceWithTax: wire.number('proratedLinePriceWithTax'),
   proratedUnitPrice: wire.number('proratedUnitPrice'),
-  proratedUnitPriceWithTax: wire.number('proratedUnitPrice'),
+  proratedUnitPriceWithTax: wire.number('proratedUnitPriceWithTax'),
   quantity: wire.integer('quantity'),
   taxLines: <TaxLine>[
     for (final line in wire.objects('taxLines'))
-      TaxLine.fromTrusted(
-        description: _Wire(line, '${wire.path}/taxLines').string('description'),
-        taxRate: _Wire(line, '${wire.path}/taxLines').number('taxRate'),
-      ),
+      _taxLineFromWire(_Wire(line, '${wire.path}/taxLines')),
   ],
   taxRate: wire.number('taxRate'),
   unitPrice: wire.number('unitPrice'),
@@ -130,6 +127,11 @@ Discount _discountFromWire(_Wire wire, String path) => Discount.fromTrusted(
   amountWithTax: wire.number('amountWithTax'),
   description: wire.string('description'),
   type: AdjustmentType.fromWire(wire.string('type')),
+);
+
+TaxLine _taxLineFromWire(_Wire wire) => TaxLine.fromTrusted(
+  description: wire.string('description'),
+  taxRate: wire.number('taxRate'),
 );
 
 OrderTaxSummary _taxSummaryFromWire(_Wire wire) => OrderTaxSummary.fromTrusted(

@@ -1927,7 +1927,6 @@ query GetFacetsSummary($options: FacetListOptions) {
 
 const String cartDiscountFragment = r'''
 fragment CartDiscount on Discount {
-  __typename
   adjustmentSource
   type
   description
@@ -1939,23 +1938,24 @@ fragment CartDiscount on Discount {
 
 const String cartOrderLineFragment = r'''
 fragment CartOrderLine on OrderLine {
-  __typename
   id
   quantity
+  orderPlacedQuantity
   unitPrice
   unitPriceWithTax
   discountedUnitPrice
   discountedUnitPriceWithTax
   proratedUnitPrice
+  proratedUnitPriceWithTax
   linePrice
   linePriceWithTax
   discountedLinePrice
   discountedLinePriceWithTax
   proratedLinePrice
+  proratedLinePriceWithTax
   lineTax
   taxRate
   productVariant {
-    __typename
     id
     name
     sku
@@ -1963,7 +1963,6 @@ fragment CartOrderLine on OrderLine {
     priceWithTax
     currencyCode
     featuredAsset {
-      __typename
       id
       preview
     }
@@ -1981,7 +1980,6 @@ fragment CartOrderLine on OrderLine {
 
 const String cartShippingLineFragment = r'''
 fragment CartShippingLine on ShippingLine {
-  __typename
   id
   price
   priceWithTax
@@ -1991,7 +1989,6 @@ fragment CartShippingLine on ShippingLine {
     ...CartDiscount
   }
   shippingMethod {
-    __typename
     id
     code
     name
