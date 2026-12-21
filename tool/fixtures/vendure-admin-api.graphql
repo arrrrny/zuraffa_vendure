@@ -9,7 +9,8 @@
 #
 # This file is merged with vendure-shop-api.graphql by
 # `dart run tool/generate_shop_api.dart` (shared types keep the shop definition).
-# This file was generated. Do not edit manually.
+# This file is a hand-curated slice, not generated output: edit it deliberately
+# and keep it in step with the documents it must cover.
 type Query {
   channels: ChannelList!
   getAllUrlEndpoints: [UrlEndpoint!]!
@@ -1778,6 +1779,50 @@ interface UrlTemplate {
 
   """Channel configuration this template belongs to"""
   channelConfig: ChannelConfig
+}
+
+type ProductUrlTemplate implements UrlTemplate {
+  """Unique identifier"""
+  id: ID!
+
+  """Template type (product, search, barcode, category)"""
+  type: String!
+
+  """Discriminator field for interface resolution"""
+  _className_: String!
+
+  """URL endpoints configured in this template"""
+  endpoints: [UrlEndpoint!]!
+
+  """Additional metadata as JSON"""
+  metadata: JSON
+
+  """Vendure channels this entity belongs to"""
+  channels: [Channel!]!
+
+  """Creation timestamp"""
+  createdAt: DateTime!
+
+  """Last update timestamp"""
+  updatedAt: DateTime!
+
+  """Channel configuration this template belongs to"""
+  channelConfig: ChannelConfig
+
+  """Regex extracting the SKU from a product URL"""
+  skuRegex: String
+
+  """Regex extracting the slug from a product URL"""
+  slugRegex: String
+
+  """Regex extracting the product id from a product URL"""
+  productIdRegex: String
+
+  """Regex extracting a generic identifier from a product URL"""
+  identifierRegex: String
+
+  """Regex extracting the category slug from a product URL"""
+  categorySlugRegex: String
 }
 
 type UrlEndpoint {

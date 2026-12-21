@@ -166,6 +166,7 @@ export 'types/product_option_group_translation.dart';
 export 'types/product_option_translation.dart';
 export 'types/product_sort_parameter.dart';
 export 'types/product_translation.dart';
+export 'types/product_url_template.dart';
 export 'types/product_variant.dart';
 export 'types/product_variant_filter_parameter.dart';
 export 'types/product_variant_list.dart';

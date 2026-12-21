@@ -2,8 +2,28 @@
 // document through the commerce gateway and decodes into its typed entity at
 // the wire boundary, so a consumer never supplies a GraphQL document.
 import 'package:test/test.dart';
+import 'package:vendure/src/v8/testing/fake_graphql_port.dart';
 import 'package:vendure/src/v8/testing/fake_vendure_client.dart';
 import 'package:vendure/vendure.dart';
+
+Map<String, Object?> _channelListPayload() => <String, Object?>{
+  'items': <Object?>[
+    <String, Object?>{
+      'id': 'channel-1',
+      'code': 'eu',
+      'token': 'token-eu',
+      'defaultLanguageCode': 'en',
+      'availableLanguageCodes': <Object?>['en', 'de'],
+      'defaultCurrencyCode': 'EUR',
+      'availableCurrencyCodes': <Object?>['EUR'],
+      'pricesIncludeTax': true,
+      'defaultTaxZone': <String, Object?>{'id': 'zone-1', 'name': 'EU'},
+      'defaultShippingZone': <String, Object?>{'id': 'zone-1', 'name': 'EU'},
+      'seller': <String, Object?>{'id': 'seller-1', 'name': 'Acme'},
+    },
+  ],
+  'totalItems': 1,
+};
 
 void main() {
   late FakeVendureClient fake;
@@ -11,27 +31,7 @@ void main() {
   setUp(() => fake = FakeVendureClient());
 
   test('channels decodes the channel list into its typed entity', () async {
-    fake.server.set('channels', <String, Object?>{
-      'items': <Object?>[
-        <String, Object?>{
-          'id': 'channel-1',
-          'code': 'eu',
-          'token': 'token-eu',
-          'defaultLanguageCode': 'en',
-          'availableLanguageCodes': <Object?>['en', 'de'],
-          'defaultCurrencyCode': 'EUR',
-          'availableCurrencyCodes': <Object?>['EUR'],
-          'pricesIncludeTax': true,
-          'defaultTaxZone': <String, Object?>{'id': 'zone-1', 'name': 'EU'},
-          'defaultShippingZone': <String, Object?>{
-            'id': 'zone-1',
-            'name': 'EU',
-          },
-          'seller': <String, Object?>{'id': 'seller-1', 'name': 'Acme'},
-        },
-      ],
-      'totalItems': 1,
-    });
+    fake.server.set('channels', _channelListPayload());
 
     final result = await fake.commerce.registry.channels();
 
@@ -44,6 +44,24 @@ void main() {
     expect(channel.defaultTaxZone?.name, 'EU');
     expect(channel.defaultLanguageCode.name, 'en');
   });
+
+  test(
+    'the registry dispatches over the admin port when one is given',
+    () async {
+      final shop = FakeGraphqlPort();
+      final admin = FakeGraphqlPort();
+      admin.enqueue('channels', <String, Object?>{
+        'channels': _channelListPayload(),
+      });
+      final commerce = VendureCommerce.create(port: shop, adminPort: admin);
+
+      final result = await commerce.registry.channels();
+
+      expect(result.errorOrNull, isNull);
+      expect(admin.count('channels'), 1);
+      expect(shop.sent, isEmpty);
+    },
+  );
 
   test('url endpoints decode every selected field', () async {
     final endpoint = GetAllUrlEndpointsDataGetAllUrlEndpointsMockData.single(

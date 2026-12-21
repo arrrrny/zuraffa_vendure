@@ -130,6 +130,11 @@ abstract class $UpdateUrlEndpointDataUpdateUrlEndpointParsersCleaningOptions {
 abstract class $UpdateUrlEndpointDataUpdateUrlEndpointTemplate {
   String get id;
   String get type;
+  String? get skuRegex;
+  String? get slugRegex;
+  String? get productIdRegex;
+  String? get identifierRegex;
+  String? get categorySlugRegex;
   $UpdateUrlEndpointDataUpdateUrlEndpointTemplateChannelConfig?
   get channelConfig;
 }

@@ -30,6 +30,10 @@ final class VendureConfig {
   });
 
   /// The shop-api endpoint (`https://shop.example.com/shop-api`).
+  ///
+  /// Admin API operations (the `VendureAdminRegistry`) are served on
+  /// `/admin-api` with an admin credential instead, so they need a client
+  /// pointed at that endpoint; see `VendureCommerce.create`'s `adminPort`.
   final String endpoint;
 
   /// The Vendure channel token, sent as the `vendure-token` header.

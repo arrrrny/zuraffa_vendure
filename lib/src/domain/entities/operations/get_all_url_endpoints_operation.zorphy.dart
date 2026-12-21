@@ -4073,12 +4073,27 @@ final class GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate
   const GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate.fromTrusted({
     required this.id,
     required this.type,
+    this.skuRegex,
+    this.slugRegex,
+    this.productIdRegex,
+    this.identifierRegex,
+    this.categorySlugRegex,
     this.channelConfig,
   });
 
   final String id;
 
   final String type;
+
+  final String? skuRegex;
+
+  final String? slugRegex;
+
+  final String? productIdRegex;
+
+  final String? identifierRegex;
+
+  final String? categorySlugRegex;
 
   final GetAllUrlEndpointsDataGetAllUrlEndpointsTemplateChannelConfig?
   channelConfig;
@@ -4095,6 +4110,16 @@ final class GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate
 
   static const String typePointer = '/type';
 
+  static const String skuRegexPointer = '/skuRegex';
+
+  static const String slugRegexPointer = '/slugRegex';
+
+  static const String productIdRegexPointer = '/productIdRegex';
+
+  static const String identifierRegexPointer = '/identifierRegex';
+
+  static const String categorySlugRegexPointer = '/categorySlugRegex';
+
   static const String channelConfigPointer = '/channelConfig';
 
   GetAllUrlEndpointsDataGetAllUrlEndpointsTemplateCopyWith get copyWith =>
@@ -4106,15 +4131,29 @@ final class GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate
     return other is GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate &&
         this.id == other.id &&
         this.type == other.type &&
+        this.skuRegex == other.skuRegex &&
+        this.slugRegex == other.slugRegex &&
+        this.productIdRegex == other.productIdRegex &&
+        this.identifierRegex == other.identifierRegex &&
+        this.categorySlugRegex == other.categorySlugRegex &&
         this.channelConfig == other.channelConfig;
   }
 
   @override
-  int get hashCode => Object.hashAll([id, type, channelConfig]);
+  int get hashCode => Object.hashAll([
+    id,
+    type,
+    skuRegex,
+    slugRegex,
+    productIdRegex,
+    identifierRegex,
+    categorySlugRegex,
+    channelConfig,
+  ]);
 
   @override
   String toString() =>
-      'GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate(id: ${id}, type: ${type}, channelConfig: ${channelConfig})';
+      'GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate(id: ${id}, type: ${type}, skuRegex: ${skuRegex}, slugRegex: ${slugRegex}, productIdRegex: ${productIdRegex}, identifierRegex: ${identifierRegex}, categorySlugRegex: ${categorySlugRegex}, channelConfig: ${channelConfig})';
 
   static ZorphyBoundaryResult<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate>
   fromWire(
@@ -4163,7 +4202,16 @@ final class GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate
     }
     if (mode == ZorphyWireMode.strict) {
       for (final key in rawMap.keys) {
-        if (!<String>{'id', 'type', 'channelConfig'}.contains(key)) {
+        if (!<String>{
+          'id',
+          'type',
+          'skuRegex',
+          'slugRegex',
+          'productIdRegex',
+          'identifierRegex',
+          'categorySlugRegex',
+          'channelConfig',
+        }.contains(key)) {
           violations.add(
             FieldViolation(
               path: '/${ZorphyPatchWire.pointerToken(key)}',
@@ -4183,6 +4231,51 @@ final class GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate
       typePointer,
       violations,
     );
+    final Object? raw_skuRegex = rawMap['skuRegex'];
+    String? _skuRegex;
+    if (raw_skuRegex != null) {
+      _skuRegex = _boundaryAs<String>(
+        raw_skuRegex,
+        skuRegexPointer,
+        violations,
+      );
+    }
+    final Object? raw_slugRegex = rawMap['slugRegex'];
+    String? _slugRegex;
+    if (raw_slugRegex != null) {
+      _slugRegex = _boundaryAs<String>(
+        raw_slugRegex,
+        slugRegexPointer,
+        violations,
+      );
+    }
+    final Object? raw_productIdRegex = rawMap['productIdRegex'];
+    String? _productIdRegex;
+    if (raw_productIdRegex != null) {
+      _productIdRegex = _boundaryAs<String>(
+        raw_productIdRegex,
+        productIdRegexPointer,
+        violations,
+      );
+    }
+    final Object? raw_identifierRegex = rawMap['identifierRegex'];
+    String? _identifierRegex;
+    if (raw_identifierRegex != null) {
+      _identifierRegex = _boundaryAs<String>(
+        raw_identifierRegex,
+        identifierRegexPointer,
+        violations,
+      );
+    }
+    final Object? raw_categorySlugRegex = rawMap['categorySlugRegex'];
+    String? _categorySlugRegex;
+    if (raw_categorySlugRegex != null) {
+      _categorySlugRegex = _boundaryAs<String>(
+        raw_categorySlugRegex,
+        categorySlugRegexPointer,
+        violations,
+      );
+    }
     final Object? raw_channelConfig = rawMap['channelConfig'];
     GetAllUrlEndpointsDataGetAllUrlEndpointsTemplateChannelConfig?
     _channelConfig;
@@ -4218,6 +4311,11 @@ final class GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate
       GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate.fromTrusted(
         id: _id!,
         type: _type!,
+        skuRegex: _skuRegex,
+        slugRegex: _slugRegex,
+        productIdRegex: _productIdRegex,
+        identifierRegex: _identifierRegex,
+        categorySlugRegex: _categorySlugRegex,
         channelConfig: _channelConfig,
       ),
     );
@@ -4232,6 +4330,26 @@ final class GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate
     final map = <String, Object?>{};
     map['id'] = this.id;
     map['type'] = this.type;
+    final _skuRegex = this.skuRegex;
+    if (_skuRegex != null) {
+      map['skuRegex'] = _skuRegex;
+    }
+    final _slugRegex = this.slugRegex;
+    if (_slugRegex != null) {
+      map['slugRegex'] = _slugRegex;
+    }
+    final _productIdRegex = this.productIdRegex;
+    if (_productIdRegex != null) {
+      map['productIdRegex'] = _productIdRegex;
+    }
+    final _identifierRegex = this.identifierRegex;
+    if (_identifierRegex != null) {
+      map['identifierRegex'] = _identifierRegex;
+    }
+    final _categorySlugRegex = this.categorySlugRegex;
+    if (_categorySlugRegex != null) {
+      map['categorySlugRegex'] = _categorySlugRegex;
+    }
     final _channelConfig = this.channelConfig;
     if (_channelConfig != null) {
       map['channelConfig'] = _channelConfig.toWire(
@@ -4272,6 +4390,38 @@ final class GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate
           get: (root) => root.type,
           set: (root, value) => root.copyWith(type: value as String),
         ),
+      skuRegexPointer =>
+        ZorphyLens<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, Object?>(
+          path: skuRegexPointer,
+          get: (root) => root.skuRegex,
+          set: (root, value) => root.copyWith(skuRegex: value as String?),
+        ),
+      slugRegexPointer =>
+        ZorphyLens<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, Object?>(
+          path: slugRegexPointer,
+          get: (root) => root.slugRegex,
+          set: (root, value) => root.copyWith(slugRegex: value as String?),
+        ),
+      productIdRegexPointer =>
+        ZorphyLens<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, Object?>(
+          path: productIdRegexPointer,
+          get: (root) => root.productIdRegex,
+          set: (root, value) => root.copyWith(productIdRegex: value as String?),
+        ),
+      identifierRegexPointer =>
+        ZorphyLens<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, Object?>(
+          path: identifierRegexPointer,
+          get: (root) => root.identifierRegex,
+          set: (root, value) =>
+              root.copyWith(identifierRegex: value as String?),
+        ),
+      categorySlugRegexPointer =>
+        ZorphyLens<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, Object?>(
+          path: categorySlugRegexPointer,
+          get: (root) => root.categorySlugRegex,
+          set: (root, value) =>
+              root.copyWith(categorySlugRegex: value as String?),
+        ),
       channelConfigPointer =>
         ZorphyLens<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, Object?>(
           path: channelConfigPointer,
@@ -4291,6 +4441,11 @@ abstract interface class GetAllUrlEndpointsDataGetAllUrlEndpointsTemplateCopyWit
   GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate call({
     String? id,
     String? type,
+    String? skuRegex,
+    String? slugRegex,
+    String? productIdRegex,
+    String? identifierRegex,
+    String? categorySlugRegex,
     GetAllUrlEndpointsDataGetAllUrlEndpointsTemplateChannelConfig?
     channelConfig,
   });
@@ -4306,12 +4461,32 @@ final class _GetAllUrlEndpointsDataGetAllUrlEndpointsTemplateCopyWith
   GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate call({
     Object? id,
     Object? type,
+    Object? skuRegex = _sentinel,
+    Object? slugRegex = _sentinel,
+    Object? productIdRegex = _sentinel,
+    Object? identifierRegex = _sentinel,
+    Object? categorySlugRegex = _sentinel,
     Object? channelConfig = _sentinel,
   }) {
     _value;
     return GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate.fromTrusted(
       id: id == null ? _value.id : id as String,
       type: type == null ? _value.type : type as String,
+      skuRegex: _zorphyCopyWithIdentical(skuRegex, _sentinel)
+          ? _value.skuRegex
+          : skuRegex as String?,
+      slugRegex: _zorphyCopyWithIdentical(slugRegex, _sentinel)
+          ? _value.slugRegex
+          : slugRegex as String?,
+      productIdRegex: _zorphyCopyWithIdentical(productIdRegex, _sentinel)
+          ? _value.productIdRegex
+          : productIdRegex as String?,
+      identifierRegex: _zorphyCopyWithIdentical(identifierRegex, _sentinel)
+          ? _value.identifierRegex
+          : identifierRegex as String?,
+      categorySlugRegex: _zorphyCopyWithIdentical(categorySlugRegex, _sentinel)
+          ? _value.categorySlugRegex
+          : categorySlugRegex as String?,
       channelConfig: _zorphyCopyWithIdentical(channelConfig, _sentinel)
           ? _value.channelConfig
           : channelConfig
@@ -4335,6 +4510,11 @@ class GetAllUrlEndpointsDataGetAllUrlEndpointsTemplateMockData {
     return GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate.fromTrusted(
       id: 'id-${seed}',
       type: 'type-${seed}',
+      skuRegex: 'skuregex-${seed}',
+      slugRegex: 'slugregex-${seed}',
+      productIdRegex: 'productidregex-${seed}',
+      identifierRegex: 'identifierregex-${seed}',
+      categorySlugRegex: 'categoryslugregex-${seed}',
       channelConfig:
           GetAllUrlEndpointsDataGetAllUrlEndpointsTemplateChannelConfigMockData.maybeSingle(
             seed: seed,
@@ -6352,6 +6532,109 @@ final class GetAllUrlEndpointsDataGetAllUrlEndpointsTemplateLenses {
     String value,
   ) => root.copyWith(type: value);
 
+  ZorphyLens<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, String?>
+  get skuRegex =>
+      const ZorphyLens<
+        GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate,
+        String?
+      >(
+        path: GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate.skuRegexPointer,
+        get: _getSkuRegex,
+        set: _setSkuRegex,
+      );
+
+  static String? _getSkuRegex(
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
+  ) => root.skuRegex;
+
+  static GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate _setSkuRegex(
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
+    String? value,
+  ) => root.copyWith(skuRegex: value);
+
+  ZorphyLens<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, String?>
+  get slugRegex =>
+      const ZorphyLens<
+        GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate,
+        String?
+      >(
+        path: GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate.slugRegexPointer,
+        get: _getSlugRegex,
+        set: _setSlugRegex,
+      );
+
+  static String? _getSlugRegex(
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
+  ) => root.slugRegex;
+
+  static GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate _setSlugRegex(
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
+    String? value,
+  ) => root.copyWith(slugRegex: value);
+
+  ZorphyLens<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, String?>
+  get productIdRegex =>
+      const ZorphyLens<
+        GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate,
+        String?
+      >(
+        path: GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate
+            .productIdRegexPointer,
+        get: _getProductIdRegex,
+        set: _setProductIdRegex,
+      );
+
+  static String? _getProductIdRegex(
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
+  ) => root.productIdRegex;
+
+  static GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate _setProductIdRegex(
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
+    String? value,
+  ) => root.copyWith(productIdRegex: value);
+
+  ZorphyLens<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, String?>
+  get identifierRegex =>
+      const ZorphyLens<
+        GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate,
+        String?
+      >(
+        path: GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate
+            .identifierRegexPointer,
+        get: _getIdentifierRegex,
+        set: _setIdentifierRegex,
+      );
+
+  static String? _getIdentifierRegex(
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
+  ) => root.identifierRegex;
+
+  static GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate _setIdentifierRegex(
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
+    String? value,
+  ) => root.copyWith(identifierRegex: value);
+
+  ZorphyLens<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, String?>
+  get categorySlugRegex =>
+      const ZorphyLens<
+        GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate,
+        String?
+      >(
+        path: GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate
+            .categorySlugRegexPointer,
+        get: _getCategorySlugRegex,
+        set: _setCategorySlugRegex,
+      );
+
+  static String? _getCategorySlugRegex(
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
+  ) => root.categorySlugRegex;
+
+  static GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate _setCategorySlugRegex(
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
+    String? value,
+  ) => root.copyWith(categorySlugRegex: value);
+
   ZorphyLens<
     GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate,
     GetAllUrlEndpointsDataGetAllUrlEndpointsTemplateChannelConfig?
@@ -8332,6 +8615,76 @@ abstract final class GetAllUrlEndpointsDataGetAllUrlEndpointsTemplateFields {
 
   static const ZorphyField<
     GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate,
+    String?
+  >
+  skuRegex =
+      ZorphyField<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, String?>(
+        name: 'skuRegex',
+        jsonKey: 'skuRegex',
+        pointer:
+            GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate.skuRegexPointer,
+        get: _getSkuRegex,
+        set: _setSkuRegex,
+      );
+
+  static const ZorphyField<
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate,
+    String?
+  >
+  slugRegex =
+      ZorphyField<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, String?>(
+        name: 'slugRegex',
+        jsonKey: 'slugRegex',
+        pointer:
+            GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate.slugRegexPointer,
+        get: _getSlugRegex,
+        set: _setSlugRegex,
+      );
+
+  static const ZorphyField<
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate,
+    String?
+  >
+  productIdRegex =
+      ZorphyField<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, String?>(
+        name: 'productIdRegex',
+        jsonKey: 'productIdRegex',
+        pointer: GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate
+            .productIdRegexPointer,
+        get: _getProductIdRegex,
+        set: _setProductIdRegex,
+      );
+
+  static const ZorphyField<
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate,
+    String?
+  >
+  identifierRegex =
+      ZorphyField<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, String?>(
+        name: 'identifierRegex',
+        jsonKey: 'identifierRegex',
+        pointer: GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate
+            .identifierRegexPointer,
+        get: _getIdentifierRegex,
+        set: _setIdentifierRegex,
+      );
+
+  static const ZorphyField<
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate,
+    String?
+  >
+  categorySlugRegex =
+      ZorphyField<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, String?>(
+        name: 'categorySlugRegex',
+        jsonKey: 'categorySlugRegex',
+        pointer: GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate
+            .categorySlugRegexPointer,
+        get: _getCategorySlugRegex,
+        set: _setCategorySlugRegex,
+      );
+
+  static const ZorphyField<
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate,
     GetAllUrlEndpointsDataGetAllUrlEndpointsTemplateChannelConfig?
   >
   channelConfig =
@@ -8350,7 +8703,16 @@ abstract final class GetAllUrlEndpointsDataGetAllUrlEndpointsTemplateFields {
   static final List<
     ZorphyField<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, Object?>
   >
-  all = List.unmodifiable([id.asObject, type.asObject, channelConfig.asObject]);
+  all = List.unmodifiable([
+    id.asObject,
+    type.asObject,
+    skuRegex.asObject,
+    slugRegex.asObject,
+    productIdRegex.asObject,
+    identifierRegex.asObject,
+    categorySlugRegex.asObject,
+    channelConfig.asObject,
+  ]);
 
   static String _getId(GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root) =>
       root.id;
@@ -8368,6 +8730,51 @@ abstract final class GetAllUrlEndpointsDataGetAllUrlEndpointsTemplateFields {
     GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
     String value,
   ) => root.copyWith(type: value);
+
+  static String? _getSkuRegex(
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
+  ) => root.skuRegex;
+
+  static GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate _setSkuRegex(
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
+    String? value,
+  ) => root.copyWith(skuRegex: value);
+
+  static String? _getSlugRegex(
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
+  ) => root.slugRegex;
+
+  static GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate _setSlugRegex(
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
+    String? value,
+  ) => root.copyWith(slugRegex: value);
+
+  static String? _getProductIdRegex(
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
+  ) => root.productIdRegex;
+
+  static GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate _setProductIdRegex(
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
+    String? value,
+  ) => root.copyWith(productIdRegex: value);
+
+  static String? _getIdentifierRegex(
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
+  ) => root.identifierRegex;
+
+  static GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate _setIdentifierRegex(
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
+    String? value,
+  ) => root.copyWith(identifierRegex: value);
+
+  static String? _getCategorySlugRegex(
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
+  ) => root.categorySlugRegex;
+
+  static GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate _setCategorySlugRegex(
+    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root,
+    String? value,
+  ) => root.copyWith(categorySlugRegex: value);
 
   static GetAllUrlEndpointsDataGetAllUrlEndpointsTemplateChannelConfig?
   _getChannelConfig(GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate root) =>
@@ -9269,6 +9676,31 @@ final class _GetAllUrlEndpointsDataGetAllUrlEndpointsTemplateDescriptor
         'type',
         (entity) => entity.type,
         (entity, value) => entity.copyWith(type: value as String),
+      ),
+      Field<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, Object?>(
+        'skuRegex',
+        (entity) => entity.skuRegex,
+        (entity, value) => entity.copyWith(skuRegex: value as String?),
+      ),
+      Field<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, Object?>(
+        'slugRegex',
+        (entity) => entity.slugRegex,
+        (entity, value) => entity.copyWith(slugRegex: value as String?),
+      ),
+      Field<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, Object?>(
+        'productIdRegex',
+        (entity) => entity.productIdRegex,
+        (entity, value) => entity.copyWith(productIdRegex: value as String?),
+      ),
+      Field<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, Object?>(
+        'identifierRegex',
+        (entity) => entity.identifierRegex,
+        (entity, value) => entity.copyWith(identifierRegex: value as String?),
+      ),
+      Field<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, Object?>(
+        'categorySlugRegex',
+        (entity) => entity.categorySlugRegex,
+        (entity, value) => entity.copyWith(categorySlugRegex: value as String?),
       ),
       Field<GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate, Object?>(
         'channelConfig',

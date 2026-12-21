@@ -127,6 +127,11 @@ abstract class $GetUrlEndpointDataGetUrlEndpointParsersCleaningOptions {
 abstract class $GetUrlEndpointDataGetUrlEndpointTemplate {
   String get id;
   String get type;
+  String? get skuRegex;
+  String? get slugRegex;
+  String? get productIdRegex;
+  String? get identifierRegex;
+  String? get categorySlugRegex;
   $GetUrlEndpointDataGetUrlEndpointTemplateChannelConfig? get channelConfig;
 }
 

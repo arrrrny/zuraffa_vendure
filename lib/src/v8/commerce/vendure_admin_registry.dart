@@ -14,6 +14,11 @@ import 'vendure_commerce_usecase.dart';
 /// The Admin API registry: channels and URL endpoints, read and written
 /// through generated documents.
 ///
+/// Vendure serves these operations only on the Admin API (`/admin-api`, with
+/// an admin credential), so the gateway this registry runs over must be
+/// pointed there: pass `adminPort` to `VendureCommerce.create` when the same
+/// app also serves shop operations on the shop-api endpoint.
+///
 /// Every operation here owns its document (generated from the Admin API SDL
 /// in `lib/src/domain/entities/operations/`), so a consumer calls a method and
 /// receives the decoded entity; there is no place to pass a GraphQL string.

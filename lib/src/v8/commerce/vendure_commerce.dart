@@ -63,11 +63,19 @@ final class VendureCommerce {
 
   /// Builds the commerce layer over [port].
   ///
+  /// [adminPort] is the port the Admin API registry dispatches over. Vendure
+  /// serves admin operations (`channels`, `getAllUrlEndpoints`, …) only on
+  /// `/admin-api` with an admin credential, while [port] is normally the
+  /// shop-api client; pass a second port for the admin endpoint when the app
+  /// needs both. Omitted, the registry shares [port] and its calls only work
+  /// when that endpoint is admin-capable.
+  ///
   /// Pass [store] only when it was built over a registry carrying the
   /// descriptors of [defaultCommerceDescriptors]; otherwise the composition
   /// root mints the store itself.
   factory VendureCommerce.create({
     required GraphqlPort port,
+    GraphqlPort? adminPort,
     ZfaClock kernelClock = const ZfaSystemClock(),
     ZfaStore? store,
     VendureAuthSession? session,
@@ -99,6 +107,15 @@ final class VendureCommerce {
       flightRecorder: flightRecorder,
       idempotency: idempotency,
     );
+    final adminGateway = adminPort == null
+        ? gateway
+        : VendureCommerceGateway(
+            port: adminPort,
+            kernelClock: kernelClock,
+            middlewares: middlewares,
+            flightRecorder: flightRecorder,
+            idempotency: idempotency,
+          );
     final products = VendureStoreRepository<Product>(
       store: resolvedStore,
       descriptor: Product.descriptor,
@@ -149,7 +166,7 @@ final class VendureCommerce {
         currentUserStore: currentUsers,
       ),
       system: VendureSystem(gateway: gateway, channelStore: channels),
-      registry: VendureAdminRegistry(gateway: gateway),
+      registry: VendureAdminRegistry(gateway: adminGateway),
       custom: VendureCustomOperations(gateway: gateway),
     );
   }
