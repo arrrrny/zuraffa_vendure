@@ -351,6 +351,28 @@ enum VendureCommerceOperation {
     kind: VendureCommerceKind.list,
   ),
 
+  // ---- admin registry -----------------------------------------------------
+  channels(
+    document: getChannelListQuery,
+    rootField: 'channels',
+    kind: VendureCommerceKind.list,
+  ),
+  urlEndpoints(
+    document: getAllUrlEndpointsQuery,
+    rootField: 'getAllUrlEndpoints',
+    kind: VendureCommerceKind.list,
+  ),
+  urlEndpoint(
+    document: getUrlEndpointQuery,
+    rootField: 'getUrlEndpoint',
+    kind: VendureCommerceKind.query,
+  ),
+  updateUrlEndpoint(
+    document: updateUrlEndpointMutation,
+    rootField: 'updateUrlEndpoint',
+    kind: VendureCommerceKind.mutation,
+  ),
+
   // ---- custom -------------------------------------------------------------
   /// The escape hatch: a consumer-generated document rides this entry, and the
   /// operation's real root field comes from the caller's [GraphqlOperation].
