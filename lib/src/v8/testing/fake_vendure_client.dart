@@ -1,6 +1,5 @@
 import 'package:zuraffa_core/durable.dart';
 import 'package:zuraffa_core/runtime.dart';
-import 'package:zuraffa_core/testing.dart';
 
 import '../commerce/vendure_commerce.dart';
 import 'fake_graphql_port.dart';
