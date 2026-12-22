@@ -2353,3 +2353,56 @@ extension UpdateOrderItemsResultOrderModificationErrorMorphing
     );
   }
 }
+
+final class UpdateOrderItemsResultWireCodecs {
+  UpdateOrderItemsResultWireCodecs._();
+
+  static final ZorphyWireCodecTable<UpdateOrderItemsResult> table =
+      ZorphyWireCodecTable<UpdateOrderItemsResult>(
+        <ZorphyWireCodecEntry<UpdateOrderItemsResult>>[
+          ZorphyWireCodecEntry<UpdateOrderItemsResult>(
+            typeName: 'update_order_items_result_insufficient_stock_error',
+            matches: (Object? value) =>
+                value is UpdateOrderItemsResultInsufficientStockError,
+            encode: (UpdateOrderItemsResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                UpdateOrderItemsResultInsufficientStockError.fromWire(wire)
+                    .valueOrNull,
+          ),
+          ZorphyWireCodecEntry<UpdateOrderItemsResult>(
+            typeName: 'update_order_items_result_negative_quantity_error',
+            matches: (Object? value) =>
+                value is UpdateOrderItemsResultNegativeQuantityError,
+            encode: (UpdateOrderItemsResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                UpdateOrderItemsResultNegativeQuantityError.fromWire(wire)
+                    .valueOrNull,
+          ),
+          ZorphyWireCodecEntry<UpdateOrderItemsResult>(
+            typeName: 'update_order_items_result_order',
+            matches: (Object? value) => value is UpdateOrderItemsResultOrder,
+            encode: (UpdateOrderItemsResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                UpdateOrderItemsResultOrder.fromWire(wire).valueOrNull,
+          ),
+          ZorphyWireCodecEntry<UpdateOrderItemsResult>(
+            typeName: 'update_order_items_result_order_limit_error',
+            matches: (Object? value) =>
+                value is UpdateOrderItemsResultOrderLimitError,
+            encode: (UpdateOrderItemsResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                UpdateOrderItemsResultOrderLimitError.fromWire(wire)
+                    .valueOrNull,
+          ),
+          ZorphyWireCodecEntry<UpdateOrderItemsResult>(
+            typeName: 'update_order_items_result_order_modification_error',
+            matches: (Object? value) =>
+                value is UpdateOrderItemsResultOrderModificationError,
+            encode: (UpdateOrderItemsResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                UpdateOrderItemsResultOrderModificationError.fromWire(wire)
+                    .valueOrNull,
+          ),
+        ],
+      );
+}

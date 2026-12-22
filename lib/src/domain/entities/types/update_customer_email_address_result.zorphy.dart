@@ -2105,3 +2105,53 @@ extension UpdateCustomerEmailAddressResultSuccessMorphing
     );
   }
 }
+
+final class UpdateCustomerEmailAddressResultWireCodecs {
+  UpdateCustomerEmailAddressResultWireCodecs._();
+
+  static final ZorphyWireCodecTable<UpdateCustomerEmailAddressResult>
+  table = ZorphyWireCodecTable<UpdateCustomerEmailAddressResult>(<
+    ZorphyWireCodecEntry<UpdateCustomerEmailAddressResult>
+  >[
+    ZorphyWireCodecEntry<UpdateCustomerEmailAddressResult>(
+      typeName: 'update_customer_email_address_result_identifier_change_token_expired_error',
+      matches: (Object? value) =>
+          value
+              is UpdateCustomerEmailAddressResultIdentifierChangeTokenExpiredError,
+      encode: (UpdateCustomerEmailAddressResult value) => value.toWire(),
+      decode: (Map<String, Object?> wire) =>
+          UpdateCustomerEmailAddressResultIdentifierChangeTokenExpiredError.fromWire(
+            wire,
+          ).valueOrNull,
+    ),
+    ZorphyWireCodecEntry<UpdateCustomerEmailAddressResult>(
+      typeName: 'update_customer_email_address_result_identifier_change_token_invalid_error',
+      matches: (Object? value) =>
+          value
+              is UpdateCustomerEmailAddressResultIdentifierChangeTokenInvalidError,
+      encode: (UpdateCustomerEmailAddressResult value) => value.toWire(),
+      decode: (Map<String, Object?> wire) =>
+          UpdateCustomerEmailAddressResultIdentifierChangeTokenInvalidError.fromWire(
+            wire,
+          ).valueOrNull,
+    ),
+    ZorphyWireCodecEntry<UpdateCustomerEmailAddressResult>(
+      typeName:
+          'update_customer_email_address_result_native_auth_strategy_error',
+      matches: (Object? value) =>
+          value is UpdateCustomerEmailAddressResultNativeAuthStrategyError,
+      encode: (UpdateCustomerEmailAddressResult value) => value.toWire(),
+      decode: (Map<String, Object?> wire) =>
+          UpdateCustomerEmailAddressResultNativeAuthStrategyError.fromWire(wire)
+              .valueOrNull,
+    ),
+    ZorphyWireCodecEntry<UpdateCustomerEmailAddressResult>(
+      typeName: 'update_customer_email_address_result_success',
+      matches: (Object? value) =>
+          value is UpdateCustomerEmailAddressResultSuccess,
+      encode: (UpdateCustomerEmailAddressResult value) => value.toWire(),
+      decode: (Map<String, Object?> wire) =>
+          UpdateCustomerEmailAddressResultSuccess.fromWire(wire).valueOrNull,
+    ),
+  ]);
+}

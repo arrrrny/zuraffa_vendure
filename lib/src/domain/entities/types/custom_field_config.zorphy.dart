@@ -4605,3 +4605,94 @@ extension CustomFieldConfigTextCustomFieldConfigMorphing
     );
   }
 }
+
+final class CustomFieldConfigWireCodecs {
+  CustomFieldConfigWireCodecs._();
+
+  static final ZorphyWireCodecTable<CustomFieldConfig> table =
+      ZorphyWireCodecTable<CustomFieldConfig>(
+        <ZorphyWireCodecEntry<CustomFieldConfig>>[
+          ZorphyWireCodecEntry<CustomFieldConfig>(
+            typeName: 'custom_field_config_boolean_custom_field_config',
+            matches: (Object? value) =>
+                value is CustomFieldConfigBooleanCustomFieldConfig,
+            encode: (CustomFieldConfig value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                CustomFieldConfigBooleanCustomFieldConfig.fromWire(wire)
+                    .valueOrNull,
+          ),
+          ZorphyWireCodecEntry<CustomFieldConfig>(
+            typeName: 'custom_field_config_date_time_custom_field_config',
+            matches: (Object? value) =>
+                value is CustomFieldConfigDateTimeCustomFieldConfig,
+            encode: (CustomFieldConfig value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                CustomFieldConfigDateTimeCustomFieldConfig.fromWire(wire)
+                    .valueOrNull,
+          ),
+          ZorphyWireCodecEntry<CustomFieldConfig>(
+            typeName: 'custom_field_config_float_custom_field_config',
+            matches: (Object? value) =>
+                value is CustomFieldConfigFloatCustomFieldConfig,
+            encode: (CustomFieldConfig value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                CustomFieldConfigFloatCustomFieldConfig.fromWire(wire)
+                    .valueOrNull,
+          ),
+          ZorphyWireCodecEntry<CustomFieldConfig>(
+            typeName: 'custom_field_config_int_custom_field_config',
+            matches: (Object? value) =>
+                value is CustomFieldConfigIntCustomFieldConfig,
+            encode: (CustomFieldConfig value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                CustomFieldConfigIntCustomFieldConfig.fromWire(wire)
+                    .valueOrNull,
+          ),
+          ZorphyWireCodecEntry<CustomFieldConfig>(
+            typeName: 'custom_field_config_locale_string_custom_field_config',
+            matches: (Object? value) =>
+                value is CustomFieldConfigLocaleStringCustomFieldConfig,
+            encode: (CustomFieldConfig value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                CustomFieldConfigLocaleStringCustomFieldConfig.fromWire(wire)
+                    .valueOrNull,
+          ),
+          ZorphyWireCodecEntry<CustomFieldConfig>(
+            typeName: 'custom_field_config_locale_text_custom_field_config',
+            matches: (Object? value) =>
+                value is CustomFieldConfigLocaleTextCustomFieldConfig,
+            encode: (CustomFieldConfig value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                CustomFieldConfigLocaleTextCustomFieldConfig.fromWire(wire)
+                    .valueOrNull,
+          ),
+          ZorphyWireCodecEntry<CustomFieldConfig>(
+            typeName: 'custom_field_config_relation_custom_field_config',
+            matches: (Object? value) =>
+                value is CustomFieldConfigRelationCustomFieldConfig,
+            encode: (CustomFieldConfig value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                CustomFieldConfigRelationCustomFieldConfig.fromWire(wire)
+                    .valueOrNull,
+          ),
+          ZorphyWireCodecEntry<CustomFieldConfig>(
+            typeName: 'custom_field_config_string_custom_field_config',
+            matches: (Object? value) =>
+                value is CustomFieldConfigStringCustomFieldConfig,
+            encode: (CustomFieldConfig value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                CustomFieldConfigStringCustomFieldConfig.fromWire(wire)
+                    .valueOrNull,
+          ),
+          ZorphyWireCodecEntry<CustomFieldConfig>(
+            typeName: 'custom_field_config_text_custom_field_config',
+            matches: (Object? value) =>
+                value is CustomFieldConfigTextCustomFieldConfig,
+            encode: (CustomFieldConfig value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                CustomFieldConfigTextCustomFieldConfig.fromWire(wire)
+                    .valueOrNull,
+          ),
+        ],
+      );
+}
