@@ -6,6 +6,14 @@ import 'vendure_exchange.dart';
 /// The header Vendure rotates the session token on.
 const String vendureAuthTokenHeader = 'vendure-auth-token';
 
+/// Invoked when Vendure rejects the session (`UNAUTHENTICATED` / HTTP `401`).
+///
+/// It runs after the persisted and reactive token are cleared, so a UI can
+/// react (navigate to a login screen) without racing the state change.
+typedef VendureSessionExpiredCallback = Future<void> Function(
+  VendureSessionState expired,
+);
+
 /// An immutable snapshot of the Vendure session.
 @immutable
 final class VendureSessionState {
@@ -47,6 +55,7 @@ final class VendureSessionInterceptor
     required this.credentialStore,
     required Object owner,
     this.storageKey = 'vendure.authToken',
+    this.onSessionExpired,
     VendureSessionState initialState = const VendureSessionState.guest(),
   }) : state = ZfaSignal<VendureSessionState>(owner, initialState);
 
@@ -55,6 +64,9 @@ final class VendureSessionInterceptor
 
   /// The storage key the token is written under.
   final String storageKey;
+
+  /// Observes a server-side expiry, after the session was cleared.
+  final VendureSessionExpiredCallback? onSessionExpired;
 
   /// The reactive session state: every captured or restored token publishes
   /// here.
@@ -121,8 +133,37 @@ final class VendureSessionInterceptor
     final result = await next(authorized, context);
     final response = result.valueOrNull;
     if (response != null) {
-      await capture(response.headers);
+      if (_isUnauthenticated(response)) {
+        await _expireSession();
+      } else {
+        await capture(response.headers);
+      }
+    } else if (result.errorOrNull is UnauthenticatedFailure) {
+      await _expireSession();
     }
     return result;
+  }
+
+  /// Whether [response] says the session is no longer valid.
+  ///
+  /// HTTP `401` is checked as well as the GraphQL code because a transport may
+  /// hand the status through instead of turning it into a failure first.
+  static bool _isUnauthenticated(VendureResponse response) =>
+      response.statusCode == 401 ||
+      response.errors.any((error) => error.code == 'UNAUTHENTICATED');
+
+  /// Drops a rejected session: the persisted token, the reactive state, then
+  /// the [onSessionExpired] hook.
+  ///
+  /// A token the server rejected is unusable even when the store cannot delete
+  /// it, so the in-memory state falls back to guest and the token is never
+  /// replayed from memory.
+  Future<void> _expireSession() async {
+    final expired = state.value;
+    final cleared = await clear();
+    if (!cleared.isOk && expired.isAuthenticated) {
+      state.value = const VendureSessionState.guest();
+    }
+    await onSessionExpired?.call(expired);
   }
 }

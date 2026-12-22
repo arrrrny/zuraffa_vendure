@@ -76,17 +76,19 @@ final class VendureModule extends ZfaModule {
     _ownsHttpClient = _injectedHttpClient == null;
     _activeHttpClient = httpClient;
 
+    final session = VendureSessionInterceptor(
+      credentialStore: _credentialStore ?? VendureMemoryCredentialProvider(),
+      owner: this,
+      storageKey: config.sessionStorageKey,
+    );
+
     GraphqlPort? subscriptionPort;
     final wsEndpoint = config.wsEndpoint;
     if (wsEndpoint != null) {
       final graphqlModule = GraphqlModule(
         transport: WsGraphqlTransport(
           endpoint: Uri.parse(wsEndpoint),
-          connectionParams: <String, Object?>{
-            if (config.channelToken != null)
-              'vendure-token': config.channelToken!,
-            if (config.apiKey != null) config.apiKeyHeaderKey: config.apiKey!,
-          },
+          connectionParamsProvider: _connectionParams,
         ),
       );
       final started = await graphqlModule.start(context);
@@ -99,11 +101,6 @@ final class VendureModule extends ZfaModule {
       subscriptionPort = graphqlModule.port;
     }
 
-    final session = VendureSessionInterceptor(
-      credentialStore: _credentialStore ?? VendureMemoryCredentialProvider(),
-      owner: this,
-      storageKey: config.sessionStorageKey,
-    );
     _client = VendureClient(
       config: config,
       httpClient: httpClient,
@@ -140,6 +137,17 @@ final class VendureModule extends ZfaModule {
     }
     _activeHttpClient = null;
     _ownsHttpClient = false;
+  }
+
+  /// Resolves the WebSocket `connection_init` payload per (re)connect from the
+  /// owned client: the latest subscription's channel/market headers plus the
+  /// current session token.
+  Future<Map<String, Object?>> _connectionParams() async {
+    final client = _client;
+    if (client == null) {
+      return const <String, Object?>{};
+    }
+    return client.subscriptionConnectionParams();
   }
 }
 

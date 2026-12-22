@@ -121,6 +121,91 @@ void main() {
       expect(result.isOk, isTrue);
       expect(interceptor.state.value.authToken, 'from-response');
     });
+
+    test('S9: an HTTP 401 clears the persisted and reactive session', () async {
+      await interceptor.capture(<String, String>{
+        'vendure-auth-token': 'stale',
+      });
+      expect(interceptor.state.value.isAuthenticated, isTrue);
+
+      final result = await interceptor.intercept(
+        const VendureRequest(kind: VendureOperationKind.query, document: 'q'),
+        ZfaContext.root(),
+        (request, context) async => Err<VendureResponse, AppFailure>(
+          AppFailure.unauthenticated(message: 'not logged in', code: '401'),
+        ),
+      );
+
+      expect(result.errorOrNull, isA<UnauthenticatedFailure>());
+      expect(interceptor.state.value.isAuthenticated, isFalse);
+      expect(store.secrets.containsKey('vendure.authToken'), isFalse);
+    });
+
+    test('S10: an UNAUTHENTICATED response clears the session '
+        'and captures nothing', () async {
+      await interceptor.capture(<String, String>{
+        'vendure-auth-token': 'stale',
+      });
+
+      final result = await interceptor.intercept(
+        const VendureRequest(kind: VendureOperationKind.query, document: 'q'),
+        ZfaContext.root(),
+        (request, context) async => const Ok<VendureResponse, AppFailure>(
+          VendureResponse(
+            errors: <VendureGraphqlError>[
+              VendureGraphqlError(
+                'no session',
+                extensions: <String, Object?>{'code': 'UNAUTHENTICATED'},
+              ),
+            ],
+            headers: <String, String>{'vendure-auth-token': 'revoked-rotation'},
+          ),
+        ),
+      );
+
+      expect(result.isOk, isTrue);
+      expect(interceptor.state.value.isAuthenticated, isFalse);
+      expect(store.secrets.containsKey('vendure.authToken'), isFalse);
+    });
+
+    test(
+      'S11: the optional onSessionExpired hook observes the expiry',
+      () async {
+        final expired = <VendureSessionState>[];
+        final hooked = VendureSessionInterceptor(
+          credentialStore: store,
+          owner: Object(),
+          onSessionExpired: (session) async => expired.add(session),
+        );
+        await hooked.capture(<String, String>{'vendure-auth-token': 'stale'});
+
+        await hooked.intercept(
+          const VendureRequest(kind: VendureOperationKind.query, document: 'q'),
+          ZfaContext.root(),
+          (request, context) async => Err<VendureResponse, AppFailure>(
+            AppFailure.unauthenticated(message: 'expired', code: '401'),
+          ),
+        );
+
+        expect(expired.single.authToken, 'stale');
+        expect(hooked.state.value.isAuthenticated, isFalse);
+      },
+    );
+
+    test('S12: a network failure leaves the session intact', () async {
+      await interceptor.capture(<String, String>{'vendure-auth-token': 'kept'});
+
+      await interceptor.intercept(
+        const VendureRequest(kind: VendureOperationKind.query, document: 'q'),
+        ZfaContext.root(),
+        (request, context) async => Err<VendureResponse, AppFailure>(
+          AppFailure.network(message: 'down'),
+        ),
+      );
+
+      expect(interceptor.state.value.authToken, 'kept');
+      expect(store.secrets['vendure.authToken'], 'kept');
+    });
   });
 
   group('VendureMemoryCredentialProvider', () {

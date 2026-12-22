@@ -384,8 +384,8 @@ void main() {
         expect(port.document, contains('Watch'));
         expect(port.variables, <String, Object?>{'languageCode': 'de_AT'});
         expect(port.context, same(_context));
-        // The documented guest-only contract: a subscription never borrows
-        // the HTTP pipeline, so the session token cannot ride it.
+        // A subscription never borrows the HTTP pipeline: its auth rides the
+        // WebSocket connection_init payload, not this port's HTTP request.
         expect(httpCalled, isFalse);
       },
     );
@@ -494,5 +494,123 @@ void main() {
       expect(result.errorOrNull!.message, contains('encodeVariables'));
       expect(called, isFalse);
     });
+
+    test('K19: an HTTP 401 clears the restored session', () async {
+      final store = VendureMemoryCredentialProvider(<String, String>{
+        'vendure.authToken': 'stale',
+      });
+      final built = _build(
+        MockClient(
+          (request) async =>
+              http.Response('{"errors": [{"message": "not logged in"}]}', 401),
+        ),
+        store: store,
+      );
+      await built.session.restore();
+      expect(built.session.state.value.isAuthenticated, isTrue);
+
+      final result = await built.client.query<bool>(
+        'query { ok }',
+        context: _context,
+        parse: (data) => data['ok'] as bool,
+      );
+
+      expect(result.errorOrNull, isA<UnauthenticatedFailure>());
+      expect(built.session.state.value.isAuthenticated, isFalse);
+      expect((await store.read('vendure.authToken')).valueOrNull, isNull);
+    });
+
+    test(
+      'K20: a GraphQL UNAUTHENTICATED clears the restored session',
+      () async {
+        final store = VendureMemoryCredentialProvider(<String, String>{
+          'vendure.authToken': 'stale',
+        });
+        final built = _build(
+          MockClient(
+            (request) async => http.Response(
+              '{"errors": [{"message": "no session",'
+              ' "extensions": {"code": "UNAUTHENTICATED"}}]}',
+              200,
+            ),
+          ),
+          store: store,
+        );
+        await built.session.restore();
+
+        final result = await built.client.query<bool>(
+          'query { ok }',
+          context: _context,
+          parse: (data) => data['ok'] as bool,
+        );
+
+        expect(result.errorOrNull, isA<UnauthenticatedFailure>());
+        expect(built.session.state.value.isAuthenticated, isFalse);
+        expect((await store.read('vendure.authToken')).valueOrNull, isNull);
+      },
+    );
+
+    test('K21: subscription connection params carry the session, '
+        'channel and market', () async {
+      final built = _build(
+        MockClient((request) async => http.Response('', 200)),
+        store: VendureMemoryCredentialProvider(<String, String>{
+          'vendure.authToken': 'persisted',
+        }),
+        subscriptionPort: _RecordingSubscriptionPort(),
+      );
+      await built.session.restore();
+      await built.client
+          .subscribe(
+            GraphqlOperation<Map<String, Object?>, bool>(
+              document: 'subscription { ok }',
+              decodeData: (data) => BoundaryOk(data['ok'] as bool),
+            ),
+            context: _context,
+          )
+          .toList();
+
+      final params = await built.client.subscriptionConnectionParams();
+
+      expect(params['Authorization'], 'Bearer persisted');
+      expect(params['vendure-token'], 'channel-eu');
+      expect(params['Accept-Language'], 'de_AT');
+    });
+
+    test(
+      'K22: subscription connection params refresh on a token rotation',
+      () async {
+        final built = _build(
+          MockClient((request) async => http.Response('', 200)),
+          store: VendureMemoryCredentialProvider(<String, String>{
+            'vendure.authToken': 'persisted',
+          }),
+          subscriptionPort: _RecordingSubscriptionPort(),
+        );
+        await built.session.restore();
+        await built.client
+            .subscribe(
+              GraphqlOperation<Map<String, Object?>, bool>(
+                document: 'subscription { ok }',
+                decodeData: (data) => BoundaryOk(data['ok'] as bool),
+              ),
+              context: _context,
+            )
+            .toList();
+        expect(
+          (await built.client.subscriptionConnectionParams())['Authorization'],
+          'Bearer persisted',
+        );
+
+        await built.session.capture(<String, String>{
+          'vendure-auth-token': 'rotated',
+        });
+
+        expect(
+          (await built.client.subscriptionConnectionParams())['Authorization'],
+          'Bearer rotated',
+        );
+      },
+    );
   });
 }
