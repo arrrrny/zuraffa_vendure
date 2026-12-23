@@ -3445,3 +3445,74 @@ extension AddPaymentToOrderResultPaymentFailedErrorMorphing
     );
   }
 }
+
+final class AddPaymentToOrderResultWireCodecs {
+  AddPaymentToOrderResultWireCodecs._();
+
+  static final ZorphyWireCodecTable<AddPaymentToOrderResult>
+  table = ZorphyWireCodecTable<AddPaymentToOrderResult>(
+    <ZorphyWireCodecEntry<AddPaymentToOrderResult>>[
+      ZorphyWireCodecEntry<AddPaymentToOrderResult>(
+        typeName: 'add_payment_to_order_result_ineligible_payment_method_error',
+        matches: (Object? value) =>
+            value is AddPaymentToOrderResultIneligiblePaymentMethodError,
+        encode: (AddPaymentToOrderResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            AddPaymentToOrderResultIneligiblePaymentMethodError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<AddPaymentToOrderResult>(
+        typeName: 'add_payment_to_order_result_no_active_order_error',
+        matches: (Object? value) =>
+            value is AddPaymentToOrderResultNoActiveOrderError,
+        encode: (AddPaymentToOrderResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            AddPaymentToOrderResultNoActiveOrderError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<AddPaymentToOrderResult>(
+        typeName: 'add_payment_to_order_result_order',
+        matches: (Object? value) => value is AddPaymentToOrderResultOrder,
+        encode: (AddPaymentToOrderResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            AddPaymentToOrderResultOrder.fromWire(wire).valueOrNull,
+      ),
+      ZorphyWireCodecEntry<AddPaymentToOrderResult>(
+        typeName: 'add_payment_to_order_result_order_payment_state_error',
+        matches: (Object? value) =>
+            value is AddPaymentToOrderResultOrderPaymentStateError,
+        encode: (AddPaymentToOrderResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            AddPaymentToOrderResultOrderPaymentStateError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<AddPaymentToOrderResult>(
+        typeName: 'add_payment_to_order_result_order_state_transition_error',
+        matches: (Object? value) =>
+            value is AddPaymentToOrderResultOrderStateTransitionError,
+        encode: (AddPaymentToOrderResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            AddPaymentToOrderResultOrderStateTransitionError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<AddPaymentToOrderResult>(
+        typeName: 'add_payment_to_order_result_payment_declined_error',
+        matches: (Object? value) =>
+            value is AddPaymentToOrderResultPaymentDeclinedError,
+        encode: (AddPaymentToOrderResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            AddPaymentToOrderResultPaymentDeclinedError.fromWire(wire)
+                .valueOrNull,
+      ),
+      ZorphyWireCodecEntry<AddPaymentToOrderResult>(
+        typeName: 'add_payment_to_order_result_payment_failed_error',
+        matches: (Object? value) =>
+            value is AddPaymentToOrderResultPaymentFailedError,
+        encode: (AddPaymentToOrderResult value) => value.toWire(),
+        decode: (Map<String, Object?> wire) =>
+            AddPaymentToOrderResultPaymentFailedError.fromWire(wire)
+                .valueOrNull,
+      ),
+    ],
+  );
+}
