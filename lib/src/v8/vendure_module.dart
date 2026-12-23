@@ -29,15 +29,24 @@ final class VendureModule extends ZfaModule {
     required VendureConfig config,
     http.Client? httpClient,
     SecureCredentialService? credentialStore,
-  }) => VendureModule._(config, httpClient, credentialStore);
+    VendureSessionExpiredCallback? onSessionExpired,
+  }) => VendureModule._(config, httpClient, credentialStore, onSessionExpired);
 
-  VendureModule._(this.config, this._injectedHttpClient, this._credentialStore);
+  VendureModule._(
+    this.config,
+    this._injectedHttpClient,
+    this._credentialStore,
+    this._onSessionExpired,
+  );
 
   /// The channel configuration the owned client is built from.
   final VendureConfig config;
 
   final http.Client? _injectedHttpClient;
   final SecureCredentialService? _credentialStore;
+
+  /// The session-expiry observer handed to the owned interceptor.
+  final VendureSessionExpiredCallback? _onSessionExpired;
 
   http.Client? _activeHttpClient;
   bool _ownsHttpClient = false;
@@ -80,6 +89,7 @@ final class VendureModule extends ZfaModule {
       credentialStore: _credentialStore ?? VendureMemoryCredentialProvider(),
       owner: this,
       storageKey: config.sessionStorageKey,
+      onSessionExpired: _onSessionExpired,
     );
 
     GraphqlPort? subscriptionPort;

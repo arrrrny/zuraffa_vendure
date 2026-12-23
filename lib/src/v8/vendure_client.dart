@@ -167,6 +167,26 @@ final class VendureClient implements GraphqlPort {
       retryable: operation.retryable,
       decodeData: operation.decodeData,
     );
+    final active = _subscriptionContext;
+    if (active != null &&
+        _channelInterceptor.channelTokenFor(active) !=
+            _channelInterceptor.channelTokenFor(context)) {
+      // One shared WebSocket connection carries ONE connection_init payload,
+      // and a reconnect re-subscribes every still-active operation with it:
+      // serving two channels here would silently re-authenticate the older
+      // subscription under the newer channel. Refuse instead of doing that.
+      return Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>.value(
+        Err<GraphqlResponseEnvelope<TData>, AppFailure>(
+          AppFailure.unexpected(
+            message:
+                'This VendureClient already runs a subscription in another '
+                'channel: one shared WebSocket connection cannot serve two '
+                'channels. Use one client per channel.',
+            code: 'subscription_channel_conflict',
+          ),
+        ),
+      );
+    }
     _subscriptionContext = context;
     return port.subscribe(
       enriched,
@@ -182,8 +202,11 @@ final class VendureClient implements GraphqlPort {
   /// ([VendureChannelInterceptor.headersFor]) plus the current bearer session
   /// token, so a reconnect after a rotation authenticates with the new token
   /// instead of replaying the one captured at construction. The WebSocket
-  /// connection is shared, so the latest subscription's market wins for the
-  /// connection as a whole.
+  /// connection is shared, and an already-acked socket keeps the payload it
+  /// opened with: this is re-resolved only on a (re)connect, so the latest
+  /// subscription's market wins for the connection as a whole from then on.
+  /// [subscribe] refuses a subscription in a different Vendure channel while
+  /// one is already registered, because a shared connection cannot serve two.
   Future<Map<String, Object?>> subscriptionConnectionParams() async {
     final context = _subscriptionContext ?? ZfaContext.root();
     final headers = await _channelInterceptor.headersFor(context);

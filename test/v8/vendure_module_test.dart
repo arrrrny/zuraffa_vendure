@@ -311,5 +311,35 @@ void main() {
         await module.stop();
       },
     );
+
+    test('M8: onSessionExpired is wired through the factory', () async {
+      final expired = <VendureSessionState>[];
+      final module = VendureModule(
+        config: _config,
+        httpClient: MockClient(
+          (request) async =>
+              http.Response('{"errors": [{"message": "expired"}]}', 401),
+        ),
+        credentialStore: VendureMemoryCredentialProvider(<String, String>{
+          'vendure.authToken': 'stale',
+        }),
+        onSessionExpired: (session) async => expired.add(session),
+      );
+      await module.start(ZfaContext.root());
+      expect(module.client.session.value.authToken, 'stale');
+
+      final result = await module.client.execute(
+        GraphqlOperation<Map<String, Object?>, bool>(
+          document: 'query { ok }',
+          decodeData: (data) => BoundaryOk(data['ok'] as bool),
+        ),
+        context: _context,
+      );
+
+      expect(result.errorOrNull, isA<UnauthenticatedFailure>());
+      expect(expired.single.authToken, 'stale');
+      expect(module.client.session.value.isAuthenticated, isFalse);
+      await module.stop();
+    });
   });
 }

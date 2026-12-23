@@ -35,6 +35,14 @@ const ZfaMarketContext _europe = ZfaMarketContext(
   isRtl: false,
 );
 
+const ZfaMarketContext _america = ZfaMarketContext(
+  languageTag: 'en_US',
+  countryCode: 'US',
+  currencyCode: 'USD',
+  timeZoneId: 'America/New_York',
+  isRtl: false,
+);
+
 const VendureConfig _config = VendureConfig(
   endpoint: 'https://shop.example.com/shop-api',
   channelToken: 'channel-eu',
@@ -610,6 +618,51 @@ void main() {
           (await built.client.subscriptionConnectionParams())['Authorization'],
           'Bearer rotated',
         );
+      },
+    );
+
+    test(
+      'K23: a second subscription in another channel is refused, not rebound',
+      () async {
+        final port = _RecordingSubscriptionPort();
+        final built = _build(
+          MockClient((request) async => http.Response('', 200)),
+          config: VendureConfig(
+            endpoint: 'https://shop.example.com/shop-api',
+            channelTokenResolver: (context) =>
+                context.market?.countryCode == 'US'
+                ? 'channel-us'
+                : 'channel-eu',
+          ),
+          subscriptionPort: port,
+        );
+
+        await built.client
+            .subscribe(
+              GraphqlOperation<Map<String, Object?>, bool>(
+                document: 'subscription { ok }',
+                decodeData: (data) => BoundaryOk(data['ok'] as bool),
+              ),
+              context: _context,
+            )
+            .toList();
+
+        final conflicting = await built.client
+            .subscribe(
+              GraphqlOperation<Map<String, Object?>, bool>(
+                document: 'subscription { ok }',
+                decodeData: (data) => BoundaryOk(data['ok'] as bool),
+              ),
+              context: ZfaContext.root(market: _america),
+            )
+            .toList();
+
+        expect(
+          conflicting.single.errorOrNull?.code,
+          'subscription_channel_conflict',
+        );
+        // The refused subscription never reached the shared port.
+        expect(port.context, same(_context));
       },
     );
   });

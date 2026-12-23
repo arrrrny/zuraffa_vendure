@@ -44723,6 +44723,7 @@ class VendureCatalog
 class VendureChannelInterceptor
   constructor VendureChannelInterceptor.new({required VendureConfig config})
   field final VendureConfig config
+  method channelTokenFor(ZfaContext context) -> String?
   method headersFor(ZfaContext context) -> Future<Map<String, String>>
   method intercept(VendureRequest input, ZfaContext context, Future<Result<VendureResponse, AppFailure>> Function(VendureRequest, ZfaContext) next) -> Future<Result<VendureResponse, AppFailure>>
   method variablesFor(ZfaContext context, String document, Map<String, Object?> variables) -> Map<String, Object?>
@@ -44882,7 +44883,7 @@ class VendureMemoryCredentialProvider
   method read(String key) -> Future<Result<String?, AppFailure>>
   method write(String key, String secret) -> Future<Result<void, AppFailure>>
 class VendureModule
-  constructor VendureModule.new({required VendureConfig config, SecureCredentialService? credentialStore, Client? httpClient})
+  constructor VendureModule.new({required VendureConfig config, SecureCredentialService? credentialStore, Client? httpClient, Future<void> Function(VendureSessionState)? onSessionExpired})
   field Set<String> dependsOn
   field String id
   field VendureClient client

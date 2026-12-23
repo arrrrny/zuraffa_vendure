@@ -155,15 +155,25 @@ final class VendureSessionInterceptor
   /// Drops a rejected session: the persisted token, the reactive state, then
   /// the [onSessionExpired] hook.
   ///
-  /// A token the server rejected is unusable even when the store cannot delete
-  /// it, so the in-memory state falls back to guest and the token is never
-  /// replayed from memory.
+  /// A guest `401` (a protected query without a session, or a failed login) is
+  /// not an expiry: nothing is dropped and the hook stays quiet. The reactive
+  /// state is published as guest BEFORE the store is awaited, so a concurrent
+  /// in-flight `401` observes an already-expired session instead of notifying
+  /// twice. A token the server rejected is unusable even when the store cannot
+  /// delete it, so the token is never replayed from memory either way. The
+  /// hook is user code and is fenced: a throwing observer must not turn the
+  /// request's typed failure into a raw exception escaping [intercept].
   Future<void> _expireSession() async {
     final expired = state.value;
-    final cleared = await clear();
-    if (!cleared.isOk && expired.isAuthenticated) {
-      state.value = const VendureSessionState.guest();
+    if (!expired.isAuthenticated) {
+      return;
     }
-    await onSessionExpired?.call(expired);
+    state.value = const VendureSessionState.guest();
+    await clear();
+    try {
+      await onSessionExpired?.call(expired);
+    } catch (_) {
+      // An observer must never break the request that observed the expiry.
+    }
   }
 }

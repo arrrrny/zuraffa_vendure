@@ -4,6 +4,11 @@ import 'package:zuraffa_core/zuraffa_core.dart';
 
 /// A store that counts writes, to prove a no-op capture writes nothing.
 final class _CountingStore implements SecureCredentialService {
+  _CountingStore({this.failDeletes = false});
+
+  /// When true, [delete] fails as a locked keychain does.
+  final bool failDeletes;
+
   final Map<String, String> secrets = <String, String>{};
   int writes = 0;
 
@@ -20,6 +25,11 @@ final class _CountingStore implements SecureCredentialService {
 
   @override
   Future<Result<void, AppFailure>> delete(String key) async {
+    if (failDeletes) {
+      return Err<void, AppFailure>(
+        AppFailure.unexpected(message: 'keychain locked', code: 'locked'),
+      );
+    }
     secrets.remove(key);
     return const Ok<void, AppFailure>(null);
   }
@@ -205,6 +215,99 @@ void main() {
 
       expect(interceptor.state.value.authToken, 'kept');
       expect(store.secrets['vendure.authToken'], 'kept');
+    });
+
+    test('S13: a guest 401 does not notify the expiry hook', () async {
+      final expired = <VendureSessionState>[];
+      final hooked = VendureSessionInterceptor(
+        credentialStore: store,
+        owner: Object(),
+        onSessionExpired: (session) async => expired.add(session),
+      );
+
+      final result = await hooked.intercept(
+        const VendureRequest(kind: VendureOperationKind.query, document: 'q'),
+        ZfaContext.root(),
+        (request, context) async => Err<VendureResponse, AppFailure>(
+          AppFailure.unauthenticated(message: 'login failed', code: '401'),
+        ),
+      );
+
+      expect(result.errorOrNull, isA<UnauthenticatedFailure>());
+      expect(expired, isEmpty);
+      expect(hooked.state.value.isAuthenticated, isFalse);
+    });
+
+    test('S14: a throwing expiry hook does not escape intercept', () async {
+      final hooked = VendureSessionInterceptor(
+        credentialStore: store,
+        owner: Object(),
+        onSessionExpired: (session) async => throw StateError('observer bug'),
+      );
+      await hooked.capture(<String, String>{'vendure-auth-token': 'stale'});
+
+      final result = await hooked.intercept(
+        const VendureRequest(kind: VendureOperationKind.query, document: 'q'),
+        ZfaContext.root(),
+        (request, context) async => Err<VendureResponse, AppFailure>(
+          AppFailure.unauthenticated(message: 'expired', code: '401'),
+        ),
+      );
+
+      expect(result.errorOrNull, isA<UnauthenticatedFailure>());
+      expect(hooked.state.value.isAuthenticated, isFalse);
+    });
+
+    test('S15: a failed delete still publishes guest', () async {
+      final locked = _CountingStore(failDeletes: true);
+      final hooked = VendureSessionInterceptor(
+        credentialStore: locked,
+        owner: Object(),
+      );
+      await hooked.capture(<String, String>{'vendure-auth-token': 'stale'});
+
+      final result = await hooked.intercept(
+        const VendureRequest(kind: VendureOperationKind.query, document: 'q'),
+        ZfaContext.root(),
+        (request, context) async => Err<VendureResponse, AppFailure>(
+          AppFailure.unauthenticated(message: 'expired', code: '401'),
+        ),
+      );
+
+      expect(result.errorOrNull, isA<UnauthenticatedFailure>());
+      expect(hooked.state.value.isAuthenticated, isFalse);
+      expect(locked.secrets['vendure.authToken'], 'stale');
+    });
+
+    test('S16: concurrent 401s notify the expiry hook once', () async {
+      var calls = 0;
+      final hooked = VendureSessionInterceptor(
+        credentialStore: store,
+        owner: Object(),
+        onSessionExpired: (session) async => calls += 1,
+      );
+      await hooked.capture(<String, String>{'vendure-auth-token': 'stale'});
+
+      Future<Result<VendureResponse, AppFailure>> request() => hooked.intercept(
+        const VendureRequest(kind: VendureOperationKind.query, document: 'q'),
+        ZfaContext.root(),
+        (request, context) async {
+          await Future<void>.delayed(Duration.zero);
+          return Err<VendureResponse, AppFailure>(
+            AppFailure.unauthenticated(message: 'expired', code: '401'),
+          );
+        },
+      );
+
+      final results = await Future.wait(
+        <Future<Result<VendureResponse, AppFailure>>>[request(), request()],
+      );
+
+      expect(
+        results.map((result) => result.errorOrNull),
+        everyElement(isA<UnauthenticatedFailure>()),
+      );
+      expect(calls, 1);
     });
   });
 
