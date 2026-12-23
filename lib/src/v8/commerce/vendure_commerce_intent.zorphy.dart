@@ -705,3 +705,20 @@ class VendureCommerceIntentWireFixtures {
     return maps;
   }
 }
+
+final class VendureCommerceIntentWireCodecs {
+  VendureCommerceIntentWireCodecs._();
+
+  static final ZorphyWireCodecTable<VendureCommerceIntent> table =
+      ZorphyWireCodecTable<VendureCommerceIntent>(
+        <ZorphyWireCodecEntry<VendureCommerceIntent>>[
+          ZorphyWireCodecEntry<VendureCommerceIntent>(
+            typeName: 'vendure_commerce_intent',
+            matches: (Object? value) => value is VendureCommerceIntent,
+            encode: (VendureCommerceIntent value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                VendureCommerceIntent.fromWire(wire).valueOrNull,
+          ),
+        ],
+      );
+}

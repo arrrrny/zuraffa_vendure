@@ -5913,6 +5913,8 @@ class ActiveOrderResultOrderMockData
   method static list({int count = 10}) -> List<ActiveOrderResultOrder>
   method static maybeSingle({int depth = 0, int seed = 0}) -> ActiveOrderResultOrder?
   method static single({int depth = 0, int seed = 0}) -> ActiveOrderResultOrder
+class ActiveOrderResultWireCodecs
+  field static final ZorphyWireCodecTable<ActiveOrderResult> table
 class AddItemToOrderData
   constructor AddItemToOrderData.fromTrusted({required Object addItemToOrder})
   field AddItemToOrderDataCopyWith copyWith
@@ -6225,6 +6227,8 @@ class AddPaymentToOrderResultPaymentFailedErrorMockData
   method static list({int count = 10}) -> List<AddPaymentToOrderResultPaymentFailedError>
   method static maybeSingle({int depth = 0, int seed = 0}) -> AddPaymentToOrderResultPaymentFailedError?
   method static single({int depth = 0, int seed = 0}) -> AddPaymentToOrderResultPaymentFailedError
+class AddPaymentToOrderResultWireCodecs
+  field static final ZorphyWireCodecTable<AddPaymentToOrderResult> table
 class AddPaymentToOrderVariables
   constructor AddPaymentToOrderVariables.fromTrusted({required PaymentInput input})
   field AddPaymentToOrderVariablesCopyWith copyWith
@@ -6686,6 +6690,8 @@ class ApplyCouponCodeResultOrderMockData
   method static list({int count = 10}) -> List<ApplyCouponCodeResultOrder>
   method static maybeSingle({int depth = 0, int seed = 0}) -> ApplyCouponCodeResultOrder?
   method static single({int depth = 0, int seed = 0}) -> ApplyCouponCodeResultOrder
+class ApplyCouponCodeResultWireCodecs
+  field static final ZorphyWireCodecTable<ApplyCouponCodeResult> table
 class ApplyCouponCodeVariables
   constructor ApplyCouponCodeVariables.fromTrusted({required String couponCode})
   field ApplyCouponCodeVariablesCopyWith copyWith
@@ -7132,6 +7138,8 @@ class AuthenticationResultNotVerifiedErrorMockData
   method static list({int count = 10}) -> List<AuthenticationResultNotVerifiedError>
   method static maybeSingle({int depth = 0, int seed = 0}) -> AuthenticationResultNotVerifiedError?
   method static single({int depth = 0, int seed = 0}) -> AuthenticationResultNotVerifiedError
+class AuthenticationResultWireCodecs
+  field static final ZorphyWireCodecTable<AuthenticationResult> table
 class BooleanCustomFieldConfig
   constructor BooleanCustomFieldConfig.fromTrusted({List<LocalizedString>? description, bool? internal, List<LocalizedString>? label, required bool list$, required String name, bool? nullable, bool? readonly, required String type, Object? ui})
   field BooleanCustomFieldConfigCopyWith copyWith
@@ -9734,6 +9742,8 @@ class CustomFieldConfigTextCustomFieldConfigMockData
   method static list({int count = 10}) -> List<CustomFieldConfigTextCustomFieldConfig>
   method static maybeSingle({int depth = 0, int seed = 0}) -> CustomFieldConfigTextCustomFieldConfig?
   method static single({int depth = 0, int seed = 0}) -> CustomFieldConfigTextCustomFieldConfig
+class CustomFieldConfigWireCodecs
+  field static final ZorphyWireCodecTable<CustomFieldConfig> table
 class CustomFieldCopyWith
   constructor CustomFieldCopyWith.new()
   method call({List<LocalizedString>? description, bool? internal, List<LocalizedString>? label, bool? list$, String? name, bool? nullable, bool? readonly, String? type, Object? ui}) -> CustomField
@@ -30028,6 +30038,8 @@ class NativeAuthenticationResultNotVerifiedErrorMockData
   method static list({int count = 10}) -> List<NativeAuthenticationResultNotVerifiedError>
   method static maybeSingle({int depth = 0, int seed = 0}) -> NativeAuthenticationResultNotVerifiedError?
   method static single({int depth = 0, int seed = 0}) -> NativeAuthenticationResultNotVerifiedError
+class NativeAuthenticationResultWireCodecs
+  field static final ZorphyWireCodecTable<NativeAuthenticationResult> table
 class NegativeQuantityError
   constructor NegativeQuantityError.fromTrusted({required ErrorCode errorCode, required String message})
   field NegativeQuantityErrorCopyWith copyWith
@@ -34186,6 +34198,8 @@ class RefreshCustomerVerificationResultSuccessMockData
   method static list({int count = 10}) -> List<RefreshCustomerVerificationResultSuccess>
   method static maybeSingle({int depth = 0, int seed = 0}) -> RefreshCustomerVerificationResultSuccess?
   method static single({int depth = 0, int seed = 0}) -> RefreshCustomerVerificationResultSuccess
+class RefreshCustomerVerificationResultWireCodecs
+  field static final ZorphyWireCodecTable<RefreshCustomerVerificationResult> table
 class RefreshCustomerVerificationVariables
   constructor RefreshCustomerVerificationVariables.fromTrusted({required String emailAddress})
   field RefreshCustomerVerificationVariablesCopyWith copyWith
@@ -34726,6 +34740,8 @@ class RegisterCustomerAccountResultSuccessMockData
   method static list({int count = 10}) -> List<RegisterCustomerAccountResultSuccess>
   method static maybeSingle({int depth = 0, int seed = 0}) -> RegisterCustomerAccountResultSuccess?
   method static single({int depth = 0, int seed = 0}) -> RegisterCustomerAccountResultSuccess
+class RegisterCustomerAccountResultWireCodecs
+  field static final ZorphyWireCodecTable<RegisterCustomerAccountResult> table
 class RegisterCustomerAccountVariables
   constructor RegisterCustomerAccountVariables.fromTrusted({required RegisterCustomerInput input})
   field RegisterCustomerAccountVariablesCopyWith copyWith
@@ -37835,6 +37851,8 @@ class RemoveOrderItemsResultOrderModificationErrorMockData
   method static list({int count = 10}) -> List<RemoveOrderItemsResultOrderModificationError>
   method static maybeSingle({int depth = 0, int seed = 0}) -> RemoveOrderItemsResultOrderModificationError?
   method static single({int depth = 0, int seed = 0}) -> RemoveOrderItemsResultOrderModificationError
+class RemoveOrderItemsResultWireCodecs
+  field static final ZorphyWireCodecTable<RemoveOrderItemsResult> table
 class RemoveOrderLineData
   constructor RemoveOrderLineData.fromTrusted({required Object removeOrderLine})
   field RemoveOrderLineDataCopyWith copyWith
@@ -37993,6 +38011,8 @@ class RequestPasswordResetResultSuccessMockData
   method static list({int count = 10}) -> List<RequestPasswordResetResultSuccess>
   method static maybeSingle({int depth = 0, int seed = 0}) -> RequestPasswordResetResultSuccess?
   method static single({int depth = 0, int seed = 0}) -> RequestPasswordResetResultSuccess
+class RequestPasswordResetResultWireCodecs
+  field static final ZorphyWireCodecTable<RequestPasswordResetResult> table
 class RequestPasswordResetVariables
   constructor RequestPasswordResetVariables.fromTrusted({required String emailAddress})
   field RequestPasswordResetVariablesCopyWith copyWith
@@ -38182,6 +38202,8 @@ class RequestUpdateCustomerEmailAddressResultSuccessMockData
   method static list({int count = 10}) -> List<RequestUpdateCustomerEmailAddressResultSuccess>
   method static maybeSingle({int depth = 0, int seed = 0}) -> RequestUpdateCustomerEmailAddressResultSuccess?
   method static single({int depth = 0, int seed = 0}) -> RequestUpdateCustomerEmailAddressResultSuccess
+class RequestUpdateCustomerEmailAddressResultWireCodecs
+  field static final ZorphyWireCodecTable<RequestUpdateCustomerEmailAddressResult> table
 class RequestUpdateCustomerEmailAddressVariables
   constructor RequestUpdateCustomerEmailAddressVariables.fromTrusted({required String newEmailAddress, required String password})
   field RequestUpdateCustomerEmailAddressVariablesCopyWith copyWith
@@ -38435,6 +38457,8 @@ class ResetPasswordResultPasswordValidationErrorMockData
   method static list({int count = 10}) -> List<ResetPasswordResultPasswordValidationError>
   method static maybeSingle({int depth = 0, int seed = 0}) -> ResetPasswordResultPasswordValidationError?
   method static single({int depth = 0, int seed = 0}) -> ResetPasswordResultPasswordValidationError
+class ResetPasswordResultWireCodecs
+  field static final ZorphyWireCodecTable<ResetPasswordResult> table
 class ResetPasswordVariables
   constructor ResetPasswordVariables.fromTrusted({required String password, required String token})
   field ResetPasswordVariablesCopyWith copyWith
@@ -40028,6 +40052,8 @@ class SearchResultPriceSinglePriceMockData
   method static list({int count = 10}) -> List<SearchResultPriceSinglePrice>
   method static maybeSingle({int depth = 0, int seed = 0}) -> SearchResultPriceSinglePrice?
   method static single({int depth = 0, int seed = 0}) -> SearchResultPriceSinglePrice
+class SearchResultPriceWireCodecs
+  field static final ZorphyWireCodecTable<SearchResultPrice> table
 class SearchResultSortParameter
   constructor SearchResultSortParameter.fromTrusted({SortOrder? name, SortOrder? price})
   field SearchResultSortParameterCopyWith copyWith
@@ -40434,6 +40460,8 @@ class SetCustomerForOrderResultOrderMockData
   method static list({int count = 10}) -> List<SetCustomerForOrderResultOrder>
   method static maybeSingle({int depth = 0, int seed = 0}) -> SetCustomerForOrderResultOrder?
   method static single({int depth = 0, int seed = 0}) -> SetCustomerForOrderResultOrder
+class SetCustomerForOrderResultWireCodecs
+  field static final ZorphyWireCodecTable<SetCustomerForOrderResult> table
 class SetCustomerForOrderVariables
   constructor SetCustomerForOrderVariables.fromTrusted({required CreateCustomerInput input})
   field SetCustomerForOrderVariablesCopyWith copyWith
@@ -40739,6 +40767,8 @@ class SetOrderShippingMethodResultOrderModificationErrorMockData
   method static list({int count = 10}) -> List<SetOrderShippingMethodResultOrderModificationError>
   method static maybeSingle({int depth = 0, int seed = 0}) -> SetOrderShippingMethodResultOrderModificationError?
   method static single({int depth = 0, int seed = 0}) -> SetOrderShippingMethodResultOrderModificationError
+class SetOrderShippingMethodResultWireCodecs
+  field static final ZorphyWireCodecTable<SetOrderShippingMethodResult> table
 class SetOrderShippingMethodVariables
   constructor SetOrderShippingMethodVariables.fromTrusted({required List<String> shippingMethodId})
   field SetOrderShippingMethodVariablesCopyWith copyWith
@@ -42019,6 +42049,8 @@ class TransitionOrderToStateResultOrderStateTransitionErrorMockData
   method static list({int count = 10}) -> List<TransitionOrderToStateResultOrderStateTransitionError>
   method static maybeSingle({int depth = 0, int seed = 0}) -> TransitionOrderToStateResultOrderStateTransitionError?
   method static single({int depth = 0, int seed = 0}) -> TransitionOrderToStateResultOrderStateTransitionError
+class TransitionOrderToStateResultWireCodecs
+  field static final ZorphyWireCodecTable<TransitionOrderToStateResult> table
 class TransitionOrderToStateVariables
   constructor TransitionOrderToStateVariables.fromTrusted({required String state})
   field TransitionOrderToStateVariablesCopyWith copyWith
@@ -42657,6 +42689,8 @@ class UpdateCustomerEmailAddressResultSuccessMockData
   method static list({int count = 10}) -> List<UpdateCustomerEmailAddressResultSuccess>
   method static maybeSingle({int depth = 0, int seed = 0}) -> UpdateCustomerEmailAddressResultSuccess?
   method static single({int depth = 0, int seed = 0}) -> UpdateCustomerEmailAddressResultSuccess
+class UpdateCustomerEmailAddressResultWireCodecs
+  field static final ZorphyWireCodecTable<UpdateCustomerEmailAddressResult> table
 class UpdateCustomerEmailAddressVariables
   constructor UpdateCustomerEmailAddressVariables.fromTrusted({required String token})
   field UpdateCustomerEmailAddressVariablesCopyWith copyWith
@@ -42891,6 +42925,8 @@ class UpdateCustomerPasswordResultSuccessMockData
   method static list({int count = 10}) -> List<UpdateCustomerPasswordResultSuccess>
   method static maybeSingle({int depth = 0, int seed = 0}) -> UpdateCustomerPasswordResultSuccess?
   method static single({int depth = 0, int seed = 0}) -> UpdateCustomerPasswordResultSuccess
+class UpdateCustomerPasswordResultWireCodecs
+  field static final ZorphyWireCodecTable<UpdateCustomerPasswordResult> table
 class UpdateCustomerPasswordVariables
   constructor UpdateCustomerPasswordVariables.fromTrusted({required String currentPassword, required String newPassword})
   field UpdateCustomerPasswordVariablesCopyWith copyWith
@@ -43143,6 +43179,8 @@ class UpdateOrderItemsResultOrderModificationErrorMockData
   method static list({int count = 10}) -> List<UpdateOrderItemsResultOrderModificationError>
   method static maybeSingle({int depth = 0, int seed = 0}) -> UpdateOrderItemsResultOrderModificationError?
   method static single({int depth = 0, int seed = 0}) -> UpdateOrderItemsResultOrderModificationError
+class UpdateOrderItemsResultWireCodecs
+  field static final ZorphyWireCodecTable<UpdateOrderItemsResult> table
 class UpdateUrlEndpointData
   constructor UpdateUrlEndpointData.fromTrusted({required UpdateUrlEndpointDataUpdateUrlEndpoint updateUrlEndpoint})
   field UpdateUrlEndpointDataCopyWith copyWith
@@ -44763,6 +44801,8 @@ class VendureCommerceIntentMockData
   method static list({int count = 10}) -> List<VendureCommerceIntent>
   method static maybeSingle({int depth = 0, int seed = 0}) -> VendureCommerceIntent?
   method static single({int depth = 0, int seed = 0}) -> VendureCommerceIntent
+class VendureCommerceIntentWireCodecs
+  field static final ZorphyWireCodecTable<VendureCommerceIntent> table
 class VendureCommerceIntentWireFixtures
   method static corruptMaps() -> List<Map<String, Object?>>
   method static validMap({int seed = 0}) -> Map<String, Object?>
@@ -45270,6 +45310,8 @@ class VerifyCustomerAccountResultVerificationTokenInvalidErrorMockData
   method static list({int count = 10}) -> List<VerifyCustomerAccountResultVerificationTokenInvalidError>
   method static maybeSingle({int depth = 0, int seed = 0}) -> VerifyCustomerAccountResultVerificationTokenInvalidError?
   method static single({int depth = 0, int seed = 0}) -> VerifyCustomerAccountResultVerificationTokenInvalidError
+class VerifyCustomerAccountResultWireCodecs
+  field static final ZorphyWireCodecTable<VerifyCustomerAccountResult> table
 class VerifyCustomerAccountVariables
   constructor VerifyCustomerAccountVariables.fromTrusted({String? password, required String token})
   field VerifyCustomerAccountVariablesCopyWith copyWith

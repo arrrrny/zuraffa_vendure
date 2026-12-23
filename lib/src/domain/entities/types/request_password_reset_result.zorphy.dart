@@ -967,3 +967,31 @@ extension RequestPasswordResetResultSuccessMorphing
     );
   }
 }
+
+final class RequestPasswordResetResultWireCodecs {
+  RequestPasswordResetResultWireCodecs._();
+
+  static final ZorphyWireCodecTable<RequestPasswordResetResult> table =
+      ZorphyWireCodecTable<RequestPasswordResetResult>(
+        <ZorphyWireCodecEntry<RequestPasswordResetResult>>[
+          ZorphyWireCodecEntry<RequestPasswordResetResult>(
+            typeName:
+                'request_password_reset_result_native_auth_strategy_error',
+            matches: (Object? value) =>
+                value is RequestPasswordResetResultNativeAuthStrategyError,
+            encode: (RequestPasswordResetResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                RequestPasswordResetResultNativeAuthStrategyError.fromWire(wire)
+                    .valueOrNull,
+          ),
+          ZorphyWireCodecEntry<RequestPasswordResetResult>(
+            typeName: 'request_password_reset_result_success',
+            matches: (Object? value) =>
+                value is RequestPasswordResetResultSuccess,
+            encode: (RequestPasswordResetResult value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                RequestPasswordResetResultSuccess.fromWire(wire).valueOrNull,
+          ),
+        ],
+      );
+}
