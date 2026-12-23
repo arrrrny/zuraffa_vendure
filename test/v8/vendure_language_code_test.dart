@@ -33,14 +33,15 @@ void main() {
     test('falls back to the primary language', () {
       expect(vendureLanguageCodeFor('fr-FR'), 'fr');
       expect(vendureLanguageCodeFor('tr'), 'tr');
-      expect(vendureLanguageCodeFor('xx-YY'), 'xx');
+      expect(vendureLanguageCodeFor('xx-YY'), 'en');
       expect(vendureLanguageCodeFor(''), '');
     });
 
-    test('is deterministic', () {
-      for (final tag in <String>['zh-Hant-TW', 'pt-BR', 'en-US', 'de_AT', '']) {
-        expect(vendureLanguageCodeFor(tag), vendureLanguageCodeFor(tag));
-      }
+    test('falls back to en for a language Vendure does not define', () {
+      // Vendure defines `nb`, not `no`.
+      expect(vendureLanguageCodeFor('no-NO'), 'en');
+      expect(vendureLanguageCodeFor('tlh'), 'en');
+      expect(vendureLanguageCodeFor('xx-YY'), 'en');
     });
   });
 }

@@ -47,8 +47,9 @@ final RegExp _digits = RegExp(r'^[0-9]+$');
 ///    (`pt-BR` → `pt_BR`, `de-AT` → `de_AT`).
 /// 5. The primary language is the fallback (`tr-TR` → `tr`).
 ///
-/// An unknown tag keeps its primary language (`xx-YY` → `xx`), and an empty
-/// tag maps to the empty string.
+/// An unknown tag whose primary language Vendure does not define falls back
+/// to `en` (`xx-YY` → `en`, `no-NO` → `en`), and an empty tag maps to the
+/// empty string.
 String vendureLanguageCodeFor(String languageTag) {
   final normalized = _normalizeBcp47(languageTag);
   if (normalized.isEmpty) {
@@ -91,7 +92,12 @@ String vendureLanguageCodeFor(String languageTag) {
       return regional;
     }
   }
-  return language;
+  if (_vendureLanguageCodes.contains(language)) {
+    return language;
+  }
+  // Vendure's source catalog is English; an unmapped tag must still be a
+  // member of its LanguageCode enum.
+  return 'en';
 }
 
 /// The script a Chinese region conventionally writes.
