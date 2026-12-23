@@ -1061,7 +1061,11 @@ abstract final class ShippingMethodTranslationFields {
 
 /// The reflection-free descriptor for [ShippingMethodTranslation] (issue #251).
 final class _ShippingMethodTranslationDescriptor
-    implements ZorphySingleKeyDescriptor<ShippingMethodTranslation> {
+    implements
+        ZorphySingleKeyDescriptor<ShippingMethodTranslation>,
+        ZorphyPatchWireDecodable<ShippingMethodTranslation>,
+        ZorphyKeyMapDigestible<ShippingMethodTranslation>,
+        ZorphySingleKeyDigestible<ShippingMethodTranslation> {
   const _ShippingMethodTranslationDescriptor._();
 
   String get typeName {
@@ -1112,6 +1116,13 @@ final class _ShippingMethodTranslationDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(ShippingMethodTranslation entity, String field) {
@@ -1206,6 +1217,30 @@ final class _ShippingMethodTranslationDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return ShippingMethodTranslation.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<ShippingMethodTranslation>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return ShippingMethodTranslationPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<ShippingMethodTranslation>>>(
+          (value) => BoundaryOk<ZorphyPatch<ShippingMethodTranslation>>(value),
+          (error) => BoundaryErr<ZorphyPatch<ShippingMethodTranslation>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(ShippingMethodTranslation entity) {

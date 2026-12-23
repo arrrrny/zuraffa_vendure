@@ -1151,7 +1151,11 @@ abstract final class ProductTranslationFields {
 
 /// The reflection-free descriptor for [ProductTranslation] (issue #251).
 final class _ProductTranslationDescriptor
-    implements ZorphySingleKeyDescriptor<ProductTranslation> {
+    implements
+        ZorphySingleKeyDescriptor<ProductTranslation>,
+        ZorphyPatchWireDecodable<ProductTranslation>,
+        ZorphyKeyMapDigestible<ProductTranslation>,
+        ZorphySingleKeyDigestible<ProductTranslation> {
   const _ProductTranslationDescriptor._();
 
   String get typeName {
@@ -1202,6 +1206,13 @@ final class _ProductTranslationDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(ProductTranslation entity, String field) {
@@ -1301,6 +1312,30 @@ final class _ProductTranslationDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return ProductTranslation.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<ProductTranslation>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return ProductTranslationPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<ProductTranslation>>>(
+          (value) => BoundaryOk<ZorphyPatch<ProductTranslation>>(value),
+          (error) => BoundaryErr<ZorphyPatch<ProductTranslation>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(ProductTranslation entity) {

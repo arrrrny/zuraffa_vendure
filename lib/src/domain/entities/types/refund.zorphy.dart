@@ -2097,7 +2097,12 @@ abstract final class RefundFields {
 }
 
 /// The reflection-free descriptor for [Refund] (issue #251).
-final class _RefundDescriptor implements ZorphySingleKeyDescriptor<Refund> {
+final class _RefundDescriptor
+    implements
+        ZorphySingleKeyDescriptor<Refund>,
+        ZorphyPatchWireDecodable<Refund>,
+        ZorphyKeyMapDigestible<Refund>,
+        ZorphySingleKeyDigestible<Refund> {
   const _RefundDescriptor._();
 
   String get typeName {
@@ -2148,6 +2153,13 @@ final class _RefundDescriptor implements ZorphySingleKeyDescriptor<Refund> {
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(Refund entity, String field) {
@@ -2276,6 +2288,30 @@ final class _RefundDescriptor implements ZorphySingleKeyDescriptor<Refund> {
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return Refund.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<Refund>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return RefundPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<Refund>>>(
+          (value) => BoundaryOk<ZorphyPatch<Refund>>(value),
+          (error) => BoundaryErr<ZorphyPatch<Refund>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(Refund entity) {

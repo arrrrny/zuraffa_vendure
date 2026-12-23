@@ -1745,7 +1745,11 @@ abstract final class ProductOptionGroupFields {
 
 /// The reflection-free descriptor for [ProductOptionGroup] (issue #251).
 final class _ProductOptionGroupDescriptor
-    implements ZorphySingleKeyDescriptor<ProductOptionGroup> {
+    implements
+        ZorphySingleKeyDescriptor<ProductOptionGroup>,
+        ZorphyPatchWireDecodable<ProductOptionGroup>,
+        ZorphyKeyMapDigestible<ProductOptionGroup>,
+        ZorphySingleKeyDigestible<ProductOptionGroup> {
   const _ProductOptionGroupDescriptor._();
 
   String get typeName {
@@ -1796,6 +1800,13 @@ final class _ProductOptionGroupDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(ProductOptionGroup entity, String field) {
@@ -1908,6 +1919,30 @@ final class _ProductOptionGroupDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return ProductOptionGroup.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<ProductOptionGroup>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return ProductOptionGroupPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<ProductOptionGroup>>>(
+          (value) => BoundaryOk<ZorphyPatch<ProductOptionGroup>>(value),
+          (error) => BoundaryErr<ZorphyPatch<ProductOptionGroup>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(ProductOptionGroup entity) {

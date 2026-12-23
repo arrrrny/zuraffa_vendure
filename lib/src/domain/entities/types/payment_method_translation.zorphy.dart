@@ -1061,7 +1061,11 @@ abstract final class PaymentMethodTranslationFields {
 
 /// The reflection-free descriptor for [PaymentMethodTranslation] (issue #251).
 final class _PaymentMethodTranslationDescriptor
-    implements ZorphySingleKeyDescriptor<PaymentMethodTranslation> {
+    implements
+        ZorphySingleKeyDescriptor<PaymentMethodTranslation>,
+        ZorphyPatchWireDecodable<PaymentMethodTranslation>,
+        ZorphyKeyMapDigestible<PaymentMethodTranslation>,
+        ZorphySingleKeyDigestible<PaymentMethodTranslation> {
   const _PaymentMethodTranslationDescriptor._();
 
   String get typeName {
@@ -1112,6 +1116,13 @@ final class _PaymentMethodTranslationDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(PaymentMethodTranslation entity, String field) {
@@ -1206,6 +1217,30 @@ final class _PaymentMethodTranslationDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return PaymentMethodTranslation.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<PaymentMethodTranslation>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return PaymentMethodTranslationPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<PaymentMethodTranslation>>>(
+          (value) => BoundaryOk<ZorphyPatch<PaymentMethodTranslation>>(value),
+          (error) => BoundaryErr<ZorphyPatch<PaymentMethodTranslation>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(PaymentMethodTranslation entity) {

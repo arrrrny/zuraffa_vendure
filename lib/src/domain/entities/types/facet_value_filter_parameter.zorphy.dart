@@ -186,13 +186,23 @@ final class FacetValueFilterParameter
           if (list_and[i] == null) {
             decoded_and.add(null);
           } else {
-            final element_and = _boundaryAs<FacetValueFilterParameter?>(
+            final element_and = _boundaryObject(
               list_and[i],
               path_and,
               violations,
             );
             if (element_and != null) {
-              decoded_and.add(element_and);
+              FacetValueFilterParameter.fromWire(
+                element_and,
+                mode: mode,
+                depth: depth + 1,
+                maxDepth: maxDepth,
+              ).fold(
+                (value) => decoded_and.add(value),
+                (error) => violations.addAll(
+                  _boundaryPrefix(error.violations, path_and),
+                ),
+              );
             }
           }
         }
@@ -210,13 +220,19 @@ final class FacetValueFilterParameter
           if (list_or[i] == null) {
             decoded_or.add(null);
           } else {
-            final element_or = _boundaryAs<FacetValueFilterParameter?>(
-              list_or[i],
-              path_or,
-              violations,
-            );
+            final element_or = _boundaryObject(list_or[i], path_or, violations);
             if (element_or != null) {
-              decoded_or.add(element_or);
+              FacetValueFilterParameter.fromWire(
+                element_or,
+                mode: mode,
+                depth: depth + 1,
+                maxDepth: maxDepth,
+              ).fold(
+                (value) => decoded_or.add(value),
+                (error) => violations.addAll(
+                  _boundaryPrefix(error.violations, path_or),
+                ),
+              );
             }
           }
         }
@@ -406,11 +422,15 @@ final class FacetValueFilterParameter
     final map = <String, Object?>{};
     final _and = this.and;
     if (_and != null) {
-      map['and'] = _and;
+      map['and'] = _and
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
     }
     final _or = this.or;
     if (_or != null) {
-      map['or'] = _or;
+      map['or'] = _or
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
     }
     final _code = this.code;
     if (_code != null) {
@@ -670,20 +690,6 @@ List<FieldViolation> _boundaryPrefix(
         ),
       )
       .toList();
-}
-
-T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) {
-    return value;
-  }
-  violations.add(
-    FieldViolation(
-      path: path,
-      expected: '$T',
-      actual: _boundaryDescribe(value),
-    ),
-  );
-  return null;
 }
 
 Map<String, Object?>? _boundaryObject(

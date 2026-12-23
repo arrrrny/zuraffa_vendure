@@ -5350,7 +5350,12 @@ abstract final class OrderFields {
 }
 
 /// The reflection-free descriptor for [Order] (issue #251).
-final class _OrderDescriptor implements ZorphySingleKeyDescriptor<Order> {
+final class _OrderDescriptor
+    implements
+        ZorphySingleKeyDescriptor<Order>,
+        ZorphyPatchWireDecodable<Order>,
+        ZorphyKeyMapDigestible<Order>,
+        ZorphySingleKeyDigestible<Order> {
   const _OrderDescriptor._();
 
   String get typeName {
@@ -5401,6 +5406,13 @@ final class _OrderDescriptor implements ZorphySingleKeyDescriptor<Order> {
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(Order entity, String field) {
@@ -5616,6 +5628,30 @@ final class _OrderDescriptor implements ZorphySingleKeyDescriptor<Order> {
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return Order.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<Order>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return OrderPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<Order>>>(
+          (value) => BoundaryOk<ZorphyPatch<Order>>(value),
+          (error) => BoundaryErr<ZorphyPatch<Order>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(Order entity) {

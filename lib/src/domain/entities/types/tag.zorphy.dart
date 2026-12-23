@@ -732,7 +732,12 @@ abstract final class TagFields {
 }
 
 /// The reflection-free descriptor for [Tag] (issue #251).
-final class _TagDescriptor implements ZorphySingleKeyDescriptor<Tag> {
+final class _TagDescriptor
+    implements
+        ZorphySingleKeyDescriptor<Tag>,
+        ZorphyPatchWireDecodable<Tag>,
+        ZorphyKeyMapDigestible<Tag>,
+        ZorphySingleKeyDigestible<Tag> {
   const _TagDescriptor._();
 
   String get typeName {
@@ -783,6 +788,13 @@ final class _TagDescriptor implements ZorphySingleKeyDescriptor<Tag> {
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(Tag entity, String field) {
@@ -861,6 +873,29 @@ final class _TagDescriptor implements ZorphySingleKeyDescriptor<Tag> {
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return Tag.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<Tag>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return TagPatch.fromWire(raw).fold<ZorphyBoundaryResult<ZorphyPatch<Tag>>>(
+      (value) => BoundaryOk<ZorphyPatch<Tag>>(value),
+      (error) => BoundaryErr<ZorphyPatch<Tag>>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(Tag entity) {

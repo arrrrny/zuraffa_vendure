@@ -1717,7 +1717,11 @@ abstract final class UrlEndpointVersionFields {
 
 /// The reflection-free descriptor for [UrlEndpointVersion] (issue #251).
 final class _UrlEndpointVersionDescriptor
-    implements ZorphySingleKeyDescriptor<UrlEndpointVersion> {
+    implements
+        ZorphySingleKeyDescriptor<UrlEndpointVersion>,
+        ZorphyPatchWireDecodable<UrlEndpointVersion>,
+        ZorphyKeyMapDigestible<UrlEndpointVersion>,
+        ZorphySingleKeyDigestible<UrlEndpointVersion> {
   const _UrlEndpointVersionDescriptor._();
 
   String get typeName {
@@ -1768,6 +1772,13 @@ final class _UrlEndpointVersionDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(UrlEndpointVersion entity, String field) {
@@ -1882,6 +1893,30 @@ final class _UrlEndpointVersionDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return UrlEndpointVersion.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<UrlEndpointVersion>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return UrlEndpointVersionPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<UrlEndpointVersion>>>(
+          (value) => BoundaryOk<ZorphyPatch<UrlEndpointVersion>>(value),
+          (error) => BoundaryErr<ZorphyPatch<UrlEndpointVersion>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(UrlEndpointVersion entity) {

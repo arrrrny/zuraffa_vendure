@@ -2011,7 +2011,11 @@ abstract final class ChannelSellerFields {
 
 /// The reflection-free descriptor for [ChannelSeller] (issue #251).
 final class _ChannelSellerDescriptor
-    implements ZorphySingleKeyDescriptor<ChannelSeller> {
+    implements
+        ZorphySingleKeyDescriptor<ChannelSeller>,
+        ZorphyPatchWireDecodable<ChannelSeller>,
+        ZorphyKeyMapDigestible<ChannelSeller>,
+        ZorphySingleKeyDigestible<ChannelSeller> {
   const _ChannelSellerDescriptor._();
 
   String get typeName {
@@ -2062,6 +2066,13 @@ final class _ChannelSellerDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(ChannelSeller entity, String field) {
@@ -2183,6 +2194,30 @@ final class _ChannelSellerDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return ChannelSeller.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<ChannelSeller>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return ChannelSellerPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<ChannelSeller>>>(
+          (value) => BoundaryOk<ZorphyPatch<ChannelSeller>>(value),
+          (error) => BoundaryErr<ZorphyPatch<ChannelSeller>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(ChannelSeller entity) {

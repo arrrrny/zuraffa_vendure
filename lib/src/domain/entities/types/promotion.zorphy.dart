@@ -2511,7 +2511,11 @@ abstract final class PromotionFields {
 
 /// The reflection-free descriptor for [Promotion] (issue #251).
 final class _PromotionDescriptor
-    implements ZorphySingleKeyDescriptor<Promotion> {
+    implements
+        ZorphySingleKeyDescriptor<Promotion>,
+        ZorphyPatchWireDecodable<Promotion>,
+        ZorphyKeyMapDigestible<Promotion>,
+        ZorphySingleKeyDigestible<Promotion> {
   const _PromotionDescriptor._();
 
   String get typeName {
@@ -2562,6 +2566,13 @@ final class _PromotionDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(Promotion entity, String field) {
@@ -2699,6 +2710,30 @@ final class _PromotionDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return Promotion.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<Promotion>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return PromotionPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<Promotion>>>(
+          (value) => BoundaryOk<ZorphyPatch<Promotion>>(value),
+          (error) => BoundaryErr<ZorphyPatch<Promotion>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(Promotion entity) {

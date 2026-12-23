@@ -6599,7 +6599,11 @@ abstract final class UrlEndpointFields {
 
 /// The reflection-free descriptor for [UrlEndpoint] (issue #251).
 final class _UrlEndpointDescriptor
-    implements ZorphySingleKeyDescriptor<UrlEndpoint> {
+    implements
+        ZorphySingleKeyDescriptor<UrlEndpoint>,
+        ZorphyPatchWireDecodable<UrlEndpoint>,
+        ZorphyKeyMapDigestible<UrlEndpoint>,
+        ZorphySingleKeyDigestible<UrlEndpoint> {
   const _UrlEndpointDescriptor._();
 
   String get typeName {
@@ -6650,6 +6654,13 @@ final class _UrlEndpointDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(UrlEndpoint entity, String field) {
@@ -6910,6 +6921,30 @@ final class _UrlEndpointDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return UrlEndpoint.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<UrlEndpoint>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return UrlEndpointPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<UrlEndpoint>>>(
+          (value) => BoundaryOk<ZorphyPatch<UrlEndpoint>>(value),
+          (error) => BoundaryErr<ZorphyPatch<UrlEndpoint>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(UrlEndpoint entity) {

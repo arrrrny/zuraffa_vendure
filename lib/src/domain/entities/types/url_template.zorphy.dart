@@ -1709,7 +1709,11 @@ abstract final class UrlTemplateFields {
 
 /// The reflection-free descriptor for [UrlTemplate] (issue #251).
 final class _UrlTemplateDescriptor
-    implements ZorphySingleKeyDescriptor<UrlTemplate> {
+    implements
+        ZorphySingleKeyDescriptor<UrlTemplate>,
+        ZorphyPatchWireDecodable<UrlTemplate>,
+        ZorphyKeyMapDigestible<UrlTemplate>,
+        ZorphySingleKeyDigestible<UrlTemplate> {
   const _UrlTemplateDescriptor._();
 
   String get typeName {
@@ -1760,6 +1764,13 @@ final class _UrlTemplateDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(UrlTemplate entity, String field) {
@@ -1865,6 +1876,30 @@ final class _UrlTemplateDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return UrlTemplate.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<UrlTemplate>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return UrlTemplatePatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<UrlTemplate>>>(
+          (value) => BoundaryOk<ZorphyPatch<UrlTemplate>>(value),
+          (error) => BoundaryErr<ZorphyPatch<UrlTemplate>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(UrlTemplate entity) {

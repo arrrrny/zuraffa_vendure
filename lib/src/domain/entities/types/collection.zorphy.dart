@@ -3248,7 +3248,11 @@ abstract final class CollectionFields {
 
 /// The reflection-free descriptor for [Collection] (issue #251).
 final class _CollectionDescriptor
-    implements ZorphySingleKeyDescriptor<Collection> {
+    implements
+        ZorphySingleKeyDescriptor<Collection>,
+        ZorphyPatchWireDecodable<Collection>,
+        ZorphyKeyMapDigestible<Collection>,
+        ZorphySingleKeyDigestible<Collection> {
   const _CollectionDescriptor._();
 
   String get typeName {
@@ -3299,6 +3303,13 @@ final class _CollectionDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(Collection entity, String field) {
@@ -3453,6 +3464,30 @@ final class _CollectionDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return Collection.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<Collection>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return CollectionPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<Collection>>>(
+          (value) => BoundaryOk<ZorphyPatch<Collection>>(value),
+          (error) => BoundaryErr<ZorphyPatch<Collection>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(Collection entity) {

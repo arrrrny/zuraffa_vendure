@@ -1913,7 +1913,11 @@ abstract final class PaymentMethodFields {
 
 /// The reflection-free descriptor for [PaymentMethod] (issue #251).
 final class _PaymentMethodDescriptor
-    implements ZorphySingleKeyDescriptor<PaymentMethod> {
+    implements
+        ZorphySingleKeyDescriptor<PaymentMethod>,
+        ZorphyPatchWireDecodable<PaymentMethod>,
+        ZorphyKeyMapDigestible<PaymentMethod>,
+        ZorphySingleKeyDigestible<PaymentMethod> {
   const _PaymentMethodDescriptor._();
 
   String get typeName {
@@ -1964,6 +1968,13 @@ final class _PaymentMethodDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(PaymentMethod entity, String field) {
@@ -2084,6 +2095,30 @@ final class _PaymentMethodDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return PaymentMethod.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<PaymentMethod>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return PaymentMethodPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<PaymentMethod>>>(
+          (value) => BoundaryOk<ZorphyPatch<PaymentMethod>>(value),
+          (error) => BoundaryErr<ZorphyPatch<PaymentMethod>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(PaymentMethod entity) {

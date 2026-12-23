@@ -1006,7 +1006,11 @@ abstract final class TaxCategoryFields {
 
 /// The reflection-free descriptor for [TaxCategory] (issue #251).
 final class _TaxCategoryDescriptor
-    implements ZorphySingleKeyDescriptor<TaxCategory> {
+    implements
+        ZorphySingleKeyDescriptor<TaxCategory>,
+        ZorphyPatchWireDecodable<TaxCategory>,
+        ZorphyKeyMapDigestible<TaxCategory>,
+        ZorphySingleKeyDigestible<TaxCategory> {
   const _TaxCategoryDescriptor._();
 
   String get typeName {
@@ -1057,6 +1061,13 @@ final class _TaxCategoryDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(TaxCategory entity, String field) {
@@ -1145,6 +1156,30 @@ final class _TaxCategoryDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return TaxCategory.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<TaxCategory>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return TaxCategoryPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<TaxCategory>>>(
+          (value) => BoundaryOk<ZorphyPatch<TaxCategory>>(value),
+          (error) => BoundaryErr<ZorphyPatch<TaxCategory>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(TaxCategory entity) {

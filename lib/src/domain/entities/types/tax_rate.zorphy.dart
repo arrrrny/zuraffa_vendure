@@ -1641,7 +1641,12 @@ abstract final class TaxRateFields {
 }
 
 /// The reflection-free descriptor for [TaxRate] (issue #251).
-final class _TaxRateDescriptor implements ZorphySingleKeyDescriptor<TaxRate> {
+final class _TaxRateDescriptor
+    implements
+        ZorphySingleKeyDescriptor<TaxRate>,
+        ZorphyPatchWireDecodable<TaxRate>,
+        ZorphyKeyMapDigestible<TaxRate>,
+        ZorphySingleKeyDigestible<TaxRate> {
   const _TaxRateDescriptor._();
 
   String get typeName {
@@ -1692,6 +1697,13 @@ final class _TaxRateDescriptor implements ZorphySingleKeyDescriptor<TaxRate> {
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(TaxRate entity, String field) {
@@ -1801,6 +1813,30 @@ final class _TaxRateDescriptor implements ZorphySingleKeyDescriptor<TaxRate> {
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return TaxRate.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<TaxRate>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return TaxRatePatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<TaxRate>>>(
+          (value) => BoundaryOk<ZorphyPatch<TaxRate>>(value),
+          (error) => BoundaryErr<ZorphyPatch<TaxRate>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(TaxRate entity) {

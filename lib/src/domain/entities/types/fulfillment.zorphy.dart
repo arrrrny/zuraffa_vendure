@@ -1362,7 +1362,11 @@ abstract final class FulfillmentFields {
 
 /// The reflection-free descriptor for [Fulfillment] (issue #251).
 final class _FulfillmentDescriptor
-    implements ZorphySingleKeyDescriptor<Fulfillment> {
+    implements
+        ZorphySingleKeyDescriptor<Fulfillment>,
+        ZorphyPatchWireDecodable<Fulfillment>,
+        ZorphyKeyMapDigestible<Fulfillment>,
+        ZorphySingleKeyDigestible<Fulfillment> {
   const _FulfillmentDescriptor._();
 
   String get typeName {
@@ -1413,6 +1417,13 @@ final class _FulfillmentDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(Fulfillment entity, String field) {
@@ -1512,6 +1523,30 @@ final class _FulfillmentDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return Fulfillment.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<Fulfillment>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return FulfillmentPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<Fulfillment>>>(
+          (value) => BoundaryOk<ZorphyPatch<Fulfillment>>(value),
+          (error) => BoundaryErr<ZorphyPatch<Fulfillment>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(Fulfillment entity) {

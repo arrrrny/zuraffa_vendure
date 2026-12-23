@@ -1680,7 +1680,12 @@ abstract final class PaymentFields {
 }
 
 /// The reflection-free descriptor for [Payment] (issue #251).
-final class _PaymentDescriptor implements ZorphySingleKeyDescriptor<Payment> {
+final class _PaymentDescriptor
+    implements
+        ZorphySingleKeyDescriptor<Payment>,
+        ZorphyPatchWireDecodable<Payment>,
+        ZorphyKeyMapDigestible<Payment>,
+        ZorphySingleKeyDigestible<Payment> {
   const _PaymentDescriptor._();
 
   String get typeName {
@@ -1731,6 +1736,13 @@ final class _PaymentDescriptor implements ZorphySingleKeyDescriptor<Payment> {
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(Payment entity, String field) {
@@ -1839,6 +1851,30 @@ final class _PaymentDescriptor implements ZorphySingleKeyDescriptor<Payment> {
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return Payment.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<Payment>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return PaymentPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<Payment>>>(
+          (value) => BoundaryOk<ZorphyPatch<Payment>>(value),
+          (error) => BoundaryErr<ZorphyPatch<Payment>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(Payment entity) {

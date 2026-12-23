@@ -1169,7 +1169,11 @@ abstract final class CollectionTranslationFields {
 
 /// The reflection-free descriptor for [CollectionTranslation] (issue #251).
 final class _CollectionTranslationDescriptor
-    implements ZorphySingleKeyDescriptor<CollectionTranslation> {
+    implements
+        ZorphySingleKeyDescriptor<CollectionTranslation>,
+        ZorphyPatchWireDecodable<CollectionTranslation>,
+        ZorphyKeyMapDigestible<CollectionTranslation>,
+        ZorphySingleKeyDigestible<CollectionTranslation> {
   const _CollectionTranslationDescriptor._();
 
   String get typeName {
@@ -1220,6 +1224,13 @@ final class _CollectionTranslationDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(CollectionTranslation entity, String field) {
@@ -1319,6 +1330,30 @@ final class _CollectionTranslationDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return CollectionTranslation.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<CollectionTranslation>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return CollectionTranslationPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<CollectionTranslation>>>(
+          (value) => BoundaryOk<ZorphyPatch<CollectionTranslation>>(value),
+          (error) => BoundaryErr<ZorphyPatch<CollectionTranslation>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(CollectionTranslation entity) {
