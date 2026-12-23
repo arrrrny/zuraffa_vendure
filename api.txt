@@ -44723,6 +44723,7 @@ class VendureCatalog
 class VendureChannelInterceptor
   constructor VendureChannelInterceptor.new({required VendureConfig config})
   field final VendureConfig config
+  method channelTokenFor(ZfaContext context) -> String?
   method headersFor(ZfaContext context) -> Future<Map<String, String>>
   method intercept(VendureRequest input, ZfaContext context, Future<Result<VendureResponse, AppFailure>> Function(VendureRequest, ZfaContext) next) -> Future<Result<VendureResponse, AppFailure>>
   method variablesFor(ZfaContext context, String document, Map<String, Object?> variables) -> Map<String, Object?>
@@ -44737,6 +44738,7 @@ class VendureClient
   method execute<TVariables, TData>(GraphqlOperation<TVariables, TData> operation, {required ZfaContext context, TVariables? variables}) -> Future<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
   method restoreSession() -> Future<Result<void, AppFailure>>
   method subscribe<TVariables, TData>(GraphqlOperation<TVariables, TData> operation, {required ZfaContext context, TVariables? variables}) -> Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
+  method subscriptionConnectionParams() -> Future<Map<String, Object?>>
 class VendureCommerce
   constructor VendureCommerce.create({GraphqlPort? adminPort, ZfaFlightRecorder? flightRecorder, ZfaIdempotencyStore? idempotency, ZfaClock kernelClock = const ZfaSystemClock(), List<ZfaMiddleware<VendureCommerceIntent, Map<String, Object?>>> middlewares = const [], VendureOrderOutbox? outbox, required GraphqlPort port, VendureAuthSession? session, ZfaStore? store})
   field final VendureAdminRegistry registry
@@ -44881,7 +44883,7 @@ class VendureMemoryCredentialProvider
   method read(String key) -> Future<Result<String?, AppFailure>>
   method write(String key, String secret) -> Future<Result<void, AppFailure>>
 class VendureModule
-  constructor VendureModule.new({required VendureConfig config, SecureCredentialService? credentialStore, Client? httpClient})
+  constructor VendureModule.new({required VendureConfig config, SecureCredentialService? credentialStore, Client? httpClient, Future<void> Function(VendureSessionState)? onSessionExpired})
   field Set<String> dependsOn
   field String id
   field VendureClient client
@@ -44951,8 +44953,9 @@ class VendureResponse
   field final int statusCode
   method toString() -> String
 class VendureSessionInterceptor
-  constructor VendureSessionInterceptor.new({required SecureCredentialService credentialStore, VendureSessionState initialState = const VendureSessionState.guest(), required Object owner, String storageKey = 'vendure.authToken'})
+  constructor VendureSessionInterceptor.new({required SecureCredentialService credentialStore, VendureSessionState initialState = const VendureSessionState.guest(), Future<void> Function(VendureSessionState)? onSessionExpired, required Object owner, String storageKey = 'vendure.authToken'})
   field String? authToken
+  field final Future<void> Function(VendureSessionState)? onSessionExpired
   field final SecureCredentialService credentialStore
   field final String storageKey
   field final ZfaSignal<VendureSessionState> state
@@ -46760,8 +46763,12 @@ function vendureIntentFromWire
   vendureIntentFromWire(Map<String, Object?> wire) -> VendureCommerceIntent
 function vendureLanguageCodeFor
   vendureLanguageCodeFor(String languageTag) -> String
+function vendureMoneyToZfaMoney
+  vendureMoneyToZfaMoney(num rawMinorUnits, String currencyCode) -> ZfaMoney
 function watchAsStream
   watchAsStream<T>(ZfaWatch<T> watch, ZfaStore store) -> Stream<T>
+function zfaMoneyToVendureMinor
+  zfaMoneyToVendureMinor(ZfaMoney money) -> int
 getter addItemToOrderApqHash
   addItemToOrderApqHash -> String
 getter addItemToOrderDocument
@@ -47070,5 +47077,7 @@ typedef VendureCurrencyPolicy
   alias ({List<String> availableCurrencyCodes, String defaultCurrencyCode})
 typedef VendurePage
   alias ({List<T> items, int totalItems})
+typedef VendureSessionExpiredCallback
+  alias Future<void> Function(VendureSessionState)
 typedef VendureTaxRegion
   alias ({bool enabled, String id, String name, double value, String? zoneName})

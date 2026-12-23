@@ -67,6 +67,10 @@ final class VendureClient implements GraphqlPort {
   final GraphqlPort? _subscriptionPort;
   final ZfaPipeline<VendureRequest, VendureResponse> _pipeline;
 
+  /// The context of the latest subscription, read by
+  /// [subscriptionConnectionParams] when the WebSocket transport (re)connects.
+  ZfaContext? _subscriptionContext;
+
   /// The channel interceptor this client runs.
   VendureChannelInterceptor get channelInterceptor => _channelInterceptor;
 
@@ -116,12 +120,11 @@ final class VendureClient implements GraphqlPort {
   ///
   /// The channel's market variables (`languageCode` / `currencyCode`) are
   /// applied exactly as they are for a query: the operation is re-wrapped with
-  /// an encoder that merges them into its variables. The subscription
-  /// connection is opened by [VendureModule] when the module starts, so the
-  /// rotating session token and the per-call headers do NOT cross this port: a
-  /// subscription runs as a guest, while queries and mutations carry the
-  /// session. A subscription that needs the authenticated identity must
-  /// establish it on the connection itself.
+  /// an encoder that merges them into its variables. The connection's
+  /// `connection_init` payload is resolved by
+  /// [subscriptionConnectionParams] on every (re)connect, so the current
+  /// session token and this call's channel/market headers reach an
+  /// authenticated subscription instead of it running as a guest.
   @override
   Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
   subscribe<TVariables, TData>(
@@ -164,11 +167,54 @@ final class VendureClient implements GraphqlPort {
       retryable: operation.retryable,
       decodeData: operation.decodeData,
     );
+    final active = _subscriptionContext;
+    if (active != null &&
+        _channelInterceptor.channelTokenFor(active) !=
+            _channelInterceptor.channelTokenFor(context)) {
+      // One shared WebSocket connection carries ONE connection_init payload,
+      // and a reconnect re-subscribes every still-active operation with it:
+      // serving two channels here would silently re-authenticate the older
+      // subscription under the newer channel. Refuse instead of doing that.
+      return Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>.value(
+        Err<GraphqlResponseEnvelope<TData>, AppFailure>(
+          AppFailure.unexpected(
+            message:
+                'This VendureClient already runs a subscription in another '
+                'channel: one shared WebSocket connection cannot serve two '
+                'channels. Use one client per channel.',
+            code: 'subscription_channel_conflict',
+          ),
+        ),
+      );
+    }
+    _subscriptionContext = context;
     return port.subscribe(
       enriched,
       variables: mergedVariables,
       context: context,
     );
+  }
+
+  /// The `connection_init` payload the subscription transport resolves on
+  /// every (re)connect.
+  ///
+  /// It is the latest subscription's channel/market headers
+  /// ([VendureChannelInterceptor.headersFor]) plus the current bearer session
+  /// token, so a reconnect after a rotation authenticates with the new token
+  /// instead of replaying the one captured at construction. The WebSocket
+  /// connection is shared, and an already-acked socket keeps the payload it
+  /// opened with: this is re-resolved only on a (re)connect, so the latest
+  /// subscription's market wins for the connection as a whole from then on.
+  /// [subscribe] refuses a subscription in a different Vendure channel while
+  /// one is already registered, because a shared connection cannot serve two.
+  Future<Map<String, Object?>> subscriptionConnectionParams() async {
+    final context = _subscriptionContext ?? ZfaContext.root();
+    final headers = await _channelInterceptor.headersFor(context);
+    final token = _sessionInterceptor.authToken;
+    return <String, Object?>{
+      ...headers,
+      if (token != null) 'Authorization': 'Bearer $token',
+    };
   }
 
   static VendureOperationKind _kindOf(GraphqlOperationKind kind) =>

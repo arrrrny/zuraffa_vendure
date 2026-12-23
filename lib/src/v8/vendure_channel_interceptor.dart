@@ -31,7 +31,7 @@ final class VendureChannelInterceptor
 
   /// The channel token for [context]: the per-market resolver's answer, or the
   /// static [VendureConfig.channelToken] when it is absent/empty.
-  String? _channelTokenFor(ZfaContext context) {
+  String? channelTokenFor(ZfaContext context) {
     final resolved = config.channelTokenResolver?.call(context);
     if (resolved != null && resolved.isNotEmpty) {
       return resolved;
@@ -42,7 +42,7 @@ final class VendureChannelInterceptor
   /// The headers [context] contributes to a request.
   Future<Map<String, String>> headersFor(ZfaContext context) async {
     final market = context.market;
-    final channelToken = _channelTokenFor(context);
+    final channelToken = channelTokenFor(context);
     final languageCode = market == null
         ? ''
         : vendureLanguageCodeFor(market.languageTag);
