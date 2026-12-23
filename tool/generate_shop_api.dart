@@ -13,7 +13,10 @@
 /// attached (the currency is the channel's), so it maps to `double` — the
 /// numeric wire type the hand-maintained vocabulary used before this tree.
 /// `ZfaMoney` cannot serve here: its boundary codec requires a
-/// `{amountMinor, currencyCode}` map Vendure never sends.
+/// `{amountMinor, currencyCode}` map Vendure never sends. A consumer that
+/// needs exact arithmetic bridges at the boundary through
+/// `lib/src/v8/vendure_money.dart` (`vendureMoneyToZfaMoney` /
+/// `zfaMoneyToVendureMinor`), which never rescales by the currency exponent.
 ///
 /// The checked-in `.zorphy.dart` parts are build_runner output; after this
 /// script runs, regenerate them with:
