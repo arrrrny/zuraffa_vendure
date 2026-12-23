@@ -87,10 +87,13 @@ failures in an `Err`, never as a raw exception.
 ### What the client does with your context
 
 - **`VendureChannelInterceptor`** reads the call's `ZfaContext.market` and
-  stamps `vendure-token`, `Accept-Language`, the API-key header and the App
-  Check header; it injects `languageCode` / `currencyCode` variables only when
-  the document declares them (an explicit caller value wins). The endpoint
-  carries the market language as its `languageCode` query parameter.
+  stamps `vendure-token` (resolved per market by
+  `VendureConfig.channelTokenResolver`, falling back to `channelToken`),
+  `Accept-Language`, `X-Country-Code`, `X-Currency-Code`, `X-Language-Code`
+  (the Vendure `LanguageCode` for the market tag), the API-key header and the
+  App Check header; it injects `languageCode` / `currencyCode` variables only
+  when the document declares them (an explicit caller value wins). The
+  endpoint carries the market language as its `languageCode` query parameter.
 - **`VendureSessionInterceptor`** replays `Authorization: Bearer <token>` and
   captures Vendure's rotating `vendure-auth-token` response header into the
   `SecureCredentialService`, publishing every change on
