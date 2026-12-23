@@ -44820,13 +44820,14 @@ class VendureCommerceUseCase
   field final void Function(O, ZfaContext)? onValue
   method execute(VendureCommerceIntent intent, ZfaContext ctx) -> Future<O>
 class VendureConfig
-  constructor VendureConfig.new({String? apiKey, String apiKeyHeaderKey = 'vendure-api-key', String appCheckHeaderName = 'X-Firebase-AppCheck', Future<String?> Function(ZfaContext)? appCheckTokenProvider, String? channelToken, String? defaultLanguageCode, required String endpoint, String sessionStorageKey = 'vendure.authToken', Duration timeout = const Duration(seconds: 30), String? wsEndpoint})
+  constructor VendureConfig.new({String? apiKey, String apiKeyHeaderKey = 'vendure-api-key', String appCheckHeaderName = 'X-Firebase-AppCheck', Future<String?> Function(ZfaContext)? appCheckTokenProvider, String? channelToken, String? Function(ZfaContext)? channelTokenResolver, String? defaultLanguageCode, required String endpoint, String sessionStorageKey = 'vendure.authToken', Duration timeout = const Duration(seconds: 30), String? wsEndpoint})
   field final Duration timeout
   field final Future<String?> Function(ZfaContext)? appCheckTokenProvider
   field final String apiKeyHeaderKey
   field final String appCheckHeaderName
   field final String endpoint
   field final String sessionStorageKey
+  field final String? Function(ZfaContext)? channelTokenResolver
   field final String? apiKey
   field final String? channelToken
   field final String? defaultLanguageCode
@@ -46759,6 +46760,8 @@ function vendureIntent
   vendureIntent(VendureCommerceOperation operation, {String? customDocument, String? idempotencyKey, VendureCommerceKind? kind, String? operationName, bool refresh = false, String? rootField, Map<String, Object?> variables = const {}}) -> VendureCommerceIntent
 function vendureIntentFromWire
   vendureIntentFromWire(Map<String, Object?> wire) -> VendureCommerceIntent
+function vendureLanguageCodeFor
+  vendureLanguageCodeFor(String languageTag) -> String
 function vendureMoneyToZfaMoney
   vendureMoneyToZfaMoney(num rawMinorUnits, String currencyCode) -> ZfaMoney
 function watchAsStream
@@ -47065,6 +47068,8 @@ getter verifyCustomerAccountOperation
   verifyCustomerAccountOperation -> GraphqlOperation<VerifyCustomerAccountVariables, VerifyCustomerAccountData>
 typedef VendureAppCheckTokenProvider
   alias Future<String?> Function(ZfaContext)
+typedef VendureChannelTokenResolver
+  alias String? Function(ZfaContext)
 typedef VendureCommercePayload
   alias Map<String, Object?>
 typedef VendureCurrencyPolicy

@@ -10,6 +10,14 @@ const ZfaMarketContext _europe = ZfaMarketContext(
   isRtl: false,
 );
 
+const ZfaMarketContext _turkey = ZfaMarketContext(
+  languageTag: 'tr-TR',
+  countryCode: 'TR',
+  currencyCode: 'TRY',
+  timeZoneId: 'Europe/Istanbul',
+  isRtl: false,
+);
+
 const VendureConfig _config = VendureConfig(
   endpoint: 'https://shop.example.com/shop-api',
   channelToken: 'channel-eu',
@@ -99,6 +107,103 @@ void main() {
 
       expect(first['Accept-Language'], 'de_AT');
       expect(second['Accept-Language'], 'fr_FR');
+    });
+
+    test('C8: the endpoint and variables carry the Vendure LanguageCode', () {
+      final turkey = ZfaContext.root(market: _turkey);
+
+      expect(_config.endpointFor(turkey).queryParameters['languageCode'], 'tr');
+      expect(
+        interceptor.variablesFor(
+          turkey,
+          r'query X($languageCode: LanguageCode) { x }',
+          const <String, Object?>{},
+        ),
+        <String, Object?>{'languageCode': 'tr'},
+      );
+    });
+
+    test(
+      'C9: stamps the country, currency and language market headers',
+      () async {
+        final headers = await interceptor.headersFor(context);
+
+        expect(headers['Accept-Language'], 'de_AT');
+        expect(headers['X-Country-Code'], 'AT');
+        expect(headers['X-Currency-Code'], 'EUR');
+        expect(headers['X-Language-Code'], 'de_AT');
+      },
+    );
+
+    test('C10: resolves the channel token per market, concurrently', () async {
+      final interceptor = VendureChannelInterceptor(
+        config: VendureConfig(
+          endpoint: 'https://shop.example.com/shop-api',
+          channelToken: 'channel-fallback',
+          channelTokenResolver: (context) =>
+              'channel-${context.market?.countryCode.toLowerCase()}',
+        ),
+      );
+      final contexts = <ZfaContext>[
+        ZfaContext.root(market: _europe),
+        ZfaContext.root(market: _turkey),
+        ZfaContext.root(
+          market: const ZfaMarketContext(
+            languageTag: 'pt-BR',
+            countryCode: 'BR',
+            currencyCode: 'BRL',
+            timeZoneId: 'America/Sao_Paulo',
+            isRtl: false,
+          ),
+        ),
+        ZfaContext.root(
+          market: const ZfaMarketContext(
+            languageTag: 'zh-Hant-TW',
+            countryCode: 'TW',
+            currencyCode: 'TWD',
+            timeZoneId: 'Asia/Taipei',
+            isRtl: false,
+          ),
+        ),
+      ];
+
+      final headers = await Future.wait(contexts.map(interceptor.headersFor));
+
+      expect(
+        headers.map((header) => header['vendure-token']).toList(),
+        <String>['channel-at', 'channel-tr', 'channel-br', 'channel-tw'],
+      );
+      expect(
+        headers.map((header) => header['X-Language-Code']).toList(),
+        <String>['de_AT', 'tr', 'pt_BR', 'zh_Hant'],
+      );
+    });
+
+    test('C11: the static channel token is the resolver fallback', () async {
+      final interceptor = VendureChannelInterceptor(
+        config: VendureConfig(
+          endpoint: 'https://shop.example.com/shop-api',
+          channelToken: 'channel-static',
+          channelTokenResolver: (context) =>
+              context.market?.countryCode == 'TR' ? 'channel-tr' : null,
+        ),
+      );
+
+      final turkey = await interceptor.headersFor(
+        ZfaContext.root(market: _turkey),
+      );
+      final europe = await interceptor.headersFor(context);
+      final empty = await VendureChannelInterceptor(
+        config: VendureConfig(
+          endpoint: 'https://shop.example.com/shop-api',
+          channelToken: 'channel-static',
+          channelTokenResolver: (context) => '',
+        ),
+      ).headersFor(context);
+
+      expect(turkey['vendure-token'], 'channel-tr');
+      expect(europe['vendure-token'], 'channel-static');
+      expect(empty['vendure-token'], 'channel-static');
     });
 
     test('C7: a throwing App Check provider is a typed failure', () async {
