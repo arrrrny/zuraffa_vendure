@@ -189,7 +189,10 @@ package:vendure/vendure.dart:
   vendureCustomIntent (function: VendureCommerceIntent Function({required String document, String? idempotencyKey, VendureCommerceKind kind = VendureCommerceKind.query, String? operationName, required String rootField, Map<String, Object?> variables = {}}))
   vendureIntent (function: VendureCommerceIntent Function(VendureCommerceOperation, {String? customDocument, String? idempotencyKey, VendureCommerceKind? kind, String? operationName, bool refresh = false, String? rootField, Map<String, Object?> variables = {}}))
   vendureIntentFromWire (function: VendureCommerceIntent Function(Map<String, Object?>))
+  vendureLanguageCodeFor (function: String Function(String))
+  vendureMoneyToZfaMoney (function: ZfaMoney Function(num, String))
   watchAsStream (function: Stream<T> Function<T>(ZfaWatch<T>, ZfaStore))
+  zfaMoneyToVendureMinor (function: int Function(ZfaMoney))
   $ActiveOrderResult (class extends Object, abstract):
     new (constructor: $ActiveOrderResult Function())
   $ActiveOrderResult$NoActiveOrderError (class extends Object implements $ActiveOrderResult, abstract):
@@ -43977,6 +43980,7 @@ package:vendure/vendure.dart:
   VendureChannelInterceptor (class extends Object implements ZfaMiddleware<VendureRequest, VendureResponse>, final):
     new (const constructor: VendureChannelInterceptor Function({required VendureConfig config}))
     config (getter: VendureConfig)
+    channelTokenFor (method: String? Function(ZfaContext))
     headersFor (method: Future<Map<String, String>> Function(ZfaContext))
     intercept (method: Future<Result<VendureResponse, AppFailure>> Function(VendureRequest, ZfaContext, Future<Result<VendureResponse, AppFailure>> Function(VendureRequest, ZfaContext)))
     variablesFor (method: Map<String, Object?> Function(ZfaContext, String, Map<String, Object?>))
@@ -43991,6 +43995,7 @@ package:vendure/vendure.dart:
     execute (method: Future<Result<GraphqlResponseEnvelope<TData>, AppFailure>> Function<TVariables, TData>(GraphqlOperation@1<TVariables, TData>, {required ZfaContext context, TVariables? variables}))
     restoreSession (method: Future<Result<void, AppFailure>> Function())
     subscribe (method: Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>> Function<TVariables, TData>(GraphqlOperation@1<TVariables, TData>, {required ZfaContext context, TVariables? variables}))
+    subscriptionConnectionParams (method: Future<Map<String, Object?>> Function())
   VendureCommerce (class extends Object, final):
     create (constructor: VendureCommerce Function({GraphqlPort? adminPort, ZfaFlightRecorder? flightRecorder, ZfaIdempotencyStore? idempotency, ZfaClock kernelClock = ZfaSystemClock(), List<ZfaMiddleware<VendureCommerceIntent, Map<String, Object?>>> middlewares = [], VendureOrderOutbox? outbox, required GraphqlPort port, VendureAuthSession? session, ZfaStore? store}))
     auth (getter: VendureAuth)
@@ -44138,12 +44143,13 @@ package:vendure/vendure.dart:
     operation (getter: VendureCommerceOperation)
     execute (method: Future<O> Function(VendureCommerceIntent, ZfaContext))
   VendureConfig (class extends Object, final):
-    new (const constructor: VendureConfig Function({String? apiKey, String apiKeyHeaderKey = 'vendure-api-key', String appCheckHeaderName = 'X-Firebase-AppCheck', Future<String?> Function(ZfaContext)? appCheckTokenProvider, String? channelToken, String? defaultLanguageCode, required String endpoint, String sessionStorageKey = 'vendure.authToken', Duration timeout = Duration(seconds: 30), String? wsEndpoint}))
+    new (const constructor: VendureConfig Function({String? apiKey, String apiKeyHeaderKey = 'vendure-api-key', String appCheckHeaderName = 'X-Firebase-AppCheck', Future<String?> Function(ZfaContext)? appCheckTokenProvider, String? channelToken, String? Function(ZfaContext)? channelTokenResolver, String? defaultLanguageCode, required String endpoint, String sessionStorageKey = 'vendure.authToken', Duration timeout = Duration(seconds: 30), String? wsEndpoint}))
     apiKey (getter: String?)
     apiKeyHeaderKey (getter: String)
     appCheckHeaderName (getter: String)
     appCheckTokenProvider (getter: Future<String?> Function(ZfaContext)?)
     channelToken (getter: String?)
+    channelTokenResolver (getter: String? Function(ZfaContext)?)
     defaultLanguageCode (getter: String?)
     endpoint (getter: String)
     sessionStorageKey (getter: String)
@@ -44186,7 +44192,7 @@ package:vendure/vendure.dart:
     read (method: Future<Result<String?, AppFailure>> Function(String))
     write (method: Future<Result<void, AppFailure>> Function(String, String))
   VendureModule (class extends ZfaModule, final):
-    new (constructor: VendureModule Function({required VendureConfig config, SecureCredentialService? credentialStore, Client? httpClient}))
+    new (constructor: VendureModule Function({required VendureConfig config, SecureCredentialService? credentialStore, Client? httpClient, Future<void> Function(VendureSessionState)? onSessionExpired}))
     client (getter: VendureClient)
     config (getter: VendureConfig)
     dependsOn (getter: Set<String>)
@@ -44260,9 +44266,10 @@ package:vendure/vendure.dart:
     statusCode (getter: int)
     toString (method: String Function())
   VendureSessionInterceptor (class extends Object implements ZfaMiddleware<VendureRequest, VendureResponse>, final):
-    new (constructor: VendureSessionInterceptor Function({required SecureCredentialService credentialStore, VendureSessionState initialState = VendureSessionState.guest(), required Object owner, String storageKey = 'vendure.authToken'}))
+    new (constructor: VendureSessionInterceptor Function({required SecureCredentialService credentialStore, VendureSessionState initialState = VendureSessionState.guest(), Future<void> Function(VendureSessionState)? onSessionExpired, required Object owner, String storageKey = 'vendure.authToken'}))
     authToken (getter: String?)
     credentialStore (getter: SecureCredentialService)
+    onSessionExpired (getter: Future<void> Function(VendureSessionState)?)
     state (getter: ZfaSignal<VendureSessionState>)
     storageKey (getter: String)
     capture (method: Future<Result<void, AppFailure>> Function(Map<String, String>))
@@ -45187,9 +45194,11 @@ package:vendure/vendure.dart:
     maybeWhen (method: T Function<T>({required T Function() orElse, T Function(VerifyCustomerAccountResultCurrentUser)? verifyCustomerAccountResultCurrentUser, T Function(VerifyCustomerAccountResultMissingPasswordError)? verifyCustomerAccountResultMissingPasswordError, T Function(VerifyCustomerAccountResultNativeAuthStrategyError)? verifyCustomerAccountResultNativeAuthStrategyError, T Function(VerifyCustomerAccountResultPasswordAlreadySetError)? verifyCustomerAccountResultPasswordAlreadySetError, T Function(VerifyCustomerAccountResultPasswordValidationError)? verifyCustomerAccountResultPasswordValidationError, T Function(VerifyCustomerAccountResultVerificationTokenExpiredError)? verifyCustomerAccountResultVerificationTokenExpiredError, T Function(VerifyCustomerAccountResultVerificationTokenInvalidError)? verifyCustomerAccountResultVerificationTokenInvalidError}))
     when (method: T Function<T>({required T Function(VerifyCustomerAccountResultCurrentUser) verifyCustomerAccountResultCurrentUser, required T Function(VerifyCustomerAccountResultMissingPasswordError) verifyCustomerAccountResultMissingPasswordError, required T Function(VerifyCustomerAccountResultNativeAuthStrategyError) verifyCustomerAccountResultNativeAuthStrategyError, required T Function(VerifyCustomerAccountResultPasswordAlreadySetError) verifyCustomerAccountResultPasswordAlreadySetError, required T Function(VerifyCustomerAccountResultPasswordValidationError) verifyCustomerAccountResultPasswordValidationError, required T Function(VerifyCustomerAccountResultVerificationTokenExpiredError) verifyCustomerAccountResultVerificationTokenExpiredError, required T Function(VerifyCustomerAccountResultVerificationTokenInvalidError) verifyCustomerAccountResultVerificationTokenInvalidError}))
   VendureAppCheckTokenProvider (type alias for Future<String?> Function(ZfaContext))
+  VendureChannelTokenResolver (type alias for String? Function(ZfaContext))
   VendureCommercePayload (type alias for Map<String, Object?>)
   VendureCurrencyPolicy (type alias for ({List<String> availableCurrencyCodes, String defaultCurrencyCode}))
   VendurePage (type alias<T> for ({List<T> items, int totalItems}))
+  VendureSessionExpiredCallback (type alias for Future<void> Function(VendureSessionState))
   VendureTaxRegion (type alias for ({bool enabled, String id, String name, double value, String? zoneName}))
 package:vendure/testing.dart:
   rootFieldOf (function: String? Function(String))
@@ -45284,7 +45293,10 @@ package:vendure/v8.dart:
   vendureCustomIntent (see above)
   vendureIntent (see above)
   vendureIntentFromWire (see above)
+  vendureLanguageCodeFor (see above)
+  vendureMoneyToZfaMoney (see above)
   watchAsStream (see above)
+  zfaMoneyToVendureMinor (see above)
   $QueuedOrderMutation (see above)
   $VendureCommerceIntent (see above)
   GraphqlOperation@2 (see above)
@@ -45335,9 +45347,11 @@ package:vendure/v8.dart:
   VendureSystem (see above)
   VendureCommerceIntentSemantics (see above)
   VendureAppCheckTokenProvider (see above)
+  VendureChannelTokenResolver (see above)
   VendureCommercePayload (see above)
   VendureCurrencyPolicy (see above)
   VendurePage (see above)
+  VendureSessionExpiredCallback (see above)
   VendureTaxRegion (see above)
 dart:async:
   Future (referenced)
@@ -45356,33 +45370,34 @@ dart:core:
   bool (referenced)
   double (referenced)
   int (referenced)
+  num (referenced)
 package:http/src/client.dart (^1.0.0):
   Client (referenced)
-package:zorphy_annotation/src/archetype_bases.dart (^3.11.1):
+package:zorphy_annotation/src/archetype_bases.dart (^3.11.2):
   ZorphyBoundedWireEncodable (referenced)
   ZorphyEntityBase (referenced)
   ZorphyIntentBase (referenced)
   ZorphyIntentDigestible (referenced)
   ZorphyUnionBase (referenced)
   ZorphyValueBase (referenced)
-package:zorphy_annotation/src/boundary.dart (^3.11.1):
+package:zorphy_annotation/src/boundary.dart (^3.11.2):
   ZorphyBoundaryResult (referenced)
-package:zorphy_annotation/src/lens.dart (^3.11.1):
+package:zorphy_annotation/src/lens.dart (^3.11.2):
   ZorphyLens (referenced)
-package:zorphy_annotation/src/patch.dart (^3.11.1):
+package:zorphy_annotation/src/patch.dart (^3.11.2):
   PatchValue (referenced)
   ZorphyPatch (referenced)
-package:zorphy_annotation/src/wire_codec_table.dart (^3.11.1):
+package:zorphy_annotation/src/wire_codec_table.dart (^3.11.2):
   ZorphyWireCodecTable (referenced)
-package:zorphy_annotation/src/zorphy_entity_descriptor.dart (^3.11.1):
+package:zorphy_annotation/src/zorphy_entity_descriptor.dart (^3.11.2):
   ZorphyEntityDescriptor (referenced)
   ZorphySingleKeyDescriptor (referenced)
   ZorphyValueDescriptor (referenced)
-package:zorphy_annotation/src/zorphy_field.dart (^3.11.1):
+package:zorphy_annotation/src/zorphy_field.dart (^3.11.2):
   ZorphyField (referenced)
-package:zorphy_annotation/src/zorphy_intent_descriptor.dart (^3.11.1):
+package:zorphy_annotation/src/zorphy_intent_descriptor.dart (^3.11.2):
   ZorphyIntentDescriptor (referenced)
-package:zorphy_annotation/src/zorphy_wire_mode.dart (^3.11.1):
+package:zorphy_annotation/src/zorphy_wire_mode.dart (^3.11.2):
   ZorphyWireMode (referenced)
 package:zuraffa_core/src/durable/idempotency/zfa_idempotency_store.dart (^8.0.0-dev.58):
   ZfaIdempotencyStore (referenced)
@@ -45409,6 +45424,8 @@ package:zuraffa_core/src/runtime/failure/app_failure.dart (^8.0.0-dev.58):
   AppFailure (referenced)
 package:zuraffa_core/src/runtime/failure/result.dart (^8.0.0-dev.58):
   Result (referenced)
+package:zuraffa_core/src/runtime/money/zfa_money.dart (^8.0.0-dev.58):
+  ZfaMoney (referenced)
 package:zuraffa_core/src/runtime/pipeline/zfa_middleware.dart (^8.0.0-dev.58):
   ZfaMiddleware (referenced)
 package:zuraffa_core/src/runtime/pipeline/zfa_resilience_middlewares.dart (^8.0.0-dev.58):
@@ -45420,9 +45437,9 @@ package:zuraffa_core/src/runtime/signals/zfa_signals.dart (^8.0.0-dev.58):
 package:zuraffa_core/src/runtime/usecase/zfa_usecase.dart (^8.0.0-dev.58):
   ZfaStreamUseCase (referenced)
   ZfaUseCase (referenced)
-package:zuraffa_graphql/src/operation/graphql_operation.dart (^8.0.0-dev.61):
+package:zuraffa_graphql/src/operation/graphql_operation.dart (^8.0.0-dev.63):
   GraphqlOperation@1 (referenced)
-package:zuraffa_graphql/src/port/graphql_port.dart (^8.0.0-dev.61):
+package:zuraffa_graphql/src/port/graphql_port.dart (^8.0.0-dev.63):
   GraphqlPort (referenced)
-package:zuraffa_graphql/src/wire/graphql_response.dart (^8.0.0-dev.61):
+package:zuraffa_graphql/src/wire/graphql_response.dart (^8.0.0-dev.63):
   GraphqlResponseEnvelope (referenced)
