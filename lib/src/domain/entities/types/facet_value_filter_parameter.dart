@@ -7,8 +7,8 @@ part 'facet_value_filter_parameter.zorphy.dart';
 
 @ZorphyValue()
 abstract class $FacetValueFilterParameter {
-  List<$FacetValueFilterParameter?>? get and;
-  List<$FacetValueFilterParameter?>? get or;
+  List<$FacetValueFilterParameter>? get and;
+  List<$FacetValueFilterParameter>? get or;
   $StringOperators? get code;
   $DateOperators? get createdAt;
   $IDOperators? get facetId;
