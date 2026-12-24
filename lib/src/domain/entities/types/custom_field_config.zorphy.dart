@@ -3,7 +3,10 @@ part of 'custom_field_config.dart';
 
 // ignore_for_file: type=lint
 sealed class CustomFieldConfig
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        CustomFieldConfigGraphqlWire {
   const CustomFieldConfig();
 
   static const String booleanCustomFieldConfigPointer =

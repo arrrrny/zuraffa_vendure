@@ -3,7 +3,10 @@ part of 'transition_order_to_state_result.dart';
 
 // ignore_for_file: type=lint
 sealed class TransitionOrderToStateResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        TransitionOrderToStateResultGraphqlWire {
   const TransitionOrderToStateResult();
 
   static const String orderPointer = '/order';

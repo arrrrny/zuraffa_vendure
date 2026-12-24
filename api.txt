@@ -774,12 +774,52 @@ class $GetActiveChannelDataActiveChannelDefaultShippingZone
   constructor $GetActiveChannelDataActiveChannelDefaultShippingZone.new()
   field DateTime createdAt
   field DateTime updatedAt
+  field List<$GetActiveChannelDataActiveChannelDefaultShippingZoneMembers> members
+  field String id
+  field String name
+class $GetActiveChannelDataActiveChannelDefaultShippingZoneMembers
+  constructor $GetActiveChannelDataActiveChannelDefaultShippingZoneMembers.new()
+  field DateTime createdAt
+  field DateTime updatedAt
+  field LanguageCode languageCode
+  field List<$GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations> translations
+  field String code
+  field String id
+  field String name
+  field String type
+  field String? parentId
+  field bool enabled
+class $GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations
+  constructor $GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations.new()
+  field DateTime createdAt
+  field DateTime updatedAt
+  field LanguageCode languageCode
   field String id
   field String name
 class $GetActiveChannelDataActiveChannelDefaultTaxZone
   constructor $GetActiveChannelDataActiveChannelDefaultTaxZone.new()
   field DateTime createdAt
   field DateTime updatedAt
+  field List<$GetActiveChannelDataActiveChannelDefaultTaxZoneMembers> members
+  field String id
+  field String name
+class $GetActiveChannelDataActiveChannelDefaultTaxZoneMembers
+  constructor $GetActiveChannelDataActiveChannelDefaultTaxZoneMembers.new()
+  field DateTime createdAt
+  field DateTime updatedAt
+  field LanguageCode languageCode
+  field List<$GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations> translations
+  field String code
+  field String id
+  field String name
+  field String type
+  field String? parentId
+  field bool enabled
+class $GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations
+  constructor $GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations.new()
+  field DateTime createdAt
+  field DateTime updatedAt
+  field LanguageCode languageCode
   field String id
   field String name
 class $GetActiveChannelDataActiveChannelSeller
@@ -5137,12 +5177,12 @@ class $SearchResult
   constructor $SearchResult.new()
   field $SearchResultAsset? productAsset
   field $SearchResultAsset? productVariantAsset
-  field $SearchResultPrice price
-  field $SearchResultPrice priceWithTax
   field CurrencyCode currencyCode
   field List<String> collectionIds
   field List<String> facetIds
   field List<String> facetValueIds
+  field SearchResultPrice price
+  field SearchResultPrice priceWithTax
   field String description
   field String productId
   field String productName
@@ -5851,6 +5891,10 @@ class ActiveOrderResult
   method static resolvePath(String pointer) -> ZorphyLens<ActiveOrderResult, Object?>?
   method toJson() -> Map<String, dynamic>
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class ActiveOrderResultGraphqlWire
+  constructor ActiveOrderResultGraphqlWire.new()
+  method static fromWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<ActiveOrderResultGraphqlWire>
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class ActiveOrderResultMockData
   method static list({int count = 10}) -> List<ActiveOrderResult>
   method static maybeSingle({int depth = 0, int seed = 0}) -> ActiveOrderResult?
@@ -6019,6 +6063,10 @@ class AddPaymentToOrderResult
   method static fromWire(Map<String, Object?> raw, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<AddPaymentToOrderResult>
   method static resolvePath(String pointer) -> ZorphyLens<AddPaymentToOrderResult, Object?>?
   method toJson() -> Map<String, dynamic>
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class AddPaymentToOrderResultGraphqlWire
+  constructor AddPaymentToOrderResultGraphqlWire.new()
+  method static fromWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<AddPaymentToOrderResultGraphqlWire>
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class AddPaymentToOrderResultIneligiblePaymentMethodError
   constructor AddPaymentToOrderResultIneligiblePaymentMethodError.fromTrusted({required IneligiblePaymentMethodError ineligiblePaymentMethodError})
@@ -6657,6 +6705,10 @@ class ApplyCouponCodeResultCouponCodeLimitErrorMockData
   method static list({int count = 10}) -> List<ApplyCouponCodeResultCouponCodeLimitError>
   method static maybeSingle({int depth = 0, int seed = 0}) -> ApplyCouponCodeResultCouponCodeLimitError?
   method static single({int depth = 0, int seed = 0}) -> ApplyCouponCodeResultCouponCodeLimitError
+class ApplyCouponCodeResultGraphqlWire
+  constructor ApplyCouponCodeResultGraphqlWire.new()
+  method static fromWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<ApplyCouponCodeResultGraphqlWire>
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class ApplyCouponCodeResultMockData
   method static list({int count = 10}) -> List<ApplyCouponCodeResult>
   method static maybeSingle({int depth = 0, int seed = 0}) -> ApplyCouponCodeResult?
@@ -7076,6 +7128,10 @@ class AuthenticationResultCurrentUserMockData
   method static list({int count = 10}) -> List<AuthenticationResultCurrentUser>
   method static maybeSingle({int depth = 0, int seed = 0}) -> AuthenticationResultCurrentUser?
   method static single({int depth = 0, int seed = 0}) -> AuthenticationResultCurrentUser
+class AuthenticationResultGraphqlWire
+  constructor AuthenticationResultGraphqlWire.new()
+  method static fromWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<AuthenticationResultGraphqlWire>
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class AuthenticationResultInvalidCredentialsError
   constructor AuthenticationResultInvalidCredentialsError.fromTrusted({required InvalidCredentialsError invalidCredentialsError})
   field AuthenticationResultInvalidCredentialsErrorCopyWith copyWith
@@ -9564,6 +9620,10 @@ class CustomFieldConfigFloatCustomFieldConfigMockData
   method static list({int count = 10}) -> List<CustomFieldConfigFloatCustomFieldConfig>
   method static maybeSingle({int depth = 0, int seed = 0}) -> CustomFieldConfigFloatCustomFieldConfig?
   method static single({int depth = 0, int seed = 0}) -> CustomFieldConfigFloatCustomFieldConfig
+class CustomFieldConfigGraphqlWire
+  constructor CustomFieldConfigGraphqlWire.new()
+  method static fromWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<CustomFieldConfigGraphqlWire>
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class CustomFieldConfigIntCustomFieldConfig
   constructor CustomFieldConfigIntCustomFieldConfig.fromTrusted({required IntCustomFieldConfig intCustomFieldConfig})
   field CustomFieldConfigIntCustomFieldConfigCopyWith copyWith
@@ -11652,16 +11712,18 @@ class GetActiveChannelDataActiveChannelCopyWith
   constructor GetActiveChannelDataActiveChannelCopyWith.new()
   method call({List<CurrencyCode>? availableCurrencyCodes, List<LanguageCode>? availableLanguageCodes, String? code, DateTime? createdAt, CurrencyCode? currencyCode, CurrencyCode? defaultCurrencyCode, LanguageCode? defaultLanguageCode, GetActiveChannelDataActiveChannelDefaultShippingZone? defaultShippingZone, GetActiveChannelDataActiveChannelDefaultTaxZone? defaultTaxZone, String? id, int? outOfStockThreshold, bool? pricesIncludeTax, GetActiveChannelDataActiveChannelSeller? seller, String? token, bool? trackInventory, DateTime? updatedAt}) -> GetActiveChannelDataActiveChannel
 class GetActiveChannelDataActiveChannelDefaultShippingZone
-  constructor GetActiveChannelDataActiveChannelDefaultShippingZone.fromTrusted({required DateTime createdAt, required String id, required String name, required DateTime updatedAt})
+  constructor GetActiveChannelDataActiveChannelDefaultShippingZone.fromTrusted({required DateTime createdAt, required String id, required List<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers> members, required String name, required DateTime updatedAt})
   field GetActiveChannelDataActiveChannelDefaultShippingZoneCopyWith copyWith
   field final DateTime createdAt
   field final DateTime updatedAt
+  field final List<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers> members
   field final String id
   field final String name
   field int hashCode
   field static GetActiveChannelDataActiveChannelDefaultShippingZoneLenses lenses
   field static String createdAtPointer
   field static String idPointer
+  field static String membersPointer
   field static String namePointer
   field static String updatedAtPointer
   field static ZorphyValueDescriptor<GetActiveChannelDataActiveChannelDefaultShippingZone> descriptor
@@ -11674,11 +11736,12 @@ class GetActiveChannelDataActiveChannelDefaultShippingZone
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class GetActiveChannelDataActiveChannelDefaultShippingZoneCopyWith
   constructor GetActiveChannelDataActiveChannelDefaultShippingZoneCopyWith.new()
-  method call({DateTime? createdAt, String? id, String? name, DateTime? updatedAt}) -> GetActiveChannelDataActiveChannelDefaultShippingZone
+  method call({DateTime? createdAt, String? id, List<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers>? members, String? name, DateTime? updatedAt}) -> GetActiveChannelDataActiveChannelDefaultShippingZone
 class GetActiveChannelDataActiveChannelDefaultShippingZoneFields
   constructor GetActiveChannelDataActiveChannelDefaultShippingZoneFields.new()
   field static ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZone, DateTime> createdAt
   field static ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZone, DateTime> updatedAt
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZone, List<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers>> members
   field static ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZone, String> id
   field static ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZone, String> name
   field static final List<ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZone, Object?>> all
@@ -11686,23 +11749,136 @@ class GetActiveChannelDataActiveChannelDefaultShippingZoneLenses
   constructor GetActiveChannelDataActiveChannelDefaultShippingZoneLenses.new()
   field ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZone, DateTime> createdAt
   field ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZone, DateTime> updatedAt
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZone, List<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers>> members
   field ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZone, String> id
   field ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZone, String> name
+class GetActiveChannelDataActiveChannelDefaultShippingZoneMembers
+  constructor GetActiveChannelDataActiveChannelDefaultShippingZoneMembers.fromTrusted({required String code, required DateTime createdAt, required bool enabled, required String id, required LanguageCode languageCode, required String name, String? parentId, required List<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations> translations, required String type, required DateTime updatedAt})
+  field GetActiveChannelDataActiveChannelDefaultShippingZoneMembersCopyWith copyWith
+  field final DateTime createdAt
+  field final DateTime updatedAt
+  field final LanguageCode languageCode
+  field final List<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations> translations
+  field final String code
+  field final String id
+  field final String name
+  field final String type
+  field final String? parentId
+  field final bool enabled
+  field int hashCode
+  field static GetActiveChannelDataActiveChannelDefaultShippingZoneMembersLenses lenses
+  field static String codePointer
+  field static String createdAtPointer
+  field static String enabledPointer
+  field static String idPointer
+  field static String languageCodePointer
+  field static String namePointer
+  field static String parentIdPointer
+  field static String translationsPointer
+  field static String typePointer
+  field static String updatedAtPointer
+  field static ZorphyValueDescriptor<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers> descriptor
+  method ==(Object other) -> bool
+  method static fromJson(Map<String, dynamic> json) -> ZorphyBoundaryResult<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers>
+  method static fromWire(Map<String, Object?> raw, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers>
+  method static resolvePath(String pointer) -> ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, Object?>?
+  method toJson() -> Map<String, dynamic>
+  method toString() -> String
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class GetActiveChannelDataActiveChannelDefaultShippingZoneMembersCopyWith
+  constructor GetActiveChannelDataActiveChannelDefaultShippingZoneMembersCopyWith.new()
+  method call({String? code, DateTime? createdAt, bool? enabled, String? id, LanguageCode? languageCode, String? name, String? parentId, List<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations>? translations, String? type, DateTime? updatedAt}) -> GetActiveChannelDataActiveChannelDefaultShippingZoneMembers
+class GetActiveChannelDataActiveChannelDefaultShippingZoneMembersFields
+  constructor GetActiveChannelDataActiveChannelDefaultShippingZoneMembersFields.new()
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, DateTime> createdAt
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, DateTime> updatedAt
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, LanguageCode> languageCode
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, List<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations>> translations
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, String> code
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, String> id
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, String> name
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, String> type
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, String?> parentId
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, bool> enabled
+  field static final List<ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, Object?>> all
+class GetActiveChannelDataActiveChannelDefaultShippingZoneMembersLenses
+  constructor GetActiveChannelDataActiveChannelDefaultShippingZoneMembersLenses.new()
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, DateTime> createdAt
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, DateTime> updatedAt
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, LanguageCode> languageCode
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, List<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations>> translations
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, String> code
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, String> id
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, String> name
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, String> type
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, String?> parentId
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers, bool> enabled
+class GetActiveChannelDataActiveChannelDefaultShippingZoneMembersMockData
+  method static list({int count = 10}) -> List<GetActiveChannelDataActiveChannelDefaultShippingZoneMembers>
+  method static maybeSingle({int depth = 0, int seed = 0}) -> GetActiveChannelDataActiveChannelDefaultShippingZoneMembers?
+  method static single({int depth = 0, int seed = 0}) -> GetActiveChannelDataActiveChannelDefaultShippingZoneMembers
+class GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations
+  constructor GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations.fromTrusted({required DateTime createdAt, required String id, required LanguageCode languageCode, required String name, required DateTime updatedAt})
+  field GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslationsCopyWith copyWith
+  field final DateTime createdAt
+  field final DateTime updatedAt
+  field final LanguageCode languageCode
+  field final String id
+  field final String name
+  field int hashCode
+  field static GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslationsLenses lenses
+  field static String createdAtPointer
+  field static String idPointer
+  field static String languageCodePointer
+  field static String namePointer
+  field static String updatedAtPointer
+  field static ZorphyValueDescriptor<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations> descriptor
+  method ==(Object other) -> bool
+  method static fromJson(Map<String, dynamic> json) -> ZorphyBoundaryResult<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations>
+  method static fromWire(Map<String, Object?> raw, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations>
+  method static resolvePath(String pointer) -> ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations, Object?>?
+  method toJson() -> Map<String, dynamic>
+  method toString() -> String
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslationsCopyWith
+  constructor GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslationsCopyWith.new()
+  method call({DateTime? createdAt, String? id, LanguageCode? languageCode, String? name, DateTime? updatedAt}) -> GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations
+class GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslationsFields
+  constructor GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslationsFields.new()
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations, DateTime> createdAt
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations, DateTime> updatedAt
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations, LanguageCode> languageCode
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations, String> id
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations, String> name
+  field static final List<ZorphyField<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations, Object?>> all
+class GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslationsLenses
+  constructor GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslationsLenses.new()
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations, DateTime> createdAt
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations, DateTime> updatedAt
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations, LanguageCode> languageCode
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations, String> id
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations, String> name
+class GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslationsMockData
+  method static list({int count = 10}) -> List<GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations>
+  method static maybeSingle({int depth = 0, int seed = 0}) -> GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations?
+  method static single({int depth = 0, int seed = 0}) -> GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations
 class GetActiveChannelDataActiveChannelDefaultShippingZoneMockData
   method static list({int count = 10}) -> List<GetActiveChannelDataActiveChannelDefaultShippingZone>
   method static maybeSingle({int depth = 0, int seed = 0}) -> GetActiveChannelDataActiveChannelDefaultShippingZone?
   method static single({int depth = 0, int seed = 0}) -> GetActiveChannelDataActiveChannelDefaultShippingZone
 class GetActiveChannelDataActiveChannelDefaultTaxZone
-  constructor GetActiveChannelDataActiveChannelDefaultTaxZone.fromTrusted({required DateTime createdAt, required String id, required String name, required DateTime updatedAt})
+  constructor GetActiveChannelDataActiveChannelDefaultTaxZone.fromTrusted({required DateTime createdAt, required String id, required List<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers> members, required String name, required DateTime updatedAt})
   field GetActiveChannelDataActiveChannelDefaultTaxZoneCopyWith copyWith
   field final DateTime createdAt
   field final DateTime updatedAt
+  field final List<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers> members
   field final String id
   field final String name
   field int hashCode
   field static GetActiveChannelDataActiveChannelDefaultTaxZoneLenses lenses
   field static String createdAtPointer
   field static String idPointer
+  field static String membersPointer
   field static String namePointer
   field static String updatedAtPointer
   field static ZorphyValueDescriptor<GetActiveChannelDataActiveChannelDefaultTaxZone> descriptor
@@ -11715,11 +11891,12 @@ class GetActiveChannelDataActiveChannelDefaultTaxZone
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class GetActiveChannelDataActiveChannelDefaultTaxZoneCopyWith
   constructor GetActiveChannelDataActiveChannelDefaultTaxZoneCopyWith.new()
-  method call({DateTime? createdAt, String? id, String? name, DateTime? updatedAt}) -> GetActiveChannelDataActiveChannelDefaultTaxZone
+  method call({DateTime? createdAt, String? id, List<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers>? members, String? name, DateTime? updatedAt}) -> GetActiveChannelDataActiveChannelDefaultTaxZone
 class GetActiveChannelDataActiveChannelDefaultTaxZoneFields
   constructor GetActiveChannelDataActiveChannelDefaultTaxZoneFields.new()
   field static ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZone, DateTime> createdAt
   field static ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZone, DateTime> updatedAt
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZone, List<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers>> members
   field static ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZone, String> id
   field static ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZone, String> name
   field static final List<ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZone, Object?>> all
@@ -11727,8 +11904,119 @@ class GetActiveChannelDataActiveChannelDefaultTaxZoneLenses
   constructor GetActiveChannelDataActiveChannelDefaultTaxZoneLenses.new()
   field ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZone, DateTime> createdAt
   field ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZone, DateTime> updatedAt
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZone, List<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers>> members
   field ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZone, String> id
   field ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZone, String> name
+class GetActiveChannelDataActiveChannelDefaultTaxZoneMembers
+  constructor GetActiveChannelDataActiveChannelDefaultTaxZoneMembers.fromTrusted({required String code, required DateTime createdAt, required bool enabled, required String id, required LanguageCode languageCode, required String name, String? parentId, required List<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations> translations, required String type, required DateTime updatedAt})
+  field GetActiveChannelDataActiveChannelDefaultTaxZoneMembersCopyWith copyWith
+  field final DateTime createdAt
+  field final DateTime updatedAt
+  field final LanguageCode languageCode
+  field final List<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations> translations
+  field final String code
+  field final String id
+  field final String name
+  field final String type
+  field final String? parentId
+  field final bool enabled
+  field int hashCode
+  field static GetActiveChannelDataActiveChannelDefaultTaxZoneMembersLenses lenses
+  field static String codePointer
+  field static String createdAtPointer
+  field static String enabledPointer
+  field static String idPointer
+  field static String languageCodePointer
+  field static String namePointer
+  field static String parentIdPointer
+  field static String translationsPointer
+  field static String typePointer
+  field static String updatedAtPointer
+  field static ZorphyValueDescriptor<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers> descriptor
+  method ==(Object other) -> bool
+  method static fromJson(Map<String, dynamic> json) -> ZorphyBoundaryResult<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers>
+  method static fromWire(Map<String, Object?> raw, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers>
+  method static resolvePath(String pointer) -> ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, Object?>?
+  method toJson() -> Map<String, dynamic>
+  method toString() -> String
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class GetActiveChannelDataActiveChannelDefaultTaxZoneMembersCopyWith
+  constructor GetActiveChannelDataActiveChannelDefaultTaxZoneMembersCopyWith.new()
+  method call({String? code, DateTime? createdAt, bool? enabled, String? id, LanguageCode? languageCode, String? name, String? parentId, List<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations>? translations, String? type, DateTime? updatedAt}) -> GetActiveChannelDataActiveChannelDefaultTaxZoneMembers
+class GetActiveChannelDataActiveChannelDefaultTaxZoneMembersFields
+  constructor GetActiveChannelDataActiveChannelDefaultTaxZoneMembersFields.new()
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, DateTime> createdAt
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, DateTime> updatedAt
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, LanguageCode> languageCode
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, List<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations>> translations
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, String> code
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, String> id
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, String> name
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, String> type
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, String?> parentId
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, bool> enabled
+  field static final List<ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, Object?>> all
+class GetActiveChannelDataActiveChannelDefaultTaxZoneMembersLenses
+  constructor GetActiveChannelDataActiveChannelDefaultTaxZoneMembersLenses.new()
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, DateTime> createdAt
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, DateTime> updatedAt
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, LanguageCode> languageCode
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, List<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations>> translations
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, String> code
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, String> id
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, String> name
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, String> type
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, String?> parentId
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers, bool> enabled
+class GetActiveChannelDataActiveChannelDefaultTaxZoneMembersMockData
+  method static list({int count = 10}) -> List<GetActiveChannelDataActiveChannelDefaultTaxZoneMembers>
+  method static maybeSingle({int depth = 0, int seed = 0}) -> GetActiveChannelDataActiveChannelDefaultTaxZoneMembers?
+  method static single({int depth = 0, int seed = 0}) -> GetActiveChannelDataActiveChannelDefaultTaxZoneMembers
+class GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations
+  constructor GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations.fromTrusted({required DateTime createdAt, required String id, required LanguageCode languageCode, required String name, required DateTime updatedAt})
+  field GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslationsCopyWith copyWith
+  field final DateTime createdAt
+  field final DateTime updatedAt
+  field final LanguageCode languageCode
+  field final String id
+  field final String name
+  field int hashCode
+  field static GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslationsLenses lenses
+  field static String createdAtPointer
+  field static String idPointer
+  field static String languageCodePointer
+  field static String namePointer
+  field static String updatedAtPointer
+  field static ZorphyValueDescriptor<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations> descriptor
+  method ==(Object other) -> bool
+  method static fromJson(Map<String, dynamic> json) -> ZorphyBoundaryResult<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations>
+  method static fromWire(Map<String, Object?> raw, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations>
+  method static resolvePath(String pointer) -> ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations, Object?>?
+  method toJson() -> Map<String, dynamic>
+  method toString() -> String
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslationsCopyWith
+  constructor GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslationsCopyWith.new()
+  method call({DateTime? createdAt, String? id, LanguageCode? languageCode, String? name, DateTime? updatedAt}) -> GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations
+class GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslationsFields
+  constructor GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslationsFields.new()
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations, DateTime> createdAt
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations, DateTime> updatedAt
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations, LanguageCode> languageCode
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations, String> id
+  field static ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations, String> name
+  field static final List<ZorphyField<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations, Object?>> all
+class GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslationsLenses
+  constructor GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslationsLenses.new()
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations, DateTime> createdAt
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations, DateTime> updatedAt
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations, LanguageCode> languageCode
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations, String> id
+  field ZorphyLens<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations, String> name
+class GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslationsMockData
+  method static list({int count = 10}) -> List<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations>
+  method static maybeSingle({int depth = 0, int seed = 0}) -> GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations?
+  method static single({int depth = 0, int seed = 0}) -> GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations
 class GetActiveChannelDataActiveChannelDefaultTaxZoneMockData
   method static list({int count = 10}) -> List<GetActiveChannelDataActiveChannelDefaultTaxZone>
   method static maybeSingle({int depth = 0, int seed = 0}) -> GetActiveChannelDataActiveChannelDefaultTaxZone?
@@ -29947,6 +30235,10 @@ class NativeAuthenticationResultCurrentUserMockData
   method static list({int count = 10}) -> List<NativeAuthenticationResultCurrentUser>
   method static maybeSingle({int depth = 0, int seed = 0}) -> NativeAuthenticationResultCurrentUser?
   method static single({int depth = 0, int seed = 0}) -> NativeAuthenticationResultCurrentUser
+class NativeAuthenticationResultGraphqlWire
+  constructor NativeAuthenticationResultGraphqlWire.new()
+  method static fromWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<NativeAuthenticationResultGraphqlWire>
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class NativeAuthenticationResultInvalidCredentialsError
   constructor NativeAuthenticationResultInvalidCredentialsError.fromTrusted({required InvalidCredentialsError invalidCredentialsError})
   field NativeAuthenticationResultInvalidCredentialsErrorCopyWith copyWith
@@ -34136,6 +34428,10 @@ class RefreshCustomerVerificationResult
   method static resolvePath(String pointer) -> ZorphyLens<RefreshCustomerVerificationResult, Object?>?
   method toJson() -> Map<String, dynamic>
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class RefreshCustomerVerificationResultGraphqlWire
+  constructor RefreshCustomerVerificationResultGraphqlWire.new()
+  method static fromWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<RefreshCustomerVerificationResultGraphqlWire>
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class RefreshCustomerVerificationResultMockData
   method static list({int count = 10}) -> List<RefreshCustomerVerificationResult>
   method static maybeSingle({int depth = 0, int seed = 0}) -> RefreshCustomerVerificationResult?
@@ -34619,6 +34915,10 @@ class RegisterCustomerAccountResult
   method static fromWire(Map<String, Object?> raw, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<RegisterCustomerAccountResult>
   method static resolvePath(String pointer) -> ZorphyLens<RegisterCustomerAccountResult, Object?>?
   method toJson() -> Map<String, dynamic>
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class RegisterCustomerAccountResultGraphqlWire
+  constructor RegisterCustomerAccountResultGraphqlWire.new()
+  method static fromWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<RegisterCustomerAccountResultGraphqlWire>
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class RegisterCustomerAccountResultMissingPasswordError
   constructor RegisterCustomerAccountResultMissingPasswordError.fromTrusted({required MissingPasswordError missingPasswordError})
@@ -37789,6 +38089,10 @@ class RemoveOrderItemsResult
   method static resolvePath(String pointer) -> ZorphyLens<RemoveOrderItemsResult, Object?>?
   method toJson() -> Map<String, dynamic>
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class RemoveOrderItemsResultGraphqlWire
+  constructor RemoveOrderItemsResultGraphqlWire.new()
+  method static fromWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<RemoveOrderItemsResultGraphqlWire>
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class RemoveOrderItemsResultMockData
   method static list({int count = 10}) -> List<RemoveOrderItemsResult>
   method static maybeSingle({int depth = 0, int seed = 0}) -> RemoveOrderItemsResult?
@@ -37948,6 +38252,10 @@ class RequestPasswordResetResult
   method static fromWire(Map<String, Object?> raw, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<RequestPasswordResetResult>
   method static resolvePath(String pointer) -> ZorphyLens<RequestPasswordResetResult, Object?>?
   method toJson() -> Map<String, dynamic>
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class RequestPasswordResetResultGraphqlWire
+  constructor RequestPasswordResetResultGraphqlWire.new()
+  method static fromWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<RequestPasswordResetResultGraphqlWire>
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class RequestPasswordResetResultMockData
   method static list({int count = 10}) -> List<RequestPasswordResetResult>
@@ -38111,6 +38419,10 @@ class RequestUpdateCustomerEmailAddressResultEmailAddressConflictErrorMockData
   method static list({int count = 10}) -> List<RequestUpdateCustomerEmailAddressResultEmailAddressConflictError>
   method static maybeSingle({int depth = 0, int seed = 0}) -> RequestUpdateCustomerEmailAddressResultEmailAddressConflictError?
   method static single({int depth = 0, int seed = 0}) -> RequestUpdateCustomerEmailAddressResultEmailAddressConflictError
+class RequestUpdateCustomerEmailAddressResultGraphqlWire
+  constructor RequestUpdateCustomerEmailAddressResultGraphqlWire.new()
+  method static fromWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<RequestUpdateCustomerEmailAddressResultGraphqlWire>
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class RequestUpdateCustomerEmailAddressResultInvalidCredentialsError
   constructor RequestUpdateCustomerEmailAddressResultInvalidCredentialsError.fromTrusted({required InvalidCredentialsError invalidCredentialsError})
   field RequestUpdateCustomerEmailAddressResultInvalidCredentialsErrorCopyWith copyWith
@@ -38308,6 +38620,10 @@ class ResetPasswordResultCurrentUserMockData
   method static list({int count = 10}) -> List<ResetPasswordResultCurrentUser>
   method static maybeSingle({int depth = 0, int seed = 0}) -> ResetPasswordResultCurrentUser?
   method static single({int depth = 0, int seed = 0}) -> ResetPasswordResultCurrentUser
+class ResetPasswordResultGraphqlWire
+  constructor ResetPasswordResultGraphqlWire.new()
+  method static fromWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<ResetPasswordResultGraphqlWire>
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class ResetPasswordResultMockData
   method static list({int count = 10}) -> List<ResetPasswordResult>
   method static maybeSingle({int depth = 0, int seed = 0}) -> ResetPasswordResult?
@@ -39990,6 +40306,10 @@ class SearchResultPrice
   method static resolvePath(String pointer) -> ZorphyLens<SearchResultPrice, Object?>?
   method toJson() -> Map<String, dynamic>
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class SearchResultPriceGraphqlWire
+  constructor SearchResultPriceGraphqlWire.new()
+  method static fromWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<SearchResultPriceGraphqlWire>
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class SearchResultPriceMockData
   method static list({int count = 10}) -> List<SearchResultPrice>
   method static maybeSingle({int depth = 0, int seed = 0}) -> SearchResultPrice?
@@ -40369,6 +40689,10 @@ class SetCustomerForOrderResultEmailAddressConflictErrorMockData
   method static list({int count = 10}) -> List<SetCustomerForOrderResultEmailAddressConflictError>
   method static maybeSingle({int depth = 0, int seed = 0}) -> SetCustomerForOrderResultEmailAddressConflictError?
   method static single({int depth = 0, int seed = 0}) -> SetCustomerForOrderResultEmailAddressConflictError
+class SetCustomerForOrderResultGraphqlWire
+  constructor SetCustomerForOrderResultGraphqlWire.new()
+  method static fromWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<SetCustomerForOrderResultGraphqlWire>
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class SetCustomerForOrderResultGuestCheckoutError
   constructor SetCustomerForOrderResultGuestCheckoutError.fromTrusted({required GuestCheckoutError guestCheckoutError})
   field SetCustomerForOrderResultGuestCheckoutErrorCopyWith copyWith
@@ -40646,6 +40970,10 @@ class SetOrderShippingMethodResult
   method static fromWire(Map<String, Object?> raw, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<SetOrderShippingMethodResult>
   method static resolvePath(String pointer) -> ZorphyLens<SetOrderShippingMethodResult, Object?>?
   method toJson() -> Map<String, dynamic>
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class SetOrderShippingMethodResultGraphqlWire
+  constructor SetOrderShippingMethodResultGraphqlWire.new()
+  method static fromWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<SetOrderShippingMethodResultGraphqlWire>
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class SetOrderShippingMethodResultIneligibleShippingMethodError
   constructor SetOrderShippingMethodResultIneligibleShippingMethodError.fromTrusted({required IneligibleShippingMethodError ineligibleShippingMethodError})
@@ -41987,6 +42315,10 @@ class TransitionOrderToStateResult
   method static resolvePath(String pointer) -> ZorphyLens<TransitionOrderToStateResult, Object?>?
   method toJson() -> Map<String, dynamic>
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class TransitionOrderToStateResultGraphqlWire
+  constructor TransitionOrderToStateResultGraphqlWire.new()
+  method static fromWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<TransitionOrderToStateResultGraphqlWire>
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class TransitionOrderToStateResultMockData
   method static list({int count = 10}) -> List<TransitionOrderToStateResult>
   method static maybeSingle({int depth = 0, int seed = 0}) -> TransitionOrderToStateResult?
@@ -42569,6 +42901,10 @@ class UpdateCustomerEmailAddressResult
   method static resolvePath(String pointer) -> ZorphyLens<UpdateCustomerEmailAddressResult, Object?>?
   method toJson() -> Map<String, dynamic>
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class UpdateCustomerEmailAddressResultGraphqlWire
+  constructor UpdateCustomerEmailAddressResultGraphqlWire.new()
+  method static fromWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<UpdateCustomerEmailAddressResultGraphqlWire>
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class UpdateCustomerEmailAddressResultIdentifierChangeTokenExpiredError
   constructor UpdateCustomerEmailAddressResultIdentifierChangeTokenExpiredError.fromTrusted({required IdentifierChangeTokenExpiredError identifierChangeTokenExpiredError})
   field UpdateCustomerEmailAddressResultIdentifierChangeTokenExpiredErrorCopyWith copyWith
@@ -42805,6 +43141,10 @@ class UpdateCustomerPasswordResult
   method static resolvePath(String pointer) -> ZorphyLens<UpdateCustomerPasswordResult, Object?>?
   method toJson() -> Map<String, dynamic>
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class UpdateCustomerPasswordResultGraphqlWire
+  constructor UpdateCustomerPasswordResultGraphqlWire.new()
+  method static fromWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<UpdateCustomerPasswordResultGraphqlWire>
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class UpdateCustomerPasswordResultInvalidCredentialsError
   constructor UpdateCustomerPasswordResultInvalidCredentialsError.fromTrusted({required InvalidCredentialsError invalidCredentialsError})
   field UpdateCustomerPasswordResultInvalidCredentialsErrorCopyWith copyWith
@@ -43029,6 +43369,10 @@ class UpdateOrderItemsResult
   method static fromWire(Map<String, Object?> raw, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<UpdateOrderItemsResult>
   method static resolvePath(String pointer) -> ZorphyLens<UpdateOrderItemsResult, Object?>?
   method toJson() -> Map<String, dynamic>
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
+class UpdateOrderItemsResultGraphqlWire
+  constructor UpdateOrderItemsResultGraphqlWire.new()
+  method static fromWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<UpdateOrderItemsResultGraphqlWire>
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class UpdateOrderItemsResultInsufficientStockError
   constructor UpdateOrderItemsResultInsufficientStockError.fromTrusted({required InsufficientStockError insufficientStockError})
@@ -45135,6 +45479,10 @@ class VerifyCustomerAccountResultCurrentUserMockData
   method static list({int count = 10}) -> List<VerifyCustomerAccountResultCurrentUser>
   method static maybeSingle({int depth = 0, int seed = 0}) -> VerifyCustomerAccountResultCurrentUser?
   method static single({int depth = 0, int seed = 0}) -> VerifyCustomerAccountResultCurrentUser
+class VerifyCustomerAccountResultGraphqlWire
+  constructor VerifyCustomerAccountResultGraphqlWire.new()
+  method static fromWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<VerifyCustomerAccountResultGraphqlWire>
+  method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class VerifyCustomerAccountResultMissingPasswordError
   constructor VerifyCustomerAccountResultMissingPasswordError.fromTrusted({required MissingPasswordError missingPasswordError})
   field VerifyCustomerAccountResultMissingPasswordErrorCopyWith copyWith
@@ -46700,51 +47048,51 @@ function commerceUnion
 function commerceUnionError
   commerceUnionError(Map<String, Object?> error, {required String operation}) -> Never
 function decodeActiveOrderResultFromGraphqlWire
-  decodeActiveOrderResultFromGraphqlWire(Map<String, Object?> wire) -> ZorphyBoundaryResult<ActiveOrderResult>
+  decodeActiveOrderResultFromGraphqlWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<ActiveOrderResult>
 function decodeAddPaymentToOrderResultFromGraphqlWire
-  decodeAddPaymentToOrderResultFromGraphqlWire(Map<String, Object?> wire) -> ZorphyBoundaryResult<AddPaymentToOrderResult>
+  decodeAddPaymentToOrderResultFromGraphqlWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<AddPaymentToOrderResult>
 function decodeApplyCouponCodeResultFromGraphqlWire
-  decodeApplyCouponCodeResultFromGraphqlWire(Map<String, Object?> wire) -> ZorphyBoundaryResult<ApplyCouponCodeResult>
+  decodeApplyCouponCodeResultFromGraphqlWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<ApplyCouponCodeResult>
 function decodeAuthenticationResultFromGraphqlWire
-  decodeAuthenticationResultFromGraphqlWire(Map<String, Object?> wire) -> ZorphyBoundaryResult<AuthenticationResult>
+  decodeAuthenticationResultFromGraphqlWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<AuthenticationResult>
 function decodeConnection
   decodeConnection<T>(Map<String, Object?> connection, {required T Function(Map<String, Object?>, String) decodeItem, required String path}) -> ({List<T> items, int totalItems})
 function decodeCurrentUserUnion
   decodeCurrentUserUnion(Map<String, Object?> payload, String rootField, String operation) -> CurrentUser
 function decodeCustomFieldConfigFromGraphqlWire
-  decodeCustomFieldConfigFromGraphqlWire(Map<String, Object?> wire) -> ZorphyBoundaryResult<CustomFieldConfig>
+  decodeCustomFieldConfigFromGraphqlWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<CustomFieldConfig>
 function decodeNativeAuthenticationResultFromGraphqlWire
-  decodeNativeAuthenticationResultFromGraphqlWire(Map<String, Object?> wire) -> ZorphyBoundaryResult<NativeAuthenticationResult>
+  decodeNativeAuthenticationResultFromGraphqlWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<NativeAuthenticationResult>
 function decodeRefreshCustomerVerificationResultFromGraphqlWire
-  decodeRefreshCustomerVerificationResultFromGraphqlWire(Map<String, Object?> wire) -> ZorphyBoundaryResult<RefreshCustomerVerificationResult>
+  decodeRefreshCustomerVerificationResultFromGraphqlWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<RefreshCustomerVerificationResult>
 function decodeRegisterCustomerAccountResultFromGraphqlWire
-  decodeRegisterCustomerAccountResultFromGraphqlWire(Map<String, Object?> wire) -> ZorphyBoundaryResult<RegisterCustomerAccountResult>
+  decodeRegisterCustomerAccountResultFromGraphqlWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<RegisterCustomerAccountResult>
 function decodeRemoveOrderItemsResultFromGraphqlWire
-  decodeRemoveOrderItemsResultFromGraphqlWire(Map<String, Object?> wire) -> ZorphyBoundaryResult<RemoveOrderItemsResult>
+  decodeRemoveOrderItemsResultFromGraphqlWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<RemoveOrderItemsResult>
 function decodeRequestPasswordResetResultFromGraphqlWire
-  decodeRequestPasswordResetResultFromGraphqlWire(Map<String, Object?> wire) -> ZorphyBoundaryResult<RequestPasswordResetResult>
+  decodeRequestPasswordResetResultFromGraphqlWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<RequestPasswordResetResult>
 function decodeRequestUpdateCustomerEmailAddressResultFromGraphqlWire
-  decodeRequestUpdateCustomerEmailAddressResultFromGraphqlWire(Map<String, Object?> wire) -> ZorphyBoundaryResult<RequestUpdateCustomerEmailAddressResult>
+  decodeRequestUpdateCustomerEmailAddressResultFromGraphqlWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<RequestUpdateCustomerEmailAddressResult>
 function decodeResetPasswordResultFromGraphqlWire
-  decodeResetPasswordResultFromGraphqlWire(Map<String, Object?> wire) -> ZorphyBoundaryResult<ResetPasswordResult>
+  decodeResetPasswordResultFromGraphqlWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<ResetPasswordResult>
 function decodeSearchResultPriceFromGraphqlWire
-  decodeSearchResultPriceFromGraphqlWire(Map<String, Object?> wire) -> ZorphyBoundaryResult<SearchResultPrice>
+  decodeSearchResultPriceFromGraphqlWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<SearchResultPrice>
 function decodeSetCustomerForOrderResultFromGraphqlWire
-  decodeSetCustomerForOrderResultFromGraphqlWire(Map<String, Object?> wire) -> ZorphyBoundaryResult<SetCustomerForOrderResult>
+  decodeSetCustomerForOrderResultFromGraphqlWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<SetCustomerForOrderResult>
 function decodeSetOrderShippingMethodResultFromGraphqlWire
-  decodeSetOrderShippingMethodResultFromGraphqlWire(Map<String, Object?> wire) -> ZorphyBoundaryResult<SetOrderShippingMethodResult>
+  decodeSetOrderShippingMethodResultFromGraphqlWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<SetOrderShippingMethodResult>
 function decodeTransitionOrderToStateResultFromGraphqlWire
-  decodeTransitionOrderToStateResultFromGraphqlWire(Map<String, Object?> wire) -> ZorphyBoundaryResult<TransitionOrderToStateResult>
+  decodeTransitionOrderToStateResultFromGraphqlWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<TransitionOrderToStateResult>
 function decodeUnionSuccess
   decodeUnionSuccess(Map<String, Object?> payload, String rootField, String operation) -> bool
 function decodeUpdateCustomerEmailAddressResultFromGraphqlWire
-  decodeUpdateCustomerEmailAddressResultFromGraphqlWire(Map<String, Object?> wire) -> ZorphyBoundaryResult<UpdateCustomerEmailAddressResult>
+  decodeUpdateCustomerEmailAddressResultFromGraphqlWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<UpdateCustomerEmailAddressResult>
 function decodeUpdateCustomerPasswordResultFromGraphqlWire
-  decodeUpdateCustomerPasswordResultFromGraphqlWire(Map<String, Object?> wire) -> ZorphyBoundaryResult<UpdateCustomerPasswordResult>
+  decodeUpdateCustomerPasswordResultFromGraphqlWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<UpdateCustomerPasswordResult>
 function decodeUpdateOrderItemsResultFromGraphqlWire
-  decodeUpdateOrderItemsResultFromGraphqlWire(Map<String, Object?> wire) -> ZorphyBoundaryResult<UpdateOrderItemsResult>
+  decodeUpdateOrderItemsResultFromGraphqlWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<UpdateOrderItemsResult>
 function decodeVerifyCustomerAccountResultFromGraphqlWire
-  decodeVerifyCustomerAccountResultFromGraphqlWire(Map<String, Object?> wire) -> ZorphyBoundaryResult<VerifyCustomerAccountResult>
+  decodeVerifyCustomerAccountResultFromGraphqlWire(Map<String, Object?> wire, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}) -> ZorphyBoundaryResult<VerifyCustomerAccountResult>
 function emptyAsNull
   emptyAsNull<T>(Result<T, AppFailure> result) -> Result<T?, AppFailure>
 function isVendureErrorPayload

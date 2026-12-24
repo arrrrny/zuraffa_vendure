@@ -3,7 +3,10 @@ part of 'set_order_shipping_method_result.dart';
 
 // ignore_for_file: type=lint
 sealed class SetOrderShippingMethodResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        SetOrderShippingMethodResultGraphqlWire {
   const SetOrderShippingMethodResult();
 
   static const String ineligibleShippingMethodErrorPointer =

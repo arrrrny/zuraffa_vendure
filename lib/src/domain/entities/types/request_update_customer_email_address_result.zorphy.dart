@@ -3,7 +3,10 @@ part of 'request_update_customer_email_address_result.dart';
 
 // ignore_for_file: type=lint
 sealed class RequestUpdateCustomerEmailAddressResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        RequestUpdateCustomerEmailAddressResultGraphqlWire {
   const RequestUpdateCustomerEmailAddressResult();
 
   static const String emailAddressConflictErrorPointer =

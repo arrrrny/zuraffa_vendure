@@ -3,7 +3,10 @@ part of 'remove_order_items_result.dart';
 
 // ignore_for_file: type=lint
 sealed class RemoveOrderItemsResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        RemoveOrderItemsResultGraphqlWire {
   const RemoveOrderItemsResult();
 
   static const String orderPointer = '/order';

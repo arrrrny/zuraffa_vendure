@@ -3,7 +3,10 @@ part of 'search_result_price.dart';
 
 // ignore_for_file: type=lint
 sealed class SearchResultPrice
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        SearchResultPriceGraphqlWire {
   const SearchResultPrice();
 
   static const String priceRangePointer = '/priceRange';

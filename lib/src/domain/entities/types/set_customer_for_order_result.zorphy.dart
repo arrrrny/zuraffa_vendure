@@ -3,7 +3,10 @@ part of 'set_customer_for_order_result.dart';
 
 // ignore_for_file: type=lint
 sealed class SetCustomerForOrderResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        SetCustomerForOrderResultGraphqlWire {
   const SetCustomerForOrderResult();
 
   static const String alreadyLoggedInErrorPointer = '/alreadyLoggedInError';

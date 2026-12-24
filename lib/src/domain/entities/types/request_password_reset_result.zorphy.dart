@@ -3,7 +3,10 @@ part of 'request_password_reset_result.dart';
 
 // ignore_for_file: type=lint
 sealed class RequestPasswordResetResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        RequestPasswordResetResultGraphqlWire {
   const RequestPasswordResetResult();
 
   static const String nativeAuthStrategyErrorPointer =

@@ -324,14 +324,18 @@ final class SearchResult
     SearchResultPrice? _price;
     final map_price = _boundaryObject(raw_price, pricePointer, violations);
     if (map_price != null) {
-      SearchResultPrice.fromWire(
+      SearchResultPriceGraphqlWire.fromWire(
         map_price,
         mode: mode,
         depth: depth + 1,
         maxDepth: maxDepth,
       ).fold(
         (value) {
-          _price = value;
+          _price = _boundaryAs<SearchResultPrice>(
+            value,
+            pricePointer,
+            violations,
+          );
         },
         (error) =>
             violations.addAll(_boundaryPrefix(error.violations, pricePointer)),
@@ -345,14 +349,18 @@ final class SearchResult
       violations,
     );
     if (map_priceWithTax != null) {
-      SearchResultPrice.fromWire(
+      SearchResultPriceGraphqlWire.fromWire(
         map_priceWithTax,
         mode: mode,
         depth: depth + 1,
         maxDepth: maxDepth,
       ).fold(
         (value) {
-          _priceWithTax = value;
+          _priceWithTax = _boundaryAs<SearchResultPrice>(
+            value,
+            priceWithTaxPointer,
+            violations,
+          );
         },
         (error) => violations.addAll(
           _boundaryPrefix(error.violations, priceWithTaxPointer),

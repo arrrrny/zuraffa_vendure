@@ -3,7 +3,10 @@ part of 'reset_password_result.dart';
 
 // ignore_for_file: type=lint
 sealed class ResetPasswordResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        ResetPasswordResultGraphqlWire {
   const ResetPasswordResult();
 
   static const String currentUserPointer = '/currentUser';

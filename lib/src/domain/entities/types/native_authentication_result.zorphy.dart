@@ -3,7 +3,10 @@ part of 'native_authentication_result.dart';
 
 // ignore_for_file: type=lint
 sealed class NativeAuthenticationResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        NativeAuthenticationResultGraphqlWire {
   const NativeAuthenticationResult();
 
   static const String currentUserPointer = '/currentUser';

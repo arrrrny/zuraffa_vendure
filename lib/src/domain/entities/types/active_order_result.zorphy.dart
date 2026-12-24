@@ -3,7 +3,10 @@ part of 'active_order_result.dart';
 
 // ignore_for_file: type=lint
 sealed class ActiveOrderResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        ActiveOrderResultGraphqlWire {
   const ActiveOrderResult();
 
   static const String noActiveOrderErrorPointer = '/noActiveOrderError';

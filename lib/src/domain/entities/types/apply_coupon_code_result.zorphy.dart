@@ -3,7 +3,10 @@ part of 'apply_coupon_code_result.dart';
 
 // ignore_for_file: type=lint
 sealed class ApplyCouponCodeResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        ApplyCouponCodeResultGraphqlWire {
   const ApplyCouponCodeResult();
 
   static const String couponCodeExpiredErrorPointer = '/couponCodeExpiredError';

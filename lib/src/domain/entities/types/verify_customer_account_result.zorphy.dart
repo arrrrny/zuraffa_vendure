@@ -3,7 +3,10 @@ part of 'verify_customer_account_result.dart';
 
 // ignore_for_file: type=lint
 sealed class VerifyCustomerAccountResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        VerifyCustomerAccountResultGraphqlWire {
   const VerifyCustomerAccountResult();
 
   static const String currentUserPointer = '/currentUser';

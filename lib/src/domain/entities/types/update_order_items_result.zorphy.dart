@@ -3,7 +3,10 @@ part of 'update_order_items_result.dart';
 
 // ignore_for_file: type=lint
 sealed class UpdateOrderItemsResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        UpdateOrderItemsResultGraphqlWire {
   const UpdateOrderItemsResult();
 
   static const String insufficientStockErrorPointer = '/insufficientStockError';

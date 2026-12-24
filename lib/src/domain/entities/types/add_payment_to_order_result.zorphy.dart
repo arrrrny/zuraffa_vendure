@@ -3,7 +3,10 @@ part of 'add_payment_to_order_result.dart';
 
 // ignore_for_file: type=lint
 sealed class AddPaymentToOrderResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        AddPaymentToOrderResultGraphqlWire {
   const AddPaymentToOrderResult();
 
   static const String ineligiblePaymentMethodErrorPointer =

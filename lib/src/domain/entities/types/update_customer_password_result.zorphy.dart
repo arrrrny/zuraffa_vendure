@@ -3,7 +3,10 @@ part of 'update_customer_password_result.dart';
 
 // ignore_for_file: type=lint
 sealed class UpdateCustomerPasswordResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        UpdateCustomerPasswordResultGraphqlWire {
   const UpdateCustomerPasswordResult();
 
   static const String invalidCredentialsErrorPointer =

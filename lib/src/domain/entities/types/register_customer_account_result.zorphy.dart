@@ -3,7 +3,10 @@ part of 'register_customer_account_result.dart';
 
 // ignore_for_file: type=lint
 sealed class RegisterCustomerAccountResult
-    implements ZorphyUnionBase, ZorphyBoundedWireEncodable {
+    implements
+        ZorphyUnionBase,
+        ZorphyBoundedWireEncodable,
+        RegisterCustomerAccountResultGraphqlWire {
   const RegisterCustomerAccountResult();
 
   static const String missingPasswordErrorPointer = '/missingPasswordError';
