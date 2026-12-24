@@ -686,8 +686,8 @@ class $FacetValueFilterParameter
   field $StringOperators? code
   field $StringOperators? languageCode
   field $StringOperators? name
-  field List<$FacetValueFilterParameter?>? and
-  field List<$FacetValueFilterParameter?>? or
+  field List<$FacetValueFilterParameter>? and
+  field List<$FacetValueFilterParameter>? or
 class $FacetValueList
   constructor $FacetValueList.new()
   field List<$FacetValue> items
@@ -11056,14 +11056,14 @@ class FacetValueFilterInputMockData
   method static maybeSingle({int depth = 0, int seed = 0}) -> FacetValueFilterInput?
   method static single({int depth = 0, int seed = 0}) -> FacetValueFilterInput
 class FacetValueFilterParameter
-  constructor FacetValueFilterParameter.fromTrusted({List<FacetValueFilterParameter?>? and, StringOperators? code, DateOperators? createdAt, IDOperators? facetId, IDOperators? id, StringOperators? languageCode, StringOperators? name, List<FacetValueFilterParameter?>? or, DateOperators? updatedAt})
+  constructor FacetValueFilterParameter.fromTrusted({List<FacetValueFilterParameter>? and, StringOperators? code, DateOperators? createdAt, IDOperators? facetId, IDOperators? id, StringOperators? languageCode, StringOperators? name, List<FacetValueFilterParameter>? or, DateOperators? updatedAt})
   field FacetValueFilterParameterCopyWith copyWith
   field final DateOperators? createdAt
   field final DateOperators? updatedAt
   field final IDOperators? facetId
   field final IDOperators? id
-  field final List<FacetValueFilterParameter?>? and
-  field final List<FacetValueFilterParameter?>? or
+  field final List<FacetValueFilterParameter>? and
+  field final List<FacetValueFilterParameter>? or
   field final StringOperators? code
   field final StringOperators? languageCode
   field final StringOperators? name
@@ -11088,15 +11088,15 @@ class FacetValueFilterParameter
   method toWire({int depth = 0, int maxDepth = 64}) -> Map<String, Object?>
 class FacetValueFilterParameterCopyWith
   constructor FacetValueFilterParameterCopyWith.new()
-  method call({List<FacetValueFilterParameter?>? and, StringOperators? code, DateOperators? createdAt, IDOperators? facetId, IDOperators? id, StringOperators? languageCode, StringOperators? name, List<FacetValueFilterParameter?>? or, DateOperators? updatedAt}) -> FacetValueFilterParameter
+  method call({List<FacetValueFilterParameter>? and, StringOperators? code, DateOperators? createdAt, IDOperators? facetId, IDOperators? id, StringOperators? languageCode, StringOperators? name, List<FacetValueFilterParameter>? or, DateOperators? updatedAt}) -> FacetValueFilterParameter
 class FacetValueFilterParameterFields
   constructor FacetValueFilterParameterFields.new()
   field static ZorphyField<FacetValueFilterParameter, DateOperators?> createdAt
   field static ZorphyField<FacetValueFilterParameter, DateOperators?> updatedAt
   field static ZorphyField<FacetValueFilterParameter, IDOperators?> facetId
   field static ZorphyField<FacetValueFilterParameter, IDOperators?> id
-  field static ZorphyField<FacetValueFilterParameter, List<FacetValueFilterParameter?>?> and
-  field static ZorphyField<FacetValueFilterParameter, List<FacetValueFilterParameter?>?> or
+  field static ZorphyField<FacetValueFilterParameter, List<FacetValueFilterParameter>?> and
+  field static ZorphyField<FacetValueFilterParameter, List<FacetValueFilterParameter>?> or
   field static ZorphyField<FacetValueFilterParameter, StringOperators?> code
   field static ZorphyField<FacetValueFilterParameter, StringOperators?> languageCode
   field static ZorphyField<FacetValueFilterParameter, StringOperators?> name
@@ -11107,8 +11107,8 @@ class FacetValueFilterParameterLenses
   field ZorphyLens<FacetValueFilterParameter, DateOperators?> updatedAt
   field ZorphyLens<FacetValueFilterParameter, IDOperators?> facetId
   field ZorphyLens<FacetValueFilterParameter, IDOperators?> id
-  field ZorphyLens<FacetValueFilterParameter, List<FacetValueFilterParameter?>?> and
-  field ZorphyLens<FacetValueFilterParameter, List<FacetValueFilterParameter?>?> or
+  field ZorphyLens<FacetValueFilterParameter, List<FacetValueFilterParameter>?> and
+  field ZorphyLens<FacetValueFilterParameter, List<FacetValueFilterParameter>?> or
   field ZorphyLens<FacetValueFilterParameter, StringOperators?> code
   field ZorphyLens<FacetValueFilterParameter, StringOperators?> languageCode
   field ZorphyLens<FacetValueFilterParameter, StringOperators?> name

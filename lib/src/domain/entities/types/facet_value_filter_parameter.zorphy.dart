@@ -14,8 +14,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
 final class FacetValueFilterParameter
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   FacetValueFilterParameter.fromTrusted({
-    List<FacetValueFilterParameter?>? and,
-    List<FacetValueFilterParameter?>? or,
+    List<FacetValueFilterParameter>? and,
+    List<FacetValueFilterParameter>? or,
     this.code,
     this.createdAt,
     this.facetId,
@@ -25,14 +25,14 @@ final class FacetValueFilterParameter
     this.updatedAt,
   }) : and = and == null
            ? null
-           : List<FacetValueFilterParameter?>.unmodifiable(and),
+           : List<FacetValueFilterParameter>.unmodifiable(and),
        or = or == null
            ? null
-           : List<FacetValueFilterParameter?>.unmodifiable(or);
+           : List<FacetValueFilterParameter>.unmodifiable(or);
 
-  final List<FacetValueFilterParameter?>? and;
+  final List<FacetValueFilterParameter>? and;
 
-  final List<FacetValueFilterParameter?>? or;
+  final List<FacetValueFilterParameter>? or;
 
   final StringOperators? code;
 
@@ -176,64 +176,55 @@ final class FacetValueFilterParameter
       }
     }
     final Object? raw_and = rawMap['and'];
-    List<FacetValueFilterParameter?>? _and;
+    List<FacetValueFilterParameter>? _and;
     if (raw_and != null) {
       final list_and = _boundaryList(raw_and, andPointer, violations);
       if (list_and != null) {
-        final decoded_and = <FacetValueFilterParameter?>[];
+        final decoded_and = <FacetValueFilterParameter>[];
         for (var i = 0; i < list_and.length; i++) {
           final path_and = andPointer + '[$i]';
-          if (list_and[i] == null) {
-            decoded_and.add(null);
-          } else {
-            final element_and = _boundaryObject(
-              list_and[i],
-              path_and,
-              violations,
+          final element_and = _boundaryObject(
+            list_and[i],
+            path_and,
+            violations,
+          );
+          if (element_and != null) {
+            FacetValueFilterParameter.fromWire(
+              element_and,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_and.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_and),
+              ),
             );
-            if (element_and != null) {
-              FacetValueFilterParameter.fromWire(
-                element_and,
-                mode: mode,
-                depth: depth + 1,
-                maxDepth: maxDepth,
-              ).fold(
-                (value) => decoded_and.add(value),
-                (error) => violations.addAll(
-                  _boundaryPrefix(error.violations, path_and),
-                ),
-              );
-            }
           }
         }
         _and = decoded_and;
       }
     }
     final Object? raw_or = rawMap['or'];
-    List<FacetValueFilterParameter?>? _or;
+    List<FacetValueFilterParameter>? _or;
     if (raw_or != null) {
       final list_or = _boundaryList(raw_or, orPointer, violations);
       if (list_or != null) {
-        final decoded_or = <FacetValueFilterParameter?>[];
+        final decoded_or = <FacetValueFilterParameter>[];
         for (var i = 0; i < list_or.length; i++) {
           final path_or = orPointer + '[$i]';
-          if (list_or[i] == null) {
-            decoded_or.add(null);
-          } else {
-            final element_or = _boundaryObject(list_or[i], path_or, violations);
-            if (element_or != null) {
-              FacetValueFilterParameter.fromWire(
-                element_or,
-                mode: mode,
-                depth: depth + 1,
-                maxDepth: maxDepth,
-              ).fold(
-                (value) => decoded_or.add(value),
-                (error) => violations.addAll(
-                  _boundaryPrefix(error.violations, path_or),
-                ),
-              );
-            }
+          final element_or = _boundaryObject(list_or[i], path_or, violations);
+          if (element_or != null) {
+            FacetValueFilterParameter.fromWire(
+              element_or,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_or.add(value),
+              (error) =>
+                  violations.addAll(_boundaryPrefix(error.violations, path_or)),
+            );
           }
         }
         _or = decoded_or;
@@ -496,13 +487,13 @@ final class FacetValueFilterParameter
         path: andPointer,
         get: (root) => root.and,
         set: (root, value) =>
-            root.copyWith(and: value as List<FacetValueFilterParameter?>?),
+            root.copyWith(and: value as List<FacetValueFilterParameter>?),
       ),
       orPointer => ZorphyLens<FacetValueFilterParameter, Object?>(
         path: orPointer,
         get: (root) => root.or,
         set: (root, value) =>
-            root.copyWith(or: value as List<FacetValueFilterParameter?>?),
+            root.copyWith(or: value as List<FacetValueFilterParameter>?),
       ),
       codePointer => ZorphyLens<FacetValueFilterParameter, Object?>(
         path: codePointer,
@@ -547,8 +538,8 @@ final class FacetValueFilterParameter
 
 abstract interface class FacetValueFilterParameterCopyWith {
   FacetValueFilterParameter call({
-    List<FacetValueFilterParameter?>? and,
-    List<FacetValueFilterParameter?>? or,
+    List<FacetValueFilterParameter>? and,
+    List<FacetValueFilterParameter>? or,
     StringOperators? code,
     DateOperators? createdAt,
     IDOperators? facetId,
@@ -581,10 +572,10 @@ final class _FacetValueFilterParameterCopyWith
     return FacetValueFilterParameter.fromTrusted(
       and: _zorphyCopyWithIdentical(and, _sentinel)
           ? _value.and
-          : and as List<FacetValueFilterParameter?>?,
+          : and as List<FacetValueFilterParameter>?,
       or: _zorphyCopyWithIdentical(or, _sentinel)
           ? _value.or
-          : or as List<FacetValueFilterParameter?>?,
+          : or as List<FacetValueFilterParameter>?,
       code: _zorphyCopyWithIdentical(code, _sentinel)
           ? _value.code
           : code as StringOperators?,
@@ -738,36 +729,36 @@ List<Object?>? _boundaryList(
 final class FacetValueFilterParameterLenses {
   const FacetValueFilterParameterLenses();
 
-  ZorphyLens<FacetValueFilterParameter, List<FacetValueFilterParameter?>?>
+  ZorphyLens<FacetValueFilterParameter, List<FacetValueFilterParameter>?>
   get and =>
       const ZorphyLens<
         FacetValueFilterParameter,
-        List<FacetValueFilterParameter?>?
+        List<FacetValueFilterParameter>?
       >(path: FacetValueFilterParameter.andPointer, get: _getAnd, set: _setAnd);
 
-  static List<FacetValueFilterParameter?>? _getAnd(
+  static List<FacetValueFilterParameter>? _getAnd(
     FacetValueFilterParameter root,
   ) => root.and;
 
   static FacetValueFilterParameter _setAnd(
     FacetValueFilterParameter root,
-    List<FacetValueFilterParameter?>? value,
+    List<FacetValueFilterParameter>? value,
   ) => root.copyWith(and: value);
 
-  ZorphyLens<FacetValueFilterParameter, List<FacetValueFilterParameter?>?>
+  ZorphyLens<FacetValueFilterParameter, List<FacetValueFilterParameter>?>
   get or =>
       const ZorphyLens<
         FacetValueFilterParameter,
-        List<FacetValueFilterParameter?>?
+        List<FacetValueFilterParameter>?
       >(path: FacetValueFilterParameter.orPointer, get: _getOr, set: _setOr);
 
-  static List<FacetValueFilterParameter?>? _getOr(
+  static List<FacetValueFilterParameter>? _getOr(
     FacetValueFilterParameter root,
   ) => root.or;
 
   static FacetValueFilterParameter _setOr(
     FacetValueFilterParameter root,
-    List<FacetValueFilterParameter?>? value,
+    List<FacetValueFilterParameter>? value,
   ) => root.copyWith(or: value);
 
   ZorphyLens<FacetValueFilterParameter, StringOperators?> get code =>
@@ -883,10 +874,10 @@ final class FacetValueFilterParameterLenses {
 abstract final class FacetValueFilterParameterFields {
   static const ZorphyField<
     FacetValueFilterParameter,
-    List<FacetValueFilterParameter?>?
+    List<FacetValueFilterParameter>?
   >
   and =
-      ZorphyField<FacetValueFilterParameter, List<FacetValueFilterParameter?>?>(
+      ZorphyField<FacetValueFilterParameter, List<FacetValueFilterParameter>?>(
         name: 'and',
         jsonKey: 'and',
         pointer: FacetValueFilterParameter.andPointer,
@@ -896,16 +887,15 @@ abstract final class FacetValueFilterParameterFields {
 
   static const ZorphyField<
     FacetValueFilterParameter,
-    List<FacetValueFilterParameter?>?
+    List<FacetValueFilterParameter>?
   >
-  or =
-      ZorphyField<FacetValueFilterParameter, List<FacetValueFilterParameter?>?>(
-        name: 'or',
-        jsonKey: 'or',
-        pointer: FacetValueFilterParameter.orPointer,
-        get: _getOr,
-        set: _setOr,
-      );
+  or = ZorphyField<FacetValueFilterParameter, List<FacetValueFilterParameter>?>(
+    name: 'or',
+    jsonKey: 'or',
+    pointer: FacetValueFilterParameter.orPointer,
+    get: _getOr,
+    set: _setOr,
+  );
 
   static const ZorphyField<FacetValueFilterParameter, StringOperators?> code =
       ZorphyField<FacetValueFilterParameter, StringOperators?>(
@@ -983,22 +973,22 @@ abstract final class FacetValueFilterParameterFields {
         updatedAt.asObject,
       ]);
 
-  static List<FacetValueFilterParameter?>? _getAnd(
+  static List<FacetValueFilterParameter>? _getAnd(
     FacetValueFilterParameter root,
   ) => root.and;
 
   static FacetValueFilterParameter _setAnd(
     FacetValueFilterParameter root,
-    List<FacetValueFilterParameter?>? value,
+    List<FacetValueFilterParameter>? value,
   ) => root.copyWith(and: value);
 
-  static List<FacetValueFilterParameter?>? _getOr(
+  static List<FacetValueFilterParameter>? _getOr(
     FacetValueFilterParameter root,
   ) => root.or;
 
   static FacetValueFilterParameter _setOr(
     FacetValueFilterParameter root,
-    List<FacetValueFilterParameter?>? value,
+    List<FacetValueFilterParameter>? value,
   ) => root.copyWith(or: value);
 
   static StringOperators? _getCode(FacetValueFilterParameter root) => root.code;
@@ -1070,13 +1060,13 @@ final class _FacetValueFilterParameterDescriptor
         'and',
         (entity) => entity.and,
         (entity, value) =>
-            entity.copyWith(and: value as List<FacetValueFilterParameter?>?),
+            entity.copyWith(and: value as List<FacetValueFilterParameter>?),
       ),
       Field<FacetValueFilterParameter, Object?>(
         'or',
         (entity) => entity.or,
         (entity, value) =>
-            entity.copyWith(or: value as List<FacetValueFilterParameter?>?),
+            entity.copyWith(or: value as List<FacetValueFilterParameter>?),
       ),
       Field<FacetValueFilterParameter, Object?>(
         'code',
