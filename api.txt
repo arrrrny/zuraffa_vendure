@@ -4792,8 +4792,8 @@ class $SearchResult
   field List<String> collectionIds
   field List<String> facetIds
   field List<String> facetValueIds
-  field SearchResultPriceGraphqlWire price
-  field SearchResultPriceGraphqlWire priceWithTax
+  field SearchResultPrice price
+  field SearchResultPrice priceWithTax
   field String description
   field String productId
   field String productName
@@ -37154,7 +37154,7 @@ class SearchResponseMockData
   method static maybeSingle({int depth = 0, int seed = 0}) -> SearchResponse?
   method static single({int depth = 0, int seed = 0}) -> SearchResponse
 class SearchResult
-  constructor SearchResult.fromTrusted({required List<String> collectionIds, required CurrencyCode currencyCode, required String description, required List<String> facetIds, required List<String> facetValueIds, required bool inStock, required SearchResultPriceGraphqlWire price, required SearchResultPriceGraphqlWire priceWithTax, SearchResultAsset? productAsset, required String productId, required String productName, SearchResultAsset? productVariantAsset, required String productVariantId, required String productVariantName, required double score, required String sku, required String slug})
+  constructor SearchResult.fromTrusted({required List<String> collectionIds, required CurrencyCode currencyCode, required String description, required List<String> facetIds, required List<String> facetValueIds, required bool inStock, required SearchResultPrice price, required SearchResultPrice priceWithTax, SearchResultAsset? productAsset, required String productId, required String productName, SearchResultAsset? productVariantAsset, required String productVariantId, required String productVariantName, required double score, required String sku, required String slug})
   field SearchResultCopyWith copyWith
   field final CurrencyCode currencyCode
   field final List<String> collectionIds
@@ -37162,8 +37162,8 @@ class SearchResult
   field final List<String> facetValueIds
   field final SearchResultAsset? productAsset
   field final SearchResultAsset? productVariantAsset
-  field final SearchResultPriceGraphqlWire price
-  field final SearchResultPriceGraphqlWire priceWithTax
+  field final SearchResultPrice price
+  field final SearchResultPrice priceWithTax
   field final String description
   field final String productId
   field final String productName
@@ -37262,7 +37262,7 @@ class SearchResultAssetWireFixtures
   method static validMap({int seed = 0}) -> Map<String, Object?>
 class SearchResultCopyWith
   constructor SearchResultCopyWith.new()
-  method call({List<String>? collectionIds, CurrencyCode? currencyCode, String? description, List<String>? facetIds, List<String>? facetValueIds, bool? inStock, SearchResultPriceGraphqlWire? price, SearchResultPriceGraphqlWire? priceWithTax, SearchResultAsset? productAsset, String? productId, String? productName, SearchResultAsset? productVariantAsset, String? productVariantId, String? productVariantName, double? score, String? sku, String? slug}) -> SearchResult
+  method call({List<String>? collectionIds, CurrencyCode? currencyCode, String? description, List<String>? facetIds, List<String>? facetValueIds, bool? inStock, SearchResultPrice? price, SearchResultPrice? priceWithTax, SearchResultAsset? productAsset, String? productId, String? productName, SearchResultAsset? productVariantAsset, String? productVariantId, String? productVariantName, double? score, String? sku, String? slug}) -> SearchResult
 class SearchResultFields
   constructor SearchResultFields.new()
   field static ZorphyField<SearchResult, CurrencyCode> currencyCode
@@ -37271,8 +37271,8 @@ class SearchResultFields
   field static ZorphyField<SearchResult, List<String>> facetValueIds
   field static ZorphyField<SearchResult, SearchResultAsset?> productAsset
   field static ZorphyField<SearchResult, SearchResultAsset?> productVariantAsset
-  field static ZorphyField<SearchResult, SearchResultPriceGraphqlWire> price
-  field static ZorphyField<SearchResult, SearchResultPriceGraphqlWire> priceWithTax
+  field static ZorphyField<SearchResult, SearchResultPrice> price
+  field static ZorphyField<SearchResult, SearchResultPrice> priceWithTax
   field static ZorphyField<SearchResult, String> description
   field static ZorphyField<SearchResult, String> productId
   field static ZorphyField<SearchResult, String> productName
@@ -37291,8 +37291,8 @@ class SearchResultLenses
   field ZorphyLens<SearchResult, List<String>> facetValueIds
   field ZorphyLens<SearchResult, SearchResultAsset?> productAsset
   field ZorphyLens<SearchResult, SearchResultAsset?> productVariantAsset
-  field ZorphyLens<SearchResult, SearchResultPriceGraphqlWire> price
-  field ZorphyLens<SearchResult, SearchResultPriceGraphqlWire> priceWithTax
+  field ZorphyLens<SearchResult, SearchResultPrice> price
+  field ZorphyLens<SearchResult, SearchResultPrice> priceWithTax
   field ZorphyLens<SearchResult, String> description
   field ZorphyLens<SearchResult, String> productId
   field ZorphyLens<SearchResult, String> productName
