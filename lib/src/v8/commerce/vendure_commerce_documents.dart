@@ -1912,3 +1912,573 @@ query GetFacetsSummary($options: FacetListOptions) {
   }
 }
 ''';
+
+// ---- bounded cart documents --------------------------------------------
+//
+// The full-entity `orderFragment` above satisfies the deep detail reads, but
+// a cart mutation built from it is rejected by a Vendure server with HTTP 500
+// `Query is too complex` (arrrrny/zuraffa_vendure#51) and cannot decode a
+// non-empty cart at all: `OrderLine` requires a nested `Order`, so
+// `Order.fromWire` recurses through `lines -> order -> lines`. These cart
+// selections carry only the fields `vendure_order_mapping.dart` maps onto the
+// domain entities; every relation they do not select is mapped to its empty
+// value. Deep reads stay on the detail operations (`getActiveOrderQuery`,
+// `getOrderByCodeQuery`, `getCustomerOrderHistoryQuery`).
+
+const String cartDiscountFragment = r'''
+fragment CartDiscount on Discount {
+  adjustmentSource
+  type
+  description
+  amount
+  amountWithTax
+}
+
+''';
+
+const String cartOrderLineFragment = r'''
+fragment CartOrderLine on OrderLine {
+  id
+  quantity
+  orderPlacedQuantity
+  unitPrice
+  unitPriceWithTax
+  discountedUnitPrice
+  discountedUnitPriceWithTax
+  proratedUnitPrice
+  proratedUnitPriceWithTax
+  linePrice
+  linePriceWithTax
+  discountedLinePrice
+  discountedLinePriceWithTax
+  proratedLinePrice
+  proratedLinePriceWithTax
+  lineTax
+  taxRate
+  productVariant {
+    id
+    name
+    sku
+    price
+    priceWithTax
+    currencyCode
+    featuredAsset {
+      id
+      preview
+    }
+  }
+  discounts {
+    ...CartDiscount
+  }
+  taxLines {
+    description
+    taxRate
+  }
+}
+
+''';
+
+const String cartShippingLineFragment = r'''
+fragment CartShippingLine on ShippingLine {
+  id
+  price
+  priceWithTax
+  discountedPrice
+  discountedPriceWithTax
+  discounts {
+    ...CartDiscount
+  }
+  shippingMethod {
+    id
+    code
+    name
+  }
+}
+
+''';
+
+const String cartOrderFragment =
+    cartDiscountFragment +
+    cartOrderLineFragment +
+    cartShippingLineFragment +
+    r'''
+fragment CartOrder on Order {
+  __typename
+  id
+  code
+  state
+  active
+  type
+  createdAt
+  updatedAt
+  currencyCode
+  couponCodes
+  totalQuantity
+  subTotal
+  subTotalWithTax
+  shipping
+  shippingWithTax
+  total
+  totalWithTax
+  discounts {
+    ...CartDiscount
+  }
+  taxSummary {
+    description
+    taxRate
+    taxBase
+    taxTotal
+  }
+  lines {
+    ...CartOrderLine
+  }
+  shippingLines {
+    ...CartShippingLine
+  }
+}
+
+''';
+
+const String addItemToOrderCartMutation =
+    cartOrderFragment +
+    r'''
+mutation AddItemToOrder($productVariantId: ID!, $quantity: Int!) {
+  addItemToOrder(productVariantId: $productVariantId, quantity: $quantity) {
+    ... on Order {
+      ...CartOrder
+    }
+    ... on InsufficientStockError {
+      __typename
+      errorCode
+      message
+    }
+    ... on NegativeQuantityError {
+      __typename
+      errorCode
+      message
+    }
+    ... on OrderLimitError {
+      __typename
+      errorCode
+      message
+    }
+    ... on OrderModificationError {
+      __typename
+      errorCode
+      message
+    }
+  }
+}
+''';
+
+const String addPaymentToOrderCartMutation =
+    cartOrderFragment +
+    r'''
+mutation AddPaymentToOrder($input: PaymentInput!) {
+  addPaymentToOrder(input: $input) {
+    ... on Order {
+      ...CartOrder
+    }
+    ... on OrderPaymentStateError {
+      errorCode
+      message
+    }
+    ... on IneligiblePaymentMethodError {
+      errorCode
+      message
+    }
+    ... on PaymentDeclinedError {
+      message
+      errorCode
+    }
+    ... on PaymentFailedError {
+      message
+      errorCode
+    }
+    ... on OrderStateTransitionError {
+      errorCode
+      message
+    }
+    ... on NoActiveOrderError {
+      errorCode
+      message
+    }
+    ... on ErrorResult {
+      errorCode
+      message
+    }
+  }
+}
+''';
+
+const String adjustOrderLineCartMutation =
+    cartOrderFragment +
+    r'''
+mutation AdjustOrderLine($orderLineId: ID!, $quantity: Int!) {
+  adjustOrderLine(orderLineId: $orderLineId, quantity: $quantity) {
+    ... on Order {
+      ...CartOrder
+    }
+    ... on ErrorResult {
+      errorCode
+      message
+    }
+  }
+}
+''';
+
+const String applyCouponCodeCartMutation =
+    cartOrderFragment +
+    r'''
+mutation ApplyCouponCode($couponCode: String!) {
+  applyCouponCode(couponCode: $couponCode) {
+    ... on Order {
+      ...CartOrder
+    }
+
+    ... on CouponCodeExpiredError {
+      errorCode
+      message
+    }
+
+    ... on CouponCodeInvalidError {
+      errorCode
+      message
+    }
+
+    ... on CouponCodeLimitError {
+      errorCode
+      message
+    }
+    ... on ErrorResult {
+      errorCode
+      message
+    }
+  }
+}
+''';
+
+const String removeAllOrderLinesCartMutation =
+    cartOrderFragment +
+    r'''
+mutation RemoveAllOrderLines {
+  removeAllOrderLines {
+    ... on Order {
+      ...CartOrder
+    }
+    ... on ErrorResult {
+      errorCode
+      message
+    }
+  }
+}
+''';
+
+const String removeCouponCodeCartMutation =
+    cartOrderFragment +
+    r'''
+mutation RemoveCouponCode($couponCode: String!) {
+  removeCouponCode(couponCode: $couponCode) {
+    ...CartOrder
+  }
+}
+''';
+
+const String removeOrderLineCartMutation =
+    cartOrderFragment +
+    r'''
+mutation RemoveOrderLine($orderLineId: ID!) {
+  removeOrderLine(orderLineId: $orderLineId) {
+    ... on Order {
+      ...CartOrder
+    }
+    ... on ErrorResult {
+      errorCode
+      message
+    }
+  }
+}
+''';
+
+const String setCustomerForOrderCartMutation =
+    cartOrderFragment +
+    r'''
+mutation SetCustomerForOrder($input: CreateCustomerInput!) {
+  setCustomerForOrder(input: $input) {
+    ... on Order{
+      ...CartOrder
+    }
+    ... on SetCustomerForOrderResult {
+      ... on AlreadyLoggedInError {
+        errorCode
+        message
+      }
+      ... on EmailAddressConflictError {
+        errorCode
+        message
+      }
+      ... on GuestCheckoutError {
+        errorCode
+        message
+      }
+      ... on NoActiveOrderError {
+        errorCode
+        message
+      }
+    }
+    ... on ErrorResult {
+      errorCode
+      message
+    }
+  }
+}
+''';
+
+const String setOrderBillingAddressCartMutation =
+    cartOrderFragment +
+    r'''
+mutation SetOrderBillingAddress($input: CreateAddressInput!) {
+  setOrderBillingAddress(input: $input) {
+    ...on Order{
+      ...CartOrder
+    }
+    ...on ErrorResult {
+      errorCode
+      message
+    }
+  }
+}
+''';
+
+const String setOrderShippingAddressCartMutation =
+    cartOrderFragment +
+    r'''
+mutation SetOrderShippingAddress($input: CreateAddressInput!) {
+  setOrderShippingAddress(input: $input) {
+    ...on Order{
+      ...CartOrder
+    }
+    ...on ErrorResult {
+      errorCode
+      message
+    }
+  }
+}
+''';
+
+const String setOrderShippingMethodCartMutation =
+    cartOrderFragment +
+    r'''
+mutation SetOrderShippingMethod($shippingMethodId:[ID!]!) {
+  setOrderShippingMethod(shippingMethodId: $shippingMethodId) {
+    ...on Order {
+      ...CartOrder
+    }
+    ...on OrderModificationError {
+      errorCode
+      message
+    }
+    ...on IneligibleShippingMethodError {
+      errorCode
+      message
+    }
+    ...on NoActiveOrderError {
+      errorCode
+      message
+    }
+  }
+}
+''';
+
+const String transitionOrderToStateCartMutation =
+    cartOrderFragment +
+    r'''
+mutation TransitionOrderToState($state: String!) {
+  transitionOrderToState(state: $state) {
+    ...on Order {
+      ...CartOrder
+    }
+
+    ...on OrderStateTransitionError {
+      errorCode
+      message
+    }
+  }
+}
+''';
+// ---- admin registry -------------------------------------------------------
+//
+// The Admin API operations the config registry calls. They are generated from
+// tool/fixtures/vendure-admin-api.graphql (the Admin API slice) exactly like
+// the shop documents above, so a consumer calls a typed operation instead of
+// authoring a GraphQL document.
+
+/// Every field the v7 playground read off one URL endpoint.
+///
+/// The selection is the v7 `GetAllUrlEndpoints` query verbatim: the template
+/// union (with the product-template regexes), the parser tree, the request /
+/// response / payload types, the timeout and the boundary fields. A field the
+/// server stops declaring is a compile-time error at the generated boundary,
+/// never a runtime "400 on every server".
+const String urlEndpointFragment = r'''
+fragment UrlEndpoint on UrlEndpoint {
+  id
+  name
+  urlPattern
+  pathPatterns
+  version
+  channel
+  priority
+  patternType
+  spaceEncoding
+  parameterMappings
+  additionalParams
+  queryFormat
+  maxQueryLength
+  isParsedOnClient
+  requiresHtml
+  pageType
+  useSparkUrlForParsing
+  forceRefresh
+  clientType
+  userAgent
+  globalSlots
+  body
+  headers
+  cookies
+  requestType
+  responseType
+  timeout
+  payloadType
+  urlCleaner {
+    cleanerName
+    whitelistParams
+    blacklistParams
+    appendParams
+  }
+  countryCode
+  channelSlug
+  channels {
+    id
+    code
+  }
+  parsers {
+    id
+    type
+    parents
+    selectors
+    cleanerName
+    multiple
+    isPrivate
+    unwrapOutput
+    hideFields
+    parserOptions
+    transformationOptions
+    filteringOptions
+    isRequired
+    range {
+      start
+      end
+      limit
+    }
+    cleaningOptions {
+      type
+      divideBy
+      multiplyBy
+      rejectZero
+      rejectPrefix
+      rejectContains
+      mapKeyValue
+      extractFields
+      mapKeyField
+      mapValueField
+      matchUrlParam
+      multiple
+      nth
+      cleanerName
+    }
+  }
+  template {
+    id
+    type
+    ... on ProductUrlTemplate {
+      skuRegex
+      slugRegex
+      productIdRegex
+      identifierRegex
+      categorySlugRegex
+    }
+    channelConfig {
+      id
+      website
+      displayName
+    }
+  }
+  createdAt
+  updatedAt
+}
+''';
+
+/// The Vendure channels a server serves.
+const String getChannelListQuery = r'''
+query GetChannelList {
+  channels {
+    items {
+      id
+      code
+      token
+      defaultLanguageCode
+      availableLanguageCodes
+      defaultCurrencyCode
+      availableCurrencyCodes
+      pricesIncludeTax
+      defaultTaxZone {
+        id
+        name
+      }
+      defaultShippingZone {
+        id
+        name
+      }
+      seller {
+        id
+        name
+      }
+    }
+    totalItems
+  }
+}
+''';
+
+/// Every URL endpoint of the server.
+const String getAllUrlEndpointsQuery =
+    urlEndpointFragment +
+    r'''
+query GetAllUrlEndpoints {
+  getAllUrlEndpoints {
+    ...UrlEndpoint
+  }
+}
+''';
+
+/// One URL endpoint by id.
+const String getUrlEndpointQuery =
+    urlEndpointFragment +
+    r'''
+query GetUrlEndpoint($id: ID!) {
+  getUrlEndpoint(id: $id) {
+    ...UrlEndpoint
+  }
+}
+''';
+
+/// Updates one URL endpoint by id.
+const String updateUrlEndpointMutation =
+    urlEndpointFragment +
+    r'''
+mutation UpdateUrlEndpoint($id: ID!, $input: UpdateUrlEndpointInput!) {
+  updateUrlEndpoint(id: $id, input: $input) {
+    ...UrlEndpoint
+  }
+}
+''';

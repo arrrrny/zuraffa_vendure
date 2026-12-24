@@ -1153,7 +1153,12 @@ abstract final class ZoneFields {
 }
 
 /// The reflection-free descriptor for [Zone] (issue #251).
-final class _ZoneDescriptor implements ZorphySingleKeyDescriptor<Zone> {
+final class _ZoneDescriptor
+    implements
+        ZorphySingleKeyDescriptor<Zone>,
+        ZorphyPatchWireDecodable<Zone>,
+        ZorphyKeyMapDigestible<Zone>,
+        ZorphySingleKeyDigestible<Zone> {
   const _ZoneDescriptor._();
 
   String get typeName {
@@ -1204,6 +1209,13 @@ final class _ZoneDescriptor implements ZorphySingleKeyDescriptor<Zone> {
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(Zone entity, String field) {
@@ -1292,6 +1304,30 @@ final class _ZoneDescriptor implements ZorphySingleKeyDescriptor<Zone> {
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return Zone.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<Zone>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return ZonePatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<Zone>>>(
+          (value) => BoundaryOk<ZorphyPatch<Zone>>(value),
+          (error) => BoundaryErr<ZorphyPatch<Zone>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(Zone entity) {

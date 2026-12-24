@@ -1742,7 +1742,11 @@ abstract final class ProductOptionFields {
 
 /// The reflection-free descriptor for [ProductOption] (issue #251).
 final class _ProductOptionDescriptor
-    implements ZorphySingleKeyDescriptor<ProductOption> {
+    implements
+        ZorphySingleKeyDescriptor<ProductOption>,
+        ZorphyPatchWireDecodable<ProductOption>,
+        ZorphyKeyMapDigestible<ProductOption>,
+        ZorphySingleKeyDigestible<ProductOption> {
   const _ProductOptionDescriptor._();
 
   String get typeName {
@@ -1793,6 +1797,13 @@ final class _ProductOptionDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(ProductOption entity, String field) {
@@ -1906,6 +1917,30 @@ final class _ProductOptionDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return ProductOption.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<ProductOption>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return ProductOptionPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<ProductOption>>>(
+          (value) => BoundaryOk<ZorphyPatch<ProductOption>>(value),
+          (error) => BoundaryErr<ZorphyPatch<ProductOption>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(ProductOption entity) {

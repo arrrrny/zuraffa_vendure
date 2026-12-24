@@ -1,13 +1,29 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:test/test.dart';
-import 'package:vendure/v8.dart';
+import 'package:vendure/v8.dart' hide GraphqlOperation;
+import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
+import 'package:zuraffa_graphql/zuraffa_graphql.dart';
 
 const VendureConfig _config = VendureConfig(
   endpoint: 'https://shop.example.com/shop-api',
   channelToken: 'channel-eu',
 );
+
+const ZfaMarketContext _europe = ZfaMarketContext(
+  languageTag: 'de_AT',
+  countryCode: 'AT',
+  currencyCode: 'EUR',
+  timeZoneId: 'Europe/Vienna',
+  isRtl: false,
+);
+
+final ZfaContext _context = ZfaContext.root(market: _europe);
 
 /// The exact entity names [VendureModule.registerDescriptors] must register.
 ///
@@ -201,6 +217,128 @@ void main() {
       final second = await module.start(ZfaContext.root());
       expect(second.errorOrNull, isNotNull);
       expect(() => module.client, throwsStateError);
+      await module.stop();
+    });
+
+    test(
+      'M7: the WS transport resolves auth and market params per connect',
+      () async {
+        final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+        final inits = <Map<String, Object?>>[];
+        final sockets = <WebSocket>[];
+        final firstInit = Completer<void>();
+        final secondInit = Completer<void>();
+        server.listen((request) async {
+          final socket = await WebSocketTransformer.upgrade(request);
+          sockets.add(socket);
+          socket.listen((message) {
+            final decoded =
+                jsonDecode(message as String) as Map<String, dynamic>;
+            switch (decoded['type']) {
+              case 'connection_init':
+                inits.add((decoded['payload'] as Map).cast<String, Object?>());
+                if (inits.length == 1 && !firstInit.isCompleted) {
+                  firstInit.complete();
+                }
+                if (inits.length == 2 && !secondInit.isCompleted) {
+                  secondInit.complete();
+                }
+                socket.add(
+                  jsonEncode(<String, Object?>{'type': 'connection_ack'}),
+                );
+              case 'subscribe':
+                socket.add(
+                  jsonEncode(<String, Object?>{
+                    'type': 'next',
+                    'id': decoded['id'],
+                    'payload': <String, Object?>{
+                      'data': <String, Object?>{'ok': true},
+                    },
+                  }),
+                );
+              case 'ping':
+                socket.add(jsonEncode(<String, Object?>{'type': 'pong'}));
+            }
+          });
+        });
+        addTearDown(() async {
+          for (final socket in sockets) {
+            await socket.close();
+          }
+          await server.close(force: true);
+        });
+
+        final module = VendureModule(
+          config: VendureConfig(
+            endpoint: 'https://shop.example.com/shop-api',
+            channelToken: 'channel-eu',
+            wsEndpoint: 'ws://127.0.0.1:${server.port}/graphql',
+          ),
+          httpClient: MockClient(
+            (request) async => http.Response('{"data": {}}', 200),
+          ),
+          credentialStore: VendureMemoryCredentialProvider(<String, String>{
+            'vendure.authToken': 'first',
+          }),
+        );
+        await module.start(ZfaContext.root());
+        final subscription = module.client
+            .subscribe(
+              GraphqlOperation<Map<String, Object?>, bool>(
+                document: 'subscription { ok }',
+                decodeData: (data) => BoundaryOk(data['ok'] as bool),
+              ),
+              context: _context,
+            )
+            .listen((_) {});
+        addTearDown(subscription.cancel);
+
+        await firstInit.future;
+        expect(inits.first['Authorization'], 'Bearer first');
+        expect(inits.first['vendure-token'], 'channel-eu');
+        expect(inits.first['Accept-Language'], 'de_AT');
+
+        await module.client.sessionInterceptor.capture(<String, String>{
+          'vendure-auth-token': 'second',
+        });
+        await sockets.first.close();
+        await secondInit.future;
+
+        expect(inits[1]['Authorization'], 'Bearer second');
+        expect(inits[1]['vendure-token'], 'channel-eu');
+        expect(inits[1]['Accept-Language'], 'de_AT');
+
+        await module.stop();
+      },
+    );
+
+    test('M8: onSessionExpired is wired through the factory', () async {
+      final expired = <VendureSessionState>[];
+      final module = VendureModule(
+        config: _config,
+        httpClient: MockClient(
+          (request) async =>
+              http.Response('{"errors": [{"message": "expired"}]}', 401),
+        ),
+        credentialStore: VendureMemoryCredentialProvider(<String, String>{
+          'vendure.authToken': 'stale',
+        }),
+        onSessionExpired: (session) async => expired.add(session),
+      );
+      await module.start(ZfaContext.root());
+      expect(module.client.session.value.authToken, 'stale');
+
+      final result = await module.client.execute(
+        GraphqlOperation<Map<String, Object?>, bool>(
+          document: 'query { ok }',
+          decodeData: (data) => BoundaryOk(data['ok'] as bool),
+        ),
+        context: _context,
+      );
+
+      expect(result.errorOrNull, isA<UnauthenticatedFailure>());
+      expect(expired.single.authToken, 'stale');
+      expect(module.client.session.value.isAuthenticated, isFalse);
       await module.stop();
     });
   });

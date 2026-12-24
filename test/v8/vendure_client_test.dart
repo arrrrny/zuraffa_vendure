@@ -35,6 +35,14 @@ const ZfaMarketContext _europe = ZfaMarketContext(
   isRtl: false,
 );
 
+const ZfaMarketContext _america = ZfaMarketContext(
+  languageTag: 'en_US',
+  countryCode: 'US',
+  currencyCode: 'USD',
+  timeZoneId: 'America/New_York',
+  isRtl: false,
+);
+
 const VendureConfig _config = VendureConfig(
   endpoint: 'https://shop.example.com/shop-api',
   channelToken: 'channel-eu',
@@ -384,8 +392,8 @@ void main() {
         expect(port.document, contains('Watch'));
         expect(port.variables, <String, Object?>{'languageCode': 'de_AT'});
         expect(port.context, same(_context));
-        // The documented guest-only contract: a subscription never borrows
-        // the HTTP pipeline, so the session token cannot ride it.
+        // A subscription never borrows the HTTP pipeline: its auth rides the
+        // WebSocket connection_init payload, not this port's HTTP request.
         expect(httpCalled, isFalse);
       },
     );
@@ -494,5 +502,168 @@ void main() {
       expect(result.errorOrNull!.message, contains('encodeVariables'));
       expect(called, isFalse);
     });
+
+    test('K19: an HTTP 401 clears the restored session', () async {
+      final store = VendureMemoryCredentialProvider(<String, String>{
+        'vendure.authToken': 'stale',
+      });
+      final built = _build(
+        MockClient(
+          (request) async =>
+              http.Response('{"errors": [{"message": "not logged in"}]}', 401),
+        ),
+        store: store,
+      );
+      await built.session.restore();
+      expect(built.session.state.value.isAuthenticated, isTrue);
+
+      final result = await built.client.query<bool>(
+        'query { ok }',
+        context: _context,
+        parse: (data) => data['ok'] as bool,
+      );
+
+      expect(result.errorOrNull, isA<UnauthenticatedFailure>());
+      expect(built.session.state.value.isAuthenticated, isFalse);
+      expect((await store.read('vendure.authToken')).valueOrNull, isNull);
+    });
+
+    test(
+      'K20: a GraphQL UNAUTHENTICATED clears the restored session',
+      () async {
+        final store = VendureMemoryCredentialProvider(<String, String>{
+          'vendure.authToken': 'stale',
+        });
+        final built = _build(
+          MockClient(
+            (request) async => http.Response(
+              '{"errors": [{"message": "no session",'
+              ' "extensions": {"code": "UNAUTHENTICATED"}}]}',
+              200,
+            ),
+          ),
+          store: store,
+        );
+        await built.session.restore();
+
+        final result = await built.client.query<bool>(
+          'query { ok }',
+          context: _context,
+          parse: (data) => data['ok'] as bool,
+        );
+
+        expect(result.errorOrNull, isA<UnauthenticatedFailure>());
+        expect(built.session.state.value.isAuthenticated, isFalse);
+        expect((await store.read('vendure.authToken')).valueOrNull, isNull);
+      },
+    );
+
+    test('K21: subscription connection params carry the session, '
+        'channel and market', () async {
+      final built = _build(
+        MockClient((request) async => http.Response('', 200)),
+        store: VendureMemoryCredentialProvider(<String, String>{
+          'vendure.authToken': 'persisted',
+        }),
+        subscriptionPort: _RecordingSubscriptionPort(),
+      );
+      await built.session.restore();
+      await built.client
+          .subscribe(
+            GraphqlOperation<Map<String, Object?>, bool>(
+              document: 'subscription { ok }',
+              decodeData: (data) => BoundaryOk(data['ok'] as bool),
+            ),
+            context: _context,
+          )
+          .toList();
+
+      final params = await built.client.subscriptionConnectionParams();
+
+      expect(params['Authorization'], 'Bearer persisted');
+      expect(params['vendure-token'], 'channel-eu');
+      expect(params['Accept-Language'], 'de_AT');
+    });
+
+    test(
+      'K22: subscription connection params refresh on a token rotation',
+      () async {
+        final built = _build(
+          MockClient((request) async => http.Response('', 200)),
+          store: VendureMemoryCredentialProvider(<String, String>{
+            'vendure.authToken': 'persisted',
+          }),
+          subscriptionPort: _RecordingSubscriptionPort(),
+        );
+        await built.session.restore();
+        await built.client
+            .subscribe(
+              GraphqlOperation<Map<String, Object?>, bool>(
+                document: 'subscription { ok }',
+                decodeData: (data) => BoundaryOk(data['ok'] as bool),
+              ),
+              context: _context,
+            )
+            .toList();
+        expect(
+          (await built.client.subscriptionConnectionParams())['Authorization'],
+          'Bearer persisted',
+        );
+
+        await built.session.capture(<String, String>{
+          'vendure-auth-token': 'rotated',
+        });
+
+        expect(
+          (await built.client.subscriptionConnectionParams())['Authorization'],
+          'Bearer rotated',
+        );
+      },
+    );
+
+    test(
+      'K23: a second subscription in another channel is refused, not rebound',
+      () async {
+        final port = _RecordingSubscriptionPort();
+        final built = _build(
+          MockClient((request) async => http.Response('', 200)),
+          config: VendureConfig(
+            endpoint: 'https://shop.example.com/shop-api',
+            channelTokenResolver: (context) =>
+                context.market?.countryCode == 'US'
+                ? 'channel-us'
+                : 'channel-eu',
+          ),
+          subscriptionPort: port,
+        );
+
+        await built.client
+            .subscribe(
+              GraphqlOperation<Map<String, Object?>, bool>(
+                document: 'subscription { ok }',
+                decodeData: (data) => BoundaryOk(data['ok'] as bool),
+              ),
+              context: _context,
+            )
+            .toList();
+
+        final conflicting = await built.client
+            .subscribe(
+              GraphqlOperation<Map<String, Object?>, bool>(
+                document: 'subscription { ok }',
+                decodeData: (data) => BoundaryOk(data['ok'] as bool),
+              ),
+              context: ZfaContext.root(market: _america),
+            )
+            .toList();
+
+        expect(
+          conflicting.single.errorOrNull?.code,
+          'subscription_channel_conflict',
+        );
+        // The refused subscription never reached the shared port.
+        expect(port.context, same(_context));
+      },
+    );
   });
 }

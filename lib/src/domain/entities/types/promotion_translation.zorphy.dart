@@ -1048,7 +1048,11 @@ abstract final class PromotionTranslationFields {
 
 /// The reflection-free descriptor for [PromotionTranslation] (issue #251).
 final class _PromotionTranslationDescriptor
-    implements ZorphySingleKeyDescriptor<PromotionTranslation> {
+    implements
+        ZorphySingleKeyDescriptor<PromotionTranslation>,
+        ZorphyPatchWireDecodable<PromotionTranslation>,
+        ZorphyKeyMapDigestible<PromotionTranslation>,
+        ZorphySingleKeyDigestible<PromotionTranslation> {
   const _PromotionTranslationDescriptor._();
 
   String get typeName {
@@ -1099,6 +1103,13 @@ final class _PromotionTranslationDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(PromotionTranslation entity, String field) {
@@ -1193,6 +1204,30 @@ final class _PromotionTranslationDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return PromotionTranslation.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<PromotionTranslation>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return PromotionTranslationPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<PromotionTranslation>>>(
+          (value) => BoundaryOk<ZorphyPatch<PromotionTranslation>>(value),
+          (error) => BoundaryErr<ZorphyPatch<PromotionTranslation>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(PromotionTranslation entity) {

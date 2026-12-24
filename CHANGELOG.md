@@ -1,3 +1,25 @@
+## 8.0.0-dev.63 - 2026-12-23
+
+dev.63 release: zorphy 3.11.2, zuraffa_ci 1.5.7, mutation_test 2.0.5, mutation_gate 0.18.7
+
+## 8.0.0-dev.61 - 2026-12-23
+
+dev.61 release: zorphy 3.11.1, zuraffa_ci 1.5.5, mutation_test 2.0.4, mutation_gate 0.18.6
+
+## 8.0.0-dev.60 - 2026-12-22
+
+dev.60 release: zorphy 3.11.0, zuraffa_ci 1.5.4, mutation_test 2.0.3, mutation_gate 0.18.5
+
+## 8.0.0-dev.58 - 2026-12-21
+
+### Changed
+- Mono-version alignment to 8.0.0-dev.58: zuraffa_core ^8.0.0-dev.58, zuraffa_graphql ^8.0.0-dev.58, codegen 8.0.0-dev.58; mutation toolchain floors refreshed.
+
+## 8.0.0-dev.58 - 2026-12-21
+
+### Changed
+- Mono-version alignment to 8.0.0-dev.58: zuraffa_core ^8.0.0-dev.58, zuraffa_graphql ^8.0.0-dev.58, codegen 8.0.0-dev.58; mutation toolchain floors refreshed.
+
 ## 8.0.0-dev.47 - 2026-12-17
 
 8.0.0-dev.47: zorphy 3.9.6 line alignment

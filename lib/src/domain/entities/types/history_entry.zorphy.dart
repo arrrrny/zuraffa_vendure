@@ -877,7 +877,11 @@ abstract final class HistoryEntryFields {
 
 /// The reflection-free descriptor for [HistoryEntry] (issue #251).
 final class _HistoryEntryDescriptor
-    implements ZorphySingleKeyDescriptor<HistoryEntry> {
+    implements
+        ZorphySingleKeyDescriptor<HistoryEntry>,
+        ZorphyPatchWireDecodable<HistoryEntry>,
+        ZorphyKeyMapDigestible<HistoryEntry>,
+        ZorphySingleKeyDigestible<HistoryEntry> {
   const _HistoryEntryDescriptor._();
 
   String get typeName {
@@ -928,6 +932,13 @@ final class _HistoryEntryDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(HistoryEntry entity, String field) {
@@ -1014,6 +1025,30 @@ final class _HistoryEntryDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return HistoryEntry.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<HistoryEntry>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return HistoryEntryPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<HistoryEntry>>>(
+          (value) => BoundaryOk<ZorphyPatch<HistoryEntry>>(value),
+          (error) => BoundaryErr<ZorphyPatch<HistoryEntry>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(HistoryEntry entity) {

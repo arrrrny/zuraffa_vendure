@@ -938,7 +938,11 @@ abstract final class ProductOptionGroupTranslationFields {
 
 /// The reflection-free descriptor for [ProductOptionGroupTranslation] (issue #251).
 final class _ProductOptionGroupTranslationDescriptor
-    implements ZorphySingleKeyDescriptor<ProductOptionGroupTranslation> {
+    implements
+        ZorphySingleKeyDescriptor<ProductOptionGroupTranslation>,
+        ZorphyPatchWireDecodable<ProductOptionGroupTranslation>,
+        ZorphyKeyMapDigestible<ProductOptionGroupTranslation>,
+        ZorphySingleKeyDigestible<ProductOptionGroupTranslation> {
   const _ProductOptionGroupTranslationDescriptor._();
 
   String get typeName {
@@ -989,6 +993,13 @@ final class _ProductOptionGroupTranslationDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(ProductOptionGroupTranslation entity, String field) {
@@ -1078,6 +1089,30 @@ final class _ProductOptionGroupTranslationDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return ProductOptionGroupTranslation.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<ProductOptionGroupTranslation>>
+  patchFromWire(Map<String, Object?> raw) {
+    return ProductOptionGroupTranslationPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<ProductOptionGroupTranslation>>>(
+          (value) =>
+              BoundaryOk<ZorphyPatch<ProductOptionGroupTranslation>>(value),
+          (error) => BoundaryErr<ZorphyPatch<ProductOptionGroupTranslation>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(ProductOptionGroupTranslation entity) {

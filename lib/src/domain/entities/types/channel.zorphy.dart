@@ -2631,7 +2631,12 @@ abstract final class ChannelFields {
 }
 
 /// The reflection-free descriptor for [Channel] (issue #251).
-final class _ChannelDescriptor implements ZorphySingleKeyDescriptor<Channel> {
+final class _ChannelDescriptor
+    implements
+        ZorphySingleKeyDescriptor<Channel>,
+        ZorphyPatchWireDecodable<Channel>,
+        ZorphyKeyMapDigestible<Channel>,
+        ZorphySingleKeyDigestible<Channel> {
   const _ChannelDescriptor._();
 
   String get typeName {
@@ -2682,6 +2687,13 @@ final class _ChannelDescriptor implements ZorphySingleKeyDescriptor<Channel> {
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(Channel entity, String field) {
@@ -2826,6 +2838,30 @@ final class _ChannelDescriptor implements ZorphySingleKeyDescriptor<Channel> {
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return Channel.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<Channel>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return ChannelPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<Channel>>>(
+          (value) => BoundaryOk<ZorphyPatch<Channel>>(value),
+          (error) => BoundaryErr<ZorphyPatch<Channel>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(Channel entity) {

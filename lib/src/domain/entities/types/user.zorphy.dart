@@ -1674,7 +1674,12 @@ abstract final class UserFields {
 }
 
 /// The reflection-free descriptor for [User] (issue #251).
-final class _UserDescriptor implements ZorphySingleKeyDescriptor<User> {
+final class _UserDescriptor
+    implements
+        ZorphySingleKeyDescriptor<User>,
+        ZorphyPatchWireDecodable<User>,
+        ZorphyKeyMapDigestible<User>,
+        ZorphySingleKeyDigestible<User> {
   const _UserDescriptor._();
 
   String get typeName {
@@ -1725,6 +1730,13 @@ final class _UserDescriptor implements ZorphySingleKeyDescriptor<User> {
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(User entity, String field) {
@@ -1830,6 +1842,30 @@ final class _UserDescriptor implements ZorphySingleKeyDescriptor<User> {
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return User.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<User>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return UserPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<User>>>(
+          (value) => BoundaryOk<ZorphyPatch<User>>(value),
+          (error) => BoundaryErr<ZorphyPatch<User>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(User entity) {

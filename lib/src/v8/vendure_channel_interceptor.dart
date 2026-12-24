@@ -8,12 +8,16 @@ import 'vendure_exchange.dart';
 /// The source is the [ZfaContext]'s [ZfaMarketContext] (language, country,
 /// currency, RTL), so one client serves 176 markets concurrently: nothing is
 /// stored on the interceptor between calls and two requests under two markets
-/// never see each other's headers.
+/// never see each other's headers. The channel token is resolved per request
+/// ([VendureConfig.channelTokenResolver]), so those markets may also belong to
+/// different Vendure channels.
 ///
 /// It contributes:
 ///
-/// * `vendure-token` — the channel token;
+/// * `vendure-token` — the channel token resolved for the request;
 /// * `Accept-Language` — the market's language tag;
+/// * `X-Country-Code`, `X-Currency-Code`, `X-Language-Code` — the market's
+///   country, currency and Vendure `LanguageCode`;
 /// * the API-key header, when a key is configured;
 /// * the App Check header, when a token provider is configured;
 /// * `languageCode` / `currencyCode` variables, only when the document
@@ -25,12 +29,34 @@ final class VendureChannelInterceptor
   /// The channel configuration this interceptor reads.
   final VendureConfig config;
 
+  /// The channel token for [context]: the per-market resolver's answer, or the
+  /// static [VendureConfig.channelToken] when it is absent/empty.
+  String? channelTokenFor(ZfaContext context) {
+    final resolved = config.channelTokenResolver?.call(context);
+    if (resolved != null && resolved.isNotEmpty) {
+      return resolved;
+    }
+    return config.channelToken;
+  }
+
   /// The headers [context] contributes to a request.
   Future<Map<String, String>> headersFor(ZfaContext context) async {
     final market = context.market;
+    final channelToken = channelTokenFor(context);
+    final languageCode = market == null
+        ? ''
+        : vendureLanguageCodeFor(market.languageTag);
     final headers = <String, String>{
-      if (config.channelToken != null) 'vendure-token': config.channelToken!,
-      if (market != null) 'Accept-Language': market.languageTag,
+      if (channelToken != null && channelToken.isNotEmpty)
+        'vendure-token': channelToken,
+      if (market != null) ...<String, String>{
+        if (market.languageTag.isNotEmpty)
+          'Accept-Language': market.languageTag,
+        if (market.countryCode.isNotEmpty) 'X-Country-Code': market.countryCode,
+        if (market.currencyCode.isNotEmpty)
+          'X-Currency-Code': market.currencyCode,
+        if (languageCode.isNotEmpty) 'X-Language-Code': languageCode,
+      },
       if (config.apiKey != null) config.apiKeyHeaderKey: config.apiKey!,
     };
     final appCheck = await config.appCheckTokenProvider?.call(context);
@@ -44,7 +70,9 @@ final class VendureChannelInterceptor
   ///
   /// A variable is added only when the document declares it (`$languageCode`)
   /// and the caller did not already pass one: an undeclared variable is an
-  /// error on a strict server, and an explicit caller value always wins.
+  /// error on a strict server, and an explicit caller value always wins. The
+  /// language is the Vendure `LanguageCode` for the market tag (see
+  /// [vendureLanguageCodeFor]).
   Map<String, Object?> variablesFor(
     ZfaContext context,
     String document,
@@ -54,11 +82,13 @@ final class VendureChannelInterceptor
     if (market == null) {
       return variables;
     }
+    final languageCode = vendureLanguageCodeFor(market.languageTag);
     return <String, Object?>{
       ...variables,
       if (document.contains(r'$languageCode') &&
-          !variables.containsKey('languageCode'))
-        'languageCode': market.languageTag,
+          !variables.containsKey('languageCode') &&
+          languageCode.isNotEmpty)
+        'languageCode': languageCode,
       if (document.contains(r'$currencyCode') &&
           !variables.containsKey('currencyCode'))
         'currencyCode': market.currencyCode,

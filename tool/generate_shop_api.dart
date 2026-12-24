@@ -1,8 +1,9 @@
-/// Regenerates the Vendure Shop API vocabulary from the committed SDL and
-/// the commerce layer's executable documents.
+/// Regenerates the Vendure API vocabulary from the committed SDLs and the
+/// commerce layer's executable documents.
 ///
-/// Input: `tool/fixtures/vendure-shop-api.graphql` (provenance in its header)
-/// and the documents in
+/// Input: `tool/fixtures/vendure-shop-api.graphql` plus the Admin API slice in
+/// `tool/fixtures/vendure-admin-api.graphql` (provenance in each header) and
+/// the documents in
 /// `lib/src/v8/commerce/vendure_commerce_documents.dart`.
 /// Output: `lib/src/domain/entities/types/*.dart` (Zorphy v3 archetypes) and
 /// `lib/src/domain/entities/operations/*.dart`
@@ -12,7 +13,10 @@
 /// attached (the currency is the channel's), so it maps to `double` — the
 /// numeric wire type the hand-maintained vocabulary used before this tree.
 /// `ZfaMoney` cannot serve here: its boundary codec requires a
-/// `{amountMinor, currencyCode}` map Vendure never sends.
+/// `{amountMinor, currencyCode}` map Vendure never sends. A consumer that
+/// needs exact arithmetic bridges at the boundary through
+/// `lib/src/v8/vendure_money.dart` (`vendureMoneyToZfaMoney` /
+/// `zfaMoneyToVendureMinor`), which never rescales by the currency exponent.
 ///
 /// The checked-in `.zorphy.dart` parts are build_runner output; after this
 /// script runs, regenerate them with:
@@ -29,8 +33,10 @@ import 'package:zuraffa_codegen/src/graphql/codegen/graphql_slice_generator.dart
 import 'package:zuraffa_codegen/src/graphql/document/graphql_document.dart';
 import 'package:zuraffa_codegen/src/graphql/mapping/type_mapper.dart';
 import 'package:zuraffa_codegen/src/graphql/sdl/sdl_parser.dart';
+import 'package:zuraffa_codegen/src/graphql/types/graphql_type.dart';
 
 const String _sdlPath = 'tool/fixtures/vendure-shop-api.graphql';
+const String _adminSdlPath = 'tool/fixtures/vendure-admin-api.graphql';
 const String _entityRoot = 'lib/src/domain/entities';
 
 /// The commerce layer's executable documents.
@@ -48,7 +54,9 @@ const List<String> _documents = [
   getActiveChannelQuery,
   getActiveCustomerQuery,
   getActiveOrderQuery,
+  getAllUrlEndpointsQuery,
   getAvailableCountriesQuery,
+  getChannelListQuery,
   getCollectionsQuery,
   getCurrentUserQuery,
   getFacetQuery,
@@ -60,6 +68,7 @@ const List<String> _documents = [
   getProductBySlugQuery,
   getProductsQuery,
   getShippingMethodsQuery,
+  getUrlEndpointQuery,
   loginMutation,
   logoutMutation,
   refreshCustomerVerificationMutation,
@@ -80,11 +89,58 @@ const List<String> _documents = [
   updateCustomerEmailAddressMutation,
   updateCustomerMutation,
   updateCustomerPasswordMutation,
+  updateUrlEndpointMutation,
   verifyCustomerAccountMutation,
 ];
 
+/// The shop schema plus the Admin API slice, as one schema.
+///
+/// The two SDLs are parsed separately (the SDL parser rejects `extend type`)
+/// and merged here: a type both declare keeps the shop definition, and the
+/// Query/Mutation roots carry the union of both field sets, so a document from
+/// either API validates against the one schema the generator reads. The admin
+/// types only add what the shop schema lacks (UrlEndpoint, Parser, …).
+GraphQLSchema _mergedSchema() {
+  final shop = SdlParser.parse(File(_sdlPath).readAsStringSync());
+  final admin = SdlParser.parse(File(_adminSdlPath).readAsStringSync());
+  final types = <String, GraphQLType>{...shop.types};
+  for (final entry in admin.types.entries) {
+    types.putIfAbsent(entry.key, () => entry.value);
+  }
+  final query = _mergedRoot(shop.getQueryType(), admin.getQueryType());
+  if (query != null) types[query.name] = query;
+  final mutation = _mergedRoot(shop.getMutationType(), admin.getMutationType());
+  if (mutation != null) types[mutation.name] = mutation;
+  return GraphQLSchema(
+    types: types,
+    queryTypeName: shop.queryTypeName ?? admin.queryTypeName,
+    mutationTypeName: shop.mutationTypeName ?? admin.mutationTypeName,
+    subscriptionTypeName:
+        shop.subscriptionTypeName ?? admin.subscriptionTypeName,
+  );
+}
+
+/// [base]'s fields followed by every field [added] declares that [base] lacks.
+GraphQLObjectType? _mergedRoot(
+  GraphQLObjectType? base,
+  GraphQLObjectType? added,
+) {
+  if (base == null) return added;
+  if (added == null) return base;
+  final declared = {for (final field in base.fields) field.name};
+  return GraphQLObjectType(
+    name: base.name,
+    interfaces: base.interfaces,
+    fields: [
+      ...base.fields,
+      for (final field in added.fields)
+        if (!declared.contains(field.name)) field,
+    ],
+  );
+}
+
 void main() {
-  final schema = SdlParser.parse(File(_sdlPath).readAsStringSync());
+  final schema = _mergedSchema();
   final documents = [
     for (final source in _documents) GraphqlDocumentParser.parse(source),
   ];

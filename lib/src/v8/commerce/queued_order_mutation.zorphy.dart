@@ -976,7 +976,11 @@ abstract final class QueuedOrderMutationFields {
 
 /// The reflection-free descriptor for [QueuedOrderMutation] (issue #251).
 final class _QueuedOrderMutationDescriptor
-    implements ZorphySingleKeyDescriptor<QueuedOrderMutation> {
+    implements
+        ZorphySingleKeyDescriptor<QueuedOrderMutation>,
+        ZorphyPatchWireDecodable<QueuedOrderMutation>,
+        ZorphyKeyMapDigestible<QueuedOrderMutation>,
+        ZorphySingleKeyDigestible<QueuedOrderMutation> {
   const _QueuedOrderMutationDescriptor._();
 
   String get typeName {
@@ -1027,6 +1031,13 @@ final class _QueuedOrderMutationDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(QueuedOrderMutation entity, String field) {
@@ -1117,6 +1128,30 @@ final class _QueuedOrderMutationDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return QueuedOrderMutation.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<QueuedOrderMutation>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return QueuedOrderMutationPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<QueuedOrderMutation>>>(
+          (value) => BoundaryOk<ZorphyPatch<QueuedOrderMutation>>(value),
+          (error) => BoundaryErr<ZorphyPatch<QueuedOrderMutation>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(QueuedOrderMutation entity) {

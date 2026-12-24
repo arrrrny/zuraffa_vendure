@@ -1304,7 +1304,11 @@ abstract final class ShippingLineFields {
 
 /// The reflection-free descriptor for [ShippingLine] (issue #251).
 final class _ShippingLineDescriptor
-    implements ZorphySingleKeyDescriptor<ShippingLine> {
+    implements
+        ZorphySingleKeyDescriptor<ShippingLine>,
+        ZorphyPatchWireDecodable<ShippingLine>,
+        ZorphyKeyMapDigestible<ShippingLine>,
+        ZorphySingleKeyDigestible<ShippingLine> {
   const _ShippingLineDescriptor._();
 
   String get typeName {
@@ -1355,6 +1359,13 @@ final class _ShippingLineDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(ShippingLine entity, String field) {
@@ -1453,6 +1464,30 @@ final class _ShippingLineDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return ShippingLine.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<ShippingLine>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return ShippingLinePatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<ShippingLine>>>(
+          (value) => BoundaryOk<ZorphyPatch<ShippingLine>>(value),
+          (error) => BoundaryErr<ZorphyPatch<ShippingLine>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(ShippingLine entity) {

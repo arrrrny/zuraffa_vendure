@@ -2298,7 +2298,12 @@ abstract final class AddressFields {
 }
 
 /// The reflection-free descriptor for [Address] (issue #251).
-final class _AddressDescriptor implements ZorphySingleKeyDescriptor<Address> {
+final class _AddressDescriptor
+    implements
+        ZorphySingleKeyDescriptor<Address>,
+        ZorphyPatchWireDecodable<Address>,
+        ZorphyKeyMapDigestible<Address>,
+        ZorphySingleKeyDigestible<Address> {
   const _AddressDescriptor._();
 
   String get typeName {
@@ -2349,6 +2354,13 @@ final class _AddressDescriptor implements ZorphySingleKeyDescriptor<Address> {
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(Address entity, String field) {
@@ -2484,6 +2496,30 @@ final class _AddressDescriptor implements ZorphySingleKeyDescriptor<Address> {
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return Address.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<Address>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return AddressPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<Address>>>(
+          (value) => BoundaryOk<ZorphyPatch<Address>>(value),
+          (error) => BoundaryErr<ZorphyPatch<Address>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(Address entity) {

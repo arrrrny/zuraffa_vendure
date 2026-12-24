@@ -184,14 +184,14 @@ final class VendureCommerceIntent
         ZorphyIntentDigestible {
   VendureCommerceIntent({
     required this.operation,
-    required this.variables,
+    required Map<String, Object?> variables,
     this.idempotencyKey,
     this.rootField,
     this.customDocument,
     this.kind,
     this.operationName,
     required this.refresh,
-  });
+  }) : variables = Map<String, Object?>.unmodifiable(variables);
 
   final VendureCommerceOperation operation;
 

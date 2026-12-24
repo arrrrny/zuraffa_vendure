@@ -2145,7 +2145,12 @@ abstract final class AssetFields {
 }
 
 /// The reflection-free descriptor for [Asset] (issue #251).
-final class _AssetDescriptor implements ZorphySingleKeyDescriptor<Asset> {
+final class _AssetDescriptor
+    implements
+        ZorphySingleKeyDescriptor<Asset>,
+        ZorphyPatchWireDecodable<Asset>,
+        ZorphyKeyMapDigestible<Asset>,
+        ZorphySingleKeyDigestible<Asset> {
   const _AssetDescriptor._();
 
   String get typeName {
@@ -2196,6 +2201,13 @@ final class _AssetDescriptor implements ZorphySingleKeyDescriptor<Asset> {
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(Asset entity, String field) {
@@ -2324,6 +2336,30 @@ final class _AssetDescriptor implements ZorphySingleKeyDescriptor<Asset> {
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return Asset.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<Asset>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return AssetPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<Asset>>>(
+          (value) => BoundaryOk<ZorphyPatch<Asset>>(value),
+          (error) => BoundaryErr<ZorphyPatch<Asset>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(Asset entity) {

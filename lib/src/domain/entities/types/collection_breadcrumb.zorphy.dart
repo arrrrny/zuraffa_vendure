@@ -620,7 +620,11 @@ abstract final class CollectionBreadcrumbFields {
 
 /// The reflection-free descriptor for [CollectionBreadcrumb] (issue #251).
 final class _CollectionBreadcrumbDescriptor
-    implements ZorphySingleKeyDescriptor<CollectionBreadcrumb> {
+    implements
+        ZorphySingleKeyDescriptor<CollectionBreadcrumb>,
+        ZorphyPatchWireDecodable<CollectionBreadcrumb>,
+        ZorphyKeyMapDigestible<CollectionBreadcrumb>,
+        ZorphySingleKeyDigestible<CollectionBreadcrumb> {
   const _CollectionBreadcrumbDescriptor._();
 
   String get typeName {
@@ -671,6 +675,13 @@ final class _CollectionBreadcrumbDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(CollectionBreadcrumb entity, String field) {
@@ -750,6 +761,30 @@ final class _CollectionBreadcrumbDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return CollectionBreadcrumb.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<CollectionBreadcrumb>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return CollectionBreadcrumbPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<CollectionBreadcrumb>>>(
+          (value) => BoundaryOk<ZorphyPatch<CollectionBreadcrumb>>(value),
+          (error) => BoundaryErr<ZorphyPatch<CollectionBreadcrumb>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(CollectionBreadcrumb entity) {
