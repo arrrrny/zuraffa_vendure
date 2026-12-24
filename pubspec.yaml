@@ -16,7 +16,7 @@ environment:
 dependencies:
   http: ^1.0.0
   meta: ^1.16.0
-  zorphy_annotation: ^3.11.2
+  zorphy_annotation: ^3.11.3
   zuraffa_core: ^8.0.0-dev.58
   # Pinned exactly: the GraphqlPort contract moves between dev builds (dev.45
   # replaced the document helpers with execute/subscribe), so a caret would
@@ -30,8 +30,8 @@ dev_dependencies:
   coverage: ^1.16.2
   build_runner: ^2.17.2
   lints: ^6.0.0
-  zuraffa_mutation_test: ^2.0.5
-  zorphy: ^3.11.2
+  zuraffa_mutation_test: ^2.0.6
+  zorphy: ^3.11.3
   # Pinned exactly: tool/generate_shop_api.dart imports zuraffa_codegen's
   # src/graphql libraries (not exported by its public barrel), so a patch bump
   # can move them and break the only path that regenerates the entity tree.
@@ -44,5 +44,6 @@ dev_dependencies:
 # dependency_overrides are stripped on publish.
 dependency_overrides:
   xml: 7.2.0
+
 
 
