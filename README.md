@@ -27,7 +27,7 @@ boundary wire codecs.
 
 ```yaml
 dependencies:
-  vendure: ^8.0.0-dev.64
+  vendure: ^8.0.0-dev.66
 ```
 
 ## Usage
