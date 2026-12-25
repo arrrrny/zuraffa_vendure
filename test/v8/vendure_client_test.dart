@@ -99,6 +99,11 @@ final class _RecordingSubscriptionPort implements GraphqlPort {
   VendureConfig config = _config,
   VendureMemoryCredentialProvider? store,
   GraphqlPort? subscriptionPort,
+  GraphqlPort Function(
+    String connectionKey,
+    Future<Map<String, Object?>> Function() connectionParamsProvider,
+  )?
+  subscriptionPortFactory,
 }) {
   final session = VendureSessionInterceptor(
     credentialStore: store ?? VendureMemoryCredentialProvider(),
@@ -111,10 +116,96 @@ final class _RecordingSubscriptionPort implements GraphqlPort {
       channelInterceptor: VendureChannelInterceptor(config: config),
       sessionInterceptor: session,
       subscriptionPort: subscriptionPort,
+      subscriptionPortFactory: subscriptionPortFactory,
     ),
     session: session,
   );
 }
+
+/// A per-key fake subscription port: records the key and the
+/// connectionParamsProvider the client supplied, counts subscriptions, and can
+/// be closed like a pooled transport. Its stream stays open (never completes on
+/// its own) so the client's active count reflects a live subscription.
+class _KeyedRecordingPort implements GraphqlPort {
+  _KeyedRecordingPort(this.key, this.connectionParamsProvider);
+
+  final String key;
+  final Future<Map<String, Object?>> Function() connectionParamsProvider;
+  int subscribeCount = 0;
+  bool closed = false;
+
+  @override
+  Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
+  subscribe<TVariables, TData>(
+    GraphqlOperation<TVariables, TData> operation, {
+    TVariables? variables,
+    required ZfaContext context,
+  }) {
+    subscribeCount++;
+    final controller =
+        StreamController<Result<GraphqlResponseEnvelope<TData>, AppFailure>>();
+    final decoded = operation.decodeData(<String, Object?>{'ok': true});
+    switch (decoded) {
+      case BoundaryOk<TData>(:final value):
+        controller.add(
+          Ok<GraphqlResponseEnvelope<TData>, AppFailure>(
+            GraphqlResponseEnvelope<TData>(data: value),
+          ),
+        );
+      case BoundaryErr<TData>():
+        controller.add(
+          Err<GraphqlResponseEnvelope<TData>, AppFailure>(
+            AppFailure.unexpected(message: 'decode failed'),
+          ),
+        );
+    }
+    // Deliberately not closed: the wrapper cancels it on downstream cancel,
+    // mirroring a live subscription that stays open until cancelled.
+    return controller.stream;
+  }
+
+  @override
+  Future<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
+  execute<TVariables, TData>(
+    GraphqlOperation<TVariables, TData> operation, {
+    TVariables? variables,
+    required ZfaContext context,
+  }) async => throw UnimplementedError();
+
+  Future<void> close() async => closed = true;
+}
+
+/// A factory that builds one closable, recording port per connection key and
+/// keeps each key's provider so a test can simulate a (re)connect per transport.
+class _KeyedRecordingFactory {
+  final Map<String, _KeyedRecordingPort> ports =
+      <String, _KeyedRecordingPort>{};
+  final Map<String, Future<Map<String, Object?>> Function()> providers =
+      <String, Future<Map<String, Object?>> Function()>{};
+
+  GraphqlPort call(
+    String connectionKey,
+    Future<Map<String, Object?>> Function() connectionParamsProvider,
+  ) {
+    final port = _KeyedRecordingPort(connectionKey, connectionParamsProvider);
+    ports[connectionKey] = port;
+    providers[connectionKey] = connectionParamsProvider;
+    return PooledSubscriptionPort(port, port.close);
+  }
+}
+
+/// Subscribes [context] and returns the raw stream; the caller listens and
+/// cancels to control lifetime.
+Stream<Result<GraphqlResponseEnvelope<bool>, AppFailure>> _subscribeOk(
+  VendureClient client,
+  ZfaContext context,
+) => client.subscribe(
+  GraphqlOperation<Map<String, Object?>, bool>(
+    document: 'subscription { ok }',
+    decodeData: (data) => BoundaryOk(data['ok'] as bool),
+  ),
+  context: context,
+);
 
 void main() {
   group('VendureClient', () {
@@ -663,6 +754,133 @@ void main() {
         );
         // The refused subscription never reached the shared port.
         expect(port.context, same(_context));
+      },
+    );
+
+    test('single-port: same channel but a different market is refused, not rebound', () async {
+      final port = _RecordingSubscriptionPort();
+      final built = _build(
+        MockClient((request) async => http.Response('', 200)),
+        subscriptionPort: port,
+      );
+
+      // First subscription: Europe (de_AT/AT/EUR) on the fixed channel-eu.
+      await built.client
+          .subscribe(
+            GraphqlOperation<Map<String, Object?>, bool>(
+              document: 'subscription { ok }',
+              decodeData: (data) => BoundaryOk(data['ok'] as bool),
+            ),
+            context: _context,
+          )
+          .toList();
+
+      // Second subscription: the SAME channel token (fixed 'channel-eu') but a
+      // different market (_america = en_US/US/USD). The shared single port
+      // cannot carry two markets; the old code silently overwrote
+      // _subscriptionContext with this one. It must refuse instead.
+      final conflicting = await built.client
+          .subscribe(
+            GraphqlOperation<Map<String, Object?>, bool>(
+              document: 'subscription { ok }',
+              decodeData: (data) => BoundaryOk(data['ok'] as bool),
+            ),
+            context: ZfaContext.root(market: _america),
+          )
+          .toList();
+
+      expect(
+        conflicting.single.errorOrNull?.code,
+        'subscription_channel_conflict',
+        reason:
+            'a same-channel different-market subscription must not '
+            'silently overwrite the shared subscription context',
+      );
+      // The refused subscription never reached the shared port, and the
+      // first (Europe) context is still the live one.
+      expect(port.context, same(_context));
+    });
+
+    test('factory mode: two markets get isolated transports, each keeping its own '
+        'headers and the rotated token on reconnect', () async {
+      final factory = _KeyedRecordingFactory();
+      final built = _build(
+        MockClient((request) async => http.Response('', 200)),
+        subscriptionPortFactory: factory.call,
+      );
+
+      final europeSub = _subscribeOk(built.client, _context).listen((_) {});
+      final americaSub = _subscribeOk(
+        built.client,
+        ZfaContext.root(market: _america),
+      ).listen((_) {});
+      addTearDown(() {
+        unawaited(europeSub.cancel());
+        unawaited(americaSub.cancel());
+      });
+
+      // Two isolated transports under two distinct keys — not one shared port.
+      expect(factory.ports.length, 2);
+      expect(factory.ports.values.toSet().length, 2);
+      expect(built.client.activeSubscriptionCount, 2);
+
+      // Rotate the bearer token, then simulate a (re)connect per pooled
+      // transport: each provider must resolve its OWN market headers plus the
+      // live rotated token, with no cross-contamination.
+      await built.session.capture(<String, String>{
+        'vendure-auth-token': 'rotated',
+      });
+      final inits = <Map<String, Object?>>[
+        for (final provider in factory.providers.values) await provider(),
+      ];
+
+      expect(inits.map((p) => p['Accept-Language']).toSet(), {
+        'de_AT',
+        'en_US',
+      });
+      for (final params in inits) {
+        expect(params['Authorization'], 'Bearer rotated');
+        expect(params['vendure-token'], 'channel-eu');
+      }
+    });
+
+    test(
+      'factory mode: dispose closes every pooled transport and clears counts',
+      () async {
+        final factory = _KeyedRecordingFactory();
+        final built = _build(
+          MockClient((request) async => http.Response('', 200)),
+          subscriptionPortFactory: factory.call,
+        );
+
+        final europeSub = _subscribeOk(built.client, _context).listen((_) {});
+        final americaSub = _subscribeOk(
+          built.client,
+          ZfaContext.root(market: _america),
+        ).listen((_) {});
+        addTearDown(() {
+          unawaited(europeSub.cancel());
+          unawaited(americaSub.cancel());
+        });
+
+        expect(factory.ports.length, 2);
+        expect(built.client.activeSubscriptionCount, 2);
+        // Pooled but not yet torn down.
+        expect(factory.ports.values.every((p) => !p.closed), isTrue);
+
+        // Cancelling each subscription releases its slot; the transports stay
+        // pooled until dispose.
+        await europeSub.cancel();
+        await americaSub.cancel();
+        await Future<void>.delayed(Duration.zero);
+        expect(built.client.activeSubscriptionCount, 0);
+
+        // dispose closes every pooled transport, one close per key, and leaves
+        // none open.
+        await built.client.dispose();
+        expect(factory.ports.length, 2);
+        expect(factory.ports.values.every((p) => p.closed), isTrue);
+        expect(built.client.activeSubscriptionCount, 0);
       },
     );
   });
