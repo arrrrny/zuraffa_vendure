@@ -35,12 +35,18 @@ final class VendureClient implements GraphqlPort {
     required VendureChannelInterceptor channelInterceptor,
     required VendureSessionInterceptor sessionInterceptor,
     GraphqlPort? subscriptionPort,
+    GraphqlPort Function(
+      String connectionKey,
+      Future<Map<String, Object?>> Function() connectionParamsProvider,
+    )?
+    subscriptionPortFactory,
   }) => VendureClient._(
     config,
     httpClient,
     channelInterceptor,
     sessionInterceptor,
     subscriptionPort,
+    subscriptionPortFactory,
     ZfaPipeline<VendureRequest, VendureResponse>(
       middlewares: <ZfaMiddleware<VendureRequest, VendureResponse>>[
         channelInterceptor,
@@ -55,6 +61,7 @@ final class VendureClient implements GraphqlPort {
     this._channelInterceptor,
     this._sessionInterceptor,
     this._subscriptionPort,
+    this._subscriptionPortFactory,
     this._pipeline,
   );
 
@@ -67,9 +74,24 @@ final class VendureClient implements GraphqlPort {
   final GraphqlPort? _subscriptionPort;
   final ZfaPipeline<VendureRequest, VendureResponse> _pipeline;
 
-  /// The context of the latest subscription, read by
-  /// [subscriptionConnectionParams] when the WebSocket transport (re)connects.
-  ZfaContext? _subscriptionContext;
+  /// The key and context of the single fixed-port subscription, if any. A
+  /// fixed port serves ONE connection_init, so a second subscription with a
+  /// different key (channel OR market) is refused instead of rebinding it.
+  String? _singlePortKey;
+  ZfaContext? _singlePortContext;
+
+  /// The pooled per-key transports in factory mode: canonical connection key
+  /// -> the live isolated transport and its live subscription count.
+  final Map<String, _PooledSubscription> _pool =
+      <String, _PooledSubscription>{};
+
+  /// The factory that lazily opens one isolated transport per connection key
+  /// (factory mode); null selects single-port mode ([_subscriptionPort]).
+  final GraphqlPort Function(
+    String connectionKey,
+    Future<Map<String, Object?>> Function() connectionParamsProvider,
+  )?
+  _subscriptionPortFactory;
 
   /// The channel interceptor this client runs.
   VendureChannelInterceptor get channelInterceptor => _channelInterceptor;
@@ -132,20 +154,6 @@ final class VendureClient implements GraphqlPort {
     TVariables? variables,
     required ZfaContext context,
   }) {
-    final port = _subscriptionPort;
-    if (port == null) {
-      return Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>.value(
-        Err<GraphqlResponseEnvelope<TData>, AppFailure>(
-          AppFailure.unexpected(
-            message:
-                'Subscriptions need a WebSocket transport: construct '
-                'VendureClient with a subscriptionPort (VendureModule does '
-                'when wsEndpoint is configured).',
-            code: 'subscriptions_unconfigured',
-          ),
-        ),
-      );
-    }
     final Map<String, Object?> mergedVariables;
     try {
       mergedVariables = _channelInterceptor.variablesFor(
@@ -167,27 +175,80 @@ final class VendureClient implements GraphqlPort {
       retryable: operation.retryable,
       decodeData: operation.decodeData,
     );
-    final active = _subscriptionContext;
-    if (active != null &&
-        _channelInterceptor.channelTokenFor(active) !=
-            _channelInterceptor.channelTokenFor(context)) {
-      // One shared WebSocket connection carries ONE connection_init payload,
-      // and a reconnect re-subscribes every still-active operation with it:
-      // serving two channels here would silently re-authenticate the older
-      // subscription under the newer channel. Refuse instead of doing that.
+
+    final factory = _subscriptionPortFactory;
+    if (factory != null) {
+      // Factory mode: one isolated transport per canonical
+      // (channelToken, market) key, each with its own immutable context and a
+      // provider that re-reads the live bearer token on every (re)connect, so
+      // two markets never overwrite each other's connection_init.
+      final key = _connectionKey(context);
+      var entry = _pool[key];
+      if (entry == null) {
+        Future<Map<String, Object?>> provider() async {
+          final headers = await _channelInterceptor.headersFor(context);
+          final token = _sessionInterceptor.authToken;
+          return <String, Object?>{
+            ...headers,
+            if (token != null) 'Authorization': 'Bearer $token',
+          };
+        }
+
+        entry = _PooledSubscription(
+          port: factory(key, provider),
+          context: context,
+        );
+        _pool[key] = entry;
+      }
+      entry.activeCount++;
+      final source = entry.port.subscribe(
+        enriched,
+        variables: mergedVariables,
+        context: context,
+      );
+      return _decrementing(source, entry);
+    }
+
+    // Single fixed port (backwards compat): one shared socket, one
+    // connection_init. Refuse ANY key mismatch — channel OR market — instead
+    // of silently rebinding the shared context.
+    final port = _subscriptionPort;
+    if (port == null) {
       return Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>.value(
         Err<GraphqlResponseEnvelope<TData>, AppFailure>(
           AppFailure.unexpected(
             message:
-                'This VendureClient already runs a subscription in another '
-                'channel: one shared WebSocket connection cannot serve two '
-                'channels. Use one client per channel.',
+                'Subscriptions need a WebSocket transport: construct '
+                'VendureClient with a subscriptionPort or a '
+                'subscriptionPortFactory (VendureModule supplies the factory '
+                'when wsEndpoint is configured).',
+            code: 'subscriptions_unconfigured',
+          ),
+        ),
+      );
+    }
+    final key = _connectionKey(context);
+    final activeKey = _singlePortKey;
+    if (activeKey != null && activeKey != key) {
+      // One shared WebSocket connection carries ONE connection_init payload,
+      // and a reconnect re-subscribes every still-active operation with it:
+      // serving two channels or two markets here would silently re-authenticate
+      // the older subscription under the newer one. Refuse instead of doing that.
+      return Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>.value(
+        Err<GraphqlResponseEnvelope<TData>, AppFailure>(
+          AppFailure.unexpected(
+            message:
+                'This VendureClient already runs a subscription on a different '
+                'channel or market (key $activeKey) on its shared WebSocket '
+                'connection: one connection cannot serve two keys. Refusing '
+                'instead of rebinding the shared subscription context.',
             code: 'subscription_channel_conflict',
           ),
         ),
       );
     }
-    _subscriptionContext = context;
+    _singlePortKey = key;
+    _singlePortContext = context;
     return port.subscribe(
       enriched,
       variables: mergedVariables,
@@ -208,7 +269,12 @@ final class VendureClient implements GraphqlPort {
   /// [subscribe] refuses a subscription in a different Vendure channel while
   /// one is already registered, because a shared connection cannot serve two.
   Future<Map<String, Object?>> subscriptionConnectionParams() async {
-    final context = _subscriptionContext ?? ZfaContext.root();
+    // Factory mode: the most recent pooled subscription's context (each pooled
+    // transport has its own; this reports the latest). Single-port mode: the
+    // single active context. Falls back to root when nothing subscribed.
+    final context = _pool.isEmpty
+        ? (_singlePortContext ?? ZfaContext.root())
+        : _pool.values.last.context;
     final headers = await _channelInterceptor.headersFor(context);
     final token = _sessionInterceptor.authToken;
     return <String, Object?>{
@@ -494,6 +560,96 @@ final class VendureClient implements GraphqlPort {
 
   static String _excerpt(String body) =>
       body.length <= 200 ? body : '${body.substring(0, 200)}…';
+
+  /// The canonical connection key for [context]:
+  /// `(channelToken ?? '', market.languageTag, market.countryCode,
+  /// market.currencyCode)` with empty segments for a null market. Two
+  /// subscriptions share one pooled transport iff their keys are equal.
+  String _connectionKey(ZfaContext context) {
+    final channelToken = _channelInterceptor.channelTokenFor(context) ?? '';
+    final market = context.market;
+    return <String>[
+      channelToken,
+      market?.languageTag ?? '',
+      market?.countryCode ?? '',
+      market?.currencyCode ?? '',
+    ].join('\u0001');
+  }
+
+  /// Wraps [source] so the pooled entry's active count decrements exactly once
+  /// when the subscription completes, errors, or the downstream cancels it.
+  Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
+  _decrementing<TData>(
+    Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>> source,
+    _PooledSubscription entry,
+  ) {
+    var counted = false;
+    void decrement() {
+      if (counted) return;
+      counted = true;
+      if (entry.activeCount > 0) entry.activeCount--;
+    }
+
+    late final StreamController<
+      Result<GraphqlResponseEnvelope<TData>, AppFailure>
+    >
+    controller;
+    StreamSubscription<Result<GraphqlResponseEnvelope<TData>, AppFailure>>? sub;
+    controller =
+        StreamController<Result<GraphqlResponseEnvelope<TData>, AppFailure>>(
+          onListen: () {
+            sub = source.listen(
+              controller.add,
+              onError: (Object error, StackTrace stackTrace) {
+                decrement();
+                if (!controller.isClosed) {
+                  controller.addError(error, stackTrace);
+                }
+                if (!controller.isClosed) {
+                  controller.close();
+                }
+              },
+              onDone: () {
+                decrement();
+                if (!controller.isClosed) {
+                  controller.close();
+                }
+              },
+            );
+          },
+          onPause: () => sub?.pause(),
+          onResume: () => sub?.resume(),
+          onCancel: () async {
+            await sub?.cancel();
+            decrement();
+          },
+        );
+    return controller.stream;
+  }
+
+  /// Closes every pooled per-key transport, awaiting each close in isolation so
+  /// one failing socket cannot leak the rest. An injected fixed
+  /// [subscriptionPort] is caller-owned and left open.
+  Future<void> dispose() async {
+    final entries = _pool.values.toList();
+    _pool.clear();
+    for (final entry in entries) {
+      try {
+        final port = entry.port;
+        if (port is PooledSubscriptionPort) await port.close();
+      } catch (_) {
+        // Teardown is not a decision; the handle is dropped regardless.
+      }
+    }
+  }
+
+  /// The number of live pooled subscriptions (factory mode), or 1 while a
+  /// single-port context is recorded, else 0. Diagnostic for teardown tests.
+  int get activeSubscriptionCount {
+    var count = _pool.values.fold<int>(0, (sum, e) => sum + e.activeCount);
+    if (_singlePortContext != null) count++;
+    return count;
+  }
 }
 
 /// An internal abort raised when the context's cancellation wins the race.
@@ -501,4 +657,42 @@ final class _VendureAbort implements Exception {
   const _VendureAbort(this.failure);
 
   final AppFailure failure;
+}
+
+/// One pooled per-key subscription: the isolated transport, the immutable
+/// context it was opened for, and its live subscription count.
+class _PooledSubscription {
+  _PooledSubscription({required this.port, required this.context});
+
+  final GraphqlPort port;
+  final ZfaContext context;
+  int activeCount = 0;
+}
+
+/// A subscription port the client can close when its pooled connection is
+/// torn down. `VendureModule`'s factory returns one per connection key; the
+/// client closes it on [VendureClient.dispose].
+final class PooledSubscriptionPort implements GraphqlPort {
+  PooledSubscriptionPort(this._port, this.close);
+
+  final GraphqlPort _port;
+
+  /// Closes the underlying transport; the pooled entry owns the call.
+  final Future<void> Function() close;
+
+  @override
+  Future<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
+  execute<TVariables, TData>(
+    GraphqlOperation<TVariables, TData> operation, {
+    TVariables? variables,
+    required ZfaContext context,
+  }) => _port.execute(operation, variables: variables, context: context);
+
+  @override
+  Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
+  subscribe<TVariables, TData>(
+    GraphqlOperation<TVariables, TData> operation, {
+    TVariables? variables,
+    required ZfaContext context,
+  }) => _port.subscribe(operation, variables: variables, context: context);
 }

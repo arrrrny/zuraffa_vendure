@@ -32503,6 +32503,11 @@ class PaymentPatch
 class PaymentWireFixtures
   method static corruptMaps() -> List<Map<String, Object?>>
   method static validMap({int seed = 0}) -> Map<String, Object?>
+class PooledSubscriptionPort
+  constructor PooledSubscriptionPort.new(GraphqlPort _port, Future<void> Function() close)
+  field final Future<void> Function() close
+  method execute<TVariables, TData>(GraphqlOperation<TVariables, TData> operation, {required ZfaContext context, TVariables? variables}) -> Future<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
+  method subscribe<TVariables, TData>(GraphqlOperation<TVariables, TData> operation, {required ZfaContext context, TVariables? variables}) -> Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
 class PriceRange
   constructor PriceRange.fromTrusted({required double max, required double min})
   field PriceRangeCopyWith copyWith
@@ -45072,13 +45077,15 @@ class VendureChannelInterceptor
   method intercept(VendureRequest input, ZfaContext context, Future<Result<VendureResponse, AppFailure>> Function(VendureRequest, ZfaContext) next) -> Future<Result<VendureResponse, AppFailure>>
   method variablesFor(ZfaContext context, String document, Map<String, Object?> variables) -> Map<String, Object?>
 class VendureClient
-  constructor VendureClient.new({required VendureChannelInterceptor channelInterceptor, required VendureConfig config, required Client httpClient, required VendureSessionInterceptor sessionInterceptor, GraphqlPort? subscriptionPort})
+  constructor VendureClient.new({required VendureChannelInterceptor channelInterceptor, required VendureConfig config, required Client httpClient, required VendureSessionInterceptor sessionInterceptor, GraphqlPort? subscriptionPort, GraphqlPort Function(String, Future<Map<String, Object?>> Function())? subscriptionPortFactory})
   field VendureChannelInterceptor channelInterceptor
   field VendureSessionInterceptor sessionInterceptor
   field VendureSessionState sessionState
   field ZfaSignal<VendureSessionState> session
   field final VendureConfig config
+  field int activeSubscriptionCount
   method clearSession() -> Future<Result<void, AppFailure>>
+  method dispose() -> Future<void>
   method execute<TVariables, TData>(GraphqlOperation<TVariables, TData> operation, {required ZfaContext context, TVariables? variables}) -> Future<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
   method restoreSession() -> Future<Result<void, AppFailure>>
   method subscribe<TVariables, TData>(GraphqlOperation<TVariables, TData> operation, {required ZfaContext context, TVariables? variables}) -> Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>

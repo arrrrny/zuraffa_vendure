@@ -312,6 +312,237 @@ void main() {
       },
     );
 
+    test('M9: two markets on one module get isolated WS connections that keep '
+        'their own headers and the rotated token on reconnect', () async {
+      const europeMarket = ZfaMarketContext(
+        languageTag: 'de_AT',
+        countryCode: 'AT',
+        currencyCode: 'EUR',
+        timeZoneId: 'Europe/Vienna',
+        isRtl: false,
+      );
+      const americaMarket = ZfaMarketContext(
+        languageTag: 'en_US',
+        countryCode: 'US',
+        currencyCode: 'USD',
+        timeZoneId: 'America/New_York',
+        isRtl: false,
+      );
+
+      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      final inits = <Map<String, Object?>>[];
+      final sockets = <WebSocket>[];
+      final twoInits = Completer<void>();
+      final thirdInit = Completer<void>();
+      server.listen((request) async {
+        final socket = await WebSocketTransformer.upgrade(request);
+        sockets.add(socket);
+        socket.listen((message) {
+          final decoded = jsonDecode(message as String) as Map<String, dynamic>;
+          switch (decoded['type']) {
+            case 'connection_init':
+              inits.add((decoded['payload'] as Map).cast<String, Object?>());
+              if (inits.length == 2 && !twoInits.isCompleted) {
+                twoInits.complete();
+              }
+              if (inits.length == 3 && !thirdInit.isCompleted) {
+                thirdInit.complete();
+              }
+              socket.add(
+                jsonEncode(<String, Object?>{'type': 'connection_ack'}),
+              );
+            case 'subscribe':
+              socket.add(
+                jsonEncode(<String, Object?>{
+                  'type': 'next',
+                  'id': decoded['id'],
+                  'payload': <String, Object?>{
+                    'data': <String, Object?>{'ok': true},
+                  },
+                }),
+              );
+            case 'ping':
+              socket.add(jsonEncode(<String, Object?>{'type': 'pong'}));
+          }
+        });
+      });
+      addTearDown(() async {
+        for (final socket in sockets) {
+          await socket.close();
+        }
+        await server.close(force: true);
+      });
+
+      final module = VendureModule(
+        config: VendureConfig(
+          endpoint: 'https://shop.example.com/shop-api',
+          channelToken: 'channel-eu',
+          wsEndpoint: 'ws://127.0.0.1:${server.port}/graphql',
+        ),
+        httpClient: MockClient(
+          (request) async => http.Response('{"data": {}}', 200),
+        ),
+        credentialStore: VendureMemoryCredentialProvider(<String, String>{
+          'vendure.authToken': 'first',
+        }),
+      );
+      await module.start(ZfaContext.root());
+
+      final europeSub = module.client
+          .subscribe(
+            GraphqlOperation<Map<String, Object?>, bool>(
+              document: 'subscription { ok }',
+              decodeData: (data) => BoundaryOk(data['ok'] as bool),
+            ),
+            context: ZfaContext.root(market: europeMarket),
+          )
+          .listen((_) {});
+      final americaSub = module.client
+          .subscribe(
+            GraphqlOperation<Map<String, Object?>, bool>(
+              document: 'subscription { ok }',
+              decodeData: (data) => BoundaryOk(data['ok'] as bool),
+            ),
+            context: ZfaContext.root(market: americaMarket),
+          )
+          .listen((_) {});
+      addTearDown(() {
+        europeSub.cancel();
+        americaSub.cancel();
+      });
+
+      // Two isolated connections, one per market, on the same channel token.
+      await twoInits.future;
+      expect(inits.length, 2);
+      expect(inits.map((p) => p['Accept-Language']).toSet(), {
+        'de_AT',
+        'en_US',
+      });
+      for (final p in inits) {
+        expect(p['vendure-token'], 'channel-eu');
+        expect(p['Authorization'], 'Bearer first');
+      }
+
+      // Rotate the token and force ONE connection (Europe, sockets[0]) to
+      // reconnect: it must come back with its OWN market + the new token,
+      // while America's connection is not rebound under Europe.
+      await module.client.sessionInterceptor.capture(<String, String>{
+        'vendure-auth-token': 'second',
+      });
+      await sockets[0].close();
+      await thirdInit.future;
+      expect(inits.length, 3);
+      expect(inits[2]['Accept-Language'], 'de_AT');
+      expect(inits[2]['Authorization'], 'Bearer second');
+      expect(inits[1]['Accept-Language'], 'en_US');
+      expect(inits[1]['Authorization'], 'Bearer first');
+
+      await module.stop();
+    });
+
+    test(
+      'M10: module.stop() closes every pooled per-market transport',
+      () async {
+        final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+        final sockets = <WebSocket>[];
+        server.listen((request) async {
+          final socket = await WebSocketTransformer.upgrade(request);
+          sockets.add(socket);
+          socket.listen((message) {
+            final decoded =
+                jsonDecode(message as String) as Map<String, dynamic>;
+            if (decoded['type'] == 'connection_init') {
+              socket.add(
+                jsonEncode(<String, Object?>{'type': 'connection_ack'}),
+              );
+            } else if (decoded['type'] == 'subscribe') {
+              socket.add(
+                jsonEncode(<String, Object?>{
+                  'type': 'next',
+                  'id': decoded['id'],
+                  'payload': <String, Object?>{
+                    'data': <String, Object?>{'ok': true},
+                  },
+                }),
+              );
+            }
+          });
+        });
+        addTearDown(() async {
+          for (final socket in sockets) {
+            await socket.close();
+          }
+          await server.close(force: true);
+        });
+
+        final module = VendureModule(
+          config: VendureConfig(
+            endpoint: 'https://shop.example.com/shop-api',
+            channelToken: 'channel-eu',
+            wsEndpoint: 'ws://127.0.0.1:${server.port}/graphql',
+          ),
+          httpClient: MockClient(
+            (request) async => http.Response('{"data": {}}', 200),
+          ),
+        );
+        await module.start(ZfaContext.root());
+
+        final subs = [
+          module.client.subscribe(
+            GraphqlOperation<Map<String, Object?>, bool>(
+              document: 'subscription { ok }',
+              decodeData: (data) => BoundaryOk(data['ok'] as bool),
+            ),
+            context: ZfaContext.root(
+              market: const ZfaMarketContext(
+                languageTag: 'de_AT',
+                countryCode: 'AT',
+                currencyCode: 'EUR',
+                timeZoneId: 'Europe/Vienna',
+                isRtl: false,
+              ),
+            ),
+          ),
+          module.client.subscribe(
+            GraphqlOperation<Map<String, Object?>, bool>(
+              document: 'subscription { ok }',
+              decodeData: (data) => BoundaryOk(data['ok'] as bool),
+            ),
+            context: ZfaContext.root(
+              market: const ZfaMarketContext(
+                languageTag: 'en_US',
+                countryCode: 'US',
+                currencyCode: 'USD',
+                timeZoneId: 'America/New_York',
+                isRtl: false,
+              ),
+            ),
+          ),
+        ];
+        final List<
+          StreamSubscription<Result<GraphqlResponseEnvelope<bool>, AppFailure>>
+        >
+        subscriptions = [for (final s in subs) s.listen((_) {})];
+        addTearDown(() {
+          for (final s in subscriptions) {
+            s.cancel();
+          }
+        });
+
+        // Two pooled transports opened (one per market).
+        await Future<void>.delayed(const Duration(milliseconds: 500));
+        expect(sockets.length, 2);
+
+        // module.stop() closes every pooled transport: every server-side
+        // connection is closed.
+        await module.stop();
+        await Future.wait(
+          sockets.map((s) => s.done.timeout(const Duration(seconds: 5))),
+        );
+        expect(sockets.length, 2);
+      },
+    );
+
     test('M8: onSessionExpired is wired through the factory', () async {
       final expired = <VendureSessionState>[];
       final module = VendureModule(

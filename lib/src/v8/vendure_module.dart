@@ -51,7 +51,6 @@ final class VendureModule extends ZfaModule {
   http.Client? _activeHttpClient;
   bool _ownsHttpClient = false;
   VendureClient? _client;
-  GraphqlModule? _subscriptionModule;
 
   /// The client this module owns; only readable once [start] ran.
   VendureClient get client {
@@ -92,41 +91,41 @@ final class VendureModule extends ZfaModule {
       onSessionExpired: _onSessionExpired,
     );
 
-    GraphqlPort? subscriptionPort;
     final wsEndpoint = config.wsEndpoint;
-    if (wsEndpoint != null) {
-      final graphqlModule = GraphqlModule(
-        transport: WsGraphqlTransport(
-          endpoint: Uri.parse(wsEndpoint),
-          connectionParamsProvider: _connectionParams,
-        ),
-      );
-      final started = await graphqlModule.start(context);
-      final failure = started.errorOrNull;
-      if (failure != null) {
-        await _releaseTransport();
-        return Err<void, AppFailure>(failure);
-      }
-      _subscriptionModule = graphqlModule;
-      subscriptionPort = graphqlModule.port;
-    }
-
     _client = VendureClient(
       config: config,
       httpClient: httpClient,
       channelInterceptor: VendureChannelInterceptor(config: config),
       sessionInterceptor: session,
-      subscriptionPort: subscriptionPort,
+      subscriptionPortFactory: wsEndpoint == null
+          ? null
+          : (
+              String connectionKey,
+              Future<Map<String, Object?>> Function() connectionParamsProvider,
+            ) {
+              // Factory mode: one isolated WsGraphqlTransport per connection
+              // key, each with its own connectionParamsProvider (the client
+              // supplies one that re-reads the live bearer token per key) and
+              // its own immutable context. The client closes these on stop().
+              final transport = WsGraphqlTransport(
+                endpoint: Uri.parse(wsEndpoint),
+                connectionParamsProvider: connectionParamsProvider,
+              );
+              final graphqlModule = GraphqlModule(transport: transport);
+              return PooledSubscriptionPort(
+                graphqlModule.port,
+                graphqlModule.stop,
+              );
+            },
     );
     final restored = await session.restore();
     if (restored.errorOrNull != null) {
       // A failed start must leave nothing running: otherwise the next
       // start() short-circuits to Ok with no restored session and the
-      // transport stays open until stop().
+      // pooled transports stay open until stop().
+      final client = _client;
       _client = null;
-      final subscriptionModule = _subscriptionModule;
-      _subscriptionModule = null;
-      await subscriptionModule?.stop();
+      await client?.dispose();
       await _releaseTransport();
     }
     return restored;
@@ -134,10 +133,9 @@ final class VendureModule extends ZfaModule {
 
   @override
   Future<void> stop() async {
-    final subscriptionModule = _subscriptionModule;
-    _subscriptionModule = null;
-    await subscriptionModule?.stop();
+    final client = _client;
     _client = null;
+    await client?.dispose();
     await _releaseTransport();
   }
 
@@ -149,25 +147,15 @@ final class VendureModule extends ZfaModule {
     _ownsHttpClient = false;
   }
 
-  /// Resolves the WebSocket `connection_init` payload per (re)connect from the
-  /// owned client: the latest subscription's channel/market headers plus the
-  /// current session token.
-  Future<Map<String, Object?>> _connectionParams() async {
-    final client = _client;
-    if (client == null) {
-      return const <String, Object?>{};
-    }
-    return client.subscriptionConnectionParams();
-  }
+  /// Every generated Vendure entity descriptor, in name order.
+  ///
+  /// `UpdateAddressInput` is deliberately absent: zuraffa_codegen emits it as a
+  /// `@ZorphyValue`, and zorphy emits `ZorphyEntityDescriptor`s for
+  /// `@ZorphyEntity` nodes only, so it has no `descriptor` to register
+  /// (arrrrny/zorphy#1167). `test/v8/vendure_module_test.dart` pins the exact
+  /// registered names, so another silent drop fails the suite.
 }
 
-/// Every generated Vendure entity descriptor, in name order.
-///
-/// `UpdateAddressInput` is deliberately absent: zuraffa_codegen emits it as a
-/// `@ZorphyValue`, and zorphy emits `ZorphyEntityDescriptor`s for
-/// `@ZorphyEntity` nodes only, so it has no `descriptor` to register
-/// (arrrrny/zorphy#1167). `test/v8/vendure_module_test.dart` pins the exact
-/// registered names, so another silent drop fails the suite.
 const List<ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>>
 vendureEntityDescriptors = <ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>>[
   Address.descriptor,
