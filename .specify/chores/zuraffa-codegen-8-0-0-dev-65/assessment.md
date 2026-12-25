@@ -41,7 +41,7 @@ and the merge gate owns the full suite.
 ## Affected Paths
 
 - `pubspec.yaml:38` — the exact `zuraffa_codegen: 8.0.0-dev.58` dev-dependency.
-- `tool/generate_shop_api.dart:30-34` — imports five `zuraffa_codegen/src/graphql`
+- `tool/generate_shop_api.dart:32-36` — imports five `zuraffa_codegen/src/graphql`
   libraries; unchanged by the bump (verified below).
 - `test/entity_operation_descriptor_test.dart:6`,
   `test/v8/commerce/order_mutation_documents_test.dart:8` — also import
