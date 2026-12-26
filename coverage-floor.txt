@@ -1,0 +1,10 @@
+# coverage-floor.txt — ratchet-only line-coverage floor for lib/
+#
+# Measured on Linux (Debian 13, this lane) with Dart 3.14.0 stable at commit
+# a533580 (master tip before this PR; lib/ is untouched by this PR):
+#   1754/3034 executable lines covered = 57.81%
+# Generated files (*.g.dart, *.zorphy.dart, *.g.theme.dart) are excluded from
+# the total. CI (.github/workflows/ci.yaml, "Coverage (lib/ floor, commerce
+# 80%)") re-measures on ubuntu-latest and fails when coverage/lcov.info is
+# missing, has total == 0, or the measured coverage falls below this floor.
+57.81

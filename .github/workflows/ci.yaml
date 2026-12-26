@@ -34,14 +34,16 @@ jobs:
           test/v8/commerce test/api_surface_test.dart tool/extract_api.dart
       - name: Analyze (strict options, fatal infos)
         run: dart analyze --fatal-infos
-      - name: Coverage (commerce surface, 80% floor)
+      - name: Coverage (lib/ floor, commerce 80%)
         run: |
-          dart test -j 2 --coverage=coverage test/v8/commerce
+          # --timeout 300s: test/api_surface_test legitimately takes ~45s
+          # (extractApiSurface runs a full analysis), above the repo's 30s
+          # default; the floor below is what this step enforces.
+          dart test -j 2 --timeout 300s --coverage=coverage
           dart run coverage:format_coverage --lcov --in=coverage \
             --out=coverage/lcov.info \
-            --packages=.dart_tool/package_config.json --report-on=lib
+            --packages=.dart_tool/package_config.json --report-on=lib --check-ignore
+          dart run tool/check_coverage_floor.dart
           dart run tool/check_coverage.dart 80
-      - name: Test
-        run: dart test -j 2
       - name: API surface golden
         run: dart run tool/extract_api.dart --check
