@@ -15,15 +15,17 @@ void main() {
     expect(priceWithTax, isNotNull);
   });
 
-  test('SearchResult.fromWire decodes __typename price into the sealed root',
-      () {
-    // Build the wire form from the mock so the shape is guaranteed correct.
-    final seeded = SearchResultMockData.single();
-    final wire = seeded.toWire();
-    final decoded = SearchResult.fromWire(wire).valueOrNull;
-    expect(decoded, isNotNull);
-    final SearchResultPrice price = decoded!.price; // no-cast assignability
-    expect(price, isNotNull);
-    expect(decoded.priceWithTax, isA<SearchResultPrice>());
-  });
+  test(
+    'SearchResult.fromWire decodes __typename price into the sealed root',
+    () {
+      // Build the wire form from the mock so the shape is guaranteed correct.
+      final seeded = SearchResultMockData.single();
+      final wire = seeded.toWire();
+      final decoded = SearchResult.fromWire(wire).valueOrNull;
+      expect(decoded, isNotNull);
+      final SearchResultPrice price = decoded!.price; // no-cast assignability
+      expect(price, isNotNull);
+      expect(decoded.priceWithTax, isA<SearchResultPrice>());
+    },
+  );
 }

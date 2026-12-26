@@ -3,6 +3,11 @@
 
 color: true
 concurrency: 2
-timeout: 30s
+# 300s (was 30s): api_surface_test legitimately takes ~45s+ (extractApiSurface
+# runs a full analysis), above the 30s default. The standardized
+# reusable-dart.yml test job runs plain `dart test -j 2` and inherits this
+# default, so the repo-wide timeout must accommodate its slowest test — the
+# same effective per-test budget ci.yaml passed via --timeout 300s before.
+timeout: 300s
 retry: 0
 pause_after_load: false

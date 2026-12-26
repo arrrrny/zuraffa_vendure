@@ -1,11 +1,23 @@
 name: CI
 
+# Standardized Dart gate (issue #75): analyze / format / test / manifest-check
+# come from the arrrrny/zuraffa_ci reusable-dart.yml, pinned to the v1.5.7
+# commit so a zuraffa_ci release cannot change this repo's gate unnoticed.
+# The repo-only gates — coverage floor (lib/ 57.81%, commerce 80%) and the
+# API-surface golden — live in the repo-gates job alongside it; the reusable
+# workflow does not pass the 300s timeout api_surface_test needs, so that job
+# re-runs the suite under coverage.
+#
+# The reusable workflow is a called workflow: the dart job below has no steps
+# or runs-on of its own, only `uses:` plus the inputs it declares.
+
 on:
   push:
     branches: [master]
   pull_request:
 
-# Least privilege: the gate only reads the repository.
+# Least privilege: the gate only reads the repository. No job needs a write
+# scope, so none is granted.
 permissions:
   contents: read
 
@@ -14,8 +26,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  gate:
-    name: analyze, test and API surface
+  dart:
+    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-dart.yml@b104cb46db9ba942a1c5b1728276f7532f0b2d0f # v1.5.7
+    with:
+      manifest-profile: app
+      test-concurrency: 2
+
+  repo-gates:
+    name: coverage floor, commerce 80%, API surface
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -27,18 +45,11 @@ jobs:
           sdk: stable
       - name: Resolve dependencies
         run: dart pub get
-      - name: Format the v8 commerce surface
-        run: >-
-          dart format --output=none --set-exit-if-changed
-          lib/src/v8/commerce lib/src/v8/testing lib/testing.dart lib/v8.dart
-          test/v8/commerce test/api_surface_test.dart tool/extract_api.dart
-      - name: Analyze (strict options, fatal infos)
-        run: dart analyze --fatal-infos
       - name: Coverage (lib/ floor, commerce 80%)
         run: |
           # --timeout 300s: test/api_surface_test legitimately takes ~45s
           # (extractApiSurface runs a full analysis), above the repo's 30s
-          # default; the floor below is what this step enforces.
+          # default; the floors below are what this step enforces.
           dart test -j 2 --timeout 300s --coverage=coverage
           dart run coverage:format_coverage --lcov --in=coverage \
             --out=coverage/lcov.info \
