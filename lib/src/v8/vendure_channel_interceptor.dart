@@ -104,9 +104,9 @@ final class VendureChannelInterceptor
     final Map<String, String> headers;
     try {
       headers = await headersFor(context);
-    } catch (error, stackTrace) {
-      // A throwing App Check provider must not escape the port raw: the
-      // pipeline only converts aborts and AppFailures, so normalize it here.
+    } on Exception catch (error, stackTrace) {
+      // An Exception from the App Check provider is normalized here; Error
+      // subtypes propagate so provider bugs surface (issue #90).
       return Err<VendureResponse, AppFailure>(
         AppFailure.from(error, stackTrace),
       );

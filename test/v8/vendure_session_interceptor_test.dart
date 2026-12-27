@@ -238,25 +238,32 @@ void main() {
       expect(hooked.state.value.isAuthenticated, isFalse);
     });
 
-    test('S14: a throwing expiry hook does not escape intercept', () async {
-      final hooked = VendureSessionInterceptor(
-        credentialStore: store,
-        owner: Object(),
-        onSessionExpired: (session) async => throw StateError('observer bug'),
-      );
-      await hooked.capture(<String, String>{'vendure-auth-token': 'stale'});
+    test(
+      'S14: a throwing expiry hook propagates its Error (not swallowed)',
+      () async {
+        final hooked = VendureSessionInterceptor(
+          credentialStore: store,
+          owner: Object(),
+          onSessionExpired: (session) async => throw StateError('observer bug'),
+        );
+        await hooked.capture(<String, String>{'vendure-auth-token': 'stale'});
 
-      final result = await hooked.intercept(
-        const VendureRequest(kind: VendureOperationKind.query, document: 'q'),
-        ZfaContext.root(),
-        (request, context) async => Err<VendureResponse, AppFailure>(
-          AppFailure.unauthenticated(message: 'expired', code: '401'),
-        ),
-      );
-
-      expect(result.errorOrNull, isA<UnauthenticatedFailure>());
-      expect(hooked.state.value.isAuthenticated, isFalse);
-    });
+        await expectLater(
+          hooked.intercept(
+            const VendureRequest(
+              kind: VendureOperationKind.query,
+              document: 'q',
+            ),
+            ZfaContext.root(),
+            (request, context) async => Err<VendureResponse, AppFailure>(
+              AppFailure.unauthenticated(message: 'expired', code: '401'),
+            ),
+          ),
+          throwsStateError,
+        );
+        expect(hooked.state.value.isAuthenticated, isFalse);
+      },
+    );
 
     test('S15: a failed delete still publishes guest', () async {
       final locked = _CountingStore(failDeletes: true);

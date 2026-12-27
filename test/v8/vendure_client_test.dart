@@ -333,7 +333,7 @@ void main() {
       expect(result.errorOrNull, isA<BoundaryViolationFailure>());
     });
 
-    test('K7: a parse throw is a typed boundary violation', () async {
+    test('K7: a parse Exception is a typed boundary violation', () async {
       final built = _build(
         MockClient(
           (request) async => http.Response('{"data": {"ok": 1}}', 200),
@@ -343,7 +343,7 @@ void main() {
       final result = await built.client.query<bool>(
         'query { ok }',
         context: _context,
-        parse: (data) => data['ok'] as bool,
+        parse: (data) => throw FormatException('bad parse'),
       );
 
       expect(result.errorOrNull, isA<BoundaryViolationFailure>());
@@ -570,8 +570,8 @@ void main() {
       expect(bodies.last.containsKey('operationName'), isFalse);
     });
 
-    test('K18: a non-map variable type without an encoder is a typed '
-        'failure', () async {
+    test('K18: a non-map variable type without an encoder propagates the '
+        'ArgumentError (not swallowed)', () async {
       var called = false;
       final built = _build(
         MockClient((request) async {
@@ -580,19 +580,85 @@ void main() {
         }),
       );
 
-      final result = await built.client.execute(
-        GraphqlOperation<List<int>, bool>(
-          document: 'query { ok }',
-          decodeData: (data) => BoundaryOk(data['ok'] as bool),
+      await expectLater(
+        built.client.execute(
+          GraphqlOperation<List<int>, bool>(
+            document: 'query { ok }',
+            decodeData: (data) => BoundaryOk(data['ok'] as bool),
+          ),
+          variables: <int>[1, 2],
+          context: _context,
         ),
-        variables: <int>[1, 2],
-        context: _context,
+        throwsA(isA<ArgumentError>()),
       );
-
-      expect(result.errorOrNull, isA<UnexpectedFailure>());
-      expect(result.errorOrNull!.message, contains('encodeVariables'));
       expect(called, isFalse);
     });
+
+    test(
+      'decode: a throwing decodeData propagates its Error (not swallowed)',
+      () async {
+        final built = _build(
+          MockClient(
+            (request) async => http.Response('{"data": {"ok": 1}}', 200),
+          ),
+        );
+        await expectLater(
+          built.client.execute(
+            GraphqlOperation<Map<String, Object?>, bool>(
+              document: 'query { ok }',
+              decodeData: (data) => throw StateError('decode bug'),
+            ),
+            variables: const <String, Object?>{},
+            context: _context,
+          ),
+          throwsStateError,
+        );
+      },
+    );
+
+    test(
+      'network fallback: a non-HTTP Error from the transport propagates',
+      () async {
+        final built = _build(
+          MockClient((request) async => throw StateError('transport bug')),
+        );
+        await expectLater(
+          built.client.query<bool>(
+            'query { ok }',
+            context: _context,
+            parse: (data) => data['ok'] as bool,
+          ),
+          throwsStateError,
+        );
+      },
+    );
+
+    test(
+      'dispose: a pooled port whose close throws an Error propagates',
+      () async {
+        final built = _build(
+          MockClient(
+            (request) async => http.Response('{"data": {"ok": 1}}', 200),
+          ),
+          subscriptionPortFactory:
+              (String key, Future<Map<String, Object?>> Function() provider) =>
+                  PooledSubscriptionPort(
+                    _RecordingSubscriptionPort(),
+                    () async => throw StateError('close bug'),
+                  ),
+        );
+        final sub = built.client.subscribe(
+          GraphqlOperation<Map<String, Object?>, bool>(
+            document: 'subscription { ok }',
+            decodeData: (data) => BoundaryOk(data['ok'] as bool),
+          ),
+          variables: const <String, Object?>{},
+          context: _context,
+        );
+        await sub.toList();
+        await expectLater(built.client.dispose(), throwsStateError);
+      },
+    );
 
     test('K19: an HTTP 401 clears the restored session', () async {
       final store = VendureMemoryCredentialProvider(<String, String>{
