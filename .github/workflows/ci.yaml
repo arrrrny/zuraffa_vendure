@@ -57,4 +57,4 @@ jobs:
           dart run tool/check_coverage_floor.dart
           dart run tool/check_coverage.dart 80
       - name: API surface golden
-        run: dart run tool/extract_api.dart --check
+        run: dart run zuraffa_ci:api_summary --check
