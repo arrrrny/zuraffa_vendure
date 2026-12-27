@@ -160,7 +160,12 @@ final class VendureCatalog {
   /// Facets with offset pagination.
   final VendureCommerceUseCase<VendurePage<Facet>> getFacets;
 
-  /// One facet by id, read through the store.
+  /// One facet by id, read through the store (cache-first).
+  ///
+  /// [VendureCachedUseCase] serves a cached facet without a request; to
+  /// bypass the cache and re-fetch, run it with an intent carrying
+  /// `refresh: true`, e.g.
+  /// `getFacet.run(vendureIntent(VendureCommerceOperation.facet, variables: {'id': id}, refresh: true), ctx)`.
   final VendureCachedUseCase<Facet> getFacet;
 
   /// Full-text catalog search.
@@ -188,7 +193,7 @@ final class VendureCatalog {
     context ?? ZfaContext.root(),
   );
 
-  /// Fetches one product by id (cache-first).
+  /// Fetches one product by id (cache-first; `refresh` bypasses the cache).
   Future<Result<Product, AppFailure>> productById(
     String id, {
     bool refresh = false,
@@ -197,6 +202,7 @@ final class VendureCatalog {
     vendureIntent(
       VendureCommerceOperation.productById,
       variables: <String, Object?>{'id': id},
+      refresh: refresh,
     ),
     context ?? ZfaContext.root(),
   );
