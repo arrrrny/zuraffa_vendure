@@ -61,7 +61,16 @@ final class VendureAuth {
        logout = VendureCommerceUseCase<bool>(
          gateway: gateway,
          operation: VendureCommerceOperation.logout,
-         decode: (payload) => payload['logout'] == true,
+         decode: (payload) {
+           final success = commerceField(payload, 'logout')['success'];
+           if (success is! bool) {
+             throw AppFailure.unexpected(
+               message: 'Expected a boolean logout.success',
+               code: 'vendure.boundary',
+             );
+           }
+           return success;
+         },
        ),
        registerCustomerAccount = VendureCommerceUseCase<bool>(
          gateway: gateway,
