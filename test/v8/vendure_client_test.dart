@@ -183,6 +183,11 @@ class _KeyedRecordingFactory {
   final Map<String, Future<Map<String, Object?>> Function()> providers =
       <String, Future<Map<String, Object?>> Function()>{};
 
+  /// Connection key whose pooled close throws a [StateError] (issue #90
+  /// review: a failing close must not abort the dispose close loop, and the
+  /// remaining port must still be closed).
+  String? failingCloseKey;
+
   GraphqlPort call(
     String connectionKey,
     Future<Map<String, Object?>> Function() connectionParamsProvider,
@@ -190,7 +195,12 @@ class _KeyedRecordingFactory {
     final port = _KeyedRecordingPort(connectionKey, connectionParamsProvider);
     ports[connectionKey] = port;
     providers[connectionKey] = connectionParamsProvider;
-    return PooledSubscriptionPort(port, port.close);
+    return PooledSubscriptionPort(port, () async {
+      if (connectionKey == failingCloseKey) {
+        throw StateError('close bug for $connectionKey');
+      }
+      await port.close();
+    });
   }
 }
 
@@ -659,6 +669,46 @@ void main() {
         await expectLater(built.client.dispose(), throwsStateError);
       },
     );
+
+    test('factory mode: dispose closes every port even when a close throws an Error', () async {
+      final factory = _KeyedRecordingFactory();
+      final built = _build(
+        MockClient((request) async => http.Response('', 200)),
+        subscriptionPortFactory: factory.call,
+      );
+
+      final europeSub = _subscribeOk(built.client, _context).listen((_) {});
+      final americaSub = _subscribeOk(
+        built.client,
+        ZfaContext.root(market: _america),
+      ).listen((_) {});
+      addTearDown(() {
+        unawaited(europeSub.cancel());
+        unawaited(americaSub.cancel());
+      });
+
+      expect(factory.ports.length, 2);
+      // Fail the close of the first-created port (europe, subscribed first).
+      factory.failingCloseKey = factory.ports.keys.first;
+      final failingKey = factory.failingCloseKey!;
+      await europeSub.cancel();
+      await americaSub.cancel();
+      await Future<void>.delayed(Duration.zero);
+
+      // The first pooled close throws a StateError; dispose must still close
+      // the remaining port (no leak) and surface the Error once at the end.
+      await expectLater(built.client.dispose(), throwsStateError);
+      expect(factory.ports[failingKey]!.closed, isFalse); // its close threw
+      for (final entry in factory.ports.entries) {
+        if (entry.key == failingKey) continue;
+        expect(
+          entry.value.closed,
+          isTrue,
+          reason: 'dispose must close the remaining port after a failing close',
+        );
+      }
+      expect(built.client.activeSubscriptionCount, 0);
+    });
 
     test('K19: an HTTP 401 clears the restored session', () async {
       final store = VendureMemoryCredentialProvider(<String, String>{

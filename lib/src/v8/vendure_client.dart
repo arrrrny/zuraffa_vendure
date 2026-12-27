@@ -633,15 +633,19 @@ final class VendureClient implements GraphqlPort {
   Future<void> dispose() async {
     final entries = _pool.values.toList();
     _pool.clear();
+    Object? firstError;
     for (final entry in entries) {
       try {
         final port = entry.port;
         if (port is PooledSubscriptionPort) await port.close();
-      } on Exception {
-        // Teardown is not a decision; the handle is dropped regardless. Error
-        // subtypes propagate so close-bugs surface (issue #90).
+      } catch (error) {
+        // Teardown is not a decision: keep closing the remaining ports so one
+        // failing socket cannot leak the rest, then surface the first Error at
+        // the end so close-bugs still propagate (issue #90).
+        firstError ??= error;
       }
     }
+    if (firstError != null) throw firstError;
   }
 
   /// The number of live pooled subscriptions (factory mode), or 1 while a
