@@ -1,13 +1,8 @@
-import 'dart:io';
-
 import 'package:test/test.dart';
 
-import '../tool/extract_api.dart';
+import 'package:zuraffa_ci/api_summary/api_summary.dart'
+    show expectApiSummaryClean;
 
 void main() {
-  test('api.txt matches the exported public surface', () async {
-    final extracted = await extractApiSurface();
-    final golden = File('api.txt').readAsStringSync();
-    expect(extracted, golden);
-  });
+  test('api.txt matches the exported public surface', expectApiSummaryClean);
 }

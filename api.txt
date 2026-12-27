@@ -195,12 +195,15 @@ package:vendure/vendure.dart:
   zfaMoneyToVendureMinor (function: int Function(ZfaMoney))
   $ActiveOrderResult (class extends Object implements ActiveOrderResultGraphqlWire, abstract):
     new (constructor: $ActiveOrderResult Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $ActiveOrderResult$NoActiveOrderError (class extends Object implements $ActiveOrderResult, abstract):
     new (constructor: $ActiveOrderResult$NoActiveOrderError Function())
     noActiveOrderError (getter: $NoActiveOrderError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $ActiveOrderResult$Order (class extends Object implements $ActiveOrderResult, abstract):
     new (constructor: $ActiveOrderResult$Order Function())
     order (getter: $Order)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $AddItemToOrderData (class extends Object, abstract):
     new (constructor: $AddItemToOrderData Function())
     addItemToOrder (getter: Object)
@@ -213,27 +216,35 @@ package:vendure/vendure.dart:
     addPaymentToOrder (getter: Object)
   $AddPaymentToOrderResult (class extends Object implements AddPaymentToOrderResultGraphqlWire, abstract):
     new (constructor: $AddPaymentToOrderResult Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $AddPaymentToOrderResult$IneligiblePaymentMethodError (class extends Object implements $AddPaymentToOrderResult, abstract):
     new (constructor: $AddPaymentToOrderResult$IneligiblePaymentMethodError Function())
     ineligiblePaymentMethodError (getter: $IneligiblePaymentMethodError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $AddPaymentToOrderResult$NoActiveOrderError (class extends Object implements $AddPaymentToOrderResult, abstract):
     new (constructor: $AddPaymentToOrderResult$NoActiveOrderError Function())
     noActiveOrderError (getter: $NoActiveOrderError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $AddPaymentToOrderResult$Order (class extends Object implements $AddPaymentToOrderResult, abstract):
     new (constructor: $AddPaymentToOrderResult$Order Function())
     order (getter: $Order)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $AddPaymentToOrderResult$OrderPaymentStateError (class extends Object implements $AddPaymentToOrderResult, abstract):
     new (constructor: $AddPaymentToOrderResult$OrderPaymentStateError Function())
     orderPaymentStateError (getter: $OrderPaymentStateError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $AddPaymentToOrderResult$OrderStateTransitionError (class extends Object implements $AddPaymentToOrderResult, abstract):
     new (constructor: $AddPaymentToOrderResult$OrderStateTransitionError Function())
     orderStateTransitionError (getter: $OrderStateTransitionError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $AddPaymentToOrderResult$PaymentDeclinedError (class extends Object implements $AddPaymentToOrderResult, abstract):
     new (constructor: $AddPaymentToOrderResult$PaymentDeclinedError Function())
     paymentDeclinedError (getter: $PaymentDeclinedError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $AddPaymentToOrderResult$PaymentFailedError (class extends Object implements $AddPaymentToOrderResult, abstract):
     new (constructor: $AddPaymentToOrderResult$PaymentFailedError Function())
     paymentFailedError (getter: $PaymentFailedError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $AddPaymentToOrderVariables (class extends Object, abstract):
     new (constructor: $AddPaymentToOrderVariables Function())
     input (getter: $PaymentInput)
@@ -277,18 +288,23 @@ package:vendure/vendure.dart:
     applyCouponCode (getter: Object)
   $ApplyCouponCodeResult (class extends Object implements ApplyCouponCodeResultGraphqlWire, abstract):
     new (constructor: $ApplyCouponCodeResult Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $ApplyCouponCodeResult$CouponCodeExpiredError (class extends Object implements $ApplyCouponCodeResult, abstract):
     new (constructor: $ApplyCouponCodeResult$CouponCodeExpiredError Function())
     couponCodeExpiredError (getter: $CouponCodeExpiredError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $ApplyCouponCodeResult$CouponCodeInvalidError (class extends Object implements $ApplyCouponCodeResult, abstract):
     new (constructor: $ApplyCouponCodeResult$CouponCodeInvalidError Function())
     couponCodeInvalidError (getter: $CouponCodeInvalidError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $ApplyCouponCodeResult$CouponCodeLimitError (class extends Object implements $ApplyCouponCodeResult, abstract):
     new (constructor: $ApplyCouponCodeResult$CouponCodeLimitError Function())
     couponCodeLimitError (getter: $CouponCodeLimitError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $ApplyCouponCodeResult$Order (class extends Object implements $ApplyCouponCodeResult, abstract):
     new (constructor: $ApplyCouponCodeResult$Order Function())
     order (getter: $Order)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $ApplyCouponCodeVariables (class extends Object, abstract):
     new (constructor: $ApplyCouponCodeVariables Function())
     couponCode (getter: String)
@@ -330,15 +346,19 @@ package:vendure/vendure.dart:
     updatedAt (getter: DateTime)
   $AuthenticationResult (class extends Object implements AuthenticationResultGraphqlWire, abstract):
     new (constructor: $AuthenticationResult Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $AuthenticationResult$CurrentUser (class extends Object implements $AuthenticationResult, abstract):
     new (constructor: $AuthenticationResult$CurrentUser Function())
     currentUser (getter: $CurrentUser)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $AuthenticationResult$InvalidCredentialsError (class extends Object implements $AuthenticationResult, abstract):
     new (constructor: $AuthenticationResult$InvalidCredentialsError Function())
     invalidCredentialsError (getter: $InvalidCredentialsError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $AuthenticationResult$NotVerifiedError (class extends Object implements $AuthenticationResult, abstract):
     new (constructor: $AuthenticationResult$NotVerifiedError Function())
     notVerifiedError (getter: $NotVerifiedError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $BooleanCustomFieldConfig (class extends Object, abstract):
     new (constructor: $BooleanCustomFieldConfig Function())
     description (getter: List<$LocalizedString>?)
@@ -675,33 +695,43 @@ package:vendure/vendure.dart:
     ui (getter: Object?)
   $CustomFieldConfig (class extends Object implements CustomFieldConfigGraphqlWire, abstract):
     new (constructor: $CustomFieldConfig Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $CustomFieldConfig$BooleanCustomFieldConfig (class extends Object implements $CustomFieldConfig, abstract):
     new (constructor: $CustomFieldConfig$BooleanCustomFieldConfig Function())
     booleanCustomFieldConfig (getter: $BooleanCustomFieldConfig)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $CustomFieldConfig$DateTimeCustomFieldConfig (class extends Object implements $CustomFieldConfig, abstract):
     new (constructor: $CustomFieldConfig$DateTimeCustomFieldConfig Function())
     dateTimeCustomFieldConfig (getter: $DateTimeCustomFieldConfig)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $CustomFieldConfig$FloatCustomFieldConfig (class extends Object implements $CustomFieldConfig, abstract):
     new (constructor: $CustomFieldConfig$FloatCustomFieldConfig Function())
     floatCustomFieldConfig (getter: $FloatCustomFieldConfig)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $CustomFieldConfig$IntCustomFieldConfig (class extends Object implements $CustomFieldConfig, abstract):
     new (constructor: $CustomFieldConfig$IntCustomFieldConfig Function())
     intCustomFieldConfig (getter: $IntCustomFieldConfig)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $CustomFieldConfig$LocaleStringCustomFieldConfig (class extends Object implements $CustomFieldConfig, abstract):
     new (constructor: $CustomFieldConfig$LocaleStringCustomFieldConfig Function())
     localeStringCustomFieldConfig (getter: $LocaleStringCustomFieldConfig)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $CustomFieldConfig$LocaleTextCustomFieldConfig (class extends Object implements $CustomFieldConfig, abstract):
     new (constructor: $CustomFieldConfig$LocaleTextCustomFieldConfig Function())
     localeTextCustomFieldConfig (getter: $LocaleTextCustomFieldConfig)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $CustomFieldConfig$RelationCustomFieldConfig (class extends Object implements $CustomFieldConfig, abstract):
     new (constructor: $CustomFieldConfig$RelationCustomFieldConfig Function())
     relationCustomFieldConfig (getter: $RelationCustomFieldConfig)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $CustomFieldConfig$StringCustomFieldConfig (class extends Object implements $CustomFieldConfig, abstract):
     new (constructor: $CustomFieldConfig$StringCustomFieldConfig Function())
     stringCustomFieldConfig (getter: $StringCustomFieldConfig)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $CustomFieldConfig$TextCustomFieldConfig (class extends Object implements $CustomFieldConfig, abstract):
     new (constructor: $CustomFieldConfig$TextCustomFieldConfig Function())
     textCustomFieldConfig (getter: $TextCustomFieldConfig)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $Customer (class extends Object, abstract):
     new (constructor: $Customer Function())
     addresses (getter: List<$Address>?)
@@ -3961,18 +3991,23 @@ package:vendure/vendure.dart:
     message (getter: String)
   $NativeAuthenticationResult (class extends Object implements NativeAuthenticationResultGraphqlWire, abstract):
     new (constructor: $NativeAuthenticationResult Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $NativeAuthenticationResult$CurrentUser (class extends Object implements $NativeAuthenticationResult, abstract):
     new (constructor: $NativeAuthenticationResult$CurrentUser Function())
     currentUser (getter: $CurrentUser)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $NativeAuthenticationResult$InvalidCredentialsError (class extends Object implements $NativeAuthenticationResult, abstract):
     new (constructor: $NativeAuthenticationResult$InvalidCredentialsError Function())
     invalidCredentialsError (getter: $InvalidCredentialsError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $NativeAuthenticationResult$NativeAuthStrategyError (class extends Object implements $NativeAuthenticationResult, abstract):
     new (constructor: $NativeAuthenticationResult$NativeAuthStrategyError Function())
     nativeAuthStrategyError (getter: $NativeAuthStrategyError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $NativeAuthenticationResult$NotVerifiedError (class extends Object implements $NativeAuthenticationResult, abstract):
     new (constructor: $NativeAuthenticationResult$NotVerifiedError Function())
     notVerifiedError (getter: $NotVerifiedError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $NegativeQuantityError (class extends Object, abstract):
     new (constructor: $NegativeQuantityError Function())
     errorCode (getter: ErrorCode)
@@ -4524,12 +4559,15 @@ package:vendure/vendure.dart:
     refreshCustomerVerification (getter: Object)
   $RefreshCustomerVerificationResult (class extends Object implements RefreshCustomerVerificationResultGraphqlWire, abstract):
     new (constructor: $RefreshCustomerVerificationResult Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $RefreshCustomerVerificationResult$NativeAuthStrategyError (class extends Object implements $RefreshCustomerVerificationResult, abstract):
     new (constructor: $RefreshCustomerVerificationResult$NativeAuthStrategyError Function())
     nativeAuthStrategyError (getter: $NativeAuthStrategyError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $RefreshCustomerVerificationResult$Success (class extends Object implements $RefreshCustomerVerificationResult, abstract):
     new (constructor: $RefreshCustomerVerificationResult$Success Function())
     success (getter: $Success)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $RefreshCustomerVerificationVariables (class extends Object, abstract):
     new (constructor: $RefreshCustomerVerificationVariables Function())
     emailAddress (getter: String)
@@ -4581,18 +4619,23 @@ package:vendure/vendure.dart:
     registerCustomerAccount (getter: Object)
   $RegisterCustomerAccountResult (class extends Object implements RegisterCustomerAccountResultGraphqlWire, abstract):
     new (constructor: $RegisterCustomerAccountResult Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $RegisterCustomerAccountResult$MissingPasswordError (class extends Object implements $RegisterCustomerAccountResult, abstract):
     new (constructor: $RegisterCustomerAccountResult$MissingPasswordError Function())
     missingPasswordError (getter: $MissingPasswordError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $RegisterCustomerAccountResult$NativeAuthStrategyError (class extends Object implements $RegisterCustomerAccountResult, abstract):
     new (constructor: $RegisterCustomerAccountResult$NativeAuthStrategyError Function())
     nativeAuthStrategyError (getter: $NativeAuthStrategyError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $RegisterCustomerAccountResult$PasswordValidationError (class extends Object implements $RegisterCustomerAccountResult, abstract):
     new (constructor: $RegisterCustomerAccountResult$PasswordValidationError Function())
     passwordValidationError (getter: $PasswordValidationError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $RegisterCustomerAccountResult$Success (class extends Object implements $RegisterCustomerAccountResult, abstract):
     new (constructor: $RegisterCustomerAccountResult$Success Function())
     success (getter: $Success)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $RegisterCustomerAccountVariables (class extends Object, abstract):
     new (constructor: $RegisterCustomerAccountVariables Function())
     input (getter: $RegisterCustomerInput)
@@ -5091,12 +5134,15 @@ package:vendure/vendure.dart:
     couponCode (getter: String)
   $RemoveOrderItemsResult (class extends Object implements RemoveOrderItemsResultGraphqlWire, abstract):
     new (constructor: $RemoveOrderItemsResult Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $RemoveOrderItemsResult$Order (class extends Object implements $RemoveOrderItemsResult, abstract):
     new (constructor: $RemoveOrderItemsResult$Order Function())
     order (getter: $Order)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $RemoveOrderItemsResult$OrderModificationError (class extends Object implements $RemoveOrderItemsResult, abstract):
     new (constructor: $RemoveOrderItemsResult$OrderModificationError Function())
     orderModificationError (getter: $OrderModificationError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $RemoveOrderLineData (class extends Object, abstract):
     new (constructor: $RemoveOrderLineData Function())
     removeOrderLine (getter: Object)
@@ -5108,12 +5154,15 @@ package:vendure/vendure.dart:
     requestPasswordReset (getter: Object?)
   $RequestPasswordResetResult (class extends Object implements RequestPasswordResetResultGraphqlWire, abstract):
     new (constructor: $RequestPasswordResetResult Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $RequestPasswordResetResult$NativeAuthStrategyError (class extends Object implements $RequestPasswordResetResult, abstract):
     new (constructor: $RequestPasswordResetResult$NativeAuthStrategyError Function())
     nativeAuthStrategyError (getter: $NativeAuthStrategyError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $RequestPasswordResetResult$Success (class extends Object implements $RequestPasswordResetResult, abstract):
     new (constructor: $RequestPasswordResetResult$Success Function())
     success (getter: $Success)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $RequestPasswordResetVariables (class extends Object, abstract):
     new (constructor: $RequestPasswordResetVariables Function())
     emailAddress (getter: String)
@@ -5122,18 +5171,23 @@ package:vendure/vendure.dart:
     requestUpdateCustomerEmailAddress (getter: Object)
   $RequestUpdateCustomerEmailAddressResult (class extends Object implements RequestUpdateCustomerEmailAddressResultGraphqlWire, abstract):
     new (constructor: $RequestUpdateCustomerEmailAddressResult Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $RequestUpdateCustomerEmailAddressResult$EmailAddressConflictError (class extends Object implements $RequestUpdateCustomerEmailAddressResult, abstract):
     new (constructor: $RequestUpdateCustomerEmailAddressResult$EmailAddressConflictError Function())
     emailAddressConflictError (getter: $EmailAddressConflictError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $RequestUpdateCustomerEmailAddressResult$InvalidCredentialsError (class extends Object implements $RequestUpdateCustomerEmailAddressResult, abstract):
     new (constructor: $RequestUpdateCustomerEmailAddressResult$InvalidCredentialsError Function())
     invalidCredentialsError (getter: $InvalidCredentialsError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $RequestUpdateCustomerEmailAddressResult$NativeAuthStrategyError (class extends Object implements $RequestUpdateCustomerEmailAddressResult, abstract):
     new (constructor: $RequestUpdateCustomerEmailAddressResult$NativeAuthStrategyError Function())
     nativeAuthStrategyError (getter: $NativeAuthStrategyError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $RequestUpdateCustomerEmailAddressResult$Success (class extends Object implements $RequestUpdateCustomerEmailAddressResult, abstract):
     new (constructor: $RequestUpdateCustomerEmailAddressResult$Success Function())
     success (getter: $Success)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $RequestUpdateCustomerEmailAddressVariables (class extends Object, abstract):
     new (constructor: $RequestUpdateCustomerEmailAddressVariables Function())
     newEmailAddress (getter: String)
@@ -5143,24 +5197,31 @@ package:vendure/vendure.dart:
     resetPassword (getter: Object)
   $ResetPasswordResult (class extends Object implements ResetPasswordResultGraphqlWire, abstract):
     new (constructor: $ResetPasswordResult Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $ResetPasswordResult$CurrentUser (class extends Object implements $ResetPasswordResult, abstract):
     new (constructor: $ResetPasswordResult$CurrentUser Function())
     currentUser (getter: $CurrentUser)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $ResetPasswordResult$NativeAuthStrategyError (class extends Object implements $ResetPasswordResult, abstract):
     new (constructor: $ResetPasswordResult$NativeAuthStrategyError Function())
     nativeAuthStrategyError (getter: $NativeAuthStrategyError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $ResetPasswordResult$NotVerifiedError (class extends Object implements $ResetPasswordResult, abstract):
     new (constructor: $ResetPasswordResult$NotVerifiedError Function())
     notVerifiedError (getter: $NotVerifiedError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $ResetPasswordResult$PasswordResetTokenExpiredError (class extends Object implements $ResetPasswordResult, abstract):
     new (constructor: $ResetPasswordResult$PasswordResetTokenExpiredError Function())
     passwordResetTokenExpiredError (getter: $PasswordResetTokenExpiredError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $ResetPasswordResult$PasswordResetTokenInvalidError (class extends Object implements $ResetPasswordResult, abstract):
     new (constructor: $ResetPasswordResult$PasswordResetTokenInvalidError Function())
     passwordResetTokenInvalidError (getter: $PasswordResetTokenInvalidError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $ResetPasswordResult$PasswordValidationError (class extends Object implements $ResetPasswordResult, abstract):
     new (constructor: $ResetPasswordResult$PasswordValidationError Function())
     passwordValidationError (getter: $PasswordValidationError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $ResetPasswordVariables (class extends Object, abstract):
     new (constructor: $ResetPasswordVariables Function())
     password (getter: String)
@@ -5394,12 +5455,15 @@ package:vendure/vendure.dart:
     preview (getter: String)
   $SearchResultPrice (class extends Object implements SearchResultPriceGraphqlWire, abstract):
     new (constructor: $SearchResultPrice Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $SearchResultPrice$PriceRange (class extends Object implements $SearchResultPrice, abstract):
     new (constructor: $SearchResultPrice$PriceRange Function())
     priceRange (getter: $PriceRange)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $SearchResultPrice$SinglePrice (class extends Object implements $SearchResultPrice, abstract):
     new (constructor: $SearchResultPrice$SinglePrice Function())
     singlePrice (getter: $SinglePrice)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $SearchResultSortParameter (class extends Object, abstract):
     new (constructor: $SearchResultSortParameter Function())
     name (getter: SortOrder?)
@@ -5429,21 +5493,27 @@ package:vendure/vendure.dart:
     setCustomerForOrder (getter: Object)
   $SetCustomerForOrderResult (class extends Object implements SetCustomerForOrderResultGraphqlWire, abstract):
     new (constructor: $SetCustomerForOrderResult Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $SetCustomerForOrderResult$AlreadyLoggedInError (class extends Object implements $SetCustomerForOrderResult, abstract):
     new (constructor: $SetCustomerForOrderResult$AlreadyLoggedInError Function())
     alreadyLoggedInError (getter: $AlreadyLoggedInError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $SetCustomerForOrderResult$EmailAddressConflictError (class extends Object implements $SetCustomerForOrderResult, abstract):
     new (constructor: $SetCustomerForOrderResult$EmailAddressConflictError Function())
     emailAddressConflictError (getter: $EmailAddressConflictError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $SetCustomerForOrderResult$GuestCheckoutError (class extends Object implements $SetCustomerForOrderResult, abstract):
     new (constructor: $SetCustomerForOrderResult$GuestCheckoutError Function())
     guestCheckoutError (getter: $GuestCheckoutError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $SetCustomerForOrderResult$NoActiveOrderError (class extends Object implements $SetCustomerForOrderResult, abstract):
     new (constructor: $SetCustomerForOrderResult$NoActiveOrderError Function())
     noActiveOrderError (getter: $NoActiveOrderError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $SetCustomerForOrderResult$Order (class extends Object implements $SetCustomerForOrderResult, abstract):
     new (constructor: $SetCustomerForOrderResult$Order Function())
     order (getter: $Order)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $SetCustomerForOrderVariables (class extends Object, abstract):
     new (constructor: $SetCustomerForOrderVariables Function())
     input (getter: $CreateCustomerInput)
@@ -5464,18 +5534,23 @@ package:vendure/vendure.dart:
     setOrderShippingMethod (getter: Object)
   $SetOrderShippingMethodResult (class extends Object implements SetOrderShippingMethodResultGraphqlWire, abstract):
     new (constructor: $SetOrderShippingMethodResult Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $SetOrderShippingMethodResult$IneligibleShippingMethodError (class extends Object implements $SetOrderShippingMethodResult, abstract):
     new (constructor: $SetOrderShippingMethodResult$IneligibleShippingMethodError Function())
     ineligibleShippingMethodError (getter: $IneligibleShippingMethodError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $SetOrderShippingMethodResult$NoActiveOrderError (class extends Object implements $SetOrderShippingMethodResult, abstract):
     new (constructor: $SetOrderShippingMethodResult$NoActiveOrderError Function())
     noActiveOrderError (getter: $NoActiveOrderError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $SetOrderShippingMethodResult$Order (class extends Object implements $SetOrderShippingMethodResult, abstract):
     new (constructor: $SetOrderShippingMethodResult$Order Function())
     order (getter: $Order)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $SetOrderShippingMethodResult$OrderModificationError (class extends Object implements $SetOrderShippingMethodResult, abstract):
     new (constructor: $SetOrderShippingMethodResult$OrderModificationError Function())
     orderModificationError (getter: $OrderModificationError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $SetOrderShippingMethodVariables (class extends Object, abstract):
     new (constructor: $SetOrderShippingMethodVariables Function())
     shippingMethodId (getter: List<String>)
@@ -5626,12 +5701,15 @@ package:vendure/vendure.dart:
     transitionOrderToState (getter: Object?)
   $TransitionOrderToStateResult (class extends Object implements TransitionOrderToStateResultGraphqlWire, abstract):
     new (constructor: $TransitionOrderToStateResult Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $TransitionOrderToStateResult$Order (class extends Object implements $TransitionOrderToStateResult, abstract):
     new (constructor: $TransitionOrderToStateResult$Order Function())
     order (getter: $Order)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $TransitionOrderToStateResult$OrderStateTransitionError (class extends Object implements $TransitionOrderToStateResult, abstract):
     new (constructor: $TransitionOrderToStateResult$OrderStateTransitionError Function())
     orderStateTransitionError (getter: $OrderStateTransitionError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $TransitionOrderToStateVariables (class extends Object, abstract):
     new (constructor: $TransitionOrderToStateVariables Function())
     state (getter: String)
@@ -5714,18 +5792,23 @@ package:vendure/vendure.dart:
     updateCustomerEmailAddress (getter: Object)
   $UpdateCustomerEmailAddressResult (class extends Object implements UpdateCustomerEmailAddressResultGraphqlWire, abstract):
     new (constructor: $UpdateCustomerEmailAddressResult Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $UpdateCustomerEmailAddressResult$IdentifierChangeTokenExpiredError (class extends Object implements $UpdateCustomerEmailAddressResult, abstract):
     new (constructor: $UpdateCustomerEmailAddressResult$IdentifierChangeTokenExpiredError Function())
     identifierChangeTokenExpiredError (getter: $IdentifierChangeTokenExpiredError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $UpdateCustomerEmailAddressResult$IdentifierChangeTokenInvalidError (class extends Object implements $UpdateCustomerEmailAddressResult, abstract):
     new (constructor: $UpdateCustomerEmailAddressResult$IdentifierChangeTokenInvalidError Function())
     identifierChangeTokenInvalidError (getter: $IdentifierChangeTokenInvalidError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $UpdateCustomerEmailAddressResult$NativeAuthStrategyError (class extends Object implements $UpdateCustomerEmailAddressResult, abstract):
     new (constructor: $UpdateCustomerEmailAddressResult$NativeAuthStrategyError Function())
     nativeAuthStrategyError (getter: $NativeAuthStrategyError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $UpdateCustomerEmailAddressResult$Success (class extends Object implements $UpdateCustomerEmailAddressResult, abstract):
     new (constructor: $UpdateCustomerEmailAddressResult$Success Function())
     success (getter: $Success)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $UpdateCustomerEmailAddressVariables (class extends Object, abstract):
     new (constructor: $UpdateCustomerEmailAddressVariables Function())
     token (getter: String)
@@ -5741,18 +5824,23 @@ package:vendure/vendure.dart:
     updateCustomerPassword (getter: Object)
   $UpdateCustomerPasswordResult (class extends Object implements UpdateCustomerPasswordResultGraphqlWire, abstract):
     new (constructor: $UpdateCustomerPasswordResult Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $UpdateCustomerPasswordResult$InvalidCredentialsError (class extends Object implements $UpdateCustomerPasswordResult, abstract):
     new (constructor: $UpdateCustomerPasswordResult$InvalidCredentialsError Function())
     invalidCredentialsError (getter: $InvalidCredentialsError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $UpdateCustomerPasswordResult$NativeAuthStrategyError (class extends Object implements $UpdateCustomerPasswordResult, abstract):
     new (constructor: $UpdateCustomerPasswordResult$NativeAuthStrategyError Function())
     nativeAuthStrategyError (getter: $NativeAuthStrategyError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $UpdateCustomerPasswordResult$PasswordValidationError (class extends Object implements $UpdateCustomerPasswordResult, abstract):
     new (constructor: $UpdateCustomerPasswordResult$PasswordValidationError Function())
     passwordValidationError (getter: $PasswordValidationError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $UpdateCustomerPasswordResult$Success (class extends Object implements $UpdateCustomerPasswordResult, abstract):
     new (constructor: $UpdateCustomerPasswordResult$Success Function())
     success (getter: $Success)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $UpdateCustomerPasswordVariables (class extends Object, abstract):
     new (constructor: $UpdateCustomerPasswordVariables Function())
     currentPassword (getter: String)
@@ -5765,21 +5853,27 @@ package:vendure/vendure.dart:
     customFields (getter: Object?)
   $UpdateOrderItemsResult (class extends Object implements UpdateOrderItemsResultGraphqlWire, abstract):
     new (constructor: $UpdateOrderItemsResult Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $UpdateOrderItemsResult$InsufficientStockError (class extends Object implements $UpdateOrderItemsResult, abstract):
     new (constructor: $UpdateOrderItemsResult$InsufficientStockError Function())
     insufficientStockError (getter: $InsufficientStockError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $UpdateOrderItemsResult$NegativeQuantityError (class extends Object implements $UpdateOrderItemsResult, abstract):
     new (constructor: $UpdateOrderItemsResult$NegativeQuantityError Function())
     negativeQuantityError (getter: $NegativeQuantityError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $UpdateOrderItemsResult$Order (class extends Object implements $UpdateOrderItemsResult, abstract):
     new (constructor: $UpdateOrderItemsResult$Order Function())
     order (getter: $Order)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $UpdateOrderItemsResult$OrderLimitError (class extends Object implements $UpdateOrderItemsResult, abstract):
     new (constructor: $UpdateOrderItemsResult$OrderLimitError Function())
     orderLimitError (getter: $OrderLimitError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $UpdateOrderItemsResult$OrderModificationError (class extends Object implements $UpdateOrderItemsResult, abstract):
     new (constructor: $UpdateOrderItemsResult$OrderModificationError Function())
     orderModificationError (getter: $OrderModificationError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $UpdateUrlEndpointData (class extends Object, abstract):
     new (constructor: $UpdateUrlEndpointData Function())
     updateUrlEndpoint (getter: $UpdateUrlEndpointDataUpdateUrlEndpoint)
@@ -6044,27 +6138,35 @@ package:vendure/vendure.dart:
     verifyCustomerAccount (getter: Object)
   $VerifyCustomerAccountResult (class extends Object implements VerifyCustomerAccountResultGraphqlWire, abstract):
     new (constructor: $VerifyCustomerAccountResult Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $VerifyCustomerAccountResult$CurrentUser (class extends Object implements $VerifyCustomerAccountResult, abstract):
     new (constructor: $VerifyCustomerAccountResult$CurrentUser Function())
     currentUser (getter: $CurrentUser)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $VerifyCustomerAccountResult$MissingPasswordError (class extends Object implements $VerifyCustomerAccountResult, abstract):
     new (constructor: $VerifyCustomerAccountResult$MissingPasswordError Function())
     missingPasswordError (getter: $MissingPasswordError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $VerifyCustomerAccountResult$NativeAuthStrategyError (class extends Object implements $VerifyCustomerAccountResult, abstract):
     new (constructor: $VerifyCustomerAccountResult$NativeAuthStrategyError Function())
     nativeAuthStrategyError (getter: $NativeAuthStrategyError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $VerifyCustomerAccountResult$PasswordAlreadySetError (class extends Object implements $VerifyCustomerAccountResult, abstract):
     new (constructor: $VerifyCustomerAccountResult$PasswordAlreadySetError Function())
     passwordAlreadySetError (getter: $PasswordAlreadySetError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $VerifyCustomerAccountResult$PasswordValidationError (class extends Object implements $VerifyCustomerAccountResult, abstract):
     new (constructor: $VerifyCustomerAccountResult$PasswordValidationError Function())
     passwordValidationError (getter: $PasswordValidationError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $VerifyCustomerAccountResult$VerificationTokenExpiredError (class extends Object implements $VerifyCustomerAccountResult, abstract):
     new (constructor: $VerifyCustomerAccountResult$VerificationTokenExpiredError Function())
     verificationTokenExpiredError (getter: $VerificationTokenExpiredError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $VerifyCustomerAccountResult$VerificationTokenInvalidError (class extends Object implements $VerifyCustomerAccountResult, abstract):
     new (constructor: $VerifyCustomerAccountResult$VerificationTokenInvalidError Function())
     verificationTokenInvalidError (getter: $VerificationTokenInvalidError)
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $VerifyCustomerAccountVariables (class extends Object, abstract):
     new (constructor: $VerifyCustomerAccountVariables Function())
     password (getter: String?)
@@ -44282,6 +44384,7 @@ package:vendure/vendure.dart:
     refresh (getter: bool)
     repository (getter: VendureStoreRepository<T>)
     singleton (getter: bool)
+    call (method: Future<Result<T, AppFailure>> Function(VendureCommerceIntent, ZfaContext))
     execute (method: Future<T> Function(VendureCommerceIntent, ZfaContext))
   VendureCatalog (class extends Object, final):
     new (constructor: VendureCatalog Function({required VendureStoreRepository<Collection> collectionStore, required VendureStoreRepository<Facet> facetStore, required VendureCommerceGateway gateway, required VendureStoreRepository<Product> productStore}))
@@ -44458,6 +44561,7 @@ package:vendure/vendure.dart:
     new (constructor: VendureCommerceStreamUseCase<O> Function({required VendureCommerceOperation operation, required Stream<O> Function(VendureCommerceIntent, ZfaContext) source}))
     operation (getter: VendureCommerceOperation)
     source (getter: Stream<O> Function(VendureCommerceIntent, ZfaContext))
+    call (method: Stream<O> Function(VendureCommerceIntent, ZfaContext, {StreamBackpressurePolicy? backpressure}))
     execute (method: Stream<O> Function(VendureCommerceIntent, ZfaContext))
   VendureCommerceUseCase (class<O> extends ZfaUseCase<VendureCommerceIntent, O>, final):
     new (constructor: VendureCommerceUseCase<O> Function({required O Function(Map<String, Object?>) decode, required VendureCommerceGateway gateway, void Function(O, ZfaContext)? onValue, required VendureCommerceOperation operation}))
@@ -44465,6 +44569,7 @@ package:vendure/vendure.dart:
     gateway (getter: VendureCommerceGateway)
     onValue (getter: void Function(O, ZfaContext)?)
     operation (getter: VendureCommerceOperation)
+    call (method: Future<Result<O, AppFailure>> Function(VendureCommerceIntent, ZfaContext))
     execute (method: Future<O> Function(VendureCommerceIntent, ZfaContext))
   VendureConfig (class extends Object, final):
     new (const constructor: VendureConfig Function({String? apiKey, String apiKeyHeaderKey = 'vendure-api-key', String appCheckHeaderName = 'X-Firebase-AppCheck', Future<String?> Function(ZfaContext)? appCheckTokenProvider, String? channelToken, String? Function(ZfaContext)? channelTokenResolver, String? defaultLanguageCode, required String endpoint, String sessionStorageKey = 'vendure.authToken', Duration timeout = Duration(seconds: 30), String? wsEndpoint}))
@@ -44521,6 +44626,7 @@ package:vendure/vendure.dart:
     config (getter: VendureConfig)
     dependsOn (getter: Set<String>)
     id (getter: String)
+    configure (method: void Function(ZfaBootstrapBuilder))
     registerDescriptors (method: void Function(ZfaTypeRegistry))
     start (method: Future<Result<void, AppFailure>> Function(ZfaContext))
     stop (method: Future<void> Function())
@@ -45730,6 +45836,7 @@ package:zorphy_annotation/src/zorphy_wire_mode.dart (^3.11.4):
 package:zuraffa_core/src/durable/idempotency/zfa_idempotency_store.dart (^8.0.0-dev.58):
   ZfaIdempotencyStore (referenced)
 package:zuraffa_core/src/durable/module/zfa_module.dart (^8.0.0-dev.58):
+  ZfaBootstrapBuilder (referenced)
   ZfaModule (referenced)
 package:zuraffa_core/src/durable/observability/zfa_flight_recorder.dart (^8.0.0-dev.58):
   ZfaFlightRecorder (referenced)
@@ -45763,6 +45870,7 @@ package:zuraffa_core/src/runtime/service/zfa_services.dart (^8.0.0-dev.58):
 package:zuraffa_core/src/runtime/signals/zfa_signals.dart (^8.0.0-dev.58):
   ZfaSignal (referenced)
 package:zuraffa_core/src/runtime/usecase/zfa_usecase.dart (^8.0.0-dev.58):
+  StreamBackpressurePolicy (referenced)
   ZfaStreamUseCase (referenced)
   ZfaUseCase (referenced)
 package:zuraffa_graphql/src/operation/graphql_operation.dart (^8.0.0-dev.66):
