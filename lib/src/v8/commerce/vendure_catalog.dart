@@ -165,7 +165,7 @@ final class VendureCatalog {
   /// [VendureCachedUseCase] serves a cached facet without a request; to
   /// bypass the cache and re-fetch, run it with an intent carrying
   /// `refresh: true`, e.g.
-  /// `getFacet.run(vendureIntent(VendureCommerceOperation.facet, variables: {'id': id}, refresh: true), ctx)`.
+  /// `await getFacet.call(vendureIntent(VendureCommerceOperation.facet, variables: {'id': id}, refresh: true), ctx)`.
   final VendureCachedUseCase<Facet> getFacet;
 
   /// Full-text catalog search.
