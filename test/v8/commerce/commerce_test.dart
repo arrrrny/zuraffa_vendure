@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:test/test.dart';
 import 'package:zorphy_annotation/zorphy_annotation.dart' show PatchValue;
 import 'package:vendure/testing.dart';
@@ -18,6 +20,117 @@ AppFailure failureOf<T>(Result<T, AppFailure> result) => switch (result) {
   ),
   Err<T, AppFailure>(:final failure) => failure,
 };
+
+// --- regression-test helpers: document ↔ generated-entity field agreement ---
+
+/// The package root: the nearest ancestor of the current directory holding a
+/// `pubspec.yaml` (`dart test` runs with the package root as CWD; this also
+/// works when invoked from a subdirectory).
+String _packageRoot() {
+  var dir = Directory.current;
+  while (true) {
+    if (File('${dir.path}/pubspec.yaml').existsSync()) return dir.path;
+    final parent = dir.parent;
+    if (parent.path == dir.path) {
+      throw StateError(
+        'pubspec.yaml not found above ${Directory.current.path}',
+      );
+    }
+    dir = parent;
+  }
+}
+
+/// Direct field names of the GraphQL selection set that [selectionName] opens
+/// in [document]. A nested selection set contributes its parent field name and
+/// skips its contents; arguments, directives, aliases and variables are
+/// skipped. Only fields directly inside [selectionName] are returned.
+Set<String> _directFields(String document, String selectionName) {
+  final open = RegExp(
+    r'(?<![A-Za-z0-9_])' + RegExp.escape(selectionName) + r'\s*\{',
+  ).firstMatch(document);
+  if (open == null) return const <String>{};
+  var i = open.end; // just past the opening '{'
+  final fields = <String>{};
+  var depth = 1; // we are inside [selectionName]
+  final token = StringBuffer();
+
+  void flush() {
+    final t = token.toString().trim();
+    token.clear();
+    if (depth == 1 && t.isNotEmpty) fields.add(t);
+  }
+
+  void skipArgs() {
+    var d = 1;
+    i++;
+    while (i < document.length && d > 0) {
+      if (document[i] == '(') {
+        d++;
+      } else if (document[i] == ')') {
+        d--;
+      }
+      i++;
+    }
+  }
+
+  while (i < document.length) {
+    final c = document[i];
+    if (c == '{') {
+      flush(); // a block field (depth 1) ends here
+      depth++;
+      i++;
+    } else if (c == '}') {
+      depth--;
+      if (depth == 0) break; // closed the target selection set
+      flush();
+      i++;
+    } else if (c == '(') {
+      skipArgs();
+    } else if (c == '@') {
+      i++; // directive name
+      final nameRe = RegExp(r'[A-Za-z0-9_.]');
+      while (i < document.length && nameRe.hasMatch(document[i])) {
+        i++;
+      }
+      if (i < document.length && document[i] == '(') skipArgs();
+      token.clear();
+    } else if (c == '\$' || c == '[' || c == ']' || c == ':' || c == '=') {
+      token.clear();
+      i++;
+    } else if (c == '"' || c == "'") {
+      final q = c;
+      i++;
+      while (i < document.length && document[i] != q) {
+        if (document[i] == '\\') {
+          i++;
+        }
+        i++;
+      }
+      i++;
+      token.clear();
+    } else if (c == '\n' || c == '\r' || c == '\t' || c == ' ' || c == ',') {
+      flush();
+      i++;
+    } else {
+      token.write(c);
+      i++;
+    }
+  }
+  flush();
+  return fields;
+}
+
+/// Public field names of the generated `$TaxRate` entity (its getters), read
+/// from the generated entity file — the schema-agreement target for the query.
+Set<String> _taxRateEntityFields() {
+  final src = File(
+    '${_packageRoot()}/lib/src/domain/entities/types/tax_rate.dart',
+  ).readAsStringSync();
+  return RegExp(r'\bget\s+(\w+)\s*;')
+      .allMatches(src)
+      .map((m) => m.group(1)!)
+      .toSet();
+}
 
 void main() {
   group('intent', () {
@@ -425,6 +538,39 @@ void main() {
       expect(regions, hasLength(1));
       expect(regions.single.name, 'VAT');
       expect(regions.single.zoneName, 'EU');
+      // The decoded rate must come from the schema's field name (issue #94):
+      // the document selects TaxRate.value and _taxRegion reads item['value'].
+      expect(regions.single.value, 20.0);
+    });
+
+    test('getTaxRatesQuery selects only fields that exist on the generated TaxRate entity', () {
+      // Document ↔ generated-entity agreement (issue #94). The Shop API SDL
+      // defines `TaxRate.value: Float!` with no `rate` field, and the decoder
+      // (_taxRegion) reads item['value']; every field the query selects on
+      // `taxRates.items` must therefore exist on the generated $TaxRate entity.
+      final selected = _directFields(getTaxRatesQuery, 'items');
+      expect(
+        selected,
+        isNotEmpty,
+        reason: 'could not parse the taxRates.items selection set',
+      );
+
+      final entityFields = _taxRateEntityFields();
+      final notOnEntity = selected.difference(entityFields);
+      expect(
+        notOnEntity,
+        isEmpty,
+        reason:
+            'getTaxRatesQuery selects ${notOnEntity.join(', ')} on taxRates.items, '
+            'but the generated TaxRate entity has no such field '
+            '(the schema defines TaxRate.value, not TaxRate.rate)',
+      );
+
+      // the fix selects the schema's field name specifically, not merely any
+      // entity field:
+      expect(selected, contains('value'));
+      expect(entityFields, contains('value'));
+      expect(entityFields, isNot(contains('rate')));
     });
   });
 
