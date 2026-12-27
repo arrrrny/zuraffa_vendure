@@ -206,27 +206,56 @@ void main() {
       expect(empty['vendure-token'], 'channel-static');
     });
 
-    test('C7: a throwing App Check provider is a typed failure', () async {
-      final throwing = VendureChannelInterceptor(
-        config: VendureConfig(
-          endpoint: 'https://shop.example.com/shop-api',
-          appCheckTokenProvider: (context) async =>
-              throw StateError('app check unavailable'),
-        ),
-      );
+    test(
+      'C7: a throwing App Check provider propagates its Error (not swallowed)',
+      () async {
+        final throwing = VendureChannelInterceptor(
+          config: VendureConfig(
+            endpoint: 'https://shop.example.com/shop-api',
+            appCheckTokenProvider: (context) async =>
+                throw StateError('app check unavailable'),
+          ),
+        );
 
-      final result = await throwing.intercept(
-        const VendureRequest(
-          kind: VendureOperationKind.query,
-          document: 'query { x }',
-        ),
-        context,
-        (input, ctx) async =>
-            const Ok<VendureResponse, AppFailure>(VendureResponse()),
-      );
+        await expectLater(
+          throwing.intercept(
+            const VendureRequest(
+              kind: VendureOperationKind.query,
+              document: 'query { x }',
+            ),
+            context,
+            (input, ctx) async =>
+                const Ok<VendureResponse, AppFailure>(VendureResponse()),
+          ),
+          throwsStateError,
+        );
+      },
+    );
 
-      expect(result.errorOrNull, isA<UnexpectedFailure>());
-      expect(result.errorOrNull!.message, contains('app check unavailable'));
-    });
+    test(
+      'C7b: a throwing App Check provider with a plain Exception is a typed failure',
+      () async {
+        final throwing = VendureChannelInterceptor(
+          config: VendureConfig(
+            endpoint: 'https://shop.example.com/shop-api',
+            appCheckTokenProvider: (context) async =>
+                throw Exception('app check unavailable'),
+          ),
+        );
+
+        final result = await throwing.intercept(
+          const VendureRequest(
+            kind: VendureOperationKind.query,
+            document: 'query { x }',
+          ),
+          context,
+          (input, ctx) async =>
+              const Ok<VendureResponse, AppFailure>(VendureResponse()),
+        );
+
+        expect(result.errorOrNull, isA<UnexpectedFailure>());
+        expect(result.errorOrNull!.message, contains('app check unavailable'));
+      },
+    );
   });
 }

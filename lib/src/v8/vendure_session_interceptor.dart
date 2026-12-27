@@ -172,8 +172,9 @@ final class VendureSessionInterceptor
     await clear();
     try {
       await onSessionExpired?.call(expired);
-    } catch (_) {
-      // An observer must never break the request that observed the expiry.
+    } on Exception {
+      // An observer throwing an Exception must not break the request that
+      // observed the expiry; Error subtypes propagate so observer bugs surface.
     }
   }
 }

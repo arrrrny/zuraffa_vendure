@@ -183,6 +183,11 @@ class _KeyedRecordingFactory {
   final Map<String, Future<Map<String, Object?>> Function()> providers =
       <String, Future<Map<String, Object?>> Function()>{};
 
+  /// Connection key whose pooled close throws a [StateError] (issue #90
+  /// review: a failing close must not abort the dispose close loop, and the
+  /// remaining port must still be closed).
+  String? failingCloseKey;
+
   GraphqlPort call(
     String connectionKey,
     Future<Map<String, Object?>> Function() connectionParamsProvider,
@@ -190,7 +195,12 @@ class _KeyedRecordingFactory {
     final port = _KeyedRecordingPort(connectionKey, connectionParamsProvider);
     ports[connectionKey] = port;
     providers[connectionKey] = connectionParamsProvider;
-    return PooledSubscriptionPort(port, port.close);
+    return PooledSubscriptionPort(port, () async {
+      if (connectionKey == failingCloseKey) {
+        throw StateError('close bug for $connectionKey');
+      }
+      await port.close();
+    });
   }
 }
 
@@ -333,7 +343,7 @@ void main() {
       expect(result.errorOrNull, isA<BoundaryViolationFailure>());
     });
 
-    test('K7: a parse throw is a typed boundary violation', () async {
+    test('K7: a parse Exception is a typed boundary violation', () async {
       final built = _build(
         MockClient(
           (request) async => http.Response('{"data": {"ok": 1}}', 200),
@@ -343,7 +353,7 @@ void main() {
       final result = await built.client.query<bool>(
         'query { ok }',
         context: _context,
-        parse: (data) => data['ok'] as bool,
+        parse: (data) => throw FormatException('bad parse'),
       );
 
       expect(result.errorOrNull, isA<BoundaryViolationFailure>());
@@ -570,8 +580,8 @@ void main() {
       expect(bodies.last.containsKey('operationName'), isFalse);
     });
 
-    test('K18: a non-map variable type without an encoder is a typed '
-        'failure', () async {
+    test('K18: a non-map variable type without an encoder propagates the '
+        'ArgumentError (not swallowed)', () async {
       var called = false;
       final built = _build(
         MockClient((request) async {
@@ -580,18 +590,124 @@ void main() {
         }),
       );
 
-      final result = await built.client.execute(
-        GraphqlOperation<List<int>, bool>(
-          document: 'query { ok }',
-          decodeData: (data) => BoundaryOk(data['ok'] as bool),
+      await expectLater(
+        built.client.execute(
+          GraphqlOperation<List<int>, bool>(
+            document: 'query { ok }',
+            decodeData: (data) => BoundaryOk(data['ok'] as bool),
+          ),
+          variables: <int>[1, 2],
+          context: _context,
         ),
-        variables: <int>[1, 2],
-        context: _context,
+        throwsA(isA<ArgumentError>()),
+      );
+      expect(called, isFalse);
+    });
+
+    test(
+      'decode: a throwing decodeData propagates its Error (not swallowed)',
+      () async {
+        final built = _build(
+          MockClient(
+            (request) async => http.Response('{"data": {"ok": 1}}', 200),
+          ),
+        );
+        await expectLater(
+          built.client.execute(
+            GraphqlOperation<Map<String, Object?>, bool>(
+              document: 'query { ok }',
+              decodeData: (data) => throw StateError('decode bug'),
+            ),
+            variables: const <String, Object?>{},
+            context: _context,
+          ),
+          throwsStateError,
+        );
+      },
+    );
+
+    test(
+      'network fallback: a non-HTTP Error from the transport propagates',
+      () async {
+        final built = _build(
+          MockClient((request) async => throw StateError('transport bug')),
+        );
+        await expectLater(
+          built.client.query<bool>(
+            'query { ok }',
+            context: _context,
+            parse: (data) => data['ok'] as bool,
+          ),
+          throwsStateError,
+        );
+      },
+    );
+
+    test(
+      'dispose: a pooled port whose close throws an Error propagates',
+      () async {
+        final built = _build(
+          MockClient(
+            (request) async => http.Response('{"data": {"ok": 1}}', 200),
+          ),
+          subscriptionPortFactory:
+              (String key, Future<Map<String, Object?>> Function() provider) =>
+                  PooledSubscriptionPort(
+                    _RecordingSubscriptionPort(),
+                    () async => throw StateError('close bug'),
+                  ),
+        );
+        final sub = built.client.subscribe(
+          GraphqlOperation<Map<String, Object?>, bool>(
+            document: 'subscription { ok }',
+            decodeData: (data) => BoundaryOk(data['ok'] as bool),
+          ),
+          variables: const <String, Object?>{},
+          context: _context,
+        );
+        await sub.toList();
+        await expectLater(built.client.dispose(), throwsStateError);
+      },
+    );
+
+    test('factory mode: dispose closes every port even when a close throws an Error', () async {
+      final factory = _KeyedRecordingFactory();
+      final built = _build(
+        MockClient((request) async => http.Response('', 200)),
+        subscriptionPortFactory: factory.call,
       );
 
-      expect(result.errorOrNull, isA<UnexpectedFailure>());
-      expect(result.errorOrNull!.message, contains('encodeVariables'));
-      expect(called, isFalse);
+      final europeSub = _subscribeOk(built.client, _context).listen((_) {});
+      final americaSub = _subscribeOk(
+        built.client,
+        ZfaContext.root(market: _america),
+      ).listen((_) {});
+      addTearDown(() {
+        unawaited(europeSub.cancel());
+        unawaited(americaSub.cancel());
+      });
+
+      expect(factory.ports.length, 2);
+      // Fail the close of the first-created port (europe, subscribed first).
+      factory.failingCloseKey = factory.ports.keys.first;
+      final failingKey = factory.failingCloseKey!;
+      await europeSub.cancel();
+      await americaSub.cancel();
+      await Future<void>.delayed(Duration.zero);
+
+      // The first pooled close throws a StateError; dispose must still close
+      // the remaining port (no leak) and surface the Error once at the end.
+      await expectLater(built.client.dispose(), throwsStateError);
+      expect(factory.ports[failingKey]!.closed, isFalse); // its close threw
+      for (final entry in factory.ports.entries) {
+        if (entry.key == failingKey) continue;
+        expect(
+          entry.value.closed,
+          isTrue,
+          reason: 'dispose must close the remaining port after a failing close',
+        );
+      }
+      expect(built.client.activeSubscriptionCount, 0);
     });
 
     test('K19: an HTTP 401 clears the restored session', () async {

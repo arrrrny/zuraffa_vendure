@@ -123,7 +123,7 @@ final class VendureClient implements GraphqlPort {
     final Map<String, Object?> encoded;
     try {
       encoded = operation.encode(variables);
-    } catch (error, stackTrace) {
+    } on Exception catch (error, stackTrace) {
       return Err<GraphqlResponseEnvelope<TData>, AppFailure>(
         AppFailure.from(error, stackTrace),
       );
@@ -161,7 +161,7 @@ final class VendureClient implements GraphqlPort {
         operation.document,
         operation.encode(variables),
       );
-    } catch (error, stackTrace) {
+    } on Exception catch (error, stackTrace) {
       return Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>.value(
         Err<GraphqlResponseEnvelope<TData>, AppFailure>(
           AppFailure.from(error, stackTrace),
@@ -321,7 +321,7 @@ final class VendureClient implements GraphqlPort {
             ),
           );
       }
-    } catch (error) {
+    } on Exception catch (error) {
       return Err<GraphqlResponseEnvelope<TData>, AppFailure>(
         AppFailure.boundaryViolation(
           message: 'Vendure response did not match the requested shape: $error',
@@ -401,7 +401,7 @@ final class VendureClient implements GraphqlPort {
       return Err<VendureResponse, AppFailure>(
         AppFailure.network(message: error.message, requestUri: uri),
       );
-    } catch (error) {
+    } on Exception catch (error) {
       return Err<VendureResponse, AppFailure>(
         AppFailure.network(message: '$error', requestUri: uri),
       );
@@ -633,14 +633,19 @@ final class VendureClient implements GraphqlPort {
   Future<void> dispose() async {
     final entries = _pool.values.toList();
     _pool.clear();
+    Object? firstError;
     for (final entry in entries) {
       try {
         final port = entry.port;
         if (port is PooledSubscriptionPort) await port.close();
-      } catch (_) {
-        // Teardown is not a decision; the handle is dropped regardless.
+      } catch (error) {
+        // Teardown is not a decision: keep closing the remaining ports so one
+        // failing socket cannot leak the rest, then surface the first Error at
+        // the end so close-bugs still propagate (issue #90).
+        firstError ??= error;
       }
     }
+    if (firstError != null) throw firstError;
   }
 
   /// The number of live pooled subscriptions (factory mode), or 1 while a
