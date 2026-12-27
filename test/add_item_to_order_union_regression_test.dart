@@ -7,20 +7,23 @@ import 'package:vendure/src/domain/entities/types/update_order_items_result.dart
 // decodes it through the union's __typename codec and the mock seeds it.
 // Mirrors the #1328 SearchResult regression (test/search_result_union_regression_test.dart).
 void main() {
-  test('AddItemToOrderDataMockData.single seeds addItemToOrder as the sealed union root',
-      () {
+  test('AddItemToOrderDataMockData.single seeds addItemToOrder as the sealed union root', () {
     final data = AddItemToOrderDataMockData.single();
-    final UpdateOrderItemsResult result = data.addItemToOrder; // no-cast assignability
+    final UpdateOrderItemsResult result =
+        data.addItemToOrder; // no-cast assignability
     expect(result, isNotNull);
   });
 
-  test('AddItemToOrderData.fromWire decodes __typename into the sealed union root',
-      () {
-    final seeded = AddItemToOrderDataMockData.single();
-    final wire = seeded.toWire();
-    final decoded = AddItemToOrderData.fromWire(wire).valueOrNull;
-    expect(decoded, isNotNull);
-    final UpdateOrderItemsResult result = decoded!.addItemToOrder; // no-cast assignability
-    expect(result, isNotNull);
-  });
+  test(
+    'AddItemToOrderData.fromWire decodes __typename into the sealed union root',
+    () {
+      final seeded = AddItemToOrderDataMockData.single();
+      final wire = seeded.toWire();
+      final decoded = AddItemToOrderData.fromWire(wire).valueOrNull;
+      expect(decoded, isNotNull);
+      final UpdateOrderItemsResult result =
+          decoded!.addItemToOrder; // no-cast assignability
+      expect(result, isNotNull);
+    },
+  );
 }
