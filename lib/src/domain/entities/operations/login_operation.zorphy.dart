@@ -255,7 +255,7 @@ class LoginVariablesMockData {
 final class LoginData implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const LoginData.fromTrusted({required this.login});
 
-  final Object login;
+  final NativeAuthenticationResult login;
 
   static const LoginDataLenses lenses = LoginDataLenses();
 
@@ -337,11 +337,26 @@ final class LoginData implements ZorphyValueBase, ZorphyBoundedWireEncodable {
       }
     }
     final Object? raw_login = rawMap['login'];
-    final Object? _login = _boundaryAs<Object>(
-      raw_login,
-      loginPointer,
-      violations,
-    );
+    NativeAuthenticationResult? _login;
+    final map_login = _boundaryObject(raw_login, loginPointer, violations);
+    if (map_login != null) {
+      NativeAuthenticationResultGraphqlWire.fromWire(
+        map_login,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _login = _boundaryAs<NativeAuthenticationResult>(
+            value,
+            loginPointer,
+            violations,
+          );
+        },
+        (error) =>
+            violations.addAll(_boundaryPrefix(error.violations, loginPointer)),
+      );
+    }
     if (violations.isNotEmpty) {
       return BoundaryErr<LoginData>(
         targetType: 'LoginData',
@@ -358,7 +373,7 @@ final class LoginData implements ZorphyValueBase, ZorphyBoundedWireEncodable {
       );
     }
     final map = <String, Object?>{};
-    map['login'] = this.login;
+    map['login'] = this.login.toWire(depth: depth + 1, maxDepth: maxDepth);
     return map;
   }
 
@@ -377,11 +392,25 @@ final class LoginData implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<LoginData, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/login/')) {
+        final nested = NativeAuthenticationResult.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<LoginData, NativeAuthenticationResult>(
+          path: loginPointer,
+          get: (root) => root.login,
+          set: (root, value) => root.copyWith(login: value),
+        ).then(nested);
+      }
+    }
     return switch (pointer) {
       loginPointer => ZorphyLens<LoginData, Object?>(
         path: loginPointer,
         get: (root) => root.login,
-        set: (root, value) => root.copyWith(login: value as Object),
+        set: (root, value) =>
+            root.copyWith(login: value as NativeAuthenticationResult),
       ),
       _ => null,
     };
@@ -389,7 +418,7 @@ final class LoginData implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class LoginDataCopyWith {
-  LoginData call({Object? login});
+  LoginData call({NativeAuthenticationResult? login});
 }
 
 final class _LoginDataCopyWith implements LoginDataCopyWith {
@@ -400,7 +429,9 @@ final class _LoginDataCopyWith implements LoginDataCopyWith {
   @override
   LoginData call({Object? login}) {
     _value;
-    return LoginData.fromTrusted(login: login == null ? _value.login : login);
+    return LoginData.fromTrusted(
+      login: login == null ? _value.login : login as NativeAuthenticationResult,
+    );
   }
 }
 
@@ -408,8 +439,16 @@ class LoginDataMockData {
   LoginDataMockData._();
 
   static LoginData single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'LoginDataMockData has no seedable value: login is Object, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'LoginDataMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return LoginData.fromTrusted(
+      login: NativeAuthenticationResultMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
     );
   }
 
@@ -435,6 +474,22 @@ String _boundaryDescribe(Object? value) {
   return '${value.runtimeType} ("$clipped")';
 }
 
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
   if (value is T) {
     return value;
@@ -443,6 +498,24 @@ T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
     FieldViolation(
       path: path,
       expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) {
+    return value;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
       actual: _boundaryDescribe(value),
     ),
   );
@@ -500,17 +573,19 @@ final class LoginVariablesLenses {
 final class LoginDataLenses {
   const LoginDataLenses();
 
-  ZorphyLens<LoginData, Object> get login =>
-      const ZorphyLens<LoginData, Object>(
+  ZorphyLens<LoginData, NativeAuthenticationResult> get login =>
+      const ZorphyLens<LoginData, NativeAuthenticationResult>(
         path: LoginData.loginPointer,
         get: _getLogin,
         set: _setLogin,
       );
 
-  static Object _getLogin(LoginData root) => root.login;
+  static NativeAuthenticationResult _getLogin(LoginData root) => root.login;
 
-  static LoginData _setLogin(LoginData root, Object value) =>
-      root.copyWith(login: value);
+  static LoginData _setLogin(
+    LoginData root,
+    NativeAuthenticationResult value,
+  ) => root.copyWith(login: value);
 }
 
 /// Typed field descriptors over [LoginVariables] — one
@@ -579,8 +654,8 @@ abstract final class LoginVariablesFields {
 /// `desc`, resolve wire pointers through
 /// `LoginDataFields.all`.
 abstract final class LoginDataFields {
-  static const ZorphyField<LoginData, Object> login =
-      ZorphyField<LoginData, Object>(
+  static const ZorphyField<LoginData, NativeAuthenticationResult> login =
+      ZorphyField<LoginData, NativeAuthenticationResult>(
         name: 'login',
         jsonKey: 'login',
         pointer: LoginData.loginPointer,
@@ -592,10 +667,12 @@ abstract final class LoginDataFields {
     login.asObject,
   ]);
 
-  static Object _getLogin(LoginData root) => root.login;
+  static NativeAuthenticationResult _getLogin(LoginData root) => root.login;
 
-  static LoginData _setLogin(LoginData root, Object value) =>
-      root.copyWith(login: value);
+  static LoginData _setLogin(
+    LoginData root,
+    NativeAuthenticationResult value,
+  ) => root.copyWith(login: value);
 }
 
 /// The reflection-free value descriptor for [LoginVariables] (arrrrny/zorphy#1167).
@@ -662,7 +739,8 @@ final class _LoginDataDescriptor implements ZorphyValueDescriptor<LoginData> {
       Field<LoginData, Object?>(
         'login',
         (entity) => entity.login,
-        (entity, value) => entity.copyWith(login: value as Object),
+        (entity, value) =>
+            entity.copyWith(login: value as NativeAuthenticationResult),
       ),
     ];
   }

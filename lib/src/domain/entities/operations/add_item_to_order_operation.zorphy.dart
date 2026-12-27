@@ -224,7 +224,7 @@ final class AddItemToOrderData
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const AddItemToOrderData.fromTrusted({required this.addItemToOrder});
 
-  final Object addItemToOrder;
+  final UpdateOrderItemsResult addItemToOrder;
 
   static const AddItemToOrderDataLenses lenses = AddItemToOrderDataLenses();
 
@@ -307,11 +307,31 @@ final class AddItemToOrderData
       }
     }
     final Object? raw_addItemToOrder = rawMap['addItemToOrder'];
-    final Object? _addItemToOrder = _boundaryAs<Object>(
+    UpdateOrderItemsResult? _addItemToOrder;
+    final map_addItemToOrder = _boundaryObject(
       raw_addItemToOrder,
       addItemToOrderPointer,
       violations,
     );
+    if (map_addItemToOrder != null) {
+      UpdateOrderItemsResultGraphqlWire.fromWire(
+        map_addItemToOrder,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _addItemToOrder = _boundaryAs<UpdateOrderItemsResult>(
+            value,
+            addItemToOrderPointer,
+            violations,
+          );
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, addItemToOrderPointer),
+        ),
+      );
+    }
     if (violations.isNotEmpty) {
       return BoundaryErr<AddItemToOrderData>(
         targetType: 'AddItemToOrderData',
@@ -330,7 +350,10 @@ final class AddItemToOrderData
       );
     }
     final map = <String, Object?>{};
-    map['addItemToOrder'] = this.addItemToOrder;
+    map['addItemToOrder'] = this.addItemToOrder.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
     return map;
   }
 
@@ -351,11 +374,25 @@ final class AddItemToOrderData
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<AddItemToOrderData, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/addItemToOrder/')) {
+        final nested = UpdateOrderItemsResult.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<AddItemToOrderData, UpdateOrderItemsResult>(
+          path: addItemToOrderPointer,
+          get: (root) => root.addItemToOrder,
+          set: (root, value) => root.copyWith(addItemToOrder: value),
+        ).then(nested);
+      }
+    }
     return switch (pointer) {
       addItemToOrderPointer => ZorphyLens<AddItemToOrderData, Object?>(
         path: addItemToOrderPointer,
         get: (root) => root.addItemToOrder,
-        set: (root, value) => root.copyWith(addItemToOrder: value as Object),
+        set: (root, value) =>
+            root.copyWith(addItemToOrder: value as UpdateOrderItemsResult),
       ),
       _ => null,
     };
@@ -363,7 +400,7 @@ final class AddItemToOrderData
 }
 
 abstract interface class AddItemToOrderDataCopyWith {
-  AddItemToOrderData call({Object? addItemToOrder});
+  AddItemToOrderData call({UpdateOrderItemsResult? addItemToOrder});
 }
 
 final class _AddItemToOrderDataCopyWith implements AddItemToOrderDataCopyWith {
@@ -377,7 +414,7 @@ final class _AddItemToOrderDataCopyWith implements AddItemToOrderDataCopyWith {
     return AddItemToOrderData.fromTrusted(
       addItemToOrder: addItemToOrder == null
           ? _value.addItemToOrder
-          : addItemToOrder,
+          : addItemToOrder as UpdateOrderItemsResult,
     );
   }
 }
@@ -386,8 +423,16 @@ class AddItemToOrderDataMockData {
   AddItemToOrderDataMockData._();
 
   static AddItemToOrderData single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'AddItemToOrderDataMockData has no seedable value: addItemToOrder is Object, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'AddItemToOrderDataMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return AddItemToOrderData.fromTrusted(
+      addItemToOrder: UpdateOrderItemsResultMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
     );
   }
 
@@ -416,6 +461,22 @@ String _boundaryDescribe(Object? value) {
   return '${value.runtimeType} ("$clipped")';
 }
 
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
   if (value is T) {
     return value;
@@ -424,6 +485,24 @@ T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
     FieldViolation(
       path: path,
       expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) {
+    return value;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
       actual: _boundaryDescribe(value),
     ),
   );
@@ -474,19 +553,19 @@ final class AddItemToOrderVariablesLenses {
 final class AddItemToOrderDataLenses {
   const AddItemToOrderDataLenses();
 
-  ZorphyLens<AddItemToOrderData, Object> get addItemToOrder =>
-      const ZorphyLens<AddItemToOrderData, Object>(
+  ZorphyLens<AddItemToOrderData, UpdateOrderItemsResult> get addItemToOrder =>
+      const ZorphyLens<AddItemToOrderData, UpdateOrderItemsResult>(
         path: AddItemToOrderData.addItemToOrderPointer,
         get: _getAddItemToOrder,
         set: _setAddItemToOrder,
       );
 
-  static Object _getAddItemToOrder(AddItemToOrderData root) =>
+  static UpdateOrderItemsResult _getAddItemToOrder(AddItemToOrderData root) =>
       root.addItemToOrder;
 
   static AddItemToOrderData _setAddItemToOrder(
     AddItemToOrderData root,
-    Object value,
+    UpdateOrderItemsResult value,
   ) => root.copyWith(addItemToOrder: value);
 }
 
@@ -543,24 +622,24 @@ abstract final class AddItemToOrderVariablesFields {
 /// `desc`, resolve wire pointers through
 /// `AddItemToOrderDataFields.all`.
 abstract final class AddItemToOrderDataFields {
-  static const ZorphyField<AddItemToOrderData, Object> addItemToOrder =
-      ZorphyField<AddItemToOrderData, Object>(
-        name: 'addItemToOrder',
-        jsonKey: 'addItemToOrder',
-        pointer: AddItemToOrderData.addItemToOrderPointer,
-        get: _getAddItemToOrder,
-        set: _setAddItemToOrder,
-      );
+  static const ZorphyField<AddItemToOrderData, UpdateOrderItemsResult>
+  addItemToOrder = ZorphyField<AddItemToOrderData, UpdateOrderItemsResult>(
+    name: 'addItemToOrder',
+    jsonKey: 'addItemToOrder',
+    pointer: AddItemToOrderData.addItemToOrderPointer,
+    get: _getAddItemToOrder,
+    set: _setAddItemToOrder,
+  );
 
   static final List<ZorphyField<AddItemToOrderData, Object?>> all =
       List.unmodifiable([addItemToOrder.asObject]);
 
-  static Object _getAddItemToOrder(AddItemToOrderData root) =>
+  static UpdateOrderItemsResult _getAddItemToOrder(AddItemToOrderData root) =>
       root.addItemToOrder;
 
   static AddItemToOrderData _setAddItemToOrder(
     AddItemToOrderData root,
-    Object value,
+    UpdateOrderItemsResult value,
   ) => root.copyWith(addItemToOrder: value);
 }
 
@@ -624,7 +703,8 @@ final class _AddItemToOrderDataDescriptor
       Field<AddItemToOrderData, Object?>(
         'addItemToOrder',
         (entity) => entity.addItemToOrder,
-        (entity, value) => entity.copyWith(addItemToOrder: value as Object),
+        (entity, value) =>
+            entity.copyWith(addItemToOrder: value as UpdateOrderItemsResult),
       ),
     ];
   }

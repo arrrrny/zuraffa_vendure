@@ -227,7 +227,7 @@ final class SetOrderShippingMethodData
     required this.setOrderShippingMethod,
   });
 
-  final Object setOrderShippingMethod;
+  final SetOrderShippingMethodResult setOrderShippingMethod;
 
   static const SetOrderShippingMethodDataLenses lenses =
       SetOrderShippingMethodDataLenses();
@@ -313,11 +313,31 @@ final class SetOrderShippingMethodData
       }
     }
     final Object? raw_setOrderShippingMethod = rawMap['setOrderShippingMethod'];
-    final Object? _setOrderShippingMethod = _boundaryAs<Object>(
+    SetOrderShippingMethodResult? _setOrderShippingMethod;
+    final map_setOrderShippingMethod = _boundaryObject(
       raw_setOrderShippingMethod,
       setOrderShippingMethodPointer,
       violations,
     );
+    if (map_setOrderShippingMethod != null) {
+      SetOrderShippingMethodResultGraphqlWire.fromWire(
+        map_setOrderShippingMethod,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _setOrderShippingMethod = _boundaryAs<SetOrderShippingMethodResult>(
+            value,
+            setOrderShippingMethodPointer,
+            violations,
+          );
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, setOrderShippingMethodPointer),
+        ),
+      );
+    }
     if (violations.isNotEmpty) {
       return BoundaryErr<SetOrderShippingMethodData>(
         targetType: 'SetOrderShippingMethodData',
@@ -338,7 +358,10 @@ final class SetOrderShippingMethodData
       );
     }
     final map = <String, Object?>{};
-    map['setOrderShippingMethod'] = this.setOrderShippingMethod;
+    map['setOrderShippingMethod'] = this.setOrderShippingMethod.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
     return map;
   }
 
@@ -361,13 +384,32 @@ final class SetOrderShippingMethodData
   static ZorphyLens<SetOrderShippingMethodData, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/setOrderShippingMethod/')) {
+        final nested = SetOrderShippingMethodResult.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<
+              SetOrderShippingMethodData,
+              SetOrderShippingMethodResult
+            >(
+              path: setOrderShippingMethodPointer,
+              get: (root) => root.setOrderShippingMethod,
+              set: (root, value) =>
+                  root.copyWith(setOrderShippingMethod: value),
+            )
+            .then(nested);
+      }
+    }
     return switch (pointer) {
       setOrderShippingMethodPointer =>
         ZorphyLens<SetOrderShippingMethodData, Object?>(
           path: setOrderShippingMethodPointer,
           get: (root) => root.setOrderShippingMethod,
-          set: (root, value) =>
-              root.copyWith(setOrderShippingMethod: value as Object),
+          set: (root, value) => root.copyWith(
+            setOrderShippingMethod: value as SetOrderShippingMethodResult,
+          ),
         ),
       _ => null,
     };
@@ -375,7 +417,9 @@ final class SetOrderShippingMethodData
 }
 
 abstract interface class SetOrderShippingMethodDataCopyWith {
-  SetOrderShippingMethodData call({Object? setOrderShippingMethod});
+  SetOrderShippingMethodData call({
+    SetOrderShippingMethodResult? setOrderShippingMethod,
+  });
 }
 
 final class _SetOrderShippingMethodDataCopyWith
@@ -390,7 +434,7 @@ final class _SetOrderShippingMethodDataCopyWith
     return SetOrderShippingMethodData.fromTrusted(
       setOrderShippingMethod: setOrderShippingMethod == null
           ? _value.setOrderShippingMethod
-          : setOrderShippingMethod,
+          : setOrderShippingMethod as SetOrderShippingMethodResult,
     );
   }
 }
@@ -399,8 +443,16 @@ class SetOrderShippingMethodDataMockData {
   SetOrderShippingMethodDataMockData._();
 
   static SetOrderShippingMethodData single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'SetOrderShippingMethodDataMockData has no seedable value: setOrderShippingMethod is Object, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'SetOrderShippingMethodDataMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return SetOrderShippingMethodData.fromTrusted(
+      setOrderShippingMethod: SetOrderShippingMethodResultMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
     );
   }
 
@@ -432,6 +484,22 @@ String _boundaryDescribe(Object? value) {
   return '${value.runtimeType} ("$clipped")';
 }
 
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
   if (value is T) {
     return value;
@@ -440,6 +508,24 @@ T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
     FieldViolation(
       path: path,
       expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) {
+    return value;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
       actual: _boundaryDescribe(value),
     ),
   );
@@ -499,19 +585,24 @@ final class SetOrderShippingMethodVariablesLenses {
 final class SetOrderShippingMethodDataLenses {
   const SetOrderShippingMethodDataLenses();
 
-  ZorphyLens<SetOrderShippingMethodData, Object> get setOrderShippingMethod =>
-      const ZorphyLens<SetOrderShippingMethodData, Object>(
+  ZorphyLens<SetOrderShippingMethodData, SetOrderShippingMethodResult>
+  get setOrderShippingMethod =>
+      const ZorphyLens<
+        SetOrderShippingMethodData,
+        SetOrderShippingMethodResult
+      >(
         path: SetOrderShippingMethodData.setOrderShippingMethodPointer,
         get: _getSetOrderShippingMethod,
         set: _setSetOrderShippingMethod,
       );
 
-  static Object _getSetOrderShippingMethod(SetOrderShippingMethodData root) =>
-      root.setOrderShippingMethod;
+  static SetOrderShippingMethodResult _getSetOrderShippingMethod(
+    SetOrderShippingMethodData root,
+  ) => root.setOrderShippingMethod;
 
   static SetOrderShippingMethodData _setSetOrderShippingMethod(
     SetOrderShippingMethodData root,
-    Object value,
+    SetOrderShippingMethodResult value,
   ) => root.copyWith(setOrderShippingMethod: value);
 }
 
@@ -553,24 +644,29 @@ abstract final class SetOrderShippingMethodVariablesFields {
 /// `desc`, resolve wire pointers through
 /// `SetOrderShippingMethodDataFields.all`.
 abstract final class SetOrderShippingMethodDataFields {
-  static const ZorphyField<SetOrderShippingMethodData, Object>
-  setOrderShippingMethod = ZorphyField<SetOrderShippingMethodData, Object>(
-    name: 'setOrderShippingMethod',
-    jsonKey: 'setOrderShippingMethod',
-    pointer: SetOrderShippingMethodData.setOrderShippingMethodPointer,
-    get: _getSetOrderShippingMethod,
-    set: _setSetOrderShippingMethod,
-  );
+  static const ZorphyField<
+    SetOrderShippingMethodData,
+    SetOrderShippingMethodResult
+  >
+  setOrderShippingMethod =
+      ZorphyField<SetOrderShippingMethodData, SetOrderShippingMethodResult>(
+        name: 'setOrderShippingMethod',
+        jsonKey: 'setOrderShippingMethod',
+        pointer: SetOrderShippingMethodData.setOrderShippingMethodPointer,
+        get: _getSetOrderShippingMethod,
+        set: _setSetOrderShippingMethod,
+      );
 
   static final List<ZorphyField<SetOrderShippingMethodData, Object?>> all =
       List.unmodifiable([setOrderShippingMethod.asObject]);
 
-  static Object _getSetOrderShippingMethod(SetOrderShippingMethodData root) =>
-      root.setOrderShippingMethod;
+  static SetOrderShippingMethodResult _getSetOrderShippingMethod(
+    SetOrderShippingMethodData root,
+  ) => root.setOrderShippingMethod;
 
   static SetOrderShippingMethodData _setSetOrderShippingMethod(
     SetOrderShippingMethodData root,
-    Object value,
+    SetOrderShippingMethodResult value,
   ) => root.copyWith(setOrderShippingMethod: value);
 }
 
@@ -632,8 +728,9 @@ final class _SetOrderShippingMethodDataDescriptor
       Field<SetOrderShippingMethodData, Object?>(
         'setOrderShippingMethod',
         (entity) => entity.setOrderShippingMethod,
-        (entity, value) =>
-            entity.copyWith(setOrderShippingMethod: value as Object),
+        (entity, value) => entity.copyWith(
+          setOrderShippingMethod: value as SetOrderShippingMethodResult,
+        ),
       ),
     ];
   }

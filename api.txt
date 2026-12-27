@@ -206,14 +206,14 @@ package:vendure/vendure.dart:
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $AddItemToOrderData (class extends Object, abstract):
     new (constructor: $AddItemToOrderData Function())
-    addItemToOrder (getter: Object)
+    addItemToOrder (getter: UpdateOrderItemsResult)
   $AddItemToOrderVariables (class extends Object, abstract):
     new (constructor: $AddItemToOrderVariables Function())
     productVariantId (getter: String)
     quantity (getter: int)
   $AddPaymentToOrderData (class extends Object, abstract):
     new (constructor: $AddPaymentToOrderData Function())
-    addPaymentToOrder (getter: Object)
+    addPaymentToOrder (getter: AddPaymentToOrderResult)
   $AddPaymentToOrderResult (class extends Object implements AddPaymentToOrderResultGraphqlWire, abstract):
     new (constructor: $AddPaymentToOrderResult Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
@@ -267,7 +267,7 @@ package:vendure/vendure.dart:
     updatedAt (getter: DateTime)
   $AdjustOrderLineData (class extends Object, abstract):
     new (constructor: $AdjustOrderLineData Function())
-    adjustOrderLine (getter: Object)
+    adjustOrderLine (getter: UpdateOrderItemsResult)
   $AdjustOrderLineVariables (class extends Object, abstract):
     new (constructor: $AdjustOrderLineVariables Function())
     orderLineId (getter: String)
@@ -285,7 +285,7 @@ package:vendure/vendure.dart:
     message (getter: String)
   $ApplyCouponCodeData (class extends Object, abstract):
     new (constructor: $ApplyCouponCodeData Function())
-    applyCouponCode (getter: Object)
+    applyCouponCode (getter: ApplyCouponCodeResult)
   $ApplyCouponCodeResult (class extends Object implements ApplyCouponCodeResultGraphqlWire, abstract):
     new (constructor: $ApplyCouponCodeResult Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
@@ -330,7 +330,7 @@ package:vendure/vendure.dart:
     totalItems (getter: int)
   $AuthenticateData (class extends Object, abstract):
     new (constructor: $AuthenticateData Function())
-    authenticate (getter: Object)
+    authenticate (getter: AuthenticationResult)
   $AuthenticateVariables (class extends Object, abstract):
     new (constructor: $AuthenticateVariables Function())
     password (getter: String)
@@ -3965,7 +3965,7 @@ package:vendure/vendure.dart:
     value (getter: String)
   $LoginData (class extends Object, abstract):
     new (constructor: $LoginData Function())
-    login (getter: Object)
+    login (getter: NativeAuthenticationResult)
   $LoginVariables (class extends Object, abstract):
     new (constructor: $LoginVariables Function())
     password (getter: String)
@@ -4556,7 +4556,7 @@ package:vendure/vendure.dart:
     start (getter: int)
   $RefreshCustomerVerificationData (class extends Object, abstract):
     new (constructor: $RefreshCustomerVerificationData Function())
-    refreshCustomerVerification (getter: Object)
+    refreshCustomerVerification (getter: RefreshCustomerVerificationResult)
   $RefreshCustomerVerificationResult (class extends Object implements RefreshCustomerVerificationResultGraphqlWire, abstract):
     new (constructor: $RefreshCustomerVerificationResult Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
@@ -4616,7 +4616,7 @@ package:vendure/vendure.dart:
     updatedAt (getter: DateTime)
   $RegisterCustomerAccountData (class extends Object, abstract):
     new (constructor: $RegisterCustomerAccountData Function())
-    registerCustomerAccount (getter: Object)
+    registerCustomerAccount (getter: RegisterCustomerAccountResult)
   $RegisterCustomerAccountResult (class extends Object implements RegisterCustomerAccountResultGraphqlWire, abstract):
     new (constructor: $RegisterCustomerAccountResult Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
@@ -4662,7 +4662,7 @@ package:vendure/vendure.dart:
     ui (getter: Object?)
   $RemoveAllOrderLinesData (class extends Object, abstract):
     new (constructor: $RemoveAllOrderLinesData Function())
-    removeAllOrderLines (getter: Object)
+    removeAllOrderLines (getter: RemoveOrderItemsResult)
   $RemoveCouponCodeData (class extends Object, abstract):
     new (constructor: $RemoveCouponCodeData Function())
     removeCouponCode (getter: $RemoveCouponCodeDataRemoveCouponCode?)
@@ -5145,13 +5145,13 @@ package:vendure/vendure.dart:
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   $RemoveOrderLineData (class extends Object, abstract):
     new (constructor: $RemoveOrderLineData Function())
-    removeOrderLine (getter: Object)
+    removeOrderLine (getter: RemoveOrderItemsResult)
   $RemoveOrderLineVariables (class extends Object, abstract):
     new (constructor: $RemoveOrderLineVariables Function())
     orderLineId (getter: String)
   $RequestPasswordResetData (class extends Object, abstract):
     new (constructor: $RequestPasswordResetData Function())
-    requestPasswordReset (getter: Object?)
+    requestPasswordReset (getter: RequestPasswordResetResult?)
   $RequestPasswordResetResult (class extends Object implements RequestPasswordResetResultGraphqlWire, abstract):
     new (constructor: $RequestPasswordResetResult Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
@@ -5168,7 +5168,7 @@ package:vendure/vendure.dart:
     emailAddress (getter: String)
   $RequestUpdateCustomerEmailAddressData (class extends Object, abstract):
     new (constructor: $RequestUpdateCustomerEmailAddressData Function())
-    requestUpdateCustomerEmailAddress (getter: Object)
+    requestUpdateCustomerEmailAddress (getter: RequestUpdateCustomerEmailAddressResult)
   $RequestUpdateCustomerEmailAddressResult (class extends Object implements RequestUpdateCustomerEmailAddressResultGraphqlWire, abstract):
     new (constructor: $RequestUpdateCustomerEmailAddressResult Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
@@ -5194,7 +5194,7 @@ package:vendure/vendure.dart:
     password (getter: String)
   $ResetPasswordData (class extends Object, abstract):
     new (constructor: $ResetPasswordData Function())
-    resetPassword (getter: Object)
+    resetPassword (getter: ResetPasswordResult)
   $ResetPasswordResult (class extends Object implements ResetPasswordResultGraphqlWire, abstract):
     new (constructor: $ResetPasswordResult Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
@@ -5490,7 +5490,7 @@ package:vendure/vendure.dart:
     updatedAt (getter: DateTime)
   $SetCustomerForOrderData (class extends Object, abstract):
     new (constructor: $SetCustomerForOrderData Function())
-    setCustomerForOrder (getter: Object)
+    setCustomerForOrder (getter: SetCustomerForOrderResult)
   $SetCustomerForOrderResult (class extends Object implements SetCustomerForOrderResultGraphqlWire, abstract):
     new (constructor: $SetCustomerForOrderResult Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
@@ -5519,19 +5519,19 @@ package:vendure/vendure.dart:
     input (getter: $CreateCustomerInput)
   $SetOrderBillingAddressData (class extends Object, abstract):
     new (constructor: $SetOrderBillingAddressData Function())
-    setOrderBillingAddress (getter: Object)
+    setOrderBillingAddress (getter: ActiveOrderResult)
   $SetOrderBillingAddressVariables (class extends Object, abstract):
     new (constructor: $SetOrderBillingAddressVariables Function())
     input (getter: $CreateAddressInput)
   $SetOrderShippingAddressData (class extends Object, abstract):
     new (constructor: $SetOrderShippingAddressData Function())
-    setOrderShippingAddress (getter: Object)
+    setOrderShippingAddress (getter: ActiveOrderResult)
   $SetOrderShippingAddressVariables (class extends Object, abstract):
     new (constructor: $SetOrderShippingAddressVariables Function())
     input (getter: $CreateAddressInput)
   $SetOrderShippingMethodData (class extends Object, abstract):
     new (constructor: $SetOrderShippingMethodData Function())
-    setOrderShippingMethod (getter: Object)
+    setOrderShippingMethod (getter: SetOrderShippingMethodResult)
   $SetOrderShippingMethodResult (class extends Object implements SetOrderShippingMethodResultGraphqlWire, abstract):
     new (constructor: $SetOrderShippingMethodResult Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
@@ -5698,7 +5698,7 @@ package:vendure/vendure.dart:
     ui (getter: Object?)
   $TransitionOrderToStateData (class extends Object, abstract):
     new (constructor: $TransitionOrderToStateData Function())
-    transitionOrderToState (getter: Object?)
+    transitionOrderToState (getter: TransitionOrderToStateResult?)
   $TransitionOrderToStateResult (class extends Object implements TransitionOrderToStateResultGraphqlWire, abstract):
     new (constructor: $TransitionOrderToStateResult Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
@@ -5789,7 +5789,7 @@ package:vendure/vendure.dart:
     updatedAt (getter: DateTime)
   $UpdateCustomerEmailAddressData (class extends Object, abstract):
     new (constructor: $UpdateCustomerEmailAddressData Function())
-    updateCustomerEmailAddress (getter: Object)
+    updateCustomerEmailAddress (getter: UpdateCustomerEmailAddressResult)
   $UpdateCustomerEmailAddressResult (class extends Object implements UpdateCustomerEmailAddressResultGraphqlWire, abstract):
     new (constructor: $UpdateCustomerEmailAddressResult Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
@@ -5821,7 +5821,7 @@ package:vendure/vendure.dart:
     title (getter: String?)
   $UpdateCustomerPasswordData (class extends Object, abstract):
     new (constructor: $UpdateCustomerPasswordData Function())
-    updateCustomerPassword (getter: Object)
+    updateCustomerPassword (getter: UpdateCustomerPasswordResult)
   $UpdateCustomerPasswordResult (class extends Object implements UpdateCustomerPasswordResultGraphqlWire, abstract):
     new (constructor: $UpdateCustomerPasswordResult Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
@@ -6135,7 +6135,7 @@ package:vendure/vendure.dart:
     message (getter: String)
   $VerifyCustomerAccountData (class extends Object, abstract):
     new (constructor: $VerifyCustomerAccountData Function())
-    verifyCustomerAccount (getter: Object)
+    verifyCustomerAccount (getter: VerifyCustomerAccountResult)
   $VerifyCustomerAccountResult (class extends Object implements VerifyCustomerAccountResultGraphqlWire, abstract):
     new (constructor: $VerifyCustomerAccountResult Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
@@ -6257,8 +6257,8 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<AddItemToOrderData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<AddItemToOrderData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<AddItemToOrderData, Object?>? Function(String))
-    fromTrusted (const constructor: AddItemToOrderData Function({required Object addItemToOrder}))
-    addItemToOrder (getter: Object)
+    fromTrusted (const constructor: AddItemToOrderData Function({required UpdateOrderItemsResult addItemToOrder}))
+    addItemToOrder (getter: UpdateOrderItemsResult)
     copyWith (getter: AddItemToOrderDataCopyWith)
     hashCode (getter: int)
     == (method: bool Function(Object))
@@ -6266,13 +6266,13 @@ package:vendure/vendure.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   AddItemToOrderDataCopyWith (class extends Object, abstract, interface):
-    call (method: AddItemToOrderData Function({Object? addItemToOrder}))
+    call (method: AddItemToOrderData Function({UpdateOrderItemsResult? addItemToOrder}))
   AddItemToOrderDataFields (class extends Object, abstract, final):
-    addItemToOrder (static const getter: ZorphyField<AddItemToOrderData, Object>)
+    addItemToOrder (static const getter: ZorphyField<AddItemToOrderData, UpdateOrderItemsResult>)
     all (static getter: List<ZorphyField<AddItemToOrderData, Object?>>)
   AddItemToOrderDataLenses (class extends Object, final):
     new (const constructor: AddItemToOrderDataLenses Function())
-    addItemToOrder (getter: ZorphyLens<AddItemToOrderData, Object>)
+    addItemToOrder (getter: ZorphyLens<AddItemToOrderData, UpdateOrderItemsResult>)
   AddItemToOrderDataMockData (class extends Object):
     list (static method: List<AddItemToOrderData> Function({int count = 10}))
     maybeSingle (static method: AddItemToOrderData? Function({int depth = 0, int seed = 0}))
@@ -6315,8 +6315,8 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<AddPaymentToOrderData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<AddPaymentToOrderData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<AddPaymentToOrderData, Object?>? Function(String))
-    fromTrusted (const constructor: AddPaymentToOrderData Function({required Object addPaymentToOrder}))
-    addPaymentToOrder (getter: Object)
+    fromTrusted (const constructor: AddPaymentToOrderData Function({required AddPaymentToOrderResult addPaymentToOrder}))
+    addPaymentToOrder (getter: AddPaymentToOrderResult)
     copyWith (getter: AddPaymentToOrderDataCopyWith)
     hashCode (getter: int)
     == (method: bool Function(Object))
@@ -6324,13 +6324,13 @@ package:vendure/vendure.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   AddPaymentToOrderDataCopyWith (class extends Object, abstract, interface):
-    call (method: AddPaymentToOrderData Function({Object? addPaymentToOrder}))
+    call (method: AddPaymentToOrderData Function({AddPaymentToOrderResult? addPaymentToOrder}))
   AddPaymentToOrderDataFields (class extends Object, abstract, final):
-    addPaymentToOrder (static const getter: ZorphyField<AddPaymentToOrderData, Object>)
+    addPaymentToOrder (static const getter: ZorphyField<AddPaymentToOrderData, AddPaymentToOrderResult>)
     all (static getter: List<ZorphyField<AddPaymentToOrderData, Object?>>)
   AddPaymentToOrderDataLenses (class extends Object, final):
     new (const constructor: AddPaymentToOrderDataLenses Function())
-    addPaymentToOrder (getter: ZorphyLens<AddPaymentToOrderData, Object>)
+    addPaymentToOrder (getter: ZorphyLens<AddPaymentToOrderData, AddPaymentToOrderResult>)
   AddPaymentToOrderDataMockData (class extends Object):
     list (static method: List<AddPaymentToOrderData> Function({int count = 10}))
     maybeSingle (static method: AddPaymentToOrderData? Function({int depth = 0, int seed = 0}))
@@ -6710,8 +6710,8 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<AdjustOrderLineData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<AdjustOrderLineData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<AdjustOrderLineData, Object?>? Function(String))
-    fromTrusted (const constructor: AdjustOrderLineData Function({required Object adjustOrderLine}))
-    adjustOrderLine (getter: Object)
+    fromTrusted (const constructor: AdjustOrderLineData Function({required UpdateOrderItemsResult adjustOrderLine}))
+    adjustOrderLine (getter: UpdateOrderItemsResult)
     copyWith (getter: AdjustOrderLineDataCopyWith)
     hashCode (getter: int)
     == (method: bool Function(Object))
@@ -6719,13 +6719,13 @@ package:vendure/vendure.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   AdjustOrderLineDataCopyWith (class extends Object, abstract, interface):
-    call (method: AdjustOrderLineData Function({Object? adjustOrderLine}))
+    call (method: AdjustOrderLineData Function({UpdateOrderItemsResult? adjustOrderLine}))
   AdjustOrderLineDataFields (class extends Object, abstract, final):
-    adjustOrderLine (static const getter: ZorphyField<AdjustOrderLineData, Object>)
+    adjustOrderLine (static const getter: ZorphyField<AdjustOrderLineData, UpdateOrderItemsResult>)
     all (static getter: List<ZorphyField<AdjustOrderLineData, Object?>>)
   AdjustOrderLineDataLenses (class extends Object, final):
     new (const constructor: AdjustOrderLineDataLenses Function())
-    adjustOrderLine (getter: ZorphyLens<AdjustOrderLineData, Object>)
+    adjustOrderLine (getter: ZorphyLens<AdjustOrderLineData, UpdateOrderItemsResult>)
   AdjustOrderLineDataMockData (class extends Object):
     list (static method: List<AdjustOrderLineData> Function({int count = 10}))
     maybeSingle (static method: AdjustOrderLineData? Function({int depth = 0, int seed = 0}))
@@ -6850,8 +6850,8 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<ApplyCouponCodeData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<ApplyCouponCodeData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<ApplyCouponCodeData, Object?>? Function(String))
-    fromTrusted (const constructor: ApplyCouponCodeData Function({required Object applyCouponCode}))
-    applyCouponCode (getter: Object)
+    fromTrusted (const constructor: ApplyCouponCodeData Function({required ApplyCouponCodeResult applyCouponCode}))
+    applyCouponCode (getter: ApplyCouponCodeResult)
     copyWith (getter: ApplyCouponCodeDataCopyWith)
     hashCode (getter: int)
     == (method: bool Function(Object))
@@ -6859,13 +6859,13 @@ package:vendure/vendure.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ApplyCouponCodeDataCopyWith (class extends Object, abstract, interface):
-    call (method: ApplyCouponCodeData Function({Object? applyCouponCode}))
+    call (method: ApplyCouponCodeData Function({ApplyCouponCodeResult? applyCouponCode}))
   ApplyCouponCodeDataFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ApplyCouponCodeData, Object?>>)
-    applyCouponCode (static const getter: ZorphyField<ApplyCouponCodeData, Object>)
+    applyCouponCode (static const getter: ZorphyField<ApplyCouponCodeData, ApplyCouponCodeResult>)
   ApplyCouponCodeDataLenses (class extends Object, final):
     new (const constructor: ApplyCouponCodeDataLenses Function())
-    applyCouponCode (getter: ZorphyLens<ApplyCouponCodeData, Object>)
+    applyCouponCode (getter: ZorphyLens<ApplyCouponCodeData, ApplyCouponCodeResult>)
   ApplyCouponCodeDataMockData (class extends Object):
     list (static method: List<ApplyCouponCodeData> Function({int count = 10}))
     maybeSingle (static method: ApplyCouponCodeData? Function({int depth = 0, int seed = 0}))
@@ -7194,8 +7194,8 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<AuthenticateData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<AuthenticateData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<AuthenticateData, Object?>? Function(String))
-    fromTrusted (const constructor: AuthenticateData Function({required Object authenticate}))
-    authenticate (getter: Object)
+    fromTrusted (const constructor: AuthenticateData Function({required AuthenticationResult authenticate}))
+    authenticate (getter: AuthenticationResult)
     copyWith (getter: AuthenticateDataCopyWith)
     hashCode (getter: int)
     == (method: bool Function(Object))
@@ -7203,13 +7203,13 @@ package:vendure/vendure.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   AuthenticateDataCopyWith (class extends Object, abstract, interface):
-    call (method: AuthenticateData Function({Object? authenticate}))
+    call (method: AuthenticateData Function({AuthenticationResult? authenticate}))
   AuthenticateDataFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<AuthenticateData, Object?>>)
-    authenticate (static const getter: ZorphyField<AuthenticateData, Object>)
+    authenticate (static const getter: ZorphyField<AuthenticateData, AuthenticationResult>)
   AuthenticateDataLenses (class extends Object, final):
     new (const constructor: AuthenticateDataLenses Function())
-    authenticate (getter: ZorphyLens<AuthenticateData, Object>)
+    authenticate (getter: ZorphyLens<AuthenticateData, AuthenticationResult>)
   AuthenticateDataMockData (class extends Object):
     list (static method: List<AuthenticateData> Function({int count = 10}))
     maybeSingle (static method: AuthenticateData? Function({int depth = 0, int seed = 0}))
@@ -29727,22 +29727,22 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<LoginData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<LoginData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<LoginData, Object?>? Function(String))
-    fromTrusted (const constructor: LoginData Function({required Object login}))
+    fromTrusted (const constructor: LoginData Function({required NativeAuthenticationResult login}))
     copyWith (getter: LoginDataCopyWith)
     hashCode (getter: int)
-    login (getter: Object)
+    login (getter: NativeAuthenticationResult)
     == (method: bool Function(Object))
     toJson (method: Map<String, dynamic> Function())
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   LoginDataCopyWith (class extends Object, abstract, interface):
-    call (method: LoginData Function({Object? login}))
+    call (method: LoginData Function({NativeAuthenticationResult? login}))
   LoginDataFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<LoginData, Object?>>)
-    login (static const getter: ZorphyField<LoginData, Object>)
+    login (static const getter: ZorphyField<LoginData, NativeAuthenticationResult>)
   LoginDataLenses (class extends Object, final):
     new (const constructor: LoginDataLenses Function())
-    login (getter: ZorphyLens<LoginData, Object>)
+    login (getter: ZorphyLens<LoginData, NativeAuthenticationResult>)
   LoginDataMockData (class extends Object):
     list (static method: List<LoginData> Function({int count = 10}))
     maybeSingle (static method: LoginData? Function({int depth = 0, int seed = 0}))
@@ -34153,22 +34153,22 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<RefreshCustomerVerificationData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<RefreshCustomerVerificationData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<RefreshCustomerVerificationData, Object?>? Function(String))
-    fromTrusted (const constructor: RefreshCustomerVerificationData Function({required Object refreshCustomerVerification}))
+    fromTrusted (const constructor: RefreshCustomerVerificationData Function({required RefreshCustomerVerificationResult refreshCustomerVerification}))
     copyWith (getter: RefreshCustomerVerificationDataCopyWith)
     hashCode (getter: int)
-    refreshCustomerVerification (getter: Object)
+    refreshCustomerVerification (getter: RefreshCustomerVerificationResult)
     == (method: bool Function(Object))
     toJson (method: Map<String, dynamic> Function())
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   RefreshCustomerVerificationDataCopyWith (class extends Object, abstract, interface):
-    call (method: RefreshCustomerVerificationData Function({Object? refreshCustomerVerification}))
+    call (method: RefreshCustomerVerificationData Function({RefreshCustomerVerificationResult? refreshCustomerVerification}))
   RefreshCustomerVerificationDataFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<RefreshCustomerVerificationData, Object?>>)
-    refreshCustomerVerification (static const getter: ZorphyField<RefreshCustomerVerificationData, Object>)
+    refreshCustomerVerification (static const getter: ZorphyField<RefreshCustomerVerificationData, RefreshCustomerVerificationResult>)
   RefreshCustomerVerificationDataLenses (class extends Object, final):
     new (const constructor: RefreshCustomerVerificationDataLenses Function())
-    refreshCustomerVerification (getter: ZorphyLens<RefreshCustomerVerificationData, Object>)
+    refreshCustomerVerification (getter: ZorphyLens<RefreshCustomerVerificationData, RefreshCustomerVerificationResult>)
   RefreshCustomerVerificationDataMockData (class extends Object):
     list (static method: List<RefreshCustomerVerificationData> Function({int count = 10}))
     maybeSingle (static method: RefreshCustomerVerificationData? Function({int depth = 0, int seed = 0}))
@@ -34621,22 +34621,22 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<RegisterCustomerAccountData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<RegisterCustomerAccountData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<RegisterCustomerAccountData, Object?>? Function(String))
-    fromTrusted (const constructor: RegisterCustomerAccountData Function({required Object registerCustomerAccount}))
+    fromTrusted (const constructor: RegisterCustomerAccountData Function({required RegisterCustomerAccountResult registerCustomerAccount}))
     copyWith (getter: RegisterCustomerAccountDataCopyWith)
     hashCode (getter: int)
-    registerCustomerAccount (getter: Object)
+    registerCustomerAccount (getter: RegisterCustomerAccountResult)
     == (method: bool Function(Object))
     toJson (method: Map<String, dynamic> Function())
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   RegisterCustomerAccountDataCopyWith (class extends Object, abstract, interface):
-    call (method: RegisterCustomerAccountData Function({Object? registerCustomerAccount}))
+    call (method: RegisterCustomerAccountData Function({RegisterCustomerAccountResult? registerCustomerAccount}))
   RegisterCustomerAccountDataFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<RegisterCustomerAccountData, Object?>>)
-    registerCustomerAccount (static const getter: ZorphyField<RegisterCustomerAccountData, Object>)
+    registerCustomerAccount (static const getter: ZorphyField<RegisterCustomerAccountData, RegisterCustomerAccountResult>)
   RegisterCustomerAccountDataLenses (class extends Object, final):
     new (const constructor: RegisterCustomerAccountDataLenses Function())
-    registerCustomerAccount (getter: ZorphyLens<RegisterCustomerAccountData, Object>)
+    registerCustomerAccount (getter: ZorphyLens<RegisterCustomerAccountData, RegisterCustomerAccountResult>)
   RegisterCustomerAccountDataMockData (class extends Object):
     list (static method: List<RegisterCustomerAccountData> Function({int count = 10}))
     maybeSingle (static method: RegisterCustomerAccountData? Function({int depth = 0, int seed = 0}))
@@ -34916,22 +34916,22 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<RemoveAllOrderLinesData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<RemoveAllOrderLinesData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<RemoveAllOrderLinesData, Object?>? Function(String))
-    fromTrusted (const constructor: RemoveAllOrderLinesData Function({required Object removeAllOrderLines}))
+    fromTrusted (const constructor: RemoveAllOrderLinesData Function({required RemoveOrderItemsResult removeAllOrderLines}))
     copyWith (getter: RemoveAllOrderLinesDataCopyWith)
     hashCode (getter: int)
-    removeAllOrderLines (getter: Object)
+    removeAllOrderLines (getter: RemoveOrderItemsResult)
     == (method: bool Function(Object))
     toJson (method: Map<String, dynamic> Function())
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   RemoveAllOrderLinesDataCopyWith (class extends Object, abstract, interface):
-    call (method: RemoveAllOrderLinesData Function({Object? removeAllOrderLines}))
+    call (method: RemoveAllOrderLinesData Function({RemoveOrderItemsResult? removeAllOrderLines}))
   RemoveAllOrderLinesDataFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<RemoveAllOrderLinesData, Object?>>)
-    removeAllOrderLines (static const getter: ZorphyField<RemoveAllOrderLinesData, Object>)
+    removeAllOrderLines (static const getter: ZorphyField<RemoveAllOrderLinesData, RemoveOrderItemsResult>)
   RemoveAllOrderLinesDataLenses (class extends Object, final):
     new (const constructor: RemoveAllOrderLinesDataLenses Function())
-    removeAllOrderLines (getter: ZorphyLens<RemoveAllOrderLinesData, Object>)
+    removeAllOrderLines (getter: ZorphyLens<RemoveAllOrderLinesData, RemoveOrderItemsResult>)
   RemoveAllOrderLinesDataMockData (class extends Object):
     list (static method: List<RemoveAllOrderLinesData> Function({int count = 10}))
     maybeSingle (static method: RemoveAllOrderLinesData? Function({int depth = 0, int seed = 0}))
@@ -37760,22 +37760,22 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<RemoveOrderLineData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<RemoveOrderLineData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<RemoveOrderLineData, Object?>? Function(String))
-    fromTrusted (const constructor: RemoveOrderLineData Function({required Object removeOrderLine}))
+    fromTrusted (const constructor: RemoveOrderLineData Function({required RemoveOrderItemsResult removeOrderLine}))
     copyWith (getter: RemoveOrderLineDataCopyWith)
     hashCode (getter: int)
-    removeOrderLine (getter: Object)
+    removeOrderLine (getter: RemoveOrderItemsResult)
     == (method: bool Function(Object))
     toJson (method: Map<String, dynamic> Function())
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   RemoveOrderLineDataCopyWith (class extends Object, abstract, interface):
-    call (method: RemoveOrderLineData Function({Object? removeOrderLine}))
+    call (method: RemoveOrderLineData Function({RemoveOrderItemsResult? removeOrderLine}))
   RemoveOrderLineDataFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<RemoveOrderLineData, Object?>>)
-    removeOrderLine (static const getter: ZorphyField<RemoveOrderLineData, Object>)
+    removeOrderLine (static const getter: ZorphyField<RemoveOrderLineData, RemoveOrderItemsResult>)
   RemoveOrderLineDataLenses (class extends Object, final):
     new (const constructor: RemoveOrderLineDataLenses Function())
-    removeOrderLine (getter: ZorphyLens<RemoveOrderLineData, Object>)
+    removeOrderLine (getter: ZorphyLens<RemoveOrderLineData, RemoveOrderItemsResult>)
   RemoveOrderLineDataMockData (class extends Object):
     list (static method: List<RemoveOrderLineData> Function({int count = 10}))
     maybeSingle (static method: RemoveOrderLineData? Function({int depth = 0, int seed = 0}))
@@ -37814,22 +37814,22 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<RequestPasswordResetData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<RequestPasswordResetData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<RequestPasswordResetData, Object?>? Function(String))
-    fromTrusted (const constructor: RequestPasswordResetData Function({Object? requestPasswordReset}))
+    fromTrusted (const constructor: RequestPasswordResetData Function({RequestPasswordResetResult? requestPasswordReset}))
     copyWith (getter: RequestPasswordResetDataCopyWith)
     hashCode (getter: int)
-    requestPasswordReset (getter: Object?)
+    requestPasswordReset (getter: RequestPasswordResetResult?)
     == (method: bool Function(Object))
     toJson (method: Map<String, dynamic> Function())
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   RequestPasswordResetDataCopyWith (class extends Object, abstract, interface):
-    call (method: RequestPasswordResetData Function({Object? requestPasswordReset}))
+    call (method: RequestPasswordResetData Function({RequestPasswordResetResult? requestPasswordReset}))
   RequestPasswordResetDataFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<RequestPasswordResetData, Object?>>)
-    requestPasswordReset (static const getter: ZorphyField<RequestPasswordResetData, Object?>)
+    requestPasswordReset (static const getter: ZorphyField<RequestPasswordResetData, RequestPasswordResetResult?>)
   RequestPasswordResetDataLenses (class extends Object, final):
     new (const constructor: RequestPasswordResetDataLenses Function())
-    requestPasswordReset (getter: ZorphyLens<RequestPasswordResetData, Object?>)
+    requestPasswordReset (getter: ZorphyLens<RequestPasswordResetData, RequestPasswordResetResult?>)
   RequestPasswordResetDataMockData (class extends Object):
     list (static method: List<RequestPasswordResetData> Function({int count = 10}))
     maybeSingle (static method: RequestPasswordResetData? Function({int depth = 0, int seed = 0}))
@@ -37946,22 +37946,22 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<RequestUpdateCustomerEmailAddressData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<RequestUpdateCustomerEmailAddressData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<RequestUpdateCustomerEmailAddressData, Object?>? Function(String))
-    fromTrusted (const constructor: RequestUpdateCustomerEmailAddressData Function({required Object requestUpdateCustomerEmailAddress}))
+    fromTrusted (const constructor: RequestUpdateCustomerEmailAddressData Function({required RequestUpdateCustomerEmailAddressResult requestUpdateCustomerEmailAddress}))
     copyWith (getter: RequestUpdateCustomerEmailAddressDataCopyWith)
     hashCode (getter: int)
-    requestUpdateCustomerEmailAddress (getter: Object)
+    requestUpdateCustomerEmailAddress (getter: RequestUpdateCustomerEmailAddressResult)
     == (method: bool Function(Object))
     toJson (method: Map<String, dynamic> Function())
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   RequestUpdateCustomerEmailAddressDataCopyWith (class extends Object, abstract, interface):
-    call (method: RequestUpdateCustomerEmailAddressData Function({Object? requestUpdateCustomerEmailAddress}))
+    call (method: RequestUpdateCustomerEmailAddressData Function({RequestUpdateCustomerEmailAddressResult? requestUpdateCustomerEmailAddress}))
   RequestUpdateCustomerEmailAddressDataFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<RequestUpdateCustomerEmailAddressData, Object?>>)
-    requestUpdateCustomerEmailAddress (static const getter: ZorphyField<RequestUpdateCustomerEmailAddressData, Object>)
+    requestUpdateCustomerEmailAddress (static const getter: ZorphyField<RequestUpdateCustomerEmailAddressData, RequestUpdateCustomerEmailAddressResult>)
   RequestUpdateCustomerEmailAddressDataLenses (class extends Object, final):
     new (const constructor: RequestUpdateCustomerEmailAddressDataLenses Function())
-    requestUpdateCustomerEmailAddress (getter: ZorphyLens<RequestUpdateCustomerEmailAddressData, Object>)
+    requestUpdateCustomerEmailAddress (getter: ZorphyLens<RequestUpdateCustomerEmailAddressData, RequestUpdateCustomerEmailAddressResult>)
   RequestUpdateCustomerEmailAddressDataMockData (class extends Object):
     list (static method: List<RequestUpdateCustomerEmailAddressData> Function({int count = 10}))
     maybeSingle (static method: RequestUpdateCustomerEmailAddressData? Function({int depth = 0, int seed = 0}))
@@ -38131,22 +38131,22 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<ResetPasswordData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<ResetPasswordData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<ResetPasswordData, Object?>? Function(String))
-    fromTrusted (const constructor: ResetPasswordData Function({required Object resetPassword}))
+    fromTrusted (const constructor: ResetPasswordData Function({required ResetPasswordResult resetPassword}))
     copyWith (getter: ResetPasswordDataCopyWith)
     hashCode (getter: int)
-    resetPassword (getter: Object)
+    resetPassword (getter: ResetPasswordResult)
     == (method: bool Function(Object))
     toJson (method: Map<String, dynamic> Function())
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ResetPasswordDataCopyWith (class extends Object, abstract, interface):
-    call (method: ResetPasswordData Function({Object? resetPassword}))
+    call (method: ResetPasswordData Function({ResetPasswordResult? resetPassword}))
   ResetPasswordDataFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ResetPasswordData, Object?>>)
-    resetPassword (static const getter: ZorphyField<ResetPasswordData, Object>)
+    resetPassword (static const getter: ZorphyField<ResetPasswordData, ResetPasswordResult>)
   ResetPasswordDataLenses (class extends Object, final):
     new (const constructor: ResetPasswordDataLenses Function())
-    resetPassword (getter: ZorphyLens<ResetPasswordData, Object>)
+    resetPassword (getter: ZorphyLens<ResetPasswordData, ResetPasswordResult>)
   ResetPasswordDataMockData (class extends Object):
     list (static method: List<ResetPasswordData> Function({int count = 10}))
     maybeSingle (static method: ResetPasswordData? Function({int depth = 0, int seed = 0}))
@@ -40078,22 +40078,22 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<SetCustomerForOrderData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<SetCustomerForOrderData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<SetCustomerForOrderData, Object?>? Function(String))
-    fromTrusted (const constructor: SetCustomerForOrderData Function({required Object setCustomerForOrder}))
+    fromTrusted (const constructor: SetCustomerForOrderData Function({required SetCustomerForOrderResult setCustomerForOrder}))
     copyWith (getter: SetCustomerForOrderDataCopyWith)
     hashCode (getter: int)
-    setCustomerForOrder (getter: Object)
+    setCustomerForOrder (getter: SetCustomerForOrderResult)
     == (method: bool Function(Object))
     toJson (method: Map<String, dynamic> Function())
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   SetCustomerForOrderDataCopyWith (class extends Object, abstract, interface):
-    call (method: SetCustomerForOrderData Function({Object? setCustomerForOrder}))
+    call (method: SetCustomerForOrderData Function({SetCustomerForOrderResult? setCustomerForOrder}))
   SetCustomerForOrderDataFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<SetCustomerForOrderData, Object?>>)
-    setCustomerForOrder (static const getter: ZorphyField<SetCustomerForOrderData, Object>)
+    setCustomerForOrder (static const getter: ZorphyField<SetCustomerForOrderData, SetCustomerForOrderResult>)
   SetCustomerForOrderDataLenses (class extends Object, final):
     new (const constructor: SetCustomerForOrderDataLenses Function())
-    setCustomerForOrder (getter: ZorphyLens<SetCustomerForOrderData, Object>)
+    setCustomerForOrder (getter: ZorphyLens<SetCustomerForOrderData, SetCustomerForOrderResult>)
   SetCustomerForOrderDataMockData (class extends Object):
     list (static method: List<SetCustomerForOrderData> Function({int count = 10}))
     maybeSingle (static method: SetCustomerForOrderData? Function({int depth = 0, int seed = 0}))
@@ -40287,22 +40287,22 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<SetOrderBillingAddressData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<SetOrderBillingAddressData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<SetOrderBillingAddressData, Object?>? Function(String))
-    fromTrusted (const constructor: SetOrderBillingAddressData Function({required Object setOrderBillingAddress}))
+    fromTrusted (const constructor: SetOrderBillingAddressData Function({required ActiveOrderResult setOrderBillingAddress}))
     copyWith (getter: SetOrderBillingAddressDataCopyWith)
     hashCode (getter: int)
-    setOrderBillingAddress (getter: Object)
+    setOrderBillingAddress (getter: ActiveOrderResult)
     == (method: bool Function(Object))
     toJson (method: Map<String, dynamic> Function())
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   SetOrderBillingAddressDataCopyWith (class extends Object, abstract, interface):
-    call (method: SetOrderBillingAddressData Function({Object? setOrderBillingAddress}))
+    call (method: SetOrderBillingAddressData Function({ActiveOrderResult? setOrderBillingAddress}))
   SetOrderBillingAddressDataFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<SetOrderBillingAddressData, Object?>>)
-    setOrderBillingAddress (static const getter: ZorphyField<SetOrderBillingAddressData, Object>)
+    setOrderBillingAddress (static const getter: ZorphyField<SetOrderBillingAddressData, ActiveOrderResult>)
   SetOrderBillingAddressDataLenses (class extends Object, final):
     new (const constructor: SetOrderBillingAddressDataLenses Function())
-    setOrderBillingAddress (getter: ZorphyLens<SetOrderBillingAddressData, Object>)
+    setOrderBillingAddress (getter: ZorphyLens<SetOrderBillingAddressData, ActiveOrderResult>)
   SetOrderBillingAddressDataMockData (class extends Object):
     list (static method: List<SetOrderBillingAddressData> Function({int count = 10}))
     maybeSingle (static method: SetOrderBillingAddressData? Function({int depth = 0, int seed = 0}))
@@ -40341,22 +40341,22 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<SetOrderShippingAddressData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<SetOrderShippingAddressData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<SetOrderShippingAddressData, Object?>? Function(String))
-    fromTrusted (const constructor: SetOrderShippingAddressData Function({required Object setOrderShippingAddress}))
+    fromTrusted (const constructor: SetOrderShippingAddressData Function({required ActiveOrderResult setOrderShippingAddress}))
     copyWith (getter: SetOrderShippingAddressDataCopyWith)
     hashCode (getter: int)
-    setOrderShippingAddress (getter: Object)
+    setOrderShippingAddress (getter: ActiveOrderResult)
     == (method: bool Function(Object))
     toJson (method: Map<String, dynamic> Function())
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   SetOrderShippingAddressDataCopyWith (class extends Object, abstract, interface):
-    call (method: SetOrderShippingAddressData Function({Object? setOrderShippingAddress}))
+    call (method: SetOrderShippingAddressData Function({ActiveOrderResult? setOrderShippingAddress}))
   SetOrderShippingAddressDataFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<SetOrderShippingAddressData, Object?>>)
-    setOrderShippingAddress (static const getter: ZorphyField<SetOrderShippingAddressData, Object>)
+    setOrderShippingAddress (static const getter: ZorphyField<SetOrderShippingAddressData, ActiveOrderResult>)
   SetOrderShippingAddressDataLenses (class extends Object, final):
     new (const constructor: SetOrderShippingAddressDataLenses Function())
-    setOrderShippingAddress (getter: ZorphyLens<SetOrderShippingAddressData, Object>)
+    setOrderShippingAddress (getter: ZorphyLens<SetOrderShippingAddressData, ActiveOrderResult>)
   SetOrderShippingAddressDataMockData (class extends Object):
     list (static method: List<SetOrderShippingAddressData> Function({int count = 10}))
     maybeSingle (static method: SetOrderShippingAddressData? Function({int depth = 0, int seed = 0}))
@@ -40395,22 +40395,22 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<SetOrderShippingMethodData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<SetOrderShippingMethodData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<SetOrderShippingMethodData, Object?>? Function(String))
-    fromTrusted (const constructor: SetOrderShippingMethodData Function({required Object setOrderShippingMethod}))
+    fromTrusted (const constructor: SetOrderShippingMethodData Function({required SetOrderShippingMethodResult setOrderShippingMethod}))
     copyWith (getter: SetOrderShippingMethodDataCopyWith)
     hashCode (getter: int)
-    setOrderShippingMethod (getter: Object)
+    setOrderShippingMethod (getter: SetOrderShippingMethodResult)
     == (method: bool Function(Object))
     toJson (method: Map<String, dynamic> Function())
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   SetOrderShippingMethodDataCopyWith (class extends Object, abstract, interface):
-    call (method: SetOrderShippingMethodData Function({Object? setOrderShippingMethod}))
+    call (method: SetOrderShippingMethodData Function({SetOrderShippingMethodResult? setOrderShippingMethod}))
   SetOrderShippingMethodDataFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<SetOrderShippingMethodData, Object?>>)
-    setOrderShippingMethod (static const getter: ZorphyField<SetOrderShippingMethodData, Object>)
+    setOrderShippingMethod (static const getter: ZorphyField<SetOrderShippingMethodData, SetOrderShippingMethodResult>)
   SetOrderShippingMethodDataLenses (class extends Object, final):
     new (const constructor: SetOrderShippingMethodDataLenses Function())
-    setOrderShippingMethod (getter: ZorphyLens<SetOrderShippingMethodData, Object>)
+    setOrderShippingMethod (getter: ZorphyLens<SetOrderShippingMethodData, SetOrderShippingMethodResult>)
   SetOrderShippingMethodDataMockData (class extends Object):
     list (static method: List<SetOrderShippingMethodData> Function({int count = 10}))
     maybeSingle (static method: SetOrderShippingMethodData? Function({int depth = 0, int seed = 0}))
@@ -41703,22 +41703,22 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<TransitionOrderToStateData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<TransitionOrderToStateData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<TransitionOrderToStateData, Object?>? Function(String))
-    fromTrusted (const constructor: TransitionOrderToStateData Function({Object? transitionOrderToState}))
+    fromTrusted (const constructor: TransitionOrderToStateData Function({TransitionOrderToStateResult? transitionOrderToState}))
     copyWith (getter: TransitionOrderToStateDataCopyWith)
     hashCode (getter: int)
-    transitionOrderToState (getter: Object?)
+    transitionOrderToState (getter: TransitionOrderToStateResult?)
     == (method: bool Function(Object))
     toJson (method: Map<String, dynamic> Function())
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   TransitionOrderToStateDataCopyWith (class extends Object, abstract, interface):
-    call (method: TransitionOrderToStateData Function({Object? transitionOrderToState}))
+    call (method: TransitionOrderToStateData Function({TransitionOrderToStateResult? transitionOrderToState}))
   TransitionOrderToStateDataFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<TransitionOrderToStateData, Object?>>)
-    transitionOrderToState (static const getter: ZorphyField<TransitionOrderToStateData, Object?>)
+    transitionOrderToState (static const getter: ZorphyField<TransitionOrderToStateData, TransitionOrderToStateResult?>)
   TransitionOrderToStateDataLenses (class extends Object, final):
     new (const constructor: TransitionOrderToStateDataLenses Function())
-    transitionOrderToState (getter: ZorphyLens<TransitionOrderToStateData, Object?>)
+    transitionOrderToState (getter: ZorphyLens<TransitionOrderToStateData, TransitionOrderToStateResult?>)
   TransitionOrderToStateDataMockData (class extends Object):
     list (static method: List<TransitionOrderToStateData> Function({int count = 10}))
     maybeSingle (static method: TransitionOrderToStateData? Function({int depth = 0, int seed = 0}))
@@ -42259,22 +42259,22 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<UpdateCustomerEmailAddressData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<UpdateCustomerEmailAddressData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<UpdateCustomerEmailAddressData, Object?>? Function(String))
-    fromTrusted (const constructor: UpdateCustomerEmailAddressData Function({required Object updateCustomerEmailAddress}))
+    fromTrusted (const constructor: UpdateCustomerEmailAddressData Function({required UpdateCustomerEmailAddressResult updateCustomerEmailAddress}))
     copyWith (getter: UpdateCustomerEmailAddressDataCopyWith)
     hashCode (getter: int)
-    updateCustomerEmailAddress (getter: Object)
+    updateCustomerEmailAddress (getter: UpdateCustomerEmailAddressResult)
     == (method: bool Function(Object))
     toJson (method: Map<String, dynamic> Function())
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   UpdateCustomerEmailAddressDataCopyWith (class extends Object, abstract, interface):
-    call (method: UpdateCustomerEmailAddressData Function({Object? updateCustomerEmailAddress}))
+    call (method: UpdateCustomerEmailAddressData Function({UpdateCustomerEmailAddressResult? updateCustomerEmailAddress}))
   UpdateCustomerEmailAddressDataFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<UpdateCustomerEmailAddressData, Object?>>)
-    updateCustomerEmailAddress (static const getter: ZorphyField<UpdateCustomerEmailAddressData, Object>)
+    updateCustomerEmailAddress (static const getter: ZorphyField<UpdateCustomerEmailAddressData, UpdateCustomerEmailAddressResult>)
   UpdateCustomerEmailAddressDataLenses (class extends Object, final):
     new (const constructor: UpdateCustomerEmailAddressDataLenses Function())
-    updateCustomerEmailAddress (getter: ZorphyLens<UpdateCustomerEmailAddressData, Object>)
+    updateCustomerEmailAddress (getter: ZorphyLens<UpdateCustomerEmailAddressData, UpdateCustomerEmailAddressResult>)
   UpdateCustomerEmailAddressDataMockData (class extends Object):
     list (static method: List<UpdateCustomerEmailAddressData> Function({int count = 10}))
     maybeSingle (static method: UpdateCustomerEmailAddressData? Function({int depth = 0, int seed = 0}))
@@ -42483,22 +42483,22 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<UpdateCustomerPasswordData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<UpdateCustomerPasswordData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<UpdateCustomerPasswordData, Object?>? Function(String))
-    fromTrusted (const constructor: UpdateCustomerPasswordData Function({required Object updateCustomerPassword}))
+    fromTrusted (const constructor: UpdateCustomerPasswordData Function({required UpdateCustomerPasswordResult updateCustomerPassword}))
     copyWith (getter: UpdateCustomerPasswordDataCopyWith)
     hashCode (getter: int)
-    updateCustomerPassword (getter: Object)
+    updateCustomerPassword (getter: UpdateCustomerPasswordResult)
     == (method: bool Function(Object))
     toJson (method: Map<String, dynamic> Function())
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   UpdateCustomerPasswordDataCopyWith (class extends Object, abstract, interface):
-    call (method: UpdateCustomerPasswordData Function({Object? updateCustomerPassword}))
+    call (method: UpdateCustomerPasswordData Function({UpdateCustomerPasswordResult? updateCustomerPassword}))
   UpdateCustomerPasswordDataFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<UpdateCustomerPasswordData, Object?>>)
-    updateCustomerPassword (static const getter: ZorphyField<UpdateCustomerPasswordData, Object>)
+    updateCustomerPassword (static const getter: ZorphyField<UpdateCustomerPasswordData, UpdateCustomerPasswordResult>)
   UpdateCustomerPasswordDataLenses (class extends Object, final):
     new (const constructor: UpdateCustomerPasswordDataLenses Function())
-    updateCustomerPassword (getter: ZorphyLens<UpdateCustomerPasswordData, Object>)
+    updateCustomerPassword (getter: ZorphyLens<UpdateCustomerPasswordData, UpdateCustomerPasswordResult>)
   UpdateCustomerPasswordDataMockData (class extends Object):
     list (static method: List<UpdateCustomerPasswordData> Function({int count = 10}))
     maybeSingle (static method: UpdateCustomerPasswordData? Function({int depth = 0, int seed = 0}))
@@ -44809,22 +44809,22 @@ package:vendure/vendure.dart:
     fromJson (static method: ZorphyBoundaryResult<VerifyCustomerAccountData> Function(Map<String, dynamic>))
     fromWire (static method: ZorphyBoundaryResult<VerifyCustomerAccountData> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
     resolvePath (static method: ZorphyLens<VerifyCustomerAccountData, Object?>? Function(String))
-    fromTrusted (const constructor: VerifyCustomerAccountData Function({required Object verifyCustomerAccount}))
+    fromTrusted (const constructor: VerifyCustomerAccountData Function({required VerifyCustomerAccountResult verifyCustomerAccount}))
     copyWith (getter: VerifyCustomerAccountDataCopyWith)
     hashCode (getter: int)
-    verifyCustomerAccount (getter: Object)
+    verifyCustomerAccount (getter: VerifyCustomerAccountResult)
     == (method: bool Function(Object))
     toJson (method: Map<String, dynamic> Function())
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   VerifyCustomerAccountDataCopyWith (class extends Object, abstract, interface):
-    call (method: VerifyCustomerAccountData Function({Object? verifyCustomerAccount}))
+    call (method: VerifyCustomerAccountData Function({VerifyCustomerAccountResult? verifyCustomerAccount}))
   VerifyCustomerAccountDataFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<VerifyCustomerAccountData, Object?>>)
-    verifyCustomerAccount (static const getter: ZorphyField<VerifyCustomerAccountData, Object>)
+    verifyCustomerAccount (static const getter: ZorphyField<VerifyCustomerAccountData, VerifyCustomerAccountResult>)
   VerifyCustomerAccountDataLenses (class extends Object, final):
     new (const constructor: VerifyCustomerAccountDataLenses Function())
-    verifyCustomerAccount (getter: ZorphyLens<VerifyCustomerAccountData, Object>)
+    verifyCustomerAccount (getter: ZorphyLens<VerifyCustomerAccountData, VerifyCustomerAccountResult>)
   VerifyCustomerAccountDataMockData (class extends Object):
     list (static method: List<VerifyCustomerAccountData> Function({int count = 10}))
     maybeSingle (static method: VerifyCustomerAccountData? Function({int depth = 0, int seed = 0}))

@@ -230,7 +230,7 @@ final class SetCustomerForOrderData
     required this.setCustomerForOrder,
   });
 
-  final Object setCustomerForOrder;
+  final SetCustomerForOrderResult setCustomerForOrder;
 
   static const SetCustomerForOrderDataLenses lenses =
       SetCustomerForOrderDataLenses();
@@ -316,11 +316,31 @@ final class SetCustomerForOrderData
       }
     }
     final Object? raw_setCustomerForOrder = rawMap['setCustomerForOrder'];
-    final Object? _setCustomerForOrder = _boundaryAs<Object>(
+    SetCustomerForOrderResult? _setCustomerForOrder;
+    final map_setCustomerForOrder = _boundaryObject(
       raw_setCustomerForOrder,
       setCustomerForOrderPointer,
       violations,
     );
+    if (map_setCustomerForOrder != null) {
+      SetCustomerForOrderResultGraphqlWire.fromWire(
+        map_setCustomerForOrder,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _setCustomerForOrder = _boundaryAs<SetCustomerForOrderResult>(
+            value,
+            setCustomerForOrderPointer,
+            violations,
+          );
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, setCustomerForOrderPointer),
+        ),
+      );
+    }
     if (violations.isNotEmpty) {
       return BoundaryErr<SetCustomerForOrderData>(
         targetType: 'SetCustomerForOrderData',
@@ -341,7 +361,10 @@ final class SetCustomerForOrderData
       );
     }
     final map = <String, Object?>{};
-    map['setCustomerForOrder'] = this.setCustomerForOrder;
+    map['setCustomerForOrder'] = this.setCustomerForOrder.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
     return map;
   }
 
@@ -364,13 +387,27 @@ final class SetCustomerForOrderData
   static ZorphyLens<SetCustomerForOrderData, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/setCustomerForOrder/')) {
+        final nested = SetCustomerForOrderResult.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<SetCustomerForOrderData, SetCustomerForOrderResult>(
+          path: setCustomerForOrderPointer,
+          get: (root) => root.setCustomerForOrder,
+          set: (root, value) => root.copyWith(setCustomerForOrder: value),
+        ).then(nested);
+      }
+    }
     return switch (pointer) {
       setCustomerForOrderPointer =>
         ZorphyLens<SetCustomerForOrderData, Object?>(
           path: setCustomerForOrderPointer,
           get: (root) => root.setCustomerForOrder,
-          set: (root, value) =>
-              root.copyWith(setCustomerForOrder: value as Object),
+          set: (root, value) => root.copyWith(
+            setCustomerForOrder: value as SetCustomerForOrderResult,
+          ),
         ),
       _ => null,
     };
@@ -378,7 +415,9 @@ final class SetCustomerForOrderData
 }
 
 abstract interface class SetCustomerForOrderDataCopyWith {
-  SetCustomerForOrderData call({Object? setCustomerForOrder});
+  SetCustomerForOrderData call({
+    SetCustomerForOrderResult? setCustomerForOrder,
+  });
 }
 
 final class _SetCustomerForOrderDataCopyWith
@@ -393,7 +432,7 @@ final class _SetCustomerForOrderDataCopyWith
     return SetCustomerForOrderData.fromTrusted(
       setCustomerForOrder: setCustomerForOrder == null
           ? _value.setCustomerForOrder
-          : setCustomerForOrder,
+          : setCustomerForOrder as SetCustomerForOrderResult,
     );
   }
 }
@@ -402,8 +441,16 @@ class SetCustomerForOrderDataMockData {
   SetCustomerForOrderDataMockData._();
 
   static SetCustomerForOrderData single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'SetCustomerForOrderDataMockData has no seedable value: setCustomerForOrder is Object, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'SetCustomerForOrderDataMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return SetCustomerForOrderData.fromTrusted(
+      setCustomerForOrder: SetCustomerForOrderResultMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
     );
   }
 
@@ -510,19 +557,21 @@ final class SetCustomerForOrderVariablesLenses {
 final class SetCustomerForOrderDataLenses {
   const SetCustomerForOrderDataLenses();
 
-  ZorphyLens<SetCustomerForOrderData, Object> get setCustomerForOrder =>
-      const ZorphyLens<SetCustomerForOrderData, Object>(
+  ZorphyLens<SetCustomerForOrderData, SetCustomerForOrderResult>
+  get setCustomerForOrder =>
+      const ZorphyLens<SetCustomerForOrderData, SetCustomerForOrderResult>(
         path: SetCustomerForOrderData.setCustomerForOrderPointer,
         get: _getSetCustomerForOrder,
         set: _setSetCustomerForOrder,
       );
 
-  static Object _getSetCustomerForOrder(SetCustomerForOrderData root) =>
-      root.setCustomerForOrder;
+  static SetCustomerForOrderResult _getSetCustomerForOrder(
+    SetCustomerForOrderData root,
+  ) => root.setCustomerForOrder;
 
   static SetCustomerForOrderData _setSetCustomerForOrder(
     SetCustomerForOrderData root,
-    Object value,
+    SetCustomerForOrderResult value,
   ) => root.copyWith(setCustomerForOrder: value);
 }
 
@@ -563,24 +612,26 @@ abstract final class SetCustomerForOrderVariablesFields {
 /// `desc`, resolve wire pointers through
 /// `SetCustomerForOrderDataFields.all`.
 abstract final class SetCustomerForOrderDataFields {
-  static const ZorphyField<SetCustomerForOrderData, Object>
-  setCustomerForOrder = ZorphyField<SetCustomerForOrderData, Object>(
-    name: 'setCustomerForOrder',
-    jsonKey: 'setCustomerForOrder',
-    pointer: SetCustomerForOrderData.setCustomerForOrderPointer,
-    get: _getSetCustomerForOrder,
-    set: _setSetCustomerForOrder,
-  );
+  static const ZorphyField<SetCustomerForOrderData, SetCustomerForOrderResult>
+  setCustomerForOrder =
+      ZorphyField<SetCustomerForOrderData, SetCustomerForOrderResult>(
+        name: 'setCustomerForOrder',
+        jsonKey: 'setCustomerForOrder',
+        pointer: SetCustomerForOrderData.setCustomerForOrderPointer,
+        get: _getSetCustomerForOrder,
+        set: _setSetCustomerForOrder,
+      );
 
   static final List<ZorphyField<SetCustomerForOrderData, Object?>> all =
       List.unmodifiable([setCustomerForOrder.asObject]);
 
-  static Object _getSetCustomerForOrder(SetCustomerForOrderData root) =>
-      root.setCustomerForOrder;
+  static SetCustomerForOrderResult _getSetCustomerForOrder(
+    SetCustomerForOrderData root,
+  ) => root.setCustomerForOrder;
 
   static SetCustomerForOrderData _setSetCustomerForOrder(
     SetCustomerForOrderData root,
-    Object value,
+    SetCustomerForOrderResult value,
   ) => root.copyWith(setCustomerForOrder: value);
 }
 
@@ -641,8 +692,9 @@ final class _SetCustomerForOrderDataDescriptor
       Field<SetCustomerForOrderData, Object?>(
         'setCustomerForOrder',
         (entity) => entity.setCustomerForOrder,
-        (entity, value) =>
-            entity.copyWith(setCustomerForOrder: value as Object),
+        (entity, value) => entity.copyWith(
+          setCustomerForOrder: value as SetCustomerForOrderResult,
+        ),
       ),
     ];
   }

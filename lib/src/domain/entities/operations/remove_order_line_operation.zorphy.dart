@@ -198,7 +198,7 @@ final class RemoveOrderLineData
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const RemoveOrderLineData.fromTrusted({required this.removeOrderLine});
 
-  final Object removeOrderLine;
+  final RemoveOrderItemsResult removeOrderLine;
 
   static const RemoveOrderLineDataLenses lenses = RemoveOrderLineDataLenses();
 
@@ -283,11 +283,31 @@ final class RemoveOrderLineData
       }
     }
     final Object? raw_removeOrderLine = rawMap['removeOrderLine'];
-    final Object? _removeOrderLine = _boundaryAs<Object>(
+    RemoveOrderItemsResult? _removeOrderLine;
+    final map_removeOrderLine = _boundaryObject(
       raw_removeOrderLine,
       removeOrderLinePointer,
       violations,
     );
+    if (map_removeOrderLine != null) {
+      RemoveOrderItemsResultGraphqlWire.fromWire(
+        map_removeOrderLine,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _removeOrderLine = _boundaryAs<RemoveOrderItemsResult>(
+            value,
+            removeOrderLinePointer,
+            violations,
+          );
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, removeOrderLinePointer),
+        ),
+      );
+    }
     if (violations.isNotEmpty) {
       return BoundaryErr<RemoveOrderLineData>(
         targetType: 'RemoveOrderLineData',
@@ -306,7 +326,10 @@ final class RemoveOrderLineData
       );
     }
     final map = <String, Object?>{};
-    map['removeOrderLine'] = this.removeOrderLine;
+    map['removeOrderLine'] = this.removeOrderLine.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
     return map;
   }
 
@@ -327,11 +350,25 @@ final class RemoveOrderLineData
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<RemoveOrderLineData, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/removeOrderLine/')) {
+        final nested = RemoveOrderItemsResult.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<RemoveOrderLineData, RemoveOrderItemsResult>(
+          path: removeOrderLinePointer,
+          get: (root) => root.removeOrderLine,
+          set: (root, value) => root.copyWith(removeOrderLine: value),
+        ).then(nested);
+      }
+    }
     return switch (pointer) {
       removeOrderLinePointer => ZorphyLens<RemoveOrderLineData, Object?>(
         path: removeOrderLinePointer,
         get: (root) => root.removeOrderLine,
-        set: (root, value) => root.copyWith(removeOrderLine: value as Object),
+        set: (root, value) =>
+            root.copyWith(removeOrderLine: value as RemoveOrderItemsResult),
       ),
       _ => null,
     };
@@ -339,7 +376,7 @@ final class RemoveOrderLineData
 }
 
 abstract interface class RemoveOrderLineDataCopyWith {
-  RemoveOrderLineData call({Object? removeOrderLine});
+  RemoveOrderLineData call({RemoveOrderItemsResult? removeOrderLine});
 }
 
 final class _RemoveOrderLineDataCopyWith
@@ -354,7 +391,7 @@ final class _RemoveOrderLineDataCopyWith
     return RemoveOrderLineData.fromTrusted(
       removeOrderLine: removeOrderLine == null
           ? _value.removeOrderLine
-          : removeOrderLine,
+          : removeOrderLine as RemoveOrderItemsResult,
     );
   }
 }
@@ -363,8 +400,16 @@ class RemoveOrderLineDataMockData {
   RemoveOrderLineDataMockData._();
 
   static RemoveOrderLineData single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'RemoveOrderLineDataMockData has no seedable value: removeOrderLine is Object, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'RemoveOrderLineDataMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return RemoveOrderLineData.fromTrusted(
+      removeOrderLine: RemoveOrderItemsResultMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
     );
   }
 
@@ -393,6 +438,22 @@ String _boundaryDescribe(Object? value) {
   return '${value.runtimeType} ("$clipped")';
 }
 
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
   if (value is T) {
     return value;
@@ -401,6 +462,24 @@ T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
     FieldViolation(
       path: path,
       expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) {
+    return value;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
       actual: _boundaryDescribe(value),
     ),
   );
@@ -437,19 +516,19 @@ final class RemoveOrderLineVariablesLenses {
 final class RemoveOrderLineDataLenses {
   const RemoveOrderLineDataLenses();
 
-  ZorphyLens<RemoveOrderLineData, Object> get removeOrderLine =>
-      const ZorphyLens<RemoveOrderLineData, Object>(
+  ZorphyLens<RemoveOrderLineData, RemoveOrderItemsResult> get removeOrderLine =>
+      const ZorphyLens<RemoveOrderLineData, RemoveOrderItemsResult>(
         path: RemoveOrderLineData.removeOrderLinePointer,
         get: _getRemoveOrderLine,
         set: _setRemoveOrderLine,
       );
 
-  static Object _getRemoveOrderLine(RemoveOrderLineData root) =>
+  static RemoveOrderItemsResult _getRemoveOrderLine(RemoveOrderLineData root) =>
       root.removeOrderLine;
 
   static RemoveOrderLineData _setRemoveOrderLine(
     RemoveOrderLineData root,
-    Object value,
+    RemoveOrderItemsResult value,
   ) => root.copyWith(removeOrderLine: value);
 }
 
@@ -490,24 +569,24 @@ abstract final class RemoveOrderLineVariablesFields {
 /// `desc`, resolve wire pointers through
 /// `RemoveOrderLineDataFields.all`.
 abstract final class RemoveOrderLineDataFields {
-  static const ZorphyField<RemoveOrderLineData, Object> removeOrderLine =
-      ZorphyField<RemoveOrderLineData, Object>(
-        name: 'removeOrderLine',
-        jsonKey: 'removeOrderLine',
-        pointer: RemoveOrderLineData.removeOrderLinePointer,
-        get: _getRemoveOrderLine,
-        set: _setRemoveOrderLine,
-      );
+  static const ZorphyField<RemoveOrderLineData, RemoveOrderItemsResult>
+  removeOrderLine = ZorphyField<RemoveOrderLineData, RemoveOrderItemsResult>(
+    name: 'removeOrderLine',
+    jsonKey: 'removeOrderLine',
+    pointer: RemoveOrderLineData.removeOrderLinePointer,
+    get: _getRemoveOrderLine,
+    set: _setRemoveOrderLine,
+  );
 
   static final List<ZorphyField<RemoveOrderLineData, Object?>> all =
       List.unmodifiable([removeOrderLine.asObject]);
 
-  static Object _getRemoveOrderLine(RemoveOrderLineData root) =>
+  static RemoveOrderItemsResult _getRemoveOrderLine(RemoveOrderLineData root) =>
       root.removeOrderLine;
 
   static RemoveOrderLineData _setRemoveOrderLine(
     RemoveOrderLineData root,
-    Object value,
+    RemoveOrderItemsResult value,
   ) => root.copyWith(removeOrderLine: value);
 }
 
@@ -566,7 +645,8 @@ final class _RemoveOrderLineDataDescriptor
       Field<RemoveOrderLineData, Object?>(
         'removeOrderLine',
         (entity) => entity.removeOrderLine,
-        (entity, value) => entity.copyWith(removeOrderLine: value as Object),
+        (entity, value) =>
+            entity.copyWith(removeOrderLine: value as RemoveOrderItemsResult),
       ),
     ];
   }

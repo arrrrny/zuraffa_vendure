@@ -196,7 +196,7 @@ final class ApplyCouponCodeData
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const ApplyCouponCodeData.fromTrusted({required this.applyCouponCode});
 
-  final Object applyCouponCode;
+  final ApplyCouponCodeResult applyCouponCode;
 
   static const ApplyCouponCodeDataLenses lenses = ApplyCouponCodeDataLenses();
 
@@ -281,11 +281,31 @@ final class ApplyCouponCodeData
       }
     }
     final Object? raw_applyCouponCode = rawMap['applyCouponCode'];
-    final Object? _applyCouponCode = _boundaryAs<Object>(
+    ApplyCouponCodeResult? _applyCouponCode;
+    final map_applyCouponCode = _boundaryObject(
       raw_applyCouponCode,
       applyCouponCodePointer,
       violations,
     );
+    if (map_applyCouponCode != null) {
+      ApplyCouponCodeResultGraphqlWire.fromWire(
+        map_applyCouponCode,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _applyCouponCode = _boundaryAs<ApplyCouponCodeResult>(
+            value,
+            applyCouponCodePointer,
+            violations,
+          );
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, applyCouponCodePointer),
+        ),
+      );
+    }
     if (violations.isNotEmpty) {
       return BoundaryErr<ApplyCouponCodeData>(
         targetType: 'ApplyCouponCodeData',
@@ -304,7 +324,10 @@ final class ApplyCouponCodeData
       );
     }
     final map = <String, Object?>{};
-    map['applyCouponCode'] = this.applyCouponCode;
+    map['applyCouponCode'] = this.applyCouponCode.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
     return map;
   }
 
@@ -325,11 +348,25 @@ final class ApplyCouponCodeData
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<ApplyCouponCodeData, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/applyCouponCode/')) {
+        final nested = ApplyCouponCodeResult.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ApplyCouponCodeData, ApplyCouponCodeResult>(
+          path: applyCouponCodePointer,
+          get: (root) => root.applyCouponCode,
+          set: (root, value) => root.copyWith(applyCouponCode: value),
+        ).then(nested);
+      }
+    }
     return switch (pointer) {
       applyCouponCodePointer => ZorphyLens<ApplyCouponCodeData, Object?>(
         path: applyCouponCodePointer,
         get: (root) => root.applyCouponCode,
-        set: (root, value) => root.copyWith(applyCouponCode: value as Object),
+        set: (root, value) =>
+            root.copyWith(applyCouponCode: value as ApplyCouponCodeResult),
       ),
       _ => null,
     };
@@ -337,7 +374,7 @@ final class ApplyCouponCodeData
 }
 
 abstract interface class ApplyCouponCodeDataCopyWith {
-  ApplyCouponCodeData call({Object? applyCouponCode});
+  ApplyCouponCodeData call({ApplyCouponCodeResult? applyCouponCode});
 }
 
 final class _ApplyCouponCodeDataCopyWith
@@ -352,7 +389,7 @@ final class _ApplyCouponCodeDataCopyWith
     return ApplyCouponCodeData.fromTrusted(
       applyCouponCode: applyCouponCode == null
           ? _value.applyCouponCode
-          : applyCouponCode,
+          : applyCouponCode as ApplyCouponCodeResult,
     );
   }
 }
@@ -361,8 +398,16 @@ class ApplyCouponCodeDataMockData {
   ApplyCouponCodeDataMockData._();
 
   static ApplyCouponCodeData single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'ApplyCouponCodeDataMockData has no seedable value: applyCouponCode is Object, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'ApplyCouponCodeDataMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return ApplyCouponCodeData.fromTrusted(
+      applyCouponCode: ApplyCouponCodeResultMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
     );
   }
 
@@ -391,6 +436,22 @@ String _boundaryDescribe(Object? value) {
   return '${value.runtimeType} ("$clipped")';
 }
 
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
   if (value is T) {
     return value;
@@ -399,6 +460,24 @@ T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
     FieldViolation(
       path: path,
       expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) {
+    return value;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
       actual: _boundaryDescribe(value),
     ),
   );
@@ -435,19 +514,19 @@ final class ApplyCouponCodeVariablesLenses {
 final class ApplyCouponCodeDataLenses {
   const ApplyCouponCodeDataLenses();
 
-  ZorphyLens<ApplyCouponCodeData, Object> get applyCouponCode =>
-      const ZorphyLens<ApplyCouponCodeData, Object>(
+  ZorphyLens<ApplyCouponCodeData, ApplyCouponCodeResult> get applyCouponCode =>
+      const ZorphyLens<ApplyCouponCodeData, ApplyCouponCodeResult>(
         path: ApplyCouponCodeData.applyCouponCodePointer,
         get: _getApplyCouponCode,
         set: _setApplyCouponCode,
       );
 
-  static Object _getApplyCouponCode(ApplyCouponCodeData root) =>
+  static ApplyCouponCodeResult _getApplyCouponCode(ApplyCouponCodeData root) =>
       root.applyCouponCode;
 
   static ApplyCouponCodeData _setApplyCouponCode(
     ApplyCouponCodeData root,
-    Object value,
+    ApplyCouponCodeResult value,
   ) => root.copyWith(applyCouponCode: value);
 }
 
@@ -488,24 +567,24 @@ abstract final class ApplyCouponCodeVariablesFields {
 /// `desc`, resolve wire pointers through
 /// `ApplyCouponCodeDataFields.all`.
 abstract final class ApplyCouponCodeDataFields {
-  static const ZorphyField<ApplyCouponCodeData, Object> applyCouponCode =
-      ZorphyField<ApplyCouponCodeData, Object>(
-        name: 'applyCouponCode',
-        jsonKey: 'applyCouponCode',
-        pointer: ApplyCouponCodeData.applyCouponCodePointer,
-        get: _getApplyCouponCode,
-        set: _setApplyCouponCode,
-      );
+  static const ZorphyField<ApplyCouponCodeData, ApplyCouponCodeResult>
+  applyCouponCode = ZorphyField<ApplyCouponCodeData, ApplyCouponCodeResult>(
+    name: 'applyCouponCode',
+    jsonKey: 'applyCouponCode',
+    pointer: ApplyCouponCodeData.applyCouponCodePointer,
+    get: _getApplyCouponCode,
+    set: _setApplyCouponCode,
+  );
 
   static final List<ZorphyField<ApplyCouponCodeData, Object?>> all =
       List.unmodifiable([applyCouponCode.asObject]);
 
-  static Object _getApplyCouponCode(ApplyCouponCodeData root) =>
+  static ApplyCouponCodeResult _getApplyCouponCode(ApplyCouponCodeData root) =>
       root.applyCouponCode;
 
   static ApplyCouponCodeData _setApplyCouponCode(
     ApplyCouponCodeData root,
-    Object value,
+    ApplyCouponCodeResult value,
   ) => root.copyWith(applyCouponCode: value);
 }
 
@@ -564,7 +643,8 @@ final class _ApplyCouponCodeDataDescriptor
       Field<ApplyCouponCodeData, Object?>(
         'applyCouponCode',
         (entity) => entity.applyCouponCode,
-        (entity, value) => entity.copyWith(applyCouponCode: value as Object),
+        (entity, value) =>
+            entity.copyWith(applyCouponCode: value as ApplyCouponCodeResult),
       ),
     ];
   }

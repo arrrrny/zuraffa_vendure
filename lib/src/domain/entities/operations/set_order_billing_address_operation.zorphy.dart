@@ -230,7 +230,7 @@ final class SetOrderBillingAddressData
     required this.setOrderBillingAddress,
   });
 
-  final Object setOrderBillingAddress;
+  final ActiveOrderResult setOrderBillingAddress;
 
   static const SetOrderBillingAddressDataLenses lenses =
       SetOrderBillingAddressDataLenses();
@@ -316,11 +316,31 @@ final class SetOrderBillingAddressData
       }
     }
     final Object? raw_setOrderBillingAddress = rawMap['setOrderBillingAddress'];
-    final Object? _setOrderBillingAddress = _boundaryAs<Object>(
+    ActiveOrderResult? _setOrderBillingAddress;
+    final map_setOrderBillingAddress = _boundaryObject(
       raw_setOrderBillingAddress,
       setOrderBillingAddressPointer,
       violations,
     );
+    if (map_setOrderBillingAddress != null) {
+      ActiveOrderResultGraphqlWire.fromWire(
+        map_setOrderBillingAddress,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _setOrderBillingAddress = _boundaryAs<ActiveOrderResult>(
+            value,
+            setOrderBillingAddressPointer,
+            violations,
+          );
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, setOrderBillingAddressPointer),
+        ),
+      );
+    }
     if (violations.isNotEmpty) {
       return BoundaryErr<SetOrderBillingAddressData>(
         targetType: 'SetOrderBillingAddressData',
@@ -341,7 +361,10 @@ final class SetOrderBillingAddressData
       );
     }
     final map = <String, Object?>{};
-    map['setOrderBillingAddress'] = this.setOrderBillingAddress;
+    map['setOrderBillingAddress'] = this.setOrderBillingAddress.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
     return map;
   }
 
@@ -364,13 +387,26 @@ final class SetOrderBillingAddressData
   static ZorphyLens<SetOrderBillingAddressData, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/setOrderBillingAddress/')) {
+        final nested = ActiveOrderResult.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<SetOrderBillingAddressData, ActiveOrderResult>(
+          path: setOrderBillingAddressPointer,
+          get: (root) => root.setOrderBillingAddress,
+          set: (root, value) => root.copyWith(setOrderBillingAddress: value),
+        ).then(nested);
+      }
+    }
     return switch (pointer) {
       setOrderBillingAddressPointer =>
         ZorphyLens<SetOrderBillingAddressData, Object?>(
           path: setOrderBillingAddressPointer,
           get: (root) => root.setOrderBillingAddress,
           set: (root, value) =>
-              root.copyWith(setOrderBillingAddress: value as Object),
+              root.copyWith(setOrderBillingAddress: value as ActiveOrderResult),
         ),
       _ => null,
     };
@@ -378,7 +414,7 @@ final class SetOrderBillingAddressData
 }
 
 abstract interface class SetOrderBillingAddressDataCopyWith {
-  SetOrderBillingAddressData call({Object? setOrderBillingAddress});
+  SetOrderBillingAddressData call({ActiveOrderResult? setOrderBillingAddress});
 }
 
 final class _SetOrderBillingAddressDataCopyWith
@@ -393,7 +429,7 @@ final class _SetOrderBillingAddressDataCopyWith
     return SetOrderBillingAddressData.fromTrusted(
       setOrderBillingAddress: setOrderBillingAddress == null
           ? _value.setOrderBillingAddress
-          : setOrderBillingAddress,
+          : setOrderBillingAddress as ActiveOrderResult,
     );
   }
 }
@@ -402,8 +438,16 @@ class SetOrderBillingAddressDataMockData {
   SetOrderBillingAddressDataMockData._();
 
   static SetOrderBillingAddressData single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'SetOrderBillingAddressDataMockData has no seedable value: setOrderBillingAddress is Object, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'SetOrderBillingAddressDataMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return SetOrderBillingAddressData.fromTrusted(
+      setOrderBillingAddress: ActiveOrderResultMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
     );
   }
 
@@ -513,19 +557,21 @@ final class SetOrderBillingAddressVariablesLenses {
 final class SetOrderBillingAddressDataLenses {
   const SetOrderBillingAddressDataLenses();
 
-  ZorphyLens<SetOrderBillingAddressData, Object> get setOrderBillingAddress =>
-      const ZorphyLens<SetOrderBillingAddressData, Object>(
+  ZorphyLens<SetOrderBillingAddressData, ActiveOrderResult>
+  get setOrderBillingAddress =>
+      const ZorphyLens<SetOrderBillingAddressData, ActiveOrderResult>(
         path: SetOrderBillingAddressData.setOrderBillingAddressPointer,
         get: _getSetOrderBillingAddress,
         set: _setSetOrderBillingAddress,
       );
 
-  static Object _getSetOrderBillingAddress(SetOrderBillingAddressData root) =>
-      root.setOrderBillingAddress;
+  static ActiveOrderResult _getSetOrderBillingAddress(
+    SetOrderBillingAddressData root,
+  ) => root.setOrderBillingAddress;
 
   static SetOrderBillingAddressData _setSetOrderBillingAddress(
     SetOrderBillingAddressData root,
-    Object value,
+    ActiveOrderResult value,
   ) => root.copyWith(setOrderBillingAddress: value);
 }
 
@@ -566,24 +612,26 @@ abstract final class SetOrderBillingAddressVariablesFields {
 /// `desc`, resolve wire pointers through
 /// `SetOrderBillingAddressDataFields.all`.
 abstract final class SetOrderBillingAddressDataFields {
-  static const ZorphyField<SetOrderBillingAddressData, Object>
-  setOrderBillingAddress = ZorphyField<SetOrderBillingAddressData, Object>(
-    name: 'setOrderBillingAddress',
-    jsonKey: 'setOrderBillingAddress',
-    pointer: SetOrderBillingAddressData.setOrderBillingAddressPointer,
-    get: _getSetOrderBillingAddress,
-    set: _setSetOrderBillingAddress,
-  );
+  static const ZorphyField<SetOrderBillingAddressData, ActiveOrderResult>
+  setOrderBillingAddress =
+      ZorphyField<SetOrderBillingAddressData, ActiveOrderResult>(
+        name: 'setOrderBillingAddress',
+        jsonKey: 'setOrderBillingAddress',
+        pointer: SetOrderBillingAddressData.setOrderBillingAddressPointer,
+        get: _getSetOrderBillingAddress,
+        set: _setSetOrderBillingAddress,
+      );
 
   static final List<ZorphyField<SetOrderBillingAddressData, Object?>> all =
       List.unmodifiable([setOrderBillingAddress.asObject]);
 
-  static Object _getSetOrderBillingAddress(SetOrderBillingAddressData root) =>
-      root.setOrderBillingAddress;
+  static ActiveOrderResult _getSetOrderBillingAddress(
+    SetOrderBillingAddressData root,
+  ) => root.setOrderBillingAddress;
 
   static SetOrderBillingAddressData _setSetOrderBillingAddress(
     SetOrderBillingAddressData root,
-    Object value,
+    ActiveOrderResult value,
   ) => root.copyWith(setOrderBillingAddress: value);
 }
 
@@ -645,7 +693,7 @@ final class _SetOrderBillingAddressDataDescriptor
         'setOrderBillingAddress',
         (entity) => entity.setOrderBillingAddress,
         (entity, value) =>
-            entity.copyWith(setOrderBillingAddress: value as Object),
+            entity.copyWith(setOrderBillingAddress: value as ActiveOrderResult),
       ),
     ];
   }

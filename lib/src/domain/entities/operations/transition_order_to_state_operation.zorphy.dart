@@ -206,7 +206,7 @@ final class TransitionOrderToStateData
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const TransitionOrderToStateData.fromTrusted({this.transitionOrderToState});
 
-  final Object? transitionOrderToState;
+  final TransitionOrderToStateResult? transitionOrderToState;
 
   static const TransitionOrderToStateDataLenses lenses =
       TransitionOrderToStateDataLenses();
@@ -292,13 +292,32 @@ final class TransitionOrderToStateData
       }
     }
     final Object? raw_transitionOrderToState = rawMap['transitionOrderToState'];
-    Object? _transitionOrderToState;
+    TransitionOrderToStateResult? _transitionOrderToState;
     if (raw_transitionOrderToState != null) {
-      _transitionOrderToState = _boundaryAs<Object>(
+      final map_transitionOrderToState = _boundaryObject(
         raw_transitionOrderToState,
         transitionOrderToStatePointer,
         violations,
       );
+      if (map_transitionOrderToState != null) {
+        TransitionOrderToStateResultGraphqlWire.fromWire(
+          map_transitionOrderToState,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _transitionOrderToState = _boundaryAs<TransitionOrderToStateResult>(
+              value,
+              transitionOrderToStatePointer,
+              violations,
+            );
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, transitionOrderToStatePointer),
+          ),
+        );
+      }
     }
     if (violations.isNotEmpty) {
       return BoundaryErr<TransitionOrderToStateData>(
@@ -322,7 +341,10 @@ final class TransitionOrderToStateData
     final map = <String, Object?>{};
     final _transitionOrderToState = this.transitionOrderToState;
     if (_transitionOrderToState != null) {
-      map['transitionOrderToState'] = _transitionOrderToState;
+      map['transitionOrderToState'] = _transitionOrderToState.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
     }
     return map;
   }
@@ -351,7 +373,9 @@ final class TransitionOrderToStateData
         ZorphyLens<TransitionOrderToStateData, Object?>(
           path: transitionOrderToStatePointer,
           get: (root) => root.transitionOrderToState,
-          set: (root, value) => root.copyWith(transitionOrderToState: value),
+          set: (root, value) => root.copyWith(
+            transitionOrderToState: value as TransitionOrderToStateResult?,
+          ),
         ),
       _ => null,
     };
@@ -359,7 +383,9 @@ final class TransitionOrderToStateData
 }
 
 abstract interface class TransitionOrderToStateDataCopyWith {
-  TransitionOrderToStateData call({Object? transitionOrderToState});
+  TransitionOrderToStateData call({
+    TransitionOrderToStateResult? transitionOrderToState,
+  });
 }
 
 final class _TransitionOrderToStateDataCopyWith
@@ -377,7 +403,7 @@ final class _TransitionOrderToStateDataCopyWith
       transitionOrderToState:
           _zorphyCopyWithIdentical(transitionOrderToState, _sentinel)
           ? _value.transitionOrderToState
-          : transitionOrderToState,
+          : transitionOrderToState as TransitionOrderToStateResult?,
     );
   }
 }
@@ -386,7 +412,17 @@ class TransitionOrderToStateDataMockData {
   TransitionOrderToStateDataMockData._();
 
   static TransitionOrderToStateData single({int seed = 0, int depth = 0}) {
-    return TransitionOrderToStateData.fromTrusted();
+    if (depth > 8) {
+      throw UnsupportedError(
+        'TransitionOrderToStateDataMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return TransitionOrderToStateData.fromTrusted(
+      transitionOrderToState: TransitionOrderToStateResultMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
+    );
   }
 
   static TransitionOrderToStateData? maybeSingle({
@@ -417,6 +453,22 @@ String _boundaryDescribe(Object? value) {
   return '${value.runtimeType} ("$clipped")';
 }
 
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
   if (value is T) {
     return value;
@@ -425,6 +477,24 @@ T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
     FieldViolation(
       path: path,
       expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) {
+    return value;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
       actual: _boundaryDescribe(value),
     ),
   );
@@ -460,19 +530,24 @@ final class TransitionOrderToStateVariablesLenses {
 final class TransitionOrderToStateDataLenses {
   const TransitionOrderToStateDataLenses();
 
-  ZorphyLens<TransitionOrderToStateData, Object?> get transitionOrderToState =>
-      const ZorphyLens<TransitionOrderToStateData, Object?>(
+  ZorphyLens<TransitionOrderToStateData, TransitionOrderToStateResult?>
+  get transitionOrderToState =>
+      const ZorphyLens<
+        TransitionOrderToStateData,
+        TransitionOrderToStateResult?
+      >(
         path: TransitionOrderToStateData.transitionOrderToStatePointer,
         get: _getTransitionOrderToState,
         set: _setTransitionOrderToState,
       );
 
-  static Object? _getTransitionOrderToState(TransitionOrderToStateData root) =>
-      root.transitionOrderToState;
+  static TransitionOrderToStateResult? _getTransitionOrderToState(
+    TransitionOrderToStateData root,
+  ) => root.transitionOrderToState;
 
   static TransitionOrderToStateData _setTransitionOrderToState(
     TransitionOrderToStateData root,
-    Object? value,
+    TransitionOrderToStateResult? value,
   ) => root.copyWith(transitionOrderToState: value);
 }
 
@@ -512,24 +587,29 @@ abstract final class TransitionOrderToStateVariablesFields {
 /// `desc`, resolve wire pointers through
 /// `TransitionOrderToStateDataFields.all`.
 abstract final class TransitionOrderToStateDataFields {
-  static const ZorphyField<TransitionOrderToStateData, Object?>
-  transitionOrderToState = ZorphyField<TransitionOrderToStateData, Object?>(
-    name: 'transitionOrderToState',
-    jsonKey: 'transitionOrderToState',
-    pointer: TransitionOrderToStateData.transitionOrderToStatePointer,
-    get: _getTransitionOrderToState,
-    set: _setTransitionOrderToState,
-  );
+  static const ZorphyField<
+    TransitionOrderToStateData,
+    TransitionOrderToStateResult?
+  >
+  transitionOrderToState =
+      ZorphyField<TransitionOrderToStateData, TransitionOrderToStateResult?>(
+        name: 'transitionOrderToState',
+        jsonKey: 'transitionOrderToState',
+        pointer: TransitionOrderToStateData.transitionOrderToStatePointer,
+        get: _getTransitionOrderToState,
+        set: _setTransitionOrderToState,
+      );
 
   static final List<ZorphyField<TransitionOrderToStateData, Object?>> all =
       List.unmodifiable([transitionOrderToState.asObject]);
 
-  static Object? _getTransitionOrderToState(TransitionOrderToStateData root) =>
-      root.transitionOrderToState;
+  static TransitionOrderToStateResult? _getTransitionOrderToState(
+    TransitionOrderToStateData root,
+  ) => root.transitionOrderToState;
 
   static TransitionOrderToStateData _setTransitionOrderToState(
     TransitionOrderToStateData root,
-    Object? value,
+    TransitionOrderToStateResult? value,
   ) => root.copyWith(transitionOrderToState: value);
 }
 
@@ -590,7 +670,9 @@ final class _TransitionOrderToStateDataDescriptor
       Field<TransitionOrderToStateData, Object?>(
         'transitionOrderToState',
         (entity) => entity.transitionOrderToState,
-        (entity, value) => entity.copyWith(transitionOrderToState: value),
+        (entity, value) => entity.copyWith(
+          transitionOrderToState: value as TransitionOrderToStateResult?,
+        ),
       ),
     ];
   }

@@ -233,7 +233,7 @@ final class SetOrderShippingAddressData
     required this.setOrderShippingAddress,
   });
 
-  final Object setOrderShippingAddress;
+  final ActiveOrderResult setOrderShippingAddress;
 
   static const SetOrderShippingAddressDataLenses lenses =
       SetOrderShippingAddressDataLenses();
@@ -321,11 +321,31 @@ final class SetOrderShippingAddressData
     }
     final Object? raw_setOrderShippingAddress =
         rawMap['setOrderShippingAddress'];
-    final Object? _setOrderShippingAddress = _boundaryAs<Object>(
+    ActiveOrderResult? _setOrderShippingAddress;
+    final map_setOrderShippingAddress = _boundaryObject(
       raw_setOrderShippingAddress,
       setOrderShippingAddressPointer,
       violations,
     );
+    if (map_setOrderShippingAddress != null) {
+      ActiveOrderResultGraphqlWire.fromWire(
+        map_setOrderShippingAddress,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _setOrderShippingAddress = _boundaryAs<ActiveOrderResult>(
+            value,
+            setOrderShippingAddressPointer,
+            violations,
+          );
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, setOrderShippingAddressPointer),
+        ),
+      );
+    }
     if (violations.isNotEmpty) {
       return BoundaryErr<SetOrderShippingAddressData>(
         targetType: 'SetOrderShippingAddressData',
@@ -346,7 +366,10 @@ final class SetOrderShippingAddressData
       );
     }
     final map = <String, Object?>{};
-    map['setOrderShippingAddress'] = this.setOrderShippingAddress;
+    map['setOrderShippingAddress'] = this.setOrderShippingAddress.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
     return map;
   }
 
@@ -369,13 +392,27 @@ final class SetOrderShippingAddressData
   static ZorphyLens<SetOrderShippingAddressData, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/setOrderShippingAddress/')) {
+        final nested = ActiveOrderResult.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<SetOrderShippingAddressData, ActiveOrderResult>(
+          path: setOrderShippingAddressPointer,
+          get: (root) => root.setOrderShippingAddress,
+          set: (root, value) => root.copyWith(setOrderShippingAddress: value),
+        ).then(nested);
+      }
+    }
     return switch (pointer) {
       setOrderShippingAddressPointer =>
         ZorphyLens<SetOrderShippingAddressData, Object?>(
           path: setOrderShippingAddressPointer,
           get: (root) => root.setOrderShippingAddress,
-          set: (root, value) =>
-              root.copyWith(setOrderShippingAddress: value as Object),
+          set: (root, value) => root.copyWith(
+            setOrderShippingAddress: value as ActiveOrderResult,
+          ),
         ),
       _ => null,
     };
@@ -383,7 +420,9 @@ final class SetOrderShippingAddressData
 }
 
 abstract interface class SetOrderShippingAddressDataCopyWith {
-  SetOrderShippingAddressData call({Object? setOrderShippingAddress});
+  SetOrderShippingAddressData call({
+    ActiveOrderResult? setOrderShippingAddress,
+  });
 }
 
 final class _SetOrderShippingAddressDataCopyWith
@@ -398,7 +437,7 @@ final class _SetOrderShippingAddressDataCopyWith
     return SetOrderShippingAddressData.fromTrusted(
       setOrderShippingAddress: setOrderShippingAddress == null
           ? _value.setOrderShippingAddress
-          : setOrderShippingAddress,
+          : setOrderShippingAddress as ActiveOrderResult,
     );
   }
 }
@@ -407,8 +446,16 @@ class SetOrderShippingAddressDataMockData {
   SetOrderShippingAddressDataMockData._();
 
   static SetOrderShippingAddressData single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'SetOrderShippingAddressDataMockData has no seedable value: setOrderShippingAddress is Object, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'SetOrderShippingAddressDataMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return SetOrderShippingAddressData.fromTrusted(
+      setOrderShippingAddress: ActiveOrderResultMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
     );
   }
 
@@ -518,19 +565,21 @@ final class SetOrderShippingAddressVariablesLenses {
 final class SetOrderShippingAddressDataLenses {
   const SetOrderShippingAddressDataLenses();
 
-  ZorphyLens<SetOrderShippingAddressData, Object> get setOrderShippingAddress =>
-      const ZorphyLens<SetOrderShippingAddressData, Object>(
+  ZorphyLens<SetOrderShippingAddressData, ActiveOrderResult>
+  get setOrderShippingAddress =>
+      const ZorphyLens<SetOrderShippingAddressData, ActiveOrderResult>(
         path: SetOrderShippingAddressData.setOrderShippingAddressPointer,
         get: _getSetOrderShippingAddress,
         set: _setSetOrderShippingAddress,
       );
 
-  static Object _getSetOrderShippingAddress(SetOrderShippingAddressData root) =>
-      root.setOrderShippingAddress;
+  static ActiveOrderResult _getSetOrderShippingAddress(
+    SetOrderShippingAddressData root,
+  ) => root.setOrderShippingAddress;
 
   static SetOrderShippingAddressData _setSetOrderShippingAddress(
     SetOrderShippingAddressData root,
-    Object value,
+    ActiveOrderResult value,
   ) => root.copyWith(setOrderShippingAddress: value);
 }
 
@@ -571,24 +620,26 @@ abstract final class SetOrderShippingAddressVariablesFields {
 /// `desc`, resolve wire pointers through
 /// `SetOrderShippingAddressDataFields.all`.
 abstract final class SetOrderShippingAddressDataFields {
-  static const ZorphyField<SetOrderShippingAddressData, Object>
-  setOrderShippingAddress = ZorphyField<SetOrderShippingAddressData, Object>(
-    name: 'setOrderShippingAddress',
-    jsonKey: 'setOrderShippingAddress',
-    pointer: SetOrderShippingAddressData.setOrderShippingAddressPointer,
-    get: _getSetOrderShippingAddress,
-    set: _setSetOrderShippingAddress,
-  );
+  static const ZorphyField<SetOrderShippingAddressData, ActiveOrderResult>
+  setOrderShippingAddress =
+      ZorphyField<SetOrderShippingAddressData, ActiveOrderResult>(
+        name: 'setOrderShippingAddress',
+        jsonKey: 'setOrderShippingAddress',
+        pointer: SetOrderShippingAddressData.setOrderShippingAddressPointer,
+        get: _getSetOrderShippingAddress,
+        set: _setSetOrderShippingAddress,
+      );
 
   static final List<ZorphyField<SetOrderShippingAddressData, Object?>> all =
       List.unmodifiable([setOrderShippingAddress.asObject]);
 
-  static Object _getSetOrderShippingAddress(SetOrderShippingAddressData root) =>
-      root.setOrderShippingAddress;
+  static ActiveOrderResult _getSetOrderShippingAddress(
+    SetOrderShippingAddressData root,
+  ) => root.setOrderShippingAddress;
 
   static SetOrderShippingAddressData _setSetOrderShippingAddress(
     SetOrderShippingAddressData root,
-    Object value,
+    ActiveOrderResult value,
   ) => root.copyWith(setOrderShippingAddress: value);
 }
 
@@ -649,8 +700,9 @@ final class _SetOrderShippingAddressDataDescriptor
       Field<SetOrderShippingAddressData, Object?>(
         'setOrderShippingAddress',
         (entity) => entity.setOrderShippingAddress,
-        (entity, value) =>
-            entity.copyWith(setOrderShippingAddress: value as Object),
+        (entity, value) => entity.copyWith(
+          setOrderShippingAddress: value as ActiveOrderResult,
+        ),
       ),
     ];
   }

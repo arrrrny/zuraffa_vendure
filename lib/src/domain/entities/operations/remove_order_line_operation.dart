@@ -2,6 +2,8 @@
 
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
+
+import '../types/remove_order_items_result.dart';
 part 'remove_order_line_operation.zorphy.dart';
 
 @ZorphyValue()
@@ -11,7 +13,7 @@ abstract class $RemoveOrderLineVariables {
 
 @ZorphyValue()
 abstract class $RemoveOrderLineData {
-  Object get removeOrderLine;
+  RemoveOrderItemsResult get removeOrderLine;
 }
 
 const String removeOrderLineDocument =

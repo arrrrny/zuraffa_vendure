@@ -227,7 +227,7 @@ final class AddPaymentToOrderData
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const AddPaymentToOrderData.fromTrusted({required this.addPaymentToOrder});
 
-  final Object addPaymentToOrder;
+  final AddPaymentToOrderResult addPaymentToOrder;
 
   static const AddPaymentToOrderDataLenses lenses =
       AddPaymentToOrderDataLenses();
@@ -313,11 +313,31 @@ final class AddPaymentToOrderData
       }
     }
     final Object? raw_addPaymentToOrder = rawMap['addPaymentToOrder'];
-    final Object? _addPaymentToOrder = _boundaryAs<Object>(
+    AddPaymentToOrderResult? _addPaymentToOrder;
+    final map_addPaymentToOrder = _boundaryObject(
       raw_addPaymentToOrder,
       addPaymentToOrderPointer,
       violations,
     );
+    if (map_addPaymentToOrder != null) {
+      AddPaymentToOrderResultGraphqlWire.fromWire(
+        map_addPaymentToOrder,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _addPaymentToOrder = _boundaryAs<AddPaymentToOrderResult>(
+            value,
+            addPaymentToOrderPointer,
+            violations,
+          );
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, addPaymentToOrderPointer),
+        ),
+      );
+    }
     if (violations.isNotEmpty) {
       return BoundaryErr<AddPaymentToOrderData>(
         targetType: 'AddPaymentToOrderData',
@@ -336,7 +356,10 @@ final class AddPaymentToOrderData
       );
     }
     final map = <String, Object?>{};
-    map['addPaymentToOrder'] = this.addPaymentToOrder;
+    map['addPaymentToOrder'] = this.addPaymentToOrder.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
     return map;
   }
 
@@ -359,11 +382,25 @@ final class AddPaymentToOrderData
   static ZorphyLens<AddPaymentToOrderData, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/addPaymentToOrder/')) {
+        final nested = AddPaymentToOrderResult.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<AddPaymentToOrderData, AddPaymentToOrderResult>(
+          path: addPaymentToOrderPointer,
+          get: (root) => root.addPaymentToOrder,
+          set: (root, value) => root.copyWith(addPaymentToOrder: value),
+        ).then(nested);
+      }
+    }
     return switch (pointer) {
       addPaymentToOrderPointer => ZorphyLens<AddPaymentToOrderData, Object?>(
         path: addPaymentToOrderPointer,
         get: (root) => root.addPaymentToOrder,
-        set: (root, value) => root.copyWith(addPaymentToOrder: value as Object),
+        set: (root, value) =>
+            root.copyWith(addPaymentToOrder: value as AddPaymentToOrderResult),
       ),
       _ => null,
     };
@@ -371,7 +408,7 @@ final class AddPaymentToOrderData
 }
 
 abstract interface class AddPaymentToOrderDataCopyWith {
-  AddPaymentToOrderData call({Object? addPaymentToOrder});
+  AddPaymentToOrderData call({AddPaymentToOrderResult? addPaymentToOrder});
 }
 
 final class _AddPaymentToOrderDataCopyWith
@@ -386,7 +423,7 @@ final class _AddPaymentToOrderDataCopyWith
     return AddPaymentToOrderData.fromTrusted(
       addPaymentToOrder: addPaymentToOrder == null
           ? _value.addPaymentToOrder
-          : addPaymentToOrder,
+          : addPaymentToOrder as AddPaymentToOrderResult,
     );
   }
 }
@@ -395,8 +432,16 @@ class AddPaymentToOrderDataMockData {
   AddPaymentToOrderDataMockData._();
 
   static AddPaymentToOrderData single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'AddPaymentToOrderDataMockData has no seedable value: addPaymentToOrder is Object, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'AddPaymentToOrderDataMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return AddPaymentToOrderData.fromTrusted(
+      addPaymentToOrder: AddPaymentToOrderResultMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
     );
   }
 
@@ -502,19 +547,21 @@ final class AddPaymentToOrderVariablesLenses {
 final class AddPaymentToOrderDataLenses {
   const AddPaymentToOrderDataLenses();
 
-  ZorphyLens<AddPaymentToOrderData, Object> get addPaymentToOrder =>
-      const ZorphyLens<AddPaymentToOrderData, Object>(
+  ZorphyLens<AddPaymentToOrderData, AddPaymentToOrderResult>
+  get addPaymentToOrder =>
+      const ZorphyLens<AddPaymentToOrderData, AddPaymentToOrderResult>(
         path: AddPaymentToOrderData.addPaymentToOrderPointer,
         get: _getAddPaymentToOrder,
         set: _setAddPaymentToOrder,
       );
 
-  static Object _getAddPaymentToOrder(AddPaymentToOrderData root) =>
-      root.addPaymentToOrder;
+  static AddPaymentToOrderResult _getAddPaymentToOrder(
+    AddPaymentToOrderData root,
+  ) => root.addPaymentToOrder;
 
   static AddPaymentToOrderData _setAddPaymentToOrder(
     AddPaymentToOrderData root,
-    Object value,
+    AddPaymentToOrderResult value,
   ) => root.copyWith(addPaymentToOrder: value);
 }
 
@@ -554,8 +601,9 @@ abstract final class AddPaymentToOrderVariablesFields {
 /// `desc`, resolve wire pointers through
 /// `AddPaymentToOrderDataFields.all`.
 abstract final class AddPaymentToOrderDataFields {
-  static const ZorphyField<AddPaymentToOrderData, Object> addPaymentToOrder =
-      ZorphyField<AddPaymentToOrderData, Object>(
+  static const ZorphyField<AddPaymentToOrderData, AddPaymentToOrderResult>
+  addPaymentToOrder =
+      ZorphyField<AddPaymentToOrderData, AddPaymentToOrderResult>(
         name: 'addPaymentToOrder',
         jsonKey: 'addPaymentToOrder',
         pointer: AddPaymentToOrderData.addPaymentToOrderPointer,
@@ -566,12 +614,13 @@ abstract final class AddPaymentToOrderDataFields {
   static final List<ZorphyField<AddPaymentToOrderData, Object?>> all =
       List.unmodifiable([addPaymentToOrder.asObject]);
 
-  static Object _getAddPaymentToOrder(AddPaymentToOrderData root) =>
-      root.addPaymentToOrder;
+  static AddPaymentToOrderResult _getAddPaymentToOrder(
+    AddPaymentToOrderData root,
+  ) => root.addPaymentToOrder;
 
   static AddPaymentToOrderData _setAddPaymentToOrder(
     AddPaymentToOrderData root,
-    Object value,
+    AddPaymentToOrderResult value,
   ) => root.copyWith(addPaymentToOrder: value);
 }
 
@@ -630,7 +679,9 @@ final class _AddPaymentToOrderDataDescriptor
       Field<AddPaymentToOrderData, Object?>(
         'addPaymentToOrder',
         (entity) => entity.addPaymentToOrder,
-        (entity, value) => entity.copyWith(addPaymentToOrder: value as Object),
+        (entity, value) => entity.copyWith(
+          addPaymentToOrder: value as AddPaymentToOrderResult,
+        ),
       ),
     ];
   }

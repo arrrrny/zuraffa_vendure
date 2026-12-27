@@ -239,7 +239,7 @@ final class UpdateCustomerPasswordData
     required this.updateCustomerPassword,
   });
 
-  final Object updateCustomerPassword;
+  final UpdateCustomerPasswordResult updateCustomerPassword;
 
   static const UpdateCustomerPasswordDataLenses lenses =
       UpdateCustomerPasswordDataLenses();
@@ -325,11 +325,31 @@ final class UpdateCustomerPasswordData
       }
     }
     final Object? raw_updateCustomerPassword = rawMap['updateCustomerPassword'];
-    final Object? _updateCustomerPassword = _boundaryAs<Object>(
+    UpdateCustomerPasswordResult? _updateCustomerPassword;
+    final map_updateCustomerPassword = _boundaryObject(
       raw_updateCustomerPassword,
       updateCustomerPasswordPointer,
       violations,
     );
+    if (map_updateCustomerPassword != null) {
+      UpdateCustomerPasswordResultGraphqlWire.fromWire(
+        map_updateCustomerPassword,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _updateCustomerPassword = _boundaryAs<UpdateCustomerPasswordResult>(
+            value,
+            updateCustomerPasswordPointer,
+            violations,
+          );
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, updateCustomerPasswordPointer),
+        ),
+      );
+    }
     if (violations.isNotEmpty) {
       return BoundaryErr<UpdateCustomerPasswordData>(
         targetType: 'UpdateCustomerPasswordData',
@@ -350,7 +370,10 @@ final class UpdateCustomerPasswordData
       );
     }
     final map = <String, Object?>{};
-    map['updateCustomerPassword'] = this.updateCustomerPassword;
+    map['updateCustomerPassword'] = this.updateCustomerPassword.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
     return map;
   }
 
@@ -373,13 +396,32 @@ final class UpdateCustomerPasswordData
   static ZorphyLens<UpdateCustomerPasswordData, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/updateCustomerPassword/')) {
+        final nested = UpdateCustomerPasswordResult.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<
+              UpdateCustomerPasswordData,
+              UpdateCustomerPasswordResult
+            >(
+              path: updateCustomerPasswordPointer,
+              get: (root) => root.updateCustomerPassword,
+              set: (root, value) =>
+                  root.copyWith(updateCustomerPassword: value),
+            )
+            .then(nested);
+      }
+    }
     return switch (pointer) {
       updateCustomerPasswordPointer =>
         ZorphyLens<UpdateCustomerPasswordData, Object?>(
           path: updateCustomerPasswordPointer,
           get: (root) => root.updateCustomerPassword,
-          set: (root, value) =>
-              root.copyWith(updateCustomerPassword: value as Object),
+          set: (root, value) => root.copyWith(
+            updateCustomerPassword: value as UpdateCustomerPasswordResult,
+          ),
         ),
       _ => null,
     };
@@ -387,7 +429,9 @@ final class UpdateCustomerPasswordData
 }
 
 abstract interface class UpdateCustomerPasswordDataCopyWith {
-  UpdateCustomerPasswordData call({Object? updateCustomerPassword});
+  UpdateCustomerPasswordData call({
+    UpdateCustomerPasswordResult? updateCustomerPassword,
+  });
 }
 
 final class _UpdateCustomerPasswordDataCopyWith
@@ -402,7 +446,7 @@ final class _UpdateCustomerPasswordDataCopyWith
     return UpdateCustomerPasswordData.fromTrusted(
       updateCustomerPassword: updateCustomerPassword == null
           ? _value.updateCustomerPassword
-          : updateCustomerPassword,
+          : updateCustomerPassword as UpdateCustomerPasswordResult,
     );
   }
 }
@@ -411,8 +455,16 @@ class UpdateCustomerPasswordDataMockData {
   UpdateCustomerPasswordDataMockData._();
 
   static UpdateCustomerPasswordData single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'UpdateCustomerPasswordDataMockData has no seedable value: updateCustomerPassword is Object, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'UpdateCustomerPasswordDataMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return UpdateCustomerPasswordData.fromTrusted(
+      updateCustomerPassword: UpdateCustomerPasswordResultMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
     );
   }
 
@@ -444,6 +496,22 @@ String _boundaryDescribe(Object? value) {
   return '${value.runtimeType} ("$clipped")';
 }
 
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
   if (value is T) {
     return value;
@@ -452,6 +520,24 @@ T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
     FieldViolation(
       path: path,
       expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) {
+    return value;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
       actual: _boundaryDescribe(value),
     ),
   );
@@ -503,19 +589,24 @@ final class UpdateCustomerPasswordVariablesLenses {
 final class UpdateCustomerPasswordDataLenses {
   const UpdateCustomerPasswordDataLenses();
 
-  ZorphyLens<UpdateCustomerPasswordData, Object> get updateCustomerPassword =>
-      const ZorphyLens<UpdateCustomerPasswordData, Object>(
+  ZorphyLens<UpdateCustomerPasswordData, UpdateCustomerPasswordResult>
+  get updateCustomerPassword =>
+      const ZorphyLens<
+        UpdateCustomerPasswordData,
+        UpdateCustomerPasswordResult
+      >(
         path: UpdateCustomerPasswordData.updateCustomerPasswordPointer,
         get: _getUpdateCustomerPassword,
         set: _setUpdateCustomerPassword,
       );
 
-  static Object _getUpdateCustomerPassword(UpdateCustomerPasswordData root) =>
-      root.updateCustomerPassword;
+  static UpdateCustomerPasswordResult _getUpdateCustomerPassword(
+    UpdateCustomerPasswordData root,
+  ) => root.updateCustomerPassword;
 
   static UpdateCustomerPasswordData _setUpdateCustomerPassword(
     UpdateCustomerPasswordData root,
-    Object value,
+    UpdateCustomerPasswordResult value,
   ) => root.copyWith(updateCustomerPassword: value);
 }
 
@@ -573,24 +664,29 @@ abstract final class UpdateCustomerPasswordVariablesFields {
 /// `desc`, resolve wire pointers through
 /// `UpdateCustomerPasswordDataFields.all`.
 abstract final class UpdateCustomerPasswordDataFields {
-  static const ZorphyField<UpdateCustomerPasswordData, Object>
-  updateCustomerPassword = ZorphyField<UpdateCustomerPasswordData, Object>(
-    name: 'updateCustomerPassword',
-    jsonKey: 'updateCustomerPassword',
-    pointer: UpdateCustomerPasswordData.updateCustomerPasswordPointer,
-    get: _getUpdateCustomerPassword,
-    set: _setUpdateCustomerPassword,
-  );
+  static const ZorphyField<
+    UpdateCustomerPasswordData,
+    UpdateCustomerPasswordResult
+  >
+  updateCustomerPassword =
+      ZorphyField<UpdateCustomerPasswordData, UpdateCustomerPasswordResult>(
+        name: 'updateCustomerPassword',
+        jsonKey: 'updateCustomerPassword',
+        pointer: UpdateCustomerPasswordData.updateCustomerPasswordPointer,
+        get: _getUpdateCustomerPassword,
+        set: _setUpdateCustomerPassword,
+      );
 
   static final List<ZorphyField<UpdateCustomerPasswordData, Object?>> all =
       List.unmodifiable([updateCustomerPassword.asObject]);
 
-  static Object _getUpdateCustomerPassword(UpdateCustomerPasswordData root) =>
-      root.updateCustomerPassword;
+  static UpdateCustomerPasswordResult _getUpdateCustomerPassword(
+    UpdateCustomerPasswordData root,
+  ) => root.updateCustomerPassword;
 
   static UpdateCustomerPasswordData _setUpdateCustomerPassword(
     UpdateCustomerPasswordData root,
-    Object value,
+    UpdateCustomerPasswordResult value,
   ) => root.copyWith(updateCustomerPassword: value);
 }
 
@@ -656,8 +752,9 @@ final class _UpdateCustomerPasswordDataDescriptor
       Field<UpdateCustomerPasswordData, Object?>(
         'updateCustomerPassword',
         (entity) => entity.updateCustomerPassword,
-        (entity, value) =>
-            entity.copyWith(updateCustomerPassword: value as Object),
+        (entity, value) => entity.copyWith(
+          updateCustomerPassword: value as UpdateCustomerPasswordResult,
+        ),
       ),
     ];
   }

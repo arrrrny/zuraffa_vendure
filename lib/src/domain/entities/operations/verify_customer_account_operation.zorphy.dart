@@ -247,7 +247,7 @@ final class VerifyCustomerAccountData
     required this.verifyCustomerAccount,
   });
 
-  final Object verifyCustomerAccount;
+  final VerifyCustomerAccountResult verifyCustomerAccount;
 
   static const VerifyCustomerAccountDataLenses lenses =
       VerifyCustomerAccountDataLenses();
@@ -333,11 +333,31 @@ final class VerifyCustomerAccountData
       }
     }
     final Object? raw_verifyCustomerAccount = rawMap['verifyCustomerAccount'];
-    final Object? _verifyCustomerAccount = _boundaryAs<Object>(
+    VerifyCustomerAccountResult? _verifyCustomerAccount;
+    final map_verifyCustomerAccount = _boundaryObject(
       raw_verifyCustomerAccount,
       verifyCustomerAccountPointer,
       violations,
     );
+    if (map_verifyCustomerAccount != null) {
+      VerifyCustomerAccountResultGraphqlWire.fromWire(
+        map_verifyCustomerAccount,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _verifyCustomerAccount = _boundaryAs<VerifyCustomerAccountResult>(
+            value,
+            verifyCustomerAccountPointer,
+            violations,
+          );
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, verifyCustomerAccountPointer),
+        ),
+      );
+    }
     if (violations.isNotEmpty) {
       return BoundaryErr<VerifyCustomerAccountData>(
         targetType: 'VerifyCustomerAccountData',
@@ -358,7 +378,10 @@ final class VerifyCustomerAccountData
       );
     }
     final map = <String, Object?>{};
-    map['verifyCustomerAccount'] = this.verifyCustomerAccount;
+    map['verifyCustomerAccount'] = this.verifyCustomerAccount.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
     return map;
   }
 
@@ -381,13 +404,31 @@ final class VerifyCustomerAccountData
   static ZorphyLens<VerifyCustomerAccountData, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/verifyCustomerAccount/')) {
+        final nested = VerifyCustomerAccountResult.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<
+              VerifyCustomerAccountData,
+              VerifyCustomerAccountResult
+            >(
+              path: verifyCustomerAccountPointer,
+              get: (root) => root.verifyCustomerAccount,
+              set: (root, value) => root.copyWith(verifyCustomerAccount: value),
+            )
+            .then(nested);
+      }
+    }
     return switch (pointer) {
       verifyCustomerAccountPointer =>
         ZorphyLens<VerifyCustomerAccountData, Object?>(
           path: verifyCustomerAccountPointer,
           get: (root) => root.verifyCustomerAccount,
-          set: (root, value) =>
-              root.copyWith(verifyCustomerAccount: value as Object),
+          set: (root, value) => root.copyWith(
+            verifyCustomerAccount: value as VerifyCustomerAccountResult,
+          ),
         ),
       _ => null,
     };
@@ -395,7 +436,9 @@ final class VerifyCustomerAccountData
 }
 
 abstract interface class VerifyCustomerAccountDataCopyWith {
-  VerifyCustomerAccountData call({Object? verifyCustomerAccount});
+  VerifyCustomerAccountData call({
+    VerifyCustomerAccountResult? verifyCustomerAccount,
+  });
 }
 
 final class _VerifyCustomerAccountDataCopyWith
@@ -410,7 +453,7 @@ final class _VerifyCustomerAccountDataCopyWith
     return VerifyCustomerAccountData.fromTrusted(
       verifyCustomerAccount: verifyCustomerAccount == null
           ? _value.verifyCustomerAccount
-          : verifyCustomerAccount,
+          : verifyCustomerAccount as VerifyCustomerAccountResult,
     );
   }
 }
@@ -419,8 +462,16 @@ class VerifyCustomerAccountDataMockData {
   VerifyCustomerAccountDataMockData._();
 
   static VerifyCustomerAccountData single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'VerifyCustomerAccountDataMockData has no seedable value: verifyCustomerAccount is Object, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'VerifyCustomerAccountDataMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return VerifyCustomerAccountData.fromTrusted(
+      verifyCustomerAccount: VerifyCustomerAccountResultMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
     );
   }
 
@@ -449,6 +500,22 @@ String _boundaryDescribe(Object? value) {
   return '${value.runtimeType} ("$clipped")';
 }
 
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
   if (value is T) {
     return value;
@@ -457,6 +524,24 @@ T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
     FieldViolation(
       path: path,
       expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) {
+    return value;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
       actual: _boundaryDescribe(value),
     ),
   );
@@ -507,19 +592,21 @@ final class VerifyCustomerAccountVariablesLenses {
 final class VerifyCustomerAccountDataLenses {
   const VerifyCustomerAccountDataLenses();
 
-  ZorphyLens<VerifyCustomerAccountData, Object> get verifyCustomerAccount =>
-      const ZorphyLens<VerifyCustomerAccountData, Object>(
+  ZorphyLens<VerifyCustomerAccountData, VerifyCustomerAccountResult>
+  get verifyCustomerAccount =>
+      const ZorphyLens<VerifyCustomerAccountData, VerifyCustomerAccountResult>(
         path: VerifyCustomerAccountData.verifyCustomerAccountPointer,
         get: _getVerifyCustomerAccount,
         set: _setVerifyCustomerAccount,
       );
 
-  static Object _getVerifyCustomerAccount(VerifyCustomerAccountData root) =>
-      root.verifyCustomerAccount;
+  static VerifyCustomerAccountResult _getVerifyCustomerAccount(
+    VerifyCustomerAccountData root,
+  ) => root.verifyCustomerAccount;
 
   static VerifyCustomerAccountData _setVerifyCustomerAccount(
     VerifyCustomerAccountData root,
-    Object value,
+    VerifyCustomerAccountResult value,
   ) => root.copyWith(verifyCustomerAccount: value);
 }
 
@@ -576,24 +663,29 @@ abstract final class VerifyCustomerAccountVariablesFields {
 /// `desc`, resolve wire pointers through
 /// `VerifyCustomerAccountDataFields.all`.
 abstract final class VerifyCustomerAccountDataFields {
-  static const ZorphyField<VerifyCustomerAccountData, Object>
-  verifyCustomerAccount = ZorphyField<VerifyCustomerAccountData, Object>(
-    name: 'verifyCustomerAccount',
-    jsonKey: 'verifyCustomerAccount',
-    pointer: VerifyCustomerAccountData.verifyCustomerAccountPointer,
-    get: _getVerifyCustomerAccount,
-    set: _setVerifyCustomerAccount,
-  );
+  static const ZorphyField<
+    VerifyCustomerAccountData,
+    VerifyCustomerAccountResult
+  >
+  verifyCustomerAccount =
+      ZorphyField<VerifyCustomerAccountData, VerifyCustomerAccountResult>(
+        name: 'verifyCustomerAccount',
+        jsonKey: 'verifyCustomerAccount',
+        pointer: VerifyCustomerAccountData.verifyCustomerAccountPointer,
+        get: _getVerifyCustomerAccount,
+        set: _setVerifyCustomerAccount,
+      );
 
   static final List<ZorphyField<VerifyCustomerAccountData, Object?>> all =
       List.unmodifiable([verifyCustomerAccount.asObject]);
 
-  static Object _getVerifyCustomerAccount(VerifyCustomerAccountData root) =>
-      root.verifyCustomerAccount;
+  static VerifyCustomerAccountResult _getVerifyCustomerAccount(
+    VerifyCustomerAccountData root,
+  ) => root.verifyCustomerAccount;
 
   static VerifyCustomerAccountData _setVerifyCustomerAccount(
     VerifyCustomerAccountData root,
-    Object value,
+    VerifyCustomerAccountResult value,
   ) => root.copyWith(verifyCustomerAccount: value);
 }
 
@@ -659,8 +751,9 @@ final class _VerifyCustomerAccountDataDescriptor
       Field<VerifyCustomerAccountData, Object?>(
         'verifyCustomerAccount',
         (entity) => entity.verifyCustomerAccount,
-        (entity, value) =>
-            entity.copyWith(verifyCustomerAccount: value as Object),
+        (entity, value) => entity.copyWith(
+          verifyCustomerAccount: value as VerifyCustomerAccountResult,
+        ),
       ),
     ];
   }

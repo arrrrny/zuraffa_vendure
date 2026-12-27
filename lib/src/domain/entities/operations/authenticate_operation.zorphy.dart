@@ -222,7 +222,7 @@ final class AuthenticateData
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const AuthenticateData.fromTrusted({required this.authenticate});
 
-  final Object authenticate;
+  final AuthenticationResult authenticate;
 
   static const AuthenticateDataLenses lenses = AuthenticateDataLenses();
 
@@ -304,11 +304,31 @@ final class AuthenticateData
       }
     }
     final Object? raw_authenticate = rawMap['authenticate'];
-    final Object? _authenticate = _boundaryAs<Object>(
+    AuthenticationResult? _authenticate;
+    final map_authenticate = _boundaryObject(
       raw_authenticate,
       authenticatePointer,
       violations,
     );
+    if (map_authenticate != null) {
+      AuthenticationResultGraphqlWire.fromWire(
+        map_authenticate,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _authenticate = _boundaryAs<AuthenticationResult>(
+            value,
+            authenticatePointer,
+            violations,
+          );
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, authenticatePointer),
+        ),
+      );
+    }
     if (violations.isNotEmpty) {
       return BoundaryErr<AuthenticateData>(
         targetType: 'AuthenticateData',
@@ -327,7 +347,10 @@ final class AuthenticateData
       );
     }
     final map = <String, Object?>{};
-    map['authenticate'] = this.authenticate;
+    map['authenticate'] = this.authenticate.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
     return map;
   }
 
@@ -348,11 +371,25 @@ final class AuthenticateData
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<AuthenticateData, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/authenticate/')) {
+        final nested = AuthenticationResult.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<AuthenticateData, AuthenticationResult>(
+          path: authenticatePointer,
+          get: (root) => root.authenticate,
+          set: (root, value) => root.copyWith(authenticate: value),
+        ).then(nested);
+      }
+    }
     return switch (pointer) {
       authenticatePointer => ZorphyLens<AuthenticateData, Object?>(
         path: authenticatePointer,
         get: (root) => root.authenticate,
-        set: (root, value) => root.copyWith(authenticate: value as Object),
+        set: (root, value) =>
+            root.copyWith(authenticate: value as AuthenticationResult),
       ),
       _ => null,
     };
@@ -360,7 +397,7 @@ final class AuthenticateData
 }
 
 abstract interface class AuthenticateDataCopyWith {
-  AuthenticateData call({Object? authenticate});
+  AuthenticateData call({AuthenticationResult? authenticate});
 }
 
 final class _AuthenticateDataCopyWith implements AuthenticateDataCopyWith {
@@ -372,7 +409,9 @@ final class _AuthenticateDataCopyWith implements AuthenticateDataCopyWith {
   AuthenticateData call({Object? authenticate}) {
     _value;
     return AuthenticateData.fromTrusted(
-      authenticate: authenticate == null ? _value.authenticate : authenticate,
+      authenticate: authenticate == null
+          ? _value.authenticate
+          : authenticate as AuthenticationResult,
     );
   }
 }
@@ -381,8 +420,16 @@ class AuthenticateDataMockData {
   AuthenticateDataMockData._();
 
   static AuthenticateData single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'AuthenticateDataMockData has no seedable value: authenticate is Object, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'AuthenticateDataMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return AuthenticateData.fromTrusted(
+      authenticate: AuthenticationResultMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
     );
   }
 
@@ -411,6 +458,22 @@ String _boundaryDescribe(Object? value) {
   return '${value.runtimeType} ("$clipped")';
 }
 
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
   if (value is T) {
     return value;
@@ -419,6 +482,24 @@ T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
     FieldViolation(
       path: path,
       expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) {
+    return value;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
       actual: _boundaryDescribe(value),
     ),
   );
@@ -468,18 +549,19 @@ final class AuthenticateVariablesLenses {
 final class AuthenticateDataLenses {
   const AuthenticateDataLenses();
 
-  ZorphyLens<AuthenticateData, Object> get authenticate =>
-      const ZorphyLens<AuthenticateData, Object>(
+  ZorphyLens<AuthenticateData, AuthenticationResult> get authenticate =>
+      const ZorphyLens<AuthenticateData, AuthenticationResult>(
         path: AuthenticateData.authenticatePointer,
         get: _getAuthenticate,
         set: _setAuthenticate,
       );
 
-  static Object _getAuthenticate(AuthenticateData root) => root.authenticate;
+  static AuthenticationResult _getAuthenticate(AuthenticateData root) =>
+      root.authenticate;
 
   static AuthenticateData _setAuthenticate(
     AuthenticateData root,
-    Object value,
+    AuthenticationResult value,
   ) => root.copyWith(authenticate: value);
 }
 
@@ -535,23 +617,24 @@ abstract final class AuthenticateVariablesFields {
 /// `desc`, resolve wire pointers through
 /// `AuthenticateDataFields.all`.
 abstract final class AuthenticateDataFields {
-  static const ZorphyField<AuthenticateData, Object> authenticate =
-      ZorphyField<AuthenticateData, Object>(
-        name: 'authenticate',
-        jsonKey: 'authenticate',
-        pointer: AuthenticateData.authenticatePointer,
-        get: _getAuthenticate,
-        set: _setAuthenticate,
-      );
+  static const ZorphyField<AuthenticateData, AuthenticationResult>
+  authenticate = ZorphyField<AuthenticateData, AuthenticationResult>(
+    name: 'authenticate',
+    jsonKey: 'authenticate',
+    pointer: AuthenticateData.authenticatePointer,
+    get: _getAuthenticate,
+    set: _setAuthenticate,
+  );
 
   static final List<ZorphyField<AuthenticateData, Object?>> all =
       List.unmodifiable([authenticate.asObject]);
 
-  static Object _getAuthenticate(AuthenticateData root) => root.authenticate;
+  static AuthenticationResult _getAuthenticate(AuthenticateData root) =>
+      root.authenticate;
 
   static AuthenticateData _setAuthenticate(
     AuthenticateData root,
-    Object value,
+    AuthenticationResult value,
   ) => root.copyWith(authenticate: value);
 }
 
@@ -615,7 +698,8 @@ final class _AuthenticateDataDescriptor
       Field<AuthenticateData, Object?>(
         'authenticate',
         (entity) => entity.authenticate,
-        (entity, value) => entity.copyWith(authenticate: value as Object),
+        (entity, value) =>
+            entity.copyWith(authenticate: value as AuthenticationResult),
       ),
     ];
   }
