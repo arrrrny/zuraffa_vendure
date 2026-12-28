@@ -45873,9 +45873,9 @@ package:zuraffa_core/src/runtime/usecase/zfa_usecase.dart (^8.0.0-dev.58):
   StreamBackpressurePolicy (referenced)
   ZfaStreamUseCase (referenced)
   ZfaUseCase (referenced)
-package:zuraffa_graphql/src/operation/graphql_operation.dart (^8.0.0-dev.66):
+package:zuraffa_graphql/src/operation/graphql_operation.dart (^8.0.0-dev.70):
   GraphqlOperation@1 (referenced)
-package:zuraffa_graphql/src/port/graphql_port.dart (^8.0.0-dev.66):
+package:zuraffa_graphql/src/port/graphql_port.dart (^8.0.0-dev.70):
   GraphqlPort (referenced)
-package:zuraffa_graphql/src/wire/graphql_response.dart (^8.0.0-dev.66):
+package:zuraffa_graphql/src/wire/graphql_response.dart (^8.0.0-dev.70):
   GraphqlResponseEnvelope (referenced)
