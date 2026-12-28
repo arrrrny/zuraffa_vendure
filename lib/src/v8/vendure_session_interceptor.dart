@@ -1,4 +1,3 @@
-import 'package:meta/meta.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
 
 import 'vendure_exchange.dart';
