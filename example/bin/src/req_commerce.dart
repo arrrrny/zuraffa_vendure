@@ -2093,7 +2093,7 @@ Future<String?> req08AuthCustomerAndPolicyFacades() async {
   expectTrue(!disabledRegion.enabled);
   expectEq(disabledRegion.value, 0.0);
   expectEq(disabledRegion.zoneName, null);
-  return 'WORKAROUND arrrrrny/zuraffa_vendure#96';
+  return 'WORKAROUND arrrrny/zuraffa_vendure#96';
 }
 
 /// REQ-09 — catalog, order outcomes, outbox and the store repository.
@@ -2805,7 +2805,7 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
     unwrapOk(singletonRepo.cached('active-channel', ctx), 'slot evicted'),
     null,
   );
-  return 'WORKAROUND arrrrrny/zuraffa_vendure#95';
+  return 'WORKAROUND arrrrny/zuraffa_vendure#95';
 }
 
 final class _EmptySubscriptionPort implements GraphqlPort {

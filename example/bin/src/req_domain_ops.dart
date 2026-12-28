@@ -711,7 +711,7 @@ Future<String?> req12CartAndOrderLines() async {
   }
   expectEq(client.port.sent.last.kind, 'mutation');
   expectEq(client.port.sent.last.variables['quantity'], 2);
-  return 'WORKAROUND arrrrrny/zuraffa_codegen#1983';
+  return 'WORKAROUND arrrrny/zuraffa_codegen#1983';
 }
 
 /// REQ-13 — generated checkout, shipping, payment and transition descriptors.
@@ -1110,7 +1110,7 @@ Future<String?> req13CheckoutShippingPayment() async {
       );
   }
   expectEq(client.port.sent.last.variables['state'], 'ArrangingPayment');
-  return 'WORKAROUND arrrrrny/zuraffa_codegen#1983';
+  return 'WORKAROUND arrrrny/zuraffa_codegen#1983';
 }
 
 /// REQ-14 — generated customer auth, registration and verification descriptors.
@@ -1146,7 +1146,7 @@ Future<String?> req14CustomerAuthAndVerification() async {
     apqHash: logoutApqHash,
     variables: const <String, Object?>{},
     // The document selects `logout { success }`; the generated DTO is right
-    // (the facade decoder is tracked in arrrrrny/zuraffa_vendure#96).
+    // (the facade decoder is tracked in arrrrny/zuraffa_vendure#96).
     validData: const <String, Object?>{
       'logout': <String, Object?>{'success': true},
     },
@@ -1543,7 +1543,7 @@ Future<String?> req14CustomerAuthAndVerification() async {
   );
   expectEq(meEnvelope.data?.me?.id, 'id-4');
   expectEq(client.port.sent.last.rootField, 'me');
-  return 'WORKAROUND arrrrrny/zuraffa_codegen#1983';
+  return 'WORKAROUND arrrrny/zuraffa_codegen#1983';
 }
 
 /// REQ-15 — generated customer profile and address descriptors.
@@ -1614,7 +1614,7 @@ Future<String?> req15CustomerProfileAndAddresses() async {
     apqHash: deleteCustomerAddressApqHash,
     variables: DeleteCustomerAddressVariablesMockData.single(),
     // The document selects `... on Success { success }`; the generated DTO is
-    // right (the facade decoder is tracked in arrrrrny/zuraffa_vendure#96).
+    // right (the facade decoder is tracked in arrrrny/zuraffa_vendure#96).
     validData: const <String, Object?>{
       'deleteCustomerAddress': <String, Object?>{'success': true},
     },
@@ -1832,7 +1832,7 @@ Future<String?> req15CustomerProfileAndAddresses() async {
     bareDelete is BoundaryViolationFailure,
     'the fake refuses a bare Boolean the document never produces',
   );
-  return 'WORKAROUND arrrrrny/zuraffa_codegen#1983';
+  return 'WORKAROUND arrrrny/zuraffa_codegen#1983';
 }
 
 /// REQ-16 — generated channel, country, tax and URL endpoint descriptors.

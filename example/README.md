@@ -35,7 +35,7 @@ through `vendure: { path: ../ }`, never a published version.
 ## Output contract
 
 - `[PASS] REQ-XX: <title>` for a requirement whose every assertion held.
-- `[WORKAROUND arrrrrny/<repo>#N] REQ-XX: <title>` for a requirement that
+- `[WORKAROUND arrrrny/<repo>#N] REQ-XX: <title>` for a requirement that
   passes only because a filed package/generator gap is worked around in the
   example (see Known gaps below). Each such site carries a
   `WORKAROUND(<slug>): <issue> — .workarounds/<slug>/workaround.md` marker.
