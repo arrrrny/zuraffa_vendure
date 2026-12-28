@@ -212,7 +212,7 @@ final class RefreshCustomerVerificationData
     required this.refreshCustomerVerification,
   });
 
-  final Object refreshCustomerVerification;
+  final RefreshCustomerVerificationResult refreshCustomerVerification;
 
   static const RefreshCustomerVerificationDataLenses lenses =
       RefreshCustomerVerificationDataLenses();
@@ -300,11 +300,32 @@ final class RefreshCustomerVerificationData
     }
     final Object? raw_refreshCustomerVerification =
         rawMap['refreshCustomerVerification'];
-    final Object? _refreshCustomerVerification = _boundaryAs<Object>(
+    RefreshCustomerVerificationResult? _refreshCustomerVerification;
+    final map_refreshCustomerVerification = _boundaryObject(
       raw_refreshCustomerVerification,
       refreshCustomerVerificationPointer,
       violations,
     );
+    if (map_refreshCustomerVerification != null) {
+      RefreshCustomerVerificationResultGraphqlWire.fromWire(
+        map_refreshCustomerVerification,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _refreshCustomerVerification =
+              _boundaryAs<RefreshCustomerVerificationResult>(
+                value,
+                refreshCustomerVerificationPointer,
+                violations,
+              );
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, refreshCustomerVerificationPointer),
+        ),
+      );
+    }
     if (violations.isNotEmpty) {
       return BoundaryErr<RefreshCustomerVerificationData>(
         targetType: 'RefreshCustomerVerificationData',
@@ -325,7 +346,8 @@ final class RefreshCustomerVerificationData
       );
     }
     final map = <String, Object?>{};
-    map['refreshCustomerVerification'] = this.refreshCustomerVerification;
+    map['refreshCustomerVerification'] = this.refreshCustomerVerification
+        .toWire(depth: depth + 1, maxDepth: maxDepth);
     return map;
   }
 
@@ -348,13 +370,33 @@ final class RefreshCustomerVerificationData
   static ZorphyLens<RefreshCustomerVerificationData, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/refreshCustomerVerification/')) {
+        final nested = RefreshCustomerVerificationResult.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<
+              RefreshCustomerVerificationData,
+              RefreshCustomerVerificationResult
+            >(
+              path: refreshCustomerVerificationPointer,
+              get: (root) => root.refreshCustomerVerification,
+              set: (root, value) =>
+                  root.copyWith(refreshCustomerVerification: value),
+            )
+            .then(nested);
+      }
+    }
     return switch (pointer) {
       refreshCustomerVerificationPointer =>
         ZorphyLens<RefreshCustomerVerificationData, Object?>(
           path: refreshCustomerVerificationPointer,
           get: (root) => root.refreshCustomerVerification,
-          set: (root, value) =>
-              root.copyWith(refreshCustomerVerification: value as Object),
+          set: (root, value) => root.copyWith(
+            refreshCustomerVerification:
+                value as RefreshCustomerVerificationResult,
+          ),
         ),
       _ => null,
     };
@@ -362,7 +404,9 @@ final class RefreshCustomerVerificationData
 }
 
 abstract interface class RefreshCustomerVerificationDataCopyWith {
-  RefreshCustomerVerificationData call({Object? refreshCustomerVerification});
+  RefreshCustomerVerificationData call({
+    RefreshCustomerVerificationResult? refreshCustomerVerification,
+  });
 }
 
 final class _RefreshCustomerVerificationDataCopyWith
@@ -377,7 +421,7 @@ final class _RefreshCustomerVerificationDataCopyWith
     return RefreshCustomerVerificationData.fromTrusted(
       refreshCustomerVerification: refreshCustomerVerification == null
           ? _value.refreshCustomerVerification
-          : refreshCustomerVerification,
+          : refreshCustomerVerification as RefreshCustomerVerificationResult,
     );
   }
 }
@@ -386,8 +430,17 @@ class RefreshCustomerVerificationDataMockData {
   RefreshCustomerVerificationDataMockData._();
 
   static RefreshCustomerVerificationData single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'RefreshCustomerVerificationDataMockData has no seedable value: refreshCustomerVerification is Object, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'RefreshCustomerVerificationDataMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return RefreshCustomerVerificationData.fromTrusted(
+      refreshCustomerVerification:
+          RefreshCustomerVerificationResultMockData.single(
+            seed: seed,
+            depth: depth + 1,
+          ),
     );
   }
 
@@ -419,6 +472,22 @@ String _boundaryDescribe(Object? value) {
   return '${value.runtimeType} ("$clipped")';
 }
 
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
   if (value is T) {
     return value;
@@ -427,6 +496,24 @@ T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
     FieldViolation(
       path: path,
       expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) {
+    return value;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
       actual: _boundaryDescribe(value),
     ),
   );
@@ -463,22 +550,25 @@ final class RefreshCustomerVerificationVariablesLenses {
 final class RefreshCustomerVerificationDataLenses {
   const RefreshCustomerVerificationDataLenses();
 
-  ZorphyLens<RefreshCustomerVerificationData, Object>
+  ZorphyLens<RefreshCustomerVerificationData, RefreshCustomerVerificationResult>
   get refreshCustomerVerification =>
-      const ZorphyLens<RefreshCustomerVerificationData, Object>(
+      const ZorphyLens<
+        RefreshCustomerVerificationData,
+        RefreshCustomerVerificationResult
+      >(
         path:
             RefreshCustomerVerificationData.refreshCustomerVerificationPointer,
         get: _getRefreshCustomerVerification,
         set: _setRefreshCustomerVerification,
       );
 
-  static Object _getRefreshCustomerVerification(
+  static RefreshCustomerVerificationResult _getRefreshCustomerVerification(
     RefreshCustomerVerificationData root,
   ) => root.refreshCustomerVerification;
 
   static RefreshCustomerVerificationData _setRefreshCustomerVerification(
     RefreshCustomerVerificationData root,
-    Object value,
+    RefreshCustomerVerificationResult value,
   ) => root.copyWith(refreshCustomerVerification: value);
 }
 
@@ -519,9 +609,15 @@ abstract final class RefreshCustomerVerificationVariablesFields {
 /// `desc`, resolve wire pointers through
 /// `RefreshCustomerVerificationDataFields.all`.
 abstract final class RefreshCustomerVerificationDataFields {
-  static const ZorphyField<RefreshCustomerVerificationData, Object>
+  static const ZorphyField<
+    RefreshCustomerVerificationData,
+    RefreshCustomerVerificationResult
+  >
   refreshCustomerVerification =
-      ZorphyField<RefreshCustomerVerificationData, Object>(
+      ZorphyField<
+        RefreshCustomerVerificationData,
+        RefreshCustomerVerificationResult
+      >(
         name: 'refreshCustomerVerification',
         jsonKey: 'refreshCustomerVerification',
         pointer:
@@ -533,13 +629,13 @@ abstract final class RefreshCustomerVerificationDataFields {
   static final List<ZorphyField<RefreshCustomerVerificationData, Object?>> all =
       List.unmodifiable([refreshCustomerVerification.asObject]);
 
-  static Object _getRefreshCustomerVerification(
+  static RefreshCustomerVerificationResult _getRefreshCustomerVerification(
     RefreshCustomerVerificationData root,
   ) => root.refreshCustomerVerification;
 
   static RefreshCustomerVerificationData _setRefreshCustomerVerification(
     RefreshCustomerVerificationData root,
-    Object value,
+    RefreshCustomerVerificationResult value,
   ) => root.copyWith(refreshCustomerVerification: value);
 }
 
@@ -600,8 +696,10 @@ final class _RefreshCustomerVerificationDataDescriptor
       Field<RefreshCustomerVerificationData, Object?>(
         'refreshCustomerVerification',
         (entity) => entity.refreshCustomerVerification,
-        (entity, value) =>
-            entity.copyWith(refreshCustomerVerification: value as Object),
+        (entity, value) => entity.copyWith(
+          refreshCustomerVerification:
+              value as RefreshCustomerVerificationResult,
+        ),
       ),
     ];
   }

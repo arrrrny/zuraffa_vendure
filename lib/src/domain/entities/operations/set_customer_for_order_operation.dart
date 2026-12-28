@@ -4,6 +4,7 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
 
 import '../types/create_customer_input.dart';
+import '../types/set_customer_for_order_result.dart';
 part 'set_customer_for_order_operation.zorphy.dart';
 
 @ZorphyValue()
@@ -13,7 +14,7 @@ abstract class $SetCustomerForOrderVariables {
 
 @ZorphyValue()
 abstract class $SetCustomerForOrderData {
-  Object get setCustomerForOrder;
+  SetCustomerForOrderResult get setCustomerForOrder;
 }
 
 const String setCustomerForOrderDocument =

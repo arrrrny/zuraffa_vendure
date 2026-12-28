@@ -2,6 +2,8 @@
 
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
+
+import '../types/transition_order_to_state_result.dart';
 part 'transition_order_to_state_operation.zorphy.dart';
 
 @ZorphyValue()
@@ -11,7 +13,7 @@ abstract class $TransitionOrderToStateVariables {
 
 @ZorphyValue()
 abstract class $TransitionOrderToStateData {
-  Object? get transitionOrderToState;
+  TransitionOrderToStateResult? get transitionOrderToState;
 }
 
 const String transitionOrderToStateDocument =

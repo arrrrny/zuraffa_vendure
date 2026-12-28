@@ -4,6 +4,7 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
 
 import '../types/payment_input.dart';
+import '../types/add_payment_to_order_result.dart';
 part 'add_payment_to_order_operation.zorphy.dart';
 
 @ZorphyValue()
@@ -13,7 +14,7 @@ abstract class $AddPaymentToOrderVariables {
 
 @ZorphyValue()
 abstract class $AddPaymentToOrderData {
-  Object get addPaymentToOrder;
+  AddPaymentToOrderResult get addPaymentToOrder;
 }
 
 const String addPaymentToOrderDocument =

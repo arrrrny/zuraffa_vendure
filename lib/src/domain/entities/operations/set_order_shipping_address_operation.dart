@@ -4,6 +4,7 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
 
 import '../types/create_address_input.dart';
+import '../types/active_order_result.dart';
 part 'set_order_shipping_address_operation.zorphy.dart';
 
 @ZorphyValue()
@@ -13,7 +14,7 @@ abstract class $SetOrderShippingAddressVariables {
 
 @ZorphyValue()
 abstract class $SetOrderShippingAddressData {
-  Object get setOrderShippingAddress;
+  ActiveOrderResult get setOrderShippingAddress;
 }
 
 const String setOrderShippingAddressDocument =

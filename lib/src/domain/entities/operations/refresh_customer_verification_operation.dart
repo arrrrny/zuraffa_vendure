@@ -2,6 +2,8 @@
 
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
+
+import '../types/refresh_customer_verification_result.dart';
 part 'refresh_customer_verification_operation.zorphy.dart';
 
 @ZorphyValue()
@@ -11,7 +13,7 @@ abstract class $RefreshCustomerVerificationVariables {
 
 @ZorphyValue()
 abstract class $RefreshCustomerVerificationData {
-  Object get refreshCustomerVerification;
+  RefreshCustomerVerificationResult get refreshCustomerVerification;
 }
 
 const String refreshCustomerVerificationDocument =

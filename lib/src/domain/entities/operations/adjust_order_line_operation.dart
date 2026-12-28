@@ -2,6 +2,8 @@
 
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
+
+import '../types/update_order_items_result.dart';
 part 'adjust_order_line_operation.zorphy.dart';
 
 @ZorphyValue()
@@ -12,7 +14,7 @@ abstract class $AdjustOrderLineVariables {
 
 @ZorphyValue()
 abstract class $AdjustOrderLineData {
-  Object get adjustOrderLine;
+  UpdateOrderItemsResult get adjustOrderLine;
 }
 
 const String adjustOrderLineDocument =

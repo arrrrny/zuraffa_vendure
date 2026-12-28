@@ -2,6 +2,8 @@
 
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
+
+import '../types/set_order_shipping_method_result.dart';
 part 'set_order_shipping_method_operation.zorphy.dart';
 
 @ZorphyValue()
@@ -11,7 +13,7 @@ abstract class $SetOrderShippingMethodVariables {
 
 @ZorphyValue()
 abstract class $SetOrderShippingMethodData {
-  Object get setOrderShippingMethod;
+  SetOrderShippingMethodResult get setOrderShippingMethod;
 }
 
 const String setOrderShippingMethodDocument =
