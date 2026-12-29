@@ -241,7 +241,8 @@ final class RequestUpdateCustomerEmailAddressData
     required this.requestUpdateCustomerEmailAddress,
   });
 
-  final Object requestUpdateCustomerEmailAddress;
+  final RequestUpdateCustomerEmailAddressResult
+  requestUpdateCustomerEmailAddress;
 
   static const RequestUpdateCustomerEmailAddressDataLenses lenses =
       RequestUpdateCustomerEmailAddressDataLenses();
@@ -330,11 +331,35 @@ final class RequestUpdateCustomerEmailAddressData
     }
     final Object? raw_requestUpdateCustomerEmailAddress =
         rawMap['requestUpdateCustomerEmailAddress'];
-    final Object? _requestUpdateCustomerEmailAddress = _boundaryAs<Object>(
+    RequestUpdateCustomerEmailAddressResult? _requestUpdateCustomerEmailAddress;
+    final map_requestUpdateCustomerEmailAddress = _boundaryObject(
       raw_requestUpdateCustomerEmailAddress,
       requestUpdateCustomerEmailAddressPointer,
       violations,
     );
+    if (map_requestUpdateCustomerEmailAddress != null) {
+      RequestUpdateCustomerEmailAddressResultGraphqlWire.fromWire(
+        map_requestUpdateCustomerEmailAddress,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _requestUpdateCustomerEmailAddress =
+              _boundaryAs<RequestUpdateCustomerEmailAddressResult>(
+                value,
+                requestUpdateCustomerEmailAddressPointer,
+                violations,
+              );
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(
+            error.violations,
+            requestUpdateCustomerEmailAddressPointer,
+          ),
+        ),
+      );
+    }
     if (violations.isNotEmpty) {
       return BoundaryErr<RequestUpdateCustomerEmailAddressData>(
         targetType: 'RequestUpdateCustomerEmailAddressData',
@@ -355,8 +380,9 @@ final class RequestUpdateCustomerEmailAddressData
       );
     }
     final map = <String, Object?>{};
-    map['requestUpdateCustomerEmailAddress'] =
-        this.requestUpdateCustomerEmailAddress;
+    map['requestUpdateCustomerEmailAddress'] = this
+        .requestUpdateCustomerEmailAddress
+        .toWire(depth: depth + 1, maxDepth: maxDepth);
     return map;
   }
 
@@ -378,13 +404,35 @@ final class RequestUpdateCustomerEmailAddressData
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<RequestUpdateCustomerEmailAddressData, Object?>?
   resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/requestUpdateCustomerEmailAddress/')) {
+        final nested = RequestUpdateCustomerEmailAddressResult.resolvePath(
+          remainder,
+        );
+        if (nested == null) return null;
+        return ZorphyLens<
+              RequestUpdateCustomerEmailAddressData,
+              RequestUpdateCustomerEmailAddressResult
+            >(
+              path: requestUpdateCustomerEmailAddressPointer,
+              get: (root) => root.requestUpdateCustomerEmailAddress,
+              set: (root, value) =>
+                  root.copyWith(requestUpdateCustomerEmailAddress: value),
+            )
+            .then(nested);
+      }
+    }
     return switch (pointer) {
       requestUpdateCustomerEmailAddressPointer =>
         ZorphyLens<RequestUpdateCustomerEmailAddressData, Object?>(
           path: requestUpdateCustomerEmailAddressPointer,
           get: (root) => root.requestUpdateCustomerEmailAddress,
-          set: (root, value) =>
-              root.copyWith(requestUpdateCustomerEmailAddress: value as Object),
+          set: (root, value) => root.copyWith(
+            requestUpdateCustomerEmailAddress:
+                value as RequestUpdateCustomerEmailAddressResult,
+          ),
         ),
       _ => null,
     };
@@ -393,7 +441,7 @@ final class RequestUpdateCustomerEmailAddressData
 
 abstract interface class RequestUpdateCustomerEmailAddressDataCopyWith {
   RequestUpdateCustomerEmailAddressData call({
-    Object? requestUpdateCustomerEmailAddress,
+    RequestUpdateCustomerEmailAddressResult? requestUpdateCustomerEmailAddress,
   });
 }
 
@@ -412,7 +460,8 @@ final class _RequestUpdateCustomerEmailAddressDataCopyWith
       requestUpdateCustomerEmailAddress:
           requestUpdateCustomerEmailAddress == null
           ? _value.requestUpdateCustomerEmailAddress
-          : requestUpdateCustomerEmailAddress,
+          : requestUpdateCustomerEmailAddress
+                as RequestUpdateCustomerEmailAddressResult,
     );
   }
 }
@@ -424,8 +473,17 @@ class RequestUpdateCustomerEmailAddressDataMockData {
     int seed = 0,
     int depth = 0,
   }) {
-    throw UnsupportedError(
-      'RequestUpdateCustomerEmailAddressDataMockData has no seedable value: requestUpdateCustomerEmailAddress is Object, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'RequestUpdateCustomerEmailAddressDataMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return RequestUpdateCustomerEmailAddressData.fromTrusted(
+      requestUpdateCustomerEmailAddress:
+          RequestUpdateCustomerEmailAddressResultMockData.single(
+            seed: seed,
+            depth: depth + 1,
+          ),
     );
   }
 
@@ -457,6 +515,22 @@ String _boundaryDescribe(Object? value) {
   return '${value.runtimeType} ("$clipped")';
 }
 
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
   if (value is T) {
     return value;
@@ -465,6 +539,24 @@ T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
     FieldViolation(
       path: path,
       expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) {
+    return value;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
       actual: _boundaryDescribe(value),
     ),
   );
@@ -518,23 +610,30 @@ final class RequestUpdateCustomerEmailAddressVariablesLenses {
 final class RequestUpdateCustomerEmailAddressDataLenses {
   const RequestUpdateCustomerEmailAddressDataLenses();
 
-  ZorphyLens<RequestUpdateCustomerEmailAddressData, Object>
+  ZorphyLens<
+    RequestUpdateCustomerEmailAddressData,
+    RequestUpdateCustomerEmailAddressResult
+  >
   get requestUpdateCustomerEmailAddress =>
-      const ZorphyLens<RequestUpdateCustomerEmailAddressData, Object>(
+      const ZorphyLens<
+        RequestUpdateCustomerEmailAddressData,
+        RequestUpdateCustomerEmailAddressResult
+      >(
         path: RequestUpdateCustomerEmailAddressData
             .requestUpdateCustomerEmailAddressPointer,
         get: _getRequestUpdateCustomerEmailAddress,
         set: _setRequestUpdateCustomerEmailAddress,
       );
 
-  static Object _getRequestUpdateCustomerEmailAddress(
+  static RequestUpdateCustomerEmailAddressResult
+  _getRequestUpdateCustomerEmailAddress(
     RequestUpdateCustomerEmailAddressData root,
   ) => root.requestUpdateCustomerEmailAddress;
 
   static RequestUpdateCustomerEmailAddressData
   _setRequestUpdateCustomerEmailAddress(
     RequestUpdateCustomerEmailAddressData root,
-    Object value,
+    RequestUpdateCustomerEmailAddressResult value,
   ) => root.copyWith(requestUpdateCustomerEmailAddress: value);
 }
 
@@ -597,9 +696,15 @@ abstract final class RequestUpdateCustomerEmailAddressVariablesFields {
 /// `desc`, resolve wire pointers through
 /// `RequestUpdateCustomerEmailAddressDataFields.all`.
 abstract final class RequestUpdateCustomerEmailAddressDataFields {
-  static const ZorphyField<RequestUpdateCustomerEmailAddressData, Object>
+  static const ZorphyField<
+    RequestUpdateCustomerEmailAddressData,
+    RequestUpdateCustomerEmailAddressResult
+  >
   requestUpdateCustomerEmailAddress =
-      ZorphyField<RequestUpdateCustomerEmailAddressData, Object>(
+      ZorphyField<
+        RequestUpdateCustomerEmailAddressData,
+        RequestUpdateCustomerEmailAddressResult
+      >(
         name: 'requestUpdateCustomerEmailAddress',
         jsonKey: 'requestUpdateCustomerEmailAddress',
         pointer: RequestUpdateCustomerEmailAddressData
@@ -611,14 +716,15 @@ abstract final class RequestUpdateCustomerEmailAddressDataFields {
   static final List<ZorphyField<RequestUpdateCustomerEmailAddressData, Object?>>
   all = List.unmodifiable([requestUpdateCustomerEmailAddress.asObject]);
 
-  static Object _getRequestUpdateCustomerEmailAddress(
+  static RequestUpdateCustomerEmailAddressResult
+  _getRequestUpdateCustomerEmailAddress(
     RequestUpdateCustomerEmailAddressData root,
   ) => root.requestUpdateCustomerEmailAddress;
 
   static RequestUpdateCustomerEmailAddressData
   _setRequestUpdateCustomerEmailAddress(
     RequestUpdateCustomerEmailAddressData root,
-    Object value,
+    RequestUpdateCustomerEmailAddressResult value,
   ) => root.copyWith(requestUpdateCustomerEmailAddress: value);
 }
 
@@ -687,8 +793,10 @@ final class _RequestUpdateCustomerEmailAddressDataDescriptor
       Field<RequestUpdateCustomerEmailAddressData, Object?>(
         'requestUpdateCustomerEmailAddress',
         (entity) => entity.requestUpdateCustomerEmailAddress,
-        (entity, value) =>
-            entity.copyWith(requestUpdateCustomerEmailAddress: value as Object),
+        (entity, value) => entity.copyWith(
+          requestUpdateCustomerEmailAddress:
+              value as RequestUpdateCustomerEmailAddressResult,
+        ),
       ),
     ];
   }

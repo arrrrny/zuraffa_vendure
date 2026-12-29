@@ -219,7 +219,7 @@ final class ResetPasswordData
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const ResetPasswordData.fromTrusted({required this.resetPassword});
 
-  final Object resetPassword;
+  final ResetPasswordResult resetPassword;
 
   static const ResetPasswordDataLenses lenses = ResetPasswordDataLenses();
 
@@ -302,11 +302,31 @@ final class ResetPasswordData
       }
     }
     final Object? raw_resetPassword = rawMap['resetPassword'];
-    final Object? _resetPassword = _boundaryAs<Object>(
+    ResetPasswordResult? _resetPassword;
+    final map_resetPassword = _boundaryObject(
       raw_resetPassword,
       resetPasswordPointer,
       violations,
     );
+    if (map_resetPassword != null) {
+      ResetPasswordResultGraphqlWire.fromWire(
+        map_resetPassword,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _resetPassword = _boundaryAs<ResetPasswordResult>(
+            value,
+            resetPasswordPointer,
+            violations,
+          );
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, resetPasswordPointer),
+        ),
+      );
+    }
     if (violations.isNotEmpty) {
       return BoundaryErr<ResetPasswordData>(
         targetType: 'ResetPasswordData',
@@ -325,7 +345,10 @@ final class ResetPasswordData
       );
     }
     final map = <String, Object?>{};
-    map['resetPassword'] = this.resetPassword;
+    map['resetPassword'] = this.resetPassword.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
     return map;
   }
 
@@ -346,11 +369,25 @@ final class ResetPasswordData
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<ResetPasswordData, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/resetPassword/')) {
+        final nested = ResetPasswordResult.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ResetPasswordData, ResetPasswordResult>(
+          path: resetPasswordPointer,
+          get: (root) => root.resetPassword,
+          set: (root, value) => root.copyWith(resetPassword: value),
+        ).then(nested);
+      }
+    }
     return switch (pointer) {
       resetPasswordPointer => ZorphyLens<ResetPasswordData, Object?>(
         path: resetPasswordPointer,
         get: (root) => root.resetPassword,
-        set: (root, value) => root.copyWith(resetPassword: value as Object),
+        set: (root, value) =>
+            root.copyWith(resetPassword: value as ResetPasswordResult),
       ),
       _ => null,
     };
@@ -358,7 +395,7 @@ final class ResetPasswordData
 }
 
 abstract interface class ResetPasswordDataCopyWith {
-  ResetPasswordData call({Object? resetPassword});
+  ResetPasswordData call({ResetPasswordResult? resetPassword});
 }
 
 final class _ResetPasswordDataCopyWith implements ResetPasswordDataCopyWith {
@@ -372,7 +409,7 @@ final class _ResetPasswordDataCopyWith implements ResetPasswordDataCopyWith {
     return ResetPasswordData.fromTrusted(
       resetPassword: resetPassword == null
           ? _value.resetPassword
-          : resetPassword,
+          : resetPassword as ResetPasswordResult,
     );
   }
 }
@@ -381,8 +418,16 @@ class ResetPasswordDataMockData {
   ResetPasswordDataMockData._();
 
   static ResetPasswordData single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'ResetPasswordDataMockData has no seedable value: resetPassword is Object, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'ResetPasswordDataMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return ResetPasswordData.fromTrusted(
+      resetPassword: ResetPasswordResultMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
     );
   }
 
@@ -411,6 +456,22 @@ String _boundaryDescribe(Object? value) {
   return '${value.runtimeType} ("$clipped")';
 }
 
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
   if (value is T) {
     return value;
@@ -419,6 +480,24 @@ T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
     FieldViolation(
       path: path,
       expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) {
+    return value;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
       actual: _boundaryDescribe(value),
     ),
   );
@@ -468,18 +547,19 @@ final class ResetPasswordVariablesLenses {
 final class ResetPasswordDataLenses {
   const ResetPasswordDataLenses();
 
-  ZorphyLens<ResetPasswordData, Object> get resetPassword =>
-      const ZorphyLens<ResetPasswordData, Object>(
+  ZorphyLens<ResetPasswordData, ResetPasswordResult> get resetPassword =>
+      const ZorphyLens<ResetPasswordData, ResetPasswordResult>(
         path: ResetPasswordData.resetPasswordPointer,
         get: _getResetPassword,
         set: _setResetPassword,
       );
 
-  static Object _getResetPassword(ResetPasswordData root) => root.resetPassword;
+  static ResetPasswordResult _getResetPassword(ResetPasswordData root) =>
+      root.resetPassword;
 
   static ResetPasswordData _setResetPassword(
     ResetPasswordData root,
-    Object value,
+    ResetPasswordResult value,
   ) => root.copyWith(resetPassword: value);
 }
 
@@ -535,23 +615,24 @@ abstract final class ResetPasswordVariablesFields {
 /// `desc`, resolve wire pointers through
 /// `ResetPasswordDataFields.all`.
 abstract final class ResetPasswordDataFields {
-  static const ZorphyField<ResetPasswordData, Object> resetPassword =
-      ZorphyField<ResetPasswordData, Object>(
-        name: 'resetPassword',
-        jsonKey: 'resetPassword',
-        pointer: ResetPasswordData.resetPasswordPointer,
-        get: _getResetPassword,
-        set: _setResetPassword,
-      );
+  static const ZorphyField<ResetPasswordData, ResetPasswordResult>
+  resetPassword = ZorphyField<ResetPasswordData, ResetPasswordResult>(
+    name: 'resetPassword',
+    jsonKey: 'resetPassword',
+    pointer: ResetPasswordData.resetPasswordPointer,
+    get: _getResetPassword,
+    set: _setResetPassword,
+  );
 
   static final List<ZorphyField<ResetPasswordData, Object?>> all =
       List.unmodifiable([resetPassword.asObject]);
 
-  static Object _getResetPassword(ResetPasswordData root) => root.resetPassword;
+  static ResetPasswordResult _getResetPassword(ResetPasswordData root) =>
+      root.resetPassword;
 
   static ResetPasswordData _setResetPassword(
     ResetPasswordData root,
-    Object value,
+    ResetPasswordResult value,
   ) => root.copyWith(resetPassword: value);
 }
 
@@ -615,7 +696,8 @@ final class _ResetPasswordDataDescriptor
       Field<ResetPasswordData, Object?>(
         'resetPassword',
         (entity) => entity.resetPassword,
-        (entity, value) => entity.copyWith(resetPassword: value as Object),
+        (entity, value) =>
+            entity.copyWith(resetPassword: value as ResetPasswordResult),
       ),
     ];
   }

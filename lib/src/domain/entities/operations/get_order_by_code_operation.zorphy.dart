@@ -11,2807 +11,6 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class GetOrderByCodeVariables
-    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const GetOrderByCodeVariables.fromTrusted({required this.code});
-
-  final String code;
-
-  static const GetOrderByCodeVariablesLenses lenses =
-      GetOrderByCodeVariablesLenses();
-
-  static const ZorphyValueDescriptor<GetOrderByCodeVariables> descriptor =
-      _GetOrderByCodeVariablesDescriptor._();
-
-  static const String codePointer = '/code';
-
-  GetOrderByCodeVariablesCopyWith get copyWith =>
-      _GetOrderByCodeVariablesCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is GetOrderByCodeVariables && this.code == other.code;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([code]);
-
-  @override
-  String toString() => 'GetOrderByCodeVariables(code: ${code})';
-
-  static ZorphyBoundaryResult<GetOrderByCodeVariables> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<GetOrderByCodeVariables>(
-        targetType: 'GetOrderByCodeVariables',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{'code'}.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_code = rawMap['code'];
-    final String? _code = _boundaryAs<String>(
-      raw_code,
-      codePointer,
-      violations,
-    );
-    if (violations.isNotEmpty) {
-      return BoundaryErr<GetOrderByCodeVariables>(
-        targetType: 'GetOrderByCodeVariables',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<GetOrderByCodeVariables>(
-      GetOrderByCodeVariables.fromTrusted(code: _code!),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding GetOrderByCodeVariables',
-      );
-    }
-    final map = <String, Object?>{};
-    map['code'] = this.code;
-    return map;
-  }
-
-  static ZorphyBoundaryResult<GetOrderByCodeVariables> fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return GetOrderByCodeVariables.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [GetOrderByCodeVariables].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<GetOrderByCodeVariables, Object?>? resolvePath(
-    String pointer,
-  ) {
-    return switch (pointer) {
-      codePointer => ZorphyLens<GetOrderByCodeVariables, Object?>(
-        path: codePointer,
-        get: (root) => root.code,
-        set: (root, value) => root.copyWith(code: value as String),
-      ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class GetOrderByCodeVariablesCopyWith {
-  GetOrderByCodeVariables call({String? code});
-}
-
-final class _GetOrderByCodeVariablesCopyWith
-    implements GetOrderByCodeVariablesCopyWith {
-  const _GetOrderByCodeVariablesCopyWith(this._value);
-
-  final GetOrderByCodeVariables _value;
-
-  @override
-  GetOrderByCodeVariables call({Object? code}) {
-    _value;
-    return GetOrderByCodeVariables.fromTrusted(
-      code: code == null ? _value.code : code as String,
-    );
-  }
-}
-
-class GetOrderByCodeVariablesMockData {
-  GetOrderByCodeVariablesMockData._();
-
-  static GetOrderByCodeVariables single({int seed = 0, int depth = 0}) {
-    return GetOrderByCodeVariables.fromTrusted(code: 'code-${seed}');
-  }
-
-  static GetOrderByCodeVariables? maybeSingle({int seed = 0, int depth = 0}) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<GetOrderByCodeVariables> list({int count = 10}) {
-    return List<GetOrderByCodeVariables>.generate(
-      count,
-      (index) => single(seed: index),
-    );
-  }
-}
-
-final class GetOrderByCodeData
-    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const GetOrderByCodeData.fromTrusted({this.orderByCode});
-
-  final GetOrderByCodeDataOrderByCode? orderByCode;
-
-  static const GetOrderByCodeDataLenses lenses = GetOrderByCodeDataLenses();
-
-  static const ZorphyValueDescriptor<GetOrderByCodeData> descriptor =
-      _GetOrderByCodeDataDescriptor._();
-
-  static const String orderByCodePointer = '/orderByCode';
-
-  GetOrderByCodeDataCopyWith get copyWith => _GetOrderByCodeDataCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is GetOrderByCodeData && this.orderByCode == other.orderByCode;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([orderByCode]);
-
-  @override
-  String toString() => 'GetOrderByCodeData(orderByCode: ${orderByCode})';
-
-  static ZorphyBoundaryResult<GetOrderByCodeData> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<GetOrderByCodeData>(
-        targetType: 'GetOrderByCodeData',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{'orderByCode'}.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_orderByCode = rawMap['orderByCode'];
-    GetOrderByCodeDataOrderByCode? _orderByCode;
-    if (raw_orderByCode != null) {
-      final map_orderByCode = _boundaryObject(
-        raw_orderByCode,
-        orderByCodePointer,
-        violations,
-      );
-      if (map_orderByCode != null) {
-        GetOrderByCodeDataOrderByCode.fromWire(
-          map_orderByCode,
-          mode: mode,
-          depth: depth + 1,
-          maxDepth: maxDepth,
-        ).fold(
-          (value) {
-            _orderByCode = value;
-          },
-          (error) => violations.addAll(
-            _boundaryPrefix(error.violations, orderByCodePointer),
-          ),
-        );
-      }
-    }
-    if (violations.isNotEmpty) {
-      return BoundaryErr<GetOrderByCodeData>(
-        targetType: 'GetOrderByCodeData',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<GetOrderByCodeData>(
-      GetOrderByCodeData.fromTrusted(orderByCode: _orderByCode),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding GetOrderByCodeData',
-      );
-    }
-    final map = <String, Object?>{};
-    final _orderByCode = this.orderByCode;
-    if (_orderByCode != null) {
-      map['orderByCode'] = _orderByCode.toWire(
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      );
-    }
-    return map;
-  }
-
-  static ZorphyBoundaryResult<GetOrderByCodeData> fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return GetOrderByCodeData.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [GetOrderByCodeData].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<GetOrderByCodeData, Object?>? resolvePath(String pointer) {
-    return switch (pointer) {
-      orderByCodePointer => ZorphyLens<GetOrderByCodeData, Object?>(
-        path: orderByCodePointer,
-        get: (root) => root.orderByCode,
-        set: (root, value) =>
-            root.copyWith(orderByCode: value as GetOrderByCodeDataOrderByCode?),
-      ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class GetOrderByCodeDataCopyWith {
-  GetOrderByCodeData call({GetOrderByCodeDataOrderByCode? orderByCode});
-}
-
-final class _GetOrderByCodeDataCopyWith implements GetOrderByCodeDataCopyWith {
-  const _GetOrderByCodeDataCopyWith(this._value);
-
-  final GetOrderByCodeData _value;
-
-  @override
-  GetOrderByCodeData call({Object? orderByCode = _sentinel}) {
-    _value;
-    return GetOrderByCodeData.fromTrusted(
-      orderByCode: _zorphyCopyWithIdentical(orderByCode, _sentinel)
-          ? _value.orderByCode
-          : orderByCode as GetOrderByCodeDataOrderByCode?,
-    );
-  }
-}
-
-class GetOrderByCodeDataMockData {
-  GetOrderByCodeDataMockData._();
-
-  static GetOrderByCodeData single({int seed = 0, int depth = 0}) {
-    if (depth > 8) {
-      throw UnsupportedError(
-        'GetOrderByCodeDataMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
-      );
-    }
-    return GetOrderByCodeData.fromTrusted(
-      orderByCode: GetOrderByCodeDataOrderByCodeMockData.maybeSingle(
-        seed: seed,
-        depth: depth + 1,
-      ),
-    );
-  }
-
-  static GetOrderByCodeData? maybeSingle({int seed = 0, int depth = 0}) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<GetOrderByCodeData> list({int count = 10}) {
-    return List<GetOrderByCodeData>.generate(
-      count,
-      (index) => single(seed: index),
-    );
-  }
-}
-
-final class GetOrderByCodeDataOrderByCode
-    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  GetOrderByCodeDataOrderByCode.fromTrusted({
-    required this.id,
-    required this.type,
-    this.orderPlacedAt,
-    required this.code,
-    required this.state,
-    required this.active,
-    required this.createdAt,
-    required this.updatedAt,
-    this.shippingAddress,
-    this.billingAddress,
-    required List<GetOrderByCodeDataOrderByCodeLines> lines,
-    required List<GetOrderByCodeDataOrderByCodeSurcharges> surcharges,
-    required List<GetOrderByCodeDataOrderByCodeDiscounts> discounts,
-    required List<String> couponCodes,
-    required List<GetOrderByCodeDataOrderByCodePromotions> promotions,
-    List<GetOrderByCodeDataOrderByCodePayments>? payments,
-    List<GetOrderByCodeDataOrderByCodeFulfillments>? fulfillments,
-    required this.history,
-    required this.totalQuantity,
-    required this.subTotal,
-    required this.subTotalWithTax,
-    required this.currencyCode,
-    required List<GetOrderByCodeDataOrderByCodeShippingLines> shippingLines,
-    required this.shipping,
-    required this.shippingWithTax,
-    required this.total,
-    required this.totalWithTax,
-    required List<GetOrderByCodeDataOrderByCodeTaxSummary> taxSummary,
-  }) : lines = List<GetOrderByCodeDataOrderByCodeLines>.unmodifiable(lines),
-       surcharges = List<GetOrderByCodeDataOrderByCodeSurcharges>.unmodifiable(
-         surcharges,
-       ),
-       discounts = List<GetOrderByCodeDataOrderByCodeDiscounts>.unmodifiable(
-         discounts,
-       ),
-       couponCodes = List<String>.unmodifiable(couponCodes),
-       promotions = List<GetOrderByCodeDataOrderByCodePromotions>.unmodifiable(
-         promotions,
-       ),
-       payments = payments == null
-           ? null
-           : List<GetOrderByCodeDataOrderByCodePayments>.unmodifiable(payments),
-       fulfillments = fulfillments == null
-           ? null
-           : List<GetOrderByCodeDataOrderByCodeFulfillments>.unmodifiable(
-               fulfillments,
-             ),
-       shippingLines =
-           List<GetOrderByCodeDataOrderByCodeShippingLines>.unmodifiable(
-             shippingLines,
-           ),
-       taxSummary = List<GetOrderByCodeDataOrderByCodeTaxSummary>.unmodifiable(
-         taxSummary,
-       );
-
-  final String id;
-
-  final OrderType type;
-
-  final DateTime? orderPlacedAt;
-
-  final String code;
-
-  final String state;
-
-  final bool active;
-
-  final DateTime createdAt;
-
-  final DateTime updatedAt;
-
-  final GetOrderByCodeDataOrderByCodeShippingAddress? shippingAddress;
-
-  final GetOrderByCodeDataOrderByCodeBillingAddress? billingAddress;
-
-  final List<GetOrderByCodeDataOrderByCodeLines> lines;
-
-  final List<GetOrderByCodeDataOrderByCodeSurcharges> surcharges;
-
-  final List<GetOrderByCodeDataOrderByCodeDiscounts> discounts;
-
-  final List<String> couponCodes;
-
-  final List<GetOrderByCodeDataOrderByCodePromotions> promotions;
-
-  final List<GetOrderByCodeDataOrderByCodePayments>? payments;
-
-  final List<GetOrderByCodeDataOrderByCodeFulfillments>? fulfillments;
-
-  final GetOrderByCodeDataOrderByCodeHistory history;
-
-  final int totalQuantity;
-
-  final double subTotal;
-
-  final double subTotalWithTax;
-
-  final CurrencyCode currencyCode;
-
-  final List<GetOrderByCodeDataOrderByCodeShippingLines> shippingLines;
-
-  final double shipping;
-
-  final double shippingWithTax;
-
-  final double total;
-
-  final double totalWithTax;
-
-  final List<GetOrderByCodeDataOrderByCodeTaxSummary> taxSummary;
-
-  static const GetOrderByCodeDataOrderByCodeLenses lenses =
-      GetOrderByCodeDataOrderByCodeLenses();
-
-  static const ZorphyValueDescriptor<GetOrderByCodeDataOrderByCode> descriptor =
-      _GetOrderByCodeDataOrderByCodeDescriptor._();
-
-  static const String idPointer = '/id';
-
-  static const String typePointer = '/type';
-
-  static const String orderPlacedAtPointer = '/orderPlacedAt';
-
-  static const String codePointer = '/code';
-
-  static const String statePointer = '/state';
-
-  static const String activePointer = '/active';
-
-  static const String createdAtPointer = '/createdAt';
-
-  static const String updatedAtPointer = '/updatedAt';
-
-  static const String shippingAddressPointer = '/shippingAddress';
-
-  static const String billingAddressPointer = '/billingAddress';
-
-  static const String linesPointer = '/lines';
-
-  static const String surchargesPointer = '/surcharges';
-
-  static const String discountsPointer = '/discounts';
-
-  static const String couponCodesPointer = '/couponCodes';
-
-  static const String promotionsPointer = '/promotions';
-
-  static const String paymentsPointer = '/payments';
-
-  static const String fulfillmentsPointer = '/fulfillments';
-
-  static const String historyPointer = '/history';
-
-  static const String totalQuantityPointer = '/totalQuantity';
-
-  static const String subTotalPointer = '/subTotal';
-
-  static const String subTotalWithTaxPointer = '/subTotalWithTax';
-
-  static const String currencyCodePointer = '/currencyCode';
-
-  static const String shippingLinesPointer = '/shippingLines';
-
-  static const String shippingPointer = '/shipping';
-
-  static const String shippingWithTaxPointer = '/shippingWithTax';
-
-  static const String totalPointer = '/total';
-
-  static const String totalWithTaxPointer = '/totalWithTax';
-
-  static const String taxSummaryPointer = '/taxSummary';
-
-  GetOrderByCodeDataOrderByCodeCopyWith get copyWith =>
-      _GetOrderByCodeDataOrderByCodeCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is GetOrderByCodeDataOrderByCode &&
-        this.id == other.id &&
-        this.type == other.type &&
-        this.orderPlacedAt == other.orderPlacedAt &&
-        this.code == other.code &&
-        this.state == other.state &&
-        this.active == other.active &&
-        this.createdAt == other.createdAt &&
-        this.updatedAt == other.updatedAt &&
-        this.shippingAddress == other.shippingAddress &&
-        this.billingAddress == other.billingAddress &&
-        ZorphyCollections.equals(this.lines, other.lines) &&
-        ZorphyCollections.equals(this.surcharges, other.surcharges) &&
-        ZorphyCollections.equals(this.discounts, other.discounts) &&
-        ZorphyCollections.equals(this.couponCodes, other.couponCodes) &&
-        ZorphyCollections.equals(this.promotions, other.promotions) &&
-        ZorphyCollections.equals(this.payments, other.payments) &&
-        ZorphyCollections.equals(this.fulfillments, other.fulfillments) &&
-        this.history == other.history &&
-        this.totalQuantity == other.totalQuantity &&
-        this.subTotal == other.subTotal &&
-        this.subTotalWithTax == other.subTotalWithTax &&
-        this.currencyCode == other.currencyCode &&
-        ZorphyCollections.equals(this.shippingLines, other.shippingLines) &&
-        this.shipping == other.shipping &&
-        this.shippingWithTax == other.shippingWithTax &&
-        this.total == other.total &&
-        this.totalWithTax == other.totalWithTax &&
-        ZorphyCollections.equals(this.taxSummary, other.taxSummary);
-  }
-
-  @override
-  int get hashCode => Object.hashAll([
-    id,
-    type,
-    orderPlacedAt,
-    code,
-    state,
-    active,
-    createdAt,
-    updatedAt,
-    shippingAddress,
-    billingAddress,
-    ZorphyCollections.hash(lines),
-    ZorphyCollections.hash(surcharges),
-    ZorphyCollections.hash(discounts),
-    ZorphyCollections.hash(couponCodes),
-    ZorphyCollections.hash(promotions),
-    ZorphyCollections.hash(payments),
-    ZorphyCollections.hash(fulfillments),
-    history,
-    totalQuantity,
-    subTotal,
-    subTotalWithTax,
-    currencyCode,
-    ZorphyCollections.hash(shippingLines),
-    shipping,
-    shippingWithTax,
-    total,
-    totalWithTax,
-    ZorphyCollections.hash(taxSummary),
-  ]);
-
-  @override
-  String toString() =>
-      'GetOrderByCodeDataOrderByCode(id: ${id}, type: ${type}, orderPlacedAt: ${orderPlacedAt}, code: ${code}, state: ${state}, active: ${active}, createdAt: ${createdAt}, updatedAt: ${updatedAt}, shippingAddress: ${shippingAddress}, billingAddress: ${billingAddress}, lines: ${lines}, surcharges: ${surcharges}, discounts: ${discounts}, couponCodes: ${couponCodes}, promotions: ${promotions}, payments: ${payments}, fulfillments: ${fulfillments}, history: ${history}, totalQuantity: ${totalQuantity}, subTotal: ${subTotal}, subTotalWithTax: ${subTotalWithTax}, currencyCode: ${currencyCode}, shippingLines: ${shippingLines}, shipping: ${shipping}, shippingWithTax: ${shippingWithTax}, total: ${total}, totalWithTax: ${totalWithTax}, taxSummary: ${taxSummary})';
-
-  static ZorphyBoundaryResult<GetOrderByCodeDataOrderByCode> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<GetOrderByCodeDataOrderByCode>(
-        targetType: 'GetOrderByCodeDataOrderByCode',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{
-          'id',
-          'type',
-          'orderPlacedAt',
-          'code',
-          'state',
-          'active',
-          'createdAt',
-          'updatedAt',
-          'shippingAddress',
-          'billingAddress',
-          'lines',
-          'surcharges',
-          'discounts',
-          'couponCodes',
-          'promotions',
-          'payments',
-          'fulfillments',
-          'history',
-          'totalQuantity',
-          'subTotal',
-          'subTotalWithTax',
-          'currencyCode',
-          'shippingLines',
-          'shipping',
-          'shippingWithTax',
-          'total',
-          'totalWithTax',
-          'taxSummary',
-        }.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_id = rawMap['id'];
-    final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
-    final Object? raw_type = rawMap['type'];
-    final OrderType? _type = ZorphyPatchWire.enumByName<OrderType>(
-      OrderType.values,
-      raw_type,
-      typePointer,
-      violations,
-    );
-    final Object? raw_orderPlacedAt = rawMap['orderPlacedAt'];
-    DateTime? _orderPlacedAt;
-    if (raw_orderPlacedAt != null) {
-      _orderPlacedAt = _boundaryDateTime(
-        raw_orderPlacedAt,
-        orderPlacedAtPointer,
-        violations,
-      );
-    }
-    final Object? raw_code = rawMap['code'];
-    final String? _code = _boundaryAs<String>(
-      raw_code,
-      codePointer,
-      violations,
-    );
-    final Object? raw_state = rawMap['state'];
-    final String? _state = _boundaryAs<String>(
-      raw_state,
-      statePointer,
-      violations,
-    );
-    final Object? raw_active = rawMap['active'];
-    final bool? _active = _boundaryAs<bool>(
-      raw_active,
-      activePointer,
-      violations,
-    );
-    final Object? raw_createdAt = rawMap['createdAt'];
-    final DateTime? _createdAt = _boundaryDateTime(
-      raw_createdAt,
-      createdAtPointer,
-      violations,
-    );
-    final Object? raw_updatedAt = rawMap['updatedAt'];
-    final DateTime? _updatedAt = _boundaryDateTime(
-      raw_updatedAt,
-      updatedAtPointer,
-      violations,
-    );
-    final Object? raw_shippingAddress = rawMap['shippingAddress'];
-    GetOrderByCodeDataOrderByCodeShippingAddress? _shippingAddress;
-    if (raw_shippingAddress != null) {
-      final map_shippingAddress = _boundaryObject(
-        raw_shippingAddress,
-        shippingAddressPointer,
-        violations,
-      );
-      if (map_shippingAddress != null) {
-        GetOrderByCodeDataOrderByCodeShippingAddress.fromWire(
-          map_shippingAddress,
-          mode: mode,
-          depth: depth + 1,
-          maxDepth: maxDepth,
-        ).fold(
-          (value) {
-            _shippingAddress = value;
-          },
-          (error) => violations.addAll(
-            _boundaryPrefix(error.violations, shippingAddressPointer),
-          ),
-        );
-      }
-    }
-    final Object? raw_billingAddress = rawMap['billingAddress'];
-    GetOrderByCodeDataOrderByCodeBillingAddress? _billingAddress;
-    if (raw_billingAddress != null) {
-      final map_billingAddress = _boundaryObject(
-        raw_billingAddress,
-        billingAddressPointer,
-        violations,
-      );
-      if (map_billingAddress != null) {
-        GetOrderByCodeDataOrderByCodeBillingAddress.fromWire(
-          map_billingAddress,
-          mode: mode,
-          depth: depth + 1,
-          maxDepth: maxDepth,
-        ).fold(
-          (value) {
-            _billingAddress = value;
-          },
-          (error) => violations.addAll(
-            _boundaryPrefix(error.violations, billingAddressPointer),
-          ),
-        );
-      }
-    }
-    final Object? raw_lines = rawMap['lines'];
-    List<GetOrderByCodeDataOrderByCodeLines>? _lines;
-    final list_lines = _boundaryList(raw_lines, linesPointer, violations);
-    if (list_lines != null) {
-      final decoded_lines = <GetOrderByCodeDataOrderByCodeLines>[];
-      for (var i = 0; i < list_lines.length; i++) {
-        final path_lines = linesPointer + '[$i]';
-        final element_lines = _boundaryObject(
-          list_lines[i],
-          path_lines,
-          violations,
-        );
-        if (element_lines != null) {
-          GetOrderByCodeDataOrderByCodeLines.fromWire(
-            element_lines,
-            mode: mode,
-            depth: depth + 1,
-            maxDepth: maxDepth,
-          ).fold(
-            (value) => decoded_lines.add(value),
-            (error) => violations.addAll(
-              _boundaryPrefix(error.violations, path_lines),
-            ),
-          );
-        }
-      }
-      _lines = decoded_lines;
-    }
-    final Object? raw_surcharges = rawMap['surcharges'];
-    List<GetOrderByCodeDataOrderByCodeSurcharges>? _surcharges;
-    final list_surcharges = _boundaryList(
-      raw_surcharges,
-      surchargesPointer,
-      violations,
-    );
-    if (list_surcharges != null) {
-      final decoded_surcharges = <GetOrderByCodeDataOrderByCodeSurcharges>[];
-      for (var i = 0; i < list_surcharges.length; i++) {
-        final path_surcharges = surchargesPointer + '[$i]';
-        final element_surcharges = _boundaryObject(
-          list_surcharges[i],
-          path_surcharges,
-          violations,
-        );
-        if (element_surcharges != null) {
-          GetOrderByCodeDataOrderByCodeSurcharges.fromWire(
-            element_surcharges,
-            mode: mode,
-            depth: depth + 1,
-            maxDepth: maxDepth,
-          ).fold(
-            (value) => decoded_surcharges.add(value),
-            (error) => violations.addAll(
-              _boundaryPrefix(error.violations, path_surcharges),
-            ),
-          );
-        }
-      }
-      _surcharges = decoded_surcharges;
-    }
-    final Object? raw_discounts = rawMap['discounts'];
-    List<GetOrderByCodeDataOrderByCodeDiscounts>? _discounts;
-    final list_discounts = _boundaryList(
-      raw_discounts,
-      discountsPointer,
-      violations,
-    );
-    if (list_discounts != null) {
-      final decoded_discounts = <GetOrderByCodeDataOrderByCodeDiscounts>[];
-      for (var i = 0; i < list_discounts.length; i++) {
-        final path_discounts = discountsPointer + '[$i]';
-        final element_discounts = _boundaryObject(
-          list_discounts[i],
-          path_discounts,
-          violations,
-        );
-        if (element_discounts != null) {
-          GetOrderByCodeDataOrderByCodeDiscounts.fromWire(
-            element_discounts,
-            mode: mode,
-            depth: depth + 1,
-            maxDepth: maxDepth,
-          ).fold(
-            (value) => decoded_discounts.add(value),
-            (error) => violations.addAll(
-              _boundaryPrefix(error.violations, path_discounts),
-            ),
-          );
-        }
-      }
-      _discounts = decoded_discounts;
-    }
-    final Object? raw_couponCodes = rawMap['couponCodes'];
-    List<String>? _couponCodes;
-    final list_couponCodes = _boundaryList(
-      raw_couponCodes,
-      couponCodesPointer,
-      violations,
-    );
-    if (list_couponCodes != null) {
-      final decoded_couponCodes = <String>[];
-      for (var i = 0; i < list_couponCodes.length; i++) {
-        final path_couponCodes = couponCodesPointer + '[$i]';
-        final element_couponCodes = _boundaryAs<String>(
-          list_couponCodes[i],
-          path_couponCodes,
-          violations,
-        );
-        if (element_couponCodes != null) {
-          decoded_couponCodes.add(element_couponCodes);
-        }
-      }
-      _couponCodes = decoded_couponCodes;
-    }
-    final Object? raw_promotions = rawMap['promotions'];
-    List<GetOrderByCodeDataOrderByCodePromotions>? _promotions;
-    final list_promotions = _boundaryList(
-      raw_promotions,
-      promotionsPointer,
-      violations,
-    );
-    if (list_promotions != null) {
-      final decoded_promotions = <GetOrderByCodeDataOrderByCodePromotions>[];
-      for (var i = 0; i < list_promotions.length; i++) {
-        final path_promotions = promotionsPointer + '[$i]';
-        final element_promotions = _boundaryObject(
-          list_promotions[i],
-          path_promotions,
-          violations,
-        );
-        if (element_promotions != null) {
-          GetOrderByCodeDataOrderByCodePromotions.fromWire(
-            element_promotions,
-            mode: mode,
-            depth: depth + 1,
-            maxDepth: maxDepth,
-          ).fold(
-            (value) => decoded_promotions.add(value),
-            (error) => violations.addAll(
-              _boundaryPrefix(error.violations, path_promotions),
-            ),
-          );
-        }
-      }
-      _promotions = decoded_promotions;
-    }
-    final Object? raw_payments = rawMap['payments'];
-    List<GetOrderByCodeDataOrderByCodePayments>? _payments;
-    if (raw_payments != null) {
-      final list_payments = _boundaryList(
-        raw_payments,
-        paymentsPointer,
-        violations,
-      );
-      if (list_payments != null) {
-        final decoded_payments = <GetOrderByCodeDataOrderByCodePayments>[];
-        for (var i = 0; i < list_payments.length; i++) {
-          final path_payments = paymentsPointer + '[$i]';
-          final element_payments = _boundaryObject(
-            list_payments[i],
-            path_payments,
-            violations,
-          );
-          if (element_payments != null) {
-            GetOrderByCodeDataOrderByCodePayments.fromWire(
-              element_payments,
-              mode: mode,
-              depth: depth + 1,
-              maxDepth: maxDepth,
-            ).fold(
-              (value) => decoded_payments.add(value),
-              (error) => violations.addAll(
-                _boundaryPrefix(error.violations, path_payments),
-              ),
-            );
-          }
-        }
-        _payments = decoded_payments;
-      }
-    }
-    final Object? raw_fulfillments = rawMap['fulfillments'];
-    List<GetOrderByCodeDataOrderByCodeFulfillments>? _fulfillments;
-    if (raw_fulfillments != null) {
-      final list_fulfillments = _boundaryList(
-        raw_fulfillments,
-        fulfillmentsPointer,
-        violations,
-      );
-      if (list_fulfillments != null) {
-        final decoded_fulfillments =
-            <GetOrderByCodeDataOrderByCodeFulfillments>[];
-        for (var i = 0; i < list_fulfillments.length; i++) {
-          final path_fulfillments = fulfillmentsPointer + '[$i]';
-          final element_fulfillments = _boundaryObject(
-            list_fulfillments[i],
-            path_fulfillments,
-            violations,
-          );
-          if (element_fulfillments != null) {
-            GetOrderByCodeDataOrderByCodeFulfillments.fromWire(
-              element_fulfillments,
-              mode: mode,
-              depth: depth + 1,
-              maxDepth: maxDepth,
-            ).fold(
-              (value) => decoded_fulfillments.add(value),
-              (error) => violations.addAll(
-                _boundaryPrefix(error.violations, path_fulfillments),
-              ),
-            );
-          }
-        }
-        _fulfillments = decoded_fulfillments;
-      }
-    }
-    final Object? raw_history = rawMap['history'];
-    GetOrderByCodeDataOrderByCodeHistory? _history;
-    final map_history = _boundaryObject(
-      raw_history,
-      historyPointer,
-      violations,
-    );
-    if (map_history != null) {
-      GetOrderByCodeDataOrderByCodeHistory.fromWire(
-        map_history,
-        mode: mode,
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      ).fold(
-        (value) {
-          _history = value;
-        },
-        (error) => violations.addAll(
-          _boundaryPrefix(error.violations, historyPointer),
-        ),
-      );
-    }
-    final Object? raw_totalQuantity = rawMap['totalQuantity'];
-    final int? _totalQuantity = _boundaryAs<int>(
-      raw_totalQuantity,
-      totalQuantityPointer,
-      violations,
-    );
-    final Object? raw_subTotal = rawMap['subTotal'];
-    final double? _subTotal = _boundaryDouble(
-      raw_subTotal,
-      subTotalPointer,
-      violations,
-    );
-    final Object? raw_subTotalWithTax = rawMap['subTotalWithTax'];
-    final double? _subTotalWithTax = _boundaryDouble(
-      raw_subTotalWithTax,
-      subTotalWithTaxPointer,
-      violations,
-    );
-    final Object? raw_currencyCode = rawMap['currencyCode'];
-    final CurrencyCode? _currencyCode =
-        ZorphyPatchWire.enumByName<CurrencyCode>(
-          CurrencyCode.values,
-          raw_currencyCode,
-          currencyCodePointer,
-          violations,
-        );
-    final Object? raw_shippingLines = rawMap['shippingLines'];
-    List<GetOrderByCodeDataOrderByCodeShippingLines>? _shippingLines;
-    final list_shippingLines = _boundaryList(
-      raw_shippingLines,
-      shippingLinesPointer,
-      violations,
-    );
-    if (list_shippingLines != null) {
-      final decoded_shippingLines =
-          <GetOrderByCodeDataOrderByCodeShippingLines>[];
-      for (var i = 0; i < list_shippingLines.length; i++) {
-        final path_shippingLines = shippingLinesPointer + '[$i]';
-        final element_shippingLines = _boundaryObject(
-          list_shippingLines[i],
-          path_shippingLines,
-          violations,
-        );
-        if (element_shippingLines != null) {
-          GetOrderByCodeDataOrderByCodeShippingLines.fromWire(
-            element_shippingLines,
-            mode: mode,
-            depth: depth + 1,
-            maxDepth: maxDepth,
-          ).fold(
-            (value) => decoded_shippingLines.add(value),
-            (error) => violations.addAll(
-              _boundaryPrefix(error.violations, path_shippingLines),
-            ),
-          );
-        }
-      }
-      _shippingLines = decoded_shippingLines;
-    }
-    final Object? raw_shipping = rawMap['shipping'];
-    final double? _shipping = _boundaryDouble(
-      raw_shipping,
-      shippingPointer,
-      violations,
-    );
-    final Object? raw_shippingWithTax = rawMap['shippingWithTax'];
-    final double? _shippingWithTax = _boundaryDouble(
-      raw_shippingWithTax,
-      shippingWithTaxPointer,
-      violations,
-    );
-    final Object? raw_total = rawMap['total'];
-    final double? _total = _boundaryDouble(raw_total, totalPointer, violations);
-    final Object? raw_totalWithTax = rawMap['totalWithTax'];
-    final double? _totalWithTax = _boundaryDouble(
-      raw_totalWithTax,
-      totalWithTaxPointer,
-      violations,
-    );
-    final Object? raw_taxSummary = rawMap['taxSummary'];
-    List<GetOrderByCodeDataOrderByCodeTaxSummary>? _taxSummary;
-    final list_taxSummary = _boundaryList(
-      raw_taxSummary,
-      taxSummaryPointer,
-      violations,
-    );
-    if (list_taxSummary != null) {
-      final decoded_taxSummary = <GetOrderByCodeDataOrderByCodeTaxSummary>[];
-      for (var i = 0; i < list_taxSummary.length; i++) {
-        final path_taxSummary = taxSummaryPointer + '[$i]';
-        final element_taxSummary = _boundaryObject(
-          list_taxSummary[i],
-          path_taxSummary,
-          violations,
-        );
-        if (element_taxSummary != null) {
-          GetOrderByCodeDataOrderByCodeTaxSummary.fromWire(
-            element_taxSummary,
-            mode: mode,
-            depth: depth + 1,
-            maxDepth: maxDepth,
-          ).fold(
-            (value) => decoded_taxSummary.add(value),
-            (error) => violations.addAll(
-              _boundaryPrefix(error.violations, path_taxSummary),
-            ),
-          );
-        }
-      }
-      _taxSummary = decoded_taxSummary;
-    }
-    if (violations.isNotEmpty) {
-      return BoundaryErr<GetOrderByCodeDataOrderByCode>(
-        targetType: 'GetOrderByCodeDataOrderByCode',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<GetOrderByCodeDataOrderByCode>(
-      GetOrderByCodeDataOrderByCode.fromTrusted(
-        id: _id!,
-        type: _type!,
-        orderPlacedAt: _orderPlacedAt,
-        code: _code!,
-        state: _state!,
-        active: _active!,
-        createdAt: _createdAt!,
-        updatedAt: _updatedAt!,
-        shippingAddress: _shippingAddress,
-        billingAddress: _billingAddress,
-        lines: _lines!,
-        surcharges: _surcharges!,
-        discounts: _discounts!,
-        couponCodes: _couponCodes!,
-        promotions: _promotions!,
-        payments: _payments,
-        fulfillments: _fulfillments,
-        history: _history!,
-        totalQuantity: _totalQuantity!,
-        subTotal: _subTotal!,
-        subTotalWithTax: _subTotalWithTax!,
-        currencyCode: _currencyCode!,
-        shippingLines: _shippingLines!,
-        shipping: _shipping!,
-        shippingWithTax: _shippingWithTax!,
-        total: _total!,
-        totalWithTax: _totalWithTax!,
-        taxSummary: _taxSummary!,
-      ),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding GetOrderByCodeDataOrderByCode',
-      );
-    }
-    final map = <String, Object?>{};
-    map['id'] = this.id;
-    map['type'] = this.type.name;
-    final _orderPlacedAt = this.orderPlacedAt;
-    if (_orderPlacedAt != null) {
-      map['orderPlacedAt'] = _orderPlacedAt.toIso8601String();
-    }
-    map['code'] = this.code;
-    map['state'] = this.state;
-    map['active'] = this.active;
-    map['createdAt'] = this.createdAt.toIso8601String();
-    map['updatedAt'] = this.updatedAt.toIso8601String();
-    final _shippingAddress = this.shippingAddress;
-    if (_shippingAddress != null) {
-      map['shippingAddress'] = _shippingAddress.toWire(
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      );
-    }
-    final _billingAddress = this.billingAddress;
-    if (_billingAddress != null) {
-      map['billingAddress'] = _billingAddress.toWire(
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      );
-    }
-    map['lines'] = this.lines
-        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
-        .toList();
-    map['surcharges'] = this.surcharges
-        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
-        .toList();
-    map['discounts'] = this.discounts
-        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
-        .toList();
-    map['couponCodes'] = this.couponCodes;
-    map['promotions'] = this.promotions
-        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
-        .toList();
-    final _payments = this.payments;
-    if (_payments != null) {
-      map['payments'] = _payments
-          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
-          .toList();
-    }
-    final _fulfillments = this.fulfillments;
-    if (_fulfillments != null) {
-      map['fulfillments'] = _fulfillments
-          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
-          .toList();
-    }
-    map['history'] = this.history.toWire(depth: depth + 1, maxDepth: maxDepth);
-    map['totalQuantity'] = this.totalQuantity;
-    map['subTotal'] = this.subTotal;
-    map['subTotalWithTax'] = this.subTotalWithTax;
-    map['currencyCode'] = this.currencyCode.name;
-    map['shippingLines'] = this.shippingLines
-        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
-        .toList();
-    map['shipping'] = this.shipping;
-    map['shippingWithTax'] = this.shippingWithTax;
-    map['total'] = this.total;
-    map['totalWithTax'] = this.totalWithTax;
-    map['taxSummary'] = this.taxSummary
-        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
-        .toList();
-    return map;
-  }
-
-  static ZorphyBoundaryResult<GetOrderByCodeDataOrderByCode> fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return GetOrderByCodeDataOrderByCode.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [GetOrderByCodeDataOrderByCode].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>? resolvePath(
-    String pointer,
-  ) {
-    final separator = pointer.indexOf('/', 1);
-    if (separator > 0) {
-      final remainder = pointer.substring(separator);
-      if (pointer.startsWith('/history/')) {
-        final nested = GetOrderByCodeDataOrderByCodeHistory.resolvePath(
-          remainder,
-        );
-        if (nested == null) return null;
-        return ZorphyLens<
-              GetOrderByCodeDataOrderByCode,
-              GetOrderByCodeDataOrderByCodeHistory
-            >(
-              path: historyPointer,
-              get: (root) => root.history,
-              set: (root, value) => root.copyWith(history: value),
-            )
-            .then(nested);
-      }
-    }
-    return switch (pointer) {
-      idPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: idPointer,
-        get: (root) => root.id,
-        set: (root, value) => root.copyWith(id: value as String),
-      ),
-      typePointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: typePointer,
-        get: (root) => root.type,
-        set: (root, value) => root.copyWith(type: value as OrderType),
-      ),
-      orderPlacedAtPointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-          path: orderPlacedAtPointer,
-          get: (root) => root.orderPlacedAt,
-          set: (root, value) =>
-              root.copyWith(orderPlacedAt: value as DateTime?),
-        ),
-      codePointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: codePointer,
-        get: (root) => root.code,
-        set: (root, value) => root.copyWith(code: value as String),
-      ),
-      statePointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: statePointer,
-        get: (root) => root.state,
-        set: (root, value) => root.copyWith(state: value as String),
-      ),
-      activePointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: activePointer,
-        get: (root) => root.active,
-        set: (root, value) => root.copyWith(active: value as bool),
-      ),
-      createdAtPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: createdAtPointer,
-        get: (root) => root.createdAt,
-        set: (root, value) => root.copyWith(createdAt: value as DateTime),
-      ),
-      updatedAtPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: updatedAtPointer,
-        get: (root) => root.updatedAt,
-        set: (root, value) => root.copyWith(updatedAt: value as DateTime),
-      ),
-      shippingAddressPointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-          path: shippingAddressPointer,
-          get: (root) => root.shippingAddress,
-          set: (root, value) => root.copyWith(
-            shippingAddress:
-                value as GetOrderByCodeDataOrderByCodeShippingAddress?,
-          ),
-        ),
-      billingAddressPointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-          path: billingAddressPointer,
-          get: (root) => root.billingAddress,
-          set: (root, value) => root.copyWith(
-            billingAddress:
-                value as GetOrderByCodeDataOrderByCodeBillingAddress?,
-          ),
-        ),
-      linesPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: linesPointer,
-        get: (root) => root.lines,
-        set: (root, value) => root.copyWith(
-          lines: value as List<GetOrderByCodeDataOrderByCodeLines>,
-        ),
-      ),
-      surchargesPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: surchargesPointer,
-        get: (root) => root.surcharges,
-        set: (root, value) => root.copyWith(
-          surcharges: value as List<GetOrderByCodeDataOrderByCodeSurcharges>,
-        ),
-      ),
-      discountsPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: discountsPointer,
-        get: (root) => root.discounts,
-        set: (root, value) => root.copyWith(
-          discounts: value as List<GetOrderByCodeDataOrderByCodeDiscounts>,
-        ),
-      ),
-      couponCodesPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: couponCodesPointer,
-        get: (root) => root.couponCodes,
-        set: (root, value) => root.copyWith(couponCodes: value as List<String>),
-      ),
-      promotionsPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: promotionsPointer,
-        get: (root) => root.promotions,
-        set: (root, value) => root.copyWith(
-          promotions: value as List<GetOrderByCodeDataOrderByCodePromotions>,
-        ),
-      ),
-      paymentsPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: paymentsPointer,
-        get: (root) => root.payments,
-        set: (root, value) => root.copyWith(
-          payments: value as List<GetOrderByCodeDataOrderByCodePayments>?,
-        ),
-      ),
-      fulfillmentsPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: fulfillmentsPointer,
-        get: (root) => root.fulfillments,
-        set: (root, value) => root.copyWith(
-          fulfillments:
-              value as List<GetOrderByCodeDataOrderByCodeFulfillments>?,
-        ),
-      ),
-      historyPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: historyPointer,
-        get: (root) => root.history,
-        set: (root, value) => root.copyWith(
-          history: value as GetOrderByCodeDataOrderByCodeHistory,
-        ),
-      ),
-      totalQuantityPointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-          path: totalQuantityPointer,
-          get: (root) => root.totalQuantity,
-          set: (root, value) => root.copyWith(totalQuantity: value as int),
-        ),
-      subTotalPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: subTotalPointer,
-        get: (root) => root.subTotal,
-        set: (root, value) => root.copyWith(subTotal: value as double),
-      ),
-      subTotalWithTaxPointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-          path: subTotalWithTaxPointer,
-          get: (root) => root.subTotalWithTax,
-          set: (root, value) => root.copyWith(subTotalWithTax: value as double),
-        ),
-      currencyCodePointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: currencyCodePointer,
-        get: (root) => root.currencyCode,
-        set: (root, value) =>
-            root.copyWith(currencyCode: value as CurrencyCode),
-      ),
-      shippingLinesPointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-          path: shippingLinesPointer,
-          get: (root) => root.shippingLines,
-          set: (root, value) => root.copyWith(
-            shippingLines:
-                value as List<GetOrderByCodeDataOrderByCodeShippingLines>,
-          ),
-        ),
-      shippingPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: shippingPointer,
-        get: (root) => root.shipping,
-        set: (root, value) => root.copyWith(shipping: value as double),
-      ),
-      shippingWithTaxPointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-          path: shippingWithTaxPointer,
-          get: (root) => root.shippingWithTax,
-          set: (root, value) => root.copyWith(shippingWithTax: value as double),
-        ),
-      totalPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: totalPointer,
-        get: (root) => root.total,
-        set: (root, value) => root.copyWith(total: value as double),
-      ),
-      totalWithTaxPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: totalWithTaxPointer,
-        get: (root) => root.totalWithTax,
-        set: (root, value) => root.copyWith(totalWithTax: value as double),
-      ),
-      taxSummaryPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
-        path: taxSummaryPointer,
-        get: (root) => root.taxSummary,
-        set: (root, value) => root.copyWith(
-          taxSummary: value as List<GetOrderByCodeDataOrderByCodeTaxSummary>,
-        ),
-      ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class GetOrderByCodeDataOrderByCodeCopyWith {
-  GetOrderByCodeDataOrderByCode call({
-    String? id,
-    OrderType? type,
-    DateTime? orderPlacedAt,
-    String? code,
-    String? state,
-    bool? active,
-    DateTime? createdAt,
-    DateTime? updatedAt,
-    GetOrderByCodeDataOrderByCodeShippingAddress? shippingAddress,
-    GetOrderByCodeDataOrderByCodeBillingAddress? billingAddress,
-    List<GetOrderByCodeDataOrderByCodeLines>? lines,
-    List<GetOrderByCodeDataOrderByCodeSurcharges>? surcharges,
-    List<GetOrderByCodeDataOrderByCodeDiscounts>? discounts,
-    List<String>? couponCodes,
-    List<GetOrderByCodeDataOrderByCodePromotions>? promotions,
-    List<GetOrderByCodeDataOrderByCodePayments>? payments,
-    List<GetOrderByCodeDataOrderByCodeFulfillments>? fulfillments,
-    GetOrderByCodeDataOrderByCodeHistory? history,
-    int? totalQuantity,
-    double? subTotal,
-    double? subTotalWithTax,
-    CurrencyCode? currencyCode,
-    List<GetOrderByCodeDataOrderByCodeShippingLines>? shippingLines,
-    double? shipping,
-    double? shippingWithTax,
-    double? total,
-    double? totalWithTax,
-    List<GetOrderByCodeDataOrderByCodeTaxSummary>? taxSummary,
-  });
-}
-
-final class _GetOrderByCodeDataOrderByCodeCopyWith
-    implements GetOrderByCodeDataOrderByCodeCopyWith {
-  const _GetOrderByCodeDataOrderByCodeCopyWith(this._value);
-
-  final GetOrderByCodeDataOrderByCode _value;
-
-  @override
-  GetOrderByCodeDataOrderByCode call({
-    Object? id,
-    Object? type,
-    Object? orderPlacedAt = _sentinel,
-    Object? code,
-    Object? state,
-    Object? active,
-    Object? createdAt,
-    Object? updatedAt,
-    Object? shippingAddress = _sentinel,
-    Object? billingAddress = _sentinel,
-    Object? lines,
-    Object? surcharges,
-    Object? discounts,
-    Object? couponCodes,
-    Object? promotions,
-    Object? payments = _sentinel,
-    Object? fulfillments = _sentinel,
-    Object? history,
-    Object? totalQuantity,
-    Object? subTotal,
-    Object? subTotalWithTax,
-    Object? currencyCode,
-    Object? shippingLines,
-    Object? shipping,
-    Object? shippingWithTax,
-    Object? total,
-    Object? totalWithTax,
-    Object? taxSummary,
-  }) {
-    _value;
-    return GetOrderByCodeDataOrderByCode.fromTrusted(
-      id: id == null ? _value.id : id as String,
-      type: type == null ? _value.type : type as OrderType,
-      orderPlacedAt: _zorphyCopyWithIdentical(orderPlacedAt, _sentinel)
-          ? _value.orderPlacedAt
-          : orderPlacedAt as DateTime?,
-      code: code == null ? _value.code : code as String,
-      state: state == null ? _value.state : state as String,
-      active: active == null ? _value.active : active as bool,
-      createdAt: createdAt == null ? _value.createdAt : createdAt as DateTime,
-      updatedAt: updatedAt == null ? _value.updatedAt : updatedAt as DateTime,
-      shippingAddress: _zorphyCopyWithIdentical(shippingAddress, _sentinel)
-          ? _value.shippingAddress
-          : shippingAddress as GetOrderByCodeDataOrderByCodeShippingAddress?,
-      billingAddress: _zorphyCopyWithIdentical(billingAddress, _sentinel)
-          ? _value.billingAddress
-          : billingAddress as GetOrderByCodeDataOrderByCodeBillingAddress?,
-      lines: lines == null
-          ? _value.lines
-          : lines as List<GetOrderByCodeDataOrderByCodeLines>,
-      surcharges: surcharges == null
-          ? _value.surcharges
-          : surcharges as List<GetOrderByCodeDataOrderByCodeSurcharges>,
-      discounts: discounts == null
-          ? _value.discounts
-          : discounts as List<GetOrderByCodeDataOrderByCodeDiscounts>,
-      couponCodes: couponCodes == null
-          ? _value.couponCodes
-          : couponCodes as List<String>,
-      promotions: promotions == null
-          ? _value.promotions
-          : promotions as List<GetOrderByCodeDataOrderByCodePromotions>,
-      payments: _zorphyCopyWithIdentical(payments, _sentinel)
-          ? _value.payments
-          : payments as List<GetOrderByCodeDataOrderByCodePayments>?,
-      fulfillments: _zorphyCopyWithIdentical(fulfillments, _sentinel)
-          ? _value.fulfillments
-          : fulfillments as List<GetOrderByCodeDataOrderByCodeFulfillments>?,
-      history: history == null
-          ? _value.history
-          : history as GetOrderByCodeDataOrderByCodeHistory,
-      totalQuantity: totalQuantity == null
-          ? _value.totalQuantity
-          : totalQuantity as int,
-      subTotal: subTotal == null ? _value.subTotal : subTotal as double,
-      subTotalWithTax: subTotalWithTax == null
-          ? _value.subTotalWithTax
-          : subTotalWithTax as double,
-      currencyCode: currencyCode == null
-          ? _value.currencyCode
-          : currencyCode as CurrencyCode,
-      shippingLines: shippingLines == null
-          ? _value.shippingLines
-          : shippingLines as List<GetOrderByCodeDataOrderByCodeShippingLines>,
-      shipping: shipping == null ? _value.shipping : shipping as double,
-      shippingWithTax: shippingWithTax == null
-          ? _value.shippingWithTax
-          : shippingWithTax as double,
-      total: total == null ? _value.total : total as double,
-      totalWithTax: totalWithTax == null
-          ? _value.totalWithTax
-          : totalWithTax as double,
-      taxSummary: taxSummary == null
-          ? _value.taxSummary
-          : taxSummary as List<GetOrderByCodeDataOrderByCodeTaxSummary>,
-    );
-  }
-}
-
-class GetOrderByCodeDataOrderByCodeMockData {
-  GetOrderByCodeDataOrderByCodeMockData._();
-
-  static GetOrderByCodeDataOrderByCode single({int seed = 0, int depth = 0}) {
-    if (depth > 8) {
-      throw UnsupportedError(
-        'GetOrderByCodeDataOrderByCodeMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
-      );
-    }
-    return GetOrderByCodeDataOrderByCode.fromTrusted(
-      id: 'id-${seed}',
-      type: OrderType.values[seed % OrderType.values.length],
-      orderPlacedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 126)),
-      code: 'code-${seed}',
-      state: 'state-${seed}',
-      active: seed.isEven,
-      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
-      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
-      shippingAddress:
-          GetOrderByCodeDataOrderByCodeShippingAddressMockData.maybeSingle(
-            seed: seed,
-            depth: depth + 1,
-          ),
-      billingAddress:
-          GetOrderByCodeDataOrderByCodeBillingAddressMockData.maybeSingle(
-            seed: seed,
-            depth: depth + 1,
-          ),
-      lines: [
-        ?GetOrderByCodeDataOrderByCodeLinesMockData.maybeSingle(
-          seed: seed,
-          depth: depth + 1,
-        ),
-      ],
-      surcharges: [
-        ?GetOrderByCodeDataOrderByCodeSurchargesMockData.maybeSingle(
-          seed: seed,
-          depth: depth + 1,
-        ),
-      ],
-      discounts: [
-        ?GetOrderByCodeDataOrderByCodeDiscountsMockData.maybeSingle(
-          seed: seed,
-          depth: depth + 1,
-        ),
-      ],
-      couponCodes: ['couponcodes-${seed}'],
-      promotions: [
-        ?GetOrderByCodeDataOrderByCodePromotionsMockData.maybeSingle(
-          seed: seed,
-          depth: depth + 1,
-        ),
-      ],
-      payments: [
-        ?GetOrderByCodeDataOrderByCodePaymentsMockData.maybeSingle(
-          seed: seed,
-          depth: depth + 1,
-        ),
-      ],
-      fulfillments: [
-        ?GetOrderByCodeDataOrderByCodeFulfillmentsMockData.maybeSingle(
-          seed: seed,
-          depth: depth + 1,
-        ),
-      ],
-      history: GetOrderByCodeDataOrderByCodeHistoryMockData.single(
-        seed: seed,
-        depth: depth + 1,
-      ),
-      totalQuantity: seed % 97 + 151,
-      subTotal: (seed % 97 + 396).toDouble() + 0.5,
-      subTotalWithTax: (seed % 97 + 609).toDouble() + 0.5,
-      currencyCode: CurrencyCode.values[seed % CurrencyCode.values.length],
-      shippingLines: [
-        ?GetOrderByCodeDataOrderByCodeShippingLinesMockData.maybeSingle(
-          seed: seed,
-          depth: depth + 1,
-        ),
-      ],
-      shipping: (seed % 97 + 806).toDouble() + 0.5,
-      shippingWithTax: (seed % 97 + 119).toDouble() + 0.5,
-      total: (seed % 97 + 828).toDouble() + 0.5,
-      totalWithTax: (seed % 97 + 561).toDouble() + 0.5,
-      taxSummary: [
-        ?GetOrderByCodeDataOrderByCodeTaxSummaryMockData.maybeSingle(
-          seed: seed,
-          depth: depth + 1,
-        ),
-      ],
-    );
-  }
-
-  static GetOrderByCodeDataOrderByCode? maybeSingle({
-    int seed = 0,
-    int depth = 0,
-  }) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<GetOrderByCodeDataOrderByCode> list({int count = 10}) {
-    return List<GetOrderByCodeDataOrderByCode>.generate(
-      count,
-      (index) => single(seed: index),
-    );
-  }
-}
-
-final class GetOrderByCodeDataOrderByCodeShippingAddress
-    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const GetOrderByCodeDataOrderByCodeShippingAddress.fromTrusted({
-    this.fullName,
-    this.company,
-    this.streetLine1,
-    this.streetLine2,
-    this.city,
-    this.province,
-    this.postalCode,
-    this.country,
-    this.countryCode,
-    this.phoneNumber,
-  });
-
-  final String? fullName;
-
-  final String? company;
-
-  final String? streetLine1;
-
-  final String? streetLine2;
-
-  final String? city;
-
-  final String? province;
-
-  final String? postalCode;
-
-  final String? country;
-
-  final String? countryCode;
-
-  final String? phoneNumber;
-
-  static const GetOrderByCodeDataOrderByCodeShippingAddressLenses lenses =
-      GetOrderByCodeDataOrderByCodeShippingAddressLenses();
-
-  static const ZorphyValueDescriptor<
-    GetOrderByCodeDataOrderByCodeShippingAddress
-  >
-  descriptor = _GetOrderByCodeDataOrderByCodeShippingAddressDescriptor._();
-
-  static const String fullNamePointer = '/fullName';
-
-  static const String companyPointer = '/company';
-
-  static const String streetLine1Pointer = '/streetLine1';
-
-  static const String streetLine2Pointer = '/streetLine2';
-
-  static const String cityPointer = '/city';
-
-  static const String provincePointer = '/province';
-
-  static const String postalCodePointer = '/postalCode';
-
-  static const String countryPointer = '/country';
-
-  static const String countryCodePointer = '/countryCode';
-
-  static const String phoneNumberPointer = '/phoneNumber';
-
-  GetOrderByCodeDataOrderByCodeShippingAddressCopyWith get copyWith =>
-      _GetOrderByCodeDataOrderByCodeShippingAddressCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is GetOrderByCodeDataOrderByCodeShippingAddress &&
-        this.fullName == other.fullName &&
-        this.company == other.company &&
-        this.streetLine1 == other.streetLine1 &&
-        this.streetLine2 == other.streetLine2 &&
-        this.city == other.city &&
-        this.province == other.province &&
-        this.postalCode == other.postalCode &&
-        this.country == other.country &&
-        this.countryCode == other.countryCode &&
-        this.phoneNumber == other.phoneNumber;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([
-    fullName,
-    company,
-    streetLine1,
-    streetLine2,
-    city,
-    province,
-    postalCode,
-    country,
-    countryCode,
-    phoneNumber,
-  ]);
-
-  @override
-  String toString() =>
-      'GetOrderByCodeDataOrderByCodeShippingAddress(fullName: ${fullName}, company: ${company}, streetLine1: ${streetLine1}, streetLine2: ${streetLine2}, city: ${city}, province: ${province}, postalCode: ${postalCode}, country: ${country}, countryCode: ${countryCode}, phoneNumber: ${phoneNumber})';
-
-  static ZorphyBoundaryResult<GetOrderByCodeDataOrderByCodeShippingAddress>
-  fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<GetOrderByCodeDataOrderByCodeShippingAddress>(
-        targetType: 'GetOrderByCodeDataOrderByCodeShippingAddress',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{
-          'fullName',
-          'company',
-          'streetLine1',
-          'streetLine2',
-          'city',
-          'province',
-          'postalCode',
-          'country',
-          'countryCode',
-          'phoneNumber',
-        }.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_fullName = rawMap['fullName'];
-    String? _fullName;
-    if (raw_fullName != null) {
-      _fullName = _boundaryAs<String>(
-        raw_fullName,
-        fullNamePointer,
-        violations,
-      );
-    }
-    final Object? raw_company = rawMap['company'];
-    String? _company;
-    if (raw_company != null) {
-      _company = _boundaryAs<String>(raw_company, companyPointer, violations);
-    }
-    final Object? raw_streetLine1 = rawMap['streetLine1'];
-    String? _streetLine1;
-    if (raw_streetLine1 != null) {
-      _streetLine1 = _boundaryAs<String>(
-        raw_streetLine1,
-        streetLine1Pointer,
-        violations,
-      );
-    }
-    final Object? raw_streetLine2 = rawMap['streetLine2'];
-    String? _streetLine2;
-    if (raw_streetLine2 != null) {
-      _streetLine2 = _boundaryAs<String>(
-        raw_streetLine2,
-        streetLine2Pointer,
-        violations,
-      );
-    }
-    final Object? raw_city = rawMap['city'];
-    String? _city;
-    if (raw_city != null) {
-      _city = _boundaryAs<String>(raw_city, cityPointer, violations);
-    }
-    final Object? raw_province = rawMap['province'];
-    String? _province;
-    if (raw_province != null) {
-      _province = _boundaryAs<String>(
-        raw_province,
-        provincePointer,
-        violations,
-      );
-    }
-    final Object? raw_postalCode = rawMap['postalCode'];
-    String? _postalCode;
-    if (raw_postalCode != null) {
-      _postalCode = _boundaryAs<String>(
-        raw_postalCode,
-        postalCodePointer,
-        violations,
-      );
-    }
-    final Object? raw_country = rawMap['country'];
-    String? _country;
-    if (raw_country != null) {
-      _country = _boundaryAs<String>(raw_country, countryPointer, violations);
-    }
-    final Object? raw_countryCode = rawMap['countryCode'];
-    String? _countryCode;
-    if (raw_countryCode != null) {
-      _countryCode = _boundaryAs<String>(
-        raw_countryCode,
-        countryCodePointer,
-        violations,
-      );
-    }
-    final Object? raw_phoneNumber = rawMap['phoneNumber'];
-    String? _phoneNumber;
-    if (raw_phoneNumber != null) {
-      _phoneNumber = _boundaryAs<String>(
-        raw_phoneNumber,
-        phoneNumberPointer,
-        violations,
-      );
-    }
-    if (violations.isNotEmpty) {
-      return BoundaryErr<GetOrderByCodeDataOrderByCodeShippingAddress>(
-        targetType: 'GetOrderByCodeDataOrderByCodeShippingAddress',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<GetOrderByCodeDataOrderByCodeShippingAddress>(
-      GetOrderByCodeDataOrderByCodeShippingAddress.fromTrusted(
-        fullName: _fullName,
-        company: _company,
-        streetLine1: _streetLine1,
-        streetLine2: _streetLine2,
-        city: _city,
-        province: _province,
-        postalCode: _postalCode,
-        country: _country,
-        countryCode: _countryCode,
-        phoneNumber: _phoneNumber,
-      ),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding GetOrderByCodeDataOrderByCodeShippingAddress',
-      );
-    }
-    final map = <String, Object?>{};
-    final _fullName = this.fullName;
-    if (_fullName != null) {
-      map['fullName'] = _fullName;
-    }
-    final _company = this.company;
-    if (_company != null) {
-      map['company'] = _company;
-    }
-    final _streetLine1 = this.streetLine1;
-    if (_streetLine1 != null) {
-      map['streetLine1'] = _streetLine1;
-    }
-    final _streetLine2 = this.streetLine2;
-    if (_streetLine2 != null) {
-      map['streetLine2'] = _streetLine2;
-    }
-    final _city = this.city;
-    if (_city != null) {
-      map['city'] = _city;
-    }
-    final _province = this.province;
-    if (_province != null) {
-      map['province'] = _province;
-    }
-    final _postalCode = this.postalCode;
-    if (_postalCode != null) {
-      map['postalCode'] = _postalCode;
-    }
-    final _country = this.country;
-    if (_country != null) {
-      map['country'] = _country;
-    }
-    final _countryCode = this.countryCode;
-    if (_countryCode != null) {
-      map['countryCode'] = _countryCode;
-    }
-    final _phoneNumber = this.phoneNumber;
-    if (_phoneNumber != null) {
-      map['phoneNumber'] = _phoneNumber;
-    }
-    return map;
-  }
-
-  static ZorphyBoundaryResult<GetOrderByCodeDataOrderByCodeShippingAddress>
-  fromJson(Map<String, dynamic> json) {
-    return GetOrderByCodeDataOrderByCodeShippingAddress.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [GetOrderByCodeDataOrderByCodeShippingAddress].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>?
-  resolvePath(String pointer) {
-    return switch (pointer) {
-      fullNamePointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
-          path: fullNamePointer,
-          get: (root) => root.fullName,
-          set: (root, value) => root.copyWith(fullName: value as String?),
-        ),
-      companyPointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
-          path: companyPointer,
-          get: (root) => root.company,
-          set: (root, value) => root.copyWith(company: value as String?),
-        ),
-      streetLine1Pointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
-          path: streetLine1Pointer,
-          get: (root) => root.streetLine1,
-          set: (root, value) => root.copyWith(streetLine1: value as String?),
-        ),
-      streetLine2Pointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
-          path: streetLine2Pointer,
-          get: (root) => root.streetLine2,
-          set: (root, value) => root.copyWith(streetLine2: value as String?),
-        ),
-      cityPointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
-          path: cityPointer,
-          get: (root) => root.city,
-          set: (root, value) => root.copyWith(city: value as String?),
-        ),
-      provincePointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
-          path: provincePointer,
-          get: (root) => root.province,
-          set: (root, value) => root.copyWith(province: value as String?),
-        ),
-      postalCodePointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
-          path: postalCodePointer,
-          get: (root) => root.postalCode,
-          set: (root, value) => root.copyWith(postalCode: value as String?),
-        ),
-      countryPointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
-          path: countryPointer,
-          get: (root) => root.country,
-          set: (root, value) => root.copyWith(country: value as String?),
-        ),
-      countryCodePointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
-          path: countryCodePointer,
-          get: (root) => root.countryCode,
-          set: (root, value) => root.copyWith(countryCode: value as String?),
-        ),
-      phoneNumberPointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
-          path: phoneNumberPointer,
-          get: (root) => root.phoneNumber,
-          set: (root, value) => root.copyWith(phoneNumber: value as String?),
-        ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class GetOrderByCodeDataOrderByCodeShippingAddressCopyWith {
-  GetOrderByCodeDataOrderByCodeShippingAddress call({
-    String? fullName,
-    String? company,
-    String? streetLine1,
-    String? streetLine2,
-    String? city,
-    String? province,
-    String? postalCode,
-    String? country,
-    String? countryCode,
-    String? phoneNumber,
-  });
-}
-
-final class _GetOrderByCodeDataOrderByCodeShippingAddressCopyWith
-    implements GetOrderByCodeDataOrderByCodeShippingAddressCopyWith {
-  const _GetOrderByCodeDataOrderByCodeShippingAddressCopyWith(this._value);
-
-  final GetOrderByCodeDataOrderByCodeShippingAddress _value;
-
-  @override
-  GetOrderByCodeDataOrderByCodeShippingAddress call({
-    Object? fullName = _sentinel,
-    Object? company = _sentinel,
-    Object? streetLine1 = _sentinel,
-    Object? streetLine2 = _sentinel,
-    Object? city = _sentinel,
-    Object? province = _sentinel,
-    Object? postalCode = _sentinel,
-    Object? country = _sentinel,
-    Object? countryCode = _sentinel,
-    Object? phoneNumber = _sentinel,
-  }) {
-    _value;
-    return GetOrderByCodeDataOrderByCodeShippingAddress.fromTrusted(
-      fullName: _zorphyCopyWithIdentical(fullName, _sentinel)
-          ? _value.fullName
-          : fullName as String?,
-      company: _zorphyCopyWithIdentical(company, _sentinel)
-          ? _value.company
-          : company as String?,
-      streetLine1: _zorphyCopyWithIdentical(streetLine1, _sentinel)
-          ? _value.streetLine1
-          : streetLine1 as String?,
-      streetLine2: _zorphyCopyWithIdentical(streetLine2, _sentinel)
-          ? _value.streetLine2
-          : streetLine2 as String?,
-      city: _zorphyCopyWithIdentical(city, _sentinel)
-          ? _value.city
-          : city as String?,
-      province: _zorphyCopyWithIdentical(province, _sentinel)
-          ? _value.province
-          : province as String?,
-      postalCode: _zorphyCopyWithIdentical(postalCode, _sentinel)
-          ? _value.postalCode
-          : postalCode as String?,
-      country: _zorphyCopyWithIdentical(country, _sentinel)
-          ? _value.country
-          : country as String?,
-      countryCode: _zorphyCopyWithIdentical(countryCode, _sentinel)
-          ? _value.countryCode
-          : countryCode as String?,
-      phoneNumber: _zorphyCopyWithIdentical(phoneNumber, _sentinel)
-          ? _value.phoneNumber
-          : phoneNumber as String?,
-    );
-  }
-}
-
-class GetOrderByCodeDataOrderByCodeShippingAddressMockData {
-  GetOrderByCodeDataOrderByCodeShippingAddressMockData._();
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress single({
-    int seed = 0,
-    int depth = 0,
-  }) {
-    return GetOrderByCodeDataOrderByCodeShippingAddress.fromTrusted(
-      fullName: 'fullname-${seed}',
-      company: 'company-${seed}',
-      streetLine1: 'streetline1-${seed}',
-      streetLine2: 'streetline2-${seed}',
-      city: 'city-${seed}',
-      province: 'province-${seed}',
-      postalCode: 'postalcode-${seed}',
-      country: 'country-${seed}',
-      countryCode: 'countrycode-${seed}',
-      phoneNumber: 'phonenumber-${seed}',
-    );
-  }
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress? maybeSingle({
-    int seed = 0,
-    int depth = 0,
-  }) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<GetOrderByCodeDataOrderByCodeShippingAddress> list({
-    int count = 10,
-  }) {
-    return List<GetOrderByCodeDataOrderByCodeShippingAddress>.generate(
-      count,
-      (index) => single(seed: index),
-    );
-  }
-}
-
-final class GetOrderByCodeDataOrderByCodeBillingAddress
-    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const GetOrderByCodeDataOrderByCodeBillingAddress.fromTrusted({
-    this.fullName,
-    this.company,
-    this.streetLine1,
-    this.streetLine2,
-    this.city,
-    this.province,
-    this.postalCode,
-    this.country,
-    this.countryCode,
-    this.phoneNumber,
-  });
-
-  final String? fullName;
-
-  final String? company;
-
-  final String? streetLine1;
-
-  final String? streetLine2;
-
-  final String? city;
-
-  final String? province;
-
-  final String? postalCode;
-
-  final String? country;
-
-  final String? countryCode;
-
-  final String? phoneNumber;
-
-  static const GetOrderByCodeDataOrderByCodeBillingAddressLenses lenses =
-      GetOrderByCodeDataOrderByCodeBillingAddressLenses();
-
-  static const ZorphyValueDescriptor<
-    GetOrderByCodeDataOrderByCodeBillingAddress
-  >
-  descriptor = _GetOrderByCodeDataOrderByCodeBillingAddressDescriptor._();
-
-  static const String fullNamePointer = '/fullName';
-
-  static const String companyPointer = '/company';
-
-  static const String streetLine1Pointer = '/streetLine1';
-
-  static const String streetLine2Pointer = '/streetLine2';
-
-  static const String cityPointer = '/city';
-
-  static const String provincePointer = '/province';
-
-  static const String postalCodePointer = '/postalCode';
-
-  static const String countryPointer = '/country';
-
-  static const String countryCodePointer = '/countryCode';
-
-  static const String phoneNumberPointer = '/phoneNumber';
-
-  GetOrderByCodeDataOrderByCodeBillingAddressCopyWith get copyWith =>
-      _GetOrderByCodeDataOrderByCodeBillingAddressCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is GetOrderByCodeDataOrderByCodeBillingAddress &&
-        this.fullName == other.fullName &&
-        this.company == other.company &&
-        this.streetLine1 == other.streetLine1 &&
-        this.streetLine2 == other.streetLine2 &&
-        this.city == other.city &&
-        this.province == other.province &&
-        this.postalCode == other.postalCode &&
-        this.country == other.country &&
-        this.countryCode == other.countryCode &&
-        this.phoneNumber == other.phoneNumber;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([
-    fullName,
-    company,
-    streetLine1,
-    streetLine2,
-    city,
-    province,
-    postalCode,
-    country,
-    countryCode,
-    phoneNumber,
-  ]);
-
-  @override
-  String toString() =>
-      'GetOrderByCodeDataOrderByCodeBillingAddress(fullName: ${fullName}, company: ${company}, streetLine1: ${streetLine1}, streetLine2: ${streetLine2}, city: ${city}, province: ${province}, postalCode: ${postalCode}, country: ${country}, countryCode: ${countryCode}, phoneNumber: ${phoneNumber})';
-
-  static ZorphyBoundaryResult<GetOrderByCodeDataOrderByCodeBillingAddress>
-  fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<GetOrderByCodeDataOrderByCodeBillingAddress>(
-        targetType: 'GetOrderByCodeDataOrderByCodeBillingAddress',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{
-          'fullName',
-          'company',
-          'streetLine1',
-          'streetLine2',
-          'city',
-          'province',
-          'postalCode',
-          'country',
-          'countryCode',
-          'phoneNumber',
-        }.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_fullName = rawMap['fullName'];
-    String? _fullName;
-    if (raw_fullName != null) {
-      _fullName = _boundaryAs<String>(
-        raw_fullName,
-        fullNamePointer,
-        violations,
-      );
-    }
-    final Object? raw_company = rawMap['company'];
-    String? _company;
-    if (raw_company != null) {
-      _company = _boundaryAs<String>(raw_company, companyPointer, violations);
-    }
-    final Object? raw_streetLine1 = rawMap['streetLine1'];
-    String? _streetLine1;
-    if (raw_streetLine1 != null) {
-      _streetLine1 = _boundaryAs<String>(
-        raw_streetLine1,
-        streetLine1Pointer,
-        violations,
-      );
-    }
-    final Object? raw_streetLine2 = rawMap['streetLine2'];
-    String? _streetLine2;
-    if (raw_streetLine2 != null) {
-      _streetLine2 = _boundaryAs<String>(
-        raw_streetLine2,
-        streetLine2Pointer,
-        violations,
-      );
-    }
-    final Object? raw_city = rawMap['city'];
-    String? _city;
-    if (raw_city != null) {
-      _city = _boundaryAs<String>(raw_city, cityPointer, violations);
-    }
-    final Object? raw_province = rawMap['province'];
-    String? _province;
-    if (raw_province != null) {
-      _province = _boundaryAs<String>(
-        raw_province,
-        provincePointer,
-        violations,
-      );
-    }
-    final Object? raw_postalCode = rawMap['postalCode'];
-    String? _postalCode;
-    if (raw_postalCode != null) {
-      _postalCode = _boundaryAs<String>(
-        raw_postalCode,
-        postalCodePointer,
-        violations,
-      );
-    }
-    final Object? raw_country = rawMap['country'];
-    String? _country;
-    if (raw_country != null) {
-      _country = _boundaryAs<String>(raw_country, countryPointer, violations);
-    }
-    final Object? raw_countryCode = rawMap['countryCode'];
-    String? _countryCode;
-    if (raw_countryCode != null) {
-      _countryCode = _boundaryAs<String>(
-        raw_countryCode,
-        countryCodePointer,
-        violations,
-      );
-    }
-    final Object? raw_phoneNumber = rawMap['phoneNumber'];
-    String? _phoneNumber;
-    if (raw_phoneNumber != null) {
-      _phoneNumber = _boundaryAs<String>(
-        raw_phoneNumber,
-        phoneNumberPointer,
-        violations,
-      );
-    }
-    if (violations.isNotEmpty) {
-      return BoundaryErr<GetOrderByCodeDataOrderByCodeBillingAddress>(
-        targetType: 'GetOrderByCodeDataOrderByCodeBillingAddress',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<GetOrderByCodeDataOrderByCodeBillingAddress>(
-      GetOrderByCodeDataOrderByCodeBillingAddress.fromTrusted(
-        fullName: _fullName,
-        company: _company,
-        streetLine1: _streetLine1,
-        streetLine2: _streetLine2,
-        city: _city,
-        province: _province,
-        postalCode: _postalCode,
-        country: _country,
-        countryCode: _countryCode,
-        phoneNumber: _phoneNumber,
-      ),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding GetOrderByCodeDataOrderByCodeBillingAddress',
-      );
-    }
-    final map = <String, Object?>{};
-    final _fullName = this.fullName;
-    if (_fullName != null) {
-      map['fullName'] = _fullName;
-    }
-    final _company = this.company;
-    if (_company != null) {
-      map['company'] = _company;
-    }
-    final _streetLine1 = this.streetLine1;
-    if (_streetLine1 != null) {
-      map['streetLine1'] = _streetLine1;
-    }
-    final _streetLine2 = this.streetLine2;
-    if (_streetLine2 != null) {
-      map['streetLine2'] = _streetLine2;
-    }
-    final _city = this.city;
-    if (_city != null) {
-      map['city'] = _city;
-    }
-    final _province = this.province;
-    if (_province != null) {
-      map['province'] = _province;
-    }
-    final _postalCode = this.postalCode;
-    if (_postalCode != null) {
-      map['postalCode'] = _postalCode;
-    }
-    final _country = this.country;
-    if (_country != null) {
-      map['country'] = _country;
-    }
-    final _countryCode = this.countryCode;
-    if (_countryCode != null) {
-      map['countryCode'] = _countryCode;
-    }
-    final _phoneNumber = this.phoneNumber;
-    if (_phoneNumber != null) {
-      map['phoneNumber'] = _phoneNumber;
-    }
-    return map;
-  }
-
-  static ZorphyBoundaryResult<GetOrderByCodeDataOrderByCodeBillingAddress>
-  fromJson(Map<String, dynamic> json) {
-    return GetOrderByCodeDataOrderByCodeBillingAddress.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [GetOrderByCodeDataOrderByCodeBillingAddress].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>?
-  resolvePath(String pointer) {
-    return switch (pointer) {
-      fullNamePointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
-          path: fullNamePointer,
-          get: (root) => root.fullName,
-          set: (root, value) => root.copyWith(fullName: value as String?),
-        ),
-      companyPointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
-          path: companyPointer,
-          get: (root) => root.company,
-          set: (root, value) => root.copyWith(company: value as String?),
-        ),
-      streetLine1Pointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
-          path: streetLine1Pointer,
-          get: (root) => root.streetLine1,
-          set: (root, value) => root.copyWith(streetLine1: value as String?),
-        ),
-      streetLine2Pointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
-          path: streetLine2Pointer,
-          get: (root) => root.streetLine2,
-          set: (root, value) => root.copyWith(streetLine2: value as String?),
-        ),
-      cityPointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
-          path: cityPointer,
-          get: (root) => root.city,
-          set: (root, value) => root.copyWith(city: value as String?),
-        ),
-      provincePointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
-          path: provincePointer,
-          get: (root) => root.province,
-          set: (root, value) => root.copyWith(province: value as String?),
-        ),
-      postalCodePointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
-          path: postalCodePointer,
-          get: (root) => root.postalCode,
-          set: (root, value) => root.copyWith(postalCode: value as String?),
-        ),
-      countryPointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
-          path: countryPointer,
-          get: (root) => root.country,
-          set: (root, value) => root.copyWith(country: value as String?),
-        ),
-      countryCodePointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
-          path: countryCodePointer,
-          get: (root) => root.countryCode,
-          set: (root, value) => root.copyWith(countryCode: value as String?),
-        ),
-      phoneNumberPointer =>
-        ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
-          path: phoneNumberPointer,
-          get: (root) => root.phoneNumber,
-          set: (root, value) => root.copyWith(phoneNumber: value as String?),
-        ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class GetOrderByCodeDataOrderByCodeBillingAddressCopyWith {
-  GetOrderByCodeDataOrderByCodeBillingAddress call({
-    String? fullName,
-    String? company,
-    String? streetLine1,
-    String? streetLine2,
-    String? city,
-    String? province,
-    String? postalCode,
-    String? country,
-    String? countryCode,
-    String? phoneNumber,
-  });
-}
-
-final class _GetOrderByCodeDataOrderByCodeBillingAddressCopyWith
-    implements GetOrderByCodeDataOrderByCodeBillingAddressCopyWith {
-  const _GetOrderByCodeDataOrderByCodeBillingAddressCopyWith(this._value);
-
-  final GetOrderByCodeDataOrderByCodeBillingAddress _value;
-
-  @override
-  GetOrderByCodeDataOrderByCodeBillingAddress call({
-    Object? fullName = _sentinel,
-    Object? company = _sentinel,
-    Object? streetLine1 = _sentinel,
-    Object? streetLine2 = _sentinel,
-    Object? city = _sentinel,
-    Object? province = _sentinel,
-    Object? postalCode = _sentinel,
-    Object? country = _sentinel,
-    Object? countryCode = _sentinel,
-    Object? phoneNumber = _sentinel,
-  }) {
-    _value;
-    return GetOrderByCodeDataOrderByCodeBillingAddress.fromTrusted(
-      fullName: _zorphyCopyWithIdentical(fullName, _sentinel)
-          ? _value.fullName
-          : fullName as String?,
-      company: _zorphyCopyWithIdentical(company, _sentinel)
-          ? _value.company
-          : company as String?,
-      streetLine1: _zorphyCopyWithIdentical(streetLine1, _sentinel)
-          ? _value.streetLine1
-          : streetLine1 as String?,
-      streetLine2: _zorphyCopyWithIdentical(streetLine2, _sentinel)
-          ? _value.streetLine2
-          : streetLine2 as String?,
-      city: _zorphyCopyWithIdentical(city, _sentinel)
-          ? _value.city
-          : city as String?,
-      province: _zorphyCopyWithIdentical(province, _sentinel)
-          ? _value.province
-          : province as String?,
-      postalCode: _zorphyCopyWithIdentical(postalCode, _sentinel)
-          ? _value.postalCode
-          : postalCode as String?,
-      country: _zorphyCopyWithIdentical(country, _sentinel)
-          ? _value.country
-          : country as String?,
-      countryCode: _zorphyCopyWithIdentical(countryCode, _sentinel)
-          ? _value.countryCode
-          : countryCode as String?,
-      phoneNumber: _zorphyCopyWithIdentical(phoneNumber, _sentinel)
-          ? _value.phoneNumber
-          : phoneNumber as String?,
-    );
-  }
-}
-
-class GetOrderByCodeDataOrderByCodeBillingAddressMockData {
-  GetOrderByCodeDataOrderByCodeBillingAddressMockData._();
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress single({
-    int seed = 0,
-    int depth = 0,
-  }) {
-    return GetOrderByCodeDataOrderByCodeBillingAddress.fromTrusted(
-      fullName: 'fullname-${seed}',
-      company: 'company-${seed}',
-      streetLine1: 'streetline1-${seed}',
-      streetLine2: 'streetline2-${seed}',
-      city: 'city-${seed}',
-      province: 'province-${seed}',
-      postalCode: 'postalcode-${seed}',
-      country: 'country-${seed}',
-      countryCode: 'countrycode-${seed}',
-      phoneNumber: 'phonenumber-${seed}',
-    );
-  }
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress? maybeSingle({
-    int seed = 0,
-    int depth = 0,
-  }) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<GetOrderByCodeDataOrderByCodeBillingAddress> list({
-    int count = 10,
-  }) {
-    return List<GetOrderByCodeDataOrderByCodeBillingAddress>.generate(
-      count,
-      (index) => single(seed: index),
-    );
-  }
-}
-
 final class GetOrderByCodeDataOrderByCodeLines
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   GetOrderByCodeDataOrderByCodeLines.fromTrusted({
@@ -14548,6 +11747,2807 @@ class GetOrderByCodeDataOrderByCodeLinesFulfillmentLinesFulfillmentMockData {
   }
 }
 
+final class GetOrderByCodeVariables
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const GetOrderByCodeVariables.fromTrusted({required this.code});
+
+  final String code;
+
+  static const GetOrderByCodeVariablesLenses lenses =
+      GetOrderByCodeVariablesLenses();
+
+  static const ZorphyValueDescriptor<GetOrderByCodeVariables> descriptor =
+      _GetOrderByCodeVariablesDescriptor._();
+
+  static const String codePointer = '/code';
+
+  GetOrderByCodeVariablesCopyWith get copyWith =>
+      _GetOrderByCodeVariablesCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is GetOrderByCodeVariables && this.code == other.code;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([code]);
+
+  @override
+  String toString() => 'GetOrderByCodeVariables(code: ${code})';
+
+  static ZorphyBoundaryResult<GetOrderByCodeVariables> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<GetOrderByCodeVariables>(
+        targetType: 'GetOrderByCodeVariables',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'code'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_code = rawMap['code'];
+    final String? _code = _boundaryAs<String>(
+      raw_code,
+      codePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<GetOrderByCodeVariables>(
+        targetType: 'GetOrderByCodeVariables',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<GetOrderByCodeVariables>(
+      GetOrderByCodeVariables.fromTrusted(code: _code!),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding GetOrderByCodeVariables',
+      );
+    }
+    final map = <String, Object?>{};
+    map['code'] = this.code;
+    return map;
+  }
+
+  static ZorphyBoundaryResult<GetOrderByCodeVariables> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return GetOrderByCodeVariables.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [GetOrderByCodeVariables].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<GetOrderByCodeVariables, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      codePointer => ZorphyLens<GetOrderByCodeVariables, Object?>(
+        path: codePointer,
+        get: (root) => root.code,
+        set: (root, value) => root.copyWith(code: value as String),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class GetOrderByCodeVariablesCopyWith {
+  GetOrderByCodeVariables call({String? code});
+}
+
+final class _GetOrderByCodeVariablesCopyWith
+    implements GetOrderByCodeVariablesCopyWith {
+  const _GetOrderByCodeVariablesCopyWith(this._value);
+
+  final GetOrderByCodeVariables _value;
+
+  @override
+  GetOrderByCodeVariables call({Object? code}) {
+    _value;
+    return GetOrderByCodeVariables.fromTrusted(
+      code: code == null ? _value.code : code as String,
+    );
+  }
+}
+
+class GetOrderByCodeVariablesMockData {
+  GetOrderByCodeVariablesMockData._();
+
+  static GetOrderByCodeVariables single({int seed = 0, int depth = 0}) {
+    return GetOrderByCodeVariables.fromTrusted(code: 'code-${seed}');
+  }
+
+  static GetOrderByCodeVariables? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<GetOrderByCodeVariables> list({int count = 10}) {
+    return List<GetOrderByCodeVariables>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+final class GetOrderByCodeData
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const GetOrderByCodeData.fromTrusted({this.orderByCode});
+
+  final GetOrderByCodeDataOrderByCode? orderByCode;
+
+  static const GetOrderByCodeDataLenses lenses = GetOrderByCodeDataLenses();
+
+  static const ZorphyValueDescriptor<GetOrderByCodeData> descriptor =
+      _GetOrderByCodeDataDescriptor._();
+
+  static const String orderByCodePointer = '/orderByCode';
+
+  GetOrderByCodeDataCopyWith get copyWith => _GetOrderByCodeDataCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is GetOrderByCodeData && this.orderByCode == other.orderByCode;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([orderByCode]);
+
+  @override
+  String toString() => 'GetOrderByCodeData(orderByCode: ${orderByCode})';
+
+  static ZorphyBoundaryResult<GetOrderByCodeData> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<GetOrderByCodeData>(
+        targetType: 'GetOrderByCodeData',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'orderByCode'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_orderByCode = rawMap['orderByCode'];
+    GetOrderByCodeDataOrderByCode? _orderByCode;
+    if (raw_orderByCode != null) {
+      final map_orderByCode = _boundaryObject(
+        raw_orderByCode,
+        orderByCodePointer,
+        violations,
+      );
+      if (map_orderByCode != null) {
+        GetOrderByCodeDataOrderByCode.fromWire(
+          map_orderByCode,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _orderByCode = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, orderByCodePointer),
+          ),
+        );
+      }
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<GetOrderByCodeData>(
+        targetType: 'GetOrderByCodeData',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<GetOrderByCodeData>(
+      GetOrderByCodeData.fromTrusted(orderByCode: _orderByCode),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding GetOrderByCodeData',
+      );
+    }
+    final map = <String, Object?>{};
+    final _orderByCode = this.orderByCode;
+    if (_orderByCode != null) {
+      map['orderByCode'] = _orderByCode.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<GetOrderByCodeData> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return GetOrderByCodeData.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [GetOrderByCodeData].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<GetOrderByCodeData, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      orderByCodePointer => ZorphyLens<GetOrderByCodeData, Object?>(
+        path: orderByCodePointer,
+        get: (root) => root.orderByCode,
+        set: (root, value) =>
+            root.copyWith(orderByCode: value as GetOrderByCodeDataOrderByCode?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class GetOrderByCodeDataCopyWith {
+  GetOrderByCodeData call({GetOrderByCodeDataOrderByCode? orderByCode});
+}
+
+final class _GetOrderByCodeDataCopyWith implements GetOrderByCodeDataCopyWith {
+  const _GetOrderByCodeDataCopyWith(this._value);
+
+  final GetOrderByCodeData _value;
+
+  @override
+  GetOrderByCodeData call({Object? orderByCode = _sentinel}) {
+    _value;
+    return GetOrderByCodeData.fromTrusted(
+      orderByCode: _zorphyCopyWithIdentical(orderByCode, _sentinel)
+          ? _value.orderByCode
+          : orderByCode as GetOrderByCodeDataOrderByCode?,
+    );
+  }
+}
+
+class GetOrderByCodeDataMockData {
+  GetOrderByCodeDataMockData._();
+
+  static GetOrderByCodeData single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'GetOrderByCodeDataMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return GetOrderByCodeData.fromTrusted(
+      orderByCode: GetOrderByCodeDataOrderByCodeMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
+    );
+  }
+
+  static GetOrderByCodeData? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<GetOrderByCodeData> list({int count = 10}) {
+    return List<GetOrderByCodeData>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+final class GetOrderByCodeDataOrderByCode
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  GetOrderByCodeDataOrderByCode.fromTrusted({
+    required this.id,
+    required this.type,
+    this.orderPlacedAt,
+    required this.code,
+    required this.state,
+    required this.active,
+    required this.createdAt,
+    required this.updatedAt,
+    this.shippingAddress,
+    this.billingAddress,
+    required List<GetOrderByCodeDataOrderByCodeLines> lines,
+    required List<GetOrderByCodeDataOrderByCodeSurcharges> surcharges,
+    required List<GetOrderByCodeDataOrderByCodeDiscounts> discounts,
+    required List<String> couponCodes,
+    required List<GetOrderByCodeDataOrderByCodePromotions> promotions,
+    List<GetOrderByCodeDataOrderByCodePayments>? payments,
+    List<GetOrderByCodeDataOrderByCodeFulfillments>? fulfillments,
+    required this.history,
+    required this.totalQuantity,
+    required this.subTotal,
+    required this.subTotalWithTax,
+    required this.currencyCode,
+    required List<GetOrderByCodeDataOrderByCodeShippingLines> shippingLines,
+    required this.shipping,
+    required this.shippingWithTax,
+    required this.total,
+    required this.totalWithTax,
+    required List<GetOrderByCodeDataOrderByCodeTaxSummary> taxSummary,
+  }) : lines = List<GetOrderByCodeDataOrderByCodeLines>.unmodifiable(lines),
+       surcharges = List<GetOrderByCodeDataOrderByCodeSurcharges>.unmodifiable(
+         surcharges,
+       ),
+       discounts = List<GetOrderByCodeDataOrderByCodeDiscounts>.unmodifiable(
+         discounts,
+       ),
+       couponCodes = List<String>.unmodifiable(couponCodes),
+       promotions = List<GetOrderByCodeDataOrderByCodePromotions>.unmodifiable(
+         promotions,
+       ),
+       payments = payments == null
+           ? null
+           : List<GetOrderByCodeDataOrderByCodePayments>.unmodifiable(payments),
+       fulfillments = fulfillments == null
+           ? null
+           : List<GetOrderByCodeDataOrderByCodeFulfillments>.unmodifiable(
+               fulfillments,
+             ),
+       shippingLines =
+           List<GetOrderByCodeDataOrderByCodeShippingLines>.unmodifiable(
+             shippingLines,
+           ),
+       taxSummary = List<GetOrderByCodeDataOrderByCodeTaxSummary>.unmodifiable(
+         taxSummary,
+       );
+
+  final String id;
+
+  final OrderType type;
+
+  final DateTime? orderPlacedAt;
+
+  final String code;
+
+  final String state;
+
+  final bool active;
+
+  final DateTime createdAt;
+
+  final DateTime updatedAt;
+
+  final GetOrderByCodeDataOrderByCodeShippingAddress? shippingAddress;
+
+  final GetOrderByCodeDataOrderByCodeBillingAddress? billingAddress;
+
+  final List<GetOrderByCodeDataOrderByCodeLines> lines;
+
+  final List<GetOrderByCodeDataOrderByCodeSurcharges> surcharges;
+
+  final List<GetOrderByCodeDataOrderByCodeDiscounts> discounts;
+
+  final List<String> couponCodes;
+
+  final List<GetOrderByCodeDataOrderByCodePromotions> promotions;
+
+  final List<GetOrderByCodeDataOrderByCodePayments>? payments;
+
+  final List<GetOrderByCodeDataOrderByCodeFulfillments>? fulfillments;
+
+  final GetOrderByCodeDataOrderByCodeHistory history;
+
+  final int totalQuantity;
+
+  final double subTotal;
+
+  final double subTotalWithTax;
+
+  final CurrencyCode currencyCode;
+
+  final List<GetOrderByCodeDataOrderByCodeShippingLines> shippingLines;
+
+  final double shipping;
+
+  final double shippingWithTax;
+
+  final double total;
+
+  final double totalWithTax;
+
+  final List<GetOrderByCodeDataOrderByCodeTaxSummary> taxSummary;
+
+  static const GetOrderByCodeDataOrderByCodeLenses lenses =
+      GetOrderByCodeDataOrderByCodeLenses();
+
+  static const ZorphyValueDescriptor<GetOrderByCodeDataOrderByCode> descriptor =
+      _GetOrderByCodeDataOrderByCodeDescriptor._();
+
+  static const String idPointer = '/id';
+
+  static const String typePointer = '/type';
+
+  static const String orderPlacedAtPointer = '/orderPlacedAt';
+
+  static const String codePointer = '/code';
+
+  static const String statePointer = '/state';
+
+  static const String activePointer = '/active';
+
+  static const String createdAtPointer = '/createdAt';
+
+  static const String updatedAtPointer = '/updatedAt';
+
+  static const String shippingAddressPointer = '/shippingAddress';
+
+  static const String billingAddressPointer = '/billingAddress';
+
+  static const String linesPointer = '/lines';
+
+  static const String surchargesPointer = '/surcharges';
+
+  static const String discountsPointer = '/discounts';
+
+  static const String couponCodesPointer = '/couponCodes';
+
+  static const String promotionsPointer = '/promotions';
+
+  static const String paymentsPointer = '/payments';
+
+  static const String fulfillmentsPointer = '/fulfillments';
+
+  static const String historyPointer = '/history';
+
+  static const String totalQuantityPointer = '/totalQuantity';
+
+  static const String subTotalPointer = '/subTotal';
+
+  static const String subTotalWithTaxPointer = '/subTotalWithTax';
+
+  static const String currencyCodePointer = '/currencyCode';
+
+  static const String shippingLinesPointer = '/shippingLines';
+
+  static const String shippingPointer = '/shipping';
+
+  static const String shippingWithTaxPointer = '/shippingWithTax';
+
+  static const String totalPointer = '/total';
+
+  static const String totalWithTaxPointer = '/totalWithTax';
+
+  static const String taxSummaryPointer = '/taxSummary';
+
+  GetOrderByCodeDataOrderByCodeCopyWith get copyWith =>
+      _GetOrderByCodeDataOrderByCodeCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is GetOrderByCodeDataOrderByCode &&
+        this.id == other.id &&
+        this.type == other.type &&
+        this.orderPlacedAt == other.orderPlacedAt &&
+        this.code == other.code &&
+        this.state == other.state &&
+        this.active == other.active &&
+        this.createdAt == other.createdAt &&
+        this.updatedAt == other.updatedAt &&
+        this.shippingAddress == other.shippingAddress &&
+        this.billingAddress == other.billingAddress &&
+        ZorphyCollections.equals(this.lines, other.lines) &&
+        ZorphyCollections.equals(this.surcharges, other.surcharges) &&
+        ZorphyCollections.equals(this.discounts, other.discounts) &&
+        ZorphyCollections.equals(this.couponCodes, other.couponCodes) &&
+        ZorphyCollections.equals(this.promotions, other.promotions) &&
+        ZorphyCollections.equals(this.payments, other.payments) &&
+        ZorphyCollections.equals(this.fulfillments, other.fulfillments) &&
+        this.history == other.history &&
+        this.totalQuantity == other.totalQuantity &&
+        this.subTotal == other.subTotal &&
+        this.subTotalWithTax == other.subTotalWithTax &&
+        this.currencyCode == other.currencyCode &&
+        ZorphyCollections.equals(this.shippingLines, other.shippingLines) &&
+        this.shipping == other.shipping &&
+        this.shippingWithTax == other.shippingWithTax &&
+        this.total == other.total &&
+        this.totalWithTax == other.totalWithTax &&
+        ZorphyCollections.equals(this.taxSummary, other.taxSummary);
+  }
+
+  @override
+  int get hashCode => Object.hashAll([
+    id,
+    type,
+    orderPlacedAt,
+    code,
+    state,
+    active,
+    createdAt,
+    updatedAt,
+    shippingAddress,
+    billingAddress,
+    ZorphyCollections.hash(lines),
+    ZorphyCollections.hash(surcharges),
+    ZorphyCollections.hash(discounts),
+    ZorphyCollections.hash(couponCodes),
+    ZorphyCollections.hash(promotions),
+    ZorphyCollections.hash(payments),
+    ZorphyCollections.hash(fulfillments),
+    history,
+    totalQuantity,
+    subTotal,
+    subTotalWithTax,
+    currencyCode,
+    ZorphyCollections.hash(shippingLines),
+    shipping,
+    shippingWithTax,
+    total,
+    totalWithTax,
+    ZorphyCollections.hash(taxSummary),
+  ]);
+
+  @override
+  String toString() =>
+      'GetOrderByCodeDataOrderByCode(id: ${id}, type: ${type}, orderPlacedAt: ${orderPlacedAt}, code: ${code}, state: ${state}, active: ${active}, createdAt: ${createdAt}, updatedAt: ${updatedAt}, shippingAddress: ${shippingAddress}, billingAddress: ${billingAddress}, lines: ${lines}, surcharges: ${surcharges}, discounts: ${discounts}, couponCodes: ${couponCodes}, promotions: ${promotions}, payments: ${payments}, fulfillments: ${fulfillments}, history: ${history}, totalQuantity: ${totalQuantity}, subTotal: ${subTotal}, subTotalWithTax: ${subTotalWithTax}, currencyCode: ${currencyCode}, shippingLines: ${shippingLines}, shipping: ${shipping}, shippingWithTax: ${shippingWithTax}, total: ${total}, totalWithTax: ${totalWithTax}, taxSummary: ${taxSummary})';
+
+  static ZorphyBoundaryResult<GetOrderByCodeDataOrderByCode> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<GetOrderByCodeDataOrderByCode>(
+        targetType: 'GetOrderByCodeDataOrderByCode',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'id',
+          'type',
+          'orderPlacedAt',
+          'code',
+          'state',
+          'active',
+          'createdAt',
+          'updatedAt',
+          'shippingAddress',
+          'billingAddress',
+          'lines',
+          'surcharges',
+          'discounts',
+          'couponCodes',
+          'promotions',
+          'payments',
+          'fulfillments',
+          'history',
+          'totalQuantity',
+          'subTotal',
+          'subTotalWithTax',
+          'currencyCode',
+          'shippingLines',
+          'shipping',
+          'shippingWithTax',
+          'total',
+          'totalWithTax',
+          'taxSummary',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_id = rawMap['id'];
+    final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
+    final Object? raw_type = rawMap['type'];
+    final OrderType? _type = ZorphyPatchWire.enumByName<OrderType>(
+      OrderType.values,
+      raw_type,
+      typePointer,
+      violations,
+    );
+    final Object? raw_orderPlacedAt = rawMap['orderPlacedAt'];
+    DateTime? _orderPlacedAt;
+    if (raw_orderPlacedAt != null) {
+      _orderPlacedAt = _boundaryDateTime(
+        raw_orderPlacedAt,
+        orderPlacedAtPointer,
+        violations,
+      );
+    }
+    final Object? raw_code = rawMap['code'];
+    final String? _code = _boundaryAs<String>(
+      raw_code,
+      codePointer,
+      violations,
+    );
+    final Object? raw_state = rawMap['state'];
+    final String? _state = _boundaryAs<String>(
+      raw_state,
+      statePointer,
+      violations,
+    );
+    final Object? raw_active = rawMap['active'];
+    final bool? _active = _boundaryAs<bool>(
+      raw_active,
+      activePointer,
+      violations,
+    );
+    final Object? raw_createdAt = rawMap['createdAt'];
+    final DateTime? _createdAt = _boundaryDateTime(
+      raw_createdAt,
+      createdAtPointer,
+      violations,
+    );
+    final Object? raw_updatedAt = rawMap['updatedAt'];
+    final DateTime? _updatedAt = _boundaryDateTime(
+      raw_updatedAt,
+      updatedAtPointer,
+      violations,
+    );
+    final Object? raw_shippingAddress = rawMap['shippingAddress'];
+    GetOrderByCodeDataOrderByCodeShippingAddress? _shippingAddress;
+    if (raw_shippingAddress != null) {
+      final map_shippingAddress = _boundaryObject(
+        raw_shippingAddress,
+        shippingAddressPointer,
+        violations,
+      );
+      if (map_shippingAddress != null) {
+        GetOrderByCodeDataOrderByCodeShippingAddress.fromWire(
+          map_shippingAddress,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _shippingAddress = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, shippingAddressPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_billingAddress = rawMap['billingAddress'];
+    GetOrderByCodeDataOrderByCodeBillingAddress? _billingAddress;
+    if (raw_billingAddress != null) {
+      final map_billingAddress = _boundaryObject(
+        raw_billingAddress,
+        billingAddressPointer,
+        violations,
+      );
+      if (map_billingAddress != null) {
+        GetOrderByCodeDataOrderByCodeBillingAddress.fromWire(
+          map_billingAddress,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _billingAddress = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, billingAddressPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_lines = rawMap['lines'];
+    List<GetOrderByCodeDataOrderByCodeLines>? _lines;
+    final list_lines = _boundaryList(raw_lines, linesPointer, violations);
+    if (list_lines != null) {
+      final decoded_lines = <GetOrderByCodeDataOrderByCodeLines>[];
+      for (var i = 0; i < list_lines.length; i++) {
+        final path_lines = linesPointer + '[$i]';
+        final element_lines = _boundaryObject(
+          list_lines[i],
+          path_lines,
+          violations,
+        );
+        if (element_lines != null) {
+          GetOrderByCodeDataOrderByCodeLines.fromWire(
+            element_lines,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_lines.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_lines),
+            ),
+          );
+        }
+      }
+      _lines = decoded_lines;
+    }
+    final Object? raw_surcharges = rawMap['surcharges'];
+    List<GetOrderByCodeDataOrderByCodeSurcharges>? _surcharges;
+    final list_surcharges = _boundaryList(
+      raw_surcharges,
+      surchargesPointer,
+      violations,
+    );
+    if (list_surcharges != null) {
+      final decoded_surcharges = <GetOrderByCodeDataOrderByCodeSurcharges>[];
+      for (var i = 0; i < list_surcharges.length; i++) {
+        final path_surcharges = surchargesPointer + '[$i]';
+        final element_surcharges = _boundaryObject(
+          list_surcharges[i],
+          path_surcharges,
+          violations,
+        );
+        if (element_surcharges != null) {
+          GetOrderByCodeDataOrderByCodeSurcharges.fromWire(
+            element_surcharges,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_surcharges.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_surcharges),
+            ),
+          );
+        }
+      }
+      _surcharges = decoded_surcharges;
+    }
+    final Object? raw_discounts = rawMap['discounts'];
+    List<GetOrderByCodeDataOrderByCodeDiscounts>? _discounts;
+    final list_discounts = _boundaryList(
+      raw_discounts,
+      discountsPointer,
+      violations,
+    );
+    if (list_discounts != null) {
+      final decoded_discounts = <GetOrderByCodeDataOrderByCodeDiscounts>[];
+      for (var i = 0; i < list_discounts.length; i++) {
+        final path_discounts = discountsPointer + '[$i]';
+        final element_discounts = _boundaryObject(
+          list_discounts[i],
+          path_discounts,
+          violations,
+        );
+        if (element_discounts != null) {
+          GetOrderByCodeDataOrderByCodeDiscounts.fromWire(
+            element_discounts,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_discounts.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_discounts),
+            ),
+          );
+        }
+      }
+      _discounts = decoded_discounts;
+    }
+    final Object? raw_couponCodes = rawMap['couponCodes'];
+    List<String>? _couponCodes;
+    final list_couponCodes = _boundaryList(
+      raw_couponCodes,
+      couponCodesPointer,
+      violations,
+    );
+    if (list_couponCodes != null) {
+      final decoded_couponCodes = <String>[];
+      for (var i = 0; i < list_couponCodes.length; i++) {
+        final path_couponCodes = couponCodesPointer + '[$i]';
+        final element_couponCodes = _boundaryAs<String>(
+          list_couponCodes[i],
+          path_couponCodes,
+          violations,
+        );
+        if (element_couponCodes != null) {
+          decoded_couponCodes.add(element_couponCodes);
+        }
+      }
+      _couponCodes = decoded_couponCodes;
+    }
+    final Object? raw_promotions = rawMap['promotions'];
+    List<GetOrderByCodeDataOrderByCodePromotions>? _promotions;
+    final list_promotions = _boundaryList(
+      raw_promotions,
+      promotionsPointer,
+      violations,
+    );
+    if (list_promotions != null) {
+      final decoded_promotions = <GetOrderByCodeDataOrderByCodePromotions>[];
+      for (var i = 0; i < list_promotions.length; i++) {
+        final path_promotions = promotionsPointer + '[$i]';
+        final element_promotions = _boundaryObject(
+          list_promotions[i],
+          path_promotions,
+          violations,
+        );
+        if (element_promotions != null) {
+          GetOrderByCodeDataOrderByCodePromotions.fromWire(
+            element_promotions,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_promotions.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_promotions),
+            ),
+          );
+        }
+      }
+      _promotions = decoded_promotions;
+    }
+    final Object? raw_payments = rawMap['payments'];
+    List<GetOrderByCodeDataOrderByCodePayments>? _payments;
+    if (raw_payments != null) {
+      final list_payments = _boundaryList(
+        raw_payments,
+        paymentsPointer,
+        violations,
+      );
+      if (list_payments != null) {
+        final decoded_payments = <GetOrderByCodeDataOrderByCodePayments>[];
+        for (var i = 0; i < list_payments.length; i++) {
+          final path_payments = paymentsPointer + '[$i]';
+          final element_payments = _boundaryObject(
+            list_payments[i],
+            path_payments,
+            violations,
+          );
+          if (element_payments != null) {
+            GetOrderByCodeDataOrderByCodePayments.fromWire(
+              element_payments,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_payments.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_payments),
+              ),
+            );
+          }
+        }
+        _payments = decoded_payments;
+      }
+    }
+    final Object? raw_fulfillments = rawMap['fulfillments'];
+    List<GetOrderByCodeDataOrderByCodeFulfillments>? _fulfillments;
+    if (raw_fulfillments != null) {
+      final list_fulfillments = _boundaryList(
+        raw_fulfillments,
+        fulfillmentsPointer,
+        violations,
+      );
+      if (list_fulfillments != null) {
+        final decoded_fulfillments =
+            <GetOrderByCodeDataOrderByCodeFulfillments>[];
+        for (var i = 0; i < list_fulfillments.length; i++) {
+          final path_fulfillments = fulfillmentsPointer + '[$i]';
+          final element_fulfillments = _boundaryObject(
+            list_fulfillments[i],
+            path_fulfillments,
+            violations,
+          );
+          if (element_fulfillments != null) {
+            GetOrderByCodeDataOrderByCodeFulfillments.fromWire(
+              element_fulfillments,
+              mode: mode,
+              depth: depth + 1,
+              maxDepth: maxDepth,
+            ).fold(
+              (value) => decoded_fulfillments.add(value),
+              (error) => violations.addAll(
+                _boundaryPrefix(error.violations, path_fulfillments),
+              ),
+            );
+          }
+        }
+        _fulfillments = decoded_fulfillments;
+      }
+    }
+    final Object? raw_history = rawMap['history'];
+    GetOrderByCodeDataOrderByCodeHistory? _history;
+    final map_history = _boundaryObject(
+      raw_history,
+      historyPointer,
+      violations,
+    );
+    if (map_history != null) {
+      GetOrderByCodeDataOrderByCodeHistory.fromWire(
+        map_history,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _history = value;
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, historyPointer),
+        ),
+      );
+    }
+    final Object? raw_totalQuantity = rawMap['totalQuantity'];
+    final int? _totalQuantity = _boundaryAs<int>(
+      raw_totalQuantity,
+      totalQuantityPointer,
+      violations,
+    );
+    final Object? raw_subTotal = rawMap['subTotal'];
+    final double? _subTotal = _boundaryDouble(
+      raw_subTotal,
+      subTotalPointer,
+      violations,
+    );
+    final Object? raw_subTotalWithTax = rawMap['subTotalWithTax'];
+    final double? _subTotalWithTax = _boundaryDouble(
+      raw_subTotalWithTax,
+      subTotalWithTaxPointer,
+      violations,
+    );
+    final Object? raw_currencyCode = rawMap['currencyCode'];
+    final CurrencyCode? _currencyCode =
+        ZorphyPatchWire.enumByName<CurrencyCode>(
+          CurrencyCode.values,
+          raw_currencyCode,
+          currencyCodePointer,
+          violations,
+        );
+    final Object? raw_shippingLines = rawMap['shippingLines'];
+    List<GetOrderByCodeDataOrderByCodeShippingLines>? _shippingLines;
+    final list_shippingLines = _boundaryList(
+      raw_shippingLines,
+      shippingLinesPointer,
+      violations,
+    );
+    if (list_shippingLines != null) {
+      final decoded_shippingLines =
+          <GetOrderByCodeDataOrderByCodeShippingLines>[];
+      for (var i = 0; i < list_shippingLines.length; i++) {
+        final path_shippingLines = shippingLinesPointer + '[$i]';
+        final element_shippingLines = _boundaryObject(
+          list_shippingLines[i],
+          path_shippingLines,
+          violations,
+        );
+        if (element_shippingLines != null) {
+          GetOrderByCodeDataOrderByCodeShippingLines.fromWire(
+            element_shippingLines,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_shippingLines.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_shippingLines),
+            ),
+          );
+        }
+      }
+      _shippingLines = decoded_shippingLines;
+    }
+    final Object? raw_shipping = rawMap['shipping'];
+    final double? _shipping = _boundaryDouble(
+      raw_shipping,
+      shippingPointer,
+      violations,
+    );
+    final Object? raw_shippingWithTax = rawMap['shippingWithTax'];
+    final double? _shippingWithTax = _boundaryDouble(
+      raw_shippingWithTax,
+      shippingWithTaxPointer,
+      violations,
+    );
+    final Object? raw_total = rawMap['total'];
+    final double? _total = _boundaryDouble(raw_total, totalPointer, violations);
+    final Object? raw_totalWithTax = rawMap['totalWithTax'];
+    final double? _totalWithTax = _boundaryDouble(
+      raw_totalWithTax,
+      totalWithTaxPointer,
+      violations,
+    );
+    final Object? raw_taxSummary = rawMap['taxSummary'];
+    List<GetOrderByCodeDataOrderByCodeTaxSummary>? _taxSummary;
+    final list_taxSummary = _boundaryList(
+      raw_taxSummary,
+      taxSummaryPointer,
+      violations,
+    );
+    if (list_taxSummary != null) {
+      final decoded_taxSummary = <GetOrderByCodeDataOrderByCodeTaxSummary>[];
+      for (var i = 0; i < list_taxSummary.length; i++) {
+        final path_taxSummary = taxSummaryPointer + '[$i]';
+        final element_taxSummary = _boundaryObject(
+          list_taxSummary[i],
+          path_taxSummary,
+          violations,
+        );
+        if (element_taxSummary != null) {
+          GetOrderByCodeDataOrderByCodeTaxSummary.fromWire(
+            element_taxSummary,
+            mode: mode,
+            depth: depth + 1,
+            maxDepth: maxDepth,
+          ).fold(
+            (value) => decoded_taxSummary.add(value),
+            (error) => violations.addAll(
+              _boundaryPrefix(error.violations, path_taxSummary),
+            ),
+          );
+        }
+      }
+      _taxSummary = decoded_taxSummary;
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<GetOrderByCodeDataOrderByCode>(
+        targetType: 'GetOrderByCodeDataOrderByCode',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<GetOrderByCodeDataOrderByCode>(
+      GetOrderByCodeDataOrderByCode.fromTrusted(
+        id: _id!,
+        type: _type!,
+        orderPlacedAt: _orderPlacedAt,
+        code: _code!,
+        state: _state!,
+        active: _active!,
+        createdAt: _createdAt!,
+        updatedAt: _updatedAt!,
+        shippingAddress: _shippingAddress,
+        billingAddress: _billingAddress,
+        lines: _lines!,
+        surcharges: _surcharges!,
+        discounts: _discounts!,
+        couponCodes: _couponCodes!,
+        promotions: _promotions!,
+        payments: _payments,
+        fulfillments: _fulfillments,
+        history: _history!,
+        totalQuantity: _totalQuantity!,
+        subTotal: _subTotal!,
+        subTotalWithTax: _subTotalWithTax!,
+        currencyCode: _currencyCode!,
+        shippingLines: _shippingLines!,
+        shipping: _shipping!,
+        shippingWithTax: _shippingWithTax!,
+        total: _total!,
+        totalWithTax: _totalWithTax!,
+        taxSummary: _taxSummary!,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding GetOrderByCodeDataOrderByCode',
+      );
+    }
+    final map = <String, Object?>{};
+    map['id'] = this.id;
+    map['type'] = this.type.name;
+    final _orderPlacedAt = this.orderPlacedAt;
+    if (_orderPlacedAt != null) {
+      map['orderPlacedAt'] = _orderPlacedAt.toIso8601String();
+    }
+    map['code'] = this.code;
+    map['state'] = this.state;
+    map['active'] = this.active;
+    map['createdAt'] = this.createdAt.toIso8601String();
+    map['updatedAt'] = this.updatedAt.toIso8601String();
+    final _shippingAddress = this.shippingAddress;
+    if (_shippingAddress != null) {
+      map['shippingAddress'] = _shippingAddress.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _billingAddress = this.billingAddress;
+    if (_billingAddress != null) {
+      map['billingAddress'] = _billingAddress.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    map['lines'] = this.lines
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['surcharges'] = this.surcharges
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['discounts'] = this.discounts
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['couponCodes'] = this.couponCodes;
+    map['promotions'] = this.promotions
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    final _payments = this.payments;
+    if (_payments != null) {
+      map['payments'] = _payments
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    final _fulfillments = this.fulfillments;
+    if (_fulfillments != null) {
+      map['fulfillments'] = _fulfillments
+          .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+          .toList();
+    }
+    map['history'] = this.history.toWire(depth: depth + 1, maxDepth: maxDepth);
+    map['totalQuantity'] = this.totalQuantity;
+    map['subTotal'] = this.subTotal;
+    map['subTotalWithTax'] = this.subTotalWithTax;
+    map['currencyCode'] = this.currencyCode.name;
+    map['shippingLines'] = this.shippingLines
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    map['shipping'] = this.shipping;
+    map['shippingWithTax'] = this.shippingWithTax;
+    map['total'] = this.total;
+    map['totalWithTax'] = this.totalWithTax;
+    map['taxSummary'] = this.taxSummary
+        .map((e) => e.toWire(depth: depth + 1, maxDepth: maxDepth))
+        .toList();
+    return map;
+  }
+
+  static ZorphyBoundaryResult<GetOrderByCodeDataOrderByCode> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return GetOrderByCodeDataOrderByCode.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [GetOrderByCodeDataOrderByCode].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>? resolvePath(
+    String pointer,
+  ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/history/')) {
+        final nested = GetOrderByCodeDataOrderByCodeHistory.resolvePath(
+          remainder,
+        );
+        if (nested == null) return null;
+        return ZorphyLens<
+              GetOrderByCodeDataOrderByCode,
+              GetOrderByCodeDataOrderByCodeHistory
+            >(
+              path: historyPointer,
+              get: (root) => root.history,
+              set: (root, value) => root.copyWith(history: value),
+            )
+            .then(nested);
+      }
+    }
+    return switch (pointer) {
+      idPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String),
+      ),
+      typePointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: typePointer,
+        get: (root) => root.type,
+        set: (root, value) => root.copyWith(type: value as OrderType),
+      ),
+      orderPlacedAtPointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+          path: orderPlacedAtPointer,
+          get: (root) => root.orderPlacedAt,
+          set: (root, value) =>
+              root.copyWith(orderPlacedAt: value as DateTime?),
+        ),
+      codePointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: codePointer,
+        get: (root) => root.code,
+        set: (root, value) => root.copyWith(code: value as String),
+      ),
+      statePointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: statePointer,
+        get: (root) => root.state,
+        set: (root, value) => root.copyWith(state: value as String),
+      ),
+      activePointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: activePointer,
+        get: (root) => root.active,
+        set: (root, value) => root.copyWith(active: value as bool),
+      ),
+      createdAtPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: createdAtPointer,
+        get: (root) => root.createdAt,
+        set: (root, value) => root.copyWith(createdAt: value as DateTime),
+      ),
+      updatedAtPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: updatedAtPointer,
+        get: (root) => root.updatedAt,
+        set: (root, value) => root.copyWith(updatedAt: value as DateTime),
+      ),
+      shippingAddressPointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+          path: shippingAddressPointer,
+          get: (root) => root.shippingAddress,
+          set: (root, value) => root.copyWith(
+            shippingAddress:
+                value as GetOrderByCodeDataOrderByCodeShippingAddress?,
+          ),
+        ),
+      billingAddressPointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+          path: billingAddressPointer,
+          get: (root) => root.billingAddress,
+          set: (root, value) => root.copyWith(
+            billingAddress:
+                value as GetOrderByCodeDataOrderByCodeBillingAddress?,
+          ),
+        ),
+      linesPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: linesPointer,
+        get: (root) => root.lines,
+        set: (root, value) => root.copyWith(
+          lines: value as List<GetOrderByCodeDataOrderByCodeLines>,
+        ),
+      ),
+      surchargesPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: surchargesPointer,
+        get: (root) => root.surcharges,
+        set: (root, value) => root.copyWith(
+          surcharges: value as List<GetOrderByCodeDataOrderByCodeSurcharges>,
+        ),
+      ),
+      discountsPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: discountsPointer,
+        get: (root) => root.discounts,
+        set: (root, value) => root.copyWith(
+          discounts: value as List<GetOrderByCodeDataOrderByCodeDiscounts>,
+        ),
+      ),
+      couponCodesPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: couponCodesPointer,
+        get: (root) => root.couponCodes,
+        set: (root, value) => root.copyWith(couponCodes: value as List<String>),
+      ),
+      promotionsPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: promotionsPointer,
+        get: (root) => root.promotions,
+        set: (root, value) => root.copyWith(
+          promotions: value as List<GetOrderByCodeDataOrderByCodePromotions>,
+        ),
+      ),
+      paymentsPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: paymentsPointer,
+        get: (root) => root.payments,
+        set: (root, value) => root.copyWith(
+          payments: value as List<GetOrderByCodeDataOrderByCodePayments>?,
+        ),
+      ),
+      fulfillmentsPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: fulfillmentsPointer,
+        get: (root) => root.fulfillments,
+        set: (root, value) => root.copyWith(
+          fulfillments:
+              value as List<GetOrderByCodeDataOrderByCodeFulfillments>?,
+        ),
+      ),
+      historyPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: historyPointer,
+        get: (root) => root.history,
+        set: (root, value) => root.copyWith(
+          history: value as GetOrderByCodeDataOrderByCodeHistory,
+        ),
+      ),
+      totalQuantityPointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+          path: totalQuantityPointer,
+          get: (root) => root.totalQuantity,
+          set: (root, value) => root.copyWith(totalQuantity: value as int),
+        ),
+      subTotalPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: subTotalPointer,
+        get: (root) => root.subTotal,
+        set: (root, value) => root.copyWith(subTotal: value as double),
+      ),
+      subTotalWithTaxPointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+          path: subTotalWithTaxPointer,
+          get: (root) => root.subTotalWithTax,
+          set: (root, value) => root.copyWith(subTotalWithTax: value as double),
+        ),
+      currencyCodePointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: currencyCodePointer,
+        get: (root) => root.currencyCode,
+        set: (root, value) =>
+            root.copyWith(currencyCode: value as CurrencyCode),
+      ),
+      shippingLinesPointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+          path: shippingLinesPointer,
+          get: (root) => root.shippingLines,
+          set: (root, value) => root.copyWith(
+            shippingLines:
+                value as List<GetOrderByCodeDataOrderByCodeShippingLines>,
+          ),
+        ),
+      shippingPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: shippingPointer,
+        get: (root) => root.shipping,
+        set: (root, value) => root.copyWith(shipping: value as double),
+      ),
+      shippingWithTaxPointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+          path: shippingWithTaxPointer,
+          get: (root) => root.shippingWithTax,
+          set: (root, value) => root.copyWith(shippingWithTax: value as double),
+        ),
+      totalPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: totalPointer,
+        get: (root) => root.total,
+        set: (root, value) => root.copyWith(total: value as double),
+      ),
+      totalWithTaxPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: totalWithTaxPointer,
+        get: (root) => root.totalWithTax,
+        set: (root, value) => root.copyWith(totalWithTax: value as double),
+      ),
+      taxSummaryPointer => ZorphyLens<GetOrderByCodeDataOrderByCode, Object?>(
+        path: taxSummaryPointer,
+        get: (root) => root.taxSummary,
+        set: (root, value) => root.copyWith(
+          taxSummary: value as List<GetOrderByCodeDataOrderByCodeTaxSummary>,
+        ),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class GetOrderByCodeDataOrderByCodeCopyWith {
+  GetOrderByCodeDataOrderByCode call({
+    String? id,
+    OrderType? type,
+    DateTime? orderPlacedAt,
+    String? code,
+    String? state,
+    bool? active,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    GetOrderByCodeDataOrderByCodeShippingAddress? shippingAddress,
+    GetOrderByCodeDataOrderByCodeBillingAddress? billingAddress,
+    List<GetOrderByCodeDataOrderByCodeLines>? lines,
+    List<GetOrderByCodeDataOrderByCodeSurcharges>? surcharges,
+    List<GetOrderByCodeDataOrderByCodeDiscounts>? discounts,
+    List<String>? couponCodes,
+    List<GetOrderByCodeDataOrderByCodePromotions>? promotions,
+    List<GetOrderByCodeDataOrderByCodePayments>? payments,
+    List<GetOrderByCodeDataOrderByCodeFulfillments>? fulfillments,
+    GetOrderByCodeDataOrderByCodeHistory? history,
+    int? totalQuantity,
+    double? subTotal,
+    double? subTotalWithTax,
+    CurrencyCode? currencyCode,
+    List<GetOrderByCodeDataOrderByCodeShippingLines>? shippingLines,
+    double? shipping,
+    double? shippingWithTax,
+    double? total,
+    double? totalWithTax,
+    List<GetOrderByCodeDataOrderByCodeTaxSummary>? taxSummary,
+  });
+}
+
+final class _GetOrderByCodeDataOrderByCodeCopyWith
+    implements GetOrderByCodeDataOrderByCodeCopyWith {
+  const _GetOrderByCodeDataOrderByCodeCopyWith(this._value);
+
+  final GetOrderByCodeDataOrderByCode _value;
+
+  @override
+  GetOrderByCodeDataOrderByCode call({
+    Object? id,
+    Object? type,
+    Object? orderPlacedAt = _sentinel,
+    Object? code,
+    Object? state,
+    Object? active,
+    Object? createdAt,
+    Object? updatedAt,
+    Object? shippingAddress = _sentinel,
+    Object? billingAddress = _sentinel,
+    Object? lines,
+    Object? surcharges,
+    Object? discounts,
+    Object? couponCodes,
+    Object? promotions,
+    Object? payments = _sentinel,
+    Object? fulfillments = _sentinel,
+    Object? history,
+    Object? totalQuantity,
+    Object? subTotal,
+    Object? subTotalWithTax,
+    Object? currencyCode,
+    Object? shippingLines,
+    Object? shipping,
+    Object? shippingWithTax,
+    Object? total,
+    Object? totalWithTax,
+    Object? taxSummary,
+  }) {
+    _value;
+    return GetOrderByCodeDataOrderByCode.fromTrusted(
+      id: id == null ? _value.id : id as String,
+      type: type == null ? _value.type : type as OrderType,
+      orderPlacedAt: _zorphyCopyWithIdentical(orderPlacedAt, _sentinel)
+          ? _value.orderPlacedAt
+          : orderPlacedAt as DateTime?,
+      code: code == null ? _value.code : code as String,
+      state: state == null ? _value.state : state as String,
+      active: active == null ? _value.active : active as bool,
+      createdAt: createdAt == null ? _value.createdAt : createdAt as DateTime,
+      updatedAt: updatedAt == null ? _value.updatedAt : updatedAt as DateTime,
+      shippingAddress: _zorphyCopyWithIdentical(shippingAddress, _sentinel)
+          ? _value.shippingAddress
+          : shippingAddress as GetOrderByCodeDataOrderByCodeShippingAddress?,
+      billingAddress: _zorphyCopyWithIdentical(billingAddress, _sentinel)
+          ? _value.billingAddress
+          : billingAddress as GetOrderByCodeDataOrderByCodeBillingAddress?,
+      lines: lines == null
+          ? _value.lines
+          : lines as List<GetOrderByCodeDataOrderByCodeLines>,
+      surcharges: surcharges == null
+          ? _value.surcharges
+          : surcharges as List<GetOrderByCodeDataOrderByCodeSurcharges>,
+      discounts: discounts == null
+          ? _value.discounts
+          : discounts as List<GetOrderByCodeDataOrderByCodeDiscounts>,
+      couponCodes: couponCodes == null
+          ? _value.couponCodes
+          : couponCodes as List<String>,
+      promotions: promotions == null
+          ? _value.promotions
+          : promotions as List<GetOrderByCodeDataOrderByCodePromotions>,
+      payments: _zorphyCopyWithIdentical(payments, _sentinel)
+          ? _value.payments
+          : payments as List<GetOrderByCodeDataOrderByCodePayments>?,
+      fulfillments: _zorphyCopyWithIdentical(fulfillments, _sentinel)
+          ? _value.fulfillments
+          : fulfillments as List<GetOrderByCodeDataOrderByCodeFulfillments>?,
+      history: history == null
+          ? _value.history
+          : history as GetOrderByCodeDataOrderByCodeHistory,
+      totalQuantity: totalQuantity == null
+          ? _value.totalQuantity
+          : totalQuantity as int,
+      subTotal: subTotal == null ? _value.subTotal : subTotal as double,
+      subTotalWithTax: subTotalWithTax == null
+          ? _value.subTotalWithTax
+          : subTotalWithTax as double,
+      currencyCode: currencyCode == null
+          ? _value.currencyCode
+          : currencyCode as CurrencyCode,
+      shippingLines: shippingLines == null
+          ? _value.shippingLines
+          : shippingLines as List<GetOrderByCodeDataOrderByCodeShippingLines>,
+      shipping: shipping == null ? _value.shipping : shipping as double,
+      shippingWithTax: shippingWithTax == null
+          ? _value.shippingWithTax
+          : shippingWithTax as double,
+      total: total == null ? _value.total : total as double,
+      totalWithTax: totalWithTax == null
+          ? _value.totalWithTax
+          : totalWithTax as double,
+      taxSummary: taxSummary == null
+          ? _value.taxSummary
+          : taxSummary as List<GetOrderByCodeDataOrderByCodeTaxSummary>,
+    );
+  }
+}
+
+class GetOrderByCodeDataOrderByCodeMockData {
+  GetOrderByCodeDataOrderByCodeMockData._();
+
+  static GetOrderByCodeDataOrderByCode single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'GetOrderByCodeDataOrderByCodeMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return GetOrderByCodeDataOrderByCode.fromTrusted(
+      id: 'id-${seed}',
+      type: OrderType.values[seed % OrderType.values.length],
+      orderPlacedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 126)),
+      code: 'code-${seed}',
+      state: 'state-${seed}',
+      active: seed.isEven,
+      createdAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 299)),
+      updatedAt: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 334)),
+      shippingAddress:
+          GetOrderByCodeDataOrderByCodeShippingAddressMockData.maybeSingle(
+            seed: seed,
+            depth: depth + 1,
+          ),
+      billingAddress:
+          GetOrderByCodeDataOrderByCodeBillingAddressMockData.maybeSingle(
+            seed: seed,
+            depth: depth + 1,
+          ),
+      lines: [
+        ?GetOrderByCodeDataOrderByCodeLinesMockData.maybeSingle(
+          seed: seed,
+          depth: depth + 1,
+        ),
+      ],
+      surcharges: [
+        ?GetOrderByCodeDataOrderByCodeSurchargesMockData.maybeSingle(
+          seed: seed,
+          depth: depth + 1,
+        ),
+      ],
+      discounts: [
+        ?GetOrderByCodeDataOrderByCodeDiscountsMockData.maybeSingle(
+          seed: seed,
+          depth: depth + 1,
+        ),
+      ],
+      couponCodes: ['couponcodes-${seed}'],
+      promotions: [
+        ?GetOrderByCodeDataOrderByCodePromotionsMockData.maybeSingle(
+          seed: seed,
+          depth: depth + 1,
+        ),
+      ],
+      payments: [
+        ?GetOrderByCodeDataOrderByCodePaymentsMockData.maybeSingle(
+          seed: seed,
+          depth: depth + 1,
+        ),
+      ],
+      fulfillments: [
+        ?GetOrderByCodeDataOrderByCodeFulfillmentsMockData.maybeSingle(
+          seed: seed,
+          depth: depth + 1,
+        ),
+      ],
+      history: GetOrderByCodeDataOrderByCodeHistoryMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      totalQuantity: seed % 97 + 151,
+      subTotal: (seed % 97 + 396).toDouble() + 0.5,
+      subTotalWithTax: (seed % 97 + 609).toDouble() + 0.5,
+      currencyCode: CurrencyCode.values[seed % CurrencyCode.values.length],
+      shippingLines: [
+        ?GetOrderByCodeDataOrderByCodeShippingLinesMockData.maybeSingle(
+          seed: seed,
+          depth: depth + 1,
+        ),
+      ],
+      shipping: (seed % 97 + 806).toDouble() + 0.5,
+      shippingWithTax: (seed % 97 + 119).toDouble() + 0.5,
+      total: (seed % 97 + 828).toDouble() + 0.5,
+      totalWithTax: (seed % 97 + 561).toDouble() + 0.5,
+      taxSummary: [
+        ?GetOrderByCodeDataOrderByCodeTaxSummaryMockData.maybeSingle(
+          seed: seed,
+          depth: depth + 1,
+        ),
+      ],
+    );
+  }
+
+  static GetOrderByCodeDataOrderByCode? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<GetOrderByCodeDataOrderByCode> list({int count = 10}) {
+    return List<GetOrderByCodeDataOrderByCode>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+final class GetOrderByCodeDataOrderByCodeShippingAddress
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const GetOrderByCodeDataOrderByCodeShippingAddress.fromTrusted({
+    this.fullName,
+    this.company,
+    this.streetLine1,
+    this.streetLine2,
+    this.city,
+    this.province,
+    this.postalCode,
+    this.country,
+    this.countryCode,
+    this.phoneNumber,
+  });
+
+  final String? fullName;
+
+  final String? company;
+
+  final String? streetLine1;
+
+  final String? streetLine2;
+
+  final String? city;
+
+  final String? province;
+
+  final String? postalCode;
+
+  final String? country;
+
+  final String? countryCode;
+
+  final String? phoneNumber;
+
+  static const GetOrderByCodeDataOrderByCodeShippingAddressLenses lenses =
+      GetOrderByCodeDataOrderByCodeShippingAddressLenses();
+
+  static const ZorphyValueDescriptor<
+    GetOrderByCodeDataOrderByCodeShippingAddress
+  >
+  descriptor = _GetOrderByCodeDataOrderByCodeShippingAddressDescriptor._();
+
+  static const String fullNamePointer = '/fullName';
+
+  static const String companyPointer = '/company';
+
+  static const String streetLine1Pointer = '/streetLine1';
+
+  static const String streetLine2Pointer = '/streetLine2';
+
+  static const String cityPointer = '/city';
+
+  static const String provincePointer = '/province';
+
+  static const String postalCodePointer = '/postalCode';
+
+  static const String countryPointer = '/country';
+
+  static const String countryCodePointer = '/countryCode';
+
+  static const String phoneNumberPointer = '/phoneNumber';
+
+  GetOrderByCodeDataOrderByCodeShippingAddressCopyWith get copyWith =>
+      _GetOrderByCodeDataOrderByCodeShippingAddressCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is GetOrderByCodeDataOrderByCodeShippingAddress &&
+        this.fullName == other.fullName &&
+        this.company == other.company &&
+        this.streetLine1 == other.streetLine1 &&
+        this.streetLine2 == other.streetLine2 &&
+        this.city == other.city &&
+        this.province == other.province &&
+        this.postalCode == other.postalCode &&
+        this.country == other.country &&
+        this.countryCode == other.countryCode &&
+        this.phoneNumber == other.phoneNumber;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([
+    fullName,
+    company,
+    streetLine1,
+    streetLine2,
+    city,
+    province,
+    postalCode,
+    country,
+    countryCode,
+    phoneNumber,
+  ]);
+
+  @override
+  String toString() =>
+      'GetOrderByCodeDataOrderByCodeShippingAddress(fullName: ${fullName}, company: ${company}, streetLine1: ${streetLine1}, streetLine2: ${streetLine2}, city: ${city}, province: ${province}, postalCode: ${postalCode}, country: ${country}, countryCode: ${countryCode}, phoneNumber: ${phoneNumber})';
+
+  static ZorphyBoundaryResult<GetOrderByCodeDataOrderByCodeShippingAddress>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<GetOrderByCodeDataOrderByCodeShippingAddress>(
+        targetType: 'GetOrderByCodeDataOrderByCodeShippingAddress',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'fullName',
+          'company',
+          'streetLine1',
+          'streetLine2',
+          'city',
+          'province',
+          'postalCode',
+          'country',
+          'countryCode',
+          'phoneNumber',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_fullName = rawMap['fullName'];
+    String? _fullName;
+    if (raw_fullName != null) {
+      _fullName = _boundaryAs<String>(
+        raw_fullName,
+        fullNamePointer,
+        violations,
+      );
+    }
+    final Object? raw_company = rawMap['company'];
+    String? _company;
+    if (raw_company != null) {
+      _company = _boundaryAs<String>(raw_company, companyPointer, violations);
+    }
+    final Object? raw_streetLine1 = rawMap['streetLine1'];
+    String? _streetLine1;
+    if (raw_streetLine1 != null) {
+      _streetLine1 = _boundaryAs<String>(
+        raw_streetLine1,
+        streetLine1Pointer,
+        violations,
+      );
+    }
+    final Object? raw_streetLine2 = rawMap['streetLine2'];
+    String? _streetLine2;
+    if (raw_streetLine2 != null) {
+      _streetLine2 = _boundaryAs<String>(
+        raw_streetLine2,
+        streetLine2Pointer,
+        violations,
+      );
+    }
+    final Object? raw_city = rawMap['city'];
+    String? _city;
+    if (raw_city != null) {
+      _city = _boundaryAs<String>(raw_city, cityPointer, violations);
+    }
+    final Object? raw_province = rawMap['province'];
+    String? _province;
+    if (raw_province != null) {
+      _province = _boundaryAs<String>(
+        raw_province,
+        provincePointer,
+        violations,
+      );
+    }
+    final Object? raw_postalCode = rawMap['postalCode'];
+    String? _postalCode;
+    if (raw_postalCode != null) {
+      _postalCode = _boundaryAs<String>(
+        raw_postalCode,
+        postalCodePointer,
+        violations,
+      );
+    }
+    final Object? raw_country = rawMap['country'];
+    String? _country;
+    if (raw_country != null) {
+      _country = _boundaryAs<String>(raw_country, countryPointer, violations);
+    }
+    final Object? raw_countryCode = rawMap['countryCode'];
+    String? _countryCode;
+    if (raw_countryCode != null) {
+      _countryCode = _boundaryAs<String>(
+        raw_countryCode,
+        countryCodePointer,
+        violations,
+      );
+    }
+    final Object? raw_phoneNumber = rawMap['phoneNumber'];
+    String? _phoneNumber;
+    if (raw_phoneNumber != null) {
+      _phoneNumber = _boundaryAs<String>(
+        raw_phoneNumber,
+        phoneNumberPointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<GetOrderByCodeDataOrderByCodeShippingAddress>(
+        targetType: 'GetOrderByCodeDataOrderByCodeShippingAddress',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<GetOrderByCodeDataOrderByCodeShippingAddress>(
+      GetOrderByCodeDataOrderByCodeShippingAddress.fromTrusted(
+        fullName: _fullName,
+        company: _company,
+        streetLine1: _streetLine1,
+        streetLine2: _streetLine2,
+        city: _city,
+        province: _province,
+        postalCode: _postalCode,
+        country: _country,
+        countryCode: _countryCode,
+        phoneNumber: _phoneNumber,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding GetOrderByCodeDataOrderByCodeShippingAddress',
+      );
+    }
+    final map = <String, Object?>{};
+    final _fullName = this.fullName;
+    if (_fullName != null) {
+      map['fullName'] = _fullName;
+    }
+    final _company = this.company;
+    if (_company != null) {
+      map['company'] = _company;
+    }
+    final _streetLine1 = this.streetLine1;
+    if (_streetLine1 != null) {
+      map['streetLine1'] = _streetLine1;
+    }
+    final _streetLine2 = this.streetLine2;
+    if (_streetLine2 != null) {
+      map['streetLine2'] = _streetLine2;
+    }
+    final _city = this.city;
+    if (_city != null) {
+      map['city'] = _city;
+    }
+    final _province = this.province;
+    if (_province != null) {
+      map['province'] = _province;
+    }
+    final _postalCode = this.postalCode;
+    if (_postalCode != null) {
+      map['postalCode'] = _postalCode;
+    }
+    final _country = this.country;
+    if (_country != null) {
+      map['country'] = _country;
+    }
+    final _countryCode = this.countryCode;
+    if (_countryCode != null) {
+      map['countryCode'] = _countryCode;
+    }
+    final _phoneNumber = this.phoneNumber;
+    if (_phoneNumber != null) {
+      map['phoneNumber'] = _phoneNumber;
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<GetOrderByCodeDataOrderByCodeShippingAddress>
+  fromJson(Map<String, dynamic> json) {
+    return GetOrderByCodeDataOrderByCodeShippingAddress.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [GetOrderByCodeDataOrderByCodeShippingAddress].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>?
+  resolvePath(String pointer) {
+    return switch (pointer) {
+      fullNamePointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
+          path: fullNamePointer,
+          get: (root) => root.fullName,
+          set: (root, value) => root.copyWith(fullName: value as String?),
+        ),
+      companyPointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
+          path: companyPointer,
+          get: (root) => root.company,
+          set: (root, value) => root.copyWith(company: value as String?),
+        ),
+      streetLine1Pointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
+          path: streetLine1Pointer,
+          get: (root) => root.streetLine1,
+          set: (root, value) => root.copyWith(streetLine1: value as String?),
+        ),
+      streetLine2Pointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
+          path: streetLine2Pointer,
+          get: (root) => root.streetLine2,
+          set: (root, value) => root.copyWith(streetLine2: value as String?),
+        ),
+      cityPointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
+          path: cityPointer,
+          get: (root) => root.city,
+          set: (root, value) => root.copyWith(city: value as String?),
+        ),
+      provincePointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
+          path: provincePointer,
+          get: (root) => root.province,
+          set: (root, value) => root.copyWith(province: value as String?),
+        ),
+      postalCodePointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
+          path: postalCodePointer,
+          get: (root) => root.postalCode,
+          set: (root, value) => root.copyWith(postalCode: value as String?),
+        ),
+      countryPointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
+          path: countryPointer,
+          get: (root) => root.country,
+          set: (root, value) => root.copyWith(country: value as String?),
+        ),
+      countryCodePointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
+          path: countryCodePointer,
+          get: (root) => root.countryCode,
+          set: (root, value) => root.copyWith(countryCode: value as String?),
+        ),
+      phoneNumberPointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
+          path: phoneNumberPointer,
+          get: (root) => root.phoneNumber,
+          set: (root, value) => root.copyWith(phoneNumber: value as String?),
+        ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class GetOrderByCodeDataOrderByCodeShippingAddressCopyWith {
+  GetOrderByCodeDataOrderByCodeShippingAddress call({
+    String? fullName,
+    String? company,
+    String? streetLine1,
+    String? streetLine2,
+    String? city,
+    String? province,
+    String? postalCode,
+    String? country,
+    String? countryCode,
+    String? phoneNumber,
+  });
+}
+
+final class _GetOrderByCodeDataOrderByCodeShippingAddressCopyWith
+    implements GetOrderByCodeDataOrderByCodeShippingAddressCopyWith {
+  const _GetOrderByCodeDataOrderByCodeShippingAddressCopyWith(this._value);
+
+  final GetOrderByCodeDataOrderByCodeShippingAddress _value;
+
+  @override
+  GetOrderByCodeDataOrderByCodeShippingAddress call({
+    Object? fullName = _sentinel,
+    Object? company = _sentinel,
+    Object? streetLine1 = _sentinel,
+    Object? streetLine2 = _sentinel,
+    Object? city = _sentinel,
+    Object? province = _sentinel,
+    Object? postalCode = _sentinel,
+    Object? country = _sentinel,
+    Object? countryCode = _sentinel,
+    Object? phoneNumber = _sentinel,
+  }) {
+    _value;
+    return GetOrderByCodeDataOrderByCodeShippingAddress.fromTrusted(
+      fullName: _zorphyCopyWithIdentical(fullName, _sentinel)
+          ? _value.fullName
+          : fullName as String?,
+      company: _zorphyCopyWithIdentical(company, _sentinel)
+          ? _value.company
+          : company as String?,
+      streetLine1: _zorphyCopyWithIdentical(streetLine1, _sentinel)
+          ? _value.streetLine1
+          : streetLine1 as String?,
+      streetLine2: _zorphyCopyWithIdentical(streetLine2, _sentinel)
+          ? _value.streetLine2
+          : streetLine2 as String?,
+      city: _zorphyCopyWithIdentical(city, _sentinel)
+          ? _value.city
+          : city as String?,
+      province: _zorphyCopyWithIdentical(province, _sentinel)
+          ? _value.province
+          : province as String?,
+      postalCode: _zorphyCopyWithIdentical(postalCode, _sentinel)
+          ? _value.postalCode
+          : postalCode as String?,
+      country: _zorphyCopyWithIdentical(country, _sentinel)
+          ? _value.country
+          : country as String?,
+      countryCode: _zorphyCopyWithIdentical(countryCode, _sentinel)
+          ? _value.countryCode
+          : countryCode as String?,
+      phoneNumber: _zorphyCopyWithIdentical(phoneNumber, _sentinel)
+          ? _value.phoneNumber
+          : phoneNumber as String?,
+    );
+  }
+}
+
+class GetOrderByCodeDataOrderByCodeShippingAddressMockData {
+  GetOrderByCodeDataOrderByCodeShippingAddressMockData._();
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress single({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    return GetOrderByCodeDataOrderByCodeShippingAddress.fromTrusted(
+      fullName: 'fullname-${seed}',
+      company: 'company-${seed}',
+      streetLine1: 'streetline1-${seed}',
+      streetLine2: 'streetline2-${seed}',
+      city: 'city-${seed}',
+      province: 'province-${seed}',
+      postalCode: 'postalcode-${seed}',
+      country: 'country-${seed}',
+      countryCode: 'countrycode-${seed}',
+      phoneNumber: 'phonenumber-${seed}',
+    );
+  }
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<GetOrderByCodeDataOrderByCodeShippingAddress> list({
+    int count = 10,
+  }) {
+    return List<GetOrderByCodeDataOrderByCodeShippingAddress>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+final class GetOrderByCodeDataOrderByCodeBillingAddress
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const GetOrderByCodeDataOrderByCodeBillingAddress.fromTrusted({
+    this.fullName,
+    this.company,
+    this.streetLine1,
+    this.streetLine2,
+    this.city,
+    this.province,
+    this.postalCode,
+    this.country,
+    this.countryCode,
+    this.phoneNumber,
+  });
+
+  final String? fullName;
+
+  final String? company;
+
+  final String? streetLine1;
+
+  final String? streetLine2;
+
+  final String? city;
+
+  final String? province;
+
+  final String? postalCode;
+
+  final String? country;
+
+  final String? countryCode;
+
+  final String? phoneNumber;
+
+  static const GetOrderByCodeDataOrderByCodeBillingAddressLenses lenses =
+      GetOrderByCodeDataOrderByCodeBillingAddressLenses();
+
+  static const ZorphyValueDescriptor<
+    GetOrderByCodeDataOrderByCodeBillingAddress
+  >
+  descriptor = _GetOrderByCodeDataOrderByCodeBillingAddressDescriptor._();
+
+  static const String fullNamePointer = '/fullName';
+
+  static const String companyPointer = '/company';
+
+  static const String streetLine1Pointer = '/streetLine1';
+
+  static const String streetLine2Pointer = '/streetLine2';
+
+  static const String cityPointer = '/city';
+
+  static const String provincePointer = '/province';
+
+  static const String postalCodePointer = '/postalCode';
+
+  static const String countryPointer = '/country';
+
+  static const String countryCodePointer = '/countryCode';
+
+  static const String phoneNumberPointer = '/phoneNumber';
+
+  GetOrderByCodeDataOrderByCodeBillingAddressCopyWith get copyWith =>
+      _GetOrderByCodeDataOrderByCodeBillingAddressCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is GetOrderByCodeDataOrderByCodeBillingAddress &&
+        this.fullName == other.fullName &&
+        this.company == other.company &&
+        this.streetLine1 == other.streetLine1 &&
+        this.streetLine2 == other.streetLine2 &&
+        this.city == other.city &&
+        this.province == other.province &&
+        this.postalCode == other.postalCode &&
+        this.country == other.country &&
+        this.countryCode == other.countryCode &&
+        this.phoneNumber == other.phoneNumber;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([
+    fullName,
+    company,
+    streetLine1,
+    streetLine2,
+    city,
+    province,
+    postalCode,
+    country,
+    countryCode,
+    phoneNumber,
+  ]);
+
+  @override
+  String toString() =>
+      'GetOrderByCodeDataOrderByCodeBillingAddress(fullName: ${fullName}, company: ${company}, streetLine1: ${streetLine1}, streetLine2: ${streetLine2}, city: ${city}, province: ${province}, postalCode: ${postalCode}, country: ${country}, countryCode: ${countryCode}, phoneNumber: ${phoneNumber})';
+
+  static ZorphyBoundaryResult<GetOrderByCodeDataOrderByCodeBillingAddress>
+  fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<GetOrderByCodeDataOrderByCodeBillingAddress>(
+        targetType: 'GetOrderByCodeDataOrderByCodeBillingAddress',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'fullName',
+          'company',
+          'streetLine1',
+          'streetLine2',
+          'city',
+          'province',
+          'postalCode',
+          'country',
+          'countryCode',
+          'phoneNumber',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_fullName = rawMap['fullName'];
+    String? _fullName;
+    if (raw_fullName != null) {
+      _fullName = _boundaryAs<String>(
+        raw_fullName,
+        fullNamePointer,
+        violations,
+      );
+    }
+    final Object? raw_company = rawMap['company'];
+    String? _company;
+    if (raw_company != null) {
+      _company = _boundaryAs<String>(raw_company, companyPointer, violations);
+    }
+    final Object? raw_streetLine1 = rawMap['streetLine1'];
+    String? _streetLine1;
+    if (raw_streetLine1 != null) {
+      _streetLine1 = _boundaryAs<String>(
+        raw_streetLine1,
+        streetLine1Pointer,
+        violations,
+      );
+    }
+    final Object? raw_streetLine2 = rawMap['streetLine2'];
+    String? _streetLine2;
+    if (raw_streetLine2 != null) {
+      _streetLine2 = _boundaryAs<String>(
+        raw_streetLine2,
+        streetLine2Pointer,
+        violations,
+      );
+    }
+    final Object? raw_city = rawMap['city'];
+    String? _city;
+    if (raw_city != null) {
+      _city = _boundaryAs<String>(raw_city, cityPointer, violations);
+    }
+    final Object? raw_province = rawMap['province'];
+    String? _province;
+    if (raw_province != null) {
+      _province = _boundaryAs<String>(
+        raw_province,
+        provincePointer,
+        violations,
+      );
+    }
+    final Object? raw_postalCode = rawMap['postalCode'];
+    String? _postalCode;
+    if (raw_postalCode != null) {
+      _postalCode = _boundaryAs<String>(
+        raw_postalCode,
+        postalCodePointer,
+        violations,
+      );
+    }
+    final Object? raw_country = rawMap['country'];
+    String? _country;
+    if (raw_country != null) {
+      _country = _boundaryAs<String>(raw_country, countryPointer, violations);
+    }
+    final Object? raw_countryCode = rawMap['countryCode'];
+    String? _countryCode;
+    if (raw_countryCode != null) {
+      _countryCode = _boundaryAs<String>(
+        raw_countryCode,
+        countryCodePointer,
+        violations,
+      );
+    }
+    final Object? raw_phoneNumber = rawMap['phoneNumber'];
+    String? _phoneNumber;
+    if (raw_phoneNumber != null) {
+      _phoneNumber = _boundaryAs<String>(
+        raw_phoneNumber,
+        phoneNumberPointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<GetOrderByCodeDataOrderByCodeBillingAddress>(
+        targetType: 'GetOrderByCodeDataOrderByCodeBillingAddress',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<GetOrderByCodeDataOrderByCodeBillingAddress>(
+      GetOrderByCodeDataOrderByCodeBillingAddress.fromTrusted(
+        fullName: _fullName,
+        company: _company,
+        streetLine1: _streetLine1,
+        streetLine2: _streetLine2,
+        city: _city,
+        province: _province,
+        postalCode: _postalCode,
+        country: _country,
+        countryCode: _countryCode,
+        phoneNumber: _phoneNumber,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding GetOrderByCodeDataOrderByCodeBillingAddress',
+      );
+    }
+    final map = <String, Object?>{};
+    final _fullName = this.fullName;
+    if (_fullName != null) {
+      map['fullName'] = _fullName;
+    }
+    final _company = this.company;
+    if (_company != null) {
+      map['company'] = _company;
+    }
+    final _streetLine1 = this.streetLine1;
+    if (_streetLine1 != null) {
+      map['streetLine1'] = _streetLine1;
+    }
+    final _streetLine2 = this.streetLine2;
+    if (_streetLine2 != null) {
+      map['streetLine2'] = _streetLine2;
+    }
+    final _city = this.city;
+    if (_city != null) {
+      map['city'] = _city;
+    }
+    final _province = this.province;
+    if (_province != null) {
+      map['province'] = _province;
+    }
+    final _postalCode = this.postalCode;
+    if (_postalCode != null) {
+      map['postalCode'] = _postalCode;
+    }
+    final _country = this.country;
+    if (_country != null) {
+      map['country'] = _country;
+    }
+    final _countryCode = this.countryCode;
+    if (_countryCode != null) {
+      map['countryCode'] = _countryCode;
+    }
+    final _phoneNumber = this.phoneNumber;
+    if (_phoneNumber != null) {
+      map['phoneNumber'] = _phoneNumber;
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<GetOrderByCodeDataOrderByCodeBillingAddress>
+  fromJson(Map<String, dynamic> json) {
+    return GetOrderByCodeDataOrderByCodeBillingAddress.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [GetOrderByCodeDataOrderByCodeBillingAddress].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>?
+  resolvePath(String pointer) {
+    return switch (pointer) {
+      fullNamePointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
+          path: fullNamePointer,
+          get: (root) => root.fullName,
+          set: (root, value) => root.copyWith(fullName: value as String?),
+        ),
+      companyPointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
+          path: companyPointer,
+          get: (root) => root.company,
+          set: (root, value) => root.copyWith(company: value as String?),
+        ),
+      streetLine1Pointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
+          path: streetLine1Pointer,
+          get: (root) => root.streetLine1,
+          set: (root, value) => root.copyWith(streetLine1: value as String?),
+        ),
+      streetLine2Pointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
+          path: streetLine2Pointer,
+          get: (root) => root.streetLine2,
+          set: (root, value) => root.copyWith(streetLine2: value as String?),
+        ),
+      cityPointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
+          path: cityPointer,
+          get: (root) => root.city,
+          set: (root, value) => root.copyWith(city: value as String?),
+        ),
+      provincePointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
+          path: provincePointer,
+          get: (root) => root.province,
+          set: (root, value) => root.copyWith(province: value as String?),
+        ),
+      postalCodePointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
+          path: postalCodePointer,
+          get: (root) => root.postalCode,
+          set: (root, value) => root.copyWith(postalCode: value as String?),
+        ),
+      countryPointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
+          path: countryPointer,
+          get: (root) => root.country,
+          set: (root, value) => root.copyWith(country: value as String?),
+        ),
+      countryCodePointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
+          path: countryCodePointer,
+          get: (root) => root.countryCode,
+          set: (root, value) => root.copyWith(countryCode: value as String?),
+        ),
+      phoneNumberPointer =>
+        ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
+          path: phoneNumberPointer,
+          get: (root) => root.phoneNumber,
+          set: (root, value) => root.copyWith(phoneNumber: value as String?),
+        ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class GetOrderByCodeDataOrderByCodeBillingAddressCopyWith {
+  GetOrderByCodeDataOrderByCodeBillingAddress call({
+    String? fullName,
+    String? company,
+    String? streetLine1,
+    String? streetLine2,
+    String? city,
+    String? province,
+    String? postalCode,
+    String? country,
+    String? countryCode,
+    String? phoneNumber,
+  });
+}
+
+final class _GetOrderByCodeDataOrderByCodeBillingAddressCopyWith
+    implements GetOrderByCodeDataOrderByCodeBillingAddressCopyWith {
+  const _GetOrderByCodeDataOrderByCodeBillingAddressCopyWith(this._value);
+
+  final GetOrderByCodeDataOrderByCodeBillingAddress _value;
+
+  @override
+  GetOrderByCodeDataOrderByCodeBillingAddress call({
+    Object? fullName = _sentinel,
+    Object? company = _sentinel,
+    Object? streetLine1 = _sentinel,
+    Object? streetLine2 = _sentinel,
+    Object? city = _sentinel,
+    Object? province = _sentinel,
+    Object? postalCode = _sentinel,
+    Object? country = _sentinel,
+    Object? countryCode = _sentinel,
+    Object? phoneNumber = _sentinel,
+  }) {
+    _value;
+    return GetOrderByCodeDataOrderByCodeBillingAddress.fromTrusted(
+      fullName: _zorphyCopyWithIdentical(fullName, _sentinel)
+          ? _value.fullName
+          : fullName as String?,
+      company: _zorphyCopyWithIdentical(company, _sentinel)
+          ? _value.company
+          : company as String?,
+      streetLine1: _zorphyCopyWithIdentical(streetLine1, _sentinel)
+          ? _value.streetLine1
+          : streetLine1 as String?,
+      streetLine2: _zorphyCopyWithIdentical(streetLine2, _sentinel)
+          ? _value.streetLine2
+          : streetLine2 as String?,
+      city: _zorphyCopyWithIdentical(city, _sentinel)
+          ? _value.city
+          : city as String?,
+      province: _zorphyCopyWithIdentical(province, _sentinel)
+          ? _value.province
+          : province as String?,
+      postalCode: _zorphyCopyWithIdentical(postalCode, _sentinel)
+          ? _value.postalCode
+          : postalCode as String?,
+      country: _zorphyCopyWithIdentical(country, _sentinel)
+          ? _value.country
+          : country as String?,
+      countryCode: _zorphyCopyWithIdentical(countryCode, _sentinel)
+          ? _value.countryCode
+          : countryCode as String?,
+      phoneNumber: _zorphyCopyWithIdentical(phoneNumber, _sentinel)
+          ? _value.phoneNumber
+          : phoneNumber as String?,
+    );
+  }
+}
+
+class GetOrderByCodeDataOrderByCodeBillingAddressMockData {
+  GetOrderByCodeDataOrderByCodeBillingAddressMockData._();
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress single({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    return GetOrderByCodeDataOrderByCodeBillingAddress.fromTrusted(
+      fullName: 'fullname-${seed}',
+      company: 'company-${seed}',
+      streetLine1: 'streetline1-${seed}',
+      streetLine2: 'streetline2-${seed}',
+      city: 'city-${seed}',
+      province: 'province-${seed}',
+      postalCode: 'postalcode-${seed}',
+      country: 'country-${seed}',
+      countryCode: 'countrycode-${seed}',
+      phoneNumber: 'phonenumber-${seed}',
+    );
+  }
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<GetOrderByCodeDataOrderByCodeBillingAddress> list({
+    int count = 10,
+  }) {
+    return List<GetOrderByCodeDataOrderByCodeBillingAddress>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
 final class GetOrderByCodeDataOrderByCodeSurcharges
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   GetOrderByCodeDataOrderByCodeSurcharges.fromTrusted({
@@ -23673,915 +23673,6 @@ DateTime? _boundaryDateTime(
   return null;
 }
 
-/// Typed lenses over [GetOrderByCodeVariables] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `GetOrderByCodeVariables.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class GetOrderByCodeVariablesLenses {
-  const GetOrderByCodeVariablesLenses();
-
-  ZorphyLens<GetOrderByCodeVariables, String> get code =>
-      const ZorphyLens<GetOrderByCodeVariables, String>(
-        path: GetOrderByCodeVariables.codePointer,
-        get: _getCode,
-        set: _setCode,
-      );
-
-  static String _getCode(GetOrderByCodeVariables root) => root.code;
-
-  static GetOrderByCodeVariables _setCode(
-    GetOrderByCodeVariables root,
-    String value,
-  ) => root.copyWith(code: value);
-}
-
-/// Typed lenses over [GetOrderByCodeData] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `GetOrderByCodeData.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class GetOrderByCodeDataLenses {
-  const GetOrderByCodeDataLenses();
-
-  ZorphyLens<GetOrderByCodeData, GetOrderByCodeDataOrderByCode?>
-  get orderByCode =>
-      const ZorphyLens<GetOrderByCodeData, GetOrderByCodeDataOrderByCode?>(
-        path: GetOrderByCodeData.orderByCodePointer,
-        get: _getOrderByCode,
-        set: _setOrderByCode,
-      );
-
-  static GetOrderByCodeDataOrderByCode? _getOrderByCode(
-    GetOrderByCodeData root,
-  ) => root.orderByCode;
-
-  static GetOrderByCodeData _setOrderByCode(
-    GetOrderByCodeData root,
-    GetOrderByCodeDataOrderByCode? value,
-  ) => root.copyWith(orderByCode: value);
-}
-
-/// Typed lenses over [GetOrderByCodeDataOrderByCode] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `GetOrderByCodeDataOrderByCode.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class GetOrderByCodeDataOrderByCodeLenses {
-  const GetOrderByCodeDataOrderByCodeLenses();
-
-  ZorphyLens<GetOrderByCodeDataOrderByCode, String> get id =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCode, String>(
-        path: GetOrderByCodeDataOrderByCode.idPointer,
-        get: _getId,
-        set: _setId,
-      );
-
-  static String _getId(GetOrderByCodeDataOrderByCode root) => root.id;
-
-  static GetOrderByCodeDataOrderByCode _setId(
-    GetOrderByCodeDataOrderByCode root,
-    String value,
-  ) => root.copyWith(id: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCode, OrderType> get type =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCode, OrderType>(
-        path: GetOrderByCodeDataOrderByCode.typePointer,
-        get: _getType,
-        set: _setType,
-      );
-
-  static OrderType _getType(GetOrderByCodeDataOrderByCode root) => root.type;
-
-  static GetOrderByCodeDataOrderByCode _setType(
-    GetOrderByCodeDataOrderByCode root,
-    OrderType value,
-  ) => root.copyWith(type: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCode, DateTime?> get orderPlacedAt =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCode, DateTime?>(
-        path: GetOrderByCodeDataOrderByCode.orderPlacedAtPointer,
-        get: _getOrderPlacedAt,
-        set: _setOrderPlacedAt,
-      );
-
-  static DateTime? _getOrderPlacedAt(GetOrderByCodeDataOrderByCode root) =>
-      root.orderPlacedAt;
-
-  static GetOrderByCodeDataOrderByCode _setOrderPlacedAt(
-    GetOrderByCodeDataOrderByCode root,
-    DateTime? value,
-  ) => root.copyWith(orderPlacedAt: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCode, String> get code =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCode, String>(
-        path: GetOrderByCodeDataOrderByCode.codePointer,
-        get: _getCode,
-        set: _setCode,
-      );
-
-  static String _getCode(GetOrderByCodeDataOrderByCode root) => root.code;
-
-  static GetOrderByCodeDataOrderByCode _setCode(
-    GetOrderByCodeDataOrderByCode root,
-    String value,
-  ) => root.copyWith(code: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCode, String> get state =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCode, String>(
-        path: GetOrderByCodeDataOrderByCode.statePointer,
-        get: _getState,
-        set: _setState,
-      );
-
-  static String _getState(GetOrderByCodeDataOrderByCode root) => root.state;
-
-  static GetOrderByCodeDataOrderByCode _setState(
-    GetOrderByCodeDataOrderByCode root,
-    String value,
-  ) => root.copyWith(state: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCode, bool> get active =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCode, bool>(
-        path: GetOrderByCodeDataOrderByCode.activePointer,
-        get: _getActive,
-        set: _setActive,
-      );
-
-  static bool _getActive(GetOrderByCodeDataOrderByCode root) => root.active;
-
-  static GetOrderByCodeDataOrderByCode _setActive(
-    GetOrderByCodeDataOrderByCode root,
-    bool value,
-  ) => root.copyWith(active: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCode, DateTime> get createdAt =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCode, DateTime>(
-        path: GetOrderByCodeDataOrderByCode.createdAtPointer,
-        get: _getCreatedAt,
-        set: _setCreatedAt,
-      );
-
-  static DateTime _getCreatedAt(GetOrderByCodeDataOrderByCode root) =>
-      root.createdAt;
-
-  static GetOrderByCodeDataOrderByCode _setCreatedAt(
-    GetOrderByCodeDataOrderByCode root,
-    DateTime value,
-  ) => root.copyWith(createdAt: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCode, DateTime> get updatedAt =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCode, DateTime>(
-        path: GetOrderByCodeDataOrderByCode.updatedAtPointer,
-        get: _getUpdatedAt,
-        set: _setUpdatedAt,
-      );
-
-  static DateTime _getUpdatedAt(GetOrderByCodeDataOrderByCode root) =>
-      root.updatedAt;
-
-  static GetOrderByCodeDataOrderByCode _setUpdatedAt(
-    GetOrderByCodeDataOrderByCode root,
-    DateTime value,
-  ) => root.copyWith(updatedAt: value);
-
-  ZorphyLens<
-    GetOrderByCodeDataOrderByCode,
-    GetOrderByCodeDataOrderByCodeShippingAddress?
-  >
-  get shippingAddress =>
-      const ZorphyLens<
-        GetOrderByCodeDataOrderByCode,
-        GetOrderByCodeDataOrderByCodeShippingAddress?
-      >(
-        path: GetOrderByCodeDataOrderByCode.shippingAddressPointer,
-        get: _getShippingAddress,
-        set: _setShippingAddress,
-      );
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress? _getShippingAddress(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.shippingAddress;
-
-  static GetOrderByCodeDataOrderByCode _setShippingAddress(
-    GetOrderByCodeDataOrderByCode root,
-    GetOrderByCodeDataOrderByCodeShippingAddress? value,
-  ) => root.copyWith(shippingAddress: value);
-
-  ZorphyLens<
-    GetOrderByCodeDataOrderByCode,
-    GetOrderByCodeDataOrderByCodeBillingAddress?
-  >
-  get billingAddress =>
-      const ZorphyLens<
-        GetOrderByCodeDataOrderByCode,
-        GetOrderByCodeDataOrderByCodeBillingAddress?
-      >(
-        path: GetOrderByCodeDataOrderByCode.billingAddressPointer,
-        get: _getBillingAddress,
-        set: _setBillingAddress,
-      );
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress? _getBillingAddress(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.billingAddress;
-
-  static GetOrderByCodeDataOrderByCode _setBillingAddress(
-    GetOrderByCodeDataOrderByCode root,
-    GetOrderByCodeDataOrderByCodeBillingAddress? value,
-  ) => root.copyWith(billingAddress: value);
-
-  ZorphyLens<
-    GetOrderByCodeDataOrderByCode,
-    List<GetOrderByCodeDataOrderByCodeLines>
-  >
-  get lines =>
-      const ZorphyLens<
-        GetOrderByCodeDataOrderByCode,
-        List<GetOrderByCodeDataOrderByCodeLines>
-      >(
-        path: GetOrderByCodeDataOrderByCode.linesPointer,
-        get: _getLines,
-        set: _setLines,
-      );
-
-  static List<GetOrderByCodeDataOrderByCodeLines> _getLines(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.lines;
-
-  static GetOrderByCodeDataOrderByCode _setLines(
-    GetOrderByCodeDataOrderByCode root,
-    List<GetOrderByCodeDataOrderByCodeLines> value,
-  ) => root.copyWith(lines: value);
-
-  ZorphyLens<
-    GetOrderByCodeDataOrderByCode,
-    List<GetOrderByCodeDataOrderByCodeSurcharges>
-  >
-  get surcharges =>
-      const ZorphyLens<
-        GetOrderByCodeDataOrderByCode,
-        List<GetOrderByCodeDataOrderByCodeSurcharges>
-      >(
-        path: GetOrderByCodeDataOrderByCode.surchargesPointer,
-        get: _getSurcharges,
-        set: _setSurcharges,
-      );
-
-  static List<GetOrderByCodeDataOrderByCodeSurcharges> _getSurcharges(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.surcharges;
-
-  static GetOrderByCodeDataOrderByCode _setSurcharges(
-    GetOrderByCodeDataOrderByCode root,
-    List<GetOrderByCodeDataOrderByCodeSurcharges> value,
-  ) => root.copyWith(surcharges: value);
-
-  ZorphyLens<
-    GetOrderByCodeDataOrderByCode,
-    List<GetOrderByCodeDataOrderByCodeDiscounts>
-  >
-  get discounts =>
-      const ZorphyLens<
-        GetOrderByCodeDataOrderByCode,
-        List<GetOrderByCodeDataOrderByCodeDiscounts>
-      >(
-        path: GetOrderByCodeDataOrderByCode.discountsPointer,
-        get: _getDiscounts,
-        set: _setDiscounts,
-      );
-
-  static List<GetOrderByCodeDataOrderByCodeDiscounts> _getDiscounts(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.discounts;
-
-  static GetOrderByCodeDataOrderByCode _setDiscounts(
-    GetOrderByCodeDataOrderByCode root,
-    List<GetOrderByCodeDataOrderByCodeDiscounts> value,
-  ) => root.copyWith(discounts: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCode, List<String>> get couponCodes =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCode, List<String>>(
-        path: GetOrderByCodeDataOrderByCode.couponCodesPointer,
-        get: _getCouponCodes,
-        set: _setCouponCodes,
-      );
-
-  static List<String> _getCouponCodes(GetOrderByCodeDataOrderByCode root) =>
-      root.couponCodes;
-
-  static GetOrderByCodeDataOrderByCode _setCouponCodes(
-    GetOrderByCodeDataOrderByCode root,
-    List<String> value,
-  ) => root.copyWith(couponCodes: value);
-
-  ZorphyLens<
-    GetOrderByCodeDataOrderByCode,
-    List<GetOrderByCodeDataOrderByCodePromotions>
-  >
-  get promotions =>
-      const ZorphyLens<
-        GetOrderByCodeDataOrderByCode,
-        List<GetOrderByCodeDataOrderByCodePromotions>
-      >(
-        path: GetOrderByCodeDataOrderByCode.promotionsPointer,
-        get: _getPromotions,
-        set: _setPromotions,
-      );
-
-  static List<GetOrderByCodeDataOrderByCodePromotions> _getPromotions(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.promotions;
-
-  static GetOrderByCodeDataOrderByCode _setPromotions(
-    GetOrderByCodeDataOrderByCode root,
-    List<GetOrderByCodeDataOrderByCodePromotions> value,
-  ) => root.copyWith(promotions: value);
-
-  ZorphyLens<
-    GetOrderByCodeDataOrderByCode,
-    List<GetOrderByCodeDataOrderByCodePayments>?
-  >
-  get payments =>
-      const ZorphyLens<
-        GetOrderByCodeDataOrderByCode,
-        List<GetOrderByCodeDataOrderByCodePayments>?
-      >(
-        path: GetOrderByCodeDataOrderByCode.paymentsPointer,
-        get: _getPayments,
-        set: _setPayments,
-      );
-
-  static List<GetOrderByCodeDataOrderByCodePayments>? _getPayments(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.payments;
-
-  static GetOrderByCodeDataOrderByCode _setPayments(
-    GetOrderByCodeDataOrderByCode root,
-    List<GetOrderByCodeDataOrderByCodePayments>? value,
-  ) => root.copyWith(payments: value);
-
-  ZorphyLens<
-    GetOrderByCodeDataOrderByCode,
-    List<GetOrderByCodeDataOrderByCodeFulfillments>?
-  >
-  get fulfillments =>
-      const ZorphyLens<
-        GetOrderByCodeDataOrderByCode,
-        List<GetOrderByCodeDataOrderByCodeFulfillments>?
-      >(
-        path: GetOrderByCodeDataOrderByCode.fulfillmentsPointer,
-        get: _getFulfillments,
-        set: _setFulfillments,
-      );
-
-  static List<GetOrderByCodeDataOrderByCodeFulfillments>? _getFulfillments(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.fulfillments;
-
-  static GetOrderByCodeDataOrderByCode _setFulfillments(
-    GetOrderByCodeDataOrderByCode root,
-    List<GetOrderByCodeDataOrderByCodeFulfillments>? value,
-  ) => root.copyWith(fulfillments: value);
-
-  ZorphyLens<
-    GetOrderByCodeDataOrderByCode,
-    GetOrderByCodeDataOrderByCodeHistory
-  >
-  get history =>
-      const ZorphyLens<
-        GetOrderByCodeDataOrderByCode,
-        GetOrderByCodeDataOrderByCodeHistory
-      >(
-        path: GetOrderByCodeDataOrderByCode.historyPointer,
-        get: _getHistory,
-        set: _setHistory,
-      );
-
-  static GetOrderByCodeDataOrderByCodeHistory _getHistory(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.history;
-
-  static GetOrderByCodeDataOrderByCode _setHistory(
-    GetOrderByCodeDataOrderByCode root,
-    GetOrderByCodeDataOrderByCodeHistory value,
-  ) => root.copyWith(history: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCode, int> get totalQuantity =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCode, int>(
-        path: GetOrderByCodeDataOrderByCode.totalQuantityPointer,
-        get: _getTotalQuantity,
-        set: _setTotalQuantity,
-      );
-
-  static int _getTotalQuantity(GetOrderByCodeDataOrderByCode root) =>
-      root.totalQuantity;
-
-  static GetOrderByCodeDataOrderByCode _setTotalQuantity(
-    GetOrderByCodeDataOrderByCode root,
-    int value,
-  ) => root.copyWith(totalQuantity: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCode, double> get subTotal =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCode, double>(
-        path: GetOrderByCodeDataOrderByCode.subTotalPointer,
-        get: _getSubTotal,
-        set: _setSubTotal,
-      );
-
-  static double _getSubTotal(GetOrderByCodeDataOrderByCode root) =>
-      root.subTotal;
-
-  static GetOrderByCodeDataOrderByCode _setSubTotal(
-    GetOrderByCodeDataOrderByCode root,
-    double value,
-  ) => root.copyWith(subTotal: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCode, double> get subTotalWithTax =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCode, double>(
-        path: GetOrderByCodeDataOrderByCode.subTotalWithTaxPointer,
-        get: _getSubTotalWithTax,
-        set: _setSubTotalWithTax,
-      );
-
-  static double _getSubTotalWithTax(GetOrderByCodeDataOrderByCode root) =>
-      root.subTotalWithTax;
-
-  static GetOrderByCodeDataOrderByCode _setSubTotalWithTax(
-    GetOrderByCodeDataOrderByCode root,
-    double value,
-  ) => root.copyWith(subTotalWithTax: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCode, CurrencyCode> get currencyCode =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCode, CurrencyCode>(
-        path: GetOrderByCodeDataOrderByCode.currencyCodePointer,
-        get: _getCurrencyCode,
-        set: _setCurrencyCode,
-      );
-
-  static CurrencyCode _getCurrencyCode(GetOrderByCodeDataOrderByCode root) =>
-      root.currencyCode;
-
-  static GetOrderByCodeDataOrderByCode _setCurrencyCode(
-    GetOrderByCodeDataOrderByCode root,
-    CurrencyCode value,
-  ) => root.copyWith(currencyCode: value);
-
-  ZorphyLens<
-    GetOrderByCodeDataOrderByCode,
-    List<GetOrderByCodeDataOrderByCodeShippingLines>
-  >
-  get shippingLines =>
-      const ZorphyLens<
-        GetOrderByCodeDataOrderByCode,
-        List<GetOrderByCodeDataOrderByCodeShippingLines>
-      >(
-        path: GetOrderByCodeDataOrderByCode.shippingLinesPointer,
-        get: _getShippingLines,
-        set: _setShippingLines,
-      );
-
-  static List<GetOrderByCodeDataOrderByCodeShippingLines> _getShippingLines(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.shippingLines;
-
-  static GetOrderByCodeDataOrderByCode _setShippingLines(
-    GetOrderByCodeDataOrderByCode root,
-    List<GetOrderByCodeDataOrderByCodeShippingLines> value,
-  ) => root.copyWith(shippingLines: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCode, double> get shipping =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCode, double>(
-        path: GetOrderByCodeDataOrderByCode.shippingPointer,
-        get: _getShipping,
-        set: _setShipping,
-      );
-
-  static double _getShipping(GetOrderByCodeDataOrderByCode root) =>
-      root.shipping;
-
-  static GetOrderByCodeDataOrderByCode _setShipping(
-    GetOrderByCodeDataOrderByCode root,
-    double value,
-  ) => root.copyWith(shipping: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCode, double> get shippingWithTax =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCode, double>(
-        path: GetOrderByCodeDataOrderByCode.shippingWithTaxPointer,
-        get: _getShippingWithTax,
-        set: _setShippingWithTax,
-      );
-
-  static double _getShippingWithTax(GetOrderByCodeDataOrderByCode root) =>
-      root.shippingWithTax;
-
-  static GetOrderByCodeDataOrderByCode _setShippingWithTax(
-    GetOrderByCodeDataOrderByCode root,
-    double value,
-  ) => root.copyWith(shippingWithTax: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCode, double> get total =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCode, double>(
-        path: GetOrderByCodeDataOrderByCode.totalPointer,
-        get: _getTotal,
-        set: _setTotal,
-      );
-
-  static double _getTotal(GetOrderByCodeDataOrderByCode root) => root.total;
-
-  static GetOrderByCodeDataOrderByCode _setTotal(
-    GetOrderByCodeDataOrderByCode root,
-    double value,
-  ) => root.copyWith(total: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCode, double> get totalWithTax =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCode, double>(
-        path: GetOrderByCodeDataOrderByCode.totalWithTaxPointer,
-        get: _getTotalWithTax,
-        set: _setTotalWithTax,
-      );
-
-  static double _getTotalWithTax(GetOrderByCodeDataOrderByCode root) =>
-      root.totalWithTax;
-
-  static GetOrderByCodeDataOrderByCode _setTotalWithTax(
-    GetOrderByCodeDataOrderByCode root,
-    double value,
-  ) => root.copyWith(totalWithTax: value);
-
-  ZorphyLens<
-    GetOrderByCodeDataOrderByCode,
-    List<GetOrderByCodeDataOrderByCodeTaxSummary>
-  >
-  get taxSummary =>
-      const ZorphyLens<
-        GetOrderByCodeDataOrderByCode,
-        List<GetOrderByCodeDataOrderByCodeTaxSummary>
-      >(
-        path: GetOrderByCodeDataOrderByCode.taxSummaryPointer,
-        get: _getTaxSummary,
-        set: _setTaxSummary,
-      );
-
-  static List<GetOrderByCodeDataOrderByCodeTaxSummary> _getTaxSummary(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.taxSummary;
-
-  static GetOrderByCodeDataOrderByCode _setTaxSummary(
-    GetOrderByCodeDataOrderByCode root,
-    List<GetOrderByCodeDataOrderByCodeTaxSummary> value,
-  ) => root.copyWith(taxSummary: value);
-}
-
-/// Typed lenses over [GetOrderByCodeDataOrderByCodeShippingAddress] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `GetOrderByCodeDataOrderByCodeShippingAddress.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class GetOrderByCodeDataOrderByCodeShippingAddressLenses {
-  const GetOrderByCodeDataOrderByCodeShippingAddressLenses();
-
-  ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>
-  get fullName =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
-        path: GetOrderByCodeDataOrderByCodeShippingAddress.fullNamePointer,
-        get: _getFullName,
-        set: _setFullName,
-      );
-
-  static String? _getFullName(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-  ) => root.fullName;
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress _setFullName(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-    String? value,
-  ) => root.copyWith(fullName: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>
-  get company =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
-        path: GetOrderByCodeDataOrderByCodeShippingAddress.companyPointer,
-        get: _getCompany,
-        set: _setCompany,
-      );
-
-  static String? _getCompany(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-  ) => root.company;
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress _setCompany(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-    String? value,
-  ) => root.copyWith(company: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>
-  get streetLine1 =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
-        path: GetOrderByCodeDataOrderByCodeShippingAddress.streetLine1Pointer,
-        get: _getStreetLine1,
-        set: _setStreetLine1,
-      );
-
-  static String? _getStreetLine1(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-  ) => root.streetLine1;
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress _setStreetLine1(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-    String? value,
-  ) => root.copyWith(streetLine1: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>
-  get streetLine2 =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
-        path: GetOrderByCodeDataOrderByCodeShippingAddress.streetLine2Pointer,
-        get: _getStreetLine2,
-        set: _setStreetLine2,
-      );
-
-  static String? _getStreetLine2(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-  ) => root.streetLine2;
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress _setStreetLine2(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-    String? value,
-  ) => root.copyWith(streetLine2: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?> get city =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
-        path: GetOrderByCodeDataOrderByCodeShippingAddress.cityPointer,
-        get: _getCity,
-        set: _setCity,
-      );
-
-  static String? _getCity(GetOrderByCodeDataOrderByCodeShippingAddress root) =>
-      root.city;
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress _setCity(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-    String? value,
-  ) => root.copyWith(city: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>
-  get province =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
-        path: GetOrderByCodeDataOrderByCodeShippingAddress.provincePointer,
-        get: _getProvince,
-        set: _setProvince,
-      );
-
-  static String? _getProvince(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-  ) => root.province;
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress _setProvince(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-    String? value,
-  ) => root.copyWith(province: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>
-  get postalCode =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
-        path: GetOrderByCodeDataOrderByCodeShippingAddress.postalCodePointer,
-        get: _getPostalCode,
-        set: _setPostalCode,
-      );
-
-  static String? _getPostalCode(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-  ) => root.postalCode;
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress _setPostalCode(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-    String? value,
-  ) => root.copyWith(postalCode: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>
-  get country =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
-        path: GetOrderByCodeDataOrderByCodeShippingAddress.countryPointer,
-        get: _getCountry,
-        set: _setCountry,
-      );
-
-  static String? _getCountry(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-  ) => root.country;
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress _setCountry(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-    String? value,
-  ) => root.copyWith(country: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>
-  get countryCode =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
-        path: GetOrderByCodeDataOrderByCodeShippingAddress.countryCodePointer,
-        get: _getCountryCode,
-        set: _setCountryCode,
-      );
-
-  static String? _getCountryCode(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-  ) => root.countryCode;
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress _setCountryCode(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-    String? value,
-  ) => root.copyWith(countryCode: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>
-  get phoneNumber =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
-        path: GetOrderByCodeDataOrderByCodeShippingAddress.phoneNumberPointer,
-        get: _getPhoneNumber,
-        set: _setPhoneNumber,
-      );
-
-  static String? _getPhoneNumber(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-  ) => root.phoneNumber;
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress _setPhoneNumber(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-    String? value,
-  ) => root.copyWith(phoneNumber: value);
-}
-
-/// Typed lenses over [GetOrderByCodeDataOrderByCodeBillingAddress] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `GetOrderByCodeDataOrderByCodeBillingAddress.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class GetOrderByCodeDataOrderByCodeBillingAddressLenses {
-  const GetOrderByCodeDataOrderByCodeBillingAddressLenses();
-
-  ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
-  get fullName =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
-        path: GetOrderByCodeDataOrderByCodeBillingAddress.fullNamePointer,
-        get: _getFullName,
-        set: _setFullName,
-      );
-
-  static String? _getFullName(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-  ) => root.fullName;
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress _setFullName(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-    String? value,
-  ) => root.copyWith(fullName: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
-  get company =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
-        path: GetOrderByCodeDataOrderByCodeBillingAddress.companyPointer,
-        get: _getCompany,
-        set: _setCompany,
-      );
-
-  static String? _getCompany(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-  ) => root.company;
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress _setCompany(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-    String? value,
-  ) => root.copyWith(company: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
-  get streetLine1 =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
-        path: GetOrderByCodeDataOrderByCodeBillingAddress.streetLine1Pointer,
-        get: _getStreetLine1,
-        set: _setStreetLine1,
-      );
-
-  static String? _getStreetLine1(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-  ) => root.streetLine1;
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress _setStreetLine1(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-    String? value,
-  ) => root.copyWith(streetLine1: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
-  get streetLine2 =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
-        path: GetOrderByCodeDataOrderByCodeBillingAddress.streetLine2Pointer,
-        get: _getStreetLine2,
-        set: _setStreetLine2,
-      );
-
-  static String? _getStreetLine2(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-  ) => root.streetLine2;
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress _setStreetLine2(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-    String? value,
-  ) => root.copyWith(streetLine2: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?> get city =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
-        path: GetOrderByCodeDataOrderByCodeBillingAddress.cityPointer,
-        get: _getCity,
-        set: _setCity,
-      );
-
-  static String? _getCity(GetOrderByCodeDataOrderByCodeBillingAddress root) =>
-      root.city;
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress _setCity(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-    String? value,
-  ) => root.copyWith(city: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
-  get province =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
-        path: GetOrderByCodeDataOrderByCodeBillingAddress.provincePointer,
-        get: _getProvince,
-        set: _setProvince,
-      );
-
-  static String? _getProvince(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-  ) => root.province;
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress _setProvince(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-    String? value,
-  ) => root.copyWith(province: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
-  get postalCode =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
-        path: GetOrderByCodeDataOrderByCodeBillingAddress.postalCodePointer,
-        get: _getPostalCode,
-        set: _setPostalCode,
-      );
-
-  static String? _getPostalCode(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-  ) => root.postalCode;
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress _setPostalCode(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-    String? value,
-  ) => root.copyWith(postalCode: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
-  get country =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
-        path: GetOrderByCodeDataOrderByCodeBillingAddress.countryPointer,
-        get: _getCountry,
-        set: _setCountry,
-      );
-
-  static String? _getCountry(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-  ) => root.country;
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress _setCountry(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-    String? value,
-  ) => root.copyWith(country: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
-  get countryCode =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
-        path: GetOrderByCodeDataOrderByCodeBillingAddress.countryCodePointer,
-        get: _getCountryCode,
-        set: _setCountryCode,
-      );
-
-  static String? _getCountryCode(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-  ) => root.countryCode;
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress _setCountryCode(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-    String? value,
-  ) => root.copyWith(countryCode: value);
-
-  ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
-  get phoneNumber =>
-      const ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
-        path: GetOrderByCodeDataOrderByCodeBillingAddress.phoneNumberPointer,
-        get: _getPhoneNumber,
-        set: _setPhoneNumber,
-      );
-
-  static String? _getPhoneNumber(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-  ) => root.phoneNumber;
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress _setPhoneNumber(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-    String? value,
-  ) => root.copyWith(phoneNumber: value);
-}
-
 /// Typed lenses over [GetOrderByCodeDataOrderByCodeLines] — one per writable field.
 ///
 /// Compose with `then` to reach a nested value:
@@ -28755,6 +27846,915 @@ final class GetOrderByCodeDataOrderByCodeLinesFulfillmentLinesFulfillmentLenses 
   ) => root.copyWith(trackingCode: value);
 }
 
+/// Typed lenses over [GetOrderByCodeVariables] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `GetOrderByCodeVariables.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class GetOrderByCodeVariablesLenses {
+  const GetOrderByCodeVariablesLenses();
+
+  ZorphyLens<GetOrderByCodeVariables, String> get code =>
+      const ZorphyLens<GetOrderByCodeVariables, String>(
+        path: GetOrderByCodeVariables.codePointer,
+        get: _getCode,
+        set: _setCode,
+      );
+
+  static String _getCode(GetOrderByCodeVariables root) => root.code;
+
+  static GetOrderByCodeVariables _setCode(
+    GetOrderByCodeVariables root,
+    String value,
+  ) => root.copyWith(code: value);
+}
+
+/// Typed lenses over [GetOrderByCodeData] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `GetOrderByCodeData.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class GetOrderByCodeDataLenses {
+  const GetOrderByCodeDataLenses();
+
+  ZorphyLens<GetOrderByCodeData, GetOrderByCodeDataOrderByCode?>
+  get orderByCode =>
+      const ZorphyLens<GetOrderByCodeData, GetOrderByCodeDataOrderByCode?>(
+        path: GetOrderByCodeData.orderByCodePointer,
+        get: _getOrderByCode,
+        set: _setOrderByCode,
+      );
+
+  static GetOrderByCodeDataOrderByCode? _getOrderByCode(
+    GetOrderByCodeData root,
+  ) => root.orderByCode;
+
+  static GetOrderByCodeData _setOrderByCode(
+    GetOrderByCodeData root,
+    GetOrderByCodeDataOrderByCode? value,
+  ) => root.copyWith(orderByCode: value);
+}
+
+/// Typed lenses over [GetOrderByCodeDataOrderByCode] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `GetOrderByCodeDataOrderByCode.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class GetOrderByCodeDataOrderByCodeLenses {
+  const GetOrderByCodeDataOrderByCodeLenses();
+
+  ZorphyLens<GetOrderByCodeDataOrderByCode, String> get id =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCode, String>(
+        path: GetOrderByCodeDataOrderByCode.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static String _getId(GetOrderByCodeDataOrderByCode root) => root.id;
+
+  static GetOrderByCodeDataOrderByCode _setId(
+    GetOrderByCodeDataOrderByCode root,
+    String value,
+  ) => root.copyWith(id: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCode, OrderType> get type =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCode, OrderType>(
+        path: GetOrderByCodeDataOrderByCode.typePointer,
+        get: _getType,
+        set: _setType,
+      );
+
+  static OrderType _getType(GetOrderByCodeDataOrderByCode root) => root.type;
+
+  static GetOrderByCodeDataOrderByCode _setType(
+    GetOrderByCodeDataOrderByCode root,
+    OrderType value,
+  ) => root.copyWith(type: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCode, DateTime?> get orderPlacedAt =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCode, DateTime?>(
+        path: GetOrderByCodeDataOrderByCode.orderPlacedAtPointer,
+        get: _getOrderPlacedAt,
+        set: _setOrderPlacedAt,
+      );
+
+  static DateTime? _getOrderPlacedAt(GetOrderByCodeDataOrderByCode root) =>
+      root.orderPlacedAt;
+
+  static GetOrderByCodeDataOrderByCode _setOrderPlacedAt(
+    GetOrderByCodeDataOrderByCode root,
+    DateTime? value,
+  ) => root.copyWith(orderPlacedAt: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCode, String> get code =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCode, String>(
+        path: GetOrderByCodeDataOrderByCode.codePointer,
+        get: _getCode,
+        set: _setCode,
+      );
+
+  static String _getCode(GetOrderByCodeDataOrderByCode root) => root.code;
+
+  static GetOrderByCodeDataOrderByCode _setCode(
+    GetOrderByCodeDataOrderByCode root,
+    String value,
+  ) => root.copyWith(code: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCode, String> get state =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCode, String>(
+        path: GetOrderByCodeDataOrderByCode.statePointer,
+        get: _getState,
+        set: _setState,
+      );
+
+  static String _getState(GetOrderByCodeDataOrderByCode root) => root.state;
+
+  static GetOrderByCodeDataOrderByCode _setState(
+    GetOrderByCodeDataOrderByCode root,
+    String value,
+  ) => root.copyWith(state: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCode, bool> get active =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCode, bool>(
+        path: GetOrderByCodeDataOrderByCode.activePointer,
+        get: _getActive,
+        set: _setActive,
+      );
+
+  static bool _getActive(GetOrderByCodeDataOrderByCode root) => root.active;
+
+  static GetOrderByCodeDataOrderByCode _setActive(
+    GetOrderByCodeDataOrderByCode root,
+    bool value,
+  ) => root.copyWith(active: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCode, DateTime> get createdAt =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCode, DateTime>(
+        path: GetOrderByCodeDataOrderByCode.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static DateTime _getCreatedAt(GetOrderByCodeDataOrderByCode root) =>
+      root.createdAt;
+
+  static GetOrderByCodeDataOrderByCode _setCreatedAt(
+    GetOrderByCodeDataOrderByCode root,
+    DateTime value,
+  ) => root.copyWith(createdAt: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCode, DateTime> get updatedAt =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCode, DateTime>(
+        path: GetOrderByCodeDataOrderByCode.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static DateTime _getUpdatedAt(GetOrderByCodeDataOrderByCode root) =>
+      root.updatedAt;
+
+  static GetOrderByCodeDataOrderByCode _setUpdatedAt(
+    GetOrderByCodeDataOrderByCode root,
+    DateTime value,
+  ) => root.copyWith(updatedAt: value);
+
+  ZorphyLens<
+    GetOrderByCodeDataOrderByCode,
+    GetOrderByCodeDataOrderByCodeShippingAddress?
+  >
+  get shippingAddress =>
+      const ZorphyLens<
+        GetOrderByCodeDataOrderByCode,
+        GetOrderByCodeDataOrderByCodeShippingAddress?
+      >(
+        path: GetOrderByCodeDataOrderByCode.shippingAddressPointer,
+        get: _getShippingAddress,
+        set: _setShippingAddress,
+      );
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress? _getShippingAddress(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.shippingAddress;
+
+  static GetOrderByCodeDataOrderByCode _setShippingAddress(
+    GetOrderByCodeDataOrderByCode root,
+    GetOrderByCodeDataOrderByCodeShippingAddress? value,
+  ) => root.copyWith(shippingAddress: value);
+
+  ZorphyLens<
+    GetOrderByCodeDataOrderByCode,
+    GetOrderByCodeDataOrderByCodeBillingAddress?
+  >
+  get billingAddress =>
+      const ZorphyLens<
+        GetOrderByCodeDataOrderByCode,
+        GetOrderByCodeDataOrderByCodeBillingAddress?
+      >(
+        path: GetOrderByCodeDataOrderByCode.billingAddressPointer,
+        get: _getBillingAddress,
+        set: _setBillingAddress,
+      );
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress? _getBillingAddress(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.billingAddress;
+
+  static GetOrderByCodeDataOrderByCode _setBillingAddress(
+    GetOrderByCodeDataOrderByCode root,
+    GetOrderByCodeDataOrderByCodeBillingAddress? value,
+  ) => root.copyWith(billingAddress: value);
+
+  ZorphyLens<
+    GetOrderByCodeDataOrderByCode,
+    List<GetOrderByCodeDataOrderByCodeLines>
+  >
+  get lines =>
+      const ZorphyLens<
+        GetOrderByCodeDataOrderByCode,
+        List<GetOrderByCodeDataOrderByCodeLines>
+      >(
+        path: GetOrderByCodeDataOrderByCode.linesPointer,
+        get: _getLines,
+        set: _setLines,
+      );
+
+  static List<GetOrderByCodeDataOrderByCodeLines> _getLines(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.lines;
+
+  static GetOrderByCodeDataOrderByCode _setLines(
+    GetOrderByCodeDataOrderByCode root,
+    List<GetOrderByCodeDataOrderByCodeLines> value,
+  ) => root.copyWith(lines: value);
+
+  ZorphyLens<
+    GetOrderByCodeDataOrderByCode,
+    List<GetOrderByCodeDataOrderByCodeSurcharges>
+  >
+  get surcharges =>
+      const ZorphyLens<
+        GetOrderByCodeDataOrderByCode,
+        List<GetOrderByCodeDataOrderByCodeSurcharges>
+      >(
+        path: GetOrderByCodeDataOrderByCode.surchargesPointer,
+        get: _getSurcharges,
+        set: _setSurcharges,
+      );
+
+  static List<GetOrderByCodeDataOrderByCodeSurcharges> _getSurcharges(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.surcharges;
+
+  static GetOrderByCodeDataOrderByCode _setSurcharges(
+    GetOrderByCodeDataOrderByCode root,
+    List<GetOrderByCodeDataOrderByCodeSurcharges> value,
+  ) => root.copyWith(surcharges: value);
+
+  ZorphyLens<
+    GetOrderByCodeDataOrderByCode,
+    List<GetOrderByCodeDataOrderByCodeDiscounts>
+  >
+  get discounts =>
+      const ZorphyLens<
+        GetOrderByCodeDataOrderByCode,
+        List<GetOrderByCodeDataOrderByCodeDiscounts>
+      >(
+        path: GetOrderByCodeDataOrderByCode.discountsPointer,
+        get: _getDiscounts,
+        set: _setDiscounts,
+      );
+
+  static List<GetOrderByCodeDataOrderByCodeDiscounts> _getDiscounts(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.discounts;
+
+  static GetOrderByCodeDataOrderByCode _setDiscounts(
+    GetOrderByCodeDataOrderByCode root,
+    List<GetOrderByCodeDataOrderByCodeDiscounts> value,
+  ) => root.copyWith(discounts: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCode, List<String>> get couponCodes =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCode, List<String>>(
+        path: GetOrderByCodeDataOrderByCode.couponCodesPointer,
+        get: _getCouponCodes,
+        set: _setCouponCodes,
+      );
+
+  static List<String> _getCouponCodes(GetOrderByCodeDataOrderByCode root) =>
+      root.couponCodes;
+
+  static GetOrderByCodeDataOrderByCode _setCouponCodes(
+    GetOrderByCodeDataOrderByCode root,
+    List<String> value,
+  ) => root.copyWith(couponCodes: value);
+
+  ZorphyLens<
+    GetOrderByCodeDataOrderByCode,
+    List<GetOrderByCodeDataOrderByCodePromotions>
+  >
+  get promotions =>
+      const ZorphyLens<
+        GetOrderByCodeDataOrderByCode,
+        List<GetOrderByCodeDataOrderByCodePromotions>
+      >(
+        path: GetOrderByCodeDataOrderByCode.promotionsPointer,
+        get: _getPromotions,
+        set: _setPromotions,
+      );
+
+  static List<GetOrderByCodeDataOrderByCodePromotions> _getPromotions(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.promotions;
+
+  static GetOrderByCodeDataOrderByCode _setPromotions(
+    GetOrderByCodeDataOrderByCode root,
+    List<GetOrderByCodeDataOrderByCodePromotions> value,
+  ) => root.copyWith(promotions: value);
+
+  ZorphyLens<
+    GetOrderByCodeDataOrderByCode,
+    List<GetOrderByCodeDataOrderByCodePayments>?
+  >
+  get payments =>
+      const ZorphyLens<
+        GetOrderByCodeDataOrderByCode,
+        List<GetOrderByCodeDataOrderByCodePayments>?
+      >(
+        path: GetOrderByCodeDataOrderByCode.paymentsPointer,
+        get: _getPayments,
+        set: _setPayments,
+      );
+
+  static List<GetOrderByCodeDataOrderByCodePayments>? _getPayments(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.payments;
+
+  static GetOrderByCodeDataOrderByCode _setPayments(
+    GetOrderByCodeDataOrderByCode root,
+    List<GetOrderByCodeDataOrderByCodePayments>? value,
+  ) => root.copyWith(payments: value);
+
+  ZorphyLens<
+    GetOrderByCodeDataOrderByCode,
+    List<GetOrderByCodeDataOrderByCodeFulfillments>?
+  >
+  get fulfillments =>
+      const ZorphyLens<
+        GetOrderByCodeDataOrderByCode,
+        List<GetOrderByCodeDataOrderByCodeFulfillments>?
+      >(
+        path: GetOrderByCodeDataOrderByCode.fulfillmentsPointer,
+        get: _getFulfillments,
+        set: _setFulfillments,
+      );
+
+  static List<GetOrderByCodeDataOrderByCodeFulfillments>? _getFulfillments(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.fulfillments;
+
+  static GetOrderByCodeDataOrderByCode _setFulfillments(
+    GetOrderByCodeDataOrderByCode root,
+    List<GetOrderByCodeDataOrderByCodeFulfillments>? value,
+  ) => root.copyWith(fulfillments: value);
+
+  ZorphyLens<
+    GetOrderByCodeDataOrderByCode,
+    GetOrderByCodeDataOrderByCodeHistory
+  >
+  get history =>
+      const ZorphyLens<
+        GetOrderByCodeDataOrderByCode,
+        GetOrderByCodeDataOrderByCodeHistory
+      >(
+        path: GetOrderByCodeDataOrderByCode.historyPointer,
+        get: _getHistory,
+        set: _setHistory,
+      );
+
+  static GetOrderByCodeDataOrderByCodeHistory _getHistory(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.history;
+
+  static GetOrderByCodeDataOrderByCode _setHistory(
+    GetOrderByCodeDataOrderByCode root,
+    GetOrderByCodeDataOrderByCodeHistory value,
+  ) => root.copyWith(history: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCode, int> get totalQuantity =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCode, int>(
+        path: GetOrderByCodeDataOrderByCode.totalQuantityPointer,
+        get: _getTotalQuantity,
+        set: _setTotalQuantity,
+      );
+
+  static int _getTotalQuantity(GetOrderByCodeDataOrderByCode root) =>
+      root.totalQuantity;
+
+  static GetOrderByCodeDataOrderByCode _setTotalQuantity(
+    GetOrderByCodeDataOrderByCode root,
+    int value,
+  ) => root.copyWith(totalQuantity: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCode, double> get subTotal =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCode, double>(
+        path: GetOrderByCodeDataOrderByCode.subTotalPointer,
+        get: _getSubTotal,
+        set: _setSubTotal,
+      );
+
+  static double _getSubTotal(GetOrderByCodeDataOrderByCode root) =>
+      root.subTotal;
+
+  static GetOrderByCodeDataOrderByCode _setSubTotal(
+    GetOrderByCodeDataOrderByCode root,
+    double value,
+  ) => root.copyWith(subTotal: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCode, double> get subTotalWithTax =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCode, double>(
+        path: GetOrderByCodeDataOrderByCode.subTotalWithTaxPointer,
+        get: _getSubTotalWithTax,
+        set: _setSubTotalWithTax,
+      );
+
+  static double _getSubTotalWithTax(GetOrderByCodeDataOrderByCode root) =>
+      root.subTotalWithTax;
+
+  static GetOrderByCodeDataOrderByCode _setSubTotalWithTax(
+    GetOrderByCodeDataOrderByCode root,
+    double value,
+  ) => root.copyWith(subTotalWithTax: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCode, CurrencyCode> get currencyCode =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCode, CurrencyCode>(
+        path: GetOrderByCodeDataOrderByCode.currencyCodePointer,
+        get: _getCurrencyCode,
+        set: _setCurrencyCode,
+      );
+
+  static CurrencyCode _getCurrencyCode(GetOrderByCodeDataOrderByCode root) =>
+      root.currencyCode;
+
+  static GetOrderByCodeDataOrderByCode _setCurrencyCode(
+    GetOrderByCodeDataOrderByCode root,
+    CurrencyCode value,
+  ) => root.copyWith(currencyCode: value);
+
+  ZorphyLens<
+    GetOrderByCodeDataOrderByCode,
+    List<GetOrderByCodeDataOrderByCodeShippingLines>
+  >
+  get shippingLines =>
+      const ZorphyLens<
+        GetOrderByCodeDataOrderByCode,
+        List<GetOrderByCodeDataOrderByCodeShippingLines>
+      >(
+        path: GetOrderByCodeDataOrderByCode.shippingLinesPointer,
+        get: _getShippingLines,
+        set: _setShippingLines,
+      );
+
+  static List<GetOrderByCodeDataOrderByCodeShippingLines> _getShippingLines(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.shippingLines;
+
+  static GetOrderByCodeDataOrderByCode _setShippingLines(
+    GetOrderByCodeDataOrderByCode root,
+    List<GetOrderByCodeDataOrderByCodeShippingLines> value,
+  ) => root.copyWith(shippingLines: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCode, double> get shipping =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCode, double>(
+        path: GetOrderByCodeDataOrderByCode.shippingPointer,
+        get: _getShipping,
+        set: _setShipping,
+      );
+
+  static double _getShipping(GetOrderByCodeDataOrderByCode root) =>
+      root.shipping;
+
+  static GetOrderByCodeDataOrderByCode _setShipping(
+    GetOrderByCodeDataOrderByCode root,
+    double value,
+  ) => root.copyWith(shipping: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCode, double> get shippingWithTax =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCode, double>(
+        path: GetOrderByCodeDataOrderByCode.shippingWithTaxPointer,
+        get: _getShippingWithTax,
+        set: _setShippingWithTax,
+      );
+
+  static double _getShippingWithTax(GetOrderByCodeDataOrderByCode root) =>
+      root.shippingWithTax;
+
+  static GetOrderByCodeDataOrderByCode _setShippingWithTax(
+    GetOrderByCodeDataOrderByCode root,
+    double value,
+  ) => root.copyWith(shippingWithTax: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCode, double> get total =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCode, double>(
+        path: GetOrderByCodeDataOrderByCode.totalPointer,
+        get: _getTotal,
+        set: _setTotal,
+      );
+
+  static double _getTotal(GetOrderByCodeDataOrderByCode root) => root.total;
+
+  static GetOrderByCodeDataOrderByCode _setTotal(
+    GetOrderByCodeDataOrderByCode root,
+    double value,
+  ) => root.copyWith(total: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCode, double> get totalWithTax =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCode, double>(
+        path: GetOrderByCodeDataOrderByCode.totalWithTaxPointer,
+        get: _getTotalWithTax,
+        set: _setTotalWithTax,
+      );
+
+  static double _getTotalWithTax(GetOrderByCodeDataOrderByCode root) =>
+      root.totalWithTax;
+
+  static GetOrderByCodeDataOrderByCode _setTotalWithTax(
+    GetOrderByCodeDataOrderByCode root,
+    double value,
+  ) => root.copyWith(totalWithTax: value);
+
+  ZorphyLens<
+    GetOrderByCodeDataOrderByCode,
+    List<GetOrderByCodeDataOrderByCodeTaxSummary>
+  >
+  get taxSummary =>
+      const ZorphyLens<
+        GetOrderByCodeDataOrderByCode,
+        List<GetOrderByCodeDataOrderByCodeTaxSummary>
+      >(
+        path: GetOrderByCodeDataOrderByCode.taxSummaryPointer,
+        get: _getTaxSummary,
+        set: _setTaxSummary,
+      );
+
+  static List<GetOrderByCodeDataOrderByCodeTaxSummary> _getTaxSummary(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.taxSummary;
+
+  static GetOrderByCodeDataOrderByCode _setTaxSummary(
+    GetOrderByCodeDataOrderByCode root,
+    List<GetOrderByCodeDataOrderByCodeTaxSummary> value,
+  ) => root.copyWith(taxSummary: value);
+}
+
+/// Typed lenses over [GetOrderByCodeDataOrderByCodeShippingAddress] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `GetOrderByCodeDataOrderByCodeShippingAddress.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class GetOrderByCodeDataOrderByCodeShippingAddressLenses {
+  const GetOrderByCodeDataOrderByCodeShippingAddressLenses();
+
+  ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>
+  get fullName =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
+        path: GetOrderByCodeDataOrderByCodeShippingAddress.fullNamePointer,
+        get: _getFullName,
+        set: _setFullName,
+      );
+
+  static String? _getFullName(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+  ) => root.fullName;
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress _setFullName(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+    String? value,
+  ) => root.copyWith(fullName: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>
+  get company =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
+        path: GetOrderByCodeDataOrderByCodeShippingAddress.companyPointer,
+        get: _getCompany,
+        set: _setCompany,
+      );
+
+  static String? _getCompany(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+  ) => root.company;
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress _setCompany(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+    String? value,
+  ) => root.copyWith(company: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>
+  get streetLine1 =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
+        path: GetOrderByCodeDataOrderByCodeShippingAddress.streetLine1Pointer,
+        get: _getStreetLine1,
+        set: _setStreetLine1,
+      );
+
+  static String? _getStreetLine1(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+  ) => root.streetLine1;
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress _setStreetLine1(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+    String? value,
+  ) => root.copyWith(streetLine1: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>
+  get streetLine2 =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
+        path: GetOrderByCodeDataOrderByCodeShippingAddress.streetLine2Pointer,
+        get: _getStreetLine2,
+        set: _setStreetLine2,
+      );
+
+  static String? _getStreetLine2(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+  ) => root.streetLine2;
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress _setStreetLine2(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+    String? value,
+  ) => root.copyWith(streetLine2: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?> get city =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
+        path: GetOrderByCodeDataOrderByCodeShippingAddress.cityPointer,
+        get: _getCity,
+        set: _setCity,
+      );
+
+  static String? _getCity(GetOrderByCodeDataOrderByCodeShippingAddress root) =>
+      root.city;
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress _setCity(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+    String? value,
+  ) => root.copyWith(city: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>
+  get province =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
+        path: GetOrderByCodeDataOrderByCodeShippingAddress.provincePointer,
+        get: _getProvince,
+        set: _setProvince,
+      );
+
+  static String? _getProvince(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+  ) => root.province;
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress _setProvince(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+    String? value,
+  ) => root.copyWith(province: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>
+  get postalCode =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
+        path: GetOrderByCodeDataOrderByCodeShippingAddress.postalCodePointer,
+        get: _getPostalCode,
+        set: _setPostalCode,
+      );
+
+  static String? _getPostalCode(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+  ) => root.postalCode;
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress _setPostalCode(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+    String? value,
+  ) => root.copyWith(postalCode: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>
+  get country =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
+        path: GetOrderByCodeDataOrderByCodeShippingAddress.countryPointer,
+        get: _getCountry,
+        set: _setCountry,
+      );
+
+  static String? _getCountry(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+  ) => root.country;
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress _setCountry(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+    String? value,
+  ) => root.copyWith(country: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>
+  get countryCode =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
+        path: GetOrderByCodeDataOrderByCodeShippingAddress.countryCodePointer,
+        get: _getCountryCode,
+        set: _setCountryCode,
+      );
+
+  static String? _getCountryCode(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+  ) => root.countryCode;
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress _setCountryCode(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+    String? value,
+  ) => root.copyWith(countryCode: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>
+  get phoneNumber =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
+        path: GetOrderByCodeDataOrderByCodeShippingAddress.phoneNumberPointer,
+        get: _getPhoneNumber,
+        set: _setPhoneNumber,
+      );
+
+  static String? _getPhoneNumber(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+  ) => root.phoneNumber;
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress _setPhoneNumber(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+    String? value,
+  ) => root.copyWith(phoneNumber: value);
+}
+
+/// Typed lenses over [GetOrderByCodeDataOrderByCodeBillingAddress] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `GetOrderByCodeDataOrderByCodeBillingAddress.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class GetOrderByCodeDataOrderByCodeBillingAddressLenses {
+  const GetOrderByCodeDataOrderByCodeBillingAddressLenses();
+
+  ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
+  get fullName =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
+        path: GetOrderByCodeDataOrderByCodeBillingAddress.fullNamePointer,
+        get: _getFullName,
+        set: _setFullName,
+      );
+
+  static String? _getFullName(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+  ) => root.fullName;
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress _setFullName(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+    String? value,
+  ) => root.copyWith(fullName: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
+  get company =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
+        path: GetOrderByCodeDataOrderByCodeBillingAddress.companyPointer,
+        get: _getCompany,
+        set: _setCompany,
+      );
+
+  static String? _getCompany(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+  ) => root.company;
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress _setCompany(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+    String? value,
+  ) => root.copyWith(company: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
+  get streetLine1 =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
+        path: GetOrderByCodeDataOrderByCodeBillingAddress.streetLine1Pointer,
+        get: _getStreetLine1,
+        set: _setStreetLine1,
+      );
+
+  static String? _getStreetLine1(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+  ) => root.streetLine1;
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress _setStreetLine1(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+    String? value,
+  ) => root.copyWith(streetLine1: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
+  get streetLine2 =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
+        path: GetOrderByCodeDataOrderByCodeBillingAddress.streetLine2Pointer,
+        get: _getStreetLine2,
+        set: _setStreetLine2,
+      );
+
+  static String? _getStreetLine2(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+  ) => root.streetLine2;
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress _setStreetLine2(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+    String? value,
+  ) => root.copyWith(streetLine2: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?> get city =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
+        path: GetOrderByCodeDataOrderByCodeBillingAddress.cityPointer,
+        get: _getCity,
+        set: _setCity,
+      );
+
+  static String? _getCity(GetOrderByCodeDataOrderByCodeBillingAddress root) =>
+      root.city;
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress _setCity(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+    String? value,
+  ) => root.copyWith(city: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
+  get province =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
+        path: GetOrderByCodeDataOrderByCodeBillingAddress.provincePointer,
+        get: _getProvince,
+        set: _setProvince,
+      );
+
+  static String? _getProvince(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+  ) => root.province;
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress _setProvince(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+    String? value,
+  ) => root.copyWith(province: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
+  get postalCode =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
+        path: GetOrderByCodeDataOrderByCodeBillingAddress.postalCodePointer,
+        get: _getPostalCode,
+        set: _setPostalCode,
+      );
+
+  static String? _getPostalCode(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+  ) => root.postalCode;
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress _setPostalCode(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+    String? value,
+  ) => root.copyWith(postalCode: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
+  get country =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
+        path: GetOrderByCodeDataOrderByCodeBillingAddress.countryPointer,
+        get: _getCountry,
+        set: _setCountry,
+      );
+
+  static String? _getCountry(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+  ) => root.country;
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress _setCountry(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+    String? value,
+  ) => root.copyWith(country: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
+  get countryCode =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
+        path: GetOrderByCodeDataOrderByCodeBillingAddress.countryCodePointer,
+        get: _getCountryCode,
+        set: _setCountryCode,
+      );
+
+  static String? _getCountryCode(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+  ) => root.countryCode;
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress _setCountryCode(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+    String? value,
+  ) => root.copyWith(countryCode: value);
+
+  ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
+  get phoneNumber =>
+      const ZorphyLens<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
+        path: GetOrderByCodeDataOrderByCodeBillingAddress.phoneNumberPointer,
+        get: _getPhoneNumber,
+        set: _setPhoneNumber,
+      );
+
+  static String? _getPhoneNumber(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+  ) => root.phoneNumber;
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress _setPhoneNumber(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+    String? value,
+  ) => root.copyWith(phoneNumber: value);
+}
+
 /// Typed lenses over [GetOrderByCodeDataOrderByCodeSurcharges] — one per writable field.
 ///
 /// Compose with `then` to reach a nested value:
@@ -31337,1115 +31337,6 @@ final class GetOrderByCodeDataOrderByCodeTaxSummaryLenses {
     GetOrderByCodeDataOrderByCodeTaxSummary root,
     double value,
   ) => root.copyWith(taxTotal: value);
-}
-
-/// Typed field descriptors over [GetOrderByCodeVariables] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `GetOrderByCodeVariablesFields.all`.
-abstract final class GetOrderByCodeVariablesFields {
-  static const ZorphyField<GetOrderByCodeVariables, String> code =
-      ZorphyField<GetOrderByCodeVariables, String>(
-        name: 'code',
-        jsonKey: 'code',
-        pointer: GetOrderByCodeVariables.codePointer,
-        get: _getCode,
-        set: _setCode,
-      );
-
-  static final List<ZorphyField<GetOrderByCodeVariables, Object?>> all =
-      List.unmodifiable([code.asObject]);
-
-  static String _getCode(GetOrderByCodeVariables root) => root.code;
-
-  static GetOrderByCodeVariables _setCode(
-    GetOrderByCodeVariables root,
-    String value,
-  ) => root.copyWith(code: value);
-}
-
-/// Typed field descriptors over [GetOrderByCodeData] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `GetOrderByCodeDataFields.all`.
-abstract final class GetOrderByCodeDataFields {
-  static const ZorphyField<GetOrderByCodeData, GetOrderByCodeDataOrderByCode?>
-  orderByCode = ZorphyField<GetOrderByCodeData, GetOrderByCodeDataOrderByCode?>(
-    name: 'orderByCode',
-    jsonKey: 'orderByCode',
-    pointer: GetOrderByCodeData.orderByCodePointer,
-    get: _getOrderByCode,
-    set: _setOrderByCode,
-  );
-
-  static final List<ZorphyField<GetOrderByCodeData, Object?>> all =
-      List.unmodifiable([orderByCode.asObject]);
-
-  static GetOrderByCodeDataOrderByCode? _getOrderByCode(
-    GetOrderByCodeData root,
-  ) => root.orderByCode;
-
-  static GetOrderByCodeData _setOrderByCode(
-    GetOrderByCodeData root,
-    GetOrderByCodeDataOrderByCode? value,
-  ) => root.copyWith(orderByCode: value);
-}
-
-/// Typed field descriptors over [GetOrderByCodeDataOrderByCode] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `GetOrderByCodeDataOrderByCodeFields.all`.
-abstract final class GetOrderByCodeDataOrderByCodeFields {
-  static const ZorphyField<GetOrderByCodeDataOrderByCode, String> id =
-      ZorphyField<GetOrderByCodeDataOrderByCode, String>(
-        name: 'id',
-        jsonKey: 'id',
-        pointer: GetOrderByCodeDataOrderByCode.idPointer,
-        get: _getId,
-        set: _setId,
-      );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCode, OrderType> type =
-      ZorphyField<GetOrderByCodeDataOrderByCode, OrderType>(
-        name: 'type',
-        jsonKey: 'type',
-        pointer: GetOrderByCodeDataOrderByCode.typePointer,
-        get: _getType,
-        set: _setType,
-      );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCode, DateTime?>
-  orderPlacedAt = ZorphyField<GetOrderByCodeDataOrderByCode, DateTime?>(
-    name: 'orderPlacedAt',
-    jsonKey: 'orderPlacedAt',
-    pointer: GetOrderByCodeDataOrderByCode.orderPlacedAtPointer,
-    get: _getOrderPlacedAt,
-    set: _setOrderPlacedAt,
-  );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCode, String> code =
-      ZorphyField<GetOrderByCodeDataOrderByCode, String>(
-        name: 'code',
-        jsonKey: 'code',
-        pointer: GetOrderByCodeDataOrderByCode.codePointer,
-        get: _getCode,
-        set: _setCode,
-      );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCode, String> state =
-      ZorphyField<GetOrderByCodeDataOrderByCode, String>(
-        name: 'state',
-        jsonKey: 'state',
-        pointer: GetOrderByCodeDataOrderByCode.statePointer,
-        get: _getState,
-        set: _setState,
-      );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCode, bool> active =
-      ZorphyField<GetOrderByCodeDataOrderByCode, bool>(
-        name: 'active',
-        jsonKey: 'active',
-        pointer: GetOrderByCodeDataOrderByCode.activePointer,
-        get: _getActive,
-        set: _setActive,
-      );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCode, DateTime> createdAt =
-      ZorphyField<GetOrderByCodeDataOrderByCode, DateTime>(
-        name: 'createdAt',
-        jsonKey: 'createdAt',
-        pointer: GetOrderByCodeDataOrderByCode.createdAtPointer,
-        get: _getCreatedAt,
-        set: _setCreatedAt,
-      );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCode, DateTime> updatedAt =
-      ZorphyField<GetOrderByCodeDataOrderByCode, DateTime>(
-        name: 'updatedAt',
-        jsonKey: 'updatedAt',
-        pointer: GetOrderByCodeDataOrderByCode.updatedAtPointer,
-        get: _getUpdatedAt,
-        set: _setUpdatedAt,
-      );
-
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCode,
-    GetOrderByCodeDataOrderByCodeShippingAddress?
-  >
-  shippingAddress =
-      ZorphyField<
-        GetOrderByCodeDataOrderByCode,
-        GetOrderByCodeDataOrderByCodeShippingAddress?
-      >(
-        name: 'shippingAddress',
-        jsonKey: 'shippingAddress',
-        pointer: GetOrderByCodeDataOrderByCode.shippingAddressPointer,
-        get: _getShippingAddress,
-        set: _setShippingAddress,
-      );
-
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCode,
-    GetOrderByCodeDataOrderByCodeBillingAddress?
-  >
-  billingAddress =
-      ZorphyField<
-        GetOrderByCodeDataOrderByCode,
-        GetOrderByCodeDataOrderByCodeBillingAddress?
-      >(
-        name: 'billingAddress',
-        jsonKey: 'billingAddress',
-        pointer: GetOrderByCodeDataOrderByCode.billingAddressPointer,
-        get: _getBillingAddress,
-        set: _setBillingAddress,
-      );
-
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCode,
-    List<GetOrderByCodeDataOrderByCodeLines>
-  >
-  lines =
-      ZorphyField<
-        GetOrderByCodeDataOrderByCode,
-        List<GetOrderByCodeDataOrderByCodeLines>
-      >(
-        name: 'lines',
-        jsonKey: 'lines',
-        pointer: GetOrderByCodeDataOrderByCode.linesPointer,
-        get: _getLines,
-        set: _setLines,
-      );
-
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCode,
-    List<GetOrderByCodeDataOrderByCodeSurcharges>
-  >
-  surcharges =
-      ZorphyField<
-        GetOrderByCodeDataOrderByCode,
-        List<GetOrderByCodeDataOrderByCodeSurcharges>
-      >(
-        name: 'surcharges',
-        jsonKey: 'surcharges',
-        pointer: GetOrderByCodeDataOrderByCode.surchargesPointer,
-        get: _getSurcharges,
-        set: _setSurcharges,
-      );
-
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCode,
-    List<GetOrderByCodeDataOrderByCodeDiscounts>
-  >
-  discounts =
-      ZorphyField<
-        GetOrderByCodeDataOrderByCode,
-        List<GetOrderByCodeDataOrderByCodeDiscounts>
-      >(
-        name: 'discounts',
-        jsonKey: 'discounts',
-        pointer: GetOrderByCodeDataOrderByCode.discountsPointer,
-        get: _getDiscounts,
-        set: _setDiscounts,
-      );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCode, List<String>>
-  couponCodes = ZorphyField<GetOrderByCodeDataOrderByCode, List<String>>(
-    name: 'couponCodes',
-    jsonKey: 'couponCodes',
-    pointer: GetOrderByCodeDataOrderByCode.couponCodesPointer,
-    get: _getCouponCodes,
-    set: _setCouponCodes,
-  );
-
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCode,
-    List<GetOrderByCodeDataOrderByCodePromotions>
-  >
-  promotions =
-      ZorphyField<
-        GetOrderByCodeDataOrderByCode,
-        List<GetOrderByCodeDataOrderByCodePromotions>
-      >(
-        name: 'promotions',
-        jsonKey: 'promotions',
-        pointer: GetOrderByCodeDataOrderByCode.promotionsPointer,
-        get: _getPromotions,
-        set: _setPromotions,
-      );
-
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCode,
-    List<GetOrderByCodeDataOrderByCodePayments>?
-  >
-  payments =
-      ZorphyField<
-        GetOrderByCodeDataOrderByCode,
-        List<GetOrderByCodeDataOrderByCodePayments>?
-      >(
-        name: 'payments',
-        jsonKey: 'payments',
-        pointer: GetOrderByCodeDataOrderByCode.paymentsPointer,
-        get: _getPayments,
-        set: _setPayments,
-      );
-
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCode,
-    List<GetOrderByCodeDataOrderByCodeFulfillments>?
-  >
-  fulfillments =
-      ZorphyField<
-        GetOrderByCodeDataOrderByCode,
-        List<GetOrderByCodeDataOrderByCodeFulfillments>?
-      >(
-        name: 'fulfillments',
-        jsonKey: 'fulfillments',
-        pointer: GetOrderByCodeDataOrderByCode.fulfillmentsPointer,
-        get: _getFulfillments,
-        set: _setFulfillments,
-      );
-
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCode,
-    GetOrderByCodeDataOrderByCodeHistory
-  >
-  history =
-      ZorphyField<
-        GetOrderByCodeDataOrderByCode,
-        GetOrderByCodeDataOrderByCodeHistory
-      >(
-        name: 'history',
-        jsonKey: 'history',
-        pointer: GetOrderByCodeDataOrderByCode.historyPointer,
-        get: _getHistory,
-        set: _setHistory,
-      );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCode, int> totalQuantity =
-      ZorphyField<GetOrderByCodeDataOrderByCode, int>(
-        name: 'totalQuantity',
-        jsonKey: 'totalQuantity',
-        pointer: GetOrderByCodeDataOrderByCode.totalQuantityPointer,
-        get: _getTotalQuantity,
-        set: _setTotalQuantity,
-      );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCode, double> subTotal =
-      ZorphyField<GetOrderByCodeDataOrderByCode, double>(
-        name: 'subTotal',
-        jsonKey: 'subTotal',
-        pointer: GetOrderByCodeDataOrderByCode.subTotalPointer,
-        get: _getSubTotal,
-        set: _setSubTotal,
-      );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCode, double>
-  subTotalWithTax = ZorphyField<GetOrderByCodeDataOrderByCode, double>(
-    name: 'subTotalWithTax',
-    jsonKey: 'subTotalWithTax',
-    pointer: GetOrderByCodeDataOrderByCode.subTotalWithTaxPointer,
-    get: _getSubTotalWithTax,
-    set: _setSubTotalWithTax,
-  );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCode, CurrencyCode>
-  currencyCode = ZorphyField<GetOrderByCodeDataOrderByCode, CurrencyCode>(
-    name: 'currencyCode',
-    jsonKey: 'currencyCode',
-    pointer: GetOrderByCodeDataOrderByCode.currencyCodePointer,
-    get: _getCurrencyCode,
-    set: _setCurrencyCode,
-  );
-
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCode,
-    List<GetOrderByCodeDataOrderByCodeShippingLines>
-  >
-  shippingLines =
-      ZorphyField<
-        GetOrderByCodeDataOrderByCode,
-        List<GetOrderByCodeDataOrderByCodeShippingLines>
-      >(
-        name: 'shippingLines',
-        jsonKey: 'shippingLines',
-        pointer: GetOrderByCodeDataOrderByCode.shippingLinesPointer,
-        get: _getShippingLines,
-        set: _setShippingLines,
-      );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCode, double> shipping =
-      ZorphyField<GetOrderByCodeDataOrderByCode, double>(
-        name: 'shipping',
-        jsonKey: 'shipping',
-        pointer: GetOrderByCodeDataOrderByCode.shippingPointer,
-        get: _getShipping,
-        set: _setShipping,
-      );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCode, double>
-  shippingWithTax = ZorphyField<GetOrderByCodeDataOrderByCode, double>(
-    name: 'shippingWithTax',
-    jsonKey: 'shippingWithTax',
-    pointer: GetOrderByCodeDataOrderByCode.shippingWithTaxPointer,
-    get: _getShippingWithTax,
-    set: _setShippingWithTax,
-  );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCode, double> total =
-      ZorphyField<GetOrderByCodeDataOrderByCode, double>(
-        name: 'total',
-        jsonKey: 'total',
-        pointer: GetOrderByCodeDataOrderByCode.totalPointer,
-        get: _getTotal,
-        set: _setTotal,
-      );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCode, double> totalWithTax =
-      ZorphyField<GetOrderByCodeDataOrderByCode, double>(
-        name: 'totalWithTax',
-        jsonKey: 'totalWithTax',
-        pointer: GetOrderByCodeDataOrderByCode.totalWithTaxPointer,
-        get: _getTotalWithTax,
-        set: _setTotalWithTax,
-      );
-
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCode,
-    List<GetOrderByCodeDataOrderByCodeTaxSummary>
-  >
-  taxSummary =
-      ZorphyField<
-        GetOrderByCodeDataOrderByCode,
-        List<GetOrderByCodeDataOrderByCodeTaxSummary>
-      >(
-        name: 'taxSummary',
-        jsonKey: 'taxSummary',
-        pointer: GetOrderByCodeDataOrderByCode.taxSummaryPointer,
-        get: _getTaxSummary,
-        set: _setTaxSummary,
-      );
-
-  static final List<ZorphyField<GetOrderByCodeDataOrderByCode, Object?>> all =
-      List.unmodifiable([
-        id.asObject,
-        type.asObject,
-        orderPlacedAt.asObject,
-        code.asObject,
-        state.asObject,
-        active.asObject,
-        createdAt.asObject,
-        updatedAt.asObject,
-        shippingAddress.asObject,
-        billingAddress.asObject,
-        lines.asObject,
-        surcharges.asObject,
-        discounts.asObject,
-        couponCodes.asObject,
-        promotions.asObject,
-        payments.asObject,
-        fulfillments.asObject,
-        history.asObject,
-        totalQuantity.asObject,
-        subTotal.asObject,
-        subTotalWithTax.asObject,
-        currencyCode.asObject,
-        shippingLines.asObject,
-        shipping.asObject,
-        shippingWithTax.asObject,
-        total.asObject,
-        totalWithTax.asObject,
-        taxSummary.asObject,
-      ]);
-
-  static String _getId(GetOrderByCodeDataOrderByCode root) => root.id;
-
-  static GetOrderByCodeDataOrderByCode _setId(
-    GetOrderByCodeDataOrderByCode root,
-    String value,
-  ) => root.copyWith(id: value);
-
-  static OrderType _getType(GetOrderByCodeDataOrderByCode root) => root.type;
-
-  static GetOrderByCodeDataOrderByCode _setType(
-    GetOrderByCodeDataOrderByCode root,
-    OrderType value,
-  ) => root.copyWith(type: value);
-
-  static DateTime? _getOrderPlacedAt(GetOrderByCodeDataOrderByCode root) =>
-      root.orderPlacedAt;
-
-  static GetOrderByCodeDataOrderByCode _setOrderPlacedAt(
-    GetOrderByCodeDataOrderByCode root,
-    DateTime? value,
-  ) => root.copyWith(orderPlacedAt: value);
-
-  static String _getCode(GetOrderByCodeDataOrderByCode root) => root.code;
-
-  static GetOrderByCodeDataOrderByCode _setCode(
-    GetOrderByCodeDataOrderByCode root,
-    String value,
-  ) => root.copyWith(code: value);
-
-  static String _getState(GetOrderByCodeDataOrderByCode root) => root.state;
-
-  static GetOrderByCodeDataOrderByCode _setState(
-    GetOrderByCodeDataOrderByCode root,
-    String value,
-  ) => root.copyWith(state: value);
-
-  static bool _getActive(GetOrderByCodeDataOrderByCode root) => root.active;
-
-  static GetOrderByCodeDataOrderByCode _setActive(
-    GetOrderByCodeDataOrderByCode root,
-    bool value,
-  ) => root.copyWith(active: value);
-
-  static DateTime _getCreatedAt(GetOrderByCodeDataOrderByCode root) =>
-      root.createdAt;
-
-  static GetOrderByCodeDataOrderByCode _setCreatedAt(
-    GetOrderByCodeDataOrderByCode root,
-    DateTime value,
-  ) => root.copyWith(createdAt: value);
-
-  static DateTime _getUpdatedAt(GetOrderByCodeDataOrderByCode root) =>
-      root.updatedAt;
-
-  static GetOrderByCodeDataOrderByCode _setUpdatedAt(
-    GetOrderByCodeDataOrderByCode root,
-    DateTime value,
-  ) => root.copyWith(updatedAt: value);
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress? _getShippingAddress(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.shippingAddress;
-
-  static GetOrderByCodeDataOrderByCode _setShippingAddress(
-    GetOrderByCodeDataOrderByCode root,
-    GetOrderByCodeDataOrderByCodeShippingAddress? value,
-  ) => root.copyWith(shippingAddress: value);
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress? _getBillingAddress(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.billingAddress;
-
-  static GetOrderByCodeDataOrderByCode _setBillingAddress(
-    GetOrderByCodeDataOrderByCode root,
-    GetOrderByCodeDataOrderByCodeBillingAddress? value,
-  ) => root.copyWith(billingAddress: value);
-
-  static List<GetOrderByCodeDataOrderByCodeLines> _getLines(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.lines;
-
-  static GetOrderByCodeDataOrderByCode _setLines(
-    GetOrderByCodeDataOrderByCode root,
-    List<GetOrderByCodeDataOrderByCodeLines> value,
-  ) => root.copyWith(lines: value);
-
-  static List<GetOrderByCodeDataOrderByCodeSurcharges> _getSurcharges(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.surcharges;
-
-  static GetOrderByCodeDataOrderByCode _setSurcharges(
-    GetOrderByCodeDataOrderByCode root,
-    List<GetOrderByCodeDataOrderByCodeSurcharges> value,
-  ) => root.copyWith(surcharges: value);
-
-  static List<GetOrderByCodeDataOrderByCodeDiscounts> _getDiscounts(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.discounts;
-
-  static GetOrderByCodeDataOrderByCode _setDiscounts(
-    GetOrderByCodeDataOrderByCode root,
-    List<GetOrderByCodeDataOrderByCodeDiscounts> value,
-  ) => root.copyWith(discounts: value);
-
-  static List<String> _getCouponCodes(GetOrderByCodeDataOrderByCode root) =>
-      root.couponCodes;
-
-  static GetOrderByCodeDataOrderByCode _setCouponCodes(
-    GetOrderByCodeDataOrderByCode root,
-    List<String> value,
-  ) => root.copyWith(couponCodes: value);
-
-  static List<GetOrderByCodeDataOrderByCodePromotions> _getPromotions(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.promotions;
-
-  static GetOrderByCodeDataOrderByCode _setPromotions(
-    GetOrderByCodeDataOrderByCode root,
-    List<GetOrderByCodeDataOrderByCodePromotions> value,
-  ) => root.copyWith(promotions: value);
-
-  static List<GetOrderByCodeDataOrderByCodePayments>? _getPayments(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.payments;
-
-  static GetOrderByCodeDataOrderByCode _setPayments(
-    GetOrderByCodeDataOrderByCode root,
-    List<GetOrderByCodeDataOrderByCodePayments>? value,
-  ) => root.copyWith(payments: value);
-
-  static List<GetOrderByCodeDataOrderByCodeFulfillments>? _getFulfillments(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.fulfillments;
-
-  static GetOrderByCodeDataOrderByCode _setFulfillments(
-    GetOrderByCodeDataOrderByCode root,
-    List<GetOrderByCodeDataOrderByCodeFulfillments>? value,
-  ) => root.copyWith(fulfillments: value);
-
-  static GetOrderByCodeDataOrderByCodeHistory _getHistory(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.history;
-
-  static GetOrderByCodeDataOrderByCode _setHistory(
-    GetOrderByCodeDataOrderByCode root,
-    GetOrderByCodeDataOrderByCodeHistory value,
-  ) => root.copyWith(history: value);
-
-  static int _getTotalQuantity(GetOrderByCodeDataOrderByCode root) =>
-      root.totalQuantity;
-
-  static GetOrderByCodeDataOrderByCode _setTotalQuantity(
-    GetOrderByCodeDataOrderByCode root,
-    int value,
-  ) => root.copyWith(totalQuantity: value);
-
-  static double _getSubTotal(GetOrderByCodeDataOrderByCode root) =>
-      root.subTotal;
-
-  static GetOrderByCodeDataOrderByCode _setSubTotal(
-    GetOrderByCodeDataOrderByCode root,
-    double value,
-  ) => root.copyWith(subTotal: value);
-
-  static double _getSubTotalWithTax(GetOrderByCodeDataOrderByCode root) =>
-      root.subTotalWithTax;
-
-  static GetOrderByCodeDataOrderByCode _setSubTotalWithTax(
-    GetOrderByCodeDataOrderByCode root,
-    double value,
-  ) => root.copyWith(subTotalWithTax: value);
-
-  static CurrencyCode _getCurrencyCode(GetOrderByCodeDataOrderByCode root) =>
-      root.currencyCode;
-
-  static GetOrderByCodeDataOrderByCode _setCurrencyCode(
-    GetOrderByCodeDataOrderByCode root,
-    CurrencyCode value,
-  ) => root.copyWith(currencyCode: value);
-
-  static List<GetOrderByCodeDataOrderByCodeShippingLines> _getShippingLines(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.shippingLines;
-
-  static GetOrderByCodeDataOrderByCode _setShippingLines(
-    GetOrderByCodeDataOrderByCode root,
-    List<GetOrderByCodeDataOrderByCodeShippingLines> value,
-  ) => root.copyWith(shippingLines: value);
-
-  static double _getShipping(GetOrderByCodeDataOrderByCode root) =>
-      root.shipping;
-
-  static GetOrderByCodeDataOrderByCode _setShipping(
-    GetOrderByCodeDataOrderByCode root,
-    double value,
-  ) => root.copyWith(shipping: value);
-
-  static double _getShippingWithTax(GetOrderByCodeDataOrderByCode root) =>
-      root.shippingWithTax;
-
-  static GetOrderByCodeDataOrderByCode _setShippingWithTax(
-    GetOrderByCodeDataOrderByCode root,
-    double value,
-  ) => root.copyWith(shippingWithTax: value);
-
-  static double _getTotal(GetOrderByCodeDataOrderByCode root) => root.total;
-
-  static GetOrderByCodeDataOrderByCode _setTotal(
-    GetOrderByCodeDataOrderByCode root,
-    double value,
-  ) => root.copyWith(total: value);
-
-  static double _getTotalWithTax(GetOrderByCodeDataOrderByCode root) =>
-      root.totalWithTax;
-
-  static GetOrderByCodeDataOrderByCode _setTotalWithTax(
-    GetOrderByCodeDataOrderByCode root,
-    double value,
-  ) => root.copyWith(totalWithTax: value);
-
-  static List<GetOrderByCodeDataOrderByCodeTaxSummary> _getTaxSummary(
-    GetOrderByCodeDataOrderByCode root,
-  ) => root.taxSummary;
-
-  static GetOrderByCodeDataOrderByCode _setTaxSummary(
-    GetOrderByCodeDataOrderByCode root,
-    List<GetOrderByCodeDataOrderByCodeTaxSummary> value,
-  ) => root.copyWith(taxSummary: value);
-}
-
-/// Typed field descriptors over [GetOrderByCodeDataOrderByCodeShippingAddress] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `GetOrderByCodeDataOrderByCodeShippingAddressFields.all`.
-abstract final class GetOrderByCodeDataOrderByCodeShippingAddressFields {
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCodeShippingAddress,
-    String?
-  >
-  fullName = ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
-    name: 'fullName',
-    jsonKey: 'fullName',
-    pointer: GetOrderByCodeDataOrderByCodeShippingAddress.fullNamePointer,
-    get: _getFullName,
-    set: _setFullName,
-  );
-
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCodeShippingAddress,
-    String?
-  >
-  company = ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
-    name: 'company',
-    jsonKey: 'company',
-    pointer: GetOrderByCodeDataOrderByCodeShippingAddress.companyPointer,
-    get: _getCompany,
-    set: _setCompany,
-  );
-
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCodeShippingAddress,
-    String?
-  >
-  streetLine1 =
-      ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
-        name: 'streetLine1',
-        jsonKey: 'streetLine1',
-        pointer:
-            GetOrderByCodeDataOrderByCodeShippingAddress.streetLine1Pointer,
-        get: _getStreetLine1,
-        set: _setStreetLine1,
-      );
-
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCodeShippingAddress,
-    String?
-  >
-  streetLine2 =
-      ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
-        name: 'streetLine2',
-        jsonKey: 'streetLine2',
-        pointer:
-            GetOrderByCodeDataOrderByCodeShippingAddress.streetLine2Pointer,
-        get: _getStreetLine2,
-        set: _setStreetLine2,
-      );
-
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCodeShippingAddress,
-    String?
-  >
-  city = ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
-    name: 'city',
-    jsonKey: 'city',
-    pointer: GetOrderByCodeDataOrderByCodeShippingAddress.cityPointer,
-    get: _getCity,
-    set: _setCity,
-  );
-
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCodeShippingAddress,
-    String?
-  >
-  province = ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
-    name: 'province',
-    jsonKey: 'province',
-    pointer: GetOrderByCodeDataOrderByCodeShippingAddress.provincePointer,
-    get: _getProvince,
-    set: _setProvince,
-  );
-
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCodeShippingAddress,
-    String?
-  >
-  postalCode =
-      ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
-        name: 'postalCode',
-        jsonKey: 'postalCode',
-        pointer: GetOrderByCodeDataOrderByCodeShippingAddress.postalCodePointer,
-        get: _getPostalCode,
-        set: _setPostalCode,
-      );
-
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCodeShippingAddress,
-    String?
-  >
-  country = ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
-    name: 'country',
-    jsonKey: 'country',
-    pointer: GetOrderByCodeDataOrderByCodeShippingAddress.countryPointer,
-    get: _getCountry,
-    set: _setCountry,
-  );
-
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCodeShippingAddress,
-    String?
-  >
-  countryCode =
-      ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
-        name: 'countryCode',
-        jsonKey: 'countryCode',
-        pointer:
-            GetOrderByCodeDataOrderByCodeShippingAddress.countryCodePointer,
-        get: _getCountryCode,
-        set: _setCountryCode,
-      );
-
-  static const ZorphyField<
-    GetOrderByCodeDataOrderByCodeShippingAddress,
-    String?
-  >
-  phoneNumber =
-      ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
-        name: 'phoneNumber',
-        jsonKey: 'phoneNumber',
-        pointer:
-            GetOrderByCodeDataOrderByCodeShippingAddress.phoneNumberPointer,
-        get: _getPhoneNumber,
-        set: _setPhoneNumber,
-      );
-
-  static final List<
-    ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>
-  >
-  all = List.unmodifiable([
-    fullName.asObject,
-    company.asObject,
-    streetLine1.asObject,
-    streetLine2.asObject,
-    city.asObject,
-    province.asObject,
-    postalCode.asObject,
-    country.asObject,
-    countryCode.asObject,
-    phoneNumber.asObject,
-  ]);
-
-  static String? _getFullName(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-  ) => root.fullName;
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress _setFullName(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-    String? value,
-  ) => root.copyWith(fullName: value);
-
-  static String? _getCompany(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-  ) => root.company;
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress _setCompany(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-    String? value,
-  ) => root.copyWith(company: value);
-
-  static String? _getStreetLine1(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-  ) => root.streetLine1;
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress _setStreetLine1(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-    String? value,
-  ) => root.copyWith(streetLine1: value);
-
-  static String? _getStreetLine2(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-  ) => root.streetLine2;
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress _setStreetLine2(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-    String? value,
-  ) => root.copyWith(streetLine2: value);
-
-  static String? _getCity(GetOrderByCodeDataOrderByCodeShippingAddress root) =>
-      root.city;
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress _setCity(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-    String? value,
-  ) => root.copyWith(city: value);
-
-  static String? _getProvince(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-  ) => root.province;
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress _setProvince(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-    String? value,
-  ) => root.copyWith(province: value);
-
-  static String? _getPostalCode(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-  ) => root.postalCode;
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress _setPostalCode(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-    String? value,
-  ) => root.copyWith(postalCode: value);
-
-  static String? _getCountry(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-  ) => root.country;
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress _setCountry(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-    String? value,
-  ) => root.copyWith(country: value);
-
-  static String? _getCountryCode(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-  ) => root.countryCode;
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress _setCountryCode(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-    String? value,
-  ) => root.copyWith(countryCode: value);
-
-  static String? _getPhoneNumber(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-  ) => root.phoneNumber;
-
-  static GetOrderByCodeDataOrderByCodeShippingAddress _setPhoneNumber(
-    GetOrderByCodeDataOrderByCodeShippingAddress root,
-    String? value,
-  ) => root.copyWith(phoneNumber: value);
-}
-
-/// Typed field descriptors over [GetOrderByCodeDataOrderByCodeBillingAddress] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `GetOrderByCodeDataOrderByCodeBillingAddressFields.all`.
-abstract final class GetOrderByCodeDataOrderByCodeBillingAddressFields {
-  static const ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
-  fullName = ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
-    name: 'fullName',
-    jsonKey: 'fullName',
-    pointer: GetOrderByCodeDataOrderByCodeBillingAddress.fullNamePointer,
-    get: _getFullName,
-    set: _setFullName,
-  );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
-  company = ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
-    name: 'company',
-    jsonKey: 'company',
-    pointer: GetOrderByCodeDataOrderByCodeBillingAddress.companyPointer,
-    get: _getCompany,
-    set: _setCompany,
-  );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
-  streetLine1 =
-      ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
-        name: 'streetLine1',
-        jsonKey: 'streetLine1',
-        pointer: GetOrderByCodeDataOrderByCodeBillingAddress.streetLine1Pointer,
-        get: _getStreetLine1,
-        set: _setStreetLine1,
-      );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
-  streetLine2 =
-      ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
-        name: 'streetLine2',
-        jsonKey: 'streetLine2',
-        pointer: GetOrderByCodeDataOrderByCodeBillingAddress.streetLine2Pointer,
-        get: _getStreetLine2,
-        set: _setStreetLine2,
-      );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
-  city = ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
-    name: 'city',
-    jsonKey: 'city',
-    pointer: GetOrderByCodeDataOrderByCodeBillingAddress.cityPointer,
-    get: _getCity,
-    set: _setCity,
-  );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
-  province = ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
-    name: 'province',
-    jsonKey: 'province',
-    pointer: GetOrderByCodeDataOrderByCodeBillingAddress.provincePointer,
-    get: _getProvince,
-    set: _setProvince,
-  );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
-  postalCode =
-      ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
-        name: 'postalCode',
-        jsonKey: 'postalCode',
-        pointer: GetOrderByCodeDataOrderByCodeBillingAddress.postalCodePointer,
-        get: _getPostalCode,
-        set: _setPostalCode,
-      );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
-  country = ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
-    name: 'country',
-    jsonKey: 'country',
-    pointer: GetOrderByCodeDataOrderByCodeBillingAddress.countryPointer,
-    get: _getCountry,
-    set: _setCountry,
-  );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
-  countryCode =
-      ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
-        name: 'countryCode',
-        jsonKey: 'countryCode',
-        pointer: GetOrderByCodeDataOrderByCodeBillingAddress.countryCodePointer,
-        get: _getCountryCode,
-        set: _setCountryCode,
-      );
-
-  static const ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
-  phoneNumber =
-      ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
-        name: 'phoneNumber',
-        jsonKey: 'phoneNumber',
-        pointer: GetOrderByCodeDataOrderByCodeBillingAddress.phoneNumberPointer,
-        get: _getPhoneNumber,
-        set: _setPhoneNumber,
-      );
-
-  static final List<
-    ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>
-  >
-  all = List.unmodifiable([
-    fullName.asObject,
-    company.asObject,
-    streetLine1.asObject,
-    streetLine2.asObject,
-    city.asObject,
-    province.asObject,
-    postalCode.asObject,
-    country.asObject,
-    countryCode.asObject,
-    phoneNumber.asObject,
-  ]);
-
-  static String? _getFullName(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-  ) => root.fullName;
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress _setFullName(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-    String? value,
-  ) => root.copyWith(fullName: value);
-
-  static String? _getCompany(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-  ) => root.company;
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress _setCompany(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-    String? value,
-  ) => root.copyWith(company: value);
-
-  static String? _getStreetLine1(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-  ) => root.streetLine1;
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress _setStreetLine1(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-    String? value,
-  ) => root.copyWith(streetLine1: value);
-
-  static String? _getStreetLine2(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-  ) => root.streetLine2;
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress _setStreetLine2(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-    String? value,
-  ) => root.copyWith(streetLine2: value);
-
-  static String? _getCity(GetOrderByCodeDataOrderByCodeBillingAddress root) =>
-      root.city;
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress _setCity(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-    String? value,
-  ) => root.copyWith(city: value);
-
-  static String? _getProvince(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-  ) => root.province;
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress _setProvince(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-    String? value,
-  ) => root.copyWith(province: value);
-
-  static String? _getPostalCode(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-  ) => root.postalCode;
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress _setPostalCode(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-    String? value,
-  ) => root.copyWith(postalCode: value);
-
-  static String? _getCountry(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-  ) => root.country;
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress _setCountry(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-    String? value,
-  ) => root.copyWith(country: value);
-
-  static String? _getCountryCode(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-  ) => root.countryCode;
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress _setCountryCode(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-    String? value,
-  ) => root.copyWith(countryCode: value);
-
-  static String? _getPhoneNumber(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-  ) => root.phoneNumber;
-
-  static GetOrderByCodeDataOrderByCodeBillingAddress _setPhoneNumber(
-    GetOrderByCodeDataOrderByCodeBillingAddress root,
-    String? value,
-  ) => root.copyWith(phoneNumber: value);
 }
 
 /// Typed field descriptors over [GetOrderByCodeDataOrderByCodeLines] — one
@@ -37496,6 +36387,1115 @@ abstract final class GetOrderByCodeDataOrderByCodeLinesFulfillmentLinesFulfillme
   ) => root.copyWith(trackingCode: value);
 }
 
+/// Typed field descriptors over [GetOrderByCodeVariables] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `GetOrderByCodeVariablesFields.all`.
+abstract final class GetOrderByCodeVariablesFields {
+  static const ZorphyField<GetOrderByCodeVariables, String> code =
+      ZorphyField<GetOrderByCodeVariables, String>(
+        name: 'code',
+        jsonKey: 'code',
+        pointer: GetOrderByCodeVariables.codePointer,
+        get: _getCode,
+        set: _setCode,
+      );
+
+  static final List<ZorphyField<GetOrderByCodeVariables, Object?>> all =
+      List.unmodifiable([code.asObject]);
+
+  static String _getCode(GetOrderByCodeVariables root) => root.code;
+
+  static GetOrderByCodeVariables _setCode(
+    GetOrderByCodeVariables root,
+    String value,
+  ) => root.copyWith(code: value);
+}
+
+/// Typed field descriptors over [GetOrderByCodeData] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `GetOrderByCodeDataFields.all`.
+abstract final class GetOrderByCodeDataFields {
+  static const ZorphyField<GetOrderByCodeData, GetOrderByCodeDataOrderByCode?>
+  orderByCode = ZorphyField<GetOrderByCodeData, GetOrderByCodeDataOrderByCode?>(
+    name: 'orderByCode',
+    jsonKey: 'orderByCode',
+    pointer: GetOrderByCodeData.orderByCodePointer,
+    get: _getOrderByCode,
+    set: _setOrderByCode,
+  );
+
+  static final List<ZorphyField<GetOrderByCodeData, Object?>> all =
+      List.unmodifiable([orderByCode.asObject]);
+
+  static GetOrderByCodeDataOrderByCode? _getOrderByCode(
+    GetOrderByCodeData root,
+  ) => root.orderByCode;
+
+  static GetOrderByCodeData _setOrderByCode(
+    GetOrderByCodeData root,
+    GetOrderByCodeDataOrderByCode? value,
+  ) => root.copyWith(orderByCode: value);
+}
+
+/// Typed field descriptors over [GetOrderByCodeDataOrderByCode] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `GetOrderByCodeDataOrderByCodeFields.all`.
+abstract final class GetOrderByCodeDataOrderByCodeFields {
+  static const ZorphyField<GetOrderByCodeDataOrderByCode, String> id =
+      ZorphyField<GetOrderByCodeDataOrderByCode, String>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: GetOrderByCodeDataOrderByCode.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCode, OrderType> type =
+      ZorphyField<GetOrderByCodeDataOrderByCode, OrderType>(
+        name: 'type',
+        jsonKey: 'type',
+        pointer: GetOrderByCodeDataOrderByCode.typePointer,
+        get: _getType,
+        set: _setType,
+      );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCode, DateTime?>
+  orderPlacedAt = ZorphyField<GetOrderByCodeDataOrderByCode, DateTime?>(
+    name: 'orderPlacedAt',
+    jsonKey: 'orderPlacedAt',
+    pointer: GetOrderByCodeDataOrderByCode.orderPlacedAtPointer,
+    get: _getOrderPlacedAt,
+    set: _setOrderPlacedAt,
+  );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCode, String> code =
+      ZorphyField<GetOrderByCodeDataOrderByCode, String>(
+        name: 'code',
+        jsonKey: 'code',
+        pointer: GetOrderByCodeDataOrderByCode.codePointer,
+        get: _getCode,
+        set: _setCode,
+      );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCode, String> state =
+      ZorphyField<GetOrderByCodeDataOrderByCode, String>(
+        name: 'state',
+        jsonKey: 'state',
+        pointer: GetOrderByCodeDataOrderByCode.statePointer,
+        get: _getState,
+        set: _setState,
+      );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCode, bool> active =
+      ZorphyField<GetOrderByCodeDataOrderByCode, bool>(
+        name: 'active',
+        jsonKey: 'active',
+        pointer: GetOrderByCodeDataOrderByCode.activePointer,
+        get: _getActive,
+        set: _setActive,
+      );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCode, DateTime> createdAt =
+      ZorphyField<GetOrderByCodeDataOrderByCode, DateTime>(
+        name: 'createdAt',
+        jsonKey: 'createdAt',
+        pointer: GetOrderByCodeDataOrderByCode.createdAtPointer,
+        get: _getCreatedAt,
+        set: _setCreatedAt,
+      );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCode, DateTime> updatedAt =
+      ZorphyField<GetOrderByCodeDataOrderByCode, DateTime>(
+        name: 'updatedAt',
+        jsonKey: 'updatedAt',
+        pointer: GetOrderByCodeDataOrderByCode.updatedAtPointer,
+        get: _getUpdatedAt,
+        set: _setUpdatedAt,
+      );
+
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCode,
+    GetOrderByCodeDataOrderByCodeShippingAddress?
+  >
+  shippingAddress =
+      ZorphyField<
+        GetOrderByCodeDataOrderByCode,
+        GetOrderByCodeDataOrderByCodeShippingAddress?
+      >(
+        name: 'shippingAddress',
+        jsonKey: 'shippingAddress',
+        pointer: GetOrderByCodeDataOrderByCode.shippingAddressPointer,
+        get: _getShippingAddress,
+        set: _setShippingAddress,
+      );
+
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCode,
+    GetOrderByCodeDataOrderByCodeBillingAddress?
+  >
+  billingAddress =
+      ZorphyField<
+        GetOrderByCodeDataOrderByCode,
+        GetOrderByCodeDataOrderByCodeBillingAddress?
+      >(
+        name: 'billingAddress',
+        jsonKey: 'billingAddress',
+        pointer: GetOrderByCodeDataOrderByCode.billingAddressPointer,
+        get: _getBillingAddress,
+        set: _setBillingAddress,
+      );
+
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCode,
+    List<GetOrderByCodeDataOrderByCodeLines>
+  >
+  lines =
+      ZorphyField<
+        GetOrderByCodeDataOrderByCode,
+        List<GetOrderByCodeDataOrderByCodeLines>
+      >(
+        name: 'lines',
+        jsonKey: 'lines',
+        pointer: GetOrderByCodeDataOrderByCode.linesPointer,
+        get: _getLines,
+        set: _setLines,
+      );
+
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCode,
+    List<GetOrderByCodeDataOrderByCodeSurcharges>
+  >
+  surcharges =
+      ZorphyField<
+        GetOrderByCodeDataOrderByCode,
+        List<GetOrderByCodeDataOrderByCodeSurcharges>
+      >(
+        name: 'surcharges',
+        jsonKey: 'surcharges',
+        pointer: GetOrderByCodeDataOrderByCode.surchargesPointer,
+        get: _getSurcharges,
+        set: _setSurcharges,
+      );
+
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCode,
+    List<GetOrderByCodeDataOrderByCodeDiscounts>
+  >
+  discounts =
+      ZorphyField<
+        GetOrderByCodeDataOrderByCode,
+        List<GetOrderByCodeDataOrderByCodeDiscounts>
+      >(
+        name: 'discounts',
+        jsonKey: 'discounts',
+        pointer: GetOrderByCodeDataOrderByCode.discountsPointer,
+        get: _getDiscounts,
+        set: _setDiscounts,
+      );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCode, List<String>>
+  couponCodes = ZorphyField<GetOrderByCodeDataOrderByCode, List<String>>(
+    name: 'couponCodes',
+    jsonKey: 'couponCodes',
+    pointer: GetOrderByCodeDataOrderByCode.couponCodesPointer,
+    get: _getCouponCodes,
+    set: _setCouponCodes,
+  );
+
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCode,
+    List<GetOrderByCodeDataOrderByCodePromotions>
+  >
+  promotions =
+      ZorphyField<
+        GetOrderByCodeDataOrderByCode,
+        List<GetOrderByCodeDataOrderByCodePromotions>
+      >(
+        name: 'promotions',
+        jsonKey: 'promotions',
+        pointer: GetOrderByCodeDataOrderByCode.promotionsPointer,
+        get: _getPromotions,
+        set: _setPromotions,
+      );
+
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCode,
+    List<GetOrderByCodeDataOrderByCodePayments>?
+  >
+  payments =
+      ZorphyField<
+        GetOrderByCodeDataOrderByCode,
+        List<GetOrderByCodeDataOrderByCodePayments>?
+      >(
+        name: 'payments',
+        jsonKey: 'payments',
+        pointer: GetOrderByCodeDataOrderByCode.paymentsPointer,
+        get: _getPayments,
+        set: _setPayments,
+      );
+
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCode,
+    List<GetOrderByCodeDataOrderByCodeFulfillments>?
+  >
+  fulfillments =
+      ZorphyField<
+        GetOrderByCodeDataOrderByCode,
+        List<GetOrderByCodeDataOrderByCodeFulfillments>?
+      >(
+        name: 'fulfillments',
+        jsonKey: 'fulfillments',
+        pointer: GetOrderByCodeDataOrderByCode.fulfillmentsPointer,
+        get: _getFulfillments,
+        set: _setFulfillments,
+      );
+
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCode,
+    GetOrderByCodeDataOrderByCodeHistory
+  >
+  history =
+      ZorphyField<
+        GetOrderByCodeDataOrderByCode,
+        GetOrderByCodeDataOrderByCodeHistory
+      >(
+        name: 'history',
+        jsonKey: 'history',
+        pointer: GetOrderByCodeDataOrderByCode.historyPointer,
+        get: _getHistory,
+        set: _setHistory,
+      );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCode, int> totalQuantity =
+      ZorphyField<GetOrderByCodeDataOrderByCode, int>(
+        name: 'totalQuantity',
+        jsonKey: 'totalQuantity',
+        pointer: GetOrderByCodeDataOrderByCode.totalQuantityPointer,
+        get: _getTotalQuantity,
+        set: _setTotalQuantity,
+      );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCode, double> subTotal =
+      ZorphyField<GetOrderByCodeDataOrderByCode, double>(
+        name: 'subTotal',
+        jsonKey: 'subTotal',
+        pointer: GetOrderByCodeDataOrderByCode.subTotalPointer,
+        get: _getSubTotal,
+        set: _setSubTotal,
+      );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCode, double>
+  subTotalWithTax = ZorphyField<GetOrderByCodeDataOrderByCode, double>(
+    name: 'subTotalWithTax',
+    jsonKey: 'subTotalWithTax',
+    pointer: GetOrderByCodeDataOrderByCode.subTotalWithTaxPointer,
+    get: _getSubTotalWithTax,
+    set: _setSubTotalWithTax,
+  );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCode, CurrencyCode>
+  currencyCode = ZorphyField<GetOrderByCodeDataOrderByCode, CurrencyCode>(
+    name: 'currencyCode',
+    jsonKey: 'currencyCode',
+    pointer: GetOrderByCodeDataOrderByCode.currencyCodePointer,
+    get: _getCurrencyCode,
+    set: _setCurrencyCode,
+  );
+
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCode,
+    List<GetOrderByCodeDataOrderByCodeShippingLines>
+  >
+  shippingLines =
+      ZorphyField<
+        GetOrderByCodeDataOrderByCode,
+        List<GetOrderByCodeDataOrderByCodeShippingLines>
+      >(
+        name: 'shippingLines',
+        jsonKey: 'shippingLines',
+        pointer: GetOrderByCodeDataOrderByCode.shippingLinesPointer,
+        get: _getShippingLines,
+        set: _setShippingLines,
+      );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCode, double> shipping =
+      ZorphyField<GetOrderByCodeDataOrderByCode, double>(
+        name: 'shipping',
+        jsonKey: 'shipping',
+        pointer: GetOrderByCodeDataOrderByCode.shippingPointer,
+        get: _getShipping,
+        set: _setShipping,
+      );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCode, double>
+  shippingWithTax = ZorphyField<GetOrderByCodeDataOrderByCode, double>(
+    name: 'shippingWithTax',
+    jsonKey: 'shippingWithTax',
+    pointer: GetOrderByCodeDataOrderByCode.shippingWithTaxPointer,
+    get: _getShippingWithTax,
+    set: _setShippingWithTax,
+  );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCode, double> total =
+      ZorphyField<GetOrderByCodeDataOrderByCode, double>(
+        name: 'total',
+        jsonKey: 'total',
+        pointer: GetOrderByCodeDataOrderByCode.totalPointer,
+        get: _getTotal,
+        set: _setTotal,
+      );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCode, double> totalWithTax =
+      ZorphyField<GetOrderByCodeDataOrderByCode, double>(
+        name: 'totalWithTax',
+        jsonKey: 'totalWithTax',
+        pointer: GetOrderByCodeDataOrderByCode.totalWithTaxPointer,
+        get: _getTotalWithTax,
+        set: _setTotalWithTax,
+      );
+
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCode,
+    List<GetOrderByCodeDataOrderByCodeTaxSummary>
+  >
+  taxSummary =
+      ZorphyField<
+        GetOrderByCodeDataOrderByCode,
+        List<GetOrderByCodeDataOrderByCodeTaxSummary>
+      >(
+        name: 'taxSummary',
+        jsonKey: 'taxSummary',
+        pointer: GetOrderByCodeDataOrderByCode.taxSummaryPointer,
+        get: _getTaxSummary,
+        set: _setTaxSummary,
+      );
+
+  static final List<ZorphyField<GetOrderByCodeDataOrderByCode, Object?>> all =
+      List.unmodifiable([
+        id.asObject,
+        type.asObject,
+        orderPlacedAt.asObject,
+        code.asObject,
+        state.asObject,
+        active.asObject,
+        createdAt.asObject,
+        updatedAt.asObject,
+        shippingAddress.asObject,
+        billingAddress.asObject,
+        lines.asObject,
+        surcharges.asObject,
+        discounts.asObject,
+        couponCodes.asObject,
+        promotions.asObject,
+        payments.asObject,
+        fulfillments.asObject,
+        history.asObject,
+        totalQuantity.asObject,
+        subTotal.asObject,
+        subTotalWithTax.asObject,
+        currencyCode.asObject,
+        shippingLines.asObject,
+        shipping.asObject,
+        shippingWithTax.asObject,
+        total.asObject,
+        totalWithTax.asObject,
+        taxSummary.asObject,
+      ]);
+
+  static String _getId(GetOrderByCodeDataOrderByCode root) => root.id;
+
+  static GetOrderByCodeDataOrderByCode _setId(
+    GetOrderByCodeDataOrderByCode root,
+    String value,
+  ) => root.copyWith(id: value);
+
+  static OrderType _getType(GetOrderByCodeDataOrderByCode root) => root.type;
+
+  static GetOrderByCodeDataOrderByCode _setType(
+    GetOrderByCodeDataOrderByCode root,
+    OrderType value,
+  ) => root.copyWith(type: value);
+
+  static DateTime? _getOrderPlacedAt(GetOrderByCodeDataOrderByCode root) =>
+      root.orderPlacedAt;
+
+  static GetOrderByCodeDataOrderByCode _setOrderPlacedAt(
+    GetOrderByCodeDataOrderByCode root,
+    DateTime? value,
+  ) => root.copyWith(orderPlacedAt: value);
+
+  static String _getCode(GetOrderByCodeDataOrderByCode root) => root.code;
+
+  static GetOrderByCodeDataOrderByCode _setCode(
+    GetOrderByCodeDataOrderByCode root,
+    String value,
+  ) => root.copyWith(code: value);
+
+  static String _getState(GetOrderByCodeDataOrderByCode root) => root.state;
+
+  static GetOrderByCodeDataOrderByCode _setState(
+    GetOrderByCodeDataOrderByCode root,
+    String value,
+  ) => root.copyWith(state: value);
+
+  static bool _getActive(GetOrderByCodeDataOrderByCode root) => root.active;
+
+  static GetOrderByCodeDataOrderByCode _setActive(
+    GetOrderByCodeDataOrderByCode root,
+    bool value,
+  ) => root.copyWith(active: value);
+
+  static DateTime _getCreatedAt(GetOrderByCodeDataOrderByCode root) =>
+      root.createdAt;
+
+  static GetOrderByCodeDataOrderByCode _setCreatedAt(
+    GetOrderByCodeDataOrderByCode root,
+    DateTime value,
+  ) => root.copyWith(createdAt: value);
+
+  static DateTime _getUpdatedAt(GetOrderByCodeDataOrderByCode root) =>
+      root.updatedAt;
+
+  static GetOrderByCodeDataOrderByCode _setUpdatedAt(
+    GetOrderByCodeDataOrderByCode root,
+    DateTime value,
+  ) => root.copyWith(updatedAt: value);
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress? _getShippingAddress(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.shippingAddress;
+
+  static GetOrderByCodeDataOrderByCode _setShippingAddress(
+    GetOrderByCodeDataOrderByCode root,
+    GetOrderByCodeDataOrderByCodeShippingAddress? value,
+  ) => root.copyWith(shippingAddress: value);
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress? _getBillingAddress(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.billingAddress;
+
+  static GetOrderByCodeDataOrderByCode _setBillingAddress(
+    GetOrderByCodeDataOrderByCode root,
+    GetOrderByCodeDataOrderByCodeBillingAddress? value,
+  ) => root.copyWith(billingAddress: value);
+
+  static List<GetOrderByCodeDataOrderByCodeLines> _getLines(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.lines;
+
+  static GetOrderByCodeDataOrderByCode _setLines(
+    GetOrderByCodeDataOrderByCode root,
+    List<GetOrderByCodeDataOrderByCodeLines> value,
+  ) => root.copyWith(lines: value);
+
+  static List<GetOrderByCodeDataOrderByCodeSurcharges> _getSurcharges(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.surcharges;
+
+  static GetOrderByCodeDataOrderByCode _setSurcharges(
+    GetOrderByCodeDataOrderByCode root,
+    List<GetOrderByCodeDataOrderByCodeSurcharges> value,
+  ) => root.copyWith(surcharges: value);
+
+  static List<GetOrderByCodeDataOrderByCodeDiscounts> _getDiscounts(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.discounts;
+
+  static GetOrderByCodeDataOrderByCode _setDiscounts(
+    GetOrderByCodeDataOrderByCode root,
+    List<GetOrderByCodeDataOrderByCodeDiscounts> value,
+  ) => root.copyWith(discounts: value);
+
+  static List<String> _getCouponCodes(GetOrderByCodeDataOrderByCode root) =>
+      root.couponCodes;
+
+  static GetOrderByCodeDataOrderByCode _setCouponCodes(
+    GetOrderByCodeDataOrderByCode root,
+    List<String> value,
+  ) => root.copyWith(couponCodes: value);
+
+  static List<GetOrderByCodeDataOrderByCodePromotions> _getPromotions(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.promotions;
+
+  static GetOrderByCodeDataOrderByCode _setPromotions(
+    GetOrderByCodeDataOrderByCode root,
+    List<GetOrderByCodeDataOrderByCodePromotions> value,
+  ) => root.copyWith(promotions: value);
+
+  static List<GetOrderByCodeDataOrderByCodePayments>? _getPayments(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.payments;
+
+  static GetOrderByCodeDataOrderByCode _setPayments(
+    GetOrderByCodeDataOrderByCode root,
+    List<GetOrderByCodeDataOrderByCodePayments>? value,
+  ) => root.copyWith(payments: value);
+
+  static List<GetOrderByCodeDataOrderByCodeFulfillments>? _getFulfillments(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.fulfillments;
+
+  static GetOrderByCodeDataOrderByCode _setFulfillments(
+    GetOrderByCodeDataOrderByCode root,
+    List<GetOrderByCodeDataOrderByCodeFulfillments>? value,
+  ) => root.copyWith(fulfillments: value);
+
+  static GetOrderByCodeDataOrderByCodeHistory _getHistory(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.history;
+
+  static GetOrderByCodeDataOrderByCode _setHistory(
+    GetOrderByCodeDataOrderByCode root,
+    GetOrderByCodeDataOrderByCodeHistory value,
+  ) => root.copyWith(history: value);
+
+  static int _getTotalQuantity(GetOrderByCodeDataOrderByCode root) =>
+      root.totalQuantity;
+
+  static GetOrderByCodeDataOrderByCode _setTotalQuantity(
+    GetOrderByCodeDataOrderByCode root,
+    int value,
+  ) => root.copyWith(totalQuantity: value);
+
+  static double _getSubTotal(GetOrderByCodeDataOrderByCode root) =>
+      root.subTotal;
+
+  static GetOrderByCodeDataOrderByCode _setSubTotal(
+    GetOrderByCodeDataOrderByCode root,
+    double value,
+  ) => root.copyWith(subTotal: value);
+
+  static double _getSubTotalWithTax(GetOrderByCodeDataOrderByCode root) =>
+      root.subTotalWithTax;
+
+  static GetOrderByCodeDataOrderByCode _setSubTotalWithTax(
+    GetOrderByCodeDataOrderByCode root,
+    double value,
+  ) => root.copyWith(subTotalWithTax: value);
+
+  static CurrencyCode _getCurrencyCode(GetOrderByCodeDataOrderByCode root) =>
+      root.currencyCode;
+
+  static GetOrderByCodeDataOrderByCode _setCurrencyCode(
+    GetOrderByCodeDataOrderByCode root,
+    CurrencyCode value,
+  ) => root.copyWith(currencyCode: value);
+
+  static List<GetOrderByCodeDataOrderByCodeShippingLines> _getShippingLines(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.shippingLines;
+
+  static GetOrderByCodeDataOrderByCode _setShippingLines(
+    GetOrderByCodeDataOrderByCode root,
+    List<GetOrderByCodeDataOrderByCodeShippingLines> value,
+  ) => root.copyWith(shippingLines: value);
+
+  static double _getShipping(GetOrderByCodeDataOrderByCode root) =>
+      root.shipping;
+
+  static GetOrderByCodeDataOrderByCode _setShipping(
+    GetOrderByCodeDataOrderByCode root,
+    double value,
+  ) => root.copyWith(shipping: value);
+
+  static double _getShippingWithTax(GetOrderByCodeDataOrderByCode root) =>
+      root.shippingWithTax;
+
+  static GetOrderByCodeDataOrderByCode _setShippingWithTax(
+    GetOrderByCodeDataOrderByCode root,
+    double value,
+  ) => root.copyWith(shippingWithTax: value);
+
+  static double _getTotal(GetOrderByCodeDataOrderByCode root) => root.total;
+
+  static GetOrderByCodeDataOrderByCode _setTotal(
+    GetOrderByCodeDataOrderByCode root,
+    double value,
+  ) => root.copyWith(total: value);
+
+  static double _getTotalWithTax(GetOrderByCodeDataOrderByCode root) =>
+      root.totalWithTax;
+
+  static GetOrderByCodeDataOrderByCode _setTotalWithTax(
+    GetOrderByCodeDataOrderByCode root,
+    double value,
+  ) => root.copyWith(totalWithTax: value);
+
+  static List<GetOrderByCodeDataOrderByCodeTaxSummary> _getTaxSummary(
+    GetOrderByCodeDataOrderByCode root,
+  ) => root.taxSummary;
+
+  static GetOrderByCodeDataOrderByCode _setTaxSummary(
+    GetOrderByCodeDataOrderByCode root,
+    List<GetOrderByCodeDataOrderByCodeTaxSummary> value,
+  ) => root.copyWith(taxSummary: value);
+}
+
+/// Typed field descriptors over [GetOrderByCodeDataOrderByCodeShippingAddress] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `GetOrderByCodeDataOrderByCodeShippingAddressFields.all`.
+abstract final class GetOrderByCodeDataOrderByCodeShippingAddressFields {
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCodeShippingAddress,
+    String?
+  >
+  fullName = ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
+    name: 'fullName',
+    jsonKey: 'fullName',
+    pointer: GetOrderByCodeDataOrderByCodeShippingAddress.fullNamePointer,
+    get: _getFullName,
+    set: _setFullName,
+  );
+
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCodeShippingAddress,
+    String?
+  >
+  company = ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
+    name: 'company',
+    jsonKey: 'company',
+    pointer: GetOrderByCodeDataOrderByCodeShippingAddress.companyPointer,
+    get: _getCompany,
+    set: _setCompany,
+  );
+
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCodeShippingAddress,
+    String?
+  >
+  streetLine1 =
+      ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
+        name: 'streetLine1',
+        jsonKey: 'streetLine1',
+        pointer:
+            GetOrderByCodeDataOrderByCodeShippingAddress.streetLine1Pointer,
+        get: _getStreetLine1,
+        set: _setStreetLine1,
+      );
+
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCodeShippingAddress,
+    String?
+  >
+  streetLine2 =
+      ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
+        name: 'streetLine2',
+        jsonKey: 'streetLine2',
+        pointer:
+            GetOrderByCodeDataOrderByCodeShippingAddress.streetLine2Pointer,
+        get: _getStreetLine2,
+        set: _setStreetLine2,
+      );
+
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCodeShippingAddress,
+    String?
+  >
+  city = ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
+    name: 'city',
+    jsonKey: 'city',
+    pointer: GetOrderByCodeDataOrderByCodeShippingAddress.cityPointer,
+    get: _getCity,
+    set: _setCity,
+  );
+
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCodeShippingAddress,
+    String?
+  >
+  province = ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
+    name: 'province',
+    jsonKey: 'province',
+    pointer: GetOrderByCodeDataOrderByCodeShippingAddress.provincePointer,
+    get: _getProvince,
+    set: _setProvince,
+  );
+
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCodeShippingAddress,
+    String?
+  >
+  postalCode =
+      ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
+        name: 'postalCode',
+        jsonKey: 'postalCode',
+        pointer: GetOrderByCodeDataOrderByCodeShippingAddress.postalCodePointer,
+        get: _getPostalCode,
+        set: _setPostalCode,
+      );
+
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCodeShippingAddress,
+    String?
+  >
+  country = ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
+    name: 'country',
+    jsonKey: 'country',
+    pointer: GetOrderByCodeDataOrderByCodeShippingAddress.countryPointer,
+    get: _getCountry,
+    set: _setCountry,
+  );
+
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCodeShippingAddress,
+    String?
+  >
+  countryCode =
+      ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
+        name: 'countryCode',
+        jsonKey: 'countryCode',
+        pointer:
+            GetOrderByCodeDataOrderByCodeShippingAddress.countryCodePointer,
+        get: _getCountryCode,
+        set: _setCountryCode,
+      );
+
+  static const ZorphyField<
+    GetOrderByCodeDataOrderByCodeShippingAddress,
+    String?
+  >
+  phoneNumber =
+      ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, String?>(
+        name: 'phoneNumber',
+        jsonKey: 'phoneNumber',
+        pointer:
+            GetOrderByCodeDataOrderByCodeShippingAddress.phoneNumberPointer,
+        get: _getPhoneNumber,
+        set: _setPhoneNumber,
+      );
+
+  static final List<
+    ZorphyField<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>
+  >
+  all = List.unmodifiable([
+    fullName.asObject,
+    company.asObject,
+    streetLine1.asObject,
+    streetLine2.asObject,
+    city.asObject,
+    province.asObject,
+    postalCode.asObject,
+    country.asObject,
+    countryCode.asObject,
+    phoneNumber.asObject,
+  ]);
+
+  static String? _getFullName(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+  ) => root.fullName;
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress _setFullName(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+    String? value,
+  ) => root.copyWith(fullName: value);
+
+  static String? _getCompany(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+  ) => root.company;
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress _setCompany(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+    String? value,
+  ) => root.copyWith(company: value);
+
+  static String? _getStreetLine1(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+  ) => root.streetLine1;
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress _setStreetLine1(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+    String? value,
+  ) => root.copyWith(streetLine1: value);
+
+  static String? _getStreetLine2(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+  ) => root.streetLine2;
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress _setStreetLine2(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+    String? value,
+  ) => root.copyWith(streetLine2: value);
+
+  static String? _getCity(GetOrderByCodeDataOrderByCodeShippingAddress root) =>
+      root.city;
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress _setCity(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+    String? value,
+  ) => root.copyWith(city: value);
+
+  static String? _getProvince(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+  ) => root.province;
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress _setProvince(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+    String? value,
+  ) => root.copyWith(province: value);
+
+  static String? _getPostalCode(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+  ) => root.postalCode;
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress _setPostalCode(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+    String? value,
+  ) => root.copyWith(postalCode: value);
+
+  static String? _getCountry(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+  ) => root.country;
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress _setCountry(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+    String? value,
+  ) => root.copyWith(country: value);
+
+  static String? _getCountryCode(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+  ) => root.countryCode;
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress _setCountryCode(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+    String? value,
+  ) => root.copyWith(countryCode: value);
+
+  static String? _getPhoneNumber(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+  ) => root.phoneNumber;
+
+  static GetOrderByCodeDataOrderByCodeShippingAddress _setPhoneNumber(
+    GetOrderByCodeDataOrderByCodeShippingAddress root,
+    String? value,
+  ) => root.copyWith(phoneNumber: value);
+}
+
+/// Typed field descriptors over [GetOrderByCodeDataOrderByCodeBillingAddress] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `GetOrderByCodeDataOrderByCodeBillingAddressFields.all`.
+abstract final class GetOrderByCodeDataOrderByCodeBillingAddressFields {
+  static const ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
+  fullName = ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
+    name: 'fullName',
+    jsonKey: 'fullName',
+    pointer: GetOrderByCodeDataOrderByCodeBillingAddress.fullNamePointer,
+    get: _getFullName,
+    set: _setFullName,
+  );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
+  company = ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
+    name: 'company',
+    jsonKey: 'company',
+    pointer: GetOrderByCodeDataOrderByCodeBillingAddress.companyPointer,
+    get: _getCompany,
+    set: _setCompany,
+  );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
+  streetLine1 =
+      ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
+        name: 'streetLine1',
+        jsonKey: 'streetLine1',
+        pointer: GetOrderByCodeDataOrderByCodeBillingAddress.streetLine1Pointer,
+        get: _getStreetLine1,
+        set: _setStreetLine1,
+      );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
+  streetLine2 =
+      ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
+        name: 'streetLine2',
+        jsonKey: 'streetLine2',
+        pointer: GetOrderByCodeDataOrderByCodeBillingAddress.streetLine2Pointer,
+        get: _getStreetLine2,
+        set: _setStreetLine2,
+      );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
+  city = ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
+    name: 'city',
+    jsonKey: 'city',
+    pointer: GetOrderByCodeDataOrderByCodeBillingAddress.cityPointer,
+    get: _getCity,
+    set: _setCity,
+  );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
+  province = ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
+    name: 'province',
+    jsonKey: 'province',
+    pointer: GetOrderByCodeDataOrderByCodeBillingAddress.provincePointer,
+    get: _getProvince,
+    set: _setProvince,
+  );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
+  postalCode =
+      ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
+        name: 'postalCode',
+        jsonKey: 'postalCode',
+        pointer: GetOrderByCodeDataOrderByCodeBillingAddress.postalCodePointer,
+        get: _getPostalCode,
+        set: _setPostalCode,
+      );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
+  country = ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
+    name: 'country',
+    jsonKey: 'country',
+    pointer: GetOrderByCodeDataOrderByCodeBillingAddress.countryPointer,
+    get: _getCountry,
+    set: _setCountry,
+  );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
+  countryCode =
+      ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
+        name: 'countryCode',
+        jsonKey: 'countryCode',
+        pointer: GetOrderByCodeDataOrderByCodeBillingAddress.countryCodePointer,
+        get: _getCountryCode,
+        set: _setCountryCode,
+      );
+
+  static const ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>
+  phoneNumber =
+      ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, String?>(
+        name: 'phoneNumber',
+        jsonKey: 'phoneNumber',
+        pointer: GetOrderByCodeDataOrderByCodeBillingAddress.phoneNumberPointer,
+        get: _getPhoneNumber,
+        set: _setPhoneNumber,
+      );
+
+  static final List<
+    ZorphyField<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>
+  >
+  all = List.unmodifiable([
+    fullName.asObject,
+    company.asObject,
+    streetLine1.asObject,
+    streetLine2.asObject,
+    city.asObject,
+    province.asObject,
+    postalCode.asObject,
+    country.asObject,
+    countryCode.asObject,
+    phoneNumber.asObject,
+  ]);
+
+  static String? _getFullName(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+  ) => root.fullName;
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress _setFullName(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+    String? value,
+  ) => root.copyWith(fullName: value);
+
+  static String? _getCompany(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+  ) => root.company;
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress _setCompany(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+    String? value,
+  ) => root.copyWith(company: value);
+
+  static String? _getStreetLine1(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+  ) => root.streetLine1;
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress _setStreetLine1(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+    String? value,
+  ) => root.copyWith(streetLine1: value);
+
+  static String? _getStreetLine2(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+  ) => root.streetLine2;
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress _setStreetLine2(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+    String? value,
+  ) => root.copyWith(streetLine2: value);
+
+  static String? _getCity(GetOrderByCodeDataOrderByCodeBillingAddress root) =>
+      root.city;
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress _setCity(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+    String? value,
+  ) => root.copyWith(city: value);
+
+  static String? _getProvince(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+  ) => root.province;
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress _setProvince(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+    String? value,
+  ) => root.copyWith(province: value);
+
+  static String? _getPostalCode(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+  ) => root.postalCode;
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress _setPostalCode(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+    String? value,
+  ) => root.copyWith(postalCode: value);
+
+  static String? _getCountry(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+  ) => root.country;
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress _setCountry(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+    String? value,
+  ) => root.copyWith(country: value);
+
+  static String? _getCountryCode(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+  ) => root.countryCode;
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress _setCountryCode(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+    String? value,
+  ) => root.copyWith(countryCode: value);
+
+  static String? _getPhoneNumber(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+  ) => root.phoneNumber;
+
+  static GetOrderByCodeDataOrderByCodeBillingAddress _setPhoneNumber(
+    GetOrderByCodeDataOrderByCodeBillingAddress root,
+    String? value,
+  ) => root.copyWith(phoneNumber: value);
+}
+
 /// Typed field descriptors over [GetOrderByCodeDataOrderByCodeSurcharges] — one
 /// `ZorphyField` per payload field, inherited fields
 /// included (issue #247).
@@ -40689,482 +40689,6 @@ abstract final class GetOrderByCodeDataOrderByCodeTaxSummaryFields {
   ) => root.copyWith(taxTotal: value);
 }
 
-/// The reflection-free value descriptor for [GetOrderByCodeVariables] (arrrrny/zorphy#1167).
-final class _GetOrderByCodeVariablesDescriptor
-    implements ZorphyValueDescriptor<GetOrderByCodeVariables> {
-  const _GetOrderByCodeVariablesDescriptor._();
-
-  String get typeName {
-    return 'GetOrderByCodeVariables';
-  }
-
-  List<Field<GetOrderByCodeVariables, Object?>> get fields {
-    return [
-      Field<GetOrderByCodeVariables, Object?>(
-        'code',
-        (entity) => entity.code,
-        (entity, value) => entity.copyWith(code: value as String),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(GetOrderByCodeVariables entity) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<GetOrderByCodeVariables> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return GetOrderByCodeVariables.fromWire(raw, mode: mode);
-  }
-
-  Field<GetOrderByCodeVariables, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
-}
-
-/// The reflection-free value descriptor for [GetOrderByCodeData] (arrrrny/zorphy#1167).
-final class _GetOrderByCodeDataDescriptor
-    implements ZorphyValueDescriptor<GetOrderByCodeData> {
-  const _GetOrderByCodeDataDescriptor._();
-
-  String get typeName {
-    return 'GetOrderByCodeData';
-  }
-
-  List<Field<GetOrderByCodeData, Object?>> get fields {
-    return [
-      Field<GetOrderByCodeData, Object?>(
-        'orderByCode',
-        (entity) => entity.orderByCode,
-        (entity, value) => entity.copyWith(
-          orderByCode: value as GetOrderByCodeDataOrderByCode?,
-        ),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(GetOrderByCodeData entity) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<GetOrderByCodeData> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return GetOrderByCodeData.fromWire(raw, mode: mode);
-  }
-
-  Field<GetOrderByCodeData, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
-}
-
-/// The reflection-free value descriptor for [GetOrderByCodeDataOrderByCode] (arrrrny/zorphy#1167).
-final class _GetOrderByCodeDataOrderByCodeDescriptor
-    implements ZorphyValueDescriptor<GetOrderByCodeDataOrderByCode> {
-  const _GetOrderByCodeDataOrderByCodeDescriptor._();
-
-  String get typeName {
-    return 'GetOrderByCodeDataOrderByCode';
-  }
-
-  List<Field<GetOrderByCodeDataOrderByCode, Object?>> get fields {
-    return [
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'id',
-        (entity) => entity.id,
-        (entity, value) => entity.copyWith(id: value as String),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'type',
-        (entity) => entity.type,
-        (entity, value) => entity.copyWith(type: value as OrderType),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'orderPlacedAt',
-        (entity) => entity.orderPlacedAt,
-        (entity, value) => entity.copyWith(orderPlacedAt: value as DateTime?),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'code',
-        (entity) => entity.code,
-        (entity, value) => entity.copyWith(code: value as String),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'state',
-        (entity) => entity.state,
-        (entity, value) => entity.copyWith(state: value as String),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'active',
-        (entity) => entity.active,
-        (entity, value) => entity.copyWith(active: value as bool),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'createdAt',
-        (entity) => entity.createdAt,
-        (entity, value) => entity.copyWith(createdAt: value as DateTime),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'updatedAt',
-        (entity) => entity.updatedAt,
-        (entity, value) => entity.copyWith(updatedAt: value as DateTime),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'shippingAddress',
-        (entity) => entity.shippingAddress,
-        (entity, value) => entity.copyWith(
-          shippingAddress:
-              value as GetOrderByCodeDataOrderByCodeShippingAddress?,
-        ),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'billingAddress',
-        (entity) => entity.billingAddress,
-        (entity, value) => entity.copyWith(
-          billingAddress: value as GetOrderByCodeDataOrderByCodeBillingAddress?,
-        ),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'lines',
-        (entity) => entity.lines,
-        (entity, value) => entity.copyWith(
-          lines: value as List<GetOrderByCodeDataOrderByCodeLines>,
-        ),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'surcharges',
-        (entity) => entity.surcharges,
-        (entity, value) => entity.copyWith(
-          surcharges: value as List<GetOrderByCodeDataOrderByCodeSurcharges>,
-        ),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'discounts',
-        (entity) => entity.discounts,
-        (entity, value) => entity.copyWith(
-          discounts: value as List<GetOrderByCodeDataOrderByCodeDiscounts>,
-        ),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'couponCodes',
-        (entity) => entity.couponCodes,
-        (entity, value) => entity.copyWith(couponCodes: value as List<String>),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'promotions',
-        (entity) => entity.promotions,
-        (entity, value) => entity.copyWith(
-          promotions: value as List<GetOrderByCodeDataOrderByCodePromotions>,
-        ),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'payments',
-        (entity) => entity.payments,
-        (entity, value) => entity.copyWith(
-          payments: value as List<GetOrderByCodeDataOrderByCodePayments>?,
-        ),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'fulfillments',
-        (entity) => entity.fulfillments,
-        (entity, value) => entity.copyWith(
-          fulfillments:
-              value as List<GetOrderByCodeDataOrderByCodeFulfillments>?,
-        ),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'history',
-        (entity) => entity.history,
-        (entity, value) => entity.copyWith(
-          history: value as GetOrderByCodeDataOrderByCodeHistory,
-        ),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'totalQuantity',
-        (entity) => entity.totalQuantity,
-        (entity, value) => entity.copyWith(totalQuantity: value as int),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'subTotal',
-        (entity) => entity.subTotal,
-        (entity, value) => entity.copyWith(subTotal: value as double),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'subTotalWithTax',
-        (entity) => entity.subTotalWithTax,
-        (entity, value) => entity.copyWith(subTotalWithTax: value as double),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'currencyCode',
-        (entity) => entity.currencyCode,
-        (entity, value) => entity.copyWith(currencyCode: value as CurrencyCode),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'shippingLines',
-        (entity) => entity.shippingLines,
-        (entity, value) => entity.copyWith(
-          shippingLines:
-              value as List<GetOrderByCodeDataOrderByCodeShippingLines>,
-        ),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'shipping',
-        (entity) => entity.shipping,
-        (entity, value) => entity.copyWith(shipping: value as double),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'shippingWithTax',
-        (entity) => entity.shippingWithTax,
-        (entity, value) => entity.copyWith(shippingWithTax: value as double),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'total',
-        (entity) => entity.total,
-        (entity, value) => entity.copyWith(total: value as double),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'totalWithTax',
-        (entity) => entity.totalWithTax,
-        (entity, value) => entity.copyWith(totalWithTax: value as double),
-      ),
-      Field<GetOrderByCodeDataOrderByCode, Object?>(
-        'taxSummary',
-        (entity) => entity.taxSummary,
-        (entity, value) => entity.copyWith(
-          taxSummary: value as List<GetOrderByCodeDataOrderByCodeTaxSummary>,
-        ),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(GetOrderByCodeDataOrderByCode entity) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<GetOrderByCodeDataOrderByCode> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return GetOrderByCodeDataOrderByCode.fromWire(raw, mode: mode);
-  }
-
-  Field<GetOrderByCodeDataOrderByCode, Object?>? fieldByPath(
-    String jsonPointer,
-  ) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
-}
-
-/// The reflection-free value descriptor for [GetOrderByCodeDataOrderByCodeShippingAddress] (arrrrny/zorphy#1167).
-final class _GetOrderByCodeDataOrderByCodeShippingAddressDescriptor
-    implements
-        ZorphyValueDescriptor<GetOrderByCodeDataOrderByCodeShippingAddress> {
-  const _GetOrderByCodeDataOrderByCodeShippingAddressDescriptor._();
-
-  String get typeName {
-    return 'GetOrderByCodeDataOrderByCodeShippingAddress';
-  }
-
-  List<Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>>
-  get fields {
-    return [
-      Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
-        'fullName',
-        (entity) => entity.fullName,
-        (entity, value) => entity.copyWith(fullName: value as String?),
-      ),
-      Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
-        'company',
-        (entity) => entity.company,
-        (entity, value) => entity.copyWith(company: value as String?),
-      ),
-      Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
-        'streetLine1',
-        (entity) => entity.streetLine1,
-        (entity, value) => entity.copyWith(streetLine1: value as String?),
-      ),
-      Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
-        'streetLine2',
-        (entity) => entity.streetLine2,
-        (entity, value) => entity.copyWith(streetLine2: value as String?),
-      ),
-      Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
-        'city',
-        (entity) => entity.city,
-        (entity, value) => entity.copyWith(city: value as String?),
-      ),
-      Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
-        'province',
-        (entity) => entity.province,
-        (entity, value) => entity.copyWith(province: value as String?),
-      ),
-      Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
-        'postalCode',
-        (entity) => entity.postalCode,
-        (entity, value) => entity.copyWith(postalCode: value as String?),
-      ),
-      Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
-        'country',
-        (entity) => entity.country,
-        (entity, value) => entity.copyWith(country: value as String?),
-      ),
-      Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
-        'countryCode',
-        (entity) => entity.countryCode,
-        (entity, value) => entity.copyWith(countryCode: value as String?),
-      ),
-      Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
-        'phoneNumber',
-        (entity) => entity.phoneNumber,
-        (entity, value) => entity.copyWith(phoneNumber: value as String?),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(
-    GetOrderByCodeDataOrderByCodeShippingAddress entity,
-  ) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<GetOrderByCodeDataOrderByCodeShippingAddress> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return GetOrderByCodeDataOrderByCodeShippingAddress.fromWire(
-      raw,
-      mode: mode,
-    );
-  }
-
-  Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>? fieldByPath(
-    String jsonPointer,
-  ) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
-}
-
-/// The reflection-free value descriptor for [GetOrderByCodeDataOrderByCodeBillingAddress] (arrrrny/zorphy#1167).
-final class _GetOrderByCodeDataOrderByCodeBillingAddressDescriptor
-    implements
-        ZorphyValueDescriptor<GetOrderByCodeDataOrderByCodeBillingAddress> {
-  const _GetOrderByCodeDataOrderByCodeBillingAddressDescriptor._();
-
-  String get typeName {
-    return 'GetOrderByCodeDataOrderByCodeBillingAddress';
-  }
-
-  List<Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>> get fields {
-    return [
-      Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
-        'fullName',
-        (entity) => entity.fullName,
-        (entity, value) => entity.copyWith(fullName: value as String?),
-      ),
-      Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
-        'company',
-        (entity) => entity.company,
-        (entity, value) => entity.copyWith(company: value as String?),
-      ),
-      Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
-        'streetLine1',
-        (entity) => entity.streetLine1,
-        (entity, value) => entity.copyWith(streetLine1: value as String?),
-      ),
-      Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
-        'streetLine2',
-        (entity) => entity.streetLine2,
-        (entity, value) => entity.copyWith(streetLine2: value as String?),
-      ),
-      Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
-        'city',
-        (entity) => entity.city,
-        (entity, value) => entity.copyWith(city: value as String?),
-      ),
-      Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
-        'province',
-        (entity) => entity.province,
-        (entity, value) => entity.copyWith(province: value as String?),
-      ),
-      Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
-        'postalCode',
-        (entity) => entity.postalCode,
-        (entity, value) => entity.copyWith(postalCode: value as String?),
-      ),
-      Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
-        'country',
-        (entity) => entity.country,
-        (entity, value) => entity.copyWith(country: value as String?),
-      ),
-      Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
-        'countryCode',
-        (entity) => entity.countryCode,
-        (entity, value) => entity.copyWith(countryCode: value as String?),
-      ),
-      Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
-        'phoneNumber',
-        (entity) => entity.phoneNumber,
-        (entity, value) => entity.copyWith(phoneNumber: value as String?),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(
-    GetOrderByCodeDataOrderByCodeBillingAddress entity,
-  ) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<GetOrderByCodeDataOrderByCodeBillingAddress> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return GetOrderByCodeDataOrderByCodeBillingAddress.fromWire(
-      raw,
-      mode: mode,
-    );
-  }
-
-  Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>? fieldByPath(
-    String jsonPointer,
-  ) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
-}
-
 /// The reflection-free value descriptor for [GetOrderByCodeDataOrderByCodeLines] (arrrrny/zorphy#1167).
 final class _GetOrderByCodeDataOrderByCodeLinesDescriptor
     implements ZorphyValueDescriptor<GetOrderByCodeDataOrderByCodeLines> {
@@ -43850,6 +43374,482 @@ final class _GetOrderByCodeDataOrderByCodeLinesFulfillmentLinesFulfillmentDescri
 
   Field<GetOrderByCodeDataOrderByCodeLinesFulfillmentLinesFulfillment, Object?>?
   fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [GetOrderByCodeVariables] (arrrrny/zorphy#1167).
+final class _GetOrderByCodeVariablesDescriptor
+    implements ZorphyValueDescriptor<GetOrderByCodeVariables> {
+  const _GetOrderByCodeVariablesDescriptor._();
+
+  String get typeName {
+    return 'GetOrderByCodeVariables';
+  }
+
+  List<Field<GetOrderByCodeVariables, Object?>> get fields {
+    return [
+      Field<GetOrderByCodeVariables, Object?>(
+        'code',
+        (entity) => entity.code,
+        (entity, value) => entity.copyWith(code: value as String),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(GetOrderByCodeVariables entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<GetOrderByCodeVariables> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return GetOrderByCodeVariables.fromWire(raw, mode: mode);
+  }
+
+  Field<GetOrderByCodeVariables, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [GetOrderByCodeData] (arrrrny/zorphy#1167).
+final class _GetOrderByCodeDataDescriptor
+    implements ZorphyValueDescriptor<GetOrderByCodeData> {
+  const _GetOrderByCodeDataDescriptor._();
+
+  String get typeName {
+    return 'GetOrderByCodeData';
+  }
+
+  List<Field<GetOrderByCodeData, Object?>> get fields {
+    return [
+      Field<GetOrderByCodeData, Object?>(
+        'orderByCode',
+        (entity) => entity.orderByCode,
+        (entity, value) => entity.copyWith(
+          orderByCode: value as GetOrderByCodeDataOrderByCode?,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(GetOrderByCodeData entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<GetOrderByCodeData> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return GetOrderByCodeData.fromWire(raw, mode: mode);
+  }
+
+  Field<GetOrderByCodeData, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [GetOrderByCodeDataOrderByCode] (arrrrny/zorphy#1167).
+final class _GetOrderByCodeDataOrderByCodeDescriptor
+    implements ZorphyValueDescriptor<GetOrderByCodeDataOrderByCode> {
+  const _GetOrderByCodeDataOrderByCodeDescriptor._();
+
+  String get typeName {
+    return 'GetOrderByCodeDataOrderByCode';
+  }
+
+  List<Field<GetOrderByCodeDataOrderByCode, Object?>> get fields {
+    return [
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'type',
+        (entity) => entity.type,
+        (entity, value) => entity.copyWith(type: value as OrderType),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'orderPlacedAt',
+        (entity) => entity.orderPlacedAt,
+        (entity, value) => entity.copyWith(orderPlacedAt: value as DateTime?),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'code',
+        (entity) => entity.code,
+        (entity, value) => entity.copyWith(code: value as String),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'state',
+        (entity) => entity.state,
+        (entity, value) => entity.copyWith(state: value as String),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'active',
+        (entity) => entity.active,
+        (entity, value) => entity.copyWith(active: value as bool),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'createdAt',
+        (entity) => entity.createdAt,
+        (entity, value) => entity.copyWith(createdAt: value as DateTime),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'updatedAt',
+        (entity) => entity.updatedAt,
+        (entity, value) => entity.copyWith(updatedAt: value as DateTime),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'shippingAddress',
+        (entity) => entity.shippingAddress,
+        (entity, value) => entity.copyWith(
+          shippingAddress:
+              value as GetOrderByCodeDataOrderByCodeShippingAddress?,
+        ),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'billingAddress',
+        (entity) => entity.billingAddress,
+        (entity, value) => entity.copyWith(
+          billingAddress: value as GetOrderByCodeDataOrderByCodeBillingAddress?,
+        ),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'lines',
+        (entity) => entity.lines,
+        (entity, value) => entity.copyWith(
+          lines: value as List<GetOrderByCodeDataOrderByCodeLines>,
+        ),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'surcharges',
+        (entity) => entity.surcharges,
+        (entity, value) => entity.copyWith(
+          surcharges: value as List<GetOrderByCodeDataOrderByCodeSurcharges>,
+        ),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'discounts',
+        (entity) => entity.discounts,
+        (entity, value) => entity.copyWith(
+          discounts: value as List<GetOrderByCodeDataOrderByCodeDiscounts>,
+        ),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'couponCodes',
+        (entity) => entity.couponCodes,
+        (entity, value) => entity.copyWith(couponCodes: value as List<String>),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'promotions',
+        (entity) => entity.promotions,
+        (entity, value) => entity.copyWith(
+          promotions: value as List<GetOrderByCodeDataOrderByCodePromotions>,
+        ),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'payments',
+        (entity) => entity.payments,
+        (entity, value) => entity.copyWith(
+          payments: value as List<GetOrderByCodeDataOrderByCodePayments>?,
+        ),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'fulfillments',
+        (entity) => entity.fulfillments,
+        (entity, value) => entity.copyWith(
+          fulfillments:
+              value as List<GetOrderByCodeDataOrderByCodeFulfillments>?,
+        ),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'history',
+        (entity) => entity.history,
+        (entity, value) => entity.copyWith(
+          history: value as GetOrderByCodeDataOrderByCodeHistory,
+        ),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'totalQuantity',
+        (entity) => entity.totalQuantity,
+        (entity, value) => entity.copyWith(totalQuantity: value as int),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'subTotal',
+        (entity) => entity.subTotal,
+        (entity, value) => entity.copyWith(subTotal: value as double),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'subTotalWithTax',
+        (entity) => entity.subTotalWithTax,
+        (entity, value) => entity.copyWith(subTotalWithTax: value as double),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'currencyCode',
+        (entity) => entity.currencyCode,
+        (entity, value) => entity.copyWith(currencyCode: value as CurrencyCode),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'shippingLines',
+        (entity) => entity.shippingLines,
+        (entity, value) => entity.copyWith(
+          shippingLines:
+              value as List<GetOrderByCodeDataOrderByCodeShippingLines>,
+        ),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'shipping',
+        (entity) => entity.shipping,
+        (entity, value) => entity.copyWith(shipping: value as double),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'shippingWithTax',
+        (entity) => entity.shippingWithTax,
+        (entity, value) => entity.copyWith(shippingWithTax: value as double),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'total',
+        (entity) => entity.total,
+        (entity, value) => entity.copyWith(total: value as double),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'totalWithTax',
+        (entity) => entity.totalWithTax,
+        (entity, value) => entity.copyWith(totalWithTax: value as double),
+      ),
+      Field<GetOrderByCodeDataOrderByCode, Object?>(
+        'taxSummary',
+        (entity) => entity.taxSummary,
+        (entity, value) => entity.copyWith(
+          taxSummary: value as List<GetOrderByCodeDataOrderByCodeTaxSummary>,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(GetOrderByCodeDataOrderByCode entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<GetOrderByCodeDataOrderByCode> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return GetOrderByCodeDataOrderByCode.fromWire(raw, mode: mode);
+  }
+
+  Field<GetOrderByCodeDataOrderByCode, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [GetOrderByCodeDataOrderByCodeShippingAddress] (arrrrny/zorphy#1167).
+final class _GetOrderByCodeDataOrderByCodeShippingAddressDescriptor
+    implements
+        ZorphyValueDescriptor<GetOrderByCodeDataOrderByCodeShippingAddress> {
+  const _GetOrderByCodeDataOrderByCodeShippingAddressDescriptor._();
+
+  String get typeName {
+    return 'GetOrderByCodeDataOrderByCodeShippingAddress';
+  }
+
+  List<Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>>
+  get fields {
+    return [
+      Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
+        'fullName',
+        (entity) => entity.fullName,
+        (entity, value) => entity.copyWith(fullName: value as String?),
+      ),
+      Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
+        'company',
+        (entity) => entity.company,
+        (entity, value) => entity.copyWith(company: value as String?),
+      ),
+      Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
+        'streetLine1',
+        (entity) => entity.streetLine1,
+        (entity, value) => entity.copyWith(streetLine1: value as String?),
+      ),
+      Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
+        'streetLine2',
+        (entity) => entity.streetLine2,
+        (entity, value) => entity.copyWith(streetLine2: value as String?),
+      ),
+      Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
+        'city',
+        (entity) => entity.city,
+        (entity, value) => entity.copyWith(city: value as String?),
+      ),
+      Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
+        'province',
+        (entity) => entity.province,
+        (entity, value) => entity.copyWith(province: value as String?),
+      ),
+      Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
+        'postalCode',
+        (entity) => entity.postalCode,
+        (entity, value) => entity.copyWith(postalCode: value as String?),
+      ),
+      Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
+        'country',
+        (entity) => entity.country,
+        (entity, value) => entity.copyWith(country: value as String?),
+      ),
+      Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
+        'countryCode',
+        (entity) => entity.countryCode,
+        (entity, value) => entity.copyWith(countryCode: value as String?),
+      ),
+      Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>(
+        'phoneNumber',
+        (entity) => entity.phoneNumber,
+        (entity, value) => entity.copyWith(phoneNumber: value as String?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    GetOrderByCodeDataOrderByCodeShippingAddress entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<GetOrderByCodeDataOrderByCodeShippingAddress> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return GetOrderByCodeDataOrderByCodeShippingAddress.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<GetOrderByCodeDataOrderByCodeShippingAddress, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [GetOrderByCodeDataOrderByCodeBillingAddress] (arrrrny/zorphy#1167).
+final class _GetOrderByCodeDataOrderByCodeBillingAddressDescriptor
+    implements
+        ZorphyValueDescriptor<GetOrderByCodeDataOrderByCodeBillingAddress> {
+  const _GetOrderByCodeDataOrderByCodeBillingAddressDescriptor._();
+
+  String get typeName {
+    return 'GetOrderByCodeDataOrderByCodeBillingAddress';
+  }
+
+  List<Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>> get fields {
+    return [
+      Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
+        'fullName',
+        (entity) => entity.fullName,
+        (entity, value) => entity.copyWith(fullName: value as String?),
+      ),
+      Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
+        'company',
+        (entity) => entity.company,
+        (entity, value) => entity.copyWith(company: value as String?),
+      ),
+      Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
+        'streetLine1',
+        (entity) => entity.streetLine1,
+        (entity, value) => entity.copyWith(streetLine1: value as String?),
+      ),
+      Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
+        'streetLine2',
+        (entity) => entity.streetLine2,
+        (entity, value) => entity.copyWith(streetLine2: value as String?),
+      ),
+      Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
+        'city',
+        (entity) => entity.city,
+        (entity, value) => entity.copyWith(city: value as String?),
+      ),
+      Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
+        'province',
+        (entity) => entity.province,
+        (entity, value) => entity.copyWith(province: value as String?),
+      ),
+      Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
+        'postalCode',
+        (entity) => entity.postalCode,
+        (entity, value) => entity.copyWith(postalCode: value as String?),
+      ),
+      Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
+        'country',
+        (entity) => entity.country,
+        (entity, value) => entity.copyWith(country: value as String?),
+      ),
+      Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
+        'countryCode',
+        (entity) => entity.countryCode,
+        (entity, value) => entity.copyWith(countryCode: value as String?),
+      ),
+      Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>(
+        'phoneNumber',
+        (entity) => entity.phoneNumber,
+        (entity, value) => entity.copyWith(phoneNumber: value as String?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(
+    GetOrderByCodeDataOrderByCodeBillingAddress entity,
+  ) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<GetOrderByCodeDataOrderByCodeBillingAddress> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return GetOrderByCodeDataOrderByCodeBillingAddress.fromWire(
+      raw,
+      mode: mode,
+    );
+  }
+
+  Field<GetOrderByCodeDataOrderByCodeBillingAddress, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
     final name = jsonPointer.startsWith('/')
         ? jsonPointer.substring(1)
         : jsonPointer;

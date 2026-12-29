@@ -224,7 +224,7 @@ final class AdjustOrderLineData
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const AdjustOrderLineData.fromTrusted({required this.adjustOrderLine});
 
-  final Object adjustOrderLine;
+  final UpdateOrderItemsResult adjustOrderLine;
 
   static const AdjustOrderLineDataLenses lenses = AdjustOrderLineDataLenses();
 
@@ -309,11 +309,31 @@ final class AdjustOrderLineData
       }
     }
     final Object? raw_adjustOrderLine = rawMap['adjustOrderLine'];
-    final Object? _adjustOrderLine = _boundaryAs<Object>(
+    UpdateOrderItemsResult? _adjustOrderLine;
+    final map_adjustOrderLine = _boundaryObject(
       raw_adjustOrderLine,
       adjustOrderLinePointer,
       violations,
     );
+    if (map_adjustOrderLine != null) {
+      UpdateOrderItemsResultGraphqlWire.fromWire(
+        map_adjustOrderLine,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _adjustOrderLine = _boundaryAs<UpdateOrderItemsResult>(
+            value,
+            adjustOrderLinePointer,
+            violations,
+          );
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, adjustOrderLinePointer),
+        ),
+      );
+    }
     if (violations.isNotEmpty) {
       return BoundaryErr<AdjustOrderLineData>(
         targetType: 'AdjustOrderLineData',
@@ -332,7 +352,10 @@ final class AdjustOrderLineData
       );
     }
     final map = <String, Object?>{};
-    map['adjustOrderLine'] = this.adjustOrderLine;
+    map['adjustOrderLine'] = this.adjustOrderLine.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
     return map;
   }
 
@@ -353,11 +376,25 @@ final class AdjustOrderLineData
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<AdjustOrderLineData, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/adjustOrderLine/')) {
+        final nested = UpdateOrderItemsResult.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<AdjustOrderLineData, UpdateOrderItemsResult>(
+          path: adjustOrderLinePointer,
+          get: (root) => root.adjustOrderLine,
+          set: (root, value) => root.copyWith(adjustOrderLine: value),
+        ).then(nested);
+      }
+    }
     return switch (pointer) {
       adjustOrderLinePointer => ZorphyLens<AdjustOrderLineData, Object?>(
         path: adjustOrderLinePointer,
         get: (root) => root.adjustOrderLine,
-        set: (root, value) => root.copyWith(adjustOrderLine: value as Object),
+        set: (root, value) =>
+            root.copyWith(adjustOrderLine: value as UpdateOrderItemsResult),
       ),
       _ => null,
     };
@@ -365,7 +402,7 @@ final class AdjustOrderLineData
 }
 
 abstract interface class AdjustOrderLineDataCopyWith {
-  AdjustOrderLineData call({Object? adjustOrderLine});
+  AdjustOrderLineData call({UpdateOrderItemsResult? adjustOrderLine});
 }
 
 final class _AdjustOrderLineDataCopyWith
@@ -380,7 +417,7 @@ final class _AdjustOrderLineDataCopyWith
     return AdjustOrderLineData.fromTrusted(
       adjustOrderLine: adjustOrderLine == null
           ? _value.adjustOrderLine
-          : adjustOrderLine,
+          : adjustOrderLine as UpdateOrderItemsResult,
     );
   }
 }
@@ -389,8 +426,16 @@ class AdjustOrderLineDataMockData {
   AdjustOrderLineDataMockData._();
 
   static AdjustOrderLineData single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'AdjustOrderLineDataMockData has no seedable value: adjustOrderLine is Object, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'AdjustOrderLineDataMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return AdjustOrderLineData.fromTrusted(
+      adjustOrderLine: UpdateOrderItemsResultMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
     );
   }
 
@@ -419,6 +464,22 @@ String _boundaryDescribe(Object? value) {
   return '${value.runtimeType} ("$clipped")';
 }
 
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
   if (value is T) {
     return value;
@@ -427,6 +488,24 @@ T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
     FieldViolation(
       path: path,
       expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) {
+    return value;
+  }
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
       actual: _boundaryDescribe(value),
     ),
   );
@@ -477,19 +556,19 @@ final class AdjustOrderLineVariablesLenses {
 final class AdjustOrderLineDataLenses {
   const AdjustOrderLineDataLenses();
 
-  ZorphyLens<AdjustOrderLineData, Object> get adjustOrderLine =>
-      const ZorphyLens<AdjustOrderLineData, Object>(
+  ZorphyLens<AdjustOrderLineData, UpdateOrderItemsResult> get adjustOrderLine =>
+      const ZorphyLens<AdjustOrderLineData, UpdateOrderItemsResult>(
         path: AdjustOrderLineData.adjustOrderLinePointer,
         get: _getAdjustOrderLine,
         set: _setAdjustOrderLine,
       );
 
-  static Object _getAdjustOrderLine(AdjustOrderLineData root) =>
+  static UpdateOrderItemsResult _getAdjustOrderLine(AdjustOrderLineData root) =>
       root.adjustOrderLine;
 
   static AdjustOrderLineData _setAdjustOrderLine(
     AdjustOrderLineData root,
-    Object value,
+    UpdateOrderItemsResult value,
   ) => root.copyWith(adjustOrderLine: value);
 }
 
@@ -546,24 +625,24 @@ abstract final class AdjustOrderLineVariablesFields {
 /// `desc`, resolve wire pointers through
 /// `AdjustOrderLineDataFields.all`.
 abstract final class AdjustOrderLineDataFields {
-  static const ZorphyField<AdjustOrderLineData, Object> adjustOrderLine =
-      ZorphyField<AdjustOrderLineData, Object>(
-        name: 'adjustOrderLine',
-        jsonKey: 'adjustOrderLine',
-        pointer: AdjustOrderLineData.adjustOrderLinePointer,
-        get: _getAdjustOrderLine,
-        set: _setAdjustOrderLine,
-      );
+  static const ZorphyField<AdjustOrderLineData, UpdateOrderItemsResult>
+  adjustOrderLine = ZorphyField<AdjustOrderLineData, UpdateOrderItemsResult>(
+    name: 'adjustOrderLine',
+    jsonKey: 'adjustOrderLine',
+    pointer: AdjustOrderLineData.adjustOrderLinePointer,
+    get: _getAdjustOrderLine,
+    set: _setAdjustOrderLine,
+  );
 
   static final List<ZorphyField<AdjustOrderLineData, Object?>> all =
       List.unmodifiable([adjustOrderLine.asObject]);
 
-  static Object _getAdjustOrderLine(AdjustOrderLineData root) =>
+  static UpdateOrderItemsResult _getAdjustOrderLine(AdjustOrderLineData root) =>
       root.adjustOrderLine;
 
   static AdjustOrderLineData _setAdjustOrderLine(
     AdjustOrderLineData root,
-    Object value,
+    UpdateOrderItemsResult value,
   ) => root.copyWith(adjustOrderLine: value);
 }
 
@@ -627,7 +706,8 @@ final class _AdjustOrderLineDataDescriptor
       Field<AdjustOrderLineData, Object?>(
         'adjustOrderLine',
         (entity) => entity.adjustOrderLine,
-        (entity, value) => entity.copyWith(adjustOrderLine: value as Object),
+        (entity, value) =>
+            entity.copyWith(adjustOrderLine: value as UpdateOrderItemsResult),
       ),
     ];
   }

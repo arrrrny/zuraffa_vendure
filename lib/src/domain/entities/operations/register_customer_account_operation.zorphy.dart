@@ -238,7 +238,7 @@ final class RegisterCustomerAccountData
     required this.registerCustomerAccount,
   });
 
-  final Object registerCustomerAccount;
+  final RegisterCustomerAccountResult registerCustomerAccount;
 
   static const RegisterCustomerAccountDataLenses lenses =
       RegisterCustomerAccountDataLenses();
@@ -326,11 +326,31 @@ final class RegisterCustomerAccountData
     }
     final Object? raw_registerCustomerAccount =
         rawMap['registerCustomerAccount'];
-    final Object? _registerCustomerAccount = _boundaryAs<Object>(
+    RegisterCustomerAccountResult? _registerCustomerAccount;
+    final map_registerCustomerAccount = _boundaryObject(
       raw_registerCustomerAccount,
       registerCustomerAccountPointer,
       violations,
     );
+    if (map_registerCustomerAccount != null) {
+      RegisterCustomerAccountResultGraphqlWire.fromWire(
+        map_registerCustomerAccount,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _registerCustomerAccount = _boundaryAs<RegisterCustomerAccountResult>(
+            value,
+            registerCustomerAccountPointer,
+            violations,
+          );
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, registerCustomerAccountPointer),
+        ),
+      );
+    }
     if (violations.isNotEmpty) {
       return BoundaryErr<RegisterCustomerAccountData>(
         targetType: 'RegisterCustomerAccountData',
@@ -351,7 +371,10 @@ final class RegisterCustomerAccountData
       );
     }
     final map = <String, Object?>{};
-    map['registerCustomerAccount'] = this.registerCustomerAccount;
+    map['registerCustomerAccount'] = this.registerCustomerAccount.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
     return map;
   }
 
@@ -374,13 +397,32 @@ final class RegisterCustomerAccountData
   static ZorphyLens<RegisterCustomerAccountData, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/registerCustomerAccount/')) {
+        final nested = RegisterCustomerAccountResult.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<
+              RegisterCustomerAccountData,
+              RegisterCustomerAccountResult
+            >(
+              path: registerCustomerAccountPointer,
+              get: (root) => root.registerCustomerAccount,
+              set: (root, value) =>
+                  root.copyWith(registerCustomerAccount: value),
+            )
+            .then(nested);
+      }
+    }
     return switch (pointer) {
       registerCustomerAccountPointer =>
         ZorphyLens<RegisterCustomerAccountData, Object?>(
           path: registerCustomerAccountPointer,
           get: (root) => root.registerCustomerAccount,
-          set: (root, value) =>
-              root.copyWith(registerCustomerAccount: value as Object),
+          set: (root, value) => root.copyWith(
+            registerCustomerAccount: value as RegisterCustomerAccountResult,
+          ),
         ),
       _ => null,
     };
@@ -388,7 +430,9 @@ final class RegisterCustomerAccountData
 }
 
 abstract interface class RegisterCustomerAccountDataCopyWith {
-  RegisterCustomerAccountData call({Object? registerCustomerAccount});
+  RegisterCustomerAccountData call({
+    RegisterCustomerAccountResult? registerCustomerAccount,
+  });
 }
 
 final class _RegisterCustomerAccountDataCopyWith
@@ -403,7 +447,7 @@ final class _RegisterCustomerAccountDataCopyWith
     return RegisterCustomerAccountData.fromTrusted(
       registerCustomerAccount: registerCustomerAccount == null
           ? _value.registerCustomerAccount
-          : registerCustomerAccount,
+          : registerCustomerAccount as RegisterCustomerAccountResult,
     );
   }
 }
@@ -412,8 +456,16 @@ class RegisterCustomerAccountDataMockData {
   RegisterCustomerAccountDataMockData._();
 
   static RegisterCustomerAccountData single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'RegisterCustomerAccountDataMockData has no seedable value: registerCustomerAccount is Object, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'RegisterCustomerAccountDataMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return RegisterCustomerAccountData.fromTrusted(
+      registerCustomerAccount: RegisterCustomerAccountResultMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
     );
   }
 
@@ -525,19 +577,24 @@ final class RegisterCustomerAccountVariablesLenses {
 final class RegisterCustomerAccountDataLenses {
   const RegisterCustomerAccountDataLenses();
 
-  ZorphyLens<RegisterCustomerAccountData, Object> get registerCustomerAccount =>
-      const ZorphyLens<RegisterCustomerAccountData, Object>(
+  ZorphyLens<RegisterCustomerAccountData, RegisterCustomerAccountResult>
+  get registerCustomerAccount =>
+      const ZorphyLens<
+        RegisterCustomerAccountData,
+        RegisterCustomerAccountResult
+      >(
         path: RegisterCustomerAccountData.registerCustomerAccountPointer,
         get: _getRegisterCustomerAccount,
         set: _setRegisterCustomerAccount,
       );
 
-  static Object _getRegisterCustomerAccount(RegisterCustomerAccountData root) =>
-      root.registerCustomerAccount;
+  static RegisterCustomerAccountResult _getRegisterCustomerAccount(
+    RegisterCustomerAccountData root,
+  ) => root.registerCustomerAccount;
 
   static RegisterCustomerAccountData _setRegisterCustomerAccount(
     RegisterCustomerAccountData root,
-    Object value,
+    RegisterCustomerAccountResult value,
   ) => root.copyWith(registerCustomerAccount: value);
 }
 
@@ -582,24 +639,29 @@ abstract final class RegisterCustomerAccountVariablesFields {
 /// `desc`, resolve wire pointers through
 /// `RegisterCustomerAccountDataFields.all`.
 abstract final class RegisterCustomerAccountDataFields {
-  static const ZorphyField<RegisterCustomerAccountData, Object>
-  registerCustomerAccount = ZorphyField<RegisterCustomerAccountData, Object>(
-    name: 'registerCustomerAccount',
-    jsonKey: 'registerCustomerAccount',
-    pointer: RegisterCustomerAccountData.registerCustomerAccountPointer,
-    get: _getRegisterCustomerAccount,
-    set: _setRegisterCustomerAccount,
-  );
+  static const ZorphyField<
+    RegisterCustomerAccountData,
+    RegisterCustomerAccountResult
+  >
+  registerCustomerAccount =
+      ZorphyField<RegisterCustomerAccountData, RegisterCustomerAccountResult>(
+        name: 'registerCustomerAccount',
+        jsonKey: 'registerCustomerAccount',
+        pointer: RegisterCustomerAccountData.registerCustomerAccountPointer,
+        get: _getRegisterCustomerAccount,
+        set: _setRegisterCustomerAccount,
+      );
 
   static final List<ZorphyField<RegisterCustomerAccountData, Object?>> all =
       List.unmodifiable([registerCustomerAccount.asObject]);
 
-  static Object _getRegisterCustomerAccount(RegisterCustomerAccountData root) =>
-      root.registerCustomerAccount;
+  static RegisterCustomerAccountResult _getRegisterCustomerAccount(
+    RegisterCustomerAccountData root,
+  ) => root.registerCustomerAccount;
 
   static RegisterCustomerAccountData _setRegisterCustomerAccount(
     RegisterCustomerAccountData root,
-    Object value,
+    RegisterCustomerAccountResult value,
   ) => root.copyWith(registerCustomerAccount: value);
 }
 
@@ -661,8 +723,9 @@ final class _RegisterCustomerAccountDataDescriptor
       Field<RegisterCustomerAccountData, Object?>(
         'registerCustomerAccount',
         (entity) => entity.registerCustomerAccount,
-        (entity, value) =>
-            entity.copyWith(registerCustomerAccount: value as Object),
+        (entity, value) => entity.copyWith(
+          registerCustomerAccount: value as RegisterCustomerAccountResult,
+        ),
       ),
     ];
   }

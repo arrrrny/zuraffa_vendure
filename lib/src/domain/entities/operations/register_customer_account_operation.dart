@@ -4,6 +4,7 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
 
 import '../types/register_customer_input.dart';
+import '../types/register_customer_account_result.dart';
 part 'register_customer_account_operation.zorphy.dart';
 
 @ZorphyValue()
@@ -13,7 +14,7 @@ abstract class $RegisterCustomerAccountVariables {
 
 @ZorphyValue()
 abstract class $RegisterCustomerAccountData {
-  Object get registerCustomerAccount;
+  RegisterCustomerAccountResult get registerCustomerAccount;
 }
 
 const String registerCustomerAccountDocument =

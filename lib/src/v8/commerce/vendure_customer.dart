@@ -78,7 +78,11 @@ final class VendureCustomer {
        deleteAddress = VendureCommerceUseCase<bool>(
          gateway: gateway,
          operation: VendureCommerceOperation.deleteAddress,
-         decode: (payload) => payload['deleteCustomerAddress'] == true,
+         decode: (payload) => commerceUnion(
+           commerceField(payload, 'deleteCustomerAddress'),
+           operation: 'deleteAddress',
+           decode: (success) => success['success'] == true,
+         ),
        ),
        getOrderHistory = VendureCommerceUseCase<List<Order>>(
          gateway: gateway,

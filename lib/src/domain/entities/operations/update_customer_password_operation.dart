@@ -2,6 +2,8 @@
 
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
+
+import '../types/update_customer_password_result.dart';
 part 'update_customer_password_operation.zorphy.dart';
 
 @ZorphyValue()
@@ -12,7 +14,7 @@ abstract class $UpdateCustomerPasswordVariables {
 
 @ZorphyValue()
 abstract class $UpdateCustomerPasswordData {
-  Object get updateCustomerPassword;
+  UpdateCustomerPasswordResult get updateCustomerPassword;
 }
 
 const String updateCustomerPasswordDocument =

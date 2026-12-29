@@ -1,0 +1,17 @@
+name: vendure_example
+description: Offline, self-verifying runnable example for package:vendure covering REQ-01 through REQ-16.
+publish_to: none
+
+environment:
+  sdk: ^3.13.1
+
+dependencies:
+  http: ^1.0.0
+  vendure:
+    path: ../
+  zorphy_annotation: ^3.11.4
+  zuraffa_core: ^8.0.0-dev.58
+  zuraffa_graphql: ^8.0.0-dev.70
+
+dev_dependencies:
+  lints: ^6.0.0

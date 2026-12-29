@@ -2,6 +2,8 @@
 
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
+
+import '../types/verify_customer_account_result.dart';
 part 'verify_customer_account_operation.zorphy.dart';
 
 @ZorphyValue()
@@ -12,7 +14,7 @@ abstract class $VerifyCustomerAccountVariables {
 
 @ZorphyValue()
 abstract class $VerifyCustomerAccountData {
-  Object get verifyCustomerAccount;
+  VerifyCustomerAccountResult get verifyCustomerAccount;
 }
 
 const String verifyCustomerAccountDocument =
