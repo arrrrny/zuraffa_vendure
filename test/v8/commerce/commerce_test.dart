@@ -280,6 +280,45 @@ void main() {
       },
     );
 
+    test(
+      'productById refresh: true bypasses the cache and replaces the entity',
+      () async {
+        final client = FakeVendureClient();
+        final ctx = contextOf(client);
+        final wire = VendureFixtures.productWire(seed: 1);
+        final id = wire['id'] as String;
+        client.server.set('product', wire);
+
+        // First plain read populates the cache.
+        final first = valueOf(
+          await client.commerce.catalog.productById(id, context: ctx),
+        );
+        expect(first.name, 'name-1');
+        final before = client.port.count('product'); // 1
+
+        // A plain repeat is still cache-first: no new request.
+        valueOf(await client.commerce.catalog.productById(id, context: ctx));
+        expect(
+          client.port.count('product'),
+          before,
+          reason: 'plain read is cache-first',
+        );
+
+        // refresh: true bypasses the store, re-fetches and replaces the
+        // cached entity with the fresh one.
+        client.server.set('product', {...wire, 'name': 'name-refreshed'});
+        final refreshed = valueOf(
+          await client.commerce.catalog.productById(
+            id,
+            context: ctx,
+            refresh: true,
+          ),
+        );
+        expect(refreshed.name, 'name-refreshed');
+        expect(client.port.count('product'), before + 1);
+      },
+    );
+
     test('a missing product is a typed notFound failure', () async {
       final client = FakeVendureClient();
       client.server.set('product', null);
