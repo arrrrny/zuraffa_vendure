@@ -2,11 +2,13 @@
 
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
+
+import '../types/remove_order_items_result.dart';
 part 'remove_all_order_lines_operation.zorphy.dart';
 
 @ZorphyValue()
 abstract class $RemoveAllOrderLinesData {
-  Object get removeAllOrderLines;
+  RemoveOrderItemsResult get removeAllOrderLines;
 }
 
 const String removeAllOrderLinesDocument =

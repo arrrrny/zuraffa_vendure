@@ -293,7 +293,7 @@ void main() {
       final address = VendureFixtures.address();
       client.server.set('createCustomerAddress', address.toWire());
       client.server.set('updateCustomerAddress', address.toWire());
-      client.server.set('deleteCustomerAddress', true);
+      client.server.set('deleteCustomerAddress', {'success': true});
 
       final created = valueOf(
         await client.commerce.customer.createAddress(

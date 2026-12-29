@@ -2,6 +2,8 @@
 
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
+
+import '../types/request_update_customer_email_address_result.dart';
 part 'request_update_customer_email_address_operation.zorphy.dart';
 
 @ZorphyValue()
@@ -12,7 +14,7 @@ abstract class $RequestUpdateCustomerEmailAddressVariables {
 
 @ZorphyValue()
 abstract class $RequestUpdateCustomerEmailAddressData {
-  Object get requestUpdateCustomerEmailAddress;
+  RequestUpdateCustomerEmailAddressResult get requestUpdateCustomerEmailAddress;
 }
 
 const String requestUpdateCustomerEmailAddressDocument =

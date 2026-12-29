@@ -2,6 +2,8 @@
 
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
+
+import '../types/authentication_result.dart';
 part 'authenticate_operation.zorphy.dart';
 
 @ZorphyValue()
@@ -12,7 +14,7 @@ abstract class $AuthenticateVariables {
 
 @ZorphyValue()
 abstract class $AuthenticateData {
-  Object get authenticate;
+  AuthenticationResult get authenticate;
 }
 
 const String authenticateDocument =

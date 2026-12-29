@@ -2,6 +2,8 @@
 
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
+
+import '../types/request_password_reset_result.dart';
 part 'request_password_reset_operation.zorphy.dart';
 
 @ZorphyValue()
@@ -11,7 +13,7 @@ abstract class $RequestPasswordResetVariables {
 
 @ZorphyValue()
 abstract class $RequestPasswordResetData {
-  Object? get requestPasswordReset;
+  RequestPasswordResetResult? get requestPasswordReset;
 }
 
 const String requestPasswordResetDocument =

@@ -2,6 +2,8 @@
 
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
+
+import '../types/apply_coupon_code_result.dart';
 part 'apply_coupon_code_operation.zorphy.dart';
 
 @ZorphyValue()
@@ -11,7 +13,7 @@ abstract class $ApplyCouponCodeVariables {
 
 @ZorphyValue()
 abstract class $ApplyCouponCodeData {
-  Object get applyCouponCode;
+  ApplyCouponCodeResult get applyCouponCode;
 }
 
 const String applyCouponCodeDocument =

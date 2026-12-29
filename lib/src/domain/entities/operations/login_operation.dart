@@ -2,6 +2,8 @@
 
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
+
+import '../types/native_authentication_result.dart';
 part 'login_operation.zorphy.dart';
 
 @ZorphyValue()
@@ -13,7 +15,7 @@ abstract class $LoginVariables {
 
 @ZorphyValue()
 abstract class $LoginData {
-  Object get login;
+  NativeAuthenticationResult get login;
 }
 
 const String loginDocument =

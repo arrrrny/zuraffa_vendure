@@ -268,7 +268,7 @@ void main() {
     test('logout clears the session', () async {
       final client = FakeVendureClient();
       client.session.rotate('token-1');
-      client.server.set('logout', true);
+      client.server.set('logout', {'success': true});
 
       expect(
         valueOf(await client.commerce.auth.logoutAndClear(contextOf(client))),
