@@ -26,7 +26,7 @@ query GetTaxRates {
       id
       name
       enabled
-      rate
+      value
       category {
         id
         name
