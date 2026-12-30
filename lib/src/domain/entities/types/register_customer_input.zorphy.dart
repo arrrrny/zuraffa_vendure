@@ -300,11 +300,11 @@ final class RegisterCustomerInput
 abstract interface class RegisterCustomerInputCopyWith {
   RegisterCustomerInput call({
     String? emailAddress,
-    String? firstName,
-    String? lastName,
-    String? password,
-    String? phoneNumber,
-    String? title,
+    Object? firstName = _sentinel,
+    Object? lastName = _sentinel,
+    Object? password = _sentinel,
+    Object? phoneNumber = _sentinel,
+    Object? title = _sentinel,
   });
 }
 

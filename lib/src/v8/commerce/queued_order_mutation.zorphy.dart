@@ -284,8 +284,8 @@ abstract interface class QueuedOrderMutationCopyWith {
   QueuedOrderMutation call({
     String? id,
     String? operation,
-    Map<String, Object?>? variables,
-    String? idempotencyKey,
+    Object? variables = _sentinel,
+    Object? idempotencyKey = _sentinel,
     int? queuedAtMillis,
   });
 }

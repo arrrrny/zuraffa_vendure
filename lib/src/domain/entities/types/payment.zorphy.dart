@@ -393,13 +393,13 @@ abstract interface class PaymentCopyWith {
   Payment call({
     double? amount,
     DateTime? createdAt,
-    String? errorMessage,
+    Object? errorMessage = _sentinel,
     String? id,
-    Object? metadata,
+    Object? metadata = _sentinel,
     String? method,
     List<Refund>? refunds,
     String? state,
-    String? transactionId,
+    Object? transactionId = _sentinel,
     DateTime? updatedAt,
   });
 }

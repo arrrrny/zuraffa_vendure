@@ -449,18 +449,18 @@ final class CreateAddressInput
 
 abstract interface class CreateAddressInputCopyWith {
   CreateAddressInput call({
-    String? city,
-    String? company,
+    Object? city = _sentinel,
+    Object? company = _sentinel,
     String? countryCode,
-    Object? customFields,
-    bool? defaultBillingAddress,
-    bool? defaultShippingAddress,
-    String? fullName,
-    String? phoneNumber,
-    String? postalCode,
-    String? province,
+    Object? customFields = _sentinel,
+    Object? defaultBillingAddress = _sentinel,
+    Object? defaultShippingAddress = _sentinel,
+    Object? fullName = _sentinel,
+    Object? phoneNumber = _sentinel,
+    Object? postalCode = _sentinel,
+    Object? province = _sentinel,
     String? streetLine1,
-    String? streetLine2,
+    Object? streetLine2 = _sentinel,
   });
 }
 

@@ -346,7 +346,7 @@ final class GetFacetData
 }
 
 abstract interface class GetFacetDataCopyWith {
-  GetFacetData call({GetFacetDataFacet? facet});
+  GetFacetData call({Object? facet = _sentinel});
 }
 
 final class _GetFacetDataCopyWith implements GetFacetDataCopyWith {
@@ -805,7 +805,7 @@ abstract interface class GetFacetDataFacetCopyWith {
     String? code,
     String? name,
     List<GetFacetDataFacetValues>? values,
-    GetFacetDataFacetValueList? valueList,
+    Object? valueList = _sentinel,
     List<GetFacetDataFacetTranslations>? translations,
   });
 }

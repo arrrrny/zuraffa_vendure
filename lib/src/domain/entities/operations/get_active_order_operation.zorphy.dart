@@ -178,7 +178,7 @@ final class GetActiveOrderData
 }
 
 abstract interface class GetActiveOrderDataCopyWith {
-  GetActiveOrderData call({GetActiveOrderDataActiveOrder? activeOrder});
+  GetActiveOrderData call({Object? activeOrder = _sentinel});
 }
 
 final class _GetActiveOrderDataCopyWith implements GetActiveOrderDataCopyWith {
@@ -1348,21 +1348,21 @@ abstract interface class GetActiveOrderDataActiveOrderCopyWith {
   GetActiveOrderDataActiveOrder call({
     String? id,
     OrderType? type,
-    DateTime? orderPlacedAt,
+    Object? orderPlacedAt = _sentinel,
     String? code,
     String? state,
     bool? active,
     DateTime? createdAt,
     DateTime? updatedAt,
-    GetActiveOrderDataActiveOrderShippingAddress? shippingAddress,
-    GetActiveOrderDataActiveOrderBillingAddress? billingAddress,
+    Object? shippingAddress = _sentinel,
+    Object? billingAddress = _sentinel,
     List<GetActiveOrderDataActiveOrderLines>? lines,
     List<GetActiveOrderDataActiveOrderSurcharges>? surcharges,
     List<GetActiveOrderDataActiveOrderDiscounts>? discounts,
     List<String>? couponCodes,
     List<GetActiveOrderDataActiveOrderPromotions>? promotions,
-    List<GetActiveOrderDataActiveOrderPayments>? payments,
-    List<GetActiveOrderDataActiveOrderFulfillments>? fulfillments,
+    Object? payments = _sentinel,
+    Object? fulfillments = _sentinel,
     GetActiveOrderDataActiveOrderHistory? history,
     int? totalQuantity,
     double? subTotal,
@@ -2000,16 +2000,16 @@ final class GetActiveOrderDataActiveOrderShippingAddress
 
 abstract interface class GetActiveOrderDataActiveOrderShippingAddressCopyWith {
   GetActiveOrderDataActiveOrderShippingAddress call({
-    String? fullName,
-    String? company,
-    String? streetLine1,
-    String? streetLine2,
-    String? city,
-    String? province,
-    String? postalCode,
-    String? country,
-    String? countryCode,
-    String? phoneNumber,
+    Object? fullName = _sentinel,
+    Object? company = _sentinel,
+    Object? streetLine1 = _sentinel,
+    Object? streetLine2 = _sentinel,
+    Object? city = _sentinel,
+    Object? province = _sentinel,
+    Object? postalCode = _sentinel,
+    Object? country = _sentinel,
+    Object? countryCode = _sentinel,
+    Object? phoneNumber = _sentinel,
   });
 }
 
@@ -2515,16 +2515,16 @@ final class GetActiveOrderDataActiveOrderBillingAddress
 
 abstract interface class GetActiveOrderDataActiveOrderBillingAddressCopyWith {
   GetActiveOrderDataActiveOrderBillingAddress call({
-    String? fullName,
-    String? company,
-    String? streetLine1,
-    String? streetLine2,
-    String? city,
-    String? province,
-    String? postalCode,
-    String? country,
-    String? countryCode,
-    String? phoneNumber,
+    Object? fullName = _sentinel,
+    Object? company = _sentinel,
+    Object? streetLine1 = _sentinel,
+    Object? streetLine2 = _sentinel,
+    Object? city = _sentinel,
+    Object? province = _sentinel,
+    Object? postalCode = _sentinel,
+    Object? country = _sentinel,
+    Object? countryCode = _sentinel,
+    Object? phoneNumber = _sentinel,
   });
 }
 
@@ -3539,7 +3539,7 @@ abstract interface class GetActiveOrderDataActiveOrderLinesCopyWith {
     DateTime? createdAt,
     DateTime? updatedAt,
     GetActiveOrderDataActiveOrderLinesProductVariant? productVariant,
-    GetActiveOrderDataActiveOrderLinesFeaturedAsset? featuredAsset,
+    Object? featuredAsset = _sentinel,
     double? unitPrice,
     double? unitPriceWithTax,
     double? unitPriceChangeSinceAdded,
@@ -3560,7 +3560,7 @@ abstract interface class GetActiveOrderDataActiveOrderLinesCopyWith {
     double? lineTax,
     List<GetActiveOrderDataActiveOrderLinesDiscounts>? discounts,
     List<GetActiveOrderDataActiveOrderLinesTaxLines>? taxLines,
-    List<GetActiveOrderDataActiveOrderLinesFulfillmentLines>? fulfillmentLines,
+    Object? fulfillmentLines = _sentinel,
   });
 }
 
@@ -4610,8 +4610,7 @@ abstract interface class GetActiveOrderDataActiveOrderLinesProductVariantCopyWit
     DateTime? createdAt,
     DateTime? updatedAt,
     GetActiveOrderDataActiveOrderLinesProductVariantProduct? product,
-    GetActiveOrderDataActiveOrderLinesProductVariantFeaturedAsset?
-    featuredAsset,
+    Object? featuredAsset = _sentinel,
     List<GetActiveOrderDataActiveOrderLinesProductVariantAssets>? assets,
     List<GetActiveOrderDataActiveOrderLinesProductVariantFacetValues>?
     facetValues,
@@ -5589,8 +5588,7 @@ abstract interface class GetActiveOrderDataActiveOrderLinesProductVariantFeature
     int? height,
     String? source,
     String? preview,
-    GetActiveOrderDataActiveOrderLinesProductVariantFeaturedAssetFocalPoint?
-    focalPoint,
+    Object? focalPoint = _sentinel,
     List<GetActiveOrderDataActiveOrderLinesProductVariantFeaturedAssetTags>?
     tags,
   });
@@ -6809,8 +6807,7 @@ abstract interface class GetActiveOrderDataActiveOrderLinesProductVariantAssetsC
     int? height,
     String? source,
     String? preview,
-    GetActiveOrderDataActiveOrderLinesProductVariantAssetsFocalPoint?
-    focalPoint,
+    Object? focalPoint = _sentinel,
     List<GetActiveOrderDataActiveOrderLinesProductVariantAssetsTags>? tags,
   });
 }
@@ -10423,8 +10420,7 @@ abstract interface class GetActiveOrderDataActiveOrderLinesProductVariantTaxRate
     GetActiveOrderDataActiveOrderLinesProductVariantTaxRateAppliedCategory?
     category,
     GetActiveOrderDataActiveOrderLinesProductVariantTaxRateAppliedZone? zone,
-    GetActiveOrderDataActiveOrderLinesProductVariantTaxRateAppliedCustomerGroup?
-    customerGroup,
+    Object? customerGroup = _sentinel,
   });
 }
 
@@ -12493,7 +12489,7 @@ abstract interface class GetActiveOrderDataActiveOrderLinesFeaturedAssetCopyWith
     int? height,
     String? source,
     String? preview,
-    GetActiveOrderDataActiveOrderLinesFeaturedAssetFocalPoint? focalPoint,
+    Object? focalPoint = _sentinel,
     List<GetActiveOrderDataActiveOrderLinesFeaturedAssetTags>? tags,
   });
 }
@@ -14300,7 +14296,7 @@ abstract interface class GetActiveOrderDataActiveOrderLinesFulfillmentLinesFulfi
   GetActiveOrderDataActiveOrderLinesFulfillmentLinesFulfillment call({
     String? state,
     String? method,
-    String? trackingCode,
+    Object? trackingCode = _sentinel,
   });
 }
 
@@ -14680,7 +14676,7 @@ abstract interface class GetActiveOrderDataActiveOrderSurchargesCopyWith {
   GetActiveOrderDataActiveOrderSurcharges call({
     String? id,
     String? description,
-    String? sku,
+    Object? sku = _sentinel,
     List<GetActiveOrderDataActiveOrderSurchargesTaxLines>? taxLines,
     double? price,
     double? priceWithTax,
@@ -15900,11 +15896,11 @@ abstract interface class GetActiveOrderDataActiveOrderPromotionsCopyWith {
     String? id,
     DateTime? createdAt,
     DateTime? updatedAt,
-    DateTime? startsAt,
-    DateTime? endsAt,
-    String? couponCode,
-    int? perCustomerUsageLimit,
-    int? usageLimit,
+    Object? startsAt = _sentinel,
+    Object? endsAt = _sentinel,
+    Object? couponCode = _sentinel,
+    Object? perCustomerUsageLimit = _sentinel,
+    Object? usageLimit = _sentinel,
     String? name,
     String? description,
     bool? enabled,
@@ -17866,9 +17862,9 @@ abstract interface class GetActiveOrderDataActiveOrderPaymentsCopyWith {
     String? method,
     double? amount,
     String? state,
-    String? transactionId,
-    String? errorMessage,
-    Object? metadata,
+    Object? transactionId = _sentinel,
+    Object? errorMessage = _sentinel,
+    Object? metadata = _sentinel,
     List<GetActiveOrderDataActiveOrderPaymentsRefunds>? refunds,
   });
 }
@@ -18453,13 +18449,13 @@ abstract interface class GetActiveOrderDataActiveOrderPaymentsRefundsCopyWith {
     double? shipping,
     double? adjustment,
     double? total,
-    String? method,
+    Object? method = _sentinel,
     String? state,
-    String? transactionId,
-    String? reason,
+    Object? transactionId = _sentinel,
+    Object? reason = _sentinel,
     List<GetActiveOrderDataActiveOrderPaymentsRefundsLines>? lines,
     String? paymentId,
-    Object? metadata,
+    Object? metadata = _sentinel,
   });
 }
 
@@ -19111,7 +19107,7 @@ abstract interface class GetActiveOrderDataActiveOrderFulfillmentsCopyWith {
     List<GetActiveOrderDataActiveOrderFulfillmentsLines>? lines,
     String? state,
     String? method,
-    String? trackingCode,
+    Object? trackingCode = _sentinel,
   });
 }
 

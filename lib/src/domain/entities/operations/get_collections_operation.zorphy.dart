@@ -179,7 +179,7 @@ final class GetCollectionsVariables
 }
 
 abstract interface class GetCollectionsVariablesCopyWith {
-  GetCollectionsVariables call({CollectionListOptions? options});
+  GetCollectionsVariables call({Object? options = _sentinel});
 }
 
 final class _GetCollectionsVariablesCopyWith
@@ -1322,13 +1322,13 @@ abstract interface class GetCollectionsDataCollectionsItemsCopyWith {
     String? id,
     DateTime? createdAt,
     DateTime? updatedAt,
-    LanguageCode? languageCode,
+    Object? languageCode = _sentinel,
     String? name,
     String? slug,
     List<GetCollectionsDataCollectionsItemsBreadcrumbs>? breadcrumbs,
     int? position,
     String? description,
-    GetCollectionsDataCollectionsItemsFeaturedAsset? featuredAsset,
+    Object? featuredAsset = _sentinel,
     List<GetCollectionsDataCollectionsItemsAssets>? assets,
     String? parentId,
     List<GetCollectionsDataCollectionsItemsFilters>? filters,
@@ -2208,7 +2208,7 @@ abstract interface class GetCollectionsDataCollectionsItemsFeaturedAssetCopyWith
     int? height,
     String? source,
     String? preview,
-    GetCollectionsDataCollectionsItemsFeaturedAssetFocalPoint? focalPoint,
+    Object? focalPoint = _sentinel,
     List<GetCollectionsDataCollectionsItemsFeaturedAssetTags>? tags,
   });
 }
@@ -3344,7 +3344,7 @@ abstract interface class GetCollectionsDataCollectionsItemsAssetsCopyWith {
     int? height,
     String? source,
     String? preview,
-    GetCollectionsDataCollectionsItemsAssetsFocalPoint? focalPoint,
+    Object? focalPoint = _sentinel,
     List<GetCollectionsDataCollectionsItemsAssetsTags>? tags,
   });
 }

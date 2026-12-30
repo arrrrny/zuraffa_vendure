@@ -159,7 +159,7 @@ final class UpdateOrderInput
 }
 
 abstract interface class UpdateOrderInputCopyWith {
-  UpdateOrderInput call({Object? customFields});
+  UpdateOrderInput call({Object? customFields = _sentinel});
 }
 
 final class _UpdateOrderInputCopyWith implements UpdateOrderInputCopyWith {

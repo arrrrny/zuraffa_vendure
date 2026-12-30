@@ -289,11 +289,11 @@ final class FacetListOptions
 
 abstract interface class FacetListOptionsCopyWith {
   FacetListOptions call({
-    FacetFilterParameter? filter,
-    LogicalOperator? filterOperator,
-    int? skip,
-    FacetSortParameter? sort,
-    int? take,
+    Object? filter = _sentinel,
+    Object? filterOperator = _sentinel,
+    Object? skip = _sentinel,
+    Object? sort = _sentinel,
+    Object? take = _sentinel,
   });
 }
 

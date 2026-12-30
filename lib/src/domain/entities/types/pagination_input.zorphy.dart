@@ -259,11 +259,11 @@ final class PaginationInput
 
 abstract interface class PaginationInputCopyWith {
   PaginationInput call({
-    String? pageParam,
-    String? offsetParam,
-    String? limitParam,
+    Object? pageParam = _sentinel,
+    Object? offsetParam = _sentinel,
+    Object? limitParam = _sentinel,
     int? limit,
-    int? pageBase,
+    Object? pageBase = _sentinel,
   });
 }
 

@@ -358,7 +358,7 @@ final class GetProductByIdData
 }
 
 abstract interface class GetProductByIdDataCopyWith {
-  GetProductByIdData call({GetProductByIdDataProduct? product});
+  GetProductByIdData call({Object? product = _sentinel});
 }
 
 final class _GetProductByIdDataCopyWith implements GetProductByIdDataCopyWith {
@@ -1092,7 +1092,7 @@ abstract interface class GetProductByIdDataProductCopyWith {
     String? slug,
     String? description,
     bool? enabled,
-    GetProductByIdDataProductFeaturedAsset? featuredAsset,
+    Object? featuredAsset = _sentinel,
     List<GetProductByIdDataProductAssets>? assets,
     List<GetProductByIdDataProductVariants>? variants,
     GetProductByIdDataProductVariantList? variantList,
@@ -1718,7 +1718,7 @@ abstract interface class GetProductByIdDataProductFeaturedAssetCopyWith {
     int? height,
     String? source,
     String? preview,
-    GetProductByIdDataProductFeaturedAssetFocalPoint? focalPoint,
+    Object? focalPoint = _sentinel,
     List<GetProductByIdDataProductFeaturedAssetTags>? tags,
   });
 }
@@ -2786,7 +2786,7 @@ abstract interface class GetProductByIdDataProductAssetsCopyWith {
     int? height,
     String? source,
     String? preview,
-    GetProductByIdDataProductAssetsFocalPoint? focalPoint,
+    Object? focalPoint = _sentinel,
     List<GetProductByIdDataProductAssetsTags>? tags,
   });
 }
@@ -4133,7 +4133,7 @@ abstract interface class GetProductByIdDataProductVariantsCopyWith {
     LanguageCode? languageCode,
     String? sku,
     String? name,
-    GetProductByIdDataProductVariantsFeaturedAsset? featuredAsset,
+    Object? featuredAsset = _sentinel,
     double? price,
     double? priceWithTax,
     String? stockLevel,
@@ -4776,7 +4776,7 @@ abstract interface class GetProductByIdDataProductVariantsAssetsCopyWith {
     int? height,
     String? source,
     String? preview,
-    GetProductByIdDataProductVariantsAssetsFocalPoint? focalPoint,
+    Object? focalPoint = _sentinel,
     List<GetProductByIdDataProductVariantsAssetsTags>? tags,
   });
 }
@@ -6065,7 +6065,7 @@ abstract interface class GetProductByIdDataProductVariantsFeaturedAssetCopyWith 
     int? height,
     String? source,
     String? preview,
-    GetProductByIdDataProductVariantsFeaturedAssetFocalPoint? focalPoint,
+    Object? focalPoint = _sentinel,
     List<GetProductByIdDataProductVariantsFeaturedAssetTags>? tags,
   });
 }
@@ -10683,7 +10683,7 @@ abstract interface class GetProductByIdDataProductVariantListItemsCopyWith {
     LanguageCode? languageCode,
     String? sku,
     String? name,
-    GetProductByIdDataProductVariantListItemsFeaturedAsset? featuredAsset,
+    Object? featuredAsset = _sentinel,
     double? price,
     double? priceWithTax,
     String? stockLevel,
@@ -11342,7 +11342,7 @@ abstract interface class GetProductByIdDataProductVariantListItemsAssetsCopyWith
     int? height,
     String? source,
     String? preview,
-    GetProductByIdDataProductVariantListItemsAssetsFocalPoint? focalPoint,
+    Object? focalPoint = _sentinel,
     List<GetProductByIdDataProductVariantListItemsAssetsTags>? tags,
   });
 }
@@ -12742,8 +12742,7 @@ abstract interface class GetProductByIdDataProductVariantListItemsFeaturedAssetC
     int? height,
     String? source,
     String? preview,
-    GetProductByIdDataProductVariantListItemsFeaturedAssetFocalPoint?
-    focalPoint,
+    Object? focalPoint = _sentinel,
     List<GetProductByIdDataProductVariantListItemsFeaturedAssetTags>? tags,
   });
 }

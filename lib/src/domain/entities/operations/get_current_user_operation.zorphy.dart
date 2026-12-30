@@ -169,7 +169,7 @@ final class GetCurrentUserData
 }
 
 abstract interface class GetCurrentUserDataCopyWith {
-  GetCurrentUserData call({GetCurrentUserDataMe? me});
+  GetCurrentUserData call({Object? me = _sentinel});
 }
 
 final class _GetCurrentUserDataCopyWith implements GetCurrentUserDataCopyWith {

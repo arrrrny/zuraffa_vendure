@@ -181,7 +181,7 @@ final class Range implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class RangeCopyWith {
-  Range call({int? start, int? end, int? limit});
+  Range call({int? start, Object? end = _sentinel, Object? limit = _sentinel});
 }
 
 final class _RangeCopyWith implements RangeCopyWith {

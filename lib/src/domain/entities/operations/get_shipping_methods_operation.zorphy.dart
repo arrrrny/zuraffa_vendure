@@ -563,7 +563,7 @@ abstract interface class GetShippingMethodsDataEligibleShippingMethodsCopyWith {
     String? code,
     String? name,
     String? description,
-    Object? metadata,
+    Object? metadata = _sentinel,
   });
 }
 

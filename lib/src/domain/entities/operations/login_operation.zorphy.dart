@@ -203,7 +203,11 @@ final class LoginVariables
 }
 
 abstract interface class LoginVariablesCopyWith {
-  LoginVariables call({String? username, String? password, bool? rememberMe});
+  LoginVariables call({
+    String? username,
+    String? password,
+    Object? rememberMe = _sentinel,
+  });
 }
 
 final class _LoginVariablesCopyWith implements LoginVariablesCopyWith {

@@ -374,9 +374,7 @@ final class RemoveCouponCodeData
 }
 
 abstract interface class RemoveCouponCodeDataCopyWith {
-  RemoveCouponCodeData call({
-    RemoveCouponCodeDataRemoveCouponCode? removeCouponCode,
-  });
+  RemoveCouponCodeData call({Object? removeCouponCode = _sentinel});
 }
 
 final class _RemoveCouponCodeDataCopyWith
@@ -1585,21 +1583,21 @@ abstract interface class RemoveCouponCodeDataRemoveCouponCodeCopyWith {
   RemoveCouponCodeDataRemoveCouponCode call({
     String? id,
     OrderType? type,
-    DateTime? orderPlacedAt,
+    Object? orderPlacedAt = _sentinel,
     String? code,
     String? state,
     bool? active,
     DateTime? createdAt,
     DateTime? updatedAt,
-    RemoveCouponCodeDataRemoveCouponCodeShippingAddress? shippingAddress,
-    RemoveCouponCodeDataRemoveCouponCodeBillingAddress? billingAddress,
+    Object? shippingAddress = _sentinel,
+    Object? billingAddress = _sentinel,
     List<RemoveCouponCodeDataRemoveCouponCodeLines>? lines,
     List<RemoveCouponCodeDataRemoveCouponCodeSurcharges>? surcharges,
     List<RemoveCouponCodeDataRemoveCouponCodeDiscounts>? discounts,
     List<String>? couponCodes,
     List<RemoveCouponCodeDataRemoveCouponCodePromotions>? promotions,
-    List<RemoveCouponCodeDataRemoveCouponCodePayments>? payments,
-    List<RemoveCouponCodeDataRemoveCouponCodeFulfillments>? fulfillments,
+    Object? payments = _sentinel,
+    Object? fulfillments = _sentinel,
     RemoveCouponCodeDataRemoveCouponCodeHistory? history,
     int? totalQuantity,
     double? subTotal,
@@ -2282,16 +2280,16 @@ final class RemoveCouponCodeDataRemoveCouponCodeShippingAddress
 
 abstract interface class RemoveCouponCodeDataRemoveCouponCodeShippingAddressCopyWith {
   RemoveCouponCodeDataRemoveCouponCodeShippingAddress call({
-    String? fullName,
-    String? company,
-    String? streetLine1,
-    String? streetLine2,
-    String? city,
-    String? province,
-    String? postalCode,
-    String? country,
-    String? countryCode,
-    String? phoneNumber,
+    Object? fullName = _sentinel,
+    Object? company = _sentinel,
+    Object? streetLine1 = _sentinel,
+    Object? streetLine2 = _sentinel,
+    Object? city = _sentinel,
+    Object? province = _sentinel,
+    Object? postalCode = _sentinel,
+    Object? country = _sentinel,
+    Object? countryCode = _sentinel,
+    Object? phoneNumber = _sentinel,
   });
 }
 
@@ -2807,16 +2805,16 @@ final class RemoveCouponCodeDataRemoveCouponCodeBillingAddress
 
 abstract interface class RemoveCouponCodeDataRemoveCouponCodeBillingAddressCopyWith {
   RemoveCouponCodeDataRemoveCouponCodeBillingAddress call({
-    String? fullName,
-    String? company,
-    String? streetLine1,
-    String? streetLine2,
-    String? city,
-    String? province,
-    String? postalCode,
-    String? country,
-    String? countryCode,
-    String? phoneNumber,
+    Object? fullName = _sentinel,
+    Object? company = _sentinel,
+    Object? streetLine1 = _sentinel,
+    Object? streetLine2 = _sentinel,
+    Object? city = _sentinel,
+    Object? province = _sentinel,
+    Object? postalCode = _sentinel,
+    Object? country = _sentinel,
+    Object? countryCode = _sentinel,
+    Object? phoneNumber = _sentinel,
   });
 }
 
@@ -3845,7 +3843,7 @@ abstract interface class RemoveCouponCodeDataRemoveCouponCodeLinesCopyWith {
     DateTime? createdAt,
     DateTime? updatedAt,
     RemoveCouponCodeDataRemoveCouponCodeLinesProductVariant? productVariant,
-    RemoveCouponCodeDataRemoveCouponCodeLinesFeaturedAsset? featuredAsset,
+    Object? featuredAsset = _sentinel,
     double? unitPrice,
     double? unitPriceWithTax,
     double? unitPriceChangeSinceAdded,
@@ -3866,8 +3864,7 @@ abstract interface class RemoveCouponCodeDataRemoveCouponCodeLinesCopyWith {
     double? lineTax,
     List<RemoveCouponCodeDataRemoveCouponCodeLinesDiscounts>? discounts,
     List<RemoveCouponCodeDataRemoveCouponCodeLinesTaxLines>? taxLines,
-    List<RemoveCouponCodeDataRemoveCouponCodeLinesFulfillmentLines>?
-    fulfillmentLines,
+    Object? fulfillmentLines = _sentinel,
   });
 }
 
@@ -5014,8 +5011,7 @@ abstract interface class RemoveCouponCodeDataRemoveCouponCodeLinesProductVariant
     DateTime? createdAt,
     DateTime? updatedAt,
     RemoveCouponCodeDataRemoveCouponCodeLinesProductVariantProduct? product,
-    RemoveCouponCodeDataRemoveCouponCodeLinesProductVariantFeaturedAsset?
-    featuredAsset,
+    Object? featuredAsset = _sentinel,
     List<RemoveCouponCodeDataRemoveCouponCodeLinesProductVariantAssets>? assets,
     List<RemoveCouponCodeDataRemoveCouponCodeLinesProductVariantFacetValues>?
     facetValues,
@@ -6013,8 +6009,7 @@ abstract interface class RemoveCouponCodeDataRemoveCouponCodeLinesProductVariant
     int? height,
     String? source,
     String? preview,
-    RemoveCouponCodeDataRemoveCouponCodeLinesProductVariantFeaturedAssetFocalPoint?
-    focalPoint,
+    Object? focalPoint = _sentinel,
     List<
       RemoveCouponCodeDataRemoveCouponCodeLinesProductVariantFeaturedAssetTags
     >?
@@ -7237,8 +7232,7 @@ abstract interface class RemoveCouponCodeDataRemoveCouponCodeLinesProductVariant
     int? height,
     String? source,
     String? preview,
-    RemoveCouponCodeDataRemoveCouponCodeLinesProductVariantAssetsFocalPoint?
-    focalPoint,
+    Object? focalPoint = _sentinel,
     List<RemoveCouponCodeDataRemoveCouponCodeLinesProductVariantAssetsTags>?
     tags,
   });
@@ -10872,8 +10866,7 @@ abstract interface class RemoveCouponCodeDataRemoveCouponCodeLinesProductVariant
     category,
     RemoveCouponCodeDataRemoveCouponCodeLinesProductVariantTaxRateAppliedZone?
     zone,
-    RemoveCouponCodeDataRemoveCouponCodeLinesProductVariantTaxRateAppliedCustomerGroup?
-    customerGroup,
+    Object? customerGroup = _sentinel,
   });
 }
 
@@ -12989,8 +12982,7 @@ abstract interface class RemoveCouponCodeDataRemoveCouponCodeLinesFeaturedAssetC
     int? height,
     String? source,
     String? preview,
-    RemoveCouponCodeDataRemoveCouponCodeLinesFeaturedAssetFocalPoint?
-    focalPoint,
+    Object? focalPoint = _sentinel,
     List<RemoveCouponCodeDataRemoveCouponCodeLinesFeaturedAssetTags>? tags,
   });
 }
@@ -14845,7 +14837,7 @@ abstract interface class RemoveCouponCodeDataRemoveCouponCodeLinesFulfillmentLin
   RemoveCouponCodeDataRemoveCouponCodeLinesFulfillmentLinesFulfillment call({
     String? state,
     String? method,
-    String? trackingCode,
+    Object? trackingCode = _sentinel,
   });
 }
 
@@ -15233,7 +15225,7 @@ abstract interface class RemoveCouponCodeDataRemoveCouponCodeSurchargesCopyWith 
   RemoveCouponCodeDataRemoveCouponCodeSurcharges call({
     String? id,
     String? description,
-    String? sku,
+    Object? sku = _sentinel,
     List<RemoveCouponCodeDataRemoveCouponCodeSurchargesTaxLines>? taxLines,
     double? price,
     double? priceWithTax,
@@ -16494,11 +16486,11 @@ abstract interface class RemoveCouponCodeDataRemoveCouponCodePromotionsCopyWith 
     String? id,
     DateTime? createdAt,
     DateTime? updatedAt,
-    DateTime? startsAt,
-    DateTime? endsAt,
-    String? couponCode,
-    int? perCustomerUsageLimit,
-    int? usageLimit,
+    Object? startsAt = _sentinel,
+    Object? endsAt = _sentinel,
+    Object? couponCode = _sentinel,
+    Object? perCustomerUsageLimit = _sentinel,
+    Object? usageLimit = _sentinel,
     String? name,
     String? description,
     bool? enabled,
@@ -18558,9 +18550,9 @@ abstract interface class RemoveCouponCodeDataRemoveCouponCodePaymentsCopyWith {
     String? method,
     double? amount,
     String? state,
-    String? transactionId,
-    String? errorMessage,
-    Object? metadata,
+    Object? transactionId = _sentinel,
+    Object? errorMessage = _sentinel,
+    Object? metadata = _sentinel,
     List<RemoveCouponCodeDataRemoveCouponCodePaymentsRefunds>? refunds,
   });
 }
@@ -19201,13 +19193,13 @@ abstract interface class RemoveCouponCodeDataRemoveCouponCodePaymentsRefundsCopy
     double? shipping,
     double? adjustment,
     double? total,
-    String? method,
+    Object? method = _sentinel,
     String? state,
-    String? transactionId,
-    String? reason,
+    Object? transactionId = _sentinel,
+    Object? reason = _sentinel,
     List<RemoveCouponCodeDataRemoveCouponCodePaymentsRefundsLines>? lines,
     String? paymentId,
-    Object? metadata,
+    Object? metadata = _sentinel,
   });
 }
 
@@ -19896,7 +19888,7 @@ abstract interface class RemoveCouponCodeDataRemoveCouponCodeFulfillmentsCopyWit
     List<RemoveCouponCodeDataRemoveCouponCodeFulfillmentsLines>? lines,
     String? state,
     String? method,
-    String? trackingCode,
+    Object? trackingCode = _sentinel,
   });
 }
 

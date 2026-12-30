@@ -476,18 +476,18 @@ final class FloatCustomFieldConfig
 
 abstract interface class FloatCustomFieldConfigCopyWith {
   FloatCustomFieldConfig call({
-    List<LocalizedString>? description,
-    bool? internal,
-    List<LocalizedString>? label,
+    Object? description = _sentinel,
+    Object? internal = _sentinel,
+    Object? label = _sentinel,
     bool? list$,
-    double? max,
-    double? min,
+    Object? max = _sentinel,
+    Object? min = _sentinel,
     String? name,
-    bool? nullable,
-    bool? readonly,
-    double? step,
+    Object? nullable = _sentinel,
+    Object? readonly = _sentinel,
+    Object? step = _sentinel,
     String? type,
-    Object? ui,
+    Object? ui = _sentinel,
   });
 }
 

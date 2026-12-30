@@ -171,7 +171,7 @@ final class AuthenticationInput
 }
 
 abstract interface class AuthenticationInputCopyWith {
-  AuthenticationInput call({NativeAuthInput? native});
+  AuthenticationInput call({Object? native = _sentinel});
 }
 
 final class _AuthenticationInputCopyWith

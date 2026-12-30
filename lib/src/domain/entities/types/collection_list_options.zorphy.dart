@@ -320,12 +320,12 @@ final class CollectionListOptions
 
 abstract interface class CollectionListOptionsCopyWith {
   CollectionListOptions call({
-    CollectionFilterParameter? filter,
-    LogicalOperator? filterOperator,
-    int? skip,
-    CollectionSortParameter? sort,
-    int? take,
-    bool? topLevelOnly,
+    Object? filter = _sentinel,
+    Object? filterOperator = _sentinel,
+    Object? skip = _sentinel,
+    Object? sort = _sentinel,
+    Object? take = _sentinel,
+    Object? topLevelOnly = _sentinel,
   });
 }
 

@@ -772,10 +772,10 @@ abstract interface class UpdateCustomerDataUpdateCustomerCopyWith {
     String? id,
     DateTime? createdAt,
     DateTime? updatedAt,
-    String? title,
+    Object? title = _sentinel,
     String? firstName,
     String? lastName,
-    String? phoneNumber,
+    Object? phoneNumber = _sentinel,
     String? emailAddress,
   });
 }

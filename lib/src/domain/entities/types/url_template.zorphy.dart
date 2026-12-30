@@ -421,11 +421,11 @@ abstract interface class UrlTemplateCopyWith {
     String? type,
     String? className,
     List<UrlEndpoint>? endpoints,
-    Object? metadata,
+    Object? metadata = _sentinel,
     List<Channel>? channels,
     DateTime? createdAt,
     DateTime? updatedAt,
-    ChannelConfig? channelConfig,
+    Object? channelConfig = _sentinel,
   });
 }
 

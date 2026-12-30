@@ -302,9 +302,9 @@ final class PaymentMethodQuote
 abstract interface class PaymentMethodQuoteCopyWith {
   PaymentMethodQuote call({
     String? code,
-    Object? customFields,
+    Object? customFields = _sentinel,
     String? description,
-    String? eligibilityMessage,
+    Object? eligibilityMessage = _sentinel,
     String? id,
     bool? isEligible,
     String? name,

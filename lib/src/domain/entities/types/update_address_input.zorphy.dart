@@ -478,19 +478,19 @@ final class UpdateAddressInput
 
 abstract interface class UpdateAddressInputCopyWith {
   UpdateAddressInput call({
-    String? city,
-    String? company,
-    String? countryCode,
-    Object? customFields,
-    bool? defaultBillingAddress,
-    bool? defaultShippingAddress,
-    String? fullName,
+    Object? city = _sentinel,
+    Object? company = _sentinel,
+    Object? countryCode = _sentinel,
+    Object? customFields = _sentinel,
+    Object? defaultBillingAddress = _sentinel,
+    Object? defaultShippingAddress = _sentinel,
+    Object? fullName = _sentinel,
     String? id,
-    String? phoneNumber,
-    String? postalCode,
-    String? province,
-    String? streetLine1,
-    String? streetLine2,
+    Object? phoneNumber = _sentinel,
+    Object? postalCode = _sentinel,
+    Object? province = _sentinel,
+    Object? streetLine1 = _sentinel,
+    Object? streetLine2 = _sentinel,
   });
 }
 

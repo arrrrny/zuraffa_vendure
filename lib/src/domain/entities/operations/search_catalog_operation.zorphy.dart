@@ -1445,10 +1445,10 @@ abstract interface class SearchCatalogDataSearchItemsCopyWith {
     String? slug,
     String? productId,
     String? productName,
-    SearchCatalogDataSearchItemsProductAsset? productAsset,
+    Object? productAsset = _sentinel,
     String? productVariantId,
     String? productVariantName,
-    SearchCatalogDataSearchItemsProductVariantAsset? productVariantAsset,
+    Object? productVariantAsset = _sentinel,
     Object? price,
     Object? priceWithTax,
     CurrencyCode? currencyCode,
@@ -1781,7 +1781,7 @@ abstract interface class SearchCatalogDataSearchItemsProductAssetCopyWith {
   SearchCatalogDataSearchItemsProductAsset call({
     String? id,
     String? preview,
-    SearchCatalogDataSearchItemsProductAssetFocalPoint? focalPoint,
+    Object? focalPoint = _sentinel,
   });
 }
 
@@ -2306,7 +2306,7 @@ abstract interface class SearchCatalogDataSearchItemsProductVariantAssetCopyWith
   SearchCatalogDataSearchItemsProductVariantAsset call({
     String? id,
     String? preview,
-    SearchCatalogDataSearchItemsProductVariantAssetFocalPoint? focalPoint,
+    Object? focalPoint = _sentinel,
   });
 }
 
@@ -5001,13 +5001,13 @@ abstract interface class SearchCatalogDataSearchCollectionsCollectionCopyWith {
     String? id,
     DateTime? createdAt,
     DateTime? updatedAt,
-    LanguageCode? languageCode,
+    Object? languageCode = _sentinel,
     String? name,
     String? slug,
     List<SearchCatalogDataSearchCollectionsCollectionBreadcrumbs>? breadcrumbs,
     int? position,
     String? description,
-    SearchCatalogDataSearchCollectionsCollectionFeaturedAsset? featuredAsset,
+    Object? featuredAsset = _sentinel,
     List<SearchCatalogDataSearchCollectionsCollectionAssets>? assets,
     String? parentId,
     List<SearchCatalogDataSearchCollectionsCollectionFilters>? filters,
@@ -5982,8 +5982,7 @@ abstract interface class SearchCatalogDataSearchCollectionsCollectionFeaturedAss
     int? height,
     String? source,
     String? preview,
-    SearchCatalogDataSearchCollectionsCollectionFeaturedAssetFocalPoint?
-    focalPoint,
+    Object? focalPoint = _sentinel,
     List<SearchCatalogDataSearchCollectionsCollectionFeaturedAssetTags>? tags,
   });
 }
@@ -7156,7 +7155,7 @@ abstract interface class SearchCatalogDataSearchCollectionsCollectionAssetsCopyW
     int? height,
     String? source,
     String? preview,
-    SearchCatalogDataSearchCollectionsCollectionAssetsFocalPoint? focalPoint,
+    Object? focalPoint = _sentinel,
     List<SearchCatalogDataSearchCollectionsCollectionAssetsTags>? tags,
   });
 }

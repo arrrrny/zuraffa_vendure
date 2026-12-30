@@ -383,9 +383,7 @@ final class TransitionOrderToStateData
 }
 
 abstract interface class TransitionOrderToStateDataCopyWith {
-  TransitionOrderToStateData call({
-    TransitionOrderToStateResult? transitionOrderToState,
-  });
+  TransitionOrderToStateData call({Object? transitionOrderToState = _sentinel});
 }
 
 final class _TransitionOrderToStateDataCopyWith

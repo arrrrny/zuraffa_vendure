@@ -568,19 +568,19 @@ final class Promotion
 
 abstract interface class PromotionCopyWith {
   Promotion call({
-    int? usageLimit,
+    Object? usageLimit = _sentinel,
     List<ConfigurableOperation>? actions,
     List<ConfigurableOperation>? conditions,
-    String? couponCode,
+    Object? couponCode = _sentinel,
     DateTime? createdAt,
-    Object? customFields,
+    Object? customFields = _sentinel,
     String? description,
     bool? enabled,
-    DateTime? endsAt,
+    Object? endsAt = _sentinel,
     String? id,
     String? name,
-    int? perCustomerUsageLimit,
-    DateTime? startsAt,
+    Object? perCustomerUsageLimit = _sentinel,
+    Object? startsAt = _sentinel,
     List<PromotionTranslation>? translations,
     DateTime? updatedAt,
   });

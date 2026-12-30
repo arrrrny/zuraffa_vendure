@@ -925,7 +925,7 @@ abstract interface class GetOrderByCodeDataOrderByCodeLinesCopyWith {
     DateTime? createdAt,
     DateTime? updatedAt,
     GetOrderByCodeDataOrderByCodeLinesProductVariant? productVariant,
-    GetOrderByCodeDataOrderByCodeLinesFeaturedAsset? featuredAsset,
+    Object? featuredAsset = _sentinel,
     double? unitPrice,
     double? unitPriceWithTax,
     double? unitPriceChangeSinceAdded,
@@ -946,7 +946,7 @@ abstract interface class GetOrderByCodeDataOrderByCodeLinesCopyWith {
     double? lineTax,
     List<GetOrderByCodeDataOrderByCodeLinesDiscounts>? discounts,
     List<GetOrderByCodeDataOrderByCodeLinesTaxLines>? taxLines,
-    List<GetOrderByCodeDataOrderByCodeLinesFulfillmentLines>? fulfillmentLines,
+    Object? fulfillmentLines = _sentinel,
   });
 }
 
@@ -1996,8 +1996,7 @@ abstract interface class GetOrderByCodeDataOrderByCodeLinesProductVariantCopyWit
     DateTime? createdAt,
     DateTime? updatedAt,
     GetOrderByCodeDataOrderByCodeLinesProductVariantProduct? product,
-    GetOrderByCodeDataOrderByCodeLinesProductVariantFeaturedAsset?
-    featuredAsset,
+    Object? featuredAsset = _sentinel,
     List<GetOrderByCodeDataOrderByCodeLinesProductVariantAssets>? assets,
     List<GetOrderByCodeDataOrderByCodeLinesProductVariantFacetValues>?
     facetValues,
@@ -2975,8 +2974,7 @@ abstract interface class GetOrderByCodeDataOrderByCodeLinesProductVariantFeature
     int? height,
     String? source,
     String? preview,
-    GetOrderByCodeDataOrderByCodeLinesProductVariantFeaturedAssetFocalPoint?
-    focalPoint,
+    Object? focalPoint = _sentinel,
     List<GetOrderByCodeDataOrderByCodeLinesProductVariantFeaturedAssetTags>?
     tags,
   });
@@ -4195,8 +4193,7 @@ abstract interface class GetOrderByCodeDataOrderByCodeLinesProductVariantAssetsC
     int? height,
     String? source,
     String? preview,
-    GetOrderByCodeDataOrderByCodeLinesProductVariantAssetsFocalPoint?
-    focalPoint,
+    Object? focalPoint = _sentinel,
     List<GetOrderByCodeDataOrderByCodeLinesProductVariantAssetsTags>? tags,
   });
 }
@@ -7809,8 +7806,7 @@ abstract interface class GetOrderByCodeDataOrderByCodeLinesProductVariantTaxRate
     GetOrderByCodeDataOrderByCodeLinesProductVariantTaxRateAppliedCategory?
     category,
     GetOrderByCodeDataOrderByCodeLinesProductVariantTaxRateAppliedZone? zone,
-    GetOrderByCodeDataOrderByCodeLinesProductVariantTaxRateAppliedCustomerGroup?
-    customerGroup,
+    Object? customerGroup = _sentinel,
   });
 }
 
@@ -9879,7 +9875,7 @@ abstract interface class GetOrderByCodeDataOrderByCodeLinesFeaturedAssetCopyWith
     int? height,
     String? source,
     String? preview,
-    GetOrderByCodeDataOrderByCodeLinesFeaturedAssetFocalPoint? focalPoint,
+    Object? focalPoint = _sentinel,
     List<GetOrderByCodeDataOrderByCodeLinesFeaturedAssetTags>? tags,
   });
 }
@@ -11686,7 +11682,7 @@ abstract interface class GetOrderByCodeDataOrderByCodeLinesFulfillmentLinesFulfi
   GetOrderByCodeDataOrderByCodeLinesFulfillmentLinesFulfillment call({
     String? state,
     String? method,
-    String? trackingCode,
+    Object? trackingCode = _sentinel,
   });
 }
 
@@ -12101,7 +12097,7 @@ final class GetOrderByCodeData
 }
 
 abstract interface class GetOrderByCodeDataCopyWith {
-  GetOrderByCodeData call({GetOrderByCodeDataOrderByCode? orderByCode});
+  GetOrderByCodeData call({Object? orderByCode = _sentinel});
 }
 
 final class _GetOrderByCodeDataCopyWith implements GetOrderByCodeDataCopyWith {
@@ -13271,21 +13267,21 @@ abstract interface class GetOrderByCodeDataOrderByCodeCopyWith {
   GetOrderByCodeDataOrderByCode call({
     String? id,
     OrderType? type,
-    DateTime? orderPlacedAt,
+    Object? orderPlacedAt = _sentinel,
     String? code,
     String? state,
     bool? active,
     DateTime? createdAt,
     DateTime? updatedAt,
-    GetOrderByCodeDataOrderByCodeShippingAddress? shippingAddress,
-    GetOrderByCodeDataOrderByCodeBillingAddress? billingAddress,
+    Object? shippingAddress = _sentinel,
+    Object? billingAddress = _sentinel,
     List<GetOrderByCodeDataOrderByCodeLines>? lines,
     List<GetOrderByCodeDataOrderByCodeSurcharges>? surcharges,
     List<GetOrderByCodeDataOrderByCodeDiscounts>? discounts,
     List<String>? couponCodes,
     List<GetOrderByCodeDataOrderByCodePromotions>? promotions,
-    List<GetOrderByCodeDataOrderByCodePayments>? payments,
-    List<GetOrderByCodeDataOrderByCodeFulfillments>? fulfillments,
+    Object? payments = _sentinel,
+    Object? fulfillments = _sentinel,
     GetOrderByCodeDataOrderByCodeHistory? history,
     int? totalQuantity,
     double? subTotal,
@@ -13923,16 +13919,16 @@ final class GetOrderByCodeDataOrderByCodeShippingAddress
 
 abstract interface class GetOrderByCodeDataOrderByCodeShippingAddressCopyWith {
   GetOrderByCodeDataOrderByCodeShippingAddress call({
-    String? fullName,
-    String? company,
-    String? streetLine1,
-    String? streetLine2,
-    String? city,
-    String? province,
-    String? postalCode,
-    String? country,
-    String? countryCode,
-    String? phoneNumber,
+    Object? fullName = _sentinel,
+    Object? company = _sentinel,
+    Object? streetLine1 = _sentinel,
+    Object? streetLine2 = _sentinel,
+    Object? city = _sentinel,
+    Object? province = _sentinel,
+    Object? postalCode = _sentinel,
+    Object? country = _sentinel,
+    Object? countryCode = _sentinel,
+    Object? phoneNumber = _sentinel,
   });
 }
 
@@ -14438,16 +14434,16 @@ final class GetOrderByCodeDataOrderByCodeBillingAddress
 
 abstract interface class GetOrderByCodeDataOrderByCodeBillingAddressCopyWith {
   GetOrderByCodeDataOrderByCodeBillingAddress call({
-    String? fullName,
-    String? company,
-    String? streetLine1,
-    String? streetLine2,
-    String? city,
-    String? province,
-    String? postalCode,
-    String? country,
-    String? countryCode,
-    String? phoneNumber,
+    Object? fullName = _sentinel,
+    Object? company = _sentinel,
+    Object? streetLine1 = _sentinel,
+    Object? streetLine2 = _sentinel,
+    Object? city = _sentinel,
+    Object? province = _sentinel,
+    Object? postalCode = _sentinel,
+    Object? country = _sentinel,
+    Object? countryCode = _sentinel,
+    Object? phoneNumber = _sentinel,
   });
 }
 
@@ -14867,7 +14863,7 @@ abstract interface class GetOrderByCodeDataOrderByCodeSurchargesCopyWith {
   GetOrderByCodeDataOrderByCodeSurcharges call({
     String? id,
     String? description,
-    String? sku,
+    Object? sku = _sentinel,
     List<GetOrderByCodeDataOrderByCodeSurchargesTaxLines>? taxLines,
     double? price,
     double? priceWithTax,
@@ -16087,11 +16083,11 @@ abstract interface class GetOrderByCodeDataOrderByCodePromotionsCopyWith {
     String? id,
     DateTime? createdAt,
     DateTime? updatedAt,
-    DateTime? startsAt,
-    DateTime? endsAt,
-    String? couponCode,
-    int? perCustomerUsageLimit,
-    int? usageLimit,
+    Object? startsAt = _sentinel,
+    Object? endsAt = _sentinel,
+    Object? couponCode = _sentinel,
+    Object? perCustomerUsageLimit = _sentinel,
+    Object? usageLimit = _sentinel,
     String? name,
     String? description,
     bool? enabled,
@@ -18053,9 +18049,9 @@ abstract interface class GetOrderByCodeDataOrderByCodePaymentsCopyWith {
     String? method,
     double? amount,
     String? state,
-    String? transactionId,
-    String? errorMessage,
-    Object? metadata,
+    Object? transactionId = _sentinel,
+    Object? errorMessage = _sentinel,
+    Object? metadata = _sentinel,
     List<GetOrderByCodeDataOrderByCodePaymentsRefunds>? refunds,
   });
 }
@@ -18640,13 +18636,13 @@ abstract interface class GetOrderByCodeDataOrderByCodePaymentsRefundsCopyWith {
     double? shipping,
     double? adjustment,
     double? total,
-    String? method,
+    Object? method = _sentinel,
     String? state,
-    String? transactionId,
-    String? reason,
+    Object? transactionId = _sentinel,
+    Object? reason = _sentinel,
     List<GetOrderByCodeDataOrderByCodePaymentsRefundsLines>? lines,
     String? paymentId,
-    Object? metadata,
+    Object? metadata = _sentinel,
   });
 }
 
@@ -19298,7 +19294,7 @@ abstract interface class GetOrderByCodeDataOrderByCodeFulfillmentsCopyWith {
     List<GetOrderByCodeDataOrderByCodeFulfillmentsLines>? lines,
     String? state,
     String? method,
-    String? trackingCode,
+    Object? trackingCode = _sentinel,
   });
 }
 

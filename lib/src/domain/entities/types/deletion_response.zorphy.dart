@@ -175,7 +175,7 @@ final class DeletionResponse
 }
 
 abstract interface class DeletionResponseCopyWith {
-  DeletionResponse call({String? message, DeletionResult? result});
+  DeletionResponse call({Object? message = _sentinel, DeletionResult? result});
 }
 
 final class _DeletionResponseCopyWith implements DeletionResponseCopyWith {

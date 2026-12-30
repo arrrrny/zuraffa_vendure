@@ -475,18 +475,18 @@ final class IntCustomFieldConfig
 
 abstract interface class IntCustomFieldConfigCopyWith {
   IntCustomFieldConfig call({
-    List<LocalizedString>? description,
-    bool? internal,
-    List<LocalizedString>? label,
+    Object? description = _sentinel,
+    Object? internal = _sentinel,
+    Object? label = _sentinel,
     bool? list$,
-    int? max,
-    int? min,
+    Object? max = _sentinel,
+    Object? min = _sentinel,
     String? name,
-    bool? nullable,
-    bool? readonly,
-    int? step,
+    Object? nullable = _sentinel,
+    Object? readonly = _sentinel,
+    Object? step = _sentinel,
     String? type,
-    Object? ui,
+    Object? ui = _sentinel,
   });
 }
 

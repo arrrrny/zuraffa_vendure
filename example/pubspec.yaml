@@ -9,8 +9,8 @@ dependencies:
   http: ^1.0.0
   vendure:
     path: ../
-  zorphy_annotation: ^3.11.4
-  zuraffa_core: ^8.0.0-dev.58
+  zorphy_annotation: ^3.11.8
+  zuraffa_core: ^8.0.0-dev.72
   zuraffa_graphql: ^8.0.0-dev.72
 
 dev_dependencies:

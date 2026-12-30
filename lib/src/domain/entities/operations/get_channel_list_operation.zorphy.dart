@@ -1014,13 +1014,13 @@ abstract interface class GetChannelListDataChannelsItemsCopyWith {
     String? code,
     String? token,
     LanguageCode? defaultLanguageCode,
-    List<LanguageCode>? availableLanguageCodes,
+    Object? availableLanguageCodes = _sentinel,
     CurrencyCode? defaultCurrencyCode,
     List<CurrencyCode>? availableCurrencyCodes,
     bool? pricesIncludeTax,
-    GetChannelListDataChannelsItemsDefaultTaxZone? defaultTaxZone,
-    GetChannelListDataChannelsItemsDefaultShippingZone? defaultShippingZone,
-    GetChannelListDataChannelsItemsSeller? seller,
+    Object? defaultTaxZone = _sentinel,
+    Object? defaultShippingZone = _sentinel,
+    Object? seller = _sentinel,
   });
 }
 

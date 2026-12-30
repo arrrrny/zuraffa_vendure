@@ -218,7 +218,7 @@ final class IneligiblePaymentMethodError
 
 abstract interface class IneligiblePaymentMethodErrorCopyWith {
   IneligiblePaymentMethodError call({
-    String? eligibilityCheckerMessage,
+    Object? eligibilityCheckerMessage = _sentinel,
     ErrorCode? errorCode,
     String? message,
   });

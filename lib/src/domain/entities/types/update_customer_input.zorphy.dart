@@ -270,11 +270,11 @@ final class UpdateCustomerInput
 
 abstract interface class UpdateCustomerInputCopyWith {
   UpdateCustomerInput call({
-    Object? customFields,
-    String? firstName,
-    String? lastName,
-    String? phoneNumber,
-    String? title,
+    Object? customFields = _sentinel,
+    Object? firstName = _sentinel,
+    Object? lastName = _sentinel,
+    Object? phoneNumber = _sentinel,
+    Object? title = _sentinel,
   });
 }
 

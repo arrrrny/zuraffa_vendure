@@ -460,10 +460,10 @@ final class PaymentMethod
 
 abstract interface class PaymentMethodCopyWith {
   PaymentMethod call({
-    ConfigurableOperation? checker,
+    Object? checker = _sentinel,
     String? code,
     DateTime? createdAt,
-    Object? customFields,
+    Object? customFields = _sentinel,
     String? description,
     bool? enabled,
     ConfigurableOperation? handler,

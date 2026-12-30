@@ -528,20 +528,20 @@ final class CleaningOptions
 
 abstract interface class CleaningOptionsCopyWith {
   CleaningOptions call({
-    CleanerType? type,
-    double? divideBy,
-    double? multiplyBy,
-    bool? rejectZero,
-    String? rejectPrefix,
-    String? rejectContains,
-    bool? mapKeyValue,
-    List<String>? extractFields,
-    String? mapKeyField,
-    String? mapValueField,
-    String? matchUrlParam,
-    bool? multiple,
-    int? nth,
-    String? cleanerName,
+    Object? type = _sentinel,
+    Object? divideBy = _sentinel,
+    Object? multiplyBy = _sentinel,
+    Object? rejectZero = _sentinel,
+    Object? rejectPrefix = _sentinel,
+    Object? rejectContains = _sentinel,
+    Object? mapKeyValue = _sentinel,
+    Object? extractFields = _sentinel,
+    Object? mapKeyField = _sentinel,
+    Object? mapValueField = _sentinel,
+    Object? matchUrlParam = _sentinel,
+    Object? multiple = _sentinel,
+    Object? nth = _sentinel,
+    Object? cleanerName = _sentinel,
   });
 }
 

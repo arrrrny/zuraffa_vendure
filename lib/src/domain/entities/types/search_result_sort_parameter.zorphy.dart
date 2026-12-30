@@ -190,7 +190,10 @@ final class SearchResultSortParameter
 }
 
 abstract interface class SearchResultSortParameterCopyWith {
-  SearchResultSortParameter call({SortOrder? name, SortOrder? price});
+  SearchResultSortParameter call({
+    Object? name = _sentinel,
+    Object? price = _sentinel,
+  });
 }
 
 final class _SearchResultSortParameterCopyWith

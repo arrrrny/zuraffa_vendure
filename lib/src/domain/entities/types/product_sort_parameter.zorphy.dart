@@ -308,12 +308,12 @@ final class ProductSortParameter
 
 abstract interface class ProductSortParameterCopyWith {
   ProductSortParameter call({
-    SortOrder? createdAt,
-    SortOrder? description,
-    SortOrder? id,
-    SortOrder? name,
-    SortOrder? slug,
-    SortOrder? updatedAt,
+    Object? createdAt = _sentinel,
+    Object? description = _sentinel,
+    Object? id = _sentinel,
+    Object? name = _sentinel,
+    Object? slug = _sentinel,
+    Object? updatedAt = _sentinel,
   });
 }
 

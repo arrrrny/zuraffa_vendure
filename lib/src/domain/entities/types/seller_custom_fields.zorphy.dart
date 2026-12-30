@@ -261,11 +261,11 @@ final class SellerCustomFields
 
 abstract interface class SellerCustomFieldsCopyWith {
   SellerCustomFields call({
-    bool? isDealVendor,
-    String? website,
-    String? slug,
-    String? sellerIcon,
-    String? logo,
+    Object? isDealVendor = _sentinel,
+    Object? website = _sentinel,
+    Object? slug = _sentinel,
+    Object? sellerIcon = _sentinel,
+    Object? logo = _sentinel,
   });
 }
 

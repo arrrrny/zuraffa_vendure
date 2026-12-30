@@ -1449,37 +1449,37 @@ abstract interface class GetAllUrlEndpointsDataGetAllUrlEndpointsCopyWith {
     String? id,
     String? name,
     String? urlPattern,
-    List<String>? pathPatterns,
+    Object? pathPatterns = _sentinel,
     int? version,
-    UrlChannel? channel,
+    Object? channel = _sentinel,
     int? priority,
     UrlPatternType? patternType,
     SpaceEncoding? spaceEncoding,
-    Object? parameterMappings,
-    Object? additionalParams,
-    String? queryFormat,
-    int? maxQueryLength,
+    Object? parameterMappings = _sentinel,
+    Object? additionalParams = _sentinel,
+    Object? queryFormat = _sentinel,
+    Object? maxQueryLength = _sentinel,
     bool? isParsedOnClient,
     bool? requiresHtml,
-    String? pageType,
+    Object? pageType = _sentinel,
     bool? useSparkUrlForParsing,
     bool? forceRefresh,
-    HttpClientType? clientType,
-    UserAgentType? userAgent,
-    Object? globalSlots,
-    Object? body,
-    Object? headers,
-    Object? cookies,
-    RequestType? requestType,
-    HttpResponseType? responseType,
-    int? timeout,
-    HttpPayload? payloadType,
-    GetAllUrlEndpointsDataGetAllUrlEndpointsUrlCleaner? urlCleaner,
-    String? countryCode,
-    String? channelSlug,
+    Object? clientType = _sentinel,
+    Object? userAgent = _sentinel,
+    Object? globalSlots = _sentinel,
+    Object? body = _sentinel,
+    Object? headers = _sentinel,
+    Object? cookies = _sentinel,
+    Object? requestType = _sentinel,
+    Object? responseType = _sentinel,
+    Object? timeout = _sentinel,
+    Object? payloadType = _sentinel,
+    Object? urlCleaner = _sentinel,
+    Object? countryCode = _sentinel,
+    Object? channelSlug = _sentinel,
     List<GetAllUrlEndpointsDataGetAllUrlEndpointsChannels>? channels,
-    List<GetAllUrlEndpointsDataGetAllUrlEndpointsParsers>? parsers,
-    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate? template,
+    Object? parsers = _sentinel,
+    Object? template = _sentinel,
     DateTime? createdAt,
     DateTime? updatedAt,
   });
@@ -2006,10 +2006,10 @@ final class GetAllUrlEndpointsDataGetAllUrlEndpointsUrlCleaner
 
 abstract interface class GetAllUrlEndpointsDataGetAllUrlEndpointsUrlCleanerCopyWith {
   GetAllUrlEndpointsDataGetAllUrlEndpointsUrlCleaner call({
-    String? cleanerName,
-    List<String>? whitelistParams,
-    List<String>? blacklistParams,
-    Object? appendParams,
+    Object? cleanerName = _sentinel,
+    Object? whitelistParams = _sentinel,
+    Object? blacklistParams = _sentinel,
+    Object? appendParams = _sentinel,
   });
 }
 
@@ -2914,19 +2914,18 @@ abstract interface class GetAllUrlEndpointsDataGetAllUrlEndpointsParsersCopyWith
     String? id,
     ParserType? type,
     List<String>? parents,
-    List<String>? selectors,
-    String? cleanerName,
-    bool? multiple,
-    bool? isPrivate,
-    bool? unwrapOutput,
-    bool? hideFields,
-    Object? parserOptions,
-    Object? transformationOptions,
-    Object? filteringOptions,
-    bool? isRequired,
-    GetAllUrlEndpointsDataGetAllUrlEndpointsParsersRange? range,
-    GetAllUrlEndpointsDataGetAllUrlEndpointsParsersCleaningOptions?
-    cleaningOptions,
+    Object? selectors = _sentinel,
+    Object? cleanerName = _sentinel,
+    Object? multiple = _sentinel,
+    Object? isPrivate = _sentinel,
+    Object? unwrapOutput = _sentinel,
+    Object? hideFields = _sentinel,
+    Object? parserOptions = _sentinel,
+    Object? transformationOptions = _sentinel,
+    Object? filteringOptions = _sentinel,
+    Object? isRequired = _sentinel,
+    Object? range = _sentinel,
+    Object? cleaningOptions = _sentinel,
   });
 }
 
@@ -3271,8 +3270,8 @@ final class GetAllUrlEndpointsDataGetAllUrlEndpointsParsersRange
 abstract interface class GetAllUrlEndpointsDataGetAllUrlEndpointsParsersRangeCopyWith {
   GetAllUrlEndpointsDataGetAllUrlEndpointsParsersRange call({
     int? start,
-    int? end,
-    int? limit,
+    Object? end = _sentinel,
+    Object? limit = _sentinel,
   });
 }
 
@@ -3937,20 +3936,20 @@ final class GetAllUrlEndpointsDataGetAllUrlEndpointsParsersCleaningOptions
 
 abstract interface class GetAllUrlEndpointsDataGetAllUrlEndpointsParsersCleaningOptionsCopyWith {
   GetAllUrlEndpointsDataGetAllUrlEndpointsParsersCleaningOptions call({
-    CleanerType? type,
-    double? divideBy,
-    double? multiplyBy,
-    bool? rejectZero,
-    String? rejectPrefix,
-    String? rejectContains,
-    bool? mapKeyValue,
-    List<String>? extractFields,
-    String? mapKeyField,
-    String? mapValueField,
-    String? matchUrlParam,
-    bool? multiple,
-    int? nth,
-    String? cleanerName,
+    Object? type = _sentinel,
+    Object? divideBy = _sentinel,
+    Object? multiplyBy = _sentinel,
+    Object? rejectZero = _sentinel,
+    Object? rejectPrefix = _sentinel,
+    Object? rejectContains = _sentinel,
+    Object? mapKeyValue = _sentinel,
+    Object? extractFields = _sentinel,
+    Object? mapKeyField = _sentinel,
+    Object? mapValueField = _sentinel,
+    Object? matchUrlParam = _sentinel,
+    Object? multiple = _sentinel,
+    Object? nth = _sentinel,
+    Object? cleanerName = _sentinel,
   });
 }
 
@@ -4441,13 +4440,12 @@ abstract interface class GetAllUrlEndpointsDataGetAllUrlEndpointsTemplateCopyWit
   GetAllUrlEndpointsDataGetAllUrlEndpointsTemplate call({
     String? id,
     String? type,
-    String? skuRegex,
-    String? slugRegex,
-    String? productIdRegex,
-    String? identifierRegex,
-    String? categorySlugRegex,
-    GetAllUrlEndpointsDataGetAllUrlEndpointsTemplateChannelConfig?
-    channelConfig,
+    Object? skuRegex = _sentinel,
+    Object? slugRegex = _sentinel,
+    Object? productIdRegex = _sentinel,
+    Object? identifierRegex = _sentinel,
+    Object? categorySlugRegex = _sentinel,
+    Object? channelConfig = _sentinel,
   });
 }
 
@@ -4775,7 +4773,7 @@ abstract interface class GetAllUrlEndpointsDataGetAllUrlEndpointsTemplateChannel
   GetAllUrlEndpointsDataGetAllUrlEndpointsTemplateChannelConfig call({
     String? id,
     String? website,
-    String? displayName,
+    Object? displayName = _sentinel,
   });
 }
 

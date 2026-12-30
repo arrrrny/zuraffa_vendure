@@ -714,8 +714,8 @@ abstract interface class GetAvailableCountriesDataAvailableCountriesCopyWith {
     String? type,
     String? name,
     bool? enabled,
-    GetAvailableCountriesDataAvailableCountriesParent? parent,
-    String? parentId,
+    Object? parent = _sentinel,
+    Object? parentId = _sentinel,
     List<GetAvailableCountriesDataAvailableCountriesTranslations>? translations,
   });
 }

@@ -175,7 +175,7 @@ final class GetFacetsVariables
 }
 
 abstract interface class GetFacetsVariablesCopyWith {
-  GetFacetsVariables call({FacetListOptions? options});
+  GetFacetsVariables call({Object? options = _sentinel});
 }
 
 final class _GetFacetsVariablesCopyWith implements GetFacetsVariablesCopyWith {
@@ -1105,7 +1105,7 @@ abstract interface class GetFacetsDataFacetsItemsCopyWith {
     String? code,
     String? name,
     List<GetFacetsDataFacetsItemsValues>? values,
-    GetFacetsDataFacetsItemsValueList? valueList,
+    Object? valueList = _sentinel,
     List<GetFacetsDataFacetsItemsTranslations>? translations,
   });
 }

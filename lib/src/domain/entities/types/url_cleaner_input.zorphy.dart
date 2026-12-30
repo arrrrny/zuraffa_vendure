@@ -288,10 +288,10 @@ final class UrlCleanerInput
 
 abstract interface class UrlCleanerInputCopyWith {
   UrlCleanerInput call({
-    List<String>? whitelistParams,
-    List<String>? blacklistParams,
-    Object? appendParams,
-    String? cleanerName,
+    Object? whitelistParams = _sentinel,
+    Object? blacklistParams = _sentinel,
+    Object? appendParams = _sentinel,
+    Object? cleanerName = _sentinel,
   });
 }
 

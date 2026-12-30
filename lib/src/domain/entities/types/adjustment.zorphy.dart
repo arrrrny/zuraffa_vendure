@@ -245,7 +245,7 @@ abstract interface class AdjustmentCopyWith {
   Adjustment call({
     String? adjustmentSource,
     double? amount,
-    Object? data,
+    Object? data = _sentinel,
     String? description,
     AdjustmentType? type,
   });

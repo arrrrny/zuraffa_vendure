@@ -930,14 +930,14 @@ final class OrderLine
 abstract interface class OrderLineCopyWith {
   OrderLine call({
     DateTime? createdAt,
-    Object? customFields,
+    Object? customFields = _sentinel,
     double? discountedLinePrice,
     double? discountedLinePriceWithTax,
     double? discountedUnitPrice,
     double? discountedUnitPriceWithTax,
     List<Discount>? discounts,
-    Asset? featuredAsset,
-    List<FulfillmentLine>? fulfillmentLines,
+    Object? featuredAsset = _sentinel,
+    Object? fulfillmentLines = _sentinel,
     String? id,
     double? linePrice,
     double? linePriceWithTax,

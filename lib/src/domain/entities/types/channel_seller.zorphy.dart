@@ -489,11 +489,11 @@ abstract interface class ChannelSellerCopyWith {
     String? channelId,
     String? sellerId,
     bool? isActive,
-    double? commission,
+    Object? commission = _sentinel,
     Channel? channel,
     Seller? seller,
     List<Channel>? channels,
-    Object? customFields,
+    Object? customFields = _sentinel,
   });
 }
 

@@ -538,15 +538,15 @@ final class FacetValueFilterParameter
 
 abstract interface class FacetValueFilterParameterCopyWith {
   FacetValueFilterParameter call({
-    List<FacetValueFilterParameter>? and,
-    List<FacetValueFilterParameter>? or,
-    StringOperators? code,
-    DateOperators? createdAt,
-    IDOperators? facetId,
-    IDOperators? id,
-    StringOperators? languageCode,
-    StringOperators? name,
-    DateOperators? updatedAt,
+    Object? and = _sentinel,
+    Object? or = _sentinel,
+    Object? code = _sentinel,
+    Object? createdAt = _sentinel,
+    Object? facetId = _sentinel,
+    Object? id = _sentinel,
+    Object? languageCode = _sentinel,
+    Object? name = _sentinel,
+    Object? updatedAt = _sentinel,
   });
 }
 

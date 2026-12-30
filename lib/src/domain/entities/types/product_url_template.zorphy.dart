@@ -559,16 +559,16 @@ abstract interface class ProductUrlTemplateCopyWith {
     String? type,
     String? className,
     List<UrlEndpoint>? endpoints,
-    Object? metadata,
+    Object? metadata = _sentinel,
     List<Channel>? channels,
     DateTime? createdAt,
     DateTime? updatedAt,
-    ChannelConfig? channelConfig,
-    String? skuRegex,
-    String? slugRegex,
-    String? productIdRegex,
-    String? identifierRegex,
-    String? categorySlugRegex,
+    Object? channelConfig = _sentinel,
+    Object? skuRegex = _sentinel,
+    Object? slugRegex = _sentinel,
+    Object? productIdRegex = _sentinel,
+    Object? identifierRegex = _sentinel,
+    Object? categorySlugRegex = _sentinel,
   });
 }
 

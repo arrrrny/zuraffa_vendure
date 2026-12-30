@@ -397,16 +397,16 @@ final class UserCustomFields
 
 abstract interface class UserCustomFieldsCopyWith {
   UserCustomFields call({
-    String? city,
-    String? deviceToken,
-    String? email,
-    String? fullName,
-    String? neighborhood,
-    String? os,
-    String? osVersion,
-    String? phoneBrand,
-    String? phoneModel,
-    String? town,
+    Object? city = _sentinel,
+    Object? deviceToken = _sentinel,
+    Object? email = _sentinel,
+    Object? fullName = _sentinel,
+    Object? neighborhood = _sentinel,
+    Object? os = _sentinel,
+    Object? osVersion = _sentinel,
+    Object? phoneBrand = _sentinel,
+    Object? phoneModel = _sentinel,
+    Object? town = _sentinel,
   });
 }
 

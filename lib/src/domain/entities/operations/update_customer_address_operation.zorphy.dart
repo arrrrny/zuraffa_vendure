@@ -1015,17 +1015,17 @@ abstract interface class UpdateCustomerAddressDataUpdateCustomerAddressCopyWith 
     String? id,
     DateTime? createdAt,
     DateTime? updatedAt,
-    String? fullName,
-    String? company,
+    Object? fullName = _sentinel,
+    Object? company = _sentinel,
     String? streetLine1,
-    String? streetLine2,
-    String? city,
-    String? province,
-    String? postalCode,
+    Object? streetLine2 = _sentinel,
+    Object? city = _sentinel,
+    Object? province = _sentinel,
+    Object? postalCode = _sentinel,
     UpdateCustomerAddressDataUpdateCustomerAddressCountry? country,
-    String? phoneNumber,
-    bool? defaultShippingAddress,
-    bool? defaultBillingAddress,
+    Object? phoneNumber = _sentinel,
+    Object? defaultShippingAddress = _sentinel,
+    Object? defaultBillingAddress = _sentinel,
   });
 }
 
@@ -1648,8 +1648,8 @@ abstract interface class UpdateCustomerAddressDataUpdateCustomerAddressCountryCo
     String? type,
     String? name,
     bool? enabled,
-    UpdateCustomerAddressDataUpdateCustomerAddressCountryParent? parent,
-    String? parentId,
+    Object? parent = _sentinel,
+    Object? parentId = _sentinel,
     List<UpdateCustomerAddressDataUpdateCustomerAddressCountryTranslations>?
     translations,
   });

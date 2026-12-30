@@ -601,20 +601,20 @@ final class ChannelConfig
 abstract interface class ChannelConfigCopyWith {
   ChannelConfig call({
     String? id,
-    String? categoryConfigId,
+    Object? categoryConfigId = _sentinel,
     String? website,
     String? websiteDomain,
-    String? channelListingWebsiteId,
-    String? displayName,
+    Object? channelListingWebsiteId = _sentinel,
+    Object? displayName = _sentinel,
     int? priority,
     bool? isCore,
     bool? isEnabled,
-    List<String>? inAppLinkDomains,
-    String? logoUrl,
-    Object? metadata,
+    Object? inAppLinkDomains = _sentinel,
+    Object? logoUrl = _sentinel,
+    Object? metadata = _sentinel,
     List<UrlTemplate>? urlTemplates,
-    String? slug,
-    String? countryCode,
+    Object? slug = _sentinel,
+    Object? countryCode = _sentinel,
     List<Channel>? channels,
   });
 }

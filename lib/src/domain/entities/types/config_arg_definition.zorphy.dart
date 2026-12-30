@@ -324,14 +324,14 @@ final class ConfigArgDefinition
 
 abstract interface class ConfigArgDefinitionCopyWith {
   ConfigArgDefinition call({
-    Object? defaultValue,
-    String? description,
-    String? label,
+    Object? defaultValue = _sentinel,
+    Object? description = _sentinel,
+    Object? label = _sentinel,
     bool? list$,
     String? name,
     bool? required$,
     String? type,
-    Object? ui,
+    Object? ui = _sentinel,
   });
 }
 

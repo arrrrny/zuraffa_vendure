@@ -400,15 +400,15 @@ final class CustomField implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
 abstract interface class CustomFieldCopyWith {
   CustomField call({
-    List<LocalizedString>? description,
-    bool? internal,
-    List<LocalizedString>? label,
+    Object? description = _sentinel,
+    Object? internal = _sentinel,
+    Object? label = _sentinel,
     bool? list$,
     String? name,
-    bool? nullable,
-    bool? readonly,
+    Object? nullable = _sentinel,
+    Object? readonly = _sentinel,
     String? type,
-    Object? ui,
+    Object? ui = _sentinel,
   });
 }
 

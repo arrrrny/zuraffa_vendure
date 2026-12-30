@@ -204,7 +204,7 @@ final class StringFieldOption
 }
 
 abstract interface class StringFieldOptionCopyWith {
-  StringFieldOption call({List<LocalizedString>? label, String? value});
+  StringFieldOption call({Object? label = _sentinel, String? value});
 }
 
 final class _StringFieldOptionCopyWith implements StringFieldOptionCopyWith {

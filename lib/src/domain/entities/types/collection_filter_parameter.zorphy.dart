@@ -525,15 +525,15 @@ final class CollectionFilterParameter
 
 abstract interface class CollectionFilterParameterCopyWith {
   CollectionFilterParameter call({
-    DateOperators? createdAt,
-    StringOperators? description,
-    IDOperators? id,
-    StringOperators? languageCode,
-    StringOperators? name,
-    IDOperators? parentId,
-    NumberOperators? position,
-    StringOperators? slug,
-    DateOperators? updatedAt,
+    Object? createdAt = _sentinel,
+    Object? description = _sentinel,
+    Object? id = _sentinel,
+    Object? languageCode = _sentinel,
+    Object? name = _sentinel,
+    Object? parentId = _sentinel,
+    Object? position = _sentinel,
+    Object? slug = _sentinel,
+    Object? updatedAt = _sentinel,
   });
 }
 

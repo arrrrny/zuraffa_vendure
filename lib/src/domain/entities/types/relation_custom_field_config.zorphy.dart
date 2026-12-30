@@ -467,17 +467,17 @@ final class RelationCustomFieldConfig
 
 abstract interface class RelationCustomFieldConfigCopyWith {
   RelationCustomFieldConfig call({
-    List<LocalizedString>? description,
+    Object? description = _sentinel,
     String? entity,
-    bool? internal,
-    List<LocalizedString>? label,
+    Object? internal = _sentinel,
+    Object? label = _sentinel,
     bool? list$,
     String? name,
-    bool? nullable,
-    bool? readonly,
+    Object? nullable = _sentinel,
+    Object? readonly = _sentinel,
     List<String>? scalarFields,
     String? type,
-    Object? ui,
+    Object? ui = _sentinel,
   });
 }
 

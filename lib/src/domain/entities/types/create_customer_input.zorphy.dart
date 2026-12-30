@@ -284,12 +284,12 @@ final class CreateCustomerInput
 
 abstract interface class CreateCustomerInputCopyWith {
   CreateCustomerInput call({
-    Object? customFields,
+    Object? customFields = _sentinel,
     String? emailAddress,
     String? firstName,
     String? lastName,
-    String? phoneNumber,
-    String? title,
+    Object? phoneNumber = _sentinel,
+    Object? title = _sentinel,
   });
 }
 

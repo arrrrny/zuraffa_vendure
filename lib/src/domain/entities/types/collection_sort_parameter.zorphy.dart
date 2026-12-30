@@ -371,14 +371,14 @@ final class CollectionSortParameter
 
 abstract interface class CollectionSortParameterCopyWith {
   CollectionSortParameter call({
-    SortOrder? createdAt,
-    SortOrder? description,
-    SortOrder? id,
-    SortOrder? name,
-    SortOrder? parentId,
-    SortOrder? position,
-    SortOrder? slug,
-    SortOrder? updatedAt,
+    Object? createdAt = _sentinel,
+    Object? description = _sentinel,
+    Object? id = _sentinel,
+    Object? name = _sentinel,
+    Object? parentId = _sentinel,
+    Object? position = _sentinel,
+    Object? slug = _sentinel,
+    Object? updatedAt = _sentinel,
   });
 }
 

@@ -388,9 +388,7 @@ final class RequestPasswordResetData
 }
 
 abstract interface class RequestPasswordResetDataCopyWith {
-  RequestPasswordResetData call({
-    RequestPasswordResetResult? requestPasswordReset,
-  });
+  RequestPasswordResetData call({Object? requestPasswordReset = _sentinel});
 }
 
 final class _RequestPasswordResetDataCopyWith

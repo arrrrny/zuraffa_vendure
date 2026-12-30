@@ -277,11 +277,11 @@ final class FacetSortParameter
 
 abstract interface class FacetSortParameterCopyWith {
   FacetSortParameter call({
-    SortOrder? code,
-    SortOrder? createdAt,
-    SortOrder? id,
-    SortOrder? name,
-    SortOrder? updatedAt,
+    Object? code = _sentinel,
+    Object? createdAt = _sentinel,
+    Object? id = _sentinel,
+    Object? name = _sentinel,
+    Object? updatedAt = _sentinel,
   });
 }
 

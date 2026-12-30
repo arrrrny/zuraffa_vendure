@@ -319,10 +319,10 @@ final class ShippingMethodQuote
 abstract interface class ShippingMethodQuoteCopyWith {
   ShippingMethodQuote call({
     String? code,
-    Object? customFields,
+    Object? customFields = _sentinel,
     String? description,
     String? id,
-    Object? metadata,
+    Object? metadata = _sentinel,
     String? name,
     double? price,
     double? priceWithTax,

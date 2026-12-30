@@ -511,18 +511,18 @@ final class StringCustomFieldConfig
 
 abstract interface class StringCustomFieldConfigCopyWith {
   StringCustomFieldConfig call({
-    List<LocalizedString>? description,
-    bool? internal,
-    List<LocalizedString>? label,
-    int? length,
+    Object? description = _sentinel,
+    Object? internal = _sentinel,
+    Object? label = _sentinel,
+    Object? length = _sentinel,
     bool? list$,
     String? name,
-    bool? nullable,
-    List<StringFieldOption>? options,
-    String? pattern,
-    bool? readonly,
+    Object? nullable = _sentinel,
+    Object? options = _sentinel,
+    Object? pattern = _sentinel,
+    Object? readonly = _sentinel,
     String? type,
-    Object? ui,
+    Object? ui = _sentinel,
   });
 }
 

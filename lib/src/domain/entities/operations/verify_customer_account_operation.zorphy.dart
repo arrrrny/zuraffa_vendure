@@ -188,7 +188,10 @@ final class VerifyCustomerAccountVariables
 }
 
 abstract interface class VerifyCustomerAccountVariablesCopyWith {
-  VerifyCustomerAccountVariables call({String? token, String? password});
+  VerifyCustomerAccountVariables call({
+    String? token,
+    Object? password = _sentinel,
+  });
 }
 
 final class _VerifyCustomerAccountVariablesCopyWith

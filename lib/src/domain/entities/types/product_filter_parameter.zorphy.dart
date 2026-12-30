@@ -440,13 +440,13 @@ final class ProductFilterParameter
 
 abstract interface class ProductFilterParameterCopyWith {
   ProductFilterParameter call({
-    DateOperators? createdAt,
-    StringOperators? description,
-    IDOperators? id,
-    StringOperators? languageCode,
-    StringOperators? name,
-    StringOperators? slug,
-    DateOperators? updatedAt,
+    Object? createdAt = _sentinel,
+    Object? description = _sentinel,
+    Object? id = _sentinel,
+    Object? languageCode = _sentinel,
+    Object? name = _sentinel,
+    Object? slug = _sentinel,
+    Object? updatedAt = _sentinel,
   });
 }
 

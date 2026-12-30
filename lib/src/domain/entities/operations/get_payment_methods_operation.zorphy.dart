@@ -569,8 +569,8 @@ abstract interface class GetPaymentMethodsDataEligiblePaymentMethodsCopyWith {
     String? name,
     String? description,
     bool? isEligible,
-    String? eligibilityMessage,
-    Object? customFields,
+    Object? eligibilityMessage = _sentinel,
+    Object? customFields = _sentinel,
   });
 }
 

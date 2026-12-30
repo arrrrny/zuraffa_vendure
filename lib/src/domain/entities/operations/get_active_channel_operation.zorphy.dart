@@ -892,16 +892,16 @@ abstract interface class GetActiveChannelDataActiveChannelCopyWith {
     String? code,
     String? token,
     CurrencyCode? currencyCode,
-    GetActiveChannelDataActiveChannelDefaultTaxZone? defaultTaxZone,
-    GetActiveChannelDataActiveChannelDefaultShippingZone? defaultShippingZone,
+    Object? defaultTaxZone = _sentinel,
+    Object? defaultShippingZone = _sentinel,
     LanguageCode? defaultLanguageCode,
-    List<LanguageCode>? availableLanguageCodes,
+    Object? availableLanguageCodes = _sentinel,
     CurrencyCode? defaultCurrencyCode,
     List<CurrencyCode>? availableCurrencyCodes,
-    bool? trackInventory,
-    int? outOfStockThreshold,
+    Object? trackInventory = _sentinel,
+    Object? outOfStockThreshold = _sentinel,
     bool? pricesIncludeTax,
-    GetActiveChannelDataActiveChannelSeller? seller,
+    Object? seller = _sentinel,
   });
 }
 
@@ -1866,7 +1866,7 @@ abstract interface class GetActiveChannelDataActiveChannelDefaultTaxZoneMembersC
     LanguageCode? languageCode,
     DateTime? createdAt,
     DateTime? updatedAt,
-    String? parentId,
+    Object? parentId = _sentinel,
     List<GetActiveChannelDataActiveChannelDefaultTaxZoneMembersTranslations>?
     translations,
   });
@@ -3178,7 +3178,7 @@ abstract interface class GetActiveChannelDataActiveChannelDefaultShippingZoneMem
     LanguageCode? languageCode,
     DateTime? createdAt,
     DateTime? updatedAt,
-    String? parentId,
+    Object? parentId = _sentinel,
     List<
       GetActiveChannelDataActiveChannelDefaultShippingZoneMembersTranslations
     >?

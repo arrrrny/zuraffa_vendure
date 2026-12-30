@@ -185,9 +185,7 @@ final class GetActiveCustomerData
 }
 
 abstract interface class GetActiveCustomerDataCopyWith {
-  GetActiveCustomerData call({
-    GetActiveCustomerDataActiveCustomer? activeCustomer,
-  });
+  GetActiveCustomerData call({Object? activeCustomer = _sentinel});
 }
 
 final class _GetActiveCustomerDataCopyWith
@@ -557,10 +555,10 @@ abstract interface class GetActiveCustomerDataActiveCustomerCopyWith {
     String? id,
     DateTime? createdAt,
     DateTime? updatedAt,
-    String? title,
+    Object? title = _sentinel,
     String? firstName,
     String? lastName,
-    String? phoneNumber,
+    Object? phoneNumber = _sentinel,
     String? emailAddress,
   });
 }

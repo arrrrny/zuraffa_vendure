@@ -476,18 +476,18 @@ final class DateTimeCustomFieldConfig
 
 abstract interface class DateTimeCustomFieldConfigCopyWith {
   DateTimeCustomFieldConfig call({
-    List<LocalizedString>? description,
-    bool? internal,
-    List<LocalizedString>? label,
+    Object? description = _sentinel,
+    Object? internal = _sentinel,
+    Object? label = _sentinel,
     bool? list$,
-    String? max,
-    String? min,
+    Object? max = _sentinel,
+    Object? min = _sentinel,
     String? name,
-    bool? nullable,
-    bool? readonly,
-    int? step,
+    Object? nullable = _sentinel,
+    Object? readonly = _sentinel,
+    Object? step = _sentinel,
     String? type,
-    Object? ui,
+    Object? ui = _sentinel,
   });
 }
 

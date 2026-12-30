@@ -195,7 +195,7 @@ final class FacetValueFilterInput
 }
 
 abstract interface class FacetValueFilterInputCopyWith {
-  FacetValueFilterInput call({String? and, List<String>? or});
+  FacetValueFilterInput call({Object? and = _sentinel, Object? or = _sentinel});
 }
 
 final class _FacetValueFilterInputCopyWith

@@ -389,14 +389,14 @@ final class SearchInput implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
 abstract interface class SearchInputCopyWith {
   SearchInput call({
-    String? collectionId,
-    String? collectionSlug,
-    List<FacetValueFilterInput>? facetValueFilters,
-    bool? groupByProduct,
-    int? skip,
-    SearchResultSortParameter? sort,
-    int? take,
-    String? term,
+    Object? collectionId = _sentinel,
+    Object? collectionSlug = _sentinel,
+    Object? facetValueFilters = _sentinel,
+    Object? groupByProduct = _sentinel,
+    Object? skip = _sentinel,
+    Object? sort = _sentinel,
+    Object? take = _sentinel,
+    Object? term = _sentinel,
   });
 }
 
