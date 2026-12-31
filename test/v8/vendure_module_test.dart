@@ -571,5 +571,32 @@ void main() {
       expect(module.client.session.value.isAuthenticated, isFalse);
       await module.stop();
     });
+
+    test('M11: module.authSession is the session the owned client bridges to '
+        'the wire', () async {
+      final recorded = <http.Request>[];
+      final module = VendureModule(
+        config: _config,
+        httpClient: MockClient((request) async {
+          recorded.add(request);
+          return http.Response('{"data": {}}', 200);
+        }),
+        credentialStore: VendureMemoryCredentialProvider(),
+      );
+
+      await module.start(ZfaContext.root());
+      module.authSession.rotate('x');
+      final result = await module.client.execute(
+        GraphqlOperation<Map<String, Object?>, Object?>(
+          document: 'query { x }',
+          decodeData: (d) => BoundaryOk<Object?>(d),
+        ),
+        context: _context,
+      );
+
+      expect(result.isOk, isTrue);
+      expect(recorded.single.headers['Authorization'], 'Bearer x');
+      await module.stop();
+    });
   });
 }

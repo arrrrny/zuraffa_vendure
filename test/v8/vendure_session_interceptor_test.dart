@@ -316,6 +316,39 @@ void main() {
       );
       expect(calls, 1);
     });
+
+    test('S17: a token held by the bridged auth session rides as Bearer; a '
+        'rotated header token and clear() mirror into it', () async {
+      final session = VendureAuthSession('app-token');
+      final bridged = VendureSessionInterceptor(
+        credentialStore: store,
+        owner: Object(),
+        authSession: session,
+      );
+      final pipeline = ZfaPipeline<VendureRequest, VendureResponse>(
+        middlewares: [bridged],
+      );
+      VendureRequest? sent;
+      final result = await pipeline.run(
+        const VendureRequest(kind: VendureOperationKind.query, document: 'q'),
+        ZfaContext.root(),
+        handler: (request, context) async {
+          sent = request;
+          return const Ok<VendureResponse, AppFailure>(
+            VendureResponse(
+              headers: <String, String>{'vendure-auth-token': 'srv-2'},
+            ),
+          );
+        },
+      );
+
+      expect(result.isOk, isTrue);
+      expect(sent!.headers['Authorization'], 'Bearer app-token');
+      expect(session.token, 'srv-2');
+
+      await bridged.clear();
+      expect(session.token, isNull);
+    });
   });
 
   group('VendureMemoryCredentialProvider', () {
