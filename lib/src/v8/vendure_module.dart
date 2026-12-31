@@ -3,6 +3,7 @@ import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
 
 import '../domain/entities/exports.dart';
+import 'commerce/vendure_auth_session.dart';
 import 'vendure_channel_interceptor.dart';
 import 'vendure_client.dart';
 import 'vendure_config.dart';
@@ -29,14 +30,22 @@ final class VendureModule extends ZfaModule {
     http.Client? httpClient,
     SecureCredentialService? credentialStore,
     VendureSessionExpiredCallback? onSessionExpired,
-  }) => VendureModule._(config, httpClient, credentialStore, onSessionExpired);
+    VendureAuthSession? authSession,
+  }) => VendureModule._(
+    config,
+    httpClient,
+    credentialStore,
+    onSessionExpired,
+    authSession,
+  );
 
   VendureModule._(
     this.config,
     this._injectedHttpClient,
     this._credentialStore,
     this._onSessionExpired,
-  );
+    VendureAuthSession? authSession,
+  ) : authSession = authSession ?? VendureAuthSession();
 
   /// The channel configuration the owned client is built from.
   final VendureConfig config;
@@ -46,6 +55,9 @@ final class VendureModule extends ZfaModule {
 
   /// The session-expiry observer handed to the owned interceptor.
   final VendureSessionExpiredCallback? _onSessionExpired;
+
+  /// The app-level session the owned client's interceptor bridges to the wire.
+  final VendureAuthSession authSession;
 
   http.Client? _activeHttpClient;
   bool _ownsHttpClient = false;
@@ -88,6 +100,7 @@ final class VendureModule extends ZfaModule {
       owner: this,
       storageKey: config.sessionStorageKey,
       onSessionExpired: _onSessionExpired,
+      authSession: authSession,
     );
 
     final wsEndpoint = config.wsEndpoint;

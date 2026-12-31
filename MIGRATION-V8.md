@@ -32,6 +32,14 @@ generic commerce SDK; they belong to the consumer.
    await module.start(context);
    ```
 
+   The module owns the app-level session its interceptor bridges to the wire:
+   hand it to a facade that needs it (or rotate/clear it directly) and every
+   request it drives carries the live token:
+
+   ```dart
+   final commerce = VendureCommerce.create(port: module.client, session: module.authSession);
+   ```
+
 2. Replace `vendure.order.addItemToOrder(...)`-style calls with a document
    through the port (or your generated operation descriptor):
 
