@@ -1,5 +1,6 @@
 import 'package:zuraffa_core/zuraffa_core.dart';
 
+import 'commerce/vendure_auth_session.dart';
 import 'vendure_exchange.dart';
 
 /// The header Vendure rotates the session token on.
@@ -53,10 +54,16 @@ final class VendureSessionInterceptor
   VendureSessionInterceptor({
     required this.credentialStore,
     required Object owner,
+    this.authSession,
     this.storageKey = 'vendure.authToken',
     this.onSessionExpired,
     VendureSessionState initialState = const VendureSessionState.guest(),
   }) : state = ZfaSignal<VendureSessionState>(owner, initialState);
+
+  /// The app-level session bridged to the wire: its token wins over the
+  /// captured header token, and every captured/cleared token is mirrored into
+  /// it.
+  final VendureAuthSession? authSession;
 
   /// Where the token is persisted between launches.
   final SecureCredentialService credentialStore;
@@ -72,7 +79,10 @@ final class VendureSessionInterceptor
   final ZfaSignal<VendureSessionState> state;
 
   /// The token currently held, or `null`.
-  String? get authToken => state.value.authToken;
+  ///
+  /// The bridged app session's token wins; the captured header token is the
+  /// fallback.
+  String? get authToken => authSession?.token ?? state.value.authToken;
 
   /// Loads the persisted token into [state].
   ///
@@ -106,6 +116,7 @@ final class VendureSessionInterceptor
     final wrote = await credentialStore.write(storageKey, token);
     if (wrote.isOk) {
       state.value = VendureSessionState(authToken: token);
+      authSession?.rotate(token);
     }
     return wrote;
   }
@@ -115,6 +126,7 @@ final class VendureSessionInterceptor
     final deleted = await credentialStore.delete(storageKey);
     if (deleted.isOk) {
       state.value = const VendureSessionState.guest();
+      authSession?.clear();
     }
     return deleted;
   }

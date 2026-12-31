@@ -5,9 +5,11 @@ import 'dart:async';
 /// Token-based Vendure auth (a native/external auth strategy minting a bearer
 /// token) rotates: a token is replaced when it expires, when a refresh
 /// strategy answers a new one, or when the server rejects it as
-/// unauthenticated. Every reader sees the current value through [token], and
-/// [changes] lets a transport re-read it before each request instead of
-/// capturing a stale string at startup.
+/// unauthenticated. Every reader sees the current value through [token];
+/// `VendureSessionInterceptor(authSession: this)` reads [token] before every
+/// request (it wins over a token captured from the `vendure-auth-token`
+/// header), mirrors every captured header token into [rotate], and clears this
+/// session on `VendureSessionInterceptor.clear`.
 final class VendureAuthSession {
   /// Creates a session carrying [token] (or an anonymous session).
   VendureAuthSession([this._token]);
