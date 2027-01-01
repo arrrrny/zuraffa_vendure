@@ -37,8 +37,9 @@ two modules are two isolated clients (two channels, two profiles, two markets)
 with no shared static state.
 
 ```dart
-import 'package:vendure/vendure.dart';
+import 'package:vendure/vendure.dart' hide GraphqlOperation;
 import 'package:zuraffa_core/zuraffa_core.dart';
+import 'package:zuraffa_graphql/zuraffa_graphql.dart';
 
 final module = VendureModule(
   config: const VendureConfig(
@@ -46,7 +47,7 @@ final module = VendureModule(
     channelToken: 'channel-eu',
     // apiKey, apiKeyHeaderKey, appCheckTokenProvider, wsEndpoint, timeout…
   ),
-  credentialStore: mySecureCredentialService, // Keychain / Keystore
+  credentialStore: VendureMemoryCredentialProvider(), // in-memory dev store — pass a platform store (Keychain/Keystore) in production
 );
 
 final context = ZfaContext.root(
@@ -61,21 +62,46 @@ final context = ZfaContext.root(
 
 await module.start(context); // restores the persisted session
 
-final order = await module.client.query<Map<String, dynamic>?>(
-  r'query ActiveOrder($languageCode: LanguageCode) {'
-  ' activeOrder { id currencyCode } }',
+final orderResult = await module.client.execute<Map<String, Object?>, Map<String, Object?>>(
+  GraphqlOperation<Map<String, Object?>, Map<String, Object?>>(
+    document: r'query ActiveOrder($languageCode: LanguageCode) { activeOrder { id currencyCode } }',
+    operationName: 'ActiveOrder',
+    decodeData: (data) => BoundaryOk<Map<String, Object?>>(
+      (data['activeOrder'] as Map?)?.cast<String, Object?>() ?? const {},
+    ),
+  ),
   context: context,
-  parse: (data) => data['activeOrder'] as Map<String, dynamic>?,
 );
 
-await module.client.mutate<Map<String, dynamic>>(
-  r'mutation AddItem($variantId: ID!, $quantity: Int!) {'
-  ' addItemToOrder(productVariantId: $variantId, quantity: $quantity) {'
-  '  ... on Order { id } } }',
-  variables: <String, dynamic>{'variantId': '42', 'quantity': 2},
+final addItemResult = await module.client.execute<Map<String, Object?>, Map<String, Object?>>(
+  GraphqlOperation<Map<String, Object?>, Map<String, Object?>>(
+    document: r'mutation AddItem($variantId: ID!, $quantity: Int!) {'
+        r' addItemToOrder(productVariantId: $variantId, quantity: $quantity) {'
+        r'  ... on Order { id } } }',
+    operationName: 'AddItem',
+    kind: GraphqlOperationKind.mutation,
+    decodeData: (data) => BoundaryOk<Map<String, Object?>>(
+      (data['addItemToOrder'] as Map?)?.cast<String, Object?>() ?? const {},
+    ),
+  ),
+  variables: <String, Object?>{'variantId': '42', 'quantity': 2},
   context: context,
-  parse: (data) => data,
 );
+
+// Every call answers Result<GraphqlResponseEnvelope<T>, AppFailure>:
+// Ok carries the decoded envelope, Err the typed failure — never a raw exception.
+switch (orderResult) {
+  case Ok(:final value):
+    print('activeOrder: ${value.data}');
+  case Err(:final failure):
+    print('order failed: $failure');
+}
+switch (addItemResult) {
+  case Ok(:final value):
+    print('addItemToOrder: ${value.data}');
+  case Err(:final failure):
+    print('addItem failed: $failure');
+}
 
 await module.stop();
 ```
