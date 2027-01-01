@@ -1665,24 +1665,32 @@ Future<String?> req08AuthCustomerAndPolicyFacades() async {
   expectEq(registerFailure.code, 'PASSWORD_VALIDATION_ERROR');
   expectEq(registerFailure.message, 'too weak');
 
-  for (final typename in <String>['PasswordReset', 'Success']) {
-    client.server.set('resetPassword', <String, Object?>{
-      '__typename': typename,
-    });
-    expectEq(
-      unwrapOk(
-        await auth.resetPassword(
-          vendureIntent(
-            VendureCommerceOperation.resetPassword,
-            variables: <String, Object?>{'token': 't', 'password': 'p'},
-          ),
-          ctx,
+  client.server.set('resetPassword', <String, Object?>{
+    '__typename': 'CurrentUser',
+    'id': 'u1',
+    'identifier': 'a@b.c',
+    'channels': [
+      {
+        'id': 'c1',
+        'token': 't1',
+        'code': 'default',
+        'permissions': <Object?>[],
+      },
+    ],
+  });
+  expectEq(
+    unwrapOk(
+      await auth.resetPassword(
+        vendureIntent(
+          VendureCommerceOperation.resetPassword,
+          variables: <String, Object?>{'token': 't', 'password': 'p'},
         ),
-        'resetPassword $typename',
+        ctx,
       ),
-      true,
-    );
-  }
+      'resetPassword CurrentUser',
+    ),
+    true,
+  );
   client.server.set(
     'resetPassword',
     VendureFixtures.errorUnion(
