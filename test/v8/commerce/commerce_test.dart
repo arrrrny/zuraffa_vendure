@@ -837,8 +837,9 @@ void main() {
         expect(fetches, 1);
         // The slot exists right after the refresh…
         expect(
-          valueOf(repo.cached(VendureSystem.activeChannelKey, contextOf(client)))
-              ?.id,
+          valueOf(
+            repo.cached(VendureSystem.activeChannelKey, contextOf(client)),
+          )?.id,
           first.id,
         );
         // …and a later write retargets it, exactly as a cache-first singleton
@@ -846,35 +847,33 @@ void main() {
         final other = ChannelMockData.single(seed: 2);
         valueOf(repo.put(other, contextOf(client)));
         expect(
-          valueOf(repo.cached(VendureSystem.activeChannelKey, contextOf(client)))
-              ?.id,
+          valueOf(
+            repo.cached(VendureSystem.activeChannelKey, contextOf(client)),
+          )?.id,
           other.id,
         );
         expect(fetches, 1);
       },
     );
 
-    test(
-      'refreshThrough (non-singleton) registers no slot',
-      () async {
-        final client = FakeVendureClient();
-        final repo = client.commerce.system.channelStore;
-        var fetches = 0;
-        Future<Result<Channel, AppFailure>> fetch() async {
-          fetches++;
-          return Ok<Channel, AppFailure>(ChannelMockData.single(seed: 1));
-        }
+    test('refreshThrough (non-singleton) registers no slot', () async {
+      final client = FakeVendureClient();
+      final repo = client.commerce.system.channelStore;
+      var fetches = 0;
+      Future<Result<Channel, AppFailure>> fetch() async {
+        fetches++;
+        return Ok<Channel, AppFailure>(ChannelMockData.single(seed: 1));
+      }
 
-        valueOf(await repo.refreshThrough('k', fetch, contextOf(client)));
-        expect(fetches, 1);
-        final other = ChannelMockData.single(seed: 2);
-        valueOf(repo.put(other, contextOf(client)));
-        // The logical key 'k' is not a principal key, so nothing is served
-        // and the non-singleton refresh never registered a slot for it.
-        expect(valueOf(repo.cached('k', contextOf(client))), isNull);
-        expect(fetches, 1);
-      },
-    );
+      valueOf(await repo.refreshThrough('k', fetch, contextOf(client)));
+      expect(fetches, 1);
+      final other = ChannelMockData.single(seed: 2);
+      valueOf(repo.put(other, contextOf(client)));
+      // The logical key 'k' is not a principal key, so nothing is served
+      // and the non-singleton refresh never registered a slot for it.
+      expect(valueOf(repo.cached('k', contextOf(client))), isNull);
+      expect(fetches, 1);
+    });
   });
 
   group('offline queue', () {
