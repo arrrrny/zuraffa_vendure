@@ -66,10 +66,11 @@ final class VendureGraphqlError {
   /// Vendor extensions (`code`, `exception`, …).
   final Map<String, Object?> extensions;
 
-  /// The Vendure/GraphQL error code, when the server sent one as a String.
+  /// The Vendure/GraphQL error code, when the server sent one.
   ///
-  /// A non-string value (e.g. a numeric code from a lenient proxy) is not a
-  /// code: it yields null instead of throwing a raw cast exception (#132).
+  /// Total: a non-string [code] (e.g. an int from a malformed envelope) yields
+  /// `null` instead of throwing a `TypeError`, so a malformed envelope can
+  /// never escape as a raw error (issue #112).
   String? get code {
     final code = extensions['code'];
     return code is String ? code : null;
