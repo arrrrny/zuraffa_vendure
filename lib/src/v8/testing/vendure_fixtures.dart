@@ -15,6 +15,11 @@ import '../../domain/entities/types/product.dart';
 /// its wire form, so the map a fake server serves is exactly what the entity's
 /// own `fromWire` accepts — a test never hand-writes a schema shape it could
 /// get wrong.
+///
+/// An anonymous session's `activeCustomer` (and an empty cart's `activeOrder`)
+/// is served by the fake server through an explicit `seedNull('activeCustomer')`
+/// / `seedNull('activeOrder')` — never by leaving the root unseeded, which is a
+/// `vendure.fake_unscripted` failure, not an empty answer.
 final class VendureFixtures {
   const VendureFixtures._();
 

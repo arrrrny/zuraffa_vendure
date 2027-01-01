@@ -3,7 +3,7 @@
 // enum's log label (`products`) must never be sent as the operation name —
 // Vendure rejects a mismatch with HTTP 500 "Invalid AST Node: undefined.".
 import 'package:test/test.dart';
-import 'package:vendure/vendure.dart' hide GraphqlOperation;
+import 'package:vendure/vendure.dart';
 import 'package:vendure/vendure.dart' as vendure_api;
 import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart'
@@ -81,7 +81,7 @@ void main() {
 
     final result = await commerce.custom
         .query<Map<String, Object?>, Map<String, Object?>>(
-          vendure_api.GraphqlOperation<
+          vendure_api.VendureGraphqlOperation<
             Map<String, Object?>,
             Map<String, Object?>
           >(
