@@ -206,7 +206,7 @@ const String resetPasswordMutation = r'''
 mutation ResetPassword($token: String!, $password: String!) {
   resetPassword(token: $token, password: $password) {
     __typename
-    ...on CurrentUser {
+    ... on CurrentUser {
       id
       identifier
       channels {
@@ -227,7 +227,7 @@ mutation ResetPassword($token: String!, $password: String!) {
       message
     }
 
-    ...on PasswordValidationError {
+    ... on PasswordValidationError {
       errorCode
       message
       validationErrorMessage

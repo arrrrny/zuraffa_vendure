@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:vendure/testing.dart';
-import 'package:vendure/vendure.dart' as vendure show GraphqlOperation;
-import 'package:vendure/vendure.dart' hide GraphqlOperation;
+import 'package:vendure/vendure.dart' as vendure show VendureGraphqlOperation;
+import 'package:vendure/vendure.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
 
@@ -574,7 +574,10 @@ Future<String?> req05CommerceGatewayAndDecodeHelpers() async {
   // `decode` takes a JSON object, so a root field must select an object; a
   // scalar rides `rootField: null` (the whole `data` object) instead.
   final pingOperation =
-      vendure.GraphqlOperation<Map<String, Object?>, Map<String, Object?>>(
+      vendure.VendureGraphqlOperation<
+        Map<String, Object?>,
+        Map<String, Object?>
+      >(
         document: 'query Ping { ping }',
         variables: const <String, Object?>{},
         encodeVariables: (variables) => variables,
@@ -600,7 +603,7 @@ Future<String?> req05CommerceGatewayAndDecodeHelpers() async {
   );
 
   final scalarOperation =
-      vendure.GraphqlOperation<Map<String, Object?>, String>(
+      vendure.VendureGraphqlOperation<Map<String, Object?>, String>(
         document: 'query PingScalar { ping }',
         variables: const <String, Object?>{},
         encodeVariables: (variables) => variables,
@@ -612,12 +615,13 @@ Future<String?> req05CommerceGatewayAndDecodeHelpers() async {
     'a scalar rides the whole data object',
   );
 
-  final flagOperation = vendure.GraphqlOperation<Map<String, Object?>, bool>(
-    document: 'mutation Flag { ok }',
-    variables: const <String, Object?>{},
-    encodeVariables: (variables) => variables,
-    decode: (data) => data['ok'] == true,
-  );
+  final flagOperation =
+      vendure.VendureGraphqlOperation<Map<String, Object?>, bool>(
+        document: 'mutation Flag { ok }',
+        variables: const <String, Object?>{},
+        encodeVariables: (variables) => variables,
+        decode: (data) => data['ok'] == true,
+      );
   client.server.set('ok', true);
   expectEq(
     unwrapOk(
@@ -629,7 +633,10 @@ Future<String?> req05CommerceGatewayAndDecodeHelpers() async {
   expectEq(client.port.sent.last.kind, 'mutation');
 
   final wholeOperation =
-      vendure.GraphqlOperation<Map<String, Object?>, Map<String, Object?>>(
+      vendure.VendureGraphqlOperation<
+        Map<String, Object?>,
+        Map<String, Object?>
+      >(
         document: 'query Whole { a }',
         variables: const <String, Object?>{},
         encodeVariables: (variables) => variables,
@@ -646,7 +653,10 @@ Future<String?> req05CommerceGatewayAndDecodeHelpers() async {
   );
 
   final badOperation =
-      vendure.GraphqlOperation<Map<String, Object?>, Map<String, Object?>>(
+      vendure.VendureGraphqlOperation<
+        Map<String, Object?>,
+        Map<String, Object?>
+      >(
         document: 'query Bad { b }',
         variables: const <String, Object?>{},
         encodeVariables: (variables) => variables,
@@ -2302,7 +2312,7 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
     <String>['ArrangingPayment', 'Cancelled'],
   );
   client.server.set('eligibleShippingMethods', <Object?>[
-    ShippingMethodMockData.single().toWire(),
+    ShippingMethodQuoteMockData.single().toWire(),
   ]);
   expectEq(
     unwrapOk(
@@ -2312,10 +2322,10 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
       ),
       'shipping',
     ).single.id,
-    ShippingMethodMockData.single().id,
+    ShippingMethodQuoteMockData.single().id,
   );
   client.server.set('eligiblePaymentMethods', <Object?>[
-    PaymentMethodMockData.single().toWire(),
+    PaymentMethodQuoteMockData.single().toWire(),
   ]);
   expectEq(
     unwrapOk(
@@ -2325,7 +2335,7 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
       ),
       'payment',
     ).single.id,
-    PaymentMethodMockData.single().id,
+    PaymentMethodQuoteMockData.single().id,
   );
   client.server.set('orderByCode', VendureFixtures.orderWire(seed: 7));
   expectEq(

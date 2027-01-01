@@ -1,6 +1,7 @@
 import 'package:zuraffa_core/runtime.dart';
 
 import '../../domain/entities/types/current_user.dart';
+import '../../domain/entities/types/customer.dart';
 import '../../domain/entities/types/order.dart';
 import 'vendure_auth_session.dart';
 import 'vendure_commerce_decode.dart';
@@ -8,6 +9,8 @@ import 'vendure_commerce_gateway.dart';
 import 'vendure_commerce_intent.dart';
 import 'vendure_commerce_operation.dart';
 import 'vendure_commerce_usecase.dart';
+import 'vendure_customer.dart';
+import 'vendure_order.dart';
 import 'vendure_order_mapping.dart';
 import 'vendure_store_repository.dart';
 
@@ -46,6 +49,8 @@ final class VendureAuth {
   VendureAuth({
     required VendureCommerceGateway gateway,
     required this.currentUsers,
+    required this.customerStore,
+    required this.orderStore,
     required this.session,
   }) : authenticate = VendureCommerceUseCase<CurrentUser>(
          gateway: gateway,
@@ -161,6 +166,12 @@ final class VendureAuth {
   /// The ZfaStore-backed current-user cache.
   final VendureStoreRepository<CurrentUser> currentUsers;
 
+  /// The store-backed active-customer cache, evicted on logout.
+  final VendureStoreRepository<Customer> customerStore;
+
+  /// The store-backed active-order cache, evicted on logout.
+  final VendureStoreRepository<Order> orderStore;
+
   /// Native/external authentication (`authenticate`).
   final VendureCommerceUseCase<CurrentUser> authenticate;
 
@@ -261,14 +272,27 @@ final class VendureAuth {
     context,
   );
 
-  /// Logs out, clears the session and forgets the cached current user.
+  /// Logs out, clears the session and evicts the identity caches: the current
+  /// user, the active customer and the active order singleton slots, so the
+  /// next read of any of them is a fresh request (or an honest `empty`).
   Future<Result<bool, AppFailure>> logoutAndClear(ZfaContext context) async {
     final result = await logout(
       vendureIntent(VendureCommerceOperation.logout),
       context,
     );
-    if (result is Ok<bool, AppFailure>) {
+    if (result case Ok<bool, AppFailure>(:final value)) {
       session.clear();
+      if (value) {
+        for (final evicted in <Result<bool, AppFailure>>[
+          currentUsers.evict(VendureCustomer.currentUserKey, context),
+          customerStore.evict(VendureCustomer.activeCustomerKey, context),
+          orderStore.evict(VendureOrder.activeOrderKey, context),
+        ]) {
+          if (evicted case Err<bool, AppFailure>(:final failure)) {
+            return Err<bool, AppFailure>(failure);
+          }
+        }
+      }
     }
     return result;
   }

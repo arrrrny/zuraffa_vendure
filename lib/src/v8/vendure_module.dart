@@ -165,7 +165,8 @@ final class VendureModule extends ZfaModule {
 /// `UpdateAddressInput` is deliberately absent: zuraffa_codegen emits it as a
 /// `@ZorphyValue`, and zorphy emits `ZorphyEntityDescriptor`s for
 /// `@ZorphyEntity` nodes only, so it has no `descriptor` to register
-/// (arrrrny/zorphy#1167). `test/v8/vendure_module_test.dart` pins the exact
+/// (arrrrny/zorphy#1167). All 60 single-key descriptors the generator emits
+/// are registered. `test/v8/vendure_module_test.dart` pins the exact
 /// registered names, so another silent drop fails the suite.
 const List<ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>>
 vendureEntityDescriptors = <ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>>[
@@ -173,6 +174,8 @@ vendureEntityDescriptors = <ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>>[
   Asset.descriptor,
   AuthenticationMethod.descriptor,
   Channel.descriptor,
+  ChannelConfig.descriptor,
+  ChannelSeller.descriptor,
   Collection.descriptor,
   CollectionBreadcrumb.descriptor,
   CollectionTranslation.descriptor,
@@ -187,8 +190,10 @@ vendureEntityDescriptors = <ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>>[
   FacetValueTranslation.descriptor,
   Fulfillment.descriptor,
   HistoryEntry.descriptor,
+  Node.descriptor,
   Order.descriptor,
   OrderLine.descriptor,
+  Parser.descriptor,
   Payment.descriptor,
   PaymentMethod.descriptor,
   PaymentMethodQuote.descriptor,
@@ -199,6 +204,7 @@ vendureEntityDescriptors = <ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>>[
   ProductOptionGroupTranslation.descriptor,
   ProductOptionTranslation.descriptor,
   ProductTranslation.descriptor,
+  ProductUrlTemplate.descriptor,
   ProductVariant.descriptor,
   ProductVariantTranslation.descriptor,
   Promotion.descriptor,
@@ -210,6 +216,7 @@ vendureEntityDescriptors = <ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>>[
   Role.descriptor,
   SearchResultAsset.descriptor,
   Seller.descriptor,
+  SellerTranslation.descriptor,
   ShippingLine.descriptor,
   ShippingMethod.descriptor,
   ShippingMethodQuote.descriptor,
@@ -218,6 +225,9 @@ vendureEntityDescriptors = <ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>>[
   Tag.descriptor,
   TaxCategory.descriptor,
   TaxRate.descriptor,
+  UrlEndpoint.descriptor,
+  UrlEndpointVersion.descriptor,
+  UrlTemplate.descriptor,
   User.descriptor,
   Zone.descriptor,
 ];
