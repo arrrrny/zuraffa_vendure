@@ -38,9 +38,7 @@ void main() {
       client.server.set('requestUpdateCustomerEmailAddress', success);
       client.server.set('updateCustomerEmailAddress', success);
       client.server.set('refreshCustomerVerification', success);
-      client.server.set('resetPassword', <String, Object?>{
-        '__typename': 'PasswordReset',
-      });
+      client.server.set('resetPassword', VendureFixtures.currentUser());
       client.server.set('verifyCustomerAccount', VendureFixtures.currentUser());
       client.server.set('setCustomerForOrder', VendureFixtures.orderWire());
 
@@ -124,6 +122,42 @@ void main() {
         ).id,
         isNotEmpty,
       );
+    });
+
+    test('resetPassword decodes the CurrentUser success as true and the validation error as typed', () async {
+      final ok = FakeVendureClient();
+      ok.server.set('resetPassword', VendureFixtures.currentUser());
+      expect(
+        valueOf(
+          await ok.commerce.auth.resetPassword(
+            vendureIntent(
+              VendureCommerceOperation.resetPassword,
+              variables: {'token': 't', 'password': 'p'},
+            ),
+            contextOf(ok),
+          ),
+        ),
+        isTrue,
+      );
+
+      final err = FakeVendureClient();
+      err.server.set(
+        'resetPassword',
+        VendureFixtures.errorUnion(
+          'PasswordValidationError',
+          errorCode: 'PASSWORD_VALIDATION_ERROR',
+        ),
+      );
+      final failure = failureOf(
+        await err.commerce.auth.resetPassword(
+          vendureIntent(
+            VendureCommerceOperation.resetPassword,
+            variables: {'token': 't', 'password': 'p'},
+          ),
+          contextOf(err),
+        ),
+      );
+      expect(failure.code, 'PASSWORD_VALIDATION_ERROR');
     });
 
     test('a login union error is typed', () async {
