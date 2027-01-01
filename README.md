@@ -156,6 +156,21 @@ dependency_overrides:
 The file is gitignored (issue #9): committed overrides must never pin a
 sibling path, or an isolated `/tmp` clone fails `dart pub get` at step one.
 
+## Regenerating the entity tree
+
+Regenerate the Zorphy entity tree with the repo's own tooling, in this order:
+
+```sh
+dart run tool/generate_shop_api.dart                   # SDL in, entity files out
+dart run build_runner build --delete-conflicting-outputs  # zorphy parts
+tool/extract_api.dart > api.txt                        # api golden
+```
+
+`tool/fixtures/*.graphql` are hand-curated inputs, never generated; each keeps
+its provenance header. Never edit `lib/src/domain/entities/**` by hand — it is
+generator output. If a regenerated tree differs beyond formatting, the generator
+misfired: report it upstream rather than patching generated files.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

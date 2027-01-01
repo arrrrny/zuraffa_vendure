@@ -15,7 +15,7 @@ file and the fleet file disagree, the fleet file wins unless this file is
 MORE restrictive for this repo.
 <!-- fleet-agents-pointer:end -->
 
-# Agent Guidelines for zuraffa_intents
+# Agent Guidelines for zuraffa_vendure
 
 <!-- misfire-rule:begin -->
 ## ZURAFFA MISFIRE RULE (HARD, NON-NEGOTIABLE — HARDCODED TOP RULE)
@@ -216,3 +216,18 @@ This applies to every Dart/Flutter repo in the fleet. A repo whose publish
 flow already runs the lockfile dance (see each repo's `PUBLISH.md`) still owes
 the chore issue for whatever `pub outdated` reports.
 <!-- dependency-bump-rule:end -->
+
+## Regenerating the entity tree
+
+`lib/src/domain/entities/**` is generated output — never edit it by hand.
+Regenerate it with the repo's own tooling, in this order:
+
+```sh
+dart run tool/generate_shop_api.dart                    # SDL in, entity files out
+dart run build_runner build --delete-conflicting-outputs  # zorphy parts
+tool/extract_api.dart > api.txt                        # api golden
+```
+
+`tool/fixtures/*.graphql` are hand-curated inputs, never generated; each keeps
+its provenance header. If a regenerated tree differs beyond formatting, the
+generator misfired — report it upstream rather than patching generated files.
