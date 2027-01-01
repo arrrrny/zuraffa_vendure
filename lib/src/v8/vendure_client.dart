@@ -133,7 +133,28 @@ final class VendureClient implements GraphqlPort {
       operationName: operation.operationName,
       variables: encoded,
     );
-    final result = await _pipeline.run(request, context, handler: _send);
+    // Zuraffa core 8.0.0-dev.73 added a final `on Object` catch to
+    // ZfaPipeline.run, so a raw transport Error would be converted into a
+    // typed Err and never reach the caller. A transport bug is not a typed
+    // failure — record the original and rethrow it past the pipeline boundary.
+    Object? transportError;
+    StackTrace? transportStack;
+    final result = await _pipeline.run(
+      request,
+      context,
+      handler: (req, ctx) async {
+        try {
+          return await _send(req, ctx);
+        } on Error catch (error, stackTrace) {
+          transportError = error;
+          transportStack = stackTrace;
+          rethrow;
+        }
+      },
+    );
+    if (transportError != null) {
+      Error.throwWithStackTrace(transportError!, transportStack!);
+    }
     return result.flatMap((response) => _decode(operation, response));
   }
 
