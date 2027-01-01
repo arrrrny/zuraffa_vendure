@@ -96,9 +96,7 @@ final class VendureAuth {
          decode: (payload) => commerceUnion(
            commerceField(payload, 'resetPassword'),
            operation: 'resetPassword',
-           decode: (success) =>
-               success['__typename'] == 'PasswordReset' ||
-               success['__typename'] == 'Success',
+           decode: (success) => success['__typename'] == 'CurrentUser',
          ),
        ),
        updateCustomerPassword = VendureCommerceUseCase<bool>(
