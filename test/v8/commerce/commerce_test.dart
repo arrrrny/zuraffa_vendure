@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:test/test.dart';
 import 'package:zorphy_annotation/zorphy_annotation.dart' show PatchValue;
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:vendure/testing.dart';
 import 'package:vendure/vendure.dart';
 import 'package:zuraffa_core/runtime.dart';
@@ -464,6 +466,36 @@ void main() {
 
       expect(pushed, 1);
       expect(await client.outbox.pendingCount, 0);
+    });
+
+    test('an HTTP 500 is a rejection, not an offline edit', () async {
+      final httpClient = MockClient((req) async => http.Response(
+        '{"errors":[{"message":"Query is too complex"}]}',
+        500,
+      ));
+      const config = VendureConfig(endpoint: 'https://shop.example.com/shop-api');
+      final client = VendureClient(
+        config: config,
+        httpClient: httpClient,
+        channelInterceptor: const VendureChannelInterceptor(config: config),
+        sessionInterceptor: VendureSessionInterceptor(
+          credentialStore: VendureMemoryCredentialProvider(),
+          owner: Object(),
+        ),
+      );
+      final commerce = VendureCommerce.create(
+        port: client,
+        outbox: VendureOrderOutbox(outbox: buildVendureOrderOutbox()),
+      );
+      final outcome = await commerce.order.addVariant(
+        'v',
+        1,
+        context: ZfaContext.root(),
+        idempotencyKey: 'k',
+      );
+      expect(outcome, isA<VendureRejected<Order>>());
+      expect((outcome as VendureRejected<Order>).failure, isA<NetworkFailure>());
+      expect(await commerce.order.outbox!.pendingCount, 0);
     });
 
     test('a keyed mutation is not sent twice', () async {
