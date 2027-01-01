@@ -1081,5 +1081,154 @@ void main() {
         expect(built.client.activeSubscriptionCount, 0);
       },
     );
+
+    // Issue #132: a malformed GraphQL error envelope — a non-list `path` or a
+    // non-string `extensions.code` — must arrive as a typed Err, never as a
+    // raw cast exception out of `execute`. Each test below is RED on the
+    // unfixed tree and GREEN once the safe-read fixes land.
+    test(
+      'malformed error path: a non-list path is a typed Err, not a throw',
+      () async {
+        final built = _build(
+          MockClient(
+            (request) async => http.Response(
+              '{"errors": [{"message": "boom", "path": "not-a-list"}]}',
+              200,
+            ),
+          ),
+        );
+
+        final result = await built.client.query<bool>(
+          'query { ok }',
+          context: _context,
+          parse: (data) => data['ok'] as bool,
+        );
+
+        expect(result, isA<Err<GraphqlResponseEnvelope<bool>, AppFailure>>());
+        expect(result.errorOrNull, isA<UnexpectedFailure>());
+        expect(result.errorOrNull!.message, contains('boom'));
+      },
+    );
+
+    test('malformed extensions code: a non-string code is ignored, not a '
+        'throw', () async {
+      final built = _build(
+        MockClient(
+          (request) async => http.Response(
+            '{"errors": [{"message": "boom",'
+            ' "extensions": {"code": 500}}]}',
+            200,
+          ),
+        ),
+      );
+
+      final result = await built.client.query<bool>(
+        'query { ok }',
+        context: _context,
+        parse: (data) => data['ok'] as bool,
+      );
+
+      expect(result.errorOrNull, isA<UnexpectedFailure>());
+      expect(result.errorOrNull!.code, isNull);
+      // The safe read on the typed error itself: a non-string code is null.
+      expect(
+        const VendureGraphqlError('boom', extensions: {'code': 500}).code,
+        isNull,
+      );
+    });
+
+    test(
+      'partial data + malformed errors: Ok with the partial data, and the '
+      'malformed envelope entry carries an empty path and no string code',
+      () async {
+        final built = _build(
+          MockClient(
+            (request) async => http.Response(
+              '{"data": {"ok": true},'
+              ' "errors": [{"message": "partial boom",'
+              ' "path": "not-a-list",'
+              ' "extensions": {"code": 500}}]}',
+              200,
+            ),
+          ),
+        );
+
+        final result = await built.client.query<Map<String, Object?>>(
+          'query { ok }',
+          context: _context,
+          parse: (data) => data,
+        );
+
+        expect(
+          result,
+          isA<Ok<GraphqlResponseEnvelope<Map<String, Object?>>, AppFailure>>(),
+        );
+        expect(result.valueOrNull!.data, <String, Object?>{'ok': true});
+        final errors = result.valueOrNull!.errors;
+        expect(errors, hasLength(1));
+        expect(
+          errors.first.path,
+          isEmpty,
+        ); // malformed path normalized to empty
+        expect(
+          errors.first.extensions['code'],
+          isNot(isA<String>()),
+        ); // non-string code not surfaced as a code
+        expect(
+          const VendureGraphqlError(
+            'partial boom',
+            extensions: {'code': 500},
+          ).code,
+          isNull,
+        );
+      },
+    );
+
+    test('multi-error envelope: a first code-less error does not hide a later '
+        'UNAUTHENTICATED', () async {
+      final built = _build(
+        MockClient(
+          (request) async => http.Response(
+            '{"errors": [{"message": "first"},'
+            ' {"message": "second",'
+            ' "extensions": {"code": "UNAUTHENTICATED"}}]}',
+            200,
+          ),
+        ),
+      );
+
+      final result = await built.client.query<bool>(
+        'query { ok }',
+        context: _context,
+        parse: (data) => data['ok'] as bool,
+      );
+
+      expect(result.errorOrNull, isA<UnauthenticatedFailure>());
+      expect(result.errorOrNull!.code, 'UNAUTHENTICATED');
+    });
+
+    test('multi-error envelope: the FIRST error carrying a code wins — a later '
+        'UNAUTHENTICATED does not override an earlier FORBIDDEN', () async {
+      final built = _build(
+        MockClient(
+          (request) async => http.Response(
+            '{"errors": [{"message": "first",'
+            ' "extensions": {"code": "FORBIDDEN"}},'
+            ' {"message": "second",'
+            ' "extensions": {"code": "UNAUTHENTICATED"}}]}',
+            200,
+          ),
+        ),
+      );
+
+      final result = await built.client.query<bool>(
+        'query { ok }',
+        context: _context,
+        parse: (data) => data['ok'] as bool,
+      );
+
+      expect(result.errorOrNull, isA<PolicyDeniedFailure>());
+      expect(result.errorOrNull!.code, 'FORBIDDEN');
+    });
   });
 }
