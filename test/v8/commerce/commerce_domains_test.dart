@@ -1,6 +1,6 @@
 import 'package:test/test.dart';
 import 'package:vendure/testing.dart';
-import 'package:vendure/vendure.dart' hide GraphqlOperation;
+import 'package:vendure/vendure.dart';
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/runtime.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
@@ -38,9 +38,7 @@ void main() {
       client.server.set('requestUpdateCustomerEmailAddress', success);
       client.server.set('updateCustomerEmailAddress', success);
       client.server.set('refreshCustomerVerification', success);
-      client.server.set('resetPassword', <String, Object?>{
-        '__typename': 'PasswordReset',
-      });
+      client.server.set('resetPassword', VendureFixtures.currentUser());
       client.server.set('verifyCustomerAccount', VendureFixtures.currentUser());
       client.server.set('setCustomerForOrder', VendureFixtures.orderWire());
 
@@ -124,6 +122,42 @@ void main() {
         ).id,
         isNotEmpty,
       );
+    });
+
+    test('resetPassword decodes the CurrentUser success as true and the validation error as typed', () async {
+      final ok = FakeVendureClient();
+      ok.server.set('resetPassword', VendureFixtures.currentUser());
+      expect(
+        valueOf(
+          await ok.commerce.auth.resetPassword(
+            vendureIntent(
+              VendureCommerceOperation.resetPassword,
+              variables: {'token': 't', 'password': 'p'},
+            ),
+            contextOf(ok),
+          ),
+        ),
+        isTrue,
+      );
+
+      final err = FakeVendureClient();
+      err.server.set(
+        'resetPassword',
+        VendureFixtures.errorUnion(
+          'PasswordValidationError',
+          errorCode: 'PASSWORD_VALIDATION_ERROR',
+        ),
+      );
+      final failure = failureOf(
+        await err.commerce.auth.resetPassword(
+          vendureIntent(
+            VendureCommerceOperation.resetPassword,
+            variables: {'token': 't', 'password': 'p'},
+          ),
+          contextOf(err),
+        ),
+      );
+      expect(failure.code, 'PASSWORD_VALIDATION_ERROR');
     });
 
     test('a login union error is typed', () async {
@@ -222,6 +256,52 @@ void main() {
       );
 
       expect(states, <String>['ArrangingPayment']);
+    });
+
+    test('shipping and payment quotes decode as the quote entities a real server answers', () async {
+      final client = FakeVendureClient();
+      final ctx = contextOf(client);
+
+      // A real server answers eligibleShippingMethods with ShippingMethodQuote
+      // payloads (id, name, code, description, price, priceWithTax, metadata),
+      // never a full ShippingMethod entity.
+      final shippingQuote = ShippingMethodQuoteMockData.single();
+      client.server.set('eligibleShippingMethods', <Object?>[
+        shippingQuote.toWire(),
+      ]);
+      final shipping = valueOf(
+        await client.commerce.order.getShippingMethods(
+          intentOf(VendureCommerceOperation.eligibleShippingMethods),
+          ctx,
+        ),
+      );
+      expect(shipping.single.id, shippingQuote.id);
+
+      final paymentQuote = PaymentMethodQuoteMockData.single();
+      client.server.set('eligiblePaymentMethods', <Object?>[
+        paymentQuote.toWire(),
+      ]);
+      final payment = valueOf(
+        await client.commerce.order.getPaymentMethods(
+          intentOf(VendureCommerceOperation.eligiblePaymentMethods),
+          ctx,
+        ),
+      );
+      expect(payment.single.id, paymentQuote.id);
+
+      // Negative control: a full ShippingMethod wire is NOT what this field
+      // returns, so the strict quote decoder must reject it with a boundary
+      // error rather than shell the missing entity fields.
+      client.server.set('eligibleShippingMethods', <Object?>[
+        ShippingMethodMockData.single().toWire(),
+      ]);
+      final failure = failureOf(
+        await client.commerce.order.getShippingMethods(
+          intentOf(VendureCommerceOperation.eligibleShippingMethods),
+          ctx,
+        ),
+      );
+      expect(failure.code, 'vendure.boundary');
     });
 
     test('every order mutation decodes and caches the order', () async {

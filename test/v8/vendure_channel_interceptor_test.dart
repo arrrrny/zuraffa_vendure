@@ -18,6 +18,14 @@ const ZfaMarketContext _turkey = ZfaMarketContext(
   isRtl: false,
 );
 
+const ZfaMarketContext _emptyCurrency = ZfaMarketContext(
+  languageTag: 'de_AT',
+  countryCode: 'AT',
+  currencyCode: '',
+  timeZoneId: 'Europe/Vienna',
+  isRtl: false,
+);
+
 const VendureConfig _config = VendureConfig(
   endpoint: 'https://shop.example.com/shop-api',
   channelToken: 'channel-eu',
@@ -74,6 +82,33 @@ void main() {
       expect(undeclared, <String, Object?>{'id': '1'});
     });
 
+    test('C3b: a longer variable sharing the prefix is not a declaration', () {
+      // `$languageCodes` / `$currencyCodes` share the prefix but are different
+      // variable names — they must NOT trigger an injection.
+      final longerLang = interceptor.variablesFor(
+        context,
+        r'query Q($languageCodes: [LanguageCode!]) { x }',
+        const <String, Object?>{'id': '1'},
+      );
+      expect(longerLang.containsKey('languageCode'), isFalse);
+
+      final longerCur = interceptor.variablesFor(
+        context,
+        r'query Q($currencyCodes: [String!]) { x }',
+        const <String, Object?>{'id': '1'},
+      );
+      expect(longerCur.containsKey('currencyCode'), isFalse);
+
+      // Positive control: the exact names still inject the market values.
+      final exact = interceptor.variablesFor(
+        context,
+        r'query Q($languageCode: LanguageCode, $currencyCode: String) { x }',
+        const <String, Object?>{'id': '1'},
+      );
+      expect(exact['languageCode'], 'de_AT');
+      expect(exact['currencyCode'], 'EUR');
+    });
+
     test('C4: an explicit caller variable wins over the market', () {
       final variables = interceptor.variablesFor(
         context,
@@ -82,6 +117,24 @@ void main() {
       );
 
       expect(variables['languageCode'], 'en');
+    });
+
+    test('C3c: an empty market currency injects no currencyCode', () {
+      final emptyCtx = ZfaContext.root(market: _emptyCurrency);
+      final declaredEmpty = interceptor.variablesFor(
+        emptyCtx,
+        r'query Q($currencyCode: String) { x }',
+        const <String, Object?>{},
+      );
+      expect(declaredEmpty.containsKey('currencyCode'), isFalse);
+
+      // Positive control: a market with a currency still injects it.
+      final declaredEUR = interceptor.variablesFor(
+        context,
+        r'query Q($currencyCode: String) { x }',
+        const <String, Object?>{},
+      );
+      expect(declaredEUR['currencyCode'], 'EUR');
     });
 
     test('C5: the endpoint carries the market language', () {
