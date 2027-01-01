@@ -9,6 +9,7 @@ import 'vendure_commerce_gateway.dart';
 import 'vendure_commerce_intent.dart';
 import 'vendure_commerce_operation.dart';
 import 'vendure_commerce_usecase.dart';
+import 'vendure_order_detail_mapping.dart';
 import 'vendure_order_mapping.dart';
 import 'vendure_order_outbox.dart';
 import 'vendure_store_repository.dart';
@@ -364,8 +365,8 @@ Order _decodeNullableOrder(VendureCommercePayload payload, String field) {
       code: 'vendure.empty',
     );
   }
-  return commerceEntity(
-    Order.fromWire(commerceObject(raw, path: '/$field')),
+  return orderDetailFromWire(
+    commerceObject(raw, path: '/$field'),
     path: '/$field',
   );
 }
