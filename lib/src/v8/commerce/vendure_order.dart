@@ -2,9 +2,7 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/runtime.dart';
 
 import '../../domain/entities/types/order.dart';
-import '../../domain/entities/types/payment_method.dart';
 import '../../domain/entities/types/payment_method_quote.dart';
-import '../../domain/entities/types/shipping_method.dart';
 import '../../domain/entities/types/shipping_method_quote.dart';
 import 'vendure_commerce_decode.dart';
 import 'vendure_commerce_gateway.dart';
