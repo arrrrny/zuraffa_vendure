@@ -7,6 +7,7 @@ import 'vendure_commerce_gateway.dart';
 import 'vendure_commerce_intent.dart';
 import 'vendure_commerce_operation.dart';
 import 'vendure_commerce_usecase.dart';
+import 'vendure_customer_mapping.dart';
 import 'vendure_store_repository.dart';
 
 /// The currency policy of the active channel.
@@ -49,12 +50,10 @@ final class VendureSystem {
            final countries = commerceFieldList(payload, 'availableCountries');
            return <Country>[
              for (var index = 0; index < countries.length; index++)
-               commerceEntity(
-                 Country.fromWire(
-                   commerceObject(
-                     countries[index],
-                     path: '/availableCountries[$index]',
-                   ),
+               countryFromWire(
+                 commerceObject(
+                   countries[index],
+                   path: '/availableCountries[$index]',
                  ),
                  path: '/availableCountries[$index]',
                ),

@@ -1,4 +1,3 @@
-import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/runtime.dart';
 
 import '../../domain/entities/types/address.dart';
@@ -10,6 +9,8 @@ import 'vendure_commerce_gateway.dart';
 import 'vendure_commerce_intent.dart';
 import 'vendure_commerce_operation.dart';
 import 'vendure_commerce_usecase.dart';
+import 'vendure_customer_mapping.dart';
+import 'vendure_order_detail_mapping.dart';
 import 'vendure_store_repository.dart';
 
 /// The customer domain: the signed-in customer, addresses and order history.
@@ -34,7 +35,7 @@ final class VendureCustomer {
          decode: (payload) => _decodeNullable<Customer>(
            payload,
            'activeCustomer',
-           Customer.fromWire,
+           (wire) => customerFromWire(wire, path: '/activeCustomer'),
          ),
        ),
        getCurrentUser = VendureCachedUseCase<CurrentUser>(
@@ -43,35 +44,34 @@ final class VendureCustomer {
          repository: currentUserStore,
          keyOf: (_) => currentUserKey,
          singleton: true,
-         decode: (payload) =>
-             _decodeNullable<CurrentUser>(payload, 'me', CurrentUser.fromWire),
+         decode: (payload) => _decodeNullable<CurrentUser>(
+           payload,
+           'me',
+           (wire) => commerceEntity(CurrentUser.fromWire(wire), path: '/me'),
+         ),
        ),
        updateCustomer = VendureCommerceUseCase<Customer>(
          gateway: gateway,
          operation: VendureCommerceOperation.updateCustomer,
          onValue: (customer, ctx) => customerStore.put(customer, ctx),
-         decode: (payload) => commerceUnion(
+         decode: (payload) => customerFromWire(
            commerceField(payload, 'updateCustomer'),
-           operation: 'updateCustomer',
-           decode: (success) => commerceEntity(
-             Customer.fromWire(success),
-             path: '/updateCustomer',
-           ),
+           path: '/updateCustomer',
          ),
        ),
        createAddress = VendureCommerceUseCase<Address>(
          gateway: gateway,
          operation: VendureCommerceOperation.createAddress,
-         decode: (payload) => commerceEntity(
-           Address.fromWire(commerceField(payload, 'createCustomerAddress')),
+         decode: (payload) => addressFromWire(
+           commerceField(payload, 'createCustomerAddress'),
            path: '/createCustomerAddress',
          ),
        ),
        updateAddress = VendureCommerceUseCase<Address>(
          gateway: gateway,
          operation: VendureCommerceOperation.updateAddress,
-         decode: (payload) => commerceEntity(
-           Address.fromWire(commerceField(payload, 'updateCustomerAddress')),
+         decode: (payload) => addressFromWire(
+           commerceField(payload, 'updateCustomerAddress'),
            path: '/updateCustomerAddress',
          ),
        ),
@@ -99,12 +99,10 @@ final class VendureCustomer {
            );
            return <Order>[
              for (var index = 0; index < items.length; index++)
-               commerceEntity(
-                 Order.fromWire(
-                   commerceObject(
-                     items[index],
-                     path: '/activeCustomer/orders/items[$index]',
-                   ),
+               orderDetailFromWire(
+                 commerceObject(
+                   items[index],
+                   path: '/activeCustomer/orders/items[$index]',
                  ),
                  path: '/activeCustomer/orders/items[$index]',
                ),
@@ -122,12 +120,10 @@ final class VendureCustomer {
            );
            return <Address>[
              for (var index = 0; index < addresses.length; index++)
-               commerceEntity(
-                 Address.fromWire(
-                   commerceObject(
-                     addresses[index],
-                     path: '/activeCustomer/addresses[$index]',
-                   ),
+               addressFromWire(
+                 commerceObject(
+                   addresses[index],
+                   path: '/activeCustomer/addresses[$index]',
                  ),
                  path: '/activeCustomer/addresses[$index]',
                ),
@@ -222,10 +218,14 @@ final class VendureCustomer {
 ///
 /// An absent envelope key is a boundary violation, not an empty answer: the
 /// two are different server facts and callers act on them differently.
+///
+/// [decode] receives the field's JSON object and returns the plain entity; a
+/// document-shape mapper raises its own typed boundary [AppFailure] naming the
+/// JSON pointer, and the union cases wrap their entity through [commerceEntity].
 T _decodeNullable<T>(
   VendureCommercePayload payload,
   String field,
-  ZorphyBoundaryResult<T> Function(Map<String, Object?> wire) decode,
+  T Function(Map<String, Object?> wire) decode,
 ) {
   if (!payload.containsKey(field)) {
     throw AppFailure.unexpected(
@@ -240,8 +240,5 @@ T _decodeNullable<T>(
       code: 'vendure.empty',
     );
   }
-  return commerceEntity(
-    decode(commerceObject(raw, path: '/$field')),
-    path: '/$field',
-  );
+  return decode(commerceObject(raw, path: '/$field'));
 }
