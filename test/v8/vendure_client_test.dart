@@ -876,12 +876,10 @@ void main() {
     // as a raw TypeError. These three pin the fixed shapes (red on the unfixed
     // tree, passing once vendure_exchange.dart's `code` getter and
     // vendure_client.dart's _read/_decode/_send guards land).
-    test('K24: a string errors envelope is a typed boundary failure',
-        () async {
+    test('K24: a string errors envelope is a typed boundary failure', () async {
       final built = _build(
         MockClient(
-          (request) async =>
-              http.Response('{"data":{},"errors":"oops"}', 200),
+          (request) async => http.Response('{"data":{},"errors":"oops"}', 200),
         ),
       );
 
@@ -896,8 +894,7 @@ void main() {
       expect(failure.code, '200');
     });
 
-    test('K25: a string path inside an error entry is tolerated',
-        () async {
+    test('K25: a string path inside an error entry is tolerated', () async {
       final built = _build(
         MockClient(
           (request) async => http.Response(
