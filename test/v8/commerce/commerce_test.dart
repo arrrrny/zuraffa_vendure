@@ -756,7 +756,7 @@ void main() {
 
       final answer = valueOf(
         await client.commerce.custom.query<void, String>(
-          GraphqlOperation<void, String>(
+          VendureGraphqlOperation<void, String>(
             document: 'query Ping { ping }',
             variables: null,
             encodeVariables: (_) => const <String, Object?>{},

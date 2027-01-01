@@ -5,7 +5,7 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:test/test.dart';
-import 'package:vendure/v8.dart' hide GraphqlOperation;
+import 'package:vendure/v8.dart';
 // The real generated mock for the admin-slice entity the M4b hydration test
 // seeds through a module-populated registry (real boundary, no stub).
 import 'package:vendure/vendure.dart' show UrlEndpointMockData;
