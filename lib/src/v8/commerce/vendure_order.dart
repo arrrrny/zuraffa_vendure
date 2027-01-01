@@ -2,8 +2,8 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/runtime.dart';
 
 import '../../domain/entities/types/order.dart';
-import '../../domain/entities/types/payment_method.dart';
-import '../../domain/entities/types/shipping_method.dart';
+import '../../domain/entities/types/payment_method_quote.dart';
+import '../../domain/entities/types/shipping_method_quote.dart';
 import 'vendure_commerce_decode.dart';
 import 'vendure_commerce_gateway.dart';
 import 'vendure_commerce_intent.dart';
@@ -61,22 +61,22 @@ final class VendureOrder {
         operation: VendureCommerceOperation.orderByCode,
         decode: (payload) => _decodeNullableOrder(payload, 'orderByCode'),
       ),
-      getShippingMethods = VendureCommerceUseCase<List<ShippingMethod>>(
+      getShippingMethods = VendureCommerceUseCase<List<ShippingMethodQuote>>(
         gateway: gateway,
         operation: VendureCommerceOperation.eligibleShippingMethods,
-        decode: (payload) => _decodeList<ShippingMethod>(
+        decode: (payload) => _decodeList<ShippingMethodQuote>(
           payload,
           'eligibleShippingMethods',
-          ShippingMethod.fromWire,
+          ShippingMethodQuote.fromWire,
         ),
       ),
-      getPaymentMethods = VendureCommerceUseCase<List<PaymentMethod>>(
+      getPaymentMethods = VendureCommerceUseCase<List<PaymentMethodQuote>>(
         gateway: gateway,
         operation: VendureCommerceOperation.eligiblePaymentMethods,
-        decode: (payload) => _decodeList<PaymentMethod>(
+        decode: (payload) => _decodeList<PaymentMethodQuote>(
           payload,
           'eligiblePaymentMethods',
-          PaymentMethod.fromWire,
+          PaymentMethodQuote.fromWire,
         ),
       ),
       getNextOrderStates = VendureCommerceUseCase<List<String>>(
@@ -161,11 +161,11 @@ final class VendureOrder {
   /// One order by its human code.
   final VendureCommerceUseCase<Order> getOrderByCode;
 
-  /// Eligible shipping methods.
-  final VendureCommerceUseCase<List<ShippingMethod>> getShippingMethods;
+  /// The shipping quotes the active order is eligible for (price, code, name, description, metadata).
+  final VendureCommerceUseCase<List<ShippingMethodQuote>> getShippingMethods;
 
-  /// Eligible payment methods.
-  final VendureCommerceUseCase<List<PaymentMethod>> getPaymentMethods;
+  /// The payment quotes the active order is eligible for (`isEligible`, `eligibilityMessage`).
+  final VendureCommerceUseCase<List<PaymentMethodQuote>> getPaymentMethods;
 
   /// The states the active order may transition to.
   final VendureCommerceUseCase<List<String>> getNextOrderStates;
