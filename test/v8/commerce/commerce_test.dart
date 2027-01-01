@@ -378,16 +378,152 @@ void main() {
       },
     );
 
-    test('logout clears the session', () async {
+    test('logout clears the session and evicts the identity caches', () async {
       final client = FakeVendureClient();
       client.session.rotate('token-1');
+      client.server.set('me', VendureFixtures.currentUser());
+      client.server.set('activeCustomer', VendureFixtures.customerWire());
+      client.server.set('activeOrder', VendureFixtures.orderWire());
       client.server.set('logout', {'success': true});
 
+      // seed the three singleton slots through the public accessors
       expect(
-        valueOf(await client.commerce.auth.logoutAndClear(contextOf(client))),
-        isTrue,
+        valueOf(await client.commerce.customer.currentUser())?.id,
+        isNotEmpty,
       );
+      expect(
+        valueOf(await client.commerce.customer.activeCustomer())?.id,
+        isNotEmpty,
+      );
+      expect(
+        valueOf(await client.commerce.order.activeOrder())?.id,
+        isNotEmpty,
+      );
+      expect(client.port.count('me'), 1);
+      expect(client.port.count('activeCustomer'), 1);
+      expect(client.port.count('activeOrder'), 1);
+
+      final result = await client.commerce.auth.logoutAndClear(
+        contextOf(client),
+      );
+      expect(result, isA<Ok<bool, AppFailure>>());
+      expect(valueOf(result), isTrue);
       expect(client.session.token, isNull);
+
+      // negative control: the three singleton slots are gone after logout
+      expect(
+        valueOf(
+          client.commerce.auth.currentUsers.cached(
+            VendureCustomer.currentUserKey,
+            contextOf(client),
+          ),
+        ),
+        isNull,
+      );
+      expect(
+        valueOf(
+          client.commerce.customer.customerStore.cached(
+            VendureCustomer.activeCustomerKey,
+            contextOf(client),
+          ),
+        ),
+        isNull,
+      );
+      expect(
+        valueOf(
+          client.commerce.order.orderStore.cached(
+            VendureOrder.activeOrderKey,
+            contextOf(client),
+          ),
+        ),
+        isNull,
+      );
+
+      // the fake now answers the "anonymous session" (null) for every root;
+      // each root must be re-requested rather than served from a stale slot
+      client.server.clear();
+      client.server.set('me', null);
+      client.server.set('activeCustomer', null);
+      client.server.set('activeOrder', null);
+
+      expect(valueOf(await client.commerce.customer.currentUser()), isNull);
+      expect(valueOf(await client.commerce.customer.activeCustomer()), isNull);
+      expect(valueOf(await client.commerce.order.activeOrder()), isNull);
+      expect(client.port.count('me'), 2);
+      expect(client.port.count('activeCustomer'), 2);
+      expect(client.port.count('activeOrder'), 2);
+    });
+
+    test('a failed logout leaves the identity caches populated', () async {
+      final client = FakeVendureClient();
+      client.server.set('me', VendureFixtures.currentUser());
+      client.server.set('activeCustomer', VendureFixtures.customerWire());
+      client.server.set('activeOrder', VendureFixtures.orderWire());
+      client.server.set('logout', {'success': false});
+
+      expect(
+        valueOf(await client.commerce.customer.currentUser())?.id,
+        isNotEmpty,
+      );
+      expect(
+        valueOf(await client.commerce.customer.activeCustomer())?.id,
+        isNotEmpty,
+      );
+      expect(
+        valueOf(await client.commerce.order.activeOrder())?.id,
+        isNotEmpty,
+      );
+
+      final result = await client.commerce.auth.logoutAndClear(
+        contextOf(client),
+      );
+      expect(result, isA<Ok<bool, AppFailure>>());
+      expect(valueOf(result), isFalse);
+
+      // the three slots still hold their entities and are still served
+      // without a new request: a failed logout evicts nothing
+      expect(
+        valueOf(
+          client.commerce.auth.currentUsers.cached(
+            VendureCustomer.currentUserKey,
+            contextOf(client),
+          ),
+        ),
+        isNotNull,
+      );
+      expect(
+        valueOf(
+          client.commerce.customer.customerStore.cached(
+            VendureCustomer.activeCustomerKey,
+            contextOf(client),
+          ),
+        ),
+        isNotNull,
+      );
+      expect(
+        valueOf(
+          client.commerce.order.orderStore.cached(
+            VendureOrder.activeOrderKey,
+            contextOf(client),
+          ),
+        ),
+        isNotNull,
+      );
+      expect(
+        valueOf(await client.commerce.customer.currentUser())?.id,
+        isNotEmpty,
+      );
+      expect(
+        valueOf(await client.commerce.customer.activeCustomer())?.id,
+        isNotEmpty,
+      );
+      expect(
+        valueOf(await client.commerce.order.activeOrder())?.id,
+        isNotEmpty,
+      );
+      expect(client.port.count('me'), 1);
+      expect(client.port.count('activeCustomer'), 1);
+      expect(client.port.count('activeOrder'), 1);
     });
   });
 

@@ -6,6 +6,9 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:test/test.dart';
 import 'package:vendure/v8.dart';
+// The real generated mock for the admin-slice entity the M4b hydration test
+// seeds through a module-populated registry (real boundary, no stub).
+import 'package:vendure/vendure.dart' show UrlEndpointMockData;
 import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
 
@@ -35,6 +38,8 @@ const Set<String> _expectedTypeNames = <String>{
   'Asset',
   'AuthenticationMethod',
   'Channel',
+  'ChannelConfig',
+  'ChannelSeller',
   'Collection',
   'CollectionBreadcrumb',
   'CollectionTranslation',
@@ -49,8 +54,10 @@ const Set<String> _expectedTypeNames = <String>{
   'FacetValueTranslation',
   'Fulfillment',
   'HistoryEntry',
+  'Node',
   'Order',
   'OrderLine',
+  'Parser',
   'Payment',
   'PaymentMethod',
   'PaymentMethodQuote',
@@ -61,6 +68,7 @@ const Set<String> _expectedTypeNames = <String>{
   'ProductOptionGroupTranslation',
   'ProductOptionTranslation',
   'ProductTranslation',
+  'ProductUrlTemplate',
   'ProductVariant',
   'ProductVariantTranslation',
   'Promotion',
@@ -72,12 +80,16 @@ const Set<String> _expectedTypeNames = <String>{
   'Role',
   'SearchResultAsset',
   'Seller',
+  'SellerTranslation',
   'ShippingLine',
   'ShippingMethod',
   'ShippingMethodQuote',
   'ShippingMethodTranslation',
   'Surcharge',
   'Tag',
+  'UrlEndpoint',
+  'UrlEndpointVersion',
+  'UrlTemplate',
   'TaxCategory',
   'TaxRate',
   'User',
@@ -168,7 +180,49 @@ void main() {
       expect(registry.contains('Address'), isTrue);
       expect(registry.contains('Order'), isTrue);
       expect(registry.contains('Product'), isTrue);
+      // The count, not a hand-copied subset: the generator emits 60 single-key
+      // descriptors and all 60 must be registered.
+      expect(vendureEntityDescriptors.length, 60);
       expect(registry.typeNames.toSet(), _expectedTypeNames);
+      // The nine admin-slice entities are named explicitly so a silent drop
+      // fails with a named reason, not just a set mismatch.
+      for (final name in <String>[
+        'ChannelConfig',
+        'ChannelSeller',
+        'Node',
+        'Parser',
+        'ProductUrlTemplate',
+        'SellerTranslation',
+        'UrlEndpoint',
+        'UrlEndpointVersion',
+        'UrlTemplate',
+      ]) {
+        expect(
+          registry.contains(name),
+          isTrue,
+          reason: 'admin-slice entity $name must be hydratable',
+        );
+      }
+    });
+
+    test('M4b: a persisted admin-slice record hydrates through the module registry', () {
+      final module = VendureModule(
+        config: _config,
+        credentialStore: VendureMemoryCredentialProvider(),
+      );
+      final registry = ZfaTypeRegistry();
+
+      module.registerDescriptors(registry);
+
+      // A descriptor that is present but not wired into the store's codec
+      // would throw here (ZfaStore.require + strict fromWire); the count
+      // proves the record was actually seeded.
+      final store = ZfaStore(registry: registry);
+      final seeded = store.seedFromWire('UrlEndpoint', <Map<String, Object?>>[
+        UrlEndpointMockData.single().toWire(),
+      ]);
+
+      expect(seeded, 1);
     });
 
     test('M5: two modules are isolated instances', () async {
