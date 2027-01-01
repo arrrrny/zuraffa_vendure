@@ -3,6 +3,13 @@ import 'package:zuraffa_core/zuraffa_core.dart';
 import 'vendure_config.dart';
 import 'vendure_exchange.dart';
 
+/// `$languageCode` as a GraphQL variable name: a `$`, the name, then a
+/// character that cannot continue a name (so `$languageCodes` is NOT it).
+final RegExp _declaresLanguageCode = RegExp(r'\$languageCode(?![A-Za-z0-9_])');
+
+/// `$currencyCode` as a GraphQL variable name, same whole-name boundary.
+final RegExp _declaresCurrencyCode = RegExp(r'\$currencyCode(?![A-Za-z0-9_])');
+
 /// Injects the Vendure channel context into every request.
 ///
 /// The source is the [ZfaContext]'s [ZfaMarketContext] (language, country,
@@ -70,7 +77,9 @@ final class VendureChannelInterceptor
   ///
   /// A variable is added only when the document declares it (`$languageCode`)
   /// and the caller did not already pass one: an undeclared variable is an
-  /// error on a strict server, and an explicit caller value always wins. The
+  /// error on a strict server, and an explicit caller value always wins.
+  /// Declaration is matched as a whole variable name (`$languageCode` followed
+  /// by a non-name character), so `$languageCodes` does not count. The
   /// language is the Vendure `LanguageCode` for the market tag (see
   /// [vendureLanguageCodeFor]).
   Map<String, Object?> variablesFor(
@@ -85,12 +94,13 @@ final class VendureChannelInterceptor
     final languageCode = vendureLanguageCodeFor(market.languageTag);
     return <String, Object?>{
       ...variables,
-      if (document.contains(r'$languageCode') &&
+      if (_declaresLanguageCode.hasMatch(document) &&
           !variables.containsKey('languageCode') &&
           languageCode.isNotEmpty)
         'languageCode': languageCode,
-      if (document.contains(r'$currencyCode') &&
-          !variables.containsKey('currencyCode'))
+      if (_declaresCurrencyCode.hasMatch(document) &&
+          !variables.containsKey('currencyCode') &&
+          market.currencyCode.isNotEmpty)
         'currencyCode': market.currencyCode,
     };
   }
