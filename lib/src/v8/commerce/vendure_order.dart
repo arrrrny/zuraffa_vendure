@@ -160,10 +160,10 @@ final class VendureOrder {
   /// One order by its human code.
   final VendureCommerceUseCase<Order> getOrderByCode;
 
-  /// The shipping quotes the active order is eligible for (price, code, name, description, metadata).
+  /// Eligible shipping methods.
   final VendureCommerceUseCase<List<ShippingMethodQuote>> getShippingMethods;
 
-  /// The payment quotes the active order is eligible for (`isEligible`, `eligibilityMessage`).
+  /// Eligible payment methods.
   final VendureCommerceUseCase<List<PaymentMethodQuote>> getPaymentMethods;
 
   /// The states the active order may transition to.
