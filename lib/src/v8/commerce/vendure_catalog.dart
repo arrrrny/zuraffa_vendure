@@ -1,4 +1,3 @@
-import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/runtime.dart';
 
 import '../../domain/entities/operations/search_catalog_operation.dart';
@@ -14,6 +13,7 @@ import 'vendure_commerce_operation.dart';
 import 'vendure_commerce_usecase.dart';
 import 'vendure_search_mapping.dart';
 import 'vendure_store_repository.dart';
+import 'vendure_product_mapping.dart';
 
 /// A paginated answer: the page's items and the server's total count.
 typedef VendurePage<T> = ({List<T> items, int totalItems});
@@ -88,15 +88,21 @@ final class VendureCatalog {
          operation: VendureCommerceOperation.productById,
          repository: productStore,
          keyOf: (intent) => _principalId(intent),
-         decode: (payload) =>
-             _decodeOne<Product>(payload, 'product', Product.fromWire),
+         decode: (payload) => _decodeOneMapped<Product>(
+           payload,
+           'product',
+           productDetailFromWire,
+         ),
        ),
        getProductBySlug = VendureCommerceUseCase<Product>(
          gateway: gateway,
          operation: VendureCommerceOperation.productBySlug,
          onValue: (product, ctx) => productStore.put(product, ctx),
-         decode: (payload) =>
-             _decodeOne<Product>(payload, 'product', Product.fromWire),
+         decode: (payload) => _decodeOneMapped<Product>(
+           payload,
+           'product',
+           productDetailFromWire,
+         ),
        ),
        getCollections = VendureCommerceUseCase<VendurePage<Collection>>(
          gateway: gateway,
@@ -123,7 +129,7 @@ final class VendureCatalog {
          repository: facetStore,
          keyOf: (intent) => _principalId(intent),
          decode: (payload) =>
-             _decodeOne<Facet>(payload, 'facet', Facet.fromWire),
+             _decodeOneMapped<Facet>(payload, 'facet', facetDetailFromWire),
        ),
        searchCatalog = VendureCommerceUseCase<SearchResponse>(
          gateway: gateway,
@@ -232,11 +238,13 @@ final class VendureCatalog {
   );
 }
 
-/// Decodes the single object under [field], raising `notFound` when absent.
-T _decodeOne<T>(
+/// Decodes the single object under [field] through a detail mapper that
+/// returns the entity directly and raises `vendure.boundary` itself on a
+/// malformed wire, keeping the `vendure.not_found` on a null root.
+T _decodeOneMapped<T>(
   VendureCommercePayload payload,
   String field,
-  ZorphyBoundaryResult<T> Function(Map<String, Object?> wire) decode,
+  T Function(Map<String, Object?> raw, {required String path}) decode,
 ) {
   final raw = payload[field];
   if (raw == null) {
@@ -245,8 +253,5 @@ T _decodeOne<T>(
       code: 'vendure.not_found',
     );
   }
-  return commerceEntity(
-    decode(commerceObject(raw, path: '/$field')),
-    path: '/$field',
-  );
+  return decode(commerceObject(raw, path: '/$field'), path: '/$field');
 }
