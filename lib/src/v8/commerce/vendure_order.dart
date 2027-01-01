@@ -2,8 +2,8 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/runtime.dart';
 
 import '../../domain/entities/types/order.dart';
-import '../../domain/entities/types/payment_method.dart';
-import '../../domain/entities/types/shipping_method.dart';
+import '../../domain/entities/types/payment_method_quote.dart';
+import '../../domain/entities/types/shipping_method_quote.dart';
 import 'vendure_commerce_decode.dart';
 import 'vendure_commerce_gateway.dart';
 import 'vendure_commerce_intent.dart';
@@ -60,22 +60,22 @@ final class VendureOrder {
         operation: VendureCommerceOperation.orderByCode,
         decode: (payload) => _decodeNullableOrder(payload, 'orderByCode'),
       ),
-      getShippingMethods = VendureCommerceUseCase<List<ShippingMethod>>(
+      getShippingMethods = VendureCommerceUseCase<List<ShippingMethodQuote>>(
         gateway: gateway,
         operation: VendureCommerceOperation.eligibleShippingMethods,
-        decode: (payload) => _decodeList<ShippingMethod>(
+        decode: (payload) => _decodeList<ShippingMethodQuote>(
           payload,
           'eligibleShippingMethods',
-          ShippingMethod.fromWire,
+          ShippingMethodQuote.fromWire,
         ),
       ),
-      getPaymentMethods = VendureCommerceUseCase<List<PaymentMethod>>(
+      getPaymentMethods = VendureCommerceUseCase<List<PaymentMethodQuote>>(
         gateway: gateway,
         operation: VendureCommerceOperation.eligiblePaymentMethods,
-        decode: (payload) => _decodeList<PaymentMethod>(
+        decode: (payload) => _decodeList<PaymentMethodQuote>(
           payload,
           'eligiblePaymentMethods',
-          PaymentMethod.fromWire,
+          PaymentMethodQuote.fromWire,
         ),
       ),
       getNextOrderStates = VendureCommerceUseCase<List<String>>(
@@ -161,10 +161,10 @@ final class VendureOrder {
   final VendureCommerceUseCase<Order> getOrderByCode;
 
   /// Eligible shipping methods.
-  final VendureCommerceUseCase<List<ShippingMethod>> getShippingMethods;
+  final VendureCommerceUseCase<List<ShippingMethodQuote>> getShippingMethods;
 
   /// Eligible payment methods.
-  final VendureCommerceUseCase<List<PaymentMethod>> getPaymentMethods;
+  final VendureCommerceUseCase<List<PaymentMethodQuote>> getPaymentMethods;
 
   /// The states the active order may transition to.
   final VendureCommerceUseCase<List<String>> getNextOrderStates;
@@ -319,12 +319,15 @@ final class VendureOrder {
         return VendureApplied<Order>(value);
       case Err<Order, AppFailure>(:final failure):
         final queue = outbox;
-        // A transport can report "offline" as a timeout or a rate limit as
-        // well as a connection failure; all three are worth replaying.
+        // A connection-level failure, a timeout or a rate limit is worth replaying
+        // later. A NetworkFailure that carries an HTTP status is a server ANSWER
+        // (5xx is mapped to `network` by the transport on purpose, so it is
+        // classified without a body): re-sending a deterministic server error on
+        // every drain is not a retry, it is an infinite loop with a backoff.
         final offline =
-            failure is NetworkFailure ||
             failure is TimeoutFailure ||
-            failure is RateLimitFailure;
+            failure is RateLimitFailure ||
+            (failure is NetworkFailure && failure.statusCode == null);
         if (queueWhenOffline && queue != null && offline) {
           final requestId = await queue.enqueue(intent, context: context);
           return VendureQueued<Order>(requestId);
