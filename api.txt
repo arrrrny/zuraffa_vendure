@@ -44606,6 +44606,10 @@ package:vendure/vendure.dart:
     activeCustomer (method: Future<Result<Customer?, AppFailure>> Function({ZfaContext? context, bool refresh = false}))
     currentUser (method: Future<Result<CurrentUser?, AppFailure>> Function({ZfaContext? context, bool refresh = false}))
     updateProfile (method: Future<Result<Customer, AppFailure>> Function(Map<String, Object?>, {ZfaContext? context}))
+  VendureDrainPush (enum):
+    pushed (enum constant: VendureDrainPush)
+    rejected (enum constant: VendureDrainPush)
+    values (static const getter: List<VendureDrainPush>)
   VendureGraphqlError (class extends Object, final, immutable):
     new (const constructor: VendureGraphqlError Function(String, {Map<String, Object?> extensions = {}, List<Object?> path = []}))
     code (getter: String?)
@@ -44668,7 +44672,7 @@ package:vendure/vendure.dart:
     activeOrder (method: Future<Result<Order?, AppFailure>> Function({ZfaContext? context, bool refresh = false}))
     addVariant (method: Future<VendureOrderOutcome<Order>> Function(String, int, {required ZfaContext context, String? idempotencyKey, bool queueWhenOffline = true}))
     applyCouponCode (method: Future<VendureOrderOutcome<Order>> Function(String, {required ZfaContext context, String? idempotencyKey, bool queueWhenOffline = true}))
-    drainOutbox (method: Future<Result<int, AppFailure>> Function({required ZfaContext context, Duration retryBackoff = Duration(seconds: 30)}))
+    drainOutbox (method: Future<Result<int, AppFailure>> Function({required ZfaContext context, void Function(VendureCommerceIntent, AppFailure)? onRejected, Duration retryBackoff = Duration(seconds: 30)}))
     selectShippingMethod (method: Future<VendureOrderOutcome<Order>> Function(String, {required ZfaContext context, String? idempotencyKey, bool queueWhenOffline = true}))
   VendureOrderOutbox (class extends Object, final):
     new (constructor: VendureOrderOutbox Function({required ZfaSyncOutbox<QueuedOrderMutation, String> outbox}))
@@ -44676,7 +44680,7 @@ package:vendure/vendure.dart:
     outbox (getter: ZfaSyncOutbox<QueuedOrderMutation, String>)
     pendingCount (getter: Future<int>)
     pendingKeys (getter: Future<List<String>>)
-    drain (method: Future<Result<int, AppFailure>> Function({required ZfaContext context, required Future<Result<void, AppFailure>> Function(VendureCommerceIntent) push, Map<String, ZorphyPatch<QueuedOrderMutation>> remotePatches = {}, Duration retryBackoff = Duration(seconds: 30)}))
+    drain (method: Future<Result<int, AppFailure>> Function({required ZfaContext context, required Future<Result<VendureDrainPush, AppFailure>> Function(VendureCommerceIntent) push, Map<String, ZorphyPatch<QueuedOrderMutation>> remotePatches = {}, Duration retryBackoff = Duration(seconds: 30)}))
     enqueue (method: Future<String> Function(VendureCommerceIntent, {required ZfaContext context}))
     onEnqueued (method: void Function() Function(void Function()))
   VendureOrderOutcome (class<T> extends Object, sealed (immediate subtypes: VendureApplied, VendureQueued, VendureRejected))
@@ -45773,6 +45777,7 @@ package:vendure/v8.dart:
   VendureConfig (see above)
   VendureCustomOperations (see above)
   VendureCustomer (see above)
+  VendureDrainPush (see above)
   VendureGraphqlError (see above)
   VendureGraphqlOperation (see above)
   VendureMemoryCredentialProvider (see above)

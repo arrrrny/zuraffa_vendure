@@ -2596,7 +2596,9 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
         context: outboxCtx,
         push: (intent) async {
           pushed.add(intent);
-          return const Ok<void, AppFailure>(null);
+          return const Ok<VendureDrainPush, AppFailure>(
+            VendureDrainPush.pushed,
+          );
         },
       ),
       'drain',
@@ -2618,7 +2620,8 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
     unwrapOk(
       await queue.drain(
         context: outboxCtx,
-        push: (_) async => const Ok<void, AppFailure>(null),
+        push: (_) async =>
+            const Ok<VendureDrainPush, AppFailure>(VendureDrainPush.pushed),
       ),
       'drain again',
     ),
@@ -2639,7 +2642,7 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
       retryBackoff: const Duration(seconds: 30),
       push: (_) async {
         attempts++;
-        return Err<void, AppFailure>(
+        return Err<VendureDrainPush, AppFailure>(
           AppFailure.network(message: 'down', code: 'net'),
         );
       },
@@ -2655,7 +2658,8 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
       await retryQueue.drain(
         context: retryCtx,
         retryBackoff: const Duration(seconds: 30),
-        push: (_) async => const Ok<void, AppFailure>(null),
+        push: (_) async =>
+            const Ok<VendureDrainPush, AppFailure>(VendureDrainPush.pushed),
       ),
       'early',
     ),
@@ -2668,7 +2672,8 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
       await retryQueue.drain(
         context: retryCtx,
         retryBackoff: const Duration(seconds: 30),
-        push: (_) async => const Ok<void, AppFailure>(null),
+        push: (_) async =>
+            const Ok<VendureDrainPush, AppFailure>(VendureDrainPush.pushed),
       ),
       'late',
     ),
@@ -2689,7 +2694,8 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
   final unknownOperation = unwrapErr(
     await badQueue.drain(
       context: retryCtx,
-      push: (_) async => const Ok<void, AppFailure>(null),
+      push: (_) async =>
+          const Ok<VendureDrainPush, AppFailure>(VendureDrainPush.pushed),
     ),
     'unknown operation',
   );
