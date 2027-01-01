@@ -17,7 +17,10 @@ dependencies:
   http: ^1.0.0
   meta: ^1.16.0
   zorphy_annotation: ^3.11.8
-  zuraffa_core: ^8.0.0-dev.72
+  # WORKAROUND(core-dev73-pipeline-swallow): https://github.com/arrrrny/zuraffa/issues/2689 — .workarounds/core-dev73-pipeline-swallow/workaround.md
+  # WORKAROUND(vendure-dev73-pipeline-catchall): https://github.com/arrrrny/zuraffa/issues/2690 — .workarounds/vendure-dev73-pipeline-catchall/workaround.md
+  # Pinned exactly (not ^): zuraffa_core dev.73's ZfaPipeline.run added an `on Object` catch that converts non-HTTP Errors into AppFailure Errs, breaking vendure transport propagation. Back on last-good dev.72 until fixed upstream.
+  zuraffa_core: 8.0.0-dev.72
   # Pinned exactly: the GraphqlPort contract moves between dev builds (dev.45
   # replaced the document helpers with execute/subscribe), so a caret would
   # silently adopt an incompatible port.
