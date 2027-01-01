@@ -31,12 +31,17 @@ final class VendureModule extends ZfaModule {
     SecureCredentialService? credentialStore,
     VendureSessionExpiredCallback? onSessionExpired,
     VendureAuthSession? authSession,
+    GraphqlPort Function(
+      String connectionKey,
+      Future<Map<String, Object?>> Function() connectionParamsProvider,
+    )? subscriptionPortFactory,
   }) => VendureModule._(
     config,
     httpClient,
     credentialStore,
     onSessionExpired,
     authSession,
+    subscriptionPortFactory,
   );
 
   VendureModule._(
@@ -45,6 +50,7 @@ final class VendureModule extends ZfaModule {
     this._credentialStore,
     this._onSessionExpired,
     VendureAuthSession? authSession,
+    this._subscriptionPortFactory,
   ) : authSession = authSession ?? VendureAuthSession();
 
   /// The channel configuration the owned client is built from.
@@ -62,6 +68,13 @@ final class VendureModule extends ZfaModule {
   http.Client? _activeHttpClient;
   bool _ownsHttpClient = false;
   VendureClient? _client;
+
+  /// An injected per-connection subscription port factory; when null, [start]
+  /// builds the default WS transport pool from [config.wsEndpoint].
+  final GraphqlPort Function(
+    String connectionKey,
+    Future<Map<String, Object?>> Function() connectionParamsProvider,
+  )? _subscriptionPortFactory;
 
   /// The client this module owns; only readable once [start] ran.
   VendureClient get client {
@@ -109,26 +122,28 @@ final class VendureModule extends ZfaModule {
       httpClient: httpClient,
       channelInterceptor: VendureChannelInterceptor(config: config),
       sessionInterceptor: session,
-      subscriptionPortFactory: wsEndpoint == null
-          ? null
-          : (
-              String connectionKey,
-              Future<Map<String, Object?>> Function() connectionParamsProvider,
-            ) {
-              // Factory mode: one isolated WsGraphqlTransport per connection
-              // key, each with its own connectionParamsProvider (the client
-              // supplies one that re-reads the live bearer token per key) and
-              // its own immutable context. The client closes these on stop().
-              final transport = WsGraphqlTransport(
-                endpoint: Uri.parse(wsEndpoint),
-                connectionParamsProvider: connectionParamsProvider,
-              );
-              final graphqlModule = GraphqlModule(transport: transport);
-              return PooledSubscriptionPort(
-                graphqlModule.port,
-                graphqlModule.stop,
-              );
-            },
+      subscriptionPortFactory: _subscriptionPortFactory ??
+          (wsEndpoint == null
+              ? null
+              : (
+                  String connectionKey,
+                  Future<Map<String, Object?>> Function()
+                      connectionParamsProvider,
+                ) {
+                  // Factory mode: one isolated WsGraphqlTransport per connection
+                  // key, each with its own connectionParamsProvider (the client
+                  // supplies one that re-reads the live bearer token per key) and
+                  // its own immutable context. The client closes these on stop().
+                  final transport = WsGraphqlTransport(
+                    endpoint: Uri.parse(wsEndpoint),
+                    connectionParamsProvider: connectionParamsProvider,
+                  );
+                  final graphqlModule = GraphqlModule(transport: transport);
+                  return PooledSubscriptionPort(
+                    graphqlModule.port,
+                    graphqlModule.stop,
+                  );
+                }),
     );
     final restored = await session.restore();
     if (restored.errorOrNull != null) {
