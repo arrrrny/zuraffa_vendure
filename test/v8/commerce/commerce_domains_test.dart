@@ -224,6 +224,49 @@ void main() {
       expect(states, <String>['ArrangingPayment']);
     });
 
+    test('shipping and payment quotes decode as the quote entities a real server answers', () async {
+      final client = FakeVendureClient();
+      final ctx = contextOf(client);
+
+      // A real server answers eligibleShippingMethods with ShippingMethodQuote
+      // payloads (id, name, code, description, price, priceWithTax, metadata),
+      // never a full ShippingMethod entity.
+      final shippingQuote = ShippingMethodQuoteMockData.single();
+      client.server.set('eligibleShippingMethods', <Object?>[shippingQuote.toWire()]);
+      final shipping = valueOf(
+        await client.commerce.order.getShippingMethods(
+          intentOf(VendureCommerceOperation.eligibleShippingMethods),
+          ctx,
+        ),
+      );
+      expect(shipping.single.id, shippingQuote.id);
+
+      final paymentQuote = PaymentMethodQuoteMockData.single();
+      client.server.set('eligiblePaymentMethods', <Object?>[paymentQuote.toWire()]);
+      final payment = valueOf(
+        await client.commerce.order.getPaymentMethods(
+          intentOf(VendureCommerceOperation.eligiblePaymentMethods),
+          ctx,
+        ),
+      );
+      expect(payment.single.id, paymentQuote.id);
+
+      // Negative control: a full ShippingMethod wire is NOT what this field
+      // returns, so the strict quote decoder must reject it with a boundary
+      // error rather than shell the missing entity fields.
+      client.server.set(
+        'eligibleShippingMethods',
+        <Object?>[ShippingMethodMockData.single().toWire()],
+      );
+      final failure = failureOf(
+        await client.commerce.order.getShippingMethods(
+          intentOf(VendureCommerceOperation.eligibleShippingMethods),
+          ctx,
+        ),
+      );
+      expect(failure.code, 'vendure.boundary');
+    });
+
     test('every order mutation decodes and caches the order', () async {
       final client = FakeVendureClient();
       final order = VendureFixtures.order();
