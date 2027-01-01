@@ -151,6 +151,8 @@ final class VendureCommerce {
       auth: VendureAuth(
         gateway: gateway,
         currentUsers: currentUsers,
+        customerStore: customers,
+        orderStore: orders,
         session: resolvedSession,
       ),
       catalog: VendureCatalog(
