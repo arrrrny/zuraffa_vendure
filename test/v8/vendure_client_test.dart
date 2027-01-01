@@ -1198,6 +1198,123 @@ void main() {
       },
     );
 
+    test('factory mode: an unlistened subscribe holds no count, a listened '
+        'subscription counts once, and cancel releases it', () async {
+      final factory = _KeyedRecordingFactory();
+      final built = _build(
+        MockClient((request) async => http.Response('', 200)),
+        subscriptionPortFactory: factory.call,
+      );
+      addTearDown(() => built.client.dispose());
+
+      // subscribe() without listening: the transport exists but nothing is
+      // counted yet (issue #135: the old code incremented here, before any
+      // downstream listened, and never counted an abandoned stream down).
+      final stream = _subscribeOk(built.client, _context);
+      expect(
+        built.client.activeSubscriptionCount,
+        0,
+        reason: 'a stream that is never listened must not hold a count',
+      );
+
+      final sub = stream.listen((_) {});
+      expect(
+        built.client.activeSubscriptionCount,
+        1,
+        reason: 'a listened subscription counts once',
+      );
+
+      await sub.cancel();
+      await Future<void>.delayed(Duration.zero);
+      expect(
+        built.client.activeSubscriptionCount,
+        0,
+        reason: 'cancelling releases the count',
+      );
+    });
+
+    test('factory mode: two listened subscriptions on one key count two and '
+        'release one at a time', () async {
+      final factory = _KeyedRecordingFactory();
+      final built = _build(
+        MockClient((request) async => http.Response('', 200)),
+        subscriptionPortFactory: factory.call,
+      );
+      addTearDown(() => built.client.dispose());
+
+      final first = _subscribeOk(built.client, _context).listen((_) {});
+      final second = _subscribeOk(built.client, _context).listen((_) {});
+      expect(
+        factory.ports.length,
+        1,
+        reason: 'one connection key shares one pooled transport',
+      );
+      expect(built.client.activeSubscriptionCount, 2);
+
+      await first.cancel();
+      await Future<void>.delayed(Duration.zero);
+      expect(
+        built.client.activeSubscriptionCount,
+        1,
+        reason: 'cancelling one of two leaves the other counted',
+      );
+
+      await second.cancel();
+      await Future<void>.delayed(Duration.zero);
+      expect(
+        built.client.activeSubscriptionCount,
+        0,
+        reason: 'cancelling the last one releases the count',
+      );
+    });
+
+    test('single-port: dispose clears the recorded context so a later '
+        'different-key subscribe is accepted instead of refused', () async {
+      final port = _RecordingSubscriptionPort();
+      final built = _build(
+        MockClient((request) async => http.Response('', 200)),
+        subscriptionPort: port,
+      );
+
+      await built.client
+          .subscribe(
+            GraphqlOperation<Map<String, Object?>, bool>(
+              document: 'subscription { ok }',
+              decodeData: (data) => BoundaryOk(data['ok'] as bool),
+            ),
+            context: _context,
+          )
+          .toList();
+      expect(built.client.activeSubscriptionCount, 1);
+
+      await built.client.dispose();
+      expect(
+        built.client.activeSubscriptionCount,
+        0,
+        reason: 'dispose clears the single-port context',
+      );
+
+      // A different market on the same shared channel must now be accepted
+      // instead of refused with subscription_channel_conflict (issue #135:
+      // the old dispose left _singlePortKey/_singlePortContext set).
+      final after = await built.client
+          .subscribe(
+            GraphqlOperation<Map<String, Object?>, bool>(
+              document: 'subscription { ok }',
+              decodeData: (data) => BoundaryOk(data['ok'] as bool),
+            ),
+            context: ZfaContext.root(market: _america),
+          )
+          .toList();
+      expect(after, isNotEmpty);
+      expect(
+        after.single.errorOrNull,
+        isNull,
+        reason:
+            'after dispose the different market must not be refused '
+            'with subscription_channel_conflict',
+      );
+    });
     // Issue #132: a malformed GraphQL error envelope — a non-list `path` or a
     // non-string `extensions.code` — must arrive as a typed Err, never as a
     // raw cast exception out of `execute`. Each test below is RED on the

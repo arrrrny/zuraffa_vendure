@@ -199,7 +199,6 @@ final class VendureClient implements GraphqlPort {
         );
         _pool[key] = entry;
       }
-      entry.activeCount++;
       final source = entry.port.subscribe(
         enriched,
         variables: mergedVariables,
@@ -650,14 +649,23 @@ final class VendureClient implements GraphqlPort {
     ].join('\u0001');
   }
 
-  /// Wraps [source] so the pooled entry's active count decrements exactly once
-  /// when the subscription completes, errors, or the downstream cancels it.
+  /// Wraps [source] so the pooled entry's active count increments exactly once
+  /// when the downstream starts listening and decrements exactly once when the
+  /// subscription completes, errors, or the downstream cancels it. A stream
+  /// that is never listened holds no count.
   Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
   _decrementing<TData>(
     Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>> source,
     _PooledSubscription entry,
   ) {
+    var listened = false;
     var counted = false;
+    void listenOnce() {
+      if (listened) return;
+      listened = true;
+      entry.activeCount++;
+    }
+
     void decrement() {
       if (counted) return;
       counted = true;
@@ -672,6 +680,7 @@ final class VendureClient implements GraphqlPort {
     controller =
         StreamController<Result<GraphqlResponseEnvelope<TData>, AppFailure>>(
           onListen: () {
+            listenOnce();
             sub = source.listen(
               controller.add,
               onError: (Object error, StackTrace stackTrace) {
@@ -707,6 +716,8 @@ final class VendureClient implements GraphqlPort {
   Future<void> dispose() async {
     final entries = _pool.values.toList();
     _pool.clear();
+    _singlePortKey = null;
+    _singlePortContext = null;
     Object? firstError;
     for (final entry in entries) {
       try {
@@ -722,8 +733,9 @@ final class VendureClient implements GraphqlPort {
     if (firstError != null) throw firstError;
   }
 
-  /// The number of live pooled subscriptions (factory mode), or 1 while a
-  /// single-port context is recorded, else 0. Diagnostic for teardown tests.
+  /// The number of live pooled subscriptions (factory mode, counted once a
+  /// consumer listens), or 1 while a single-port context is recorded, else 0.
+  /// Diagnostic for teardown tests.
   int get activeSubscriptionCount {
     var count = _pool.values.fold<int>(0, (sum, e) => sum + e.activeCount);
     if (_singlePortContext != null) count++;
