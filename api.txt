@@ -45844,9 +45844,10 @@ package:zuraffa_core/src/durable/observability/zfa_flight_recorder.dart (^8.0.0-
   ZfaFlightRecorder (referenced)
 package:zuraffa_core/src/durable/store/zfa_store.dart (^8.0.0-dev.72):
   ZfaStore (referenced)
-  ZfaWatch (referenced)
 package:zuraffa_core/src/durable/store/zfa_type_registry.dart (^8.0.0-dev.72):
   ZfaTypeRegistry (referenced)
+package:zuraffa_core/src/durable/store/zfa_watch.dart (^8.0.0-dev.72):
+  ZfaWatch (referenced)
 package:zuraffa_core/src/durable/sync/zfa_sync_outbox.dart (^8.0.0-dev.72):
   InMemoryOutboxStorage (referenced)
   ZfaOutboxStorage (referenced)
