@@ -44623,7 +44623,7 @@ package:vendure/vendure.dart:
     read (method: Future<Result<String?, AppFailure>> Function(String))
     write (method: Future<Result<void, AppFailure>> Function(String, String))
   VendureModule (class extends ZfaModule, final):
-    new (constructor: VendureModule Function({VendureAuthSession? authSession, required VendureConfig config, SecureCredentialService? credentialStore, Client? httpClient, Future<void> Function(VendureSessionState)? onSessionExpired}))
+    new (constructor: VendureModule Function({VendureAuthSession? authSession, required VendureConfig config, SecureCredentialService? credentialStore, Client? httpClient, Future<void> Function(VendureSessionState)? onSessionExpired, GraphqlPort Function(String, Future<Map<String, Object?>> Function())? subscriptionPortFactory}))
     authSession (getter: VendureAuthSession)
     client (getter: VendureClient)
     config (getter: VendureConfig)
