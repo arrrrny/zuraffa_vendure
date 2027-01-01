@@ -1660,7 +1660,12 @@ Future<String?> req08AuthCustomerAndPolicyFacades() async {
     'id': 'u1',
     'identifier': 'a@b.c',
     'channels': [
-      {'id': 'c1', 'token': 't1', 'code': 'default', 'permissions': <Object?>[]},
+      {
+        'id': 'c1',
+        'token': 't1',
+        'code': 'default',
+        'permissions': <Object?>[],
+      },
     ],
   });
   expectEq(
