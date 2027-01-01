@@ -153,7 +153,10 @@ void main() {
     });
 
     test('resetPassword spreads only types the shop schema defines', () {
-      expect(resetPasswordMutation, contains('... on PasswordValidationError {'));
+      expect(
+        resetPasswordMutation,
+        contains('... on PasswordValidationError {'),
+      );
       expect(
         resetPasswordMutation,
         isNot(contains('PasswordValidationFailedError')),
