@@ -294,9 +294,21 @@ final class VendureClient implements GraphqlPort {
     VendureResponse response,
   ) {
     if (response.data.isEmpty && response.errors.isNotEmpty) {
-      return Err<GraphqlResponseEnvelope<TData>, AppFailure>(
-        _failureFor(response),
-      );
+      // Covered here rather than in the decodeData try below so a _failureFor
+      // Error maps to the classified-envelope failure without swallowing a
+      // throwing decodeData, which must still propagate (#112 guardrail).
+      try {
+        return Err<GraphqlResponseEnvelope<TData>, AppFailure>(
+          _failureFor(response),
+        );
+      } on Object catch (error, stackTrace) {
+        return Err<GraphqlResponseEnvelope<TData>, AppFailure>(
+          AppFailure.from(
+            StateError('Vendure envelope could not be classified: $error'),
+            stackTrace,
+          ),
+        );
+      }
     }
     try {
       final decoded = operation.decodeData(response.data);
@@ -405,7 +417,16 @@ final class VendureClient implements GraphqlPort {
         AppFailure.network(message: '$error', requestUri: uri),
       );
     }
-    return _read(response);
+    try {
+      return _read(response);
+    } on Object catch (error, stackTrace) {
+      return Err<VendureResponse, AppFailure>(
+        AppFailure.from(
+          StateError('Vendure response could not be read: $error'),
+          stackTrace,
+        ),
+      );
+    }
   }
 
   /// Races the in-flight request against [context]'s cancellation.
@@ -487,21 +508,58 @@ final class VendureClient implements GraphqlPort {
     final envelope = <String, Object?>{
       for (final entry in decoded.entries) entry.key.toString(): entry.value,
     };
-    final errors = <VendureGraphqlError>[
-      for (final error in (envelope['errors'] as List?) ?? const <Object?>[])
-        if (error is Map)
-          VendureGraphqlError(
-            error['message']?.toString() ?? 'unknown GraphQL error',
-            path:
-                (error['path'] as List?)?.cast<Object?>() ?? const <Object?>[],
-            extensions: error['extensions'] is Map
-                ? <String, Object?>{
-                    for (final entry in (error['extensions'] as Map).entries)
-                      entry.key.toString(): entry.value,
-                  }
-                : const <String, Object?>{},
+    final rawErrors = envelope['errors'];
+    if (rawErrors != null && rawErrors is! List) {
+      return Err<VendureResponse, AppFailure>(
+        AppFailure.boundaryViolation(
+          message: 'Vendure answered a non-list errors envelope (HTTP $status)',
+          violations: <FieldViolation>[
+            FieldViolation(
+              path: '/errors',
+              expected: 'a JSON array',
+              actual: rawErrors.runtimeType.toString(),
+            ),
+          ],
+          code: '$status',
+        ),
+      );
+    }
+    final rawErrorList = rawErrors as List? ?? const <Object?>[];
+    final errors = <VendureGraphqlError>[];
+    for (var index = 0; index < rawErrorList.length; index++) {
+      final error = rawErrorList[index];
+      if (error is! Map) {
+        return Err<VendureResponse, AppFailure>(
+          AppFailure.boundaryViolation(
+            message:
+                'Vendure answered a non-object errors[$index] entry '
+                '(HTTP $status)',
+            violations: <FieldViolation>[
+              FieldViolation(
+                path: '/errors[$index]',
+                expected: 'a JSON object',
+                actual: error.runtimeType.toString(),
+              ),
+            ],
+            code: '$status',
           ),
-    ];
+        );
+      }
+      errors.add(
+        VendureGraphqlError(
+          error['message']?.toString() ?? 'unknown GraphQL error',
+          path: error['path'] is List
+              ? (error['path'] as List).cast<Object?>()
+              : const <Object?>[],
+          extensions: error['extensions'] is Map
+              ? <String, Object?>{
+                  for (final entry in (error['extensions'] as Map).entries)
+                    entry.key.toString(): entry.value,
+                }
+              : const <String, Object?>{},
+        ),
+      );
+    }
     final rawData = envelope['data'];
     final data = rawData is Map
         ? <String, Object?>{
