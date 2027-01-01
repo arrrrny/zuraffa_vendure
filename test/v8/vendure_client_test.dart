@@ -1123,5 +1123,29 @@ void main() {
       expect(result.errorOrNull, isA<UnauthenticatedFailure>());
       expect(result.errorOrNull!.code, 'UNAUTHENTICATED');
     });
+
+    test('multi-error envelope: the FIRST error carrying a code wins — a later '
+        'UNAUTHENTICATED does not override an earlier FORBIDDEN', () async {
+      final built = _build(
+        MockClient(
+          (request) async => http.Response(
+            '{"errors": [{"message": "first",'
+            ' "extensions": {"code": "FORBIDDEN"}},'
+            ' {"message": "second",'
+            ' "extensions": {"code": "UNAUTHENTICATED"}}]}',
+            200,
+          ),
+        ),
+      );
+
+      final result = await built.client.query<bool>(
+        'query { ok }',
+        context: _context,
+        parse: (data) => data['ok'] as bool,
+      );
+
+      expect(result.errorOrNull, isA<PolicyDeniedFailure>());
+      expect(result.errorOrNull!.code, 'FORBIDDEN');
+    });
   });
 }
