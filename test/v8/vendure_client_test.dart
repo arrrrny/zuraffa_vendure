@@ -872,6 +872,89 @@ void main() {
       },
     );
 
+    // Issue #112: malformed GraphQL envelopes must not escape VendureClient.execute
+    // as a raw TypeError. These three pin the fixed shapes (red on the unfixed
+    // tree, passing once vendure_exchange.dart's `code` getter and
+    // vendure_client.dart's _read/_decode/_send guards land).
+    test('K24: a string errors envelope is a typed boundary failure', () async {
+      final built = _build(
+        MockClient(
+          (request) async => http.Response('{"data":{},"errors":"oops"}', 200),
+        ),
+      );
+
+      final result = await built.client.query<bool>(
+        'query { ok }',
+        context: _context,
+        parse: (data) => data['ok'] as bool,
+      );
+
+      final failure = result.errorOrNull!;
+      expect(failure, isA<BoundaryViolationFailure>());
+      expect(failure.code, '200');
+    });
+
+    test('K25: a string path inside an error entry is tolerated', () async {
+      final built = _build(
+        MockClient(
+          (request) async => http.Response(
+            '{"data":{},"errors":[{"message":"m","path":"activeOrder"}]}',
+            200,
+          ),
+        ),
+      );
+
+      final result = await built.client.query<bool>(
+        'query { ok }',
+        context: _context,
+        parse: (data) => data['ok'] as bool,
+      );
+
+      // The string path is tolerated (becomes []), and the error is still
+      // classified from its message — never a thrown TypeError. The message is
+      // exactly 'm': the unfixed tree surfaces the internal cast artifact
+      // (which happens to contain 'm' inside "dynamic"), so exact equality is
+      // what makes this a true red-green.
+      final failure = result.errorOrNull!;
+      expect(failure.message, 'm');
+      expect(failure, isA<UnexpectedFailure>());
+    });
+
+    test('K26: a non-string extensions.code is ignored', () async {
+      // The getter itself must be total: an int code yields null, not a
+      // TypeError. Direct call — on the unfixed tree the cast throws here
+      // (the genuine red for the `code` getter, acceptance item 2).
+      expect(
+        VendureGraphqlError(
+          'probe',
+          extensions: const <String, Object?>{'code': 42},
+        ).code,
+        isNull,
+      );
+
+      final built = _build(
+        MockClient(
+          (request) async => http.Response(
+            '{"data":{},"errors":[{"message":"m","extensions":{"code":42}}]}',
+            200,
+          ),
+        ),
+      );
+
+      final result = await built.client.query<bool>(
+        'query { ok }',
+        context: _context,
+        parse: (data) => data['ok'] as bool,
+      );
+
+      final failure = result.errorOrNull!;
+      expect(failure, isA<UnexpectedFailure>());
+      // The int code is ignored (the getter returns null), so this is the
+      // `_ =>` branch — never code '42'.
+      expect(failure.code, isNull);
+      expect(failure.code, isNot('42'));
+    });
+
     test('single-port: same channel but a different market is refused, not rebound', () async {
       final port = _RecordingSubscriptionPort();
       final built = _build(
