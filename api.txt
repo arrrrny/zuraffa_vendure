@@ -45686,6 +45686,7 @@ package:vendure/testing.dart:
     clear (method: void Function())
     get (method: Object? Function(String))
     handle (method: Map<String, Object?> Function(FakeGraphqlCall))
+    seedNull (method: void Function(String))
     set (method: void Function(String, Object?))
   VendureFixtures (class extends Object, final):
     address (static method: Address Function({int seed = 0}))
