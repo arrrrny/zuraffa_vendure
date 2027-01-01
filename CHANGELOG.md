@@ -54,6 +54,7 @@ feat(store): ZfaTypeRegistry, ZfaStore & ZorphyField-typed ZfaQuery<T> (#2156)
 Zuraffa 8.0.0-dev.45: zorphy ^3.9.5, zuraffa_core ^8.0.0-dev.45
 
 ## Unreleased
+- Align the `zuraffa_core` floor to 8.0.0-dev.74 — the fresh-resolve version (dev.74 reverts the dev.73 pipeline Error-normalization per zuraffa_core #2689, so the #90 transport-Error propagation test stays green) — and regenerate `api.txt` (`ZfaWatch` moves to `zfa_watch.dart`).
 - v8 port alignment (issue #35): `VendureClient` and `FakeGraphqlPort`
   implement `zuraffa_graphql`'s `GraphqlPort` (`execute` / `subscribe` over a
   `GraphqlOperation`, answering a `GraphqlResponseEnvelope<T>`),
