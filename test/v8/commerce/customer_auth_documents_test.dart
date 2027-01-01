@@ -151,5 +151,14 @@ void main() {
         isA<UnauthenticatedFailure>(),
       );
     });
+
+    test('resetPassword spreads only types the shop schema defines', () {
+      expect(resetPasswordMutation, contains('... on PasswordValidationError {'));
+      expect(
+        resetPasswordMutation,
+        isNot(contains('PasswordValidationFailedError')),
+      );
+      expect(resetPasswordMutation, contains('... on CurrentUser {'));
+    });
   });
 }
