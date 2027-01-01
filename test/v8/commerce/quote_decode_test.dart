@@ -1,6 +1,6 @@
 import 'package:test/test.dart';
 import 'package:vendure/testing.dart';
-import 'package:vendure/vendure.dart' hide GraphqlOperation;
+import 'package:vendure/vendure.dart';
 import 'package:zuraffa_core/runtime.dart';
 
 ZfaContext contextOf(FakeVendureClient client) =>
