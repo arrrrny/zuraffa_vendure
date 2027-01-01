@@ -915,10 +915,9 @@ void main() {
 
       final result = await client.outbox.drain(
         context: contextOf(client),
-        push: (_) async =>
-            Err<VendureDrainPush, AppFailure>(
-              AppFailure.network(message: 'still offline'),
-            ),
+        push: (_) async => Err<VendureDrainPush, AppFailure>(
+          AppFailure.network(message: 'still offline'),
+        ),
       );
 
       expect(result, isA<Err<int, AppFailure>>());
@@ -996,52 +995,45 @@ void main() {
       },
     );
 
-    test(
-      'a rejected first entry does not block the ones behind it',
-      () async {
-        final client = FakeVendureClient();
-        client.goOffline();
+    test('a rejected first entry does not block the ones behind it', () async {
+      final client = FakeVendureClient();
+      client.goOffline();
 
-        await client.commerce.order.addVariant(
-          'variant-1',
-          1,
-          context: contextOf(client),
-          idempotencyKey: 'k-rejected',
-        );
-        await client.commerce.order.addVariant(
-          'variant-2',
-          1,
-          context: contextOf(client),
-          idempotencyKey: 'k-ok',
-        );
-        expect(await client.outbox.pendingCount, 2);
+      await client.commerce.order.addVariant(
+        'variant-1',
+        1,
+        context: contextOf(client),
+        idempotencyKey: 'k-rejected',
+      );
+      await client.commerce.order.addVariant(
+        'variant-2',
+        1,
+        context: contextOf(client),
+        idempotencyKey: 'k-ok',
+      );
+      expect(await client.outbox.pendingCount, 2);
 
-        client.goOnline();
-        client.port.enqueue(
-          'addItemToOrder',
-          <String, Object?>{
-            'addItemToOrder': VendureFixtures.errorUnion(
-              'NegativeQuantityError',
-              errorCode: 'NEGATIVE_QUANTITY_ERROR',
-            ),
-          },
-        );
-        client.port.enqueue(
-          'addItemToOrder',
-          <String, Object?>{'addItemToOrder': VendureFixtures.orderWire()},
-        );
+      client.goOnline();
+      client.port.enqueue('addItemToOrder', <String, Object?>{
+        'addItemToOrder': VendureFixtures.errorUnion(
+          'NegativeQuantityError',
+          errorCode: 'NEGATIVE_QUANTITY_ERROR',
+        ),
+      });
+      client.port.enqueue('addItemToOrder', <String, Object?>{
+        'addItemToOrder': VendureFixtures.orderWire(),
+      });
 
-        final rejected = <(VendureCommerceIntent, AppFailure)>[];
-        final result = await client.commerce.order.drainOutbox(
-          context: contextOf(client),
-          onRejected: (intent, failure) => rejected.add((intent, failure)),
-        );
+      final rejected = <(VendureCommerceIntent, AppFailure)>[];
+      final result = await client.commerce.order.drainOutbox(
+        context: contextOf(client),
+        onRejected: (intent, failure) => rejected.add((intent, failure)),
+      );
 
-        expect(valueOf(result), 1);
-        expect(await client.outbox.pendingCount, 0);
-        expect(rejected, hasLength(1));
-        expect(rejected.single.$2.code, 'NEGATIVE_QUANTITY_ERROR');
-      },
-    );
+      expect(valueOf(result), 1);
+      expect(await client.outbox.pendingCount, 0);
+      expect(rejected, hasLength(1));
+      expect(rejected.single.$2.code, 'NEGATIVE_QUANTITY_ERROR');
+    });
   });
 }
