@@ -610,9 +610,10 @@ void main() {
         credentialStore: VendureMemoryCredentialProvider(<String, String>{
           'vendure.authToken': 'persisted',
         }),
-        subscriptionPortFactory: (String key, Future<Map<String, Object?>> Function()
-            provider) =>
-            _throwingClosePort(),
+        subscriptionPortFactory: (
+          String key,
+          Future<Map<String, Object?>> Function() provider,
+        ) => _throwingClosePort(),
       );
       await module.start(ZfaContext.root());
 
@@ -625,33 +626,41 @@ void main() {
       await module.stop();
 
       expect(() => module.client, throwsStateError);
-      expect(spy.closed, isTrue, reason: 'stop() must release the active client '
-          'even when dispose() throws (issue #133)');
-    });
-
-    test('stop: a second stop after a throwing close completes without throwing',
-        () async {
-      final spy = _CloseTrackingClient();
-      final module = VendureModule(
-        config: _config,
-        httpClient: spy,
-        credentialStore: VendureMemoryCredentialProvider(<String, String>{
-          'vendure.authToken': 'persisted',
-        }),
-        subscriptionPortFactory: (String key, Future<Map<String, Object?>> Function()
-            provider) =>
-            _throwingClosePort(),
+      expect(
+        spy.closed,
+        isTrue,
+        reason:
+            'stop() must release the active client '
+            'even when dispose() throws (issue #133)',
       );
-      await module.start(ZfaContext.root());
-      _subscribeOk(module.client, _context);
-      await Future<void>.delayed(const Duration(milliseconds: 500));
-
-      await module.stop(); // throws on the unfixed tree
-      await module.stop(); // idempotent: must complete without throwing
-
-      expect(() => module.client, throwsStateError);
-      expect(spy.closed, isTrue);
     });
+
+    test(
+      'stop: a second stop after a throwing close completes without throwing',
+      () async {
+        final spy = _CloseTrackingClient();
+        final module = VendureModule(
+          config: _config,
+          httpClient: spy,
+          credentialStore: VendureMemoryCredentialProvider(<String, String>{
+            'vendure.authToken': 'persisted',
+          }),
+          subscriptionPortFactory: (
+            String key,
+            Future<Map<String, Object?>> Function() provider,
+          ) => _throwingClosePort(),
+        );
+        await module.start(ZfaContext.root());
+        _subscribeOk(module.client, _context);
+        await Future<void>.delayed(const Duration(milliseconds: 500));
+
+        await module.stop(); // throws on the unfixed tree
+        await module.stop(); // idempotent: must complete without throwing
+
+        expect(() => module.client, throwsStateError);
+        expect(spy.closed, isTrue);
+      },
+    );
 
     test('start: a failed restore returns the Err and releases the client even '
         'when disposal is involved', () async {
@@ -660,9 +669,10 @@ void main() {
         config: _config,
         httpClient: spy,
         credentialStore: _FailingReadCredentialStore(),
-        subscriptionPortFactory: (String key, Future<Map<String, Object?>> Function()
-            provider) =>
-            _throwingClosePort(),
+        subscriptionPortFactory: (
+          String key,
+          Future<Map<String, Object?>> Function() provider,
+        ) => _throwingClosePort(),
       );
 
       final restored = await module.start(ZfaContext.root());
@@ -671,8 +681,13 @@ void main() {
       expect(() => module.client, throwsStateError);
       // The failed-restore cleanup must release the active client instead of
       // leaking it (issue #133).
-      expect(spy.closed, isTrue, reason: 'a failed start must release the active '
-          'client even when dispose() throws (issue #133)');
+      expect(
+        spy.closed,
+        isTrue,
+        reason:
+            'a failed start must release the active '
+            'client even when dispose() throws (issue #133)',
+      );
     });
   });
 }
@@ -696,9 +711,8 @@ class _CloseTrackingClient extends http.BaseClient {
 /// test/v8/vendure_client_test.dart:53-92.
 class _StaticPort implements GraphqlPort {
   @override
-  Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>> subscribe<
-      TVariables,
-      TData>(
+  Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
+  subscribe<TVariables, TData>(
     GraphqlOperation<TVariables, TData> operation, {
     TVariables? variables,
     required ZfaContext context,
@@ -706,27 +720,25 @@ class _StaticPort implements GraphqlPort {
     final decoded = operation.decodeData(<String, Object?>{'ok': true});
     return switch (decoded) {
       BoundaryOk<TData>(:final value) => Stream.value(
-          Ok<GraphqlResponseEnvelope<TData>, AppFailure>(
-            GraphqlResponseEnvelope<TData>(data: value),
-          ),
+        Ok<GraphqlResponseEnvelope<TData>, AppFailure>(
+          GraphqlResponseEnvelope<TData>(data: value),
         ),
+      ),
       BoundaryErr<TData>() => Stream.value(
-          Err<GraphqlResponseEnvelope<TData>, AppFailure>(
-            AppFailure.unexpected(message: 'decode failed'),
-          ),
+        Err<GraphqlResponseEnvelope<TData>, AppFailure>(
+          AppFailure.unexpected(message: 'decode failed'),
         ),
+      ),
     };
   }
 
   @override
-  Future<Result<GraphqlResponseEnvelope<TData>, AppFailure>> execute<
-      TVariables,
-      TData>(
+  Future<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
+  execute<TVariables, TData>(
     GraphqlOperation<TVariables, TData> operation, {
     TVariables? variables,
     required ZfaContext context,
-  }) async =>
-      throw UnsupportedError('execute is not the port under test');
+  }) async => throw UnsupportedError('execute is not the port under test');
 }
 
 /// A pooled subscription port whose close throws a [StateError], mirroring the
@@ -750,5 +762,3 @@ void _subscribeOk(VendureClient client, ZfaContext context) {
       )
       .listen((_) {});
 }
-
-
