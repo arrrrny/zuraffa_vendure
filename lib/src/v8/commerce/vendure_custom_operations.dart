@@ -7,7 +7,7 @@ import 'vendure_commerce_operation.dart';
 import 'vendure_commerce_usecase.dart';
 
 /// The typed escape hatch: a consumer's own generated
-/// [GraphqlOperation] runs through the same gateway, middleware and
+/// [VendureGraphqlOperation] runs through the same gateway, middleware and
 /// failure mapping as every built-in operation.
 ///
 /// This is the one surface where the document is the caller's: the SDK
@@ -22,7 +22,7 @@ final class VendureCustomOperations {
 
   /// Runs a consumer-authored query.
   Future<Result<D, AppFailure>> query<V, D>(
-    GraphqlOperation<V, D> operation,
+    VendureGraphqlOperation<V, D> operation,
     ZfaContext context, {
     String? idempotencyKey,
   }) => _run(
@@ -34,7 +34,7 @@ final class VendureCustomOperations {
 
   /// Runs a consumer-authored mutation.
   Future<Result<D, AppFailure>> mutate<V, D>(
-    GraphqlOperation<V, D> operation,
+    VendureGraphqlOperation<V, D> operation,
     ZfaContext context, {
     String? idempotencyKey,
   }) => _run(
@@ -45,7 +45,7 @@ final class VendureCustomOperations {
   );
 
   Future<Result<D, AppFailure>> _run<V, D>(
-    GraphqlOperation<V, D> operation,
+    VendureGraphqlOperation<V, D> operation,
     ZfaContext context, {
     required VendureCommerceKind kind,
     String? idempotencyKey,
