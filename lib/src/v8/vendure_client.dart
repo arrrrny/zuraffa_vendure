@@ -590,6 +590,7 @@ final class VendureClient implements GraphqlPort {
       listened = true;
       entry.activeCount++;
     }
+
     void decrement() {
       if (counted) return;
       counted = true;
