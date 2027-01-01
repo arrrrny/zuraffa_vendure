@@ -44621,7 +44621,7 @@ package:vendure/vendure.dart:
     read (method: Future<Result<String?, AppFailure>> Function(String))
     write (method: Future<Result<void, AppFailure>> Function(String, String))
   VendureModule (class extends ZfaModule, final):
-    new (constructor: VendureModule Function({VendureAuthSession? authSession, required VendureConfig config, SecureCredentialService? credentialStore, Client? httpClient, Future<void> Function(VendureSessionState)? onSessionExpired}))
+    new (constructor: VendureModule Function({VendureAuthSession? authSession, required VendureConfig config, SecureCredentialService? credentialStore, Client? httpClient, Future<void> Function(VendureSessionState)? onSessionExpired, GraphqlPort Function(String, Future<Map<String, Object?>> Function())? subscriptionPortFactory}))
     authSession (getter: VendureAuthSession)
     client (getter: VendureClient)
     config (getter: VendureConfig)
@@ -45844,9 +45844,10 @@ package:zuraffa_core/src/durable/observability/zfa_flight_recorder.dart (^8.0.0-
   ZfaFlightRecorder (referenced)
 package:zuraffa_core/src/durable/store/zfa_store.dart (^8.0.0-dev.72):
   ZfaStore (referenced)
-  ZfaWatch (referenced)
 package:zuraffa_core/src/durable/store/zfa_type_registry.dart (^8.0.0-dev.72):
   ZfaTypeRegistry (referenced)
+package:zuraffa_core/src/durable/store/zfa_watch.dart (^8.0.0-dev.72):
+  ZfaWatch (referenced)
 package:zuraffa_core/src/durable/sync/zfa_sync_outbox.dart (^8.0.0-dev.72):
   InMemoryOutboxStorage (referenced)
   ZfaOutboxStorage (referenced)
