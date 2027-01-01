@@ -66,8 +66,14 @@ final class VendureGraphqlError {
   /// Vendor extensions (`code`, `exception`, …).
   final Map<String, Object?> extensions;
 
-  /// The Vendure/GraphQL error code, when the server sent one.
-  String? get code => extensions['code'] as String?;
+  /// The Vendure/GraphQL error code, when the server sent one as a String.
+  ///
+  /// A non-string value (e.g. a numeric code from a lenient proxy) is not a
+  /// code: it yields null instead of throwing a raw cast exception (#132).
+  String? get code {
+    final code = extensions['code'];
+    return code is String ? code : null;
+  }
 
   @override
   String toString() =>

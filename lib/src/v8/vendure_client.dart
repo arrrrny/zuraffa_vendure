@@ -344,18 +344,27 @@ final class VendureClient implements GraphqlPort {
 
   /// Maps a GraphQL error envelope onto the v8 failure vocabulary.
   AppFailure _failureFor(VendureResponse response) {
-    final first = response.errors.first;
     final message = response.errors.map((error) => error.message).join('; ');
-    return switch (first.code) {
+    // The first error that carries a code decides the classification: a first
+    // error without one must not hide a later UNAUTHENTICATED/FORBIDDEN (#132).
+    String? code;
+    for (final error in response.errors) {
+      final candidate = error.code;
+      if (candidate != null) {
+        code = candidate;
+        break;
+      }
+    }
+    return switch (code) {
       'UNAUTHENTICATED' => AppFailure.unauthenticated(
         message: message,
-        code: first.code,
+        code: code,
       ),
       'FORBIDDEN' => AppFailure.policyDenied(
         message: message,
-        code: first.code,
+        code: code,
       ),
-      _ => AppFailure.unexpected(message: message, code: first.code),
+      _ => AppFailure.unexpected(message: message, code: code),
     };
   }
 
@@ -493,7 +502,9 @@ final class VendureClient implements GraphqlPort {
           VendureGraphqlError(
             error['message']?.toString() ?? 'unknown GraphQL error',
             path:
-                (error['path'] as List?)?.cast<Object?>() ?? const <Object?>[],
+                error['path'] is List
+                    ? (error['path'] as List).cast<Object?>()
+                    : const <Object?>[],
             extensions: error['extensions'] is Map
                 ? <String, Object?>{
                     for (final entry in (error['extensions'] as Map).entries)
