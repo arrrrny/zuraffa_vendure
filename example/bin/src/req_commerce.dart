@@ -2294,7 +2294,7 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
     <String>['ArrangingPayment', 'Cancelled'],
   );
   client.server.set('eligibleShippingMethods', <Object?>[
-    ShippingMethodMockData.single().toWire(),
+    ShippingMethodQuoteMockData.single().toWire(),
   ]);
   expectEq(
     unwrapOk(
@@ -2304,10 +2304,10 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
       ),
       'shipping',
     ).single.id,
-    ShippingMethodMockData.single().id,
+    ShippingMethodQuoteMockData.single().id,
   );
   client.server.set('eligiblePaymentMethods', <Object?>[
-    PaymentMethodMockData.single().toWire(),
+    PaymentMethodQuoteMockData.single().toWire(),
   ]);
   expectEq(
     unwrapOk(
@@ -2317,7 +2317,7 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
       ),
       'payment',
     ).single.id,
-    PaymentMethodMockData.single().id,
+    PaymentMethodQuoteMockData.single().id,
   );
   client.server.set('orderByCode', VendureFixtures.orderWire(seed: 7));
   expectEq(

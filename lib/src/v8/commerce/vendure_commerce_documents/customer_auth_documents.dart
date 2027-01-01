@@ -202,7 +202,7 @@ mutation RequestUpdateCustomerEmailAddress($password: String!, $newEmailAddress:
 const String resetPasswordMutation = r'''
 mutation ResetPassword($token: String!, $password: String!) {
   resetPassword(token: $token, password: $password) {
-    ...on CurrentUser {
+    ... on CurrentUser {
       id
       identifier
       channels {
@@ -222,7 +222,7 @@ mutation ResetPassword($token: String!, $password: String!) {
       message
     }
 
-    ...on PasswordValidationFailedError {
+    ... on PasswordValidationError {
       errorCode
       message
       validationErrorMessage
