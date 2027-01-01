@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
-import 'package:vendure/vendure.dart' hide GraphqlOperation;
+import 'package:vendure/vendure.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
 

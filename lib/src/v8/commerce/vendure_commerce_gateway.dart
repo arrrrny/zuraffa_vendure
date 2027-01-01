@@ -221,20 +221,84 @@ final class VendureCommerceGateway {
     Map<String, Object?> variables,
     ZfaContext context,
   ) async {
-    final events = await _port
-        .subscribe(operation, variables: variables, context: context)
-        .take(1)
-        .toList();
-    if (events.isEmpty) {
+    if (context.cancellation.isCancelled) {
       return Err<VendureCommercePayload, AppFailure>(
-        AppFailure.unexpected(
-          message: 'The subscription ended without an event',
-          code: 'vendure.subscription_empty',
-        ),
+        context.abortFailure ??
+            AppFailure.cancelled(message: 'Vendure subscription cancelled'),
       );
     }
-    return events.first.map(
-      (envelope) => envelope.data ?? const <String, Object?>{},
+    // One subscription, one buffered event: the stream is listened to once and
+    // cancelled as soon as the first event arrives, so a long-lived transport
+    // is not held open by a single-shot read. The context's cancellation wins
+    // the race exactly as it does for a query in VendureClient._send.
+    final first =
+        Completer<
+          Result<
+            gql.GraphqlResponseEnvelope<VendureCommercePayload>,
+            AppFailure
+          >
+        >();
+    final stream = _port.subscribe(
+      operation,
+      variables: variables,
+      context: context,
     );
+    late final StreamSubscription<
+      Result<gql.GraphqlResponseEnvelope<VendureCommercePayload>, AppFailure>
+    >
+    subscription;
+    subscription = stream.listen(
+      (event) {
+        if (first.isCompleted) return;
+        first.complete(event);
+        subscription.cancel();
+      },
+      onError: (Object error, StackTrace stackTrace) {
+        if (first.isCompleted) return;
+        first.complete(
+          Err<gql.GraphqlResponseEnvelope<VendureCommercePayload>, AppFailure>(
+            error is AppFailure ? error : AppFailure.from(error, stackTrace),
+          ),
+        );
+      },
+      onDone: () {
+        if (first.isCompleted) return;
+        first.complete(
+          Err<gql.GraphqlResponseEnvelope<VendureCommercePayload>, AppFailure>(
+            AppFailure.unexpected(
+              message: 'The subscription ended without an event',
+              code: 'vendure.subscription_empty',
+            ),
+          ),
+        );
+      },
+    );
+    final cancelled = context.cancellation.onCancel
+        .then<
+          Result<
+            gql.GraphqlResponseEnvelope<VendureCommercePayload>,
+            AppFailure
+          >
+        >(
+          (_) =>
+              Err<
+                gql.GraphqlResponseEnvelope<VendureCommercePayload>,
+                AppFailure
+              >(
+                context.abortFailure ??
+                    AppFailure.cancelled(
+                      message: 'Vendure subscription cancelled',
+                    ),
+              ),
+        );
+    final envelope =
+        await Future.any<
+          Result<
+            gql.GraphqlResponseEnvelope<VendureCommercePayload>,
+            AppFailure
+          >
+        >([first.future, cancelled]);
+    await subscription.cancel();
+    return envelope.map((env) => env.data ?? const <String, Object?>{});
   }
 }
