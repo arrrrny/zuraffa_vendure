@@ -216,6 +216,38 @@ Stream<Result<GraphqlResponseEnvelope<bool>, AppFailure>> _subscribeOk(
   context: context,
 );
 
+// Reads of ZfaContext.abortFailure, bumped by _CountingAbortContext. The buggy
+// _raceWithCancellation attaches an onCancel.then closure that is never
+// detached; on a late cancel that closure reads abortFailure (and so bumps this
+// counter) even though the request already completed. The fixed code detaches
+// the listener, so a late cancel after a completed request reads abortFailure
+// zero additional times. This makes the leak observable without relying on
+// cancelListenerCount, which counts only addCancelListener registrations and
+// stays 0 for the .then form.
+int _abortFailureReads = 0;
+
+/// A [ZfaContext] that counts reads of its public [abortFailure] getter.
+///
+/// The override delegates to the base implementation (no recursion) and only
+/// observes; it does not change cancellation semantics.
+@immutable
+class _CountingAbortContext extends ZfaContext {
+  const _CountingAbortContext({
+    required super.traceId,
+    required super.spanId,
+    required super.deadline,
+    required super.cancellation,
+    required super.budget,
+    super.market,
+  });
+
+  @override
+  AppFailure? get abortFailure {
+    _abortFailureReads++;
+    return super.abortFailure;
+  }
+}
+
 void main() {
   group('VendureClient', () {
     test('K1: sends the document, variables and channel context', () async {
@@ -421,6 +453,90 @@ void main() {
 
       expect(result.errorOrNull, isA<CancelledFailure>());
       expect(called, isFalse);
+    });
+
+    test(
+      'K134: a completed request detaches its cancellation listener (no leak)',
+      () async {
+        _abortFailureReads = 0;
+        final cancellation = CancellationToken();
+        final context = _CountingAbortContext(
+          traceId: 'k21-trace',
+          spanId: 'k21-span',
+          deadline: null,
+          cancellation: cancellation,
+          budget: const CostBudget.unlimited(),
+          market: _europe,
+        );
+        expect(cancellation.cancelListenerCount, 0);
+
+        final built = _build(
+          MockClient(
+            (request) async => http.Response('{"data": {"ok": true}}', 200),
+          ),
+        );
+
+        final result = await built.client.query<bool>(
+          'query { ok }',
+          context: context,
+          parse: (data) => data['ok'] as bool,
+        );
+        expect(result.valueOrNull?.data, isTrue);
+
+        final readsAfterDone = _abortFailureReads;
+
+        // A late cancel after completion: the fixed code detached the listener,
+        // so abortFailure is not read again. The buggy onCancel.then closure
+        // still fires and reads it (issue #134) — the leak this test pins.
+        cancellation.cancel('late cancel after completion');
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+
+        expect(
+          _abortFailureReads,
+          readsAfterDone,
+          reason:
+              'a completed request must not leave a cancellation listener '
+              'that fires (and reads abortFailure) on a later cancel',
+        );
+        expect(
+          cancellation.cancelListenerCount,
+          0,
+          reason: 'a completed request must leave no listener attached',
+        );
+      },
+    );
+
+    test('K135: a mid-flight cancellation still fails with AppFailure.cancelled '
+        'and detaches', () async {
+      final cancellation = CancellationToken();
+      final context = ZfaContext.root(
+        market: _europe,
+        cancellation: cancellation,
+      );
+      final built = _build(
+        // A response that never resolves on its own, so the request stays in
+        // flight and the cancellation listener is live when the token cancels.
+        MockClient((request) => Completer<http.Response>().future),
+      );
+
+      final pending = built.client.query<bool>(
+        'query { ok }',
+        context: context,
+        parse: (data) => data['ok'] as bool,
+      );
+      // Let the request reach the race so the cancellation listener is registered.
+      await Future<void>.delayed(Duration.zero);
+
+      cancellation.cancel('cancelled mid-flight');
+      final result = await pending;
+
+      expect(result.errorOrNull, isA<CancelledFailure>());
+      expect(
+        cancellation.cancelListenerCount,
+        0,
+        reason:
+            'the cancellation listener must detach even when the request fails',
+      );
     });
 
     test('K11: a slow answer is a typed timeout', () async {
