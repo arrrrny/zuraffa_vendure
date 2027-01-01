@@ -1347,6 +1347,5 @@ void main() {
       expect(result.errorOrNull, isA<PolicyDeniedFailure>());
       expect(result.errorOrNull!.code, 'FORBIDDEN');
     });
-
   });
 }
