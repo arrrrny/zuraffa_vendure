@@ -360,10 +360,7 @@ final class VendureClient implements GraphqlPort {
         message: message,
         code: code,
       ),
-      'FORBIDDEN' => AppFailure.policyDenied(
-        message: message,
-        code: code,
-      ),
+      'FORBIDDEN' => AppFailure.policyDenied(message: message, code: code),
       _ => AppFailure.unexpected(message: message, code: code),
     };
   }
@@ -501,10 +498,9 @@ final class VendureClient implements GraphqlPort {
         if (error is Map)
           VendureGraphqlError(
             error['message']?.toString() ?? 'unknown GraphQL error',
-            path:
-                error['path'] is List
-                    ? (error['path'] as List).cast<Object?>()
-                    : const <Object?>[],
+            path: error['path'] is List
+                ? (error['path'] as List).cast<Object?>()
+                : const <Object?>[],
             extensions: error['extensions'] is Map
                 ? <String, Object?>{
                     for (final entry in (error['extensions'] as Map).entries)
