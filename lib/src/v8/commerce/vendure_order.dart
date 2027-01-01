@@ -280,9 +280,14 @@ final class VendureOrder {
   }
 
   /// Replays the offline queue through the gateway.
+  ///
+  /// [onRejected] fires for every queued mutation the server answered with an
+  /// error-union branch: that entry is retired (the server decided) but never
+  /// counted as pushed.
   Future<Result<int, AppFailure>> drainOutbox({
     required ZfaContext context,
     Duration retryBackoff = const Duration(seconds: 30),
+    void Function(VendureCommerceIntent intent, AppFailure failure)? onRejected,
   }) {
     final queue = outbox;
     if (queue == null) {
@@ -297,12 +302,32 @@ final class VendureOrder {
           context,
           decode: (payload) => payload,
         );
-        return switch (outcome) {
-          Ok<VendureCommercePayload, AppFailure>() =>
-            const Ok<void, AppFailure>(null),
-          Err<VendureCommercePayload, AppFailure>(:final failure) =>
-            Err<void, AppFailure>(failure),
-        };
+        final rootField = intent.effectiveRootField;
+        final Object? field = rootField == null
+            ? null
+            : switch (outcome) {
+                Ok<VendureCommercePayload, AppFailure>(:final value) =>
+                  value[rootField],
+                Err<VendureCommercePayload, AppFailure>() => null,
+              };
+        if (field is Map &&
+            isVendureErrorPayload(<String, Object?>{
+              for (final e in field.entries) e.key.toString(): e.value,
+            })) {
+          AppFailure rejected;
+          try {
+            commerceUnionError(<String, Object?>{
+              for (final e in field.entries) e.key.toString(): e.value,
+            }, operation: intent.effectiveOperationName);
+          } on AppFailure catch (failure) {
+            rejected = failure;
+          }
+          onRejected?.call(intent, rejected);
+          return const Ok<VendureDrainPush, AppFailure>(
+            VendureDrainPush.rejected,
+          );
+        }
+        return outcome.map((_) => VendureDrainPush.pushed);
       },
     );
   }
