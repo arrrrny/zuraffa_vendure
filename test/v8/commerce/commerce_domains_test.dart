@@ -1,6 +1,6 @@
 import 'package:test/test.dart';
 import 'package:vendure/testing.dart';
-import 'package:vendure/vendure.dart' hide GraphqlOperation;
+import 'package:vendure/vendure.dart';
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/runtime.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
@@ -39,7 +39,17 @@ void main() {
       client.server.set('updateCustomerEmailAddress', success);
       client.server.set('refreshCustomerVerification', success);
       client.server.set('resetPassword', <String, Object?>{
-        '__typename': 'PasswordReset',
+        '__typename': 'CurrentUser',
+        'id': 'u1',
+        'identifier': 'a@b.c',
+        'channels': [
+          {
+            'id': 'c1',
+            'token': 't1',
+            'code': 'default',
+            'permissions': <Object?>[],
+          },
+        ],
       });
       client.server.set('verifyCustomerAccount', VendureFixtures.currentUser());
       client.server.set('setCustomerForOrder', VendureFixtures.orderWire());
@@ -126,6 +136,57 @@ void main() {
       );
     });
 
+    test('resetPassword decodes the CurrentUser success as true and the validation error as typed', () async {
+      final ok = FakeVendureClient();
+      // Merged with the PR's inline mock: the resetPassword decode predicate
+      // needs `__typename: CurrentUser` + channel permissions in the wire,
+      // which VendureFixtures.currentUser() does not emit (master refactor).
+      ok.server.set('resetPassword', <String, Object?>{
+        '__typename': 'CurrentUser',
+        'id': 'u1',
+        'identifier': 'a@b.c',
+        'channels': [
+          {
+            'id': 'c1',
+            'token': 't1',
+            'code': 'default',
+            'permissions': <Object?>[],
+          },
+        ],
+      });
+      expect(
+        valueOf(
+          await ok.commerce.auth.resetPassword(
+            vendureIntent(
+              VendureCommerceOperation.resetPassword,
+              variables: {'token': 't', 'password': 'p'},
+            ),
+            contextOf(ok),
+          ),
+        ),
+        isTrue,
+      );
+
+      final err = FakeVendureClient();
+      err.server.set(
+        'resetPassword',
+        VendureFixtures.errorUnion(
+          'PasswordValidationError',
+          errorCode: 'PASSWORD_VALIDATION_ERROR',
+        ),
+      );
+      final failure = failureOf(
+        await err.commerce.auth.resetPassword(
+          vendureIntent(
+            VendureCommerceOperation.resetPassword,
+            variables: {'token': 't', 'password': 'p'},
+          ),
+          contextOf(err),
+        ),
+      );
+      expect(failure.code, 'PASSWORD_VALIDATION_ERROR');
+    });
+
     test('a login union error is typed', () async {
       final client = FakeVendureClient();
       client.server.set('login', VendureFixtures.invalidCredentials());
@@ -140,6 +201,75 @@ void main() {
 
       expect(failure, isA<UnauthenticatedFailure>());
     });
+
+    test(
+      'a resetPassword PasswordValidationError is a typed failure',
+      () async {
+        final client = FakeVendureClient();
+        client.server.set('resetPassword', <String, Object?>{
+          '__typename': 'PasswordValidationError',
+          'errorCode': 'PASSWORD_VALIDATION_ERROR',
+          'message': 'weak',
+          'validationErrorMessage': 'min 8',
+        });
+
+        final failure = failureOf(
+          await client.commerce.auth.resetPassword(
+            intentOf(VendureCommerceOperation.resetPassword),
+            contextOf(client),
+          ),
+        );
+
+        expect(failure.code, 'PASSWORD_VALIDATION_ERROR');
+      },
+    );
+
+    test(
+      'document-exact auth decode: authenticate, login, verify and me',
+      () async {
+        final client = FakeVendureClient();
+        final userWire = <String, Object?>{
+          '__typename': 'CurrentUser',
+          ...CurrentUserMockData.single(seed: 0).toWire(),
+        };
+        client.server.set('authenticate', userWire);
+        client.server.set('login', userWire);
+        client.server.set('verifyCustomerAccount', userWire);
+        client.server.set(
+          'me',
+          GetCurrentUserDataMockData.single(seed: 0).toWire()['me'],
+        );
+
+        final authenticated = valueOf(
+          await client.commerce.auth.authenticateNative(
+            'a@b.c',
+            'pw',
+            contextOf(client),
+          ),
+        );
+        expect(authenticated.id, CurrentUserMockData.single(seed: 0).id);
+
+        final loggedIn = valueOf(
+          await client.commerce.auth.loginNative(
+            'a@b.c',
+            'pw',
+            contextOf(client),
+          ),
+        );
+        expect(loggedIn.id, CurrentUserMockData.single(seed: 0).id);
+
+        final verified = valueOf(
+          await client.commerce.auth.verifyCustomerAccount(
+            intentOf(VendureCommerceOperation.verifyCustomerAccount),
+            contextOf(client),
+          ),
+        );
+        expect(verified.id, CurrentUserMockData.single(seed: 0).id);
+
+        final current = valueOf(await client.commerce.customer.currentUser());
+        expect(current?.id, CurrentUserMockData.single(seed: 0).id);
+      },
+    );
   });
 
   group('catalog flows', () {
@@ -222,6 +352,52 @@ void main() {
       );
 
       expect(states, <String>['ArrangingPayment']);
+    });
+
+    test('shipping and payment quotes decode as the quote entities a real server answers', () async {
+      final client = FakeVendureClient();
+      final ctx = contextOf(client);
+
+      // A real server answers eligibleShippingMethods with ShippingMethodQuote
+      // payloads (id, name, code, description, price, priceWithTax, metadata),
+      // never a full ShippingMethod entity.
+      final shippingQuote = ShippingMethodQuoteMockData.single();
+      client.server.set('eligibleShippingMethods', <Object?>[
+        shippingQuote.toWire(),
+      ]);
+      final shipping = valueOf(
+        await client.commerce.order.getShippingMethods(
+          intentOf(VendureCommerceOperation.eligibleShippingMethods),
+          ctx,
+        ),
+      );
+      expect(shipping.single.id, shippingQuote.id);
+
+      final paymentQuote = PaymentMethodQuoteMockData.single();
+      client.server.set('eligiblePaymentMethods', <Object?>[
+        paymentQuote.toWire(),
+      ]);
+      final payment = valueOf(
+        await client.commerce.order.getPaymentMethods(
+          intentOf(VendureCommerceOperation.eligiblePaymentMethods),
+          ctx,
+        ),
+      );
+      expect(payment.single.id, paymentQuote.id);
+
+      // Negative control: a full ShippingMethod wire is NOT what this field
+      // returns, so the strict quote decoder must reject it with a boundary
+      // error rather than shell the missing entity fields.
+      client.server.set('eligibleShippingMethods', <Object?>[
+        ShippingMethodMockData.single().toWire(),
+      ]);
+      final failure = failureOf(
+        await client.commerce.order.getShippingMethods(
+          intentOf(VendureCommerceOperation.eligibleShippingMethods),
+          ctx,
+        ),
+      );
+      expect(failure.code, 'vendure.boundary');
     });
 
     test('every order mutation decodes and caches the order', () async {

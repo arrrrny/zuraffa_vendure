@@ -2,6 +2,8 @@
 
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
+
+import '../types/permission.dart';
 part 'get_current_user_operation.zorphy.dart';
 
 @ZorphyValue()
@@ -21,12 +23,13 @@ abstract class $GetCurrentUserDataMeChannels {
   String get id;
   String get token;
   String get code;
+  List<Permission> get permissions;
 }
 
 const String getCurrentUserDocument =
-    'query getCurrentUser {\n  me {\n    id\n    identifier\n    channels {\n      id\n      token\n      code\n    }\n  }\n}\n';
+    'query getCurrentUser {\n  me {\n    id\n    identifier\n    channels {\n      id\n      token\n      code\n      permissions\n    }\n  }\n}\n';
 const String getCurrentUserApqHash =
-    'a1444e7afb42205f49ce7fd9e05db0a332ec2e49f49c43089a819031fae6f640';
+    '103bc41a7e6b6ce8a1ec31f226670b58bf2dda775c9ba33ed5b8350952ebe845';
 const GraphqlOperation<Map<String, Object?>, GetCurrentUserData>
 getCurrentUserOperation =
     GraphqlOperation<Map<String, Object?>, GetCurrentUserData>(

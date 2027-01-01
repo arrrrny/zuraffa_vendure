@@ -17,6 +17,7 @@ const String authenticateMutation = r'''
               id
               token
               code
+              permissions
             }
           }
           ... on ErrorResult {
@@ -75,6 +76,7 @@ query getCurrentUser {
       id
       token
       code
+      permissions
     }
   }
 }
@@ -89,6 +91,7 @@ mutation Login($username: String!, $password: String!, $rememberMe: Boolean) {
         id
         token
         code
+        permissions
       }
     }
     ... on InvalidCredentialsError {
@@ -202,13 +205,15 @@ mutation RequestUpdateCustomerEmailAddress($password: String!, $newEmailAddress:
 const String resetPasswordMutation = r'''
 mutation ResetPassword($token: String!, $password: String!) {
   resetPassword(token: $token, password: $password) {
-    ...on CurrentUser {
+    __typename
+    ... on CurrentUser {
       id
       identifier
       channels {
         id
         token
         code
+        permissions
       }
     }
 
@@ -222,7 +227,7 @@ mutation ResetPassword($token: String!, $password: String!) {
       message
     }
 
-    ...on PasswordValidationFailedError {
+    ... on PasswordValidationError {
       errorCode
       message
       validationErrorMessage
@@ -336,6 +341,7 @@ mutation VerifyCustomerAccount($token: String!, $password: String) {
             id
             token
             code
+            permissions
         }
     }
     ... on VerificationTokenInvalidError {

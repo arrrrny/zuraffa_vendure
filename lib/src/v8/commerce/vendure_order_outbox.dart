@@ -8,6 +8,10 @@ import 'queued_order_mutation.dart';
 import 'vendure_commerce_intent.dart';
 import 'vendure_commerce_operation.dart';
 
+/// How one drained push ended: the server applied it, or answered an
+/// error-union branch (a decision — retire, never re-send).
+enum VendureDrainPush { pushed, rejected }
+
 /// Builds the durable queue the order domain writes offline edits into.
 ///
 /// The queue is the kernel's [ZfaSyncOutbox] over [QueuedOrderMutation]: one
@@ -91,12 +95,16 @@ final class VendureOrderOutbox {
 
   /// Pushes every due queued mutation with [push] and retires what landed.
   ///
-  /// Returns the count of pushed mutations. The first failed push stops the
-  /// drain, stamps a retry backoff on the queue and keeps every unpushed entry
-  /// queued.
+  /// [push] reports how each entry ended: [VendureDrainPush.pushed] when the
+  /// server applied it, or [VendureDrainPush.rejected] when the server answered
+  /// an error-union branch. A rejection is retired with the rest of the drain
+  /// (the server has decided) but never counted in the returned push count.
+  /// The first failed push — a transport error, not a server decision — stops
+  /// the drain, stamps a retry backoff on the queue and keeps every unsettled
+  /// entry queued. Returns the count of pushed mutations.
   Future<Result<int, AppFailure>> drain({
     required ZfaContext context,
-    required Future<Result<void, AppFailure>> Function(
+    required Future<Result<VendureDrainPush, AppFailure>> Function(
       VendureCommerceIntent intent,
     )
     push,
@@ -119,8 +127,8 @@ final class VendureOrderOutbox {
                 as Ok<ZfaOutboxDrain<QueuedOrderMutation, String>, AppFailure>)
             .value;
     var pushed = 0;
-    final pushedPatches = <String, ZorphyPatch<QueuedOrderMutation>>{};
-    final pushedEntries = <ZfaOutboxEntry>[];
+    final settledPatches = <String, ZorphyPatch<QueuedOrderMutation>>{};
+    final settledEntries = <ZfaOutboxEntry>[];
     final entryByRequestId = <String, ZfaOutboxEntry>{
       for (final entry in drain.entries) entry.requestId: entry,
     };
@@ -151,15 +159,15 @@ final class VendureOrderOutbox {
         idempotencyKey: mutation.idempotencyKey ?? entry.key,
       );
       final outcome = await push(intent);
-      if (outcome case Err<void, AppFailure>(:final failure)) {
-        // Retire the subset that already landed BEFORE stamping the retry:
-        // recordAttempt touches every pending entry, so an un-retired pushed
+      if (outcome case Err<VendureDrainPush, AppFailure>(:final failure)) {
+        // Retire the subset that already settled BEFORE stamping the retry:
+        // recordAttempt touches every pending entry, so an un-retired settled
         // entry would be re-sent on the next drain.
-        if (pushedEntries.isNotEmpty) {
+        if (settledEntries.isNotEmpty) {
           await outbox.retire(
             ZfaOutboxDrain<QueuedOrderMutation, String>(
-              patches: pushedPatches,
-              entries: pushedEntries,
+              patches: settledPatches,
+              entries: settledEntries,
             ),
           );
         }
@@ -170,10 +178,14 @@ final class VendureOrderOutbox {
         );
         return Err<int, AppFailure>(failure);
       }
-      pushedPatches[entry.key] = entry.value;
-      final drained = entryByRequestId[entry.key];
-      if (drained != null) pushedEntries.add(drained);
-      pushed++;
+      if (outcome case Ok<VendureDrainPush, AppFailure>(:final value)) {
+        // Retire rejected entries with the rest of the drain: the server has
+        // decided, so a rejection is settled — but never counted as pushed.
+        settledPatches[entry.key] = entry.value;
+        final drained = entryByRequestId[entry.key];
+        if (drained != null) settledEntries.add(drained);
+        if (value == VendureDrainPush.pushed) pushed++;
+      }
     }
     await outbox.retire(drain);
     return Ok<int, AppFailure>(pushed);

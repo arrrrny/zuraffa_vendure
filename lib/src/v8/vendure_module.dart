@@ -31,12 +31,18 @@ final class VendureModule extends ZfaModule {
     SecureCredentialService? credentialStore,
     VendureSessionExpiredCallback? onSessionExpired,
     VendureAuthSession? authSession,
+    GraphqlPort Function(
+      String connectionKey,
+      Future<Map<String, Object?>> Function() connectionParamsProvider,
+    )?
+    subscriptionPortFactory,
   }) => VendureModule._(
     config,
     httpClient,
     credentialStore,
     onSessionExpired,
     authSession,
+    subscriptionPortFactory,
   );
 
   VendureModule._(
@@ -45,6 +51,7 @@ final class VendureModule extends ZfaModule {
     this._credentialStore,
     this._onSessionExpired,
     VendureAuthSession? authSession,
+    this._subscriptionPortFactory,
   ) : authSession = authSession ?? VendureAuthSession();
 
   /// The channel configuration the owned client is built from.
@@ -62,6 +69,14 @@ final class VendureModule extends ZfaModule {
   http.Client? _activeHttpClient;
   bool _ownsHttpClient = false;
   VendureClient? _client;
+
+  /// An injected per-connection subscription port factory; when null, [start]
+  /// builds the default WS transport pool from [config.wsEndpoint].
+  final GraphqlPort Function(
+    String connectionKey,
+    Future<Map<String, Object?>> Function() connectionParamsProvider,
+  )?
+  _subscriptionPortFactory;
 
   /// The client this module owns; only readable once [start] ran.
   VendureClient get client {
@@ -109,26 +124,29 @@ final class VendureModule extends ZfaModule {
       httpClient: httpClient,
       channelInterceptor: VendureChannelInterceptor(config: config),
       sessionInterceptor: session,
-      subscriptionPortFactory: wsEndpoint == null
-          ? null
-          : (
-              String connectionKey,
-              Future<Map<String, Object?>> Function() connectionParamsProvider,
-            ) {
-              // Factory mode: one isolated WsGraphqlTransport per connection
-              // key, each with its own connectionParamsProvider (the client
-              // supplies one that re-reads the live bearer token per key) and
-              // its own immutable context. The client closes these on stop().
-              final transport = WsGraphqlTransport(
-                endpoint: Uri.parse(wsEndpoint),
-                connectionParamsProvider: connectionParamsProvider,
-              );
-              final graphqlModule = GraphqlModule(transport: transport);
-              return PooledSubscriptionPort(
-                graphqlModule.port,
-                graphqlModule.stop,
-              );
-            },
+      subscriptionPortFactory:
+          _subscriptionPortFactory ??
+          (wsEndpoint == null
+              ? null
+              : (
+                  String connectionKey,
+                  Future<Map<String, Object?>> Function()
+                  connectionParamsProvider,
+                ) {
+                  // Factory mode: one isolated WsGraphqlTransport per connection
+                  // key, each with its own connectionParamsProvider (the client
+                  // supplies one that re-reads the live bearer token per key) and
+                  // its own immutable context. The client closes these on stop().
+                  final transport = WsGraphqlTransport(
+                    endpoint: Uri.parse(wsEndpoint),
+                    connectionParamsProvider: connectionParamsProvider,
+                  );
+                  final graphqlModule = GraphqlModule(transport: transport);
+                  return PooledSubscriptionPort(
+                    graphqlModule.port,
+                    graphqlModule.stop,
+                  );
+                }),
     );
     final restored = await session.restore();
     if (restored.errorOrNull != null) {
@@ -137,8 +155,15 @@ final class VendureModule extends ZfaModule {
       // pooled transports stay open until stop().
       final client = _client;
       _client = null;
-      await client?.dispose();
-      await _releaseTransport();
+      try {
+        await client?.dispose();
+      } catch (e) {
+        // Teardown is not a decision: a throwing pooled close must not escape
+        // start() instead of returning the restore failure (issue #133).
+      }
+      // start() failed: release the active client unconditionally so the failed
+      // start never leaks it (issue #133).
+      await _releaseActiveTransport();
     }
     return restored;
   }
@@ -147,14 +172,30 @@ final class VendureModule extends ZfaModule {
   Future<void> stop() async {
     final client = _client;
     _client = null;
-    await client?.dispose();
-    await _releaseTransport();
+    try {
+      await client?.dispose();
+      await _releaseTransport();
+    } catch (e) {
+      // Teardown is not a decision (issue #133): a throwing pooled close must
+      // not escape stop() and must not leak the active transport. Release the
+      // active client unconditionally and swallow the close error.
+      await _releaseActiveTransport();
+    }
   }
 
   Future<void> _releaseTransport() async {
     if (_ownsHttpClient) {
       _activeHttpClient?.close();
     }
+    _activeHttpClient = null;
+    _ownsHttpClient = false;
+  }
+
+  /// Releases whatever http client is active, owned or injected. Used on teardown
+  /// after a dispose failure or a failed start, where the module is done with the
+  /// client regardless of who created it (issue #133).
+  Future<void> _releaseActiveTransport() async {
+    _activeHttpClient?.close();
     _activeHttpClient = null;
     _ownsHttpClient = false;
   }
@@ -165,7 +206,8 @@ final class VendureModule extends ZfaModule {
 /// `UpdateAddressInput` is deliberately absent: zuraffa_codegen emits it as a
 /// `@ZorphyValue`, and zorphy emits `ZorphyEntityDescriptor`s for
 /// `@ZorphyEntity` nodes only, so it has no `descriptor` to register
-/// (arrrrny/zorphy#1167). `test/v8/vendure_module_test.dart` pins the exact
+/// (arrrrny/zorphy#1167). All 60 single-key descriptors the generator emits
+/// are registered. `test/v8/vendure_module_test.dart` pins the exact
 /// registered names, so another silent drop fails the suite.
 const List<ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>>
 vendureEntityDescriptors = <ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>>[
@@ -173,6 +215,8 @@ vendureEntityDescriptors = <ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>>[
   Asset.descriptor,
   AuthenticationMethod.descriptor,
   Channel.descriptor,
+  ChannelConfig.descriptor,
+  ChannelSeller.descriptor,
   Collection.descriptor,
   CollectionBreadcrumb.descriptor,
   CollectionTranslation.descriptor,
@@ -187,8 +231,10 @@ vendureEntityDescriptors = <ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>>[
   FacetValueTranslation.descriptor,
   Fulfillment.descriptor,
   HistoryEntry.descriptor,
+  Node.descriptor,
   Order.descriptor,
   OrderLine.descriptor,
+  Parser.descriptor,
   Payment.descriptor,
   PaymentMethod.descriptor,
   PaymentMethodQuote.descriptor,
@@ -199,6 +245,7 @@ vendureEntityDescriptors = <ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>>[
   ProductOptionGroupTranslation.descriptor,
   ProductOptionTranslation.descriptor,
   ProductTranslation.descriptor,
+  ProductUrlTemplate.descriptor,
   ProductVariant.descriptor,
   ProductVariantTranslation.descriptor,
   Promotion.descriptor,
@@ -210,6 +257,7 @@ vendureEntityDescriptors = <ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>>[
   Role.descriptor,
   SearchResultAsset.descriptor,
   Seller.descriptor,
+  SellerTranslation.descriptor,
   ShippingLine.descriptor,
   ShippingMethod.descriptor,
   ShippingMethodQuote.descriptor,
@@ -218,6 +266,9 @@ vendureEntityDescriptors = <ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>>[
   Tag.descriptor,
   TaxCategory.descriptor,
   TaxRate.descriptor,
+  UrlEndpoint.descriptor,
+  UrlEndpointVersion.descriptor,
+  UrlTemplate.descriptor,
   User.descriptor,
   Zone.descriptor,
 ];

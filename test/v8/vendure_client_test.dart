@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:test/test.dart';
-import 'package:vendure/v8.dart' hide GraphqlOperation;
+import 'package:vendure/v8.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
 
@@ -216,6 +216,38 @@ Stream<Result<GraphqlResponseEnvelope<bool>, AppFailure>> _subscribeOk(
   context: context,
 );
 
+// Reads of ZfaContext.abortFailure, bumped by _CountingAbortContext. The buggy
+// _raceWithCancellation attaches an onCancel.then closure that is never
+// detached; on a late cancel that closure reads abortFailure (and so bumps this
+// counter) even though the request already completed. The fixed code detaches
+// the listener, so a late cancel after a completed request reads abortFailure
+// zero additional times. This makes the leak observable without relying on
+// cancelListenerCount, which counts only addCancelListener registrations and
+// stays 0 for the .then form.
+int _abortFailureReads = 0;
+
+/// A [ZfaContext] that counts reads of its public [abortFailure] getter.
+///
+/// The override delegates to the base implementation (no recursion) and only
+/// observes; it does not change cancellation semantics.
+@immutable
+class _CountingAbortContext extends ZfaContext {
+  const _CountingAbortContext({
+    required super.traceId,
+    required super.spanId,
+    required super.deadline,
+    required super.cancellation,
+    required super.budget,
+    super.market,
+  });
+
+  @override
+  AppFailure? get abortFailure {
+    _abortFailureReads++;
+    return super.abortFailure;
+  }
+}
+
 void main() {
   group('VendureClient', () {
     test('K1: sends the document, variables and channel context', () async {
@@ -421,6 +453,90 @@ void main() {
 
       expect(result.errorOrNull, isA<CancelledFailure>());
       expect(called, isFalse);
+    });
+
+    test(
+      'K134: a completed request detaches its cancellation listener (no leak)',
+      () async {
+        _abortFailureReads = 0;
+        final cancellation = CancellationToken();
+        final context = _CountingAbortContext(
+          traceId: 'k21-trace',
+          spanId: 'k21-span',
+          deadline: null,
+          cancellation: cancellation,
+          budget: const CostBudget.unlimited(),
+          market: _europe,
+        );
+        expect(cancellation.cancelListenerCount, 0);
+
+        final built = _build(
+          MockClient(
+            (request) async => http.Response('{"data": {"ok": true}}', 200),
+          ),
+        );
+
+        final result = await built.client.query<bool>(
+          'query { ok }',
+          context: context,
+          parse: (data) => data['ok'] as bool,
+        );
+        expect(result.valueOrNull?.data, isTrue);
+
+        final readsAfterDone = _abortFailureReads;
+
+        // A late cancel after completion: the fixed code detached the listener,
+        // so abortFailure is not read again. The buggy onCancel.then closure
+        // still fires and reads it (issue #134) — the leak this test pins.
+        cancellation.cancel('late cancel after completion');
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+
+        expect(
+          _abortFailureReads,
+          readsAfterDone,
+          reason:
+              'a completed request must not leave a cancellation listener '
+              'that fires (and reads abortFailure) on a later cancel',
+        );
+        expect(
+          cancellation.cancelListenerCount,
+          0,
+          reason: 'a completed request must leave no listener attached',
+        );
+      },
+    );
+
+    test('K135: a mid-flight cancellation still fails with AppFailure.cancelled '
+        'and detaches', () async {
+      final cancellation = CancellationToken();
+      final context = ZfaContext.root(
+        market: _europe,
+        cancellation: cancellation,
+      );
+      final built = _build(
+        // A response that never resolves on its own, so the request stays in
+        // flight and the cancellation listener is live when the token cancels.
+        MockClient((request) => Completer<http.Response>().future),
+      );
+
+      final pending = built.client.query<bool>(
+        'query { ok }',
+        context: context,
+        parse: (data) => data['ok'] as bool,
+      );
+      // Let the request reach the race so the cancellation listener is registered.
+      await Future<void>.delayed(Duration.zero);
+
+      cancellation.cancel('cancelled mid-flight');
+      final result = await pending;
+
+      expect(result.errorOrNull, isA<CancelledFailure>());
+      expect(
+        cancellation.cancelListenerCount,
+        0,
+        reason:
+            'the cancellation listener must detach even when the request fails',
+      );
     });
 
     test('K11: a slow answer is a typed timeout', () async {
@@ -872,6 +988,89 @@ void main() {
       },
     );
 
+    // Issue #112: malformed GraphQL envelopes must not escape VendureClient.execute
+    // as a raw TypeError. These three pin the fixed shapes (red on the unfixed
+    // tree, passing once vendure_exchange.dart's `code` getter and
+    // vendure_client.dart's _read/_decode/_send guards land).
+    test('K24: a string errors envelope is a typed boundary failure', () async {
+      final built = _build(
+        MockClient(
+          (request) async => http.Response('{"data":{},"errors":"oops"}', 200),
+        ),
+      );
+
+      final result = await built.client.query<bool>(
+        'query { ok }',
+        context: _context,
+        parse: (data) => data['ok'] as bool,
+      );
+
+      final failure = result.errorOrNull!;
+      expect(failure, isA<BoundaryViolationFailure>());
+      expect(failure.code, '200');
+    });
+
+    test('K25: a string path inside an error entry is tolerated', () async {
+      final built = _build(
+        MockClient(
+          (request) async => http.Response(
+            '{"data":{},"errors":[{"message":"m","path":"activeOrder"}]}',
+            200,
+          ),
+        ),
+      );
+
+      final result = await built.client.query<bool>(
+        'query { ok }',
+        context: _context,
+        parse: (data) => data['ok'] as bool,
+      );
+
+      // The string path is tolerated (becomes []), and the error is still
+      // classified from its message — never a thrown TypeError. The message is
+      // exactly 'm': the unfixed tree surfaces the internal cast artifact
+      // (which happens to contain 'm' inside "dynamic"), so exact equality is
+      // what makes this a true red-green.
+      final failure = result.errorOrNull!;
+      expect(failure.message, 'm');
+      expect(failure, isA<UnexpectedFailure>());
+    });
+
+    test('K26: a non-string extensions.code is ignored', () async {
+      // The getter itself must be total: an int code yields null, not a
+      // TypeError. Direct call — on the unfixed tree the cast throws here
+      // (the genuine red for the `code` getter, acceptance item 2).
+      expect(
+        VendureGraphqlError(
+          'probe',
+          extensions: const <String, Object?>{'code': 42},
+        ).code,
+        isNull,
+      );
+
+      final built = _build(
+        MockClient(
+          (request) async => http.Response(
+            '{"data":{},"errors":[{"message":"m","extensions":{"code":42}}]}',
+            200,
+          ),
+        ),
+      );
+
+      final result = await built.client.query<bool>(
+        'query { ok }',
+        context: _context,
+        parse: (data) => data['ok'] as bool,
+      );
+
+      final failure = result.errorOrNull!;
+      expect(failure, isA<UnexpectedFailure>());
+      // The int code is ignored (the getter returns null), so this is the
+      // `_ =>` branch — never code '42'.
+      expect(failure.code, isNull);
+      expect(failure.code, isNot('42'));
+    });
+
     test('single-port: same channel but a different market is refused, not rebound', () async {
       final port = _RecordingSubscriptionPort();
       final built = _build(
@@ -998,5 +1197,271 @@ void main() {
         expect(built.client.activeSubscriptionCount, 0);
       },
     );
+
+    test('factory mode: an unlistened subscribe holds no count, a listened '
+        'subscription counts once, and cancel releases it', () async {
+      final factory = _KeyedRecordingFactory();
+      final built = _build(
+        MockClient((request) async => http.Response('', 200)),
+        subscriptionPortFactory: factory.call,
+      );
+      addTearDown(() => built.client.dispose());
+
+      // subscribe() without listening: the transport exists but nothing is
+      // counted yet (issue #135: the old code incremented here, before any
+      // downstream listened, and never counted an abandoned stream down).
+      final stream = _subscribeOk(built.client, _context);
+      expect(
+        built.client.activeSubscriptionCount,
+        0,
+        reason: 'a stream that is never listened must not hold a count',
+      );
+
+      final sub = stream.listen((_) {});
+      expect(
+        built.client.activeSubscriptionCount,
+        1,
+        reason: 'a listened subscription counts once',
+      );
+
+      await sub.cancel();
+      await Future<void>.delayed(Duration.zero);
+      expect(
+        built.client.activeSubscriptionCount,
+        0,
+        reason: 'cancelling releases the count',
+      );
+    });
+
+    test('factory mode: two listened subscriptions on one key count two and '
+        'release one at a time', () async {
+      final factory = _KeyedRecordingFactory();
+      final built = _build(
+        MockClient((request) async => http.Response('', 200)),
+        subscriptionPortFactory: factory.call,
+      );
+      addTearDown(() => built.client.dispose());
+
+      final first = _subscribeOk(built.client, _context).listen((_) {});
+      final second = _subscribeOk(built.client, _context).listen((_) {});
+      expect(
+        factory.ports.length,
+        1,
+        reason: 'one connection key shares one pooled transport',
+      );
+      expect(built.client.activeSubscriptionCount, 2);
+
+      await first.cancel();
+      await Future<void>.delayed(Duration.zero);
+      expect(
+        built.client.activeSubscriptionCount,
+        1,
+        reason: 'cancelling one of two leaves the other counted',
+      );
+
+      await second.cancel();
+      await Future<void>.delayed(Duration.zero);
+      expect(
+        built.client.activeSubscriptionCount,
+        0,
+        reason: 'cancelling the last one releases the count',
+      );
+    });
+
+    test('single-port: dispose clears the recorded context so a later '
+        'different-key subscribe is accepted instead of refused', () async {
+      final port = _RecordingSubscriptionPort();
+      final built = _build(
+        MockClient((request) async => http.Response('', 200)),
+        subscriptionPort: port,
+      );
+
+      await built.client
+          .subscribe(
+            GraphqlOperation<Map<String, Object?>, bool>(
+              document: 'subscription { ok }',
+              decodeData: (data) => BoundaryOk(data['ok'] as bool),
+            ),
+            context: _context,
+          )
+          .toList();
+      expect(built.client.activeSubscriptionCount, 1);
+
+      await built.client.dispose();
+      expect(
+        built.client.activeSubscriptionCount,
+        0,
+        reason: 'dispose clears the single-port context',
+      );
+
+      // A different market on the same shared channel must now be accepted
+      // instead of refused with subscription_channel_conflict (issue #135:
+      // the old dispose left _singlePortKey/_singlePortContext set).
+      final after = await built.client
+          .subscribe(
+            GraphqlOperation<Map<String, Object?>, bool>(
+              document: 'subscription { ok }',
+              decodeData: (data) => BoundaryOk(data['ok'] as bool),
+            ),
+            context: ZfaContext.root(market: _america),
+          )
+          .toList();
+      expect(after, isNotEmpty);
+      expect(
+        after.single.errorOrNull,
+        isNull,
+        reason:
+            'after dispose the different market must not be refused '
+            'with subscription_channel_conflict',
+      );
+    });
+    // Issue #132: a malformed GraphQL error envelope — a non-list `path` or a
+    // non-string `extensions.code` — must arrive as a typed Err, never as a
+    // raw cast exception out of `execute`. Each test below is RED on the
+    // unfixed tree and GREEN once the safe-read fixes land.
+    test(
+      'malformed error path: a non-list path is a typed Err, not a throw',
+      () async {
+        final built = _build(
+          MockClient(
+            (request) async => http.Response(
+              '{"errors": [{"message": "boom", "path": "not-a-list"}]}',
+              200,
+            ),
+          ),
+        );
+
+        final result = await built.client.query<bool>(
+          'query { ok }',
+          context: _context,
+          parse: (data) => data['ok'] as bool,
+        );
+
+        expect(result, isA<Err<GraphqlResponseEnvelope<bool>, AppFailure>>());
+        expect(result.errorOrNull, isA<UnexpectedFailure>());
+        expect(result.errorOrNull!.message, contains('boom'));
+      },
+    );
+
+    test('malformed extensions code: a non-string code is ignored, not a '
+        'throw', () async {
+      final built = _build(
+        MockClient(
+          (request) async => http.Response(
+            '{"errors": [{"message": "boom",'
+            ' "extensions": {"code": 500}}]}',
+            200,
+          ),
+        ),
+      );
+
+      final result = await built.client.query<bool>(
+        'query { ok }',
+        context: _context,
+        parse: (data) => data['ok'] as bool,
+      );
+
+      expect(result.errorOrNull, isA<UnexpectedFailure>());
+      expect(result.errorOrNull!.code, isNull);
+      // The safe read on the typed error itself: a non-string code is null.
+      expect(
+        const VendureGraphqlError('boom', extensions: {'code': 500}).code,
+        isNull,
+      );
+    });
+
+    test(
+      'partial data + malformed errors: Ok with the partial data, and the '
+      'malformed envelope entry carries an empty path and no string code',
+      () async {
+        final built = _build(
+          MockClient(
+            (request) async => http.Response(
+              '{"data": {"ok": true},'
+              ' "errors": [{"message": "partial boom",'
+              ' "path": "not-a-list",'
+              ' "extensions": {"code": 500}}]}',
+              200,
+            ),
+          ),
+        );
+
+        final result = await built.client.query<Map<String, Object?>>(
+          'query { ok }',
+          context: _context,
+          parse: (data) => data,
+        );
+
+        expect(
+          result,
+          isA<Ok<GraphqlResponseEnvelope<Map<String, Object?>>, AppFailure>>(),
+        );
+        expect(result.valueOrNull!.data, <String, Object?>{'ok': true});
+        final errors = result.valueOrNull!.errors;
+        expect(errors, hasLength(1));
+        expect(
+          errors.first.path,
+          isEmpty,
+        ); // malformed path normalized to empty
+        expect(
+          errors.first.extensions['code'],
+          isNot(isA<String>()),
+        ); // non-string code not surfaced as a code
+        expect(
+          const VendureGraphqlError(
+            'partial boom',
+            extensions: {'code': 500},
+          ).code,
+          isNull,
+        );
+      },
+    );
+
+    test('multi-error envelope: a first code-less error does not hide a later '
+        'UNAUTHENTICATED', () async {
+      final built = _build(
+        MockClient(
+          (request) async => http.Response(
+            '{"errors": [{"message": "first"},'
+            ' {"message": "second",'
+            ' "extensions": {"code": "UNAUTHENTICATED"}}]}',
+            200,
+          ),
+        ),
+      );
+
+      final result = await built.client.query<bool>(
+        'query { ok }',
+        context: _context,
+        parse: (data) => data['ok'] as bool,
+      );
+
+      expect(result.errorOrNull, isA<UnauthenticatedFailure>());
+      expect(result.errorOrNull!.code, 'UNAUTHENTICATED');
+    });
+
+    test('multi-error envelope: the FIRST error carrying a code wins — a later '
+        'UNAUTHENTICATED does not override an earlier FORBIDDEN', () async {
+      final built = _build(
+        MockClient(
+          (request) async => http.Response(
+            '{"errors": [{"message": "first",'
+            ' "extensions": {"code": "FORBIDDEN"}},'
+            ' {"message": "second",'
+            ' "extensions": {"code": "UNAUTHENTICATED"}}]}',
+            200,
+          ),
+        ),
+      );
+
+      final result = await built.client.query<bool>(
+        'query { ok }',
+        context: _context,
+        parse: (data) => data['ok'] as bool,
+      );
+
+      expect(result.errorOrNull, isA<PolicyDeniedFailure>());
+      expect(result.errorOrNull!.code, 'FORBIDDEN');
+    });
   });
 }

@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:test/test.dart';
 import 'package:zorphy_annotation/zorphy_annotation.dart' show PatchValue;
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:vendure/testing.dart';
 import 'package:vendure/vendure.dart';
 import 'package:zuraffa_core/runtime.dart';
@@ -378,16 +380,152 @@ void main() {
       },
     );
 
-    test('logout clears the session', () async {
+    test('logout clears the session and evicts the identity caches', () async {
       final client = FakeVendureClient();
       client.session.rotate('token-1');
+      client.server.set('me', VendureFixtures.currentUser());
+      client.server.set('activeCustomer', VendureFixtures.customerWire());
+      client.server.set('activeOrder', VendureFixtures.orderWire());
       client.server.set('logout', {'success': true});
 
+      // seed the three singleton slots through the public accessors
       expect(
-        valueOf(await client.commerce.auth.logoutAndClear(contextOf(client))),
-        isTrue,
+        valueOf(await client.commerce.customer.currentUser())?.id,
+        isNotEmpty,
       );
+      expect(
+        valueOf(await client.commerce.customer.activeCustomer())?.id,
+        isNotEmpty,
+      );
+      expect(
+        valueOf(await client.commerce.order.activeOrder())?.id,
+        isNotEmpty,
+      );
+      expect(client.port.count('me'), 1);
+      expect(client.port.count('activeCustomer'), 1);
+      expect(client.port.count('activeOrder'), 1);
+
+      final result = await client.commerce.auth.logoutAndClear(
+        contextOf(client),
+      );
+      expect(result, isA<Ok<bool, AppFailure>>());
+      expect(valueOf(result), isTrue);
       expect(client.session.token, isNull);
+
+      // negative control: the three singleton slots are gone after logout
+      expect(
+        valueOf(
+          client.commerce.auth.currentUsers.cached(
+            VendureCustomer.currentUserKey,
+            contextOf(client),
+          ),
+        ),
+        isNull,
+      );
+      expect(
+        valueOf(
+          client.commerce.customer.customerStore.cached(
+            VendureCustomer.activeCustomerKey,
+            contextOf(client),
+          ),
+        ),
+        isNull,
+      );
+      expect(
+        valueOf(
+          client.commerce.order.orderStore.cached(
+            VendureOrder.activeOrderKey,
+            contextOf(client),
+          ),
+        ),
+        isNull,
+      );
+
+      // the fake now answers the "anonymous session" (null) for every root;
+      // each root must be re-requested rather than served from a stale slot
+      client.server.clear();
+      client.server.set('me', null);
+      client.server.set('activeCustomer', null);
+      client.server.set('activeOrder', null);
+
+      expect(valueOf(await client.commerce.customer.currentUser()), isNull);
+      expect(valueOf(await client.commerce.customer.activeCustomer()), isNull);
+      expect(valueOf(await client.commerce.order.activeOrder()), isNull);
+      expect(client.port.count('me'), 2);
+      expect(client.port.count('activeCustomer'), 2);
+      expect(client.port.count('activeOrder'), 2);
+    });
+
+    test('a failed logout leaves the identity caches populated', () async {
+      final client = FakeVendureClient();
+      client.server.set('me', VendureFixtures.currentUser());
+      client.server.set('activeCustomer', VendureFixtures.customerWire());
+      client.server.set('activeOrder', VendureFixtures.orderWire());
+      client.server.set('logout', {'success': false});
+
+      expect(
+        valueOf(await client.commerce.customer.currentUser())?.id,
+        isNotEmpty,
+      );
+      expect(
+        valueOf(await client.commerce.customer.activeCustomer())?.id,
+        isNotEmpty,
+      );
+      expect(
+        valueOf(await client.commerce.order.activeOrder())?.id,
+        isNotEmpty,
+      );
+
+      final result = await client.commerce.auth.logoutAndClear(
+        contextOf(client),
+      );
+      expect(result, isA<Ok<bool, AppFailure>>());
+      expect(valueOf(result), isFalse);
+
+      // the three slots still hold their entities and are still served
+      // without a new request: a failed logout evicts nothing
+      expect(
+        valueOf(
+          client.commerce.auth.currentUsers.cached(
+            VendureCustomer.currentUserKey,
+            contextOf(client),
+          ),
+        ),
+        isNotNull,
+      );
+      expect(
+        valueOf(
+          client.commerce.customer.customerStore.cached(
+            VendureCustomer.activeCustomerKey,
+            contextOf(client),
+          ),
+        ),
+        isNotNull,
+      );
+      expect(
+        valueOf(
+          client.commerce.order.orderStore.cached(
+            VendureOrder.activeOrderKey,
+            contextOf(client),
+          ),
+        ),
+        isNotNull,
+      );
+      expect(
+        valueOf(await client.commerce.customer.currentUser())?.id,
+        isNotEmpty,
+      );
+      expect(
+        valueOf(await client.commerce.customer.activeCustomer())?.id,
+        isNotEmpty,
+      );
+      expect(
+        valueOf(await client.commerce.order.activeOrder())?.id,
+        isNotEmpty,
+      );
+      expect(client.port.count('me'), 1);
+      expect(client.port.count('activeCustomer'), 1);
+      expect(client.port.count('activeOrder'), 1);
     });
   });
 
@@ -464,6 +602,42 @@ void main() {
 
       expect(pushed, 1);
       expect(await client.outbox.pendingCount, 0);
+    });
+
+    test('an HTTP 500 is a rejection, not an offline edit', () async {
+      final httpClient = MockClient(
+        (req) async => http.Response(
+          '{"errors":[{"message":"Query is too complex"}]}',
+          500,
+        ),
+      );
+      const config = VendureConfig(
+        endpoint: 'https://shop.example.com/shop-api',
+      );
+      final client = VendureClient(
+        config: config,
+        httpClient: httpClient,
+        channelInterceptor: const VendureChannelInterceptor(config: config),
+        sessionInterceptor: VendureSessionInterceptor(
+          credentialStore: VendureMemoryCredentialProvider(),
+          owner: Object(),
+        ),
+      );
+      final commerce = VendureCommerce.create(
+        port: client,
+        outbox: VendureOrderOutbox(outbox: buildVendureOrderOutbox()),
+      );
+      final outcome = await commerce.order.addVariant(
+        'v',
+        1,
+        context: ZfaContext.root(),
+        idempotencyKey: 'k',
+      );
+      expect(outcome, isA<VendureRejected<Order>>());
+      final failure = (outcome as VendureRejected<Order>).failure;
+      expect(failure, isA<NetworkFailure>());
+      expect((failure as NetworkFailure).statusCode, 500);
+      expect(await commerce.order.outbox!.pendingCount, 0);
     });
 
     test('a keyed mutation is not sent twice', () async {
@@ -620,7 +794,7 @@ void main() {
 
       final answer = valueOf(
         await client.commerce.custom.query<void, String>(
-          GraphqlOperation<void, String>(
+          VendureGraphqlOperation<void, String>(
             document: 'query Ping { ping }',
             variables: null,
             encodeVariables: (_) => const <String, Object?>{},
@@ -814,6 +988,66 @@ void main() {
       valueOf(repository.evict('active-product', context));
       expect(valueOf(repository.cached('active-product', context)), isNull);
     });
+
+    test(
+      'refreshThroughSingleton registers the slot so a later put retargets it',
+      () async {
+        final client = FakeVendureClient();
+        final repo = client.commerce.system.channelStore;
+        var fetches = 0;
+        Future<Result<Channel, AppFailure>> fetch() async {
+          fetches++;
+          return Ok<Channel, AppFailure>(ChannelMockData.single(seed: 1));
+        }
+
+        final first = valueOf(
+          await repo.refreshThroughSingleton(
+            VendureSystem.activeChannelKey,
+            fetch,
+            contextOf(client),
+          ),
+        );
+        expect(first.id, ChannelMockData.single(seed: 1).id);
+        expect(fetches, 1);
+        // The slot exists right after the refresh…
+        expect(
+          valueOf(
+            repo.cached(VendureSystem.activeChannelKey, contextOf(client)),
+          )?.id,
+          first.id,
+        );
+        // …and a later write retargets it, exactly as a cache-first singleton
+        // would.
+        final other = ChannelMockData.single(seed: 2);
+        valueOf(repo.put(other, contextOf(client)));
+        expect(
+          valueOf(
+            repo.cached(VendureSystem.activeChannelKey, contextOf(client)),
+          )?.id,
+          other.id,
+        );
+        expect(fetches, 1);
+      },
+    );
+
+    test('refreshThrough (non-singleton) registers no slot', () async {
+      final client = FakeVendureClient();
+      final repo = client.commerce.system.channelStore;
+      var fetches = 0;
+      Future<Result<Channel, AppFailure>> fetch() async {
+        fetches++;
+        return Ok<Channel, AppFailure>(ChannelMockData.single(seed: 1));
+      }
+
+      valueOf(await repo.refreshThrough('k', fetch, contextOf(client)));
+      expect(fetches, 1);
+      final other = ChannelMockData.single(seed: 2);
+      valueOf(repo.put(other, contextOf(client)));
+      // The logical key 'k' is not a principal key, so nothing is served
+      // and the non-singleton refresh never registered a slot for it.
+      expect(valueOf(repo.cached('k', contextOf(client))), isNull);
+      expect(fetches, 1);
+    });
   });
 
   group('offline queue', () {
@@ -841,11 +1075,13 @@ void main() {
           push: (intent) async {
             pushed.add(intent);
             if (pushed.length == 2) {
-              return Err<void, AppFailure>(
+              return Err<VendureDrainPush, AppFailure>(
                 AppFailure.network(message: 'flaky'),
               );
             }
-            return const Ok<void, AppFailure>(null);
+            return const Ok<VendureDrainPush, AppFailure>(
+              VendureDrainPush.pushed,
+            );
           },
         );
 
@@ -913,8 +1149,9 @@ void main() {
 
       final result = await client.outbox.drain(
         context: contextOf(client),
-        push: (_) async =>
-            Err<void, AppFailure>(AppFailure.network(message: 'still offline')),
+        push: (_) async => Err<VendureDrainPush, AppFailure>(
+          AppFailure.network(message: 'still offline'),
+        ),
       );
 
       expect(result, isA<Err<int, AppFailure>>());
@@ -954,5 +1191,83 @@ void main() {
         expect(entry.nextRetryAtMillis, before + 30000);
       },
     );
+
+    test(
+      'a server-rejected queued edit is retired and reported, never re-sent',
+      () async {
+        final client = FakeVendureClient();
+        client.goOffline();
+
+        final queued = await client.commerce.order.addVariant(
+          'variant-1',
+          1,
+          context: contextOf(client),
+          idempotencyKey: 'cart-edit-1',
+        );
+        expect(queued, isA<VendureQueued<Order>>());
+
+        client.goOnline();
+        client.server.set(
+          'addItemToOrder',
+          VendureFixtures.errorUnion(
+            'InsufficientStockError',
+            errorCode: 'INSUFFICIENT_STOCK_ERROR',
+          ),
+        );
+
+        final rejected = <(VendureCommerceIntent, AppFailure)>[];
+        final result = await client.commerce.order.drainOutbox(
+          context: contextOf(client),
+          onRejected: (intent, failure) => rejected.add((intent, failure)),
+        );
+
+        expect(valueOf(result), 0);
+        expect(await client.outbox.pendingCount, 0);
+        expect(rejected, hasLength(1));
+        expect(rejected.single.$2.code, 'INSUFFICIENT_STOCK_ERROR');
+        expect(rejected.single.$1.operation, VendureCommerceOperation.addItem);
+      },
+    );
+
+    test('a rejected first entry does not block the ones behind it', () async {
+      final client = FakeVendureClient();
+      client.goOffline();
+
+      await client.commerce.order.addVariant(
+        'variant-1',
+        1,
+        context: contextOf(client),
+        idempotencyKey: 'k-rejected',
+      );
+      await client.commerce.order.addVariant(
+        'variant-2',
+        1,
+        context: contextOf(client),
+        idempotencyKey: 'k-ok',
+      );
+      expect(await client.outbox.pendingCount, 2);
+
+      client.goOnline();
+      client.port.enqueue('addItemToOrder', <String, Object?>{
+        'addItemToOrder': VendureFixtures.errorUnion(
+          'NegativeQuantityError',
+          errorCode: 'NEGATIVE_QUANTITY_ERROR',
+        ),
+      });
+      client.port.enqueue('addItemToOrder', <String, Object?>{
+        'addItemToOrder': VendureFixtures.orderWire(),
+      });
+
+      final rejected = <(VendureCommerceIntent, AppFailure)>[];
+      final result = await client.commerce.order.drainOutbox(
+        context: contextOf(client),
+        onRejected: (intent, failure) => rejected.add((intent, failure)),
+      );
+
+      expect(valueOf(result), 1);
+      expect(await client.outbox.pendingCount, 0);
+      expect(rejected, hasLength(1));
+      expect(rejected.single.$2.code, 'NEGATIVE_QUANTITY_ERROR');
+    });
   });
 }
