@@ -99,7 +99,7 @@ final class VendureChannelInterceptor
           !variables.containsKey('languageCode') &&
           languageCode.isNotEmpty)
         'languageCode': languageCode,
-if (_declaresCurrencyCode.hasMatch(document) &&
+      if (_declaresCurrencyCode.hasMatch(document) &&
           !variables.containsKey('currencyCode') &&
           market.currencyCode.isNotEmpty)
         'currencyCode': market.currencyCode,
