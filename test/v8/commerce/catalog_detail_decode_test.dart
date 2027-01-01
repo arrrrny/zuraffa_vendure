@@ -88,6 +88,7 @@ void main() {
       final facetValueWire = wire['values'] as List<Map<String, Object?>>;
       final facetWire = facetValueWire.single['facet'] as Map<String, Object?>;
       expect(facetValue.facet.id, facetWire['id']);
+      expect(facetValue.facet.code, facetWire['code']);
       expect(facetValue.facet.values, isEmpty);
       expect(facetValue.facet.translations, isEmpty);
       expect(facetValue.facet.valueList, isNull);
