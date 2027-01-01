@@ -25,4 +25,23 @@ void main() {
 
     expect(failure.code, 'vendure.fake_unscripted');
   });
+
+  test('a seeded null answers the empty success', () async {
+    final client = FakeVendureClient();
+    client.server.seedNull('activeOrder');
+
+    final result = await client.commerce.order.activeOrder();
+
+    expect(result, isA<Ok<Order?, AppFailure>>());
+    expect(valueOf(result), isNull);
+  });
+
+  test('a seeded value answers verbatim', () async {
+    final client = FakeVendureClient();
+    client.server.set('activeOrder', VendureFixtures.orderWire());
+
+    final order = valueOf(await client.commerce.order.activeOrder());
+
+    expect(order?.id, isNotEmpty);
+  });
 }
