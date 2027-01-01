@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:vendure/testing.dart';
-import 'package:vendure/vendure.dart' hide GraphqlOperation;
+import 'package:vendure/vendure.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
 
