@@ -133,7 +133,28 @@ final class VendureClient implements GraphqlPort {
       operationName: operation.operationName,
       variables: encoded,
     );
-    final result = await _pipeline.run(request, context, handler: _send);
+    // Zuraffa core 8.0.0-dev.73 added a final `on Object` catch to
+    // ZfaPipeline.run, so a raw transport Error would be converted into a
+    // typed Err and never reach the caller. A transport bug is not a typed
+    // failure — record the original and rethrow it past the pipeline boundary.
+    Object? transportError;
+    StackTrace? transportStack;
+    final result = await _pipeline.run(
+      request,
+      context,
+      handler: (req, ctx) async {
+        try {
+          return await _send(req, ctx);
+        } on Error catch (error, stackTrace) {
+          transportError = error;
+          transportStack = stackTrace;
+          rethrow;
+        }
+      },
+    );
+    if (transportError != null) {
+      Error.throwWithStackTrace(transportError!, transportStack!);
+    }
     return result.flatMap((response) => _decode(operation, response));
   }
 
@@ -199,7 +220,6 @@ final class VendureClient implements GraphqlPort {
         );
         _pool[key] = entry;
       }
-      entry.activeCount++;
       final source = entry.port.subscribe(
         enriched,
         variables: mergedVariables,
@@ -294,9 +314,21 @@ final class VendureClient implements GraphqlPort {
     VendureResponse response,
   ) {
     if (response.data.isEmpty && response.errors.isNotEmpty) {
-      return Err<GraphqlResponseEnvelope<TData>, AppFailure>(
-        _failureFor(response),
-      );
+      // Covered here rather than in the decodeData try below so a _failureFor
+      // Error maps to the classified-envelope failure without swallowing a
+      // throwing decodeData, which must still propagate (#112 guardrail).
+      try {
+        return Err<GraphqlResponseEnvelope<TData>, AppFailure>(
+          _failureFor(response),
+        );
+      } on Object catch (error, stackTrace) {
+        return Err<GraphqlResponseEnvelope<TData>, AppFailure>(
+          AppFailure.from(
+            StateError('Vendure envelope could not be classified: $error'),
+            stackTrace,
+          ),
+        );
+      }
     }
     try {
       final decoded = operation.decodeData(response.data);
@@ -344,18 +376,24 @@ final class VendureClient implements GraphqlPort {
 
   /// Maps a GraphQL error envelope onto the v8 failure vocabulary.
   AppFailure _failureFor(VendureResponse response) {
-    final first = response.errors.first;
     final message = response.errors.map((error) => error.message).join('; ');
-    return switch (first.code) {
+    // The first error that carries a code decides the classification: a first
+    // error without one must not hide a later UNAUTHENTICATED/FORBIDDEN (#132).
+    String? code;
+    for (final error in response.errors) {
+      final candidate = error.code;
+      if (candidate != null) {
+        code = candidate;
+        break;
+      }
+    }
+    return switch (code) {
       'UNAUTHENTICATED' => AppFailure.unauthenticated(
         message: message,
-        code: first.code,
+        code: code,
       ),
-      'FORBIDDEN' => AppFailure.policyDenied(
-        message: message,
-        code: first.code,
-      ),
-      _ => AppFailure.unexpected(message: message, code: first.code),
+      'FORBIDDEN' => AppFailure.policyDenied(message: message, code: code),
+      _ => AppFailure.unexpected(message: message, code: code),
     };
   }
 
@@ -405,7 +443,16 @@ final class VendureClient implements GraphqlPort {
         AppFailure.network(message: '$error', requestUri: uri),
       );
     }
-    return _read(response);
+    try {
+      return _read(response);
+    } on Object catch (error, stackTrace) {
+      return Err<VendureResponse, AppFailure>(
+        AppFailure.from(
+          StateError('Vendure response could not be read: $error'),
+          stackTrace,
+        ),
+      );
+    }
   }
 
   /// Races the in-flight request against [context]'s cancellation.
@@ -421,13 +468,24 @@ final class VendureClient implements GraphqlPort {
         ),
       );
     }
-    final cancelled = context.cancellation.onCancel.then<http.Response>((_) {
-      throw _VendureAbort(
-        context.abortFailure ??
-            AppFailure.cancelled(message: 'Vendure request cancelled'),
-      );
+    // Register a removable listener instead of attaching a .then to the shared
+    // onCancel future: a completed request must not leave a closure behind on
+    // the token (issue #134). The listener is detached on both the success and
+    // the failure path, so a late cancel cannot complete the completer twice
+    // (isCompleted guard) and the token stays clean.
+    final completer = Completer<http.Response>();
+    final detach = context.cancellation.addCancelListener(() {
+      if (!completer.isCompleted) {
+        completer.completeError(
+          _VendureAbort(
+            context.abortFailure ??
+                AppFailure.cancelled(message: 'Vendure request cancelled'),
+          ),
+        );
+      }
     });
-    return Future.any(<Future<http.Response>>[pending, cancelled]);
+    return Future.any(<Future<http.Response>>[pending, completer.future])
+        .whenComplete(detach);
   }
 
   /// Reads one HTTP answer into the typed response or a typed failure.
@@ -487,21 +545,58 @@ final class VendureClient implements GraphqlPort {
     final envelope = <String, Object?>{
       for (final entry in decoded.entries) entry.key.toString(): entry.value,
     };
-    final errors = <VendureGraphqlError>[
-      for (final error in (envelope['errors'] as List?) ?? const <Object?>[])
-        if (error is Map)
-          VendureGraphqlError(
-            error['message']?.toString() ?? 'unknown GraphQL error',
-            path:
-                (error['path'] as List?)?.cast<Object?>() ?? const <Object?>[],
-            extensions: error['extensions'] is Map
-                ? <String, Object?>{
-                    for (final entry in (error['extensions'] as Map).entries)
-                      entry.key.toString(): entry.value,
-                  }
-                : const <String, Object?>{},
+    final rawErrors = envelope['errors'];
+    if (rawErrors != null && rawErrors is! List) {
+      return Err<VendureResponse, AppFailure>(
+        AppFailure.boundaryViolation(
+          message: 'Vendure answered a non-list errors envelope (HTTP $status)',
+          violations: <FieldViolation>[
+            FieldViolation(
+              path: '/errors',
+              expected: 'a JSON array',
+              actual: rawErrors.runtimeType.toString(),
+            ),
+          ],
+          code: '$status',
+        ),
+      );
+    }
+    final rawErrorList = rawErrors as List? ?? const <Object?>[];
+    final errors = <VendureGraphqlError>[];
+    for (var index = 0; index < rawErrorList.length; index++) {
+      final error = rawErrorList[index];
+      if (error is! Map) {
+        return Err<VendureResponse, AppFailure>(
+          AppFailure.boundaryViolation(
+            message:
+                'Vendure answered a non-object errors[$index] entry '
+                '(HTTP $status)',
+            violations: <FieldViolation>[
+              FieldViolation(
+                path: '/errors[$index]',
+                expected: 'a JSON object',
+                actual: error.runtimeType.toString(),
+              ),
+            ],
+            code: '$status',
           ),
-    ];
+        );
+      }
+      errors.add(
+        VendureGraphqlError(
+          error['message']?.toString() ?? 'unknown GraphQL error',
+          path: error['path'] is List
+              ? (error['path'] as List).cast<Object?>()
+              : const <Object?>[],
+          extensions: error['extensions'] is Map
+              ? <String, Object?>{
+                  for (final entry in (error['extensions'] as Map).entries)
+                    entry.key.toString(): entry.value,
+                }
+              : const <String, Object?>{},
+        ),
+      );
+    }
     final rawData = envelope['data'];
     final data = rawData is Map
         ? <String, Object?>{
@@ -575,14 +670,23 @@ final class VendureClient implements GraphqlPort {
     ].join('\u0001');
   }
 
-  /// Wraps [source] so the pooled entry's active count decrements exactly once
-  /// when the subscription completes, errors, or the downstream cancels it.
+  /// Wraps [source] so the pooled entry's active count increments exactly once
+  /// when the downstream starts listening and decrements exactly once when the
+  /// subscription completes, errors, or the downstream cancels it. A stream
+  /// that is never listened holds no count.
   Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
   _decrementing<TData>(
     Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>> source,
     _PooledSubscription entry,
   ) {
+    var listened = false;
     var counted = false;
+    void listenOnce() {
+      if (listened) return;
+      listened = true;
+      entry.activeCount++;
+    }
+
     void decrement() {
       if (counted) return;
       counted = true;
@@ -597,6 +701,7 @@ final class VendureClient implements GraphqlPort {
     controller =
         StreamController<Result<GraphqlResponseEnvelope<TData>, AppFailure>>(
           onListen: () {
+            listenOnce();
             sub = source.listen(
               controller.add,
               onError: (Object error, StackTrace stackTrace) {
@@ -632,6 +737,8 @@ final class VendureClient implements GraphqlPort {
   Future<void> dispose() async {
     final entries = _pool.values.toList();
     _pool.clear();
+    _singlePortKey = null;
+    _singlePortContext = null;
     Object? firstError;
     for (final entry in entries) {
       try {
@@ -647,8 +754,9 @@ final class VendureClient implements GraphqlPort {
     if (firstError != null) throw firstError;
   }
 
-  /// The number of live pooled subscriptions (factory mode), or 1 while a
-  /// single-port context is recorded, else 0. Diagnostic for teardown tests.
+  /// The number of live pooled subscriptions (factory mode, counted once a
+  /// consumer listens), or 1 while a single-port context is recorded, else 0.
+  /// Diagnostic for teardown tests.
   int get activeSubscriptionCount {
     var count = _pool.values.fold<int>(0, (sum, e) => sum + e.activeCount);
     if (_singlePortContext != null) count++;

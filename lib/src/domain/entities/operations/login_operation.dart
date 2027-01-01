@@ -19,9 +19,9 @@ abstract class $LoginData {
 }
 
 const String loginDocument =
-    'mutation Login(\$username: String!, \$password: String!, \$rememberMe: Boolean) {\n  login(username: \$username, password: \$password, rememberMe: \$rememberMe) {\n    ... on CurrentUser {\n      id\n      identifier\n      channels {\n        id\n        token\n        code\n      }\n    }\n    ... on InvalidCredentialsError {\n      errorCode\n      message\n    }\n    ... on NotVerifiedError {\n      errorCode\n      message\n    }\n    ... on NativeAuthStrategyError {\n      errorCode\n      message\n    }\n  }\n}\n';
+    'mutation Login(\$username: String!, \$password: String!, \$rememberMe: Boolean) {\n  login(username: \$username, password: \$password, rememberMe: \$rememberMe) {\n    ... on CurrentUser {\n      id\n      identifier\n      channels {\n        id\n        token\n        code\n        permissions\n      }\n    }\n    ... on InvalidCredentialsError {\n      errorCode\n      message\n    }\n    ... on NotVerifiedError {\n      errorCode\n      message\n    }\n    ... on NativeAuthStrategyError {\n      errorCode\n      message\n    }\n  }\n}\n';
 const String loginApqHash =
-    '70fad7d3133508f3c251648033497a61d224b97408e8f37cb4ed82e66120a2ad';
+    '92c324e10ea05bea86f51fee4210edacebf1a653934ded058fb58505a4f187f5';
 const GraphqlOperation<LoginVariables, LoginData> loginOperation =
     GraphqlOperation<LoginVariables, LoginData>(
       document: loginDocument,

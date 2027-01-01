@@ -5,7 +5,10 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:test/test.dart';
-import 'package:vendure/v8.dart' hide GraphqlOperation;
+import 'package:vendure/v8.dart';
+// The real generated mock for the admin-slice entity the M4b hydration test
+// seeds through a module-populated registry (real boundary, no stub).
+import 'package:vendure/vendure.dart' show UrlEndpointMockData;
 import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
 
@@ -35,6 +38,8 @@ const Set<String> _expectedTypeNames = <String>{
   'Asset',
   'AuthenticationMethod',
   'Channel',
+  'ChannelConfig',
+  'ChannelSeller',
   'Collection',
   'CollectionBreadcrumb',
   'CollectionTranslation',
@@ -49,8 +54,10 @@ const Set<String> _expectedTypeNames = <String>{
   'FacetValueTranslation',
   'Fulfillment',
   'HistoryEntry',
+  'Node',
   'Order',
   'OrderLine',
+  'Parser',
   'Payment',
   'PaymentMethod',
   'PaymentMethodQuote',
@@ -61,6 +68,7 @@ const Set<String> _expectedTypeNames = <String>{
   'ProductOptionGroupTranslation',
   'ProductOptionTranslation',
   'ProductTranslation',
+  'ProductUrlTemplate',
   'ProductVariant',
   'ProductVariantTranslation',
   'Promotion',
@@ -72,12 +80,16 @@ const Set<String> _expectedTypeNames = <String>{
   'Role',
   'SearchResultAsset',
   'Seller',
+  'SellerTranslation',
   'ShippingLine',
   'ShippingMethod',
   'ShippingMethodQuote',
   'ShippingMethodTranslation',
   'Surcharge',
   'Tag',
+  'UrlEndpoint',
+  'UrlEndpointVersion',
+  'UrlTemplate',
   'TaxCategory',
   'TaxRate',
   'User',
@@ -168,7 +180,49 @@ void main() {
       expect(registry.contains('Address'), isTrue);
       expect(registry.contains('Order'), isTrue);
       expect(registry.contains('Product'), isTrue);
+      // The count, not a hand-copied subset: the generator emits 60 single-key
+      // descriptors and all 60 must be registered.
+      expect(vendureEntityDescriptors.length, 60);
       expect(registry.typeNames.toSet(), _expectedTypeNames);
+      // The nine admin-slice entities are named explicitly so a silent drop
+      // fails with a named reason, not just a set mismatch.
+      for (final name in <String>[
+        'ChannelConfig',
+        'ChannelSeller',
+        'Node',
+        'Parser',
+        'ProductUrlTemplate',
+        'SellerTranslation',
+        'UrlEndpoint',
+        'UrlEndpointVersion',
+        'UrlTemplate',
+      ]) {
+        expect(
+          registry.contains(name),
+          isTrue,
+          reason: 'admin-slice entity $name must be hydratable',
+        );
+      }
+    });
+
+    test('M4b: a persisted admin-slice record hydrates through the module registry', () {
+      final module = VendureModule(
+        config: _config,
+        credentialStore: VendureMemoryCredentialProvider(),
+      );
+      final registry = ZfaTypeRegistry();
+
+      module.registerDescriptors(registry);
+
+      // A descriptor that is present but not wired into the store's codec
+      // would throw here (ZfaStore.require + strict fromWire); the count
+      // proves the record was actually seeded.
+      final store = ZfaStore(registry: registry);
+      final seeded = store.seedFromWire('UrlEndpoint', <Map<String, Object?>>[
+        UrlEndpointMockData.single().toWire(),
+      ]);
+
+      expect(seeded, 1);
     });
 
     test('M5: two modules are isolated instances', () async {
@@ -599,4 +653,166 @@ void main() {
       await module.stop();
     });
   });
+
+  group('VendureModule teardown (issue #133)', () {
+    test('stop: a throwing pooled close does not throw and still releases the '
+        'owned transport', () async {
+      final spy = _CloseTrackingClient();
+      final module = VendureModule(
+        config: _config,
+        httpClient: spy,
+        credentialStore: VendureMemoryCredentialProvider(<String, String>{
+          'vendure.authToken': 'persisted',
+        }),
+        subscriptionPortFactory: (
+          String key,
+          Future<Map<String, Object?>> Function() provider,
+        ) => _throwingClosePort(),
+      );
+      await module.start(ZfaContext.root());
+
+      // Register a subscription so a pooled entry (and its throwing close) exists.
+      _subscribeOk(module.client, _context);
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+
+      // Pre-fix: dispose() rethrows the pooled close, so stop() throws and skips
+      // releasing the transport. Post-fix: stop() completes and releases it.
+      await module.stop();
+
+      expect(() => module.client, throwsStateError);
+      expect(
+        spy.closed,
+        isTrue,
+        reason:
+            'stop() must release the active client '
+            'even when dispose() throws (issue #133)',
+      );
+    });
+
+    test(
+      'stop: a second stop after a throwing close completes without throwing',
+      () async {
+        final spy = _CloseTrackingClient();
+        final module = VendureModule(
+          config: _config,
+          httpClient: spy,
+          credentialStore: VendureMemoryCredentialProvider(<String, String>{
+            'vendure.authToken': 'persisted',
+          }),
+          subscriptionPortFactory: (
+            String key,
+            Future<Map<String, Object?>> Function() provider,
+          ) => _throwingClosePort(),
+        );
+        await module.start(ZfaContext.root());
+        _subscribeOk(module.client, _context);
+        await Future<void>.delayed(const Duration(milliseconds: 500));
+
+        await module.stop(); // throws on the unfixed tree
+        await module.stop(); // idempotent: must complete without throwing
+
+        expect(() => module.client, throwsStateError);
+        expect(spy.closed, isTrue);
+      },
+    );
+
+    test('start: a failed restore returns the Err and releases the client even '
+        'when disposal is involved', () async {
+      final spy = _CloseTrackingClient();
+      final module = VendureModule(
+        config: _config,
+        httpClient: spy,
+        credentialStore: _FailingReadCredentialStore(),
+        subscriptionPortFactory: (
+          String key,
+          Future<Map<String, Object?>> Function() provider,
+        ) => _throwingClosePort(),
+      );
+
+      final restored = await module.start(ZfaContext.root());
+
+      expect(restored.errorOrNull, isNotNull);
+      expect(() => module.client, throwsStateError);
+      // The failed-restore cleanup must release the active client instead of
+      // leaking it (issue #133).
+      expect(
+        spy.closed,
+        isTrue,
+        reason:
+            'a failed start must release the active '
+            'client even when dispose() throws (issue #133)',
+      );
+    });
+  });
+}
+
+/// An [http.Client] that records whether [close] was called, so a test can tell
+/// whether the module released the transport it was handed (issue #133).
+class _CloseTrackingClient extends http.BaseClient {
+  bool closed = false;
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) =>
+      throw UnimplementedError('the transport spy is never sent to');
+
+  @override
+  void close() {
+    closed = true;
+  }
+}
+
+/// A port that answers one Ok and stays open, mirroring the helper in
+/// test/v8/vendure_client_test.dart:53-92.
+class _StaticPort implements GraphqlPort {
+  @override
+  Stream<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
+  subscribe<TVariables, TData>(
+    GraphqlOperation<TVariables, TData> operation, {
+    TVariables? variables,
+    required ZfaContext context,
+  }) {
+    final decoded = operation.decodeData(<String, Object?>{'ok': true});
+    return switch (decoded) {
+      BoundaryOk<TData>(:final value) => Stream.value(
+        Ok<GraphqlResponseEnvelope<TData>, AppFailure>(
+          GraphqlResponseEnvelope<TData>(data: value),
+        ),
+      ),
+      BoundaryErr<TData>() => Stream.value(
+        Err<GraphqlResponseEnvelope<TData>, AppFailure>(
+          AppFailure.unexpected(message: 'decode failed'),
+        ),
+      ),
+    };
+  }
+
+  @override
+  Future<Result<GraphqlResponseEnvelope<TData>, AppFailure>>
+  execute<TVariables, TData>(
+    GraphqlOperation<TVariables, TData> operation, {
+    TVariables? variables,
+    required ZfaContext context,
+  }) async => throw UnsupportedError('execute is not the port under test');
+}
+
+/// A pooled subscription port whose close throws a [StateError], mirroring the
+/// helper in test/v8/vendure_client_test.dart:185-200 (issue #90 semantics: a
+/// failing close must not abort the dispose close loop but does surface).
+PooledSubscriptionPort _throwingClosePort() {
+  return PooledSubscriptionPort(
+    _StaticPort(),
+    () async => throw StateError('close bug'),
+  );
+}
+
+void _subscribeOk(VendureClient client, ZfaContext context) {
+  client
+      .subscribe(
+        GraphqlOperation<Map<String, Object?>, bool>(
+          document: 'subscription { ok }',
+          decodeData: (data) => BoundaryOk(data['ok'] as bool),
+        ),
+        context: context,
+      )
+      .listen((_) {});
 }

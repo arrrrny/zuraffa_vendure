@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:vendure/testing.dart';
-import 'package:vendure/vendure.dart' as vendure show GraphqlOperation;
-import 'package:vendure/vendure.dart' hide GraphqlOperation;
+import 'package:vendure/vendure.dart' as vendure show VendureGraphqlOperation;
+import 'package:vendure/vendure.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
 
@@ -574,7 +574,10 @@ Future<String?> req05CommerceGatewayAndDecodeHelpers() async {
   // `decode` takes a JSON object, so a root field must select an object; a
   // scalar rides `rootField: null` (the whole `data` object) instead.
   final pingOperation =
-      vendure.GraphqlOperation<Map<String, Object?>, Map<String, Object?>>(
+      vendure.VendureGraphqlOperation<
+        Map<String, Object?>,
+        Map<String, Object?>
+      >(
         document: 'query Ping { ping }',
         variables: const <String, Object?>{},
         encodeVariables: (variables) => variables,
@@ -600,7 +603,7 @@ Future<String?> req05CommerceGatewayAndDecodeHelpers() async {
   );
 
   final scalarOperation =
-      vendure.GraphqlOperation<Map<String, Object?>, String>(
+      vendure.VendureGraphqlOperation<Map<String, Object?>, String>(
         document: 'query PingScalar { ping }',
         variables: const <String, Object?>{},
         encodeVariables: (variables) => variables,
@@ -612,12 +615,13 @@ Future<String?> req05CommerceGatewayAndDecodeHelpers() async {
     'a scalar rides the whole data object',
   );
 
-  final flagOperation = vendure.GraphqlOperation<Map<String, Object?>, bool>(
-    document: 'mutation Flag { ok }',
-    variables: const <String, Object?>{},
-    encodeVariables: (variables) => variables,
-    decode: (data) => data['ok'] == true,
-  );
+  final flagOperation =
+      vendure.VendureGraphqlOperation<Map<String, Object?>, bool>(
+        document: 'mutation Flag { ok }',
+        variables: const <String, Object?>{},
+        encodeVariables: (variables) => variables,
+        decode: (data) => data['ok'] == true,
+      );
   client.server.set('ok', true);
   expectEq(
     unwrapOk(
@@ -629,7 +633,10 @@ Future<String?> req05CommerceGatewayAndDecodeHelpers() async {
   expectEq(client.port.sent.last.kind, 'mutation');
 
   final wholeOperation =
-      vendure.GraphqlOperation<Map<String, Object?>, Map<String, Object?>>(
+      vendure.VendureGraphqlOperation<
+        Map<String, Object?>,
+        Map<String, Object?>
+      >(
         document: 'query Whole { a }',
         variables: const <String, Object?>{},
         encodeVariables: (variables) => variables,
@@ -646,7 +653,10 @@ Future<String?> req05CommerceGatewayAndDecodeHelpers() async {
   );
 
   final badOperation =
-      vendure.GraphqlOperation<Map<String, Object?>, Map<String, Object?>>(
+      vendure.VendureGraphqlOperation<
+        Map<String, Object?>,
+        Map<String, Object?>
+      >(
         document: 'query Bad { b }',
         variables: const <String, Object?>{},
         encodeVariables: (variables) => variables,
@@ -1655,24 +1665,32 @@ Future<String?> req08AuthCustomerAndPolicyFacades() async {
   expectEq(registerFailure.code, 'PASSWORD_VALIDATION_ERROR');
   expectEq(registerFailure.message, 'too weak');
 
-  for (final typename in <String>['PasswordReset', 'Success']) {
-    client.server.set('resetPassword', <String, Object?>{
-      '__typename': typename,
-    });
-    expectEq(
-      unwrapOk(
-        await auth.resetPassword(
-          vendureIntent(
-            VendureCommerceOperation.resetPassword,
-            variables: <String, Object?>{'token': 't', 'password': 'p'},
-          ),
-          ctx,
+  client.server.set('resetPassword', <String, Object?>{
+    '__typename': 'CurrentUser',
+    'id': 'u1',
+    'identifier': 'a@b.c',
+    'channels': [
+      {
+        'id': 'c1',
+        'token': 't1',
+        'code': 'default',
+        'permissions': <Object?>[],
+      },
+    ],
+  });
+  expectEq(
+    unwrapOk(
+      await auth.resetPassword(
+        vendureIntent(
+          VendureCommerceOperation.resetPassword,
+          variables: <String, Object?>{'token': 't', 'password': 'p'},
         ),
-        'resetPassword $typename',
+        ctx,
       ),
-      true,
-    );
-  }
+      'resetPassword CurrentUser',
+    ),
+    true,
+  );
   client.server.set(
     'resetPassword',
     VendureFixtures.errorUnion(
@@ -2294,7 +2312,7 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
     <String>['ArrangingPayment', 'Cancelled'],
   );
   client.server.set('eligibleShippingMethods', <Object?>[
-    ShippingMethodMockData.single().toWire(),
+    ShippingMethodQuoteMockData.single().toWire(),
   ]);
   expectEq(
     unwrapOk(
@@ -2304,10 +2322,10 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
       ),
       'shipping',
     ).single.id,
-    ShippingMethodMockData.single().id,
+    ShippingMethodQuoteMockData.single().id,
   );
   client.server.set('eligiblePaymentMethods', <Object?>[
-    PaymentMethodMockData.single().toWire(),
+    PaymentMethodQuoteMockData.single().toWire(),
   ]);
   expectEq(
     unwrapOk(
@@ -2317,7 +2335,7 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
       ),
       'payment',
     ).single.id,
-    PaymentMethodMockData.single().id,
+    PaymentMethodQuoteMockData.single().id,
   );
   client.server.set('orderByCode', VendureFixtures.orderWire(seed: 7));
   expectEq(
@@ -2578,7 +2596,9 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
         context: outboxCtx,
         push: (intent) async {
           pushed.add(intent);
-          return const Ok<void, AppFailure>(null);
+          return const Ok<VendureDrainPush, AppFailure>(
+            VendureDrainPush.pushed,
+          );
         },
       ),
       'drain',
@@ -2600,7 +2620,8 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
     unwrapOk(
       await queue.drain(
         context: outboxCtx,
-        push: (_) async => const Ok<void, AppFailure>(null),
+        push: (_) async =>
+            const Ok<VendureDrainPush, AppFailure>(VendureDrainPush.pushed),
       ),
       'drain again',
     ),
@@ -2621,7 +2642,7 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
       retryBackoff: const Duration(seconds: 30),
       push: (_) async {
         attempts++;
-        return Err<void, AppFailure>(
+        return Err<VendureDrainPush, AppFailure>(
           AppFailure.network(message: 'down', code: 'net'),
         );
       },
@@ -2637,7 +2658,8 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
       await retryQueue.drain(
         context: retryCtx,
         retryBackoff: const Duration(seconds: 30),
-        push: (_) async => const Ok<void, AppFailure>(null),
+        push: (_) async =>
+            const Ok<VendureDrainPush, AppFailure>(VendureDrainPush.pushed),
       ),
       'early',
     ),
@@ -2650,7 +2672,8 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
       await retryQueue.drain(
         context: retryCtx,
         retryBackoff: const Duration(seconds: 30),
-        push: (_) async => const Ok<void, AppFailure>(null),
+        push: (_) async =>
+            const Ok<VendureDrainPush, AppFailure>(VendureDrainPush.pushed),
       ),
       'late',
     ),
@@ -2671,7 +2694,8 @@ Future<String?> req09CatalogOrdersOutboxAndRepository() async {
   final unknownOperation = unwrapErr(
     await badQueue.drain(
       context: retryCtx,
-      push: (_) async => const Ok<void, AppFailure>(null),
+      push: (_) async =>
+          const Ok<VendureDrainPush, AppFailure>(VendureDrainPush.pushed),
     ),
     'unknown operation',
   );
