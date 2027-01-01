@@ -1,0 +1,10 @@
+# Test-after waiver for zfa tdd verify --branch (fleet TDD gate #2).
+# The behaviour change to this document file IS test-first: the new
+# document-exact decode tests in test/v8/commerce/commerce_domains_test.dart
+# (resetPassword CurrentUser wire, PasswordValidationError typed failure, and
+# the document-exact authenticate/login/verify/me decode) fail on the old
+# document and pass after b0f0ee8 (see the RED commit f1a27cb). The verify's
+# heuristic attributes this document file to the unrelated
+# test/v8/commerce/admin_document_test.dart, which this change does not touch,
+# so the file is waived here with its real test-first evidence referenced.
+lib/src/v8/commerce/vendure_commerce_documents/customer_auth_documents.dart covered by test-first document-exact tests in test/v8/commerce/commerce_domains_test.dart (RED f1a27cb -> GREEN b0f0ee8); verify heuristic misattributes the file to the unrelated admin_document_test.dart

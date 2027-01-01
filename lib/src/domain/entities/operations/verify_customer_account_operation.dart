@@ -18,9 +18,9 @@ abstract class $VerifyCustomerAccountData {
 }
 
 const String verifyCustomerAccountDocument =
-    'mutation VerifyCustomerAccount(\$token: String!, \$password: String) {\n  verifyCustomerAccount(token: \$token, password: \$password) {\n    ... on CurrentUser {\n      id\n      identifier\n      channels {\n        id\n        token\n        code\n      }\n    }\n    ... on VerificationTokenInvalidError {\n      errorCode\n      message\n    }\n    ... on VerificationTokenExpiredError {\n      errorCode\n      message\n    }\n    ... on MissingPasswordError {\n      errorCode\n      message\n    }\n    ... on PasswordValidationError {\n      errorCode\n      message\n      validationErrorMessage\n    }\n    ... on PasswordAlreadySetError {\n      errorCode\n      message\n    }\n    ... on NativeAuthStrategyError {\n      errorCode\n      message\n    }\n    ... on ErrorResult {\n      errorCode\n      message\n    }\n  }\n}\n';
+    'mutation VerifyCustomerAccount(\$token: String!, \$password: String) {\n  verifyCustomerAccount(token: \$token, password: \$password) {\n    ... on CurrentUser {\n      id\n      identifier\n      channels {\n        id\n        token\n        code\n        permissions\n      }\n    }\n    ... on VerificationTokenInvalidError {\n      errorCode\n      message\n    }\n    ... on VerificationTokenExpiredError {\n      errorCode\n      message\n    }\n    ... on MissingPasswordError {\n      errorCode\n      message\n    }\n    ... on PasswordValidationError {\n      errorCode\n      message\n      validationErrorMessage\n    }\n    ... on PasswordAlreadySetError {\n      errorCode\n      message\n    }\n    ... on NativeAuthStrategyError {\n      errorCode\n      message\n    }\n    ... on ErrorResult {\n      errorCode\n      message\n    }\n  }\n}\n';
 const String verifyCustomerAccountApqHash =
-    '46ad952853baf299a6d33f419e5c43f9d618d12ee7928cba12003d6a14c50737';
+    '7b50a0ec3dd23a2b4ba05660cedc1efda6578714a056af81bfb8db4f0f91c944';
 const GraphqlOperation<
   VerifyCustomerAccountVariables,
   VerifyCustomerAccountData

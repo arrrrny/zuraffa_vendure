@@ -160,13 +160,16 @@ extension VendureCommerceIntentSemantics on VendureCommerceIntent {
       '${idempotencyKey == null ? '' : ', key: $idempotencyKey'})';
 }
 
-/// A consumer-generated GraphQL operation: the typed escape hatch.
+/// A consumer-authored GraphQL operation for [VendureCustomOperations]: the
+/// typed escape hatch.
 ///
 /// [V] is the variables type, [D] the decoded payload type. [encodeVariables]
 /// turns [variables] into the JSON map the transport sends, and [decode] turns
-/// the envelope's payload into [D] at the boundary.
-final class GraphqlOperation<V, D> {
-  const GraphqlOperation({
+/// the envelope's payload into [D] at the boundary. The transport's own
+/// `GraphqlOperation` from `package:zuraffa_graphql` is a different type — this
+/// one carries typed `variables`, an encoder and a root-field `decode`.
+final class VendureGraphqlOperation<V, D> {
+  const VendureGraphqlOperation({
     required this.document,
     required this.variables,
     required this.encodeVariables,
@@ -196,5 +199,5 @@ final class GraphqlOperation<V, D> {
 
   @override
   String toString() =>
-      'GraphqlOperation(${operationName ?? rootField ?? 'anonymous'})';
+      'VendureGraphqlOperation(${operationName ?? rootField ?? 'anonymous'})';
 }

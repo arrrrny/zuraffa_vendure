@@ -18,9 +18,9 @@ abstract class $AuthenticateData {
 }
 
 const String authenticateDocument =
-    'mutation Authenticate(\$username: String!, \$password: String!) {\n  authenticate(input: {native: {username: \$username, password: \$password}}) {\n    __typename\n    ... on CurrentUser {\n      id\n      identifier\n      channels {\n        id\n        token\n        code\n      }\n    }\n    ... on ErrorResult {\n      message\n      errorCode\n    }\n  }\n}\n';
+    'mutation Authenticate(\$username: String!, \$password: String!) {\n  authenticate(input: {native: {username: \$username, password: \$password}}) {\n    __typename\n    ... on CurrentUser {\n      id\n      identifier\n      channels {\n        id\n        token\n        code\n        permissions\n      }\n    }\n    ... on ErrorResult {\n      message\n      errorCode\n    }\n  }\n}\n';
 const String authenticateApqHash =
-    '4a7877db8204968cf18d77fd4ddef3697e9ff33a858709986bc4a5b8be0d7164';
+    '8ba293b53ea758f3419a7b4f5f4463ab659fc7a80c72d531c216172568378d30';
 const GraphqlOperation<AuthenticateVariables, AuthenticateData>
 authenticateOperation =
     GraphqlOperation<AuthenticateVariables, AuthenticateData>(
