@@ -506,17 +506,20 @@ class GetCurrentUserDataMeMockData {
 
 final class GetCurrentUserDataMeChannels
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const GetCurrentUserDataMeChannels.fromTrusted({
+  GetCurrentUserDataMeChannels.fromTrusted({
     required this.id,
     required this.token,
     required this.code,
-  });
+    required List<Permission> permissions,
+  }) : permissions = List<Permission>.unmodifiable(permissions);
 
   final String id;
 
   final String token;
 
   final String code;
+
+  final List<Permission> permissions;
 
   static const GetCurrentUserDataMeChannelsLenses lenses =
       GetCurrentUserDataMeChannelsLenses();
@@ -530,6 +533,8 @@ final class GetCurrentUserDataMeChannels
 
   static const String codePointer = '/code';
 
+  static const String permissionsPointer = '/permissions';
+
   GetCurrentUserDataMeChannelsCopyWith get copyWith =>
       _GetCurrentUserDataMeChannelsCopyWith(this);
 
@@ -539,15 +544,17 @@ final class GetCurrentUserDataMeChannels
     return other is GetCurrentUserDataMeChannels &&
         this.id == other.id &&
         this.token == other.token &&
-        this.code == other.code;
+        this.code == other.code &&
+        ZorphyCollections.equals(this.permissions, other.permissions);
   }
 
   @override
-  int get hashCode => Object.hashAll([id, token, code]);
+  int get hashCode =>
+      Object.hashAll([id, token, code, ZorphyCollections.hash(permissions)]);
 
   @override
   String toString() =>
-      'GetCurrentUserDataMeChannels(id: ${id}, token: ${token}, code: ${code})';
+      'GetCurrentUserDataMeChannels(id: ${id}, token: ${token}, code: ${code}, permissions: ${permissions})';
 
   static ZorphyBoundaryResult<GetCurrentUserDataMeChannels> fromWire(
     Map<String, Object?> raw, {
@@ -595,7 +602,7 @@ final class GetCurrentUserDataMeChannels
     }
     if (mode == ZorphyWireMode.strict) {
       for (final key in rawMap.keys) {
-        if (!<String>{'id', 'token', 'code'}.contains(key)) {
+        if (!<String>{'id', 'token', 'code', 'permissions'}.contains(key)) {
           violations.add(
             FieldViolation(
               path: '/${ZorphyPatchWire.pointerToken(key)}',
@@ -621,6 +628,29 @@ final class GetCurrentUserDataMeChannels
       codePointer,
       violations,
     );
+    final Object? raw_permissions = rawMap['permissions'];
+    List<Permission>? _permissions;
+    final list_permissions = _boundaryList(
+      raw_permissions,
+      permissionsPointer,
+      violations,
+    );
+    if (list_permissions != null) {
+      final decoded_permissions = <Permission>[];
+      for (var i = 0; i < list_permissions.length; i++) {
+        final path_permissions = permissionsPointer + '[$i]';
+        final element_permissions = ZorphyPatchWire.enumByName<Permission>(
+          Permission.values,
+          list_permissions[i],
+          path_permissions,
+          violations,
+        );
+        if (element_permissions != null) {
+          decoded_permissions.add(element_permissions);
+        }
+      }
+      _permissions = decoded_permissions;
+    }
     if (violations.isNotEmpty) {
       return BoundaryErr<GetCurrentUserDataMeChannels>(
         targetType: 'GetCurrentUserDataMeChannels',
@@ -632,6 +662,7 @@ final class GetCurrentUserDataMeChannels
         id: _id!,
         token: _token!,
         code: _code!,
+        permissions: _permissions!,
       ),
     );
   }
@@ -646,6 +677,7 @@ final class GetCurrentUserDataMeChannels
     map['id'] = this.id;
     map['token'] = this.token;
     map['code'] = this.code;
+    map['permissions'] = this.permissions.map((e) => e.name).toList();
     return map;
   }
 
@@ -684,13 +716,24 @@ final class GetCurrentUserDataMeChannels
         get: (root) => root.code,
         set: (root, value) => root.copyWith(code: value as String),
       ),
+      permissionsPointer => ZorphyLens<GetCurrentUserDataMeChannels, Object?>(
+        path: permissionsPointer,
+        get: (root) => root.permissions,
+        set: (root, value) =>
+            root.copyWith(permissions: value as List<Permission>),
+      ),
       _ => null,
     };
   }
 }
 
 abstract interface class GetCurrentUserDataMeChannelsCopyWith {
-  GetCurrentUserDataMeChannels call({String? id, String? token, String? code});
+  GetCurrentUserDataMeChannels call({
+    String? id,
+    String? token,
+    String? code,
+    List<Permission>? permissions,
+  });
 }
 
 final class _GetCurrentUserDataMeChannelsCopyWith
@@ -700,12 +743,20 @@ final class _GetCurrentUserDataMeChannelsCopyWith
   final GetCurrentUserDataMeChannels _value;
 
   @override
-  GetCurrentUserDataMeChannels call({Object? id, Object? token, Object? code}) {
+  GetCurrentUserDataMeChannels call({
+    Object? id,
+    Object? token,
+    Object? code,
+    Object? permissions,
+  }) {
     _value;
     return GetCurrentUserDataMeChannels.fromTrusted(
       id: id == null ? _value.id : id as String,
       token: token == null ? _value.token : token as String,
       code: code == null ? _value.code : code as String,
+      permissions: permissions == null
+          ? _value.permissions
+          : permissions as List<Permission>,
     );
   }
 }
@@ -718,6 +769,7 @@ class GetCurrentUserDataMeChannelsMockData {
       id: 'id-${seed}',
       token: 'token-${seed}',
       code: 'code-${seed}',
+      permissions: [Permission.values[seed % Permission.values.length]],
     );
   }
 
@@ -942,6 +994,21 @@ final class GetCurrentUserDataMeChannelsLenses {
     GetCurrentUserDataMeChannels root,
     String value,
   ) => root.copyWith(code: value);
+
+  ZorphyLens<GetCurrentUserDataMeChannels, List<Permission>> get permissions =>
+      const ZorphyLens<GetCurrentUserDataMeChannels, List<Permission>>(
+        path: GetCurrentUserDataMeChannels.permissionsPointer,
+        get: _getPermissions,
+        set: _setPermissions,
+      );
+
+  static List<Permission> _getPermissions(GetCurrentUserDataMeChannels root) =>
+      root.permissions;
+
+  static GetCurrentUserDataMeChannels _setPermissions(
+    GetCurrentUserDataMeChannels root,
+    List<Permission> value,
+  ) => root.copyWith(permissions: value);
 }
 
 /// Typed field descriptors over [GetCurrentUserData] — one
@@ -1071,8 +1138,22 @@ abstract final class GetCurrentUserDataMeChannelsFields {
         set: _setCode,
       );
 
+  static const ZorphyField<GetCurrentUserDataMeChannels, List<Permission>>
+  permissions = ZorphyField<GetCurrentUserDataMeChannels, List<Permission>>(
+    name: 'permissions',
+    jsonKey: 'permissions',
+    pointer: GetCurrentUserDataMeChannels.permissionsPointer,
+    get: _getPermissions,
+    set: _setPermissions,
+  );
+
   static final List<ZorphyField<GetCurrentUserDataMeChannels, Object?>> all =
-      List.unmodifiable([id.asObject, token.asObject, code.asObject]);
+      List.unmodifiable([
+        id.asObject,
+        token.asObject,
+        code.asObject,
+        permissions.asObject,
+      ]);
 
   static String _getId(GetCurrentUserDataMeChannels root) => root.id;
 
@@ -1094,6 +1175,14 @@ abstract final class GetCurrentUserDataMeChannelsFields {
     GetCurrentUserDataMeChannels root,
     String value,
   ) => root.copyWith(code: value);
+
+  static List<Permission> _getPermissions(GetCurrentUserDataMeChannels root) =>
+      root.permissions;
+
+  static GetCurrentUserDataMeChannels _setPermissions(
+    GetCurrentUserDataMeChannels root,
+    List<Permission> value,
+  ) => root.copyWith(permissions: value);
 }
 
 /// The reflection-free value descriptor for [GetCurrentUserData] (arrrrny/zorphy#1167).
@@ -1215,6 +1304,12 @@ final class _GetCurrentUserDataMeChannelsDescriptor
         'code',
         (entity) => entity.code,
         (entity, value) => entity.copyWith(code: value as String),
+      ),
+      Field<GetCurrentUserDataMeChannels, Object?>(
+        'permissions',
+        (entity) => entity.permissions,
+        (entity, value) =>
+            entity.copyWith(permissions: value as List<Permission>),
       ),
     ];
   }
