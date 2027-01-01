@@ -17,7 +17,7 @@ dependencies:
   http: ^1.0.0
   meta: ^1.16.0
   zorphy_annotation: ^3.11.8
-  zuraffa_core: 8.0.0-dev.72
+  zuraffa_core: 8.0.0-dev.72  # WORKAROUND(vendure-dev73-pipeline-catchall): https://github.com/arrrrny/zuraffa/issues/2690 — .workarounds/vendure-dev73-pipeline-catchall/workaround.md
   # Pinned exactly: the GraphqlPort contract moves between dev builds (dev.45
   # replaced the document helpers with execute/subscribe), so a caret would
   # silently adopt an incompatible port.
