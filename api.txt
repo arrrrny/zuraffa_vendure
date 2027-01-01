@@ -108,8 +108,8 @@ package:vendure/vendure.dart:
   requestUpdateCustomerEmailAddressApqHash (static const getter: String = '2b4e66bdce8fc8f4b0da033636426172983847a0aa1e5116155732f4173fbe27')
   requestUpdateCustomerEmailAddressDocument (static const getter: String = 'mutation RequestUpdateCustomerEmailAddress(\$password: String!, \$newEmailAddress: String!) {\n  requestUpdateCustomerEmailAddress(password: \$password, newEmailAddress: \$newEmailAddress) {\n    ... on Success {\n      success\n    }\n    ... on InvalidCredentialsError {\n      errorCode\n      message\n      authenticationError\n    }\n    ... on EmailAddressConflictError {\n      errorCode\n      message\n    }\n    ... on NativeAuthStrategyError {\n      errorCode\n      message\n    }\n    ... on ErrorResult {\n      errorCode\n      message\n    }\n  }\n}\n')
   requestUpdateCustomerEmailAddressOperation (static const getter: GraphqlOperation@1<RequestUpdateCustomerEmailAddressVariables, RequestUpdateCustomerEmailAddressData>)
-  resetPasswordApqHash (static const getter: String = 'bea093ea42c8af61b8ae62f3c6c163a54213c395bdbcacfd24490627b3ddf13b')
-  resetPasswordDocument (static const getter: String = 'mutation ResetPassword(\$token: String!, \$password: String!) {\n  resetPassword(token: \$token, password: \$password) {\n    ... on CurrentUser {\n      id\n      identifier\n      channels {\n        id\n        token\n        code\n      }\n    }\n    ... on PasswordResetTokenInvalidError {\n      errorCode\n      message\n    }\n    ... on PasswordResetTokenExpiredError {\n      errorCode\n      message\n    }\n    ... on PasswordValidationFailedError {\n      errorCode\n      message\n      validationErrorMessage\n    }\n    ... on NativeAuthStrategyError {\n      errorCode\n      message\n    }\n    ... on NotVerifiedError {\n      errorCode\n      message\n    }\n    ... on ErrorResult {\n      errorCode\n      message\n    }\n  }\n}\n')
+  resetPasswordApqHash (static const getter: String = '7f29fffaadf68c7dada6752005d857a3b1953c09045b224d282dd0df116b7643')
+  resetPasswordDocument (static const getter: String = 'mutation ResetPassword(\$token: String!, \$password: String!) {\n  resetPassword(token: \$token, password: \$password) {\n    ... on CurrentUser {\n      id\n      identifier\n      channels {\n        id\n        token\n        code\n      }\n    }\n    ... on PasswordResetTokenInvalidError {\n      errorCode\n      message\n    }\n    ... on PasswordResetTokenExpiredError {\n      errorCode\n      message\n    }\n    ... on PasswordValidationError {\n      errorCode\n      message\n      validationErrorMessage\n    }\n    ... on NativeAuthStrategyError {\n      errorCode\n      message\n    }\n    ... on NotVerifiedError {\n      errorCode\n      message\n    }\n    ... on ErrorResult {\n      errorCode\n      message\n    }\n  }\n}\n')
   resetPasswordOperation (static const getter: GraphqlOperation@1<ResetPasswordVariables, ResetPasswordData>)
   searchCatalogApqHash (static const getter: String = '5773acf8d7d0367a05bc6c57b21037a318dc4f960d219a52c2bc765c96317dfc')
   searchCatalogDocument (static const getter: String = 'query SearchCatalog(\$input: SearchInput!) {\n  search(input: \$input) {\n    items {\n      ...SearchResult\n    }\n    totalItems\n    facetValues {\n      facetValue {\n        ...FacetValue\n      }\n      count\n    }\n    collections {\n      collection {\n        ...Collection\n      }\n      count\n    }\n  }\n}\n\nfragment SearchResult on SearchResult {\n  sku\n  slug\n  productId\n  productName\n  productAsset {\n    id\n    preview\n    focalPoint {\n      x\n      y\n    }\n  }\n  productVariantId\n  productVariantName\n  productVariantAsset {\n    id\n    preview\n    focalPoint {\n      x\n      y\n    }\n  }\n  price {\n    __typename\n    ... on PriceRange {\n      min\n      max\n    }\n    ... on SinglePrice {\n      value\n    }\n  }\n  priceWithTax {\n    __typename\n    ... on PriceRange {\n      min\n      max\n    }\n    ... on SinglePrice {\n      value\n    }\n  }\n  currencyCode\n  description\n  facetIds\n  facetValueIds\n  collectionIds\n  score\n  inStock\n}\n\nfragment FacetValue on FacetValue {\n  __typename\n  id\n  createdAt\n  updatedAt\n  languageCode\n  facet {\n    id\n    createdAt\n    updatedAt\n    languageCode\n    code\n    name\n  }\n  facetId\n  name\n  code\n  translations {\n    id\n    languageCode\n    name\n    createdAt\n    updatedAt\n  }\n}\n\nfragment Collection on Collection {\n  __typename\n  id\n  createdAt\n  updatedAt\n  languageCode\n  name\n  slug\n  breadcrumbs {\n    id\n    name\n    slug\n  }\n  position\n  description\n  featuredAsset {\n    ...Asset\n  }\n  assets {\n    ...Asset\n  }\n  parentId\n  filters {\n    code\n    args {\n      name\n      value\n    }\n  }\n  translations {\n    createdAt\n    updatedAt\n    id\n    languageCode\n    name\n    slug\n    description\n  }\n}\n\nfragment Asset on Asset {\n  __typename\n  createdAt\n  updatedAt\n  id\n  name\n  type\n  fileSize\n  mimeType\n  width\n  height\n  source\n  preview\n  focalPoint {\n    x\n    y\n  }\n  tags {\n    id\n    value\n    createdAt\n    updatedAt\n  }\n}\n')
@@ -44647,8 +44647,8 @@ package:vendure/vendure.dart:
     getActiveOrder (getter: VendureCachedUseCase<Order>)
     getNextOrderStates (getter: VendureCommerceUseCase<List<String>>)
     getOrderByCode (getter: VendureCommerceUseCase<Order>)
-    getPaymentMethods (getter: VendureCommerceUseCase<List<PaymentMethod>>)
-    getShippingMethods (getter: VendureCommerceUseCase<List<ShippingMethod>>)
+    getPaymentMethods (getter: VendureCommerceUseCase<List<PaymentMethodQuote>>)
+    getShippingMethods (getter: VendureCommerceUseCase<List<ShippingMethodQuote>>)
     orderStore (getter: VendureStoreRepository<Order>)
     outbox (getter: VendureOrderOutbox?)
     removeAllOrderLines (getter: VendureCommerceUseCase<Order>)
@@ -45686,6 +45686,7 @@ package:vendure/testing.dart:
     clear (method: void Function())
     get (method: Object? Function(String))
     handle (method: Map<String, Object?> Function(FakeGraphqlCall))
+    seedNull (method: void Function(String))
     set (method: void Function(String, Object?))
   VendureFixtures (class extends Object, final):
     address (static method: Address Function({int seed = 0}))
@@ -45835,43 +45836,43 @@ package:zorphy_annotation/src/zorphy_intent_descriptor.dart (^3.11.8):
   ZorphyIntentDescriptor (referenced)
 package:zorphy_annotation/src/zorphy_wire_mode.dart (^3.11.8):
   ZorphyWireMode (referenced)
-package:zuraffa_core/src/durable/idempotency/zfa_idempotency_store.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/durable/idempotency/zfa_idempotency_store.dart (8.0.0-dev.72):
   ZfaIdempotencyStore (referenced)
-package:zuraffa_core/src/durable/module/zfa_module.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/durable/module/zfa_module.dart (8.0.0-dev.72):
   ZfaBootstrapBuilder (referenced)
   ZfaModule (referenced)
-package:zuraffa_core/src/durable/observability/zfa_flight_recorder.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/durable/observability/zfa_flight_recorder.dart (8.0.0-dev.72):
   ZfaFlightRecorder (referenced)
-package:zuraffa_core/src/durable/store/zfa_store.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/durable/store/zfa_store.dart (8.0.0-dev.72):
   ZfaStore (referenced)
   ZfaWatch (referenced)
-package:zuraffa_core/src/durable/store/zfa_type_registry.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/durable/store/zfa_type_registry.dart (8.0.0-dev.72):
   ZfaTypeRegistry (referenced)
-package:zuraffa_core/src/durable/sync/zfa_sync_outbox.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/durable/sync/zfa_sync_outbox.dart (8.0.0-dev.72):
   InMemoryOutboxStorage (referenced)
   ZfaOutboxStorage (referenced)
   ZfaSyncOutbox (referenced)
-package:zuraffa_core/src/runtime/context/zfa_clock.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/context/zfa_clock.dart (8.0.0-dev.72):
   ZfaClock (referenced)
-package:zuraffa_core/src/runtime/context/zfa_context.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/context/zfa_context.dart (8.0.0-dev.72):
   ZfaContext (referenced)
-package:zuraffa_core/src/runtime/context/zfa_virtual_clock.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/context/zfa_virtual_clock.dart (8.0.0-dev.72):
   ZfaVirtualClock (referenced)
-package:zuraffa_core/src/runtime/failure/app_failure.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/failure/app_failure.dart (8.0.0-dev.72):
   AppFailure (referenced)
-package:zuraffa_core/src/runtime/failure/result.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/failure/result.dart (8.0.0-dev.72):
   Result (referenced)
-package:zuraffa_core/src/runtime/money/zfa_money.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/money/zfa_money.dart (8.0.0-dev.72):
   ZfaMoney (referenced)
-package:zuraffa_core/src/runtime/pipeline/zfa_middleware.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/pipeline/zfa_middleware.dart (8.0.0-dev.72):
   ZfaMiddleware (referenced)
-package:zuraffa_core/src/runtime/pipeline/zfa_resilience_middlewares.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/pipeline/zfa_resilience_middlewares.dart (8.0.0-dev.72):
   CircuitBreakerMiddleware (referenced)
-package:zuraffa_core/src/runtime/service/zfa_services.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/service/zfa_services.dart (8.0.0-dev.72):
   SecureCredentialService (referenced)
-package:zuraffa_core/src/runtime/signals/zfa_signals.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/signals/zfa_signals.dart (8.0.0-dev.72):
   ZfaSignal (referenced)
-package:zuraffa_core/src/runtime/usecase/zfa_usecase.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/usecase/zfa_usecase.dart (8.0.0-dev.72):
   StreamBackpressurePolicy (referenced)
   ZfaStreamUseCase (referenced)
   ZfaUseCase (referenced)
