@@ -498,10 +498,9 @@ void main() {
         idempotencyKey: 'k',
       );
       expect(outcome, isA<VendureRejected<Order>>());
-      expect(
-        (outcome as VendureRejected<Order>).failure,
-        isA<NetworkFailure>(),
-      );
+      final failure = (outcome as VendureRejected<Order>).failure;
+      expect(failure, isA<NetworkFailure>());
+      expect((failure as NetworkFailure).statusCode, 500);
       expect(await commerce.order.outbox!.pendingCount, 0);
     });
 
