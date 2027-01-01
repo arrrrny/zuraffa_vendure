@@ -448,13 +448,24 @@ final class VendureClient implements GraphqlPort {
         ),
       );
     }
-    final cancelled = context.cancellation.onCancel.then<http.Response>((_) {
-      throw _VendureAbort(
-        context.abortFailure ??
-            AppFailure.cancelled(message: 'Vendure request cancelled'),
-      );
+    // Register a removable listener instead of attaching a .then to the shared
+    // onCancel future: a completed request must not leave a closure behind on
+    // the token (issue #134). The listener is detached on both the success and
+    // the failure path, so a late cancel cannot complete the completer twice
+    // (isCompleted guard) and the token stays clean.
+    final completer = Completer<http.Response>();
+    final detach = context.cancellation.addCancelListener(() {
+      if (!completer.isCompleted) {
+        completer.completeError(
+          _VendureAbort(
+            context.abortFailure ??
+                AppFailure.cancelled(message: 'Vendure request cancelled'),
+          ),
+        );
+      }
     });
-    return Future.any(<Future<http.Response>>[pending, cancelled]);
+    return Future.any(<Future<http.Response>>[pending, completer.future])
+        .whenComplete(detach);
   }
 
   /// Reads one HTTP answer into the typed response or a typed failure.
