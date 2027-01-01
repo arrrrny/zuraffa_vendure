@@ -259,6 +259,56 @@ void main() {
       expect(empty['vendure-token'], 'channel-static');
     });
 
+    test('T1: an empty market currencyCode is not injected when the document declares it', () {
+      final emptyCurrency = ZfaContext.root(
+        market: const ZfaMarketContext(
+          languageTag: 'de_AT',
+          countryCode: 'AT',
+          currencyCode: '',
+          timeZoneId: 'Europe/Vienna',
+          isRtl: false,
+        ),
+      );
+      final variables = interceptor.variablesFor(
+        emptyCurrency,
+        r'query X($currencyCode: String) { x }',
+        const <String, Object?>{},
+      );
+
+      expect(variables.containsKey('currencyCode'), isFalse);
+    });
+
+    test('T2: a non-empty market currency still injects currencyCode', () {
+      final variables = interceptor.variablesFor(
+        context,
+        r'query X($currencyCode: String) { x }',
+        const <String, Object?>{},
+      );
+
+      expect(variables['currencyCode'], 'EUR');
+    });
+
+    test(
+      'T3: an empty apiKey sends no api-key header; a non-empty key still does',
+      () async {
+        final emptyKey = VendureChannelInterceptor(
+          config: VendureConfig(
+            endpoint: 'https://shop.example.com/shop-api',
+            apiKey: '',
+          ),
+        );
+
+        expect(
+          (await emptyKey.headersFor(context)).containsKey('vendure-api-key'),
+          isFalse,
+        );
+        expect(
+          (await interceptor.headersFor(context))['vendure-api-key'],
+          'key-1',
+        );
+      },
+    );
+
     test(
       'C7: a throwing App Check provider propagates its Error (not swallowed)',
       () async {
