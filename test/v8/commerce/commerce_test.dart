@@ -469,11 +469,15 @@ void main() {
     });
 
     test('an HTTP 500 is a rejection, not an offline edit', () async {
-      final httpClient = MockClient((req) async => http.Response(
-        '{"errors":[{"message":"Query is too complex"}]}',
-        500,
-      ));
-      const config = VendureConfig(endpoint: 'https://shop.example.com/shop-api');
+      final httpClient = MockClient(
+        (req) async => http.Response(
+          '{"errors":[{"message":"Query is too complex"}]}',
+          500,
+        ),
+      );
+      const config = VendureConfig(
+        endpoint: 'https://shop.example.com/shop-api',
+      );
       final client = VendureClient(
         config: config,
         httpClient: httpClient,
@@ -494,7 +498,10 @@ void main() {
         idempotencyKey: 'k',
       );
       expect(outcome, isA<VendureRejected<Order>>());
-      expect((outcome as VendureRejected<Order>).failure, isA<NetworkFailure>());
+      expect(
+        (outcome as VendureRejected<Order>).failure,
+        isA<NetworkFailure>(),
+      );
       expect(await commerce.order.outbox!.pendingCount, 0);
     });
 
