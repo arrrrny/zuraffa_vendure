@@ -1003,27 +1003,29 @@ void main() {
     // non-string `extensions.code` — must arrive as a typed Err, never as a
     // raw cast exception out of `execute`. Each test below is RED on the
     // unfixed tree and GREEN once the safe-read fixes land.
-    test('malformed error path: a non-list path is a typed Err, not a throw',
-        () async {
-      final built = _build(
-        MockClient(
-          (request) async => http.Response(
-            '{"errors": [{"message": "boom", "path": "not-a-list"}]}',
-            200,
+    test(
+      'malformed error path: a non-list path is a typed Err, not a throw',
+      () async {
+        final built = _build(
+          MockClient(
+            (request) async => http.Response(
+              '{"errors": [{"message": "boom", "path": "not-a-list"}]}',
+              200,
+            ),
           ),
-        ),
-      );
+        );
 
-      final result = await built.client.query<bool>(
-        'query { ok }',
-        context: _context,
-        parse: (data) => data['ok'] as bool,
-      );
+        final result = await built.client.query<bool>(
+          'query { ok }',
+          context: _context,
+          parse: (data) => data['ok'] as bool,
+        );
 
-      expect(result, isA<Err<GraphqlResponseEnvelope<bool>, AppFailure>>());
-      expect(result.errorOrNull, isA<UnexpectedFailure>());
-      expect(result.errorOrNull!.message, contains('boom'));
-    });
+        expect(result, isA<Err<GraphqlResponseEnvelope<bool>, AppFailure>>());
+        expect(result.errorOrNull, isA<UnexpectedFailure>());
+        expect(result.errorOrNull!.message, contains('boom'));
+      },
+    );
 
     test('malformed extensions code: a non-string code is ignored, not a '
         'throw', () async {
@@ -1076,49 +1078,50 @@ void main() {
 
         expect(
           result,
-          isA<
-              Ok<GraphqlResponseEnvelope<Map<String, Object?>>, AppFailure>>(),
+          isA<Ok<GraphqlResponseEnvelope<Map<String, Object?>>, AppFailure>>(),
         );
         expect(result.valueOrNull!.data, <String, Object?>{'ok': true});
         final errors = result.valueOrNull!.errors;
         expect(errors, hasLength(1));
-        expect(errors.first.path, isEmpty); // malformed path normalized to empty
+        expect(
+          errors.first.path,
+          isEmpty,
+        ); // malformed path normalized to empty
         expect(
           errors.first.extensions['code'],
           isNot(isA<String>()),
         ); // non-string code not surfaced as a code
         expect(
-          const VendureGraphqlError('partial boom', extensions: {'code': 500})
-              .code,
+          const VendureGraphqlError(
+            'partial boom',
+            extensions: {'code': 500},
+          ).code,
           isNull,
         );
       },
     );
 
-    test(
-      'multi-error envelope: a first code-less error does not hide a later '
-      'UNAUTHENTICATED',
-      () async {
-        final built = _build(
-          MockClient(
-            (request) async => http.Response(
-              '{"errors": [{"message": "first"},'
-              ' {"message": "second",'
-              ' "extensions": {"code": "UNAUTHENTICATED"}}]}',
-              200,
-            ),
+    test('multi-error envelope: a first code-less error does not hide a later '
+        'UNAUTHENTICATED', () async {
+      final built = _build(
+        MockClient(
+          (request) async => http.Response(
+            '{"errors": [{"message": "first"},'
+            ' {"message": "second",'
+            ' "extensions": {"code": "UNAUTHENTICATED"}}]}',
+            200,
           ),
-        );
+        ),
+      );
 
-        final result = await built.client.query<bool>(
-          'query { ok }',
-          context: _context,
-          parse: (data) => data['ok'] as bool,
-        );
+      final result = await built.client.query<bool>(
+        'query { ok }',
+        context: _context,
+        parse: (data) => data['ok'] as bool,
+      );
 
-        expect(result.errorOrNull, isA<UnauthenticatedFailure>());
-        expect(result.errorOrNull!.code, 'UNAUTHENTICATED');
-      },
-    );
+      expect(result.errorOrNull, isA<UnauthenticatedFailure>());
+      expect(result.errorOrNull!.code, 'UNAUTHENTICATED');
+    });
   });
 }
