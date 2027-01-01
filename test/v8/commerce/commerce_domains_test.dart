@@ -232,7 +232,9 @@ void main() {
       // payloads (id, name, code, description, price, priceWithTax, metadata),
       // never a full ShippingMethod entity.
       final shippingQuote = ShippingMethodQuoteMockData.single();
-      client.server.set('eligibleShippingMethods', <Object?>[shippingQuote.toWire()]);
+      client.server.set('eligibleShippingMethods', <Object?>[
+        shippingQuote.toWire(),
+      ]);
       final shipping = valueOf(
         await client.commerce.order.getShippingMethods(
           intentOf(VendureCommerceOperation.eligibleShippingMethods),
@@ -242,7 +244,9 @@ void main() {
       expect(shipping.single.id, shippingQuote.id);
 
       final paymentQuote = PaymentMethodQuoteMockData.single();
-      client.server.set('eligiblePaymentMethods', <Object?>[paymentQuote.toWire()]);
+      client.server.set('eligiblePaymentMethods', <Object?>[
+        paymentQuote.toWire(),
+      ]);
       final payment = valueOf(
         await client.commerce.order.getPaymentMethods(
           intentOf(VendureCommerceOperation.eligiblePaymentMethods),
@@ -254,10 +258,9 @@ void main() {
       // Negative control: a full ShippingMethod wire is NOT what this field
       // returns, so the strict quote decoder must reject it with a boundary
       // error rather than shell the missing entity fields.
-      client.server.set(
-        'eligibleShippingMethods',
-        <Object?>[ShippingMethodMockData.single().toWire()],
-      );
+      client.server.set('eligibleShippingMethods', <Object?>[
+        ShippingMethodMockData.single().toWire(),
+      ]);
       final failure = failureOf(
         await client.commerce.order.getShippingMethods(
           intentOf(VendureCommerceOperation.eligibleShippingMethods),
