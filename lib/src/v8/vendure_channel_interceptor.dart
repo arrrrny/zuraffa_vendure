@@ -57,7 +57,8 @@ final class VendureChannelInterceptor
           'X-Currency-Code': market.currencyCode,
         if (languageCode.isNotEmpty) 'X-Language-Code': languageCode,
       },
-      if (config.apiKey != null) config.apiKeyHeaderKey: config.apiKey!,
+      if (config.apiKey != null && config.apiKey!.isNotEmpty)
+        config.apiKeyHeaderKey: config.apiKey!,
     };
     final appCheck = await config.appCheckTokenProvider?.call(context);
     if (appCheck != null && appCheck.isNotEmpty) {
@@ -90,7 +91,8 @@ final class VendureChannelInterceptor
           languageCode.isNotEmpty)
         'languageCode': languageCode,
       if (document.contains(r'$currencyCode') &&
-          !variables.containsKey('currencyCode'))
+          !variables.containsKey('currencyCode') &&
+          market.currencyCode.isNotEmpty)
         'currencyCode': market.currencyCode,
     };
   }
