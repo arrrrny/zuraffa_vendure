@@ -17,9 +17,9 @@ void main() {
       // the one the vendure client executes with.
       final transport =
           GraphqlOperation<Map<String, Object?>, Map<String, Object?>>(
-        document: 'query Ping { ping }',
-        decodeData: (data) => BoundaryOk<Map<String, Object?>>(data),
-      );
+            document: 'query Ping { ping }',
+            decodeData: (data) => BoundaryOk<Map<String, Object?>>(data),
+          );
       expect(transport.document, 'query Ping { ping }');
       expect(
         transport.decodeData(const <String, Object?>{'ping': 'pong'}),
@@ -38,7 +38,10 @@ void main() {
         operationName: 'Ping',
       );
       expect(custom.variables, const <String, Object?>{});
-      expect(custom.encodeVariables(custom.variables), const <String, Object?>{});
+      expect(
+        custom.encodeVariables(custom.variables),
+        const <String, Object?>{},
+      );
       expect(custom.decode(const <String, Object?>{'ping': 'pong'}), 'pong');
       expect(custom.rootField, 'ping');
       expect(custom.operationName, 'Ping');
