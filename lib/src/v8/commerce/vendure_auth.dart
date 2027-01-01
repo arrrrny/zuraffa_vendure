@@ -98,13 +98,8 @@ final class VendureAuth {
        resetPassword = VendureCommerceUseCase<bool>(
          gateway: gateway,
          operation: VendureCommerceOperation.resetPassword,
-         decode: (payload) => commerceUnion(
-           commerceField(payload, 'resetPassword'),
-           operation: 'resetPassword',
-           decode: (success) =>
-               success['__typename'] == 'PasswordReset' ||
-               success['__typename'] == 'Success',
-         ),
+         decode: (payload) =>
+             decodeUnionSuccess(payload, 'resetPassword', 'resetPassword'),
        ),
        updateCustomerPassword = VendureCommerceUseCase<bool>(
          gateway: gateway,
