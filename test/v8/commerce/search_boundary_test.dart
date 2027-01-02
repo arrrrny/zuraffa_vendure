@@ -36,18 +36,14 @@ Map<String, Object?> _documentExactSearch() {
           productVariantId: 'variant-1',
           productVariantName: 'Variant One',
           productVariantAsset: null,
-          price: SearchResultPrice.fromWire(
-            <String, Object?>{
-              'kind': 'search_result_price_single_price',
-              'singlePrice': <String, Object?>{'value': 12.5},
-            },
-          ).valueOrNull!,
-          priceWithTax: SearchResultPrice.fromWire(
-            <String, Object?>{
-              'kind': 'search_result_price_price_range',
-              'priceRange': <String, Object?>{'min': 10.0, 'max': 20.0},
-            },
-          ).valueOrNull!,
+          price: SearchResultPrice.fromWire(<String, Object?>{
+            'kind': 'search_result_price_single_price',
+            'singlePrice': <String, Object?>{'value': 12.5},
+          }).valueOrNull!,
+          priceWithTax: SearchResultPrice.fromWire(<String, Object?>{
+            'kind': 'search_result_price_price_range',
+            'priceRange': <String, Object?>{'min': 10.0, 'max': 20.0},
+          }).valueOrNull!,
           currencyCode: CurrencyCode.USD,
           description: 'The first result',
           facetIds: const <String>['facet-1'],

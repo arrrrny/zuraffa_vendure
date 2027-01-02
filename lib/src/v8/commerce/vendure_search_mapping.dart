@@ -259,8 +259,8 @@ SearchResultPrice _price(Object raw) {
   final inner = (map['singlePrice'] is Map)
       ? (map['singlePrice'] as Map).cast<String, Object?>()
       : (map['priceRange'] is Map
-          ? (map['priceRange'] as Map).cast<String, Object?>()
-          : null);
+            ? (map['priceRange'] as Map).cast<String, Object?>()
+            : null);
   switch (tag) {
     case 'search_result_price_price_range':
     case 'PriceRange':
