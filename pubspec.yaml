@@ -32,10 +32,12 @@ dev_dependencies:
   lints: ^6.0.0
   zuraffa_mutation_test: ^2.0.11
   zorphy: ^3.11.8
-  # Pinned exactly: tool/generate_shop_api.dart imports zuraffa_codegen's
-  # src/graphql libraries (not exported by its public barrel), so a patch bump
-  # can move them and break the only path that regenerates the entity tree.
-  zuraffa_codegen: ^8.0.0-dev.72
+  # The slice generator is consumed through its public barrel
+  # (package:zuraffa_codegen/graphql.dart), so the constraint is a caret floor on
+  # the first dev release that publishes it: a bump inside the floor cannot move
+  # the barrel's exports and break the only path that regenerates the entity
+  # tree.
+  zuraffa_codegen: ^8.0.0-dev.76
   zuraffa_mutation_gate: ^0.20.2
   test: ^1.34.0
 
