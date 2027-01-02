@@ -63,3 +63,22 @@ jobs:
           dart run tool/check_coverage.dart 80
       - name: API surface golden
         run: dart run zuraffa_ci:api_summary --check
+
+  example:
+    if: github.event.action != 'closed'
+    name: self-verifying example
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Set up Dart
+        uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+        with:
+          sdk: stable
+      - name: Run the self-verifying example
+        run: |
+          cd example
+          dart pub get
+          dart analyze
+          dart run
