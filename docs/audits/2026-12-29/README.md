@@ -1,7 +1,7 @@
 # Oracle audit artifacts — `2026-12-29`
 
 Two independent read-only Oracle audits of `arrrrny/zuraffa_vendure` at `7f0dc94` (origin/master
-tip; 41 `lib/src/v8/` files / 10.9K LOC, 343 hand-written `lib/` files / 24K LOC, 20 test files,
+tip; 41 `lib/src/v8/` files / 10.9K LOC, 343 hand-written `lib/` files / 24K LOC, 23 test files,
 example, tooling, specs, committed Vendure SDLs), run concurrently and graded with the same
 rubric (`~/.brain-analysis`, round 5).
 
