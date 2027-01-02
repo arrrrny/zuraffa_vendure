@@ -4,6 +4,7 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
 
 import '../types/search_input.dart';
+import '../types/search_result_price.dart';
 import '../types/currency_code.dart';
 import '../types/language_code.dart';
 import '../types/asset_type.dart';
@@ -37,8 +38,8 @@ abstract class $SearchCatalogDataSearchItems {
   String get productVariantId;
   String get productVariantName;
   $SearchCatalogDataSearchItemsProductVariantAsset? get productVariantAsset;
-  Object get price;
-  Object get priceWithTax;
+  SearchResultPrice get price;
+  SearchResultPrice get priceWithTax;
   CurrencyCode get currencyCode;
   String get description;
   List<String> get facetIds;

@@ -883,9 +883,9 @@ final class SearchCatalogDataSearchItems
 
   final SearchCatalogDataSearchItemsProductVariantAsset? productVariantAsset;
 
-  final Object price;
+  final SearchResultPrice price;
 
-  final Object priceWithTax;
+  final SearchResultPrice priceWithTax;
 
   final CurrencyCode currencyCode;
 
@@ -1149,17 +1149,52 @@ final class SearchCatalogDataSearchItems
       }
     }
     final Object? raw_price = rawMap['price'];
-    final Object? _price = _boundaryAs<Object>(
-      raw_price,
-      pricePointer,
-      violations,
-    );
+    SearchResultPrice? _price;
+    final map_price = _boundaryObject(raw_price, pricePointer, violations);
+    if (map_price != null) {
+      SearchResultPriceGraphqlWire.fromWire(
+        map_price,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _price = _boundaryAs<SearchResultPrice>(
+            value,
+            pricePointer,
+            violations,
+          );
+        },
+        (error) =>
+            violations.addAll(_boundaryPrefix(error.violations, pricePointer)),
+      );
+    }
     final Object? raw_priceWithTax = rawMap['priceWithTax'];
-    final Object? _priceWithTax = _boundaryAs<Object>(
+    SearchResultPrice? _priceWithTax;
+    final map_priceWithTax = _boundaryObject(
       raw_priceWithTax,
       priceWithTaxPointer,
       violations,
     );
+    if (map_priceWithTax != null) {
+      SearchResultPriceGraphqlWire.fromWire(
+        map_priceWithTax,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _priceWithTax = _boundaryAs<SearchResultPrice>(
+            value,
+            priceWithTaxPointer,
+            violations,
+          );
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, priceWithTaxPointer),
+        ),
+      );
+    }
     final Object? raw_currencyCode = rawMap['currencyCode'];
     final CurrencyCode? _currencyCode =
         ZorphyPatchWire.enumByName<CurrencyCode>(
@@ -1304,8 +1339,11 @@ final class SearchCatalogDataSearchItems
         maxDepth: maxDepth,
       );
     }
-    map['price'] = this.price;
-    map['priceWithTax'] = this.priceWithTax;
+    map['price'] = this.price.toWire(depth: depth + 1, maxDepth: maxDepth);
+    map['priceWithTax'] = this.priceWithTax.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
     map['currencyCode'] = this.currencyCode.name;
     map['description'] = this.description;
     map['facetIds'] = this.facetIds;
@@ -1335,6 +1373,28 @@ final class SearchCatalogDataSearchItems
   static ZorphyLens<SearchCatalogDataSearchItems, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/price/')) {
+        final nested = SearchResultPrice.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<SearchCatalogDataSearchItems, SearchResultPrice>(
+          path: pricePointer,
+          get: (root) => root.price,
+          set: (root, value) => root.copyWith(price: value),
+        ).then(nested);
+      }
+      if (pointer.startsWith('/priceWithTax/')) {
+        final nested = SearchResultPrice.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<SearchCatalogDataSearchItems, SearchResultPrice>(
+          path: priceWithTaxPointer,
+          get: (root) => root.priceWithTax,
+          set: (root, value) => root.copyWith(priceWithTax: value),
+        ).then(nested);
+      }
+    }
     return switch (pointer) {
       skuPointer => ZorphyLens<SearchCatalogDataSearchItems, Object?>(
         path: skuPointer,
@@ -1389,12 +1449,13 @@ final class SearchCatalogDataSearchItems
       pricePointer => ZorphyLens<SearchCatalogDataSearchItems, Object?>(
         path: pricePointer,
         get: (root) => root.price,
-        set: (root, value) => root.copyWith(price: value as Object),
+        set: (root, value) => root.copyWith(price: value as SearchResultPrice),
       ),
       priceWithTaxPointer => ZorphyLens<SearchCatalogDataSearchItems, Object?>(
         path: priceWithTaxPointer,
         get: (root) => root.priceWithTax,
-        set: (root, value) => root.copyWith(priceWithTax: value as Object),
+        set: (root, value) =>
+            root.copyWith(priceWithTax: value as SearchResultPrice),
       ),
       currencyCodePointer => ZorphyLens<SearchCatalogDataSearchItems, Object?>(
         path: currencyCodePointer,
@@ -1449,8 +1510,8 @@ abstract interface class SearchCatalogDataSearchItemsCopyWith {
     String? productVariantId,
     String? productVariantName,
     Object? productVariantAsset = _sentinel,
-    Object? price,
-    Object? priceWithTax,
+    SearchResultPrice? price,
+    SearchResultPrice? priceWithTax,
     CurrencyCode? currencyCode,
     String? description,
     List<String>? facetIds,
@@ -1509,8 +1570,10 @@ final class _SearchCatalogDataSearchItemsCopyWith
           ? _value.productVariantAsset
           : productVariantAsset
                 as SearchCatalogDataSearchItemsProductVariantAsset?,
-      price: price == null ? _value.price : price,
-      priceWithTax: priceWithTax == null ? _value.priceWithTax : priceWithTax,
+      price: price == null ? _value.price : price as SearchResultPrice,
+      priceWithTax: priceWithTax == null
+          ? _value.priceWithTax
+          : priceWithTax as SearchResultPrice,
       currencyCode: currencyCode == null
           ? _value.currencyCode
           : currencyCode as CurrencyCode,
@@ -1539,8 +1602,35 @@ class SearchCatalogDataSearchItemsMockData {
         'SearchCatalogDataSearchItemsMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
       );
     }
-    throw UnsupportedError(
-      'SearchCatalogDataSearchItemsMockData has no seedable value: price is Object, which this emitter cannot seed',
+    return SearchCatalogDataSearchItems.fromTrusted(
+      sku: 'sku-${seed}',
+      slug: 'slug-${seed}',
+      productId: 'productid-${seed}',
+      productName: 'productname-${seed}',
+      productAsset:
+          SearchCatalogDataSearchItemsProductAssetMockData.maybeSingle(
+            seed: seed,
+            depth: depth + 1,
+          ),
+      productVariantId: 'productvariantid-${seed}',
+      productVariantName: 'productvariantname-${seed}',
+      productVariantAsset:
+          SearchCatalogDataSearchItemsProductVariantAssetMockData.maybeSingle(
+            seed: seed,
+            depth: depth + 1,
+          ),
+      price: SearchResultPriceMockData.single(seed: seed, depth: depth + 1),
+      priceWithTax: SearchResultPriceMockData.single(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      currencyCode: CurrencyCode.values[seed % CurrencyCode.values.length],
+      description: 'description-${seed}',
+      facetIds: ['facetids-${seed}'],
+      facetValueIds: ['facetvalueids-${seed}'],
+      collectionIds: ['collectionids-${seed}'],
+      score: (seed % 97 + 530).toDouble() + 0.5,
+      inStock: (seed + 961) % 2 == 0,
     );
   }
 
@@ -9177,33 +9267,36 @@ final class SearchCatalogDataSearchItemsLenses {
     SearchCatalogDataSearchItemsProductVariantAsset? value,
   ) => root.copyWith(productVariantAsset: value);
 
-  ZorphyLens<SearchCatalogDataSearchItems, Object> get price =>
-      const ZorphyLens<SearchCatalogDataSearchItems, Object>(
+  ZorphyLens<SearchCatalogDataSearchItems, SearchResultPrice> get price =>
+      const ZorphyLens<SearchCatalogDataSearchItems, SearchResultPrice>(
         path: SearchCatalogDataSearchItems.pricePointer,
         get: _getPrice,
         set: _setPrice,
       );
 
-  static Object _getPrice(SearchCatalogDataSearchItems root) => root.price;
+  static SearchResultPrice _getPrice(SearchCatalogDataSearchItems root) =>
+      root.price;
 
   static SearchCatalogDataSearchItems _setPrice(
     SearchCatalogDataSearchItems root,
-    Object value,
+    SearchResultPrice value,
   ) => root.copyWith(price: value);
 
-  ZorphyLens<SearchCatalogDataSearchItems, Object> get priceWithTax =>
-      const ZorphyLens<SearchCatalogDataSearchItems, Object>(
+  ZorphyLens<SearchCatalogDataSearchItems, SearchResultPrice>
+  get priceWithTax =>
+      const ZorphyLens<SearchCatalogDataSearchItems, SearchResultPrice>(
         path: SearchCatalogDataSearchItems.priceWithTaxPointer,
         get: _getPriceWithTax,
         set: _setPriceWithTax,
       );
 
-  static Object _getPriceWithTax(SearchCatalogDataSearchItems root) =>
-      root.priceWithTax;
+  static SearchResultPrice _getPriceWithTax(
+    SearchCatalogDataSearchItems root,
+  ) => root.priceWithTax;
 
   static SearchCatalogDataSearchItems _setPriceWithTax(
     SearchCatalogDataSearchItems root,
-    Object value,
+    SearchResultPrice value,
   ) => root.copyWith(priceWithTax: value);
 
   ZorphyLens<SearchCatalogDataSearchItems, CurrencyCode> get currencyCode =>
@@ -11782,23 +11875,23 @@ abstract final class SearchCatalogDataSearchItemsFields {
         set: _setProductVariantAsset,
       );
 
-  static const ZorphyField<SearchCatalogDataSearchItems, Object> price =
-      ZorphyField<SearchCatalogDataSearchItems, Object>(
-        name: 'price',
-        jsonKey: 'price',
-        pointer: SearchCatalogDataSearchItems.pricePointer,
-        get: _getPrice,
-        set: _setPrice,
-      );
+  static const ZorphyField<SearchCatalogDataSearchItems, SearchResultPrice>
+  price = ZorphyField<SearchCatalogDataSearchItems, SearchResultPrice>(
+    name: 'price',
+    jsonKey: 'price',
+    pointer: SearchCatalogDataSearchItems.pricePointer,
+    get: _getPrice,
+    set: _setPrice,
+  );
 
-  static const ZorphyField<SearchCatalogDataSearchItems, Object> priceWithTax =
-      ZorphyField<SearchCatalogDataSearchItems, Object>(
-        name: 'priceWithTax',
-        jsonKey: 'priceWithTax',
-        pointer: SearchCatalogDataSearchItems.priceWithTaxPointer,
-        get: _getPriceWithTax,
-        set: _setPriceWithTax,
-      );
+  static const ZorphyField<SearchCatalogDataSearchItems, SearchResultPrice>
+  priceWithTax = ZorphyField<SearchCatalogDataSearchItems, SearchResultPrice>(
+    name: 'priceWithTax',
+    jsonKey: 'priceWithTax',
+    pointer: SearchCatalogDataSearchItems.priceWithTaxPointer,
+    get: _getPriceWithTax,
+    set: _setPriceWithTax,
+  );
 
   static const ZorphyField<SearchCatalogDataSearchItems, CurrencyCode>
   currencyCode = ZorphyField<SearchCatalogDataSearchItems, CurrencyCode>(
@@ -11948,19 +12041,21 @@ abstract final class SearchCatalogDataSearchItemsFields {
     SearchCatalogDataSearchItemsProductVariantAsset? value,
   ) => root.copyWith(productVariantAsset: value);
 
-  static Object _getPrice(SearchCatalogDataSearchItems root) => root.price;
+  static SearchResultPrice _getPrice(SearchCatalogDataSearchItems root) =>
+      root.price;
 
   static SearchCatalogDataSearchItems _setPrice(
     SearchCatalogDataSearchItems root,
-    Object value,
+    SearchResultPrice value,
   ) => root.copyWith(price: value);
 
-  static Object _getPriceWithTax(SearchCatalogDataSearchItems root) =>
-      root.priceWithTax;
+  static SearchResultPrice _getPriceWithTax(
+    SearchCatalogDataSearchItems root,
+  ) => root.priceWithTax;
 
   static SearchCatalogDataSearchItems _setPriceWithTax(
     SearchCatalogDataSearchItems root,
-    Object value,
+    SearchResultPrice value,
   ) => root.copyWith(priceWithTax: value);
 
   static CurrencyCode _getCurrencyCode(SearchCatalogDataSearchItems root) =>
@@ -14988,12 +15083,13 @@ final class _SearchCatalogDataSearchItemsDescriptor
       Field<SearchCatalogDataSearchItems, Object?>(
         'price',
         (entity) => entity.price,
-        (entity, value) => entity.copyWith(price: value as Object),
+        (entity, value) => entity.copyWith(price: value as SearchResultPrice),
       ),
       Field<SearchCatalogDataSearchItems, Object?>(
         'priceWithTax',
         (entity) => entity.priceWithTax,
-        (entity, value) => entity.copyWith(priceWithTax: value as Object),
+        (entity, value) =>
+            entity.copyWith(priceWithTax: value as SearchResultPrice),
       ),
       Field<SearchCatalogDataSearchItems, Object?>(
         'currencyCode',
