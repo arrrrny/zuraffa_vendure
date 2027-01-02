@@ -15,7 +15,23 @@ file and the fleet file disagree, the fleet file wins unless this file is
 MORE restrictive for this repo.
 <!-- fleet-agents-pointer:end -->
 
-# Agent Guidelines for zuraffa_intents
+# Agent Guidelines for zuraffa_vendure
+
+## Regenerating the entity tree
+
+`lib/src/domain/entities/**` is generated — never hand-edit it. Regenerate it
+after touching `tool/fixtures/*.graphql` or the codegen slice:
+
+```sh
+dart run tool/generate_shop_api.dart
+dart run build_runner build --delete-conflicting-outputs
+tool/extract_api.dart > api.txt
+```
+
+- `tool/fixtures/*.graphql` are hand-curated inputs (the Vendure shop/admin
+  SDL). They are never generated and must carry a provenance header.
+- Never edit `lib/src/domain/entities/**` by hand: a wrong emission is a
+  codegen misfire, not a local fix — report it upstream.
 
 <!-- misfire-rule:begin -->
 ## ZURAFFA MISFIRE RULE (HARD, NON-NEGOTIABLE — HARDCODED TOP RULE)

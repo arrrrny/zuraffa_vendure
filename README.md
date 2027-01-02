@@ -182,6 +182,21 @@ dependency_overrides:
 The file is gitignored (issue #9): committed overrides must never pin a
 sibling path, or an isolated `/tmp` clone fails `dart pub get` at step one.
 
+## Regenerating the entity tree
+
+`lib/src/domain/entities/**` is generated — never hand-edit it. Regenerate it
+after touching `tool/fixtures/*.graphql` or the codegen slice:
+
+```sh
+dart run tool/generate_shop_api.dart
+dart run build_runner build --delete-conflicting-outputs
+tool/extract_api.dart > api.txt
+```
+
+`tool/fixtures/*.graphql` are hand-curated inputs (never generated; they must
+carry a provenance header), and a wrong emission is a codegen misfire to report
+upstream, not a local edit.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
