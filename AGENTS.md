@@ -25,8 +25,14 @@ after touching `tool/fixtures/*.graphql` or the codegen slice:
 ```sh
 dart run tool/generate_shop_api.dart
 dart run build_runner build --delete-conflicting-outputs
-tool/extract_api.dart > api.txt
+dart run zuraffa_ci:api_summary --write
 ```
+
+The regenerated golden is verified by `dart run zuraffa_ci:api_summary --check`
+(or `test/api_surface_test.dart`) and the diff reviewed before committing: a
+naive regeneration has been observed to drop `toWire` entries and an intent
+`call` in some zuraffa_ci resolutions (the pinned 1.5.15 here is byte-identical
+to `api.txt`), so never commit a regenerated golden unverified.
 
 - `tool/fixtures/*.graphql` are hand-curated inputs (the Vendure shop/admin
   SDL). They are never generated and must carry a provenance header.
