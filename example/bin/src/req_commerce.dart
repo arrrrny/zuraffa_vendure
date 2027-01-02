@@ -1846,16 +1846,12 @@ Future<String?> req08AuthCustomerAndPolicyFacades() async {
     'PASSWORD_VALIDATION_ERROR',
   );
 
-  // WORKAROUND(bool-decode-of-object-envelope): https://github.com/arrrrny/zuraffa_vendure/issues/96 — .workarounds/bool-decode-of-object-envelope/workaround.md
-  // The SDK's `mutation Logout { logout { success } }` answers an object, but
-  // the facade decodes `payload['logout'] == true`, so a real success reports
-  // `false` today. The seeds use the real envelope.
   client.session.rotate('tok-9');
   client.server.set('logout', <String, Object?>{'success': true});
   expectEq(
     unwrapOk(await auth.logoutAndClear(ctx), 'logout'),
-    false,
-    'Drift probe (#96): a real success envelope decodes as false',
+    true,
+    'a real success envelope decodes as true',
   );
   expectTrue(
     client.session.token == null,
@@ -1867,15 +1863,15 @@ Future<String?> req08AuthCustomerAndPolicyFacades() async {
   client.server.set('logout', <String, Object?>{'success': false});
   expectEq(unwrapOk(await auth.logoutAndClear(ctx), 'logout false'), false);
   expectTrue(client.session.token == null, 'any Ok clears the session');
-  // The bare Boolean is the only shape the decoder was written to read.
+  // The bare Boolean is not a valid envelope: the decoder rejects it with a
+  // typed boundary failure instead of reading it as a success.
   client.server.set('logout', true);
   expectEq(
-    unwrapOk(
+    unwrapErr(
       await auth.logout(vendureIntent(VendureCommerceOperation.logout), ctx),
       'bare logout',
-    ),
-    true,
-    'the bare-Boolean shape is the one the decoder expects',
+    ).code,
+    'vendure.boundary',
   );
   // A pinned server credential the caller no longer holds is a typed
   // unauthenticated failure from the harness, surfaced unchanged.
@@ -2019,9 +2015,6 @@ Future<String?> req08AuthCustomerAndPolicyFacades() async {
     'updateAddress',
   );
   expectEq(updatedAddress.id, 'address-2');
-  // WORKAROUND(bool-decode-of-object-envelope): https://github.com/arrrrny/zuraffa_vendure/issues/96 — .workarounds/bool-decode-of-object-envelope/workaround.md
-  // `deleteCustomerAddress { ... on Success { success } }` answers an object;
-  // the facade compares it to `true`, so a real success reports `false` today.
   client.server.set('deleteCustomerAddress', <String, Object?>{
     'success': true,
   });
@@ -2036,8 +2029,8 @@ Future<String?> req08AuthCustomerAndPolicyFacades() async {
       ),
       'deleteAddress',
     ),
-    false,
-    'Drift probe (#96): a real success envelope decodes as false',
+    true,
+    'a real success envelope decodes as true',
   );
   client.server.set('deleteCustomerAddress', <String, Object?>{
     'success': false,
@@ -2052,17 +2045,18 @@ Future<String?> req08AuthCustomerAndPolicyFacades() async {
     ),
     false,
   );
+  // The bare Boolean is not a valid envelope: the decoder rejects it with a
+  // typed boundary failure instead of reading it as a success.
   client.server.set('deleteCustomerAddress', true);
   expectEq(
-    unwrapOk(
+    unwrapErr(
       await customerDomain.deleteAddress(
         vendureIntent(VendureCommerceOperation.deleteAddress),
         ctx,
       ),
       'bare delete',
-    ),
-    true,
-    'the bare-Boolean shape is the one the decoder expects',
+    ).code,
+    'vendure.boundary',
   );
 
   client.server.set('me', VendureFixtures.currentUser(seed: 4));
