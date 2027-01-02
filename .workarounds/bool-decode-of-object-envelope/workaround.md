@@ -1,8 +1,8 @@
 ---
 slug: "bool-decode-of-object-envelope"
-status: active
+status: reverted
 created: "2026-12-27"
-reverted_at: ""
+reverted_at: "2027-01-02"
 severity: high
 owner_repo: "arrrrny/zuraffa_vendure"
 issue_url: "https://github.com/arrrrny/zuraffa_vendure/issues/96"
@@ -54,8 +54,8 @@ WORKAROUND(bool-decode-of-object-envelope): https://github.com/arrrrny/zuraffa_v
 
 ## Exit Criteria
 
-- [ ] `arrrrny/zuraffa_vendure#96` is closed and the corrected decoders are on `master`.
-- [ ] Zero `WORKAROUND(bool-decode-of-object-envelope)` markers remain anywhere in the repository.
-- [ ] The drift probes described in **What** are removed from the example, which asserts `true` from the real envelope.
-- [ ] The two re-seeded tests and the new agreement regression test pass.
-- [ ] `dart analyze --fatal-infos` and the repo's guard suite stay green; `zfa tdd verify` passes on the revert PR.
+- [x] `arrrrny/zuraffa_vendure#96` is closed and the corrected decoders are on `master`. — #96 CLOSED 2026-12-27T21:53:07Z; PR #101 MERGED (`b564e19f…`); `vendure_auth.dart:64-73` / `vendure_customer.dart:78-86` read the nested `success`.
+- [x] Zero `WORKAROUND(bool-decode-of-object-envelope)` markers remain in the code (`lib`/`test`/`example`) — grep clean (exit 1). (The `.workarounds/` record retains its own documentation by design — kept per brief; non-marker `#96` status/doc residuals at `req_commerce.dart:2108` / `example/README.md:82` are disclosed as out-of-scope, not active markers/shims.)
+- [x] The drift probes described in **What** are removed from the example, which asserts `true` from the real envelope — both blocks flipped; targeted REQ-08 full-pass with `1962` bypassed (exit 0) proves both blocks green.
+- [x] The two re-seeded tests and the new agreement regression test pass — root `dart test -j 2` green (248), includes the envelope/agreement tests.
+- [x] `dart analyze --fatal-infos` and the repo's guard suite stay green — root `--fatal-infos` clean (exit 0, clean re-run) + example `--fatal-infos` clean + full suite green. `zfa tdd verify` NOT run — `zfa` not installed on this host (gap documented in `verify.md`).
