@@ -3,7 +3,7 @@
 // (unescaped) GraphQL text, and it parses back to the operation it names.
 import 'package:test/test.dart';
 import 'package:vendure/src/domain/entities/operations/exports.dart';
-import 'package:zuraffa_codegen/src/graphql/document/graphql_document.dart';
+import 'package:zuraffa_codegen/graphql.dart';
 import 'package:zuraffa_graphql/zuraffa_graphql.dart';
 
 /// Every generated descriptor. A new commerce document must be added here
