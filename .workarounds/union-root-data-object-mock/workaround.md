@@ -1,8 +1,8 @@
 ---
 slug: "union-root-data-object-mock"
-status: active
+status: reverted
 created: "2026-12-27"
-reverted_at: ""
+reverted_at: "2027-01-02"
 severity: low
 owner_repo: "arrrrny/zuraffa_codegen"
 issue_url: "https://github.com/arrrrny/zuraffa_codegen/issues/1983"

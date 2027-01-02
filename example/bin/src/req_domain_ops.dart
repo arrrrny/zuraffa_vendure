@@ -19,7 +19,6 @@ void checkOp<V, D>(
   required String apqHash,
   required V variables,
   required Map<String, Object?> validData,
-  bool untypedRoot = false,
 }) {
   expectTrue(document.trim().isNotEmpty, '$name document is non-empty');
   expectEq(op.document, document, '$name op.document equals its constant');
@@ -40,27 +39,6 @@ void checkOp<V, D>(
   unwrapBoundaryOk(op.decodeData(validData), '$name valid decode');
   final root = rootFieldOf(document);
   expectTrue(root != null, '$name document has a readable root field');
-  if (untypedRoot) {
-    // WORKAROUND(union-root-data-object-mock): https://github.com/arrrrny/zuraffa_codegen/issues/1983 — .workarounds/union-root-data-object-mock/workaround.md
-    // An `Object` root accepts any non-null value, so only a null (or missing)
-    // root can be a boundary error.
-    unwrapBoundaryOk(
-      op.decodeData(<String, Object?>{root!: 12345}),
-      '$name untyped root accepts any non-null value',
-    );
-    switch (op.decodeData(<String, Object?>{root: null})) {
-      case BoundaryOk<D>():
-        // A nullable `Object?` root accepts null as well: no wire can fail it.
-        return;
-      case BoundaryErr<D>():
-        break;
-    }
-    unwrapBoundaryErr(
-      op.decodeData(const <String, Object?>{}),
-      '$name missing root decode',
-    );
-    return;
-  }
   unwrapBoundaryErr(
     op.decodeData(<String, Object?>{root!: 12345}),
     '$name invalid decode',
@@ -101,16 +79,6 @@ const Map<String, Object?> successWire = <String, Object?>{
   '__typename': 'Success',
   'success': true,
 };
-
-// WORKAROUND(union-root-data-object-mock): https://github.com/arrrrny/zuraffa_codegen/issues/1983 — .workarounds/union-root-data-object-mock/workaround.md
-// A mutation `*Data` DTO whose GraphQL root is a union types that root as
-// `Object`, so `<X>DataMockData.single()` throws and no generated fixture
-// exists. The wire is hand-composed exactly as a server answers it, and the
-// typed decode (`decode<Root>FromGraphqlWire`) is applied by the consumer.
-Map<String, Object?> unionRootData(
-  String rootField,
-  Map<String, Object?> memberWire,
-) => <String, Object?>{rootField: memberWire};
 
 /// Asserts that [wire] decodes to exactly [T] through [decode], and returns it.
 T expectMember<T>(
@@ -400,11 +368,7 @@ Future<String?> req12CartAndOrderLines() async {
     document: addItemToOrderDocument,
     apqHash: addItemToOrderApqHash,
     variables: AddItemToOrderVariablesMockData.single(),
-    validData: unionRootData(
-      'addItemToOrder',
-      okWire('Order', VendureFixtures.orderWire()),
-    ),
-    untypedRoot: true,
+    validData: AddItemToOrderDataMockData.single().toWire(),
   );
   checkOp(
     adjustOrderLineOperation,
@@ -412,11 +376,7 @@ Future<String?> req12CartAndOrderLines() async {
     document: adjustOrderLineDocument,
     apqHash: adjustOrderLineApqHash,
     variables: AdjustOrderLineVariablesMockData.single(),
-    validData: unionRootData(
-      'adjustOrderLine',
-      okWire('Order', VendureFixtures.orderWire()),
-    ),
-    untypedRoot: true,
+    validData: AdjustOrderLineDataMockData.single().toWire(),
   );
   checkOp(
     removeOrderLineOperation,
@@ -424,11 +384,7 @@ Future<String?> req12CartAndOrderLines() async {
     document: removeOrderLineDocument,
     apqHash: removeOrderLineApqHash,
     variables: RemoveOrderLineVariablesMockData.single(),
-    validData: unionRootData(
-      'removeOrderLine',
-      okWire('Order', VendureFixtures.orderWire()),
-    ),
-    untypedRoot: true,
+    validData: RemoveOrderLineDataMockData.single().toWire(),
   );
   checkOp(
     removeAllOrderLinesOperation,
@@ -436,11 +392,7 @@ Future<String?> req12CartAndOrderLines() async {
     document: removeAllOrderLinesDocument,
     apqHash: removeAllOrderLinesApqHash,
     variables: const <String, Object?>{},
-    validData: unionRootData(
-      'removeAllOrderLines',
-      okWire('Order', VendureFixtures.orderWire()),
-    ),
-    untypedRoot: true,
+    validData: RemoveAllOrderLinesDataMockData.single().toWire(),
   );
   checkOp(
     applyCouponCodeOperation,
@@ -448,11 +400,7 @@ Future<String?> req12CartAndOrderLines() async {
     document: applyCouponCodeDocument,
     apqHash: applyCouponCodeApqHash,
     variables: ApplyCouponCodeVariablesMockData.single(),
-    validData: unionRootData(
-      'applyCouponCode',
-      okWire('Order', VendureFixtures.orderWire()),
-    ),
-    untypedRoot: true,
+    validData: ApplyCouponCodeDataMockData.single().toWire(),
   );
   checkOp(
     removeCouponCodeOperation,
@@ -463,41 +411,12 @@ Future<String?> req12CartAndOrderLines() async {
     validData: RemoveCouponCodeDataMockData.single().toWire(),
   );
 
-  // WORKAROUND(union-root-data-object-mock): https://github.com/arrrrny/zuraffa_codegen/issues/1983 — .workarounds/union-root-data-object-mock/workaround.md
-  // The generated mock cannot seed the `Object` root, and the typed union
-  // decode is the consumer's to apply.
-  expectThrows<UnsupportedError>(
-    () => AddItemToOrderDataMockData.single(),
-    'Drift probe (#1983): the generated mock cannot seed an Object root',
-  );
-  expectTrue(
-    AddItemToOrderDataMockData.maybeSingle() == null,
-    'maybeSingle degrades to null',
-  );
-  final addItemData = unwrapBoundaryOk(
-    AddItemToOrderData.fromWire(
-      unionRootData(
-        'addItemToOrder',
-        okWire('Order', VendureFixtures.orderWire(seed: 2)),
-      ),
-    ),
-    'AddItemToOrderData',
-  );
-  expectTrue(
-    addItemData.addItemToOrder is Map<String, Object?>,
-    'the root is an untyped Object',
-  );
-  final typedRoot = unwrapBoundaryOk(
-    decodeUpdateOrderItemsResultFromGraphqlWire(
-      addItemData.addItemToOrder as Map<String, Object?>,
-    ),
-    'typed root',
-  );
-  expectTrue(
-    typedRoot is UpdateOrderItemsResultOrder,
-    'the consumer applies the typed decoder',
-  );
-  expectEq((typedRoot as UpdateOrderItemsResultOrder).order.code, 'order-2');
+  // The generated mock seeds the typed union root directly (#1983 fix);
+  // no hand-cast, no workaround. checkOp above asserts the mock wire is a
+  // valid typed root and rejects a raw int (an `Object` root would accept it);
+  // the round-trip pins that fromWire keeps the root typed.
+  final seeded = AddItemToOrderDataMockData.single();
+  roundTrip(seeded, AddItemToOrderData.fromWire, 'AddItemToOrderData');
 
   // ActiveOrderResult: Order | NoActiveOrderError.
   ZorphyBoundaryResult<ActiveOrderResult> decodeActive(
@@ -689,29 +608,13 @@ Future<String?> req12CartAndOrderLines() async {
     ),
     'addItemToOrder via port',
   );
-  // WORKAROUND(union-root-data-object-mock): https://github.com/arrrrny/zuraffa_codegen/issues/1983 — .workarounds/union-root-data-object-mock/workaround.md
-  // The envelope carries the raw member map; the consumer applies the typed
-  // decoder.
   final addedRoot = added.data?.addItemToOrder;
-  expectTrue(
-    addedRoot is Map<String, Object?>,
-    'the root is the raw member map',
-  );
-  final addedMap = addedRoot as Map<String, Object?>;
-  expectEq(addedMap['__typename'], 'Order', '__typename rides the wire');
-  final addedTyped = unwrapBoundaryOk(
-    decodeUpdateOrderItemsResultFromGraphqlWire(addedMap),
-    'typed addItemToOrder',
-  );
-  switch (addedTyped) {
-    case UpdateOrderItemsResultOrder(:final order):
-      expectEq(order.code, 'order-2');
-    default:
-      throw StateError('expected the Order member after addItemToOrder');
-  }
+  expectTrue(addedRoot is UpdateOrderItemsResultOrder, 'the typed union root');
+  final addedOrder = (addedRoot as UpdateOrderItemsResultOrder).order;
+  expectEq(addedOrder.code, 'order-2');
   expectEq(client.port.sent.last.kind, 'mutation');
   expectEq(client.port.sent.last.variables['quantity'], 2);
-  return 'WORKAROUND arrrrny/zuraffa_codegen#1983';
+  return null;
 }
 
 /// REQ-13 — generated checkout, shipping, payment and transition descriptors.
@@ -722,11 +625,7 @@ Future<String?> req13CheckoutShippingPayment() async {
     document: setCustomerForOrderDocument,
     apqHash: setCustomerForOrderApqHash,
     variables: SetCustomerForOrderVariablesMockData.single(),
-    validData: unionRootData(
-      'setCustomerForOrder',
-      okWire('Order', VendureFixtures.orderWire()),
-    ),
-    untypedRoot: true,
+    validData: SetCustomerForOrderDataMockData.single().toWire(),
   );
   checkOp(
     setOrderShippingAddressOperation,
@@ -734,11 +633,7 @@ Future<String?> req13CheckoutShippingPayment() async {
     document: setOrderShippingAddressDocument,
     apqHash: setOrderShippingAddressApqHash,
     variables: SetOrderShippingAddressVariablesMockData.single(),
-    validData: unionRootData(
-      'setOrderShippingAddress',
-      okWire('Order', VendureFixtures.orderWire()),
-    ),
-    untypedRoot: true,
+    validData: SetOrderShippingAddressDataMockData.single().toWire(),
   );
   checkOp(
     setOrderBillingAddressOperation,
@@ -746,11 +641,7 @@ Future<String?> req13CheckoutShippingPayment() async {
     document: setOrderBillingAddressDocument,
     apqHash: setOrderBillingAddressApqHash,
     variables: SetOrderBillingAddressVariablesMockData.single(),
-    validData: unionRootData(
-      'setOrderBillingAddress',
-      okWire('Order', VendureFixtures.orderWire()),
-    ),
-    untypedRoot: true,
+    validData: SetOrderBillingAddressDataMockData.single().toWire(),
   );
   checkOp(
     getShippingMethodsOperation,
@@ -766,11 +657,7 @@ Future<String?> req13CheckoutShippingPayment() async {
     document: setOrderShippingMethodDocument,
     apqHash: setOrderShippingMethodApqHash,
     variables: SetOrderShippingMethodVariablesMockData.single(),
-    validData: unionRootData(
-      'setOrderShippingMethod',
-      okWire('Order', VendureFixtures.orderWire()),
-    ),
-    untypedRoot: true,
+    validData: SetOrderShippingMethodDataMockData.single().toWire(),
   );
   checkOp(
     getPaymentMethodsOperation,
@@ -793,11 +680,7 @@ Future<String?> req13CheckoutShippingPayment() async {
     document: addPaymentToOrderDocument,
     apqHash: addPaymentToOrderApqHash,
     variables: AddPaymentToOrderVariables.fromTrusted(input: paymentInput),
-    validData: unionRootData(
-      'addPaymentToOrder',
-      okWire('Order', VendureFixtures.orderWire()),
-    ),
-    untypedRoot: true,
+    validData: AddPaymentToOrderDataMockData.single().toWire(),
   );
   expectThrows<UnsupportedError>(
     () => PaymentInputMockData.single(),
@@ -816,11 +699,7 @@ Future<String?> req13CheckoutShippingPayment() async {
     document: transitionOrderToStateDocument,
     apqHash: transitionOrderToStateApqHash,
     variables: TransitionOrderToStateVariablesMockData.single(),
-    validData: unionRootData(
-      'transitionOrderToState',
-      okWire('Order', VendureFixtures.orderWire()),
-    ),
-    untypedRoot: true,
+    validData: TransitionOrderToStateDataMockData.single().toWire(),
   );
 
   // SetCustomerForOrderResult.
@@ -1087,28 +966,14 @@ Future<String?> req13CheckoutShippingPayment() async {
     ),
     'transitionOrderToState via port',
   );
-  // WORKAROUND(union-root-data-object-mock): https://github.com/arrrrny/zuraffa_codegen/issues/1983 — .workarounds/union-root-data-object-mock/workaround.md
-  // The envelope carries the raw member map; the consumer applies the typed
-  // decoder.
   final transitionRoot = transitioned.data?.transitionOrderToState;
   expectTrue(
-    transitionRoot is Map<String, Object?>,
-    'the transition root is the raw member map',
+    transitionRoot is TransitionOrderToStateResultOrder,
+    'the typed union root',
   );
-  final transitionTyped = unwrapBoundaryOk(
-    decodeTransitionOrderToStateResultFromGraphqlWire(
-      transitionRoot as Map<String, Object?>,
-    ),
-    'typed transitionOrderToState',
-  );
-  switch (transitionTyped) {
-    case TransitionOrderToStateResultOrder(:final order):
-      expectEq(order.code, 'order-3');
-    default:
-      throw StateError(
-        'expected the Order member after transitionOrderToState',
-      );
-  }
+  final transitionOrder =
+      (transitionRoot as TransitionOrderToStateResultOrder).order;
+  expectEq(transitionOrder.code, 'order-3');
   expectEq(client.port.sent.last.variables['state'], 'ArrangingPayment');
   return 'WORKAROUND arrrrny/zuraffa_codegen#1983';
 }
@@ -1121,11 +986,7 @@ Future<String?> req14CustomerAuthAndVerification() async {
     document: authenticateDocument,
     apqHash: authenticateApqHash,
     variables: AuthenticateVariablesMockData.single(),
-    validData: unionRootData(
-      'authenticate',
-      okWire('CurrentUser', VendureFixtures.currentUser()),
-    ),
-    untypedRoot: true,
+    validData: AuthenticateDataMockData.single().toWire(),
   );
   checkOp(
     loginOperation,
@@ -1133,11 +994,7 @@ Future<String?> req14CustomerAuthAndVerification() async {
     document: loginDocument,
     apqHash: loginApqHash,
     variables: LoginVariablesMockData.single(),
-    validData: unionRootData(
-      'login',
-      okWire('CurrentUser', VendureFixtures.currentUser()),
-    ),
-    untypedRoot: true,
+    validData: LoginDataMockData.single().toWire(),
   );
   checkOp(
     logoutOperation,
@@ -1165,8 +1022,7 @@ Future<String?> req14CustomerAuthAndVerification() async {
     document: registerCustomerAccountDocument,
     apqHash: registerCustomerAccountApqHash,
     variables: RegisterCustomerAccountVariablesMockData.single(),
-    validData: unionRootData('registerCustomerAccount', successWire),
-    untypedRoot: true,
+    validData: RegisterCustomerAccountDataMockData.single().toWire(),
   );
   checkOp(
     verifyCustomerAccountOperation,
@@ -1174,11 +1030,7 @@ Future<String?> req14CustomerAuthAndVerification() async {
     document: verifyCustomerAccountDocument,
     apqHash: verifyCustomerAccountApqHash,
     variables: VerifyCustomerAccountVariablesMockData.single(),
-    validData: unionRootData(
-      'verifyCustomerAccount',
-      okWire('CurrentUser', VendureFixtures.currentUser()),
-    ),
-    untypedRoot: true,
+    validData: VerifyCustomerAccountDataMockData.single().toWire(),
   );
   checkOp(
     refreshCustomerVerificationOperation,
@@ -1186,8 +1038,7 @@ Future<String?> req14CustomerAuthAndVerification() async {
     document: refreshCustomerVerificationDocument,
     apqHash: refreshCustomerVerificationApqHash,
     variables: RefreshCustomerVerificationVariablesMockData.single(),
-    validData: unionRootData('refreshCustomerVerification', successWire),
-    untypedRoot: true,
+    validData: RefreshCustomerVerificationDataMockData.single().toWire(),
   );
   checkOp(
     requestPasswordResetOperation,
@@ -1195,8 +1046,7 @@ Future<String?> req14CustomerAuthAndVerification() async {
     document: requestPasswordResetDocument,
     apqHash: requestPasswordResetApqHash,
     variables: RequestPasswordResetVariablesMockData.single(),
-    validData: unionRootData('requestPasswordReset', successWire),
-    untypedRoot: true,
+    validData: RequestPasswordResetDataMockData.single().toWire(),
   );
   checkOp(
     resetPasswordOperation,
@@ -1204,11 +1054,7 @@ Future<String?> req14CustomerAuthAndVerification() async {
     document: resetPasswordDocument,
     apqHash: resetPasswordApqHash,
     variables: ResetPasswordVariablesMockData.single(),
-    validData: unionRootData(
-      'resetPassword',
-      okWire('CurrentUser', VendureFixtures.currentUser()),
-    ),
-    untypedRoot: true,
+    validData: ResetPasswordDataMockData.single().toWire(),
   );
 
   // AuthenticationResult: CurrentUser | InvalidCredentialsError | NotVerifiedError.
@@ -1510,26 +1356,14 @@ Future<String?> req14CustomerAuthAndVerification() async {
     ),
     'login via port',
   );
-  // WORKAROUND(union-root-data-object-mock): https://github.com/arrrrny/zuraffa_codegen/issues/1983 — .workarounds/union-root-data-object-mock/workaround.md
-  // The envelope carries the raw member map; the consumer applies the typed
-  // decoder.
   final loginRoot = loginEnvelope.data?.login;
   expectTrue(
-    loginRoot is Map<String, Object?>,
-    'the login root is the raw member map',
+    loginRoot is NativeAuthenticationResultCurrentUser,
+    'the typed union root',
   );
-  final loginTyped = unwrapBoundaryOk(
-    decodeAuthenticationResultFromGraphqlWire(
-      loginRoot as Map<String, Object?>,
-    ),
-    'typed login',
-  );
-  switch (loginTyped) {
-    case AuthenticationResultCurrentUser(:final currentUser):
-      expectEq(currentUser.id, 'id-4');
-    default:
-      throw StateError('expected CurrentUser after login');
-  }
+  final loginUser =
+      (loginRoot as NativeAuthenticationResultCurrentUser).currentUser;
+  expectEq(loginUser.id, 'id-4');
   expectEq(client.port.sent.last.kind, 'mutation');
   expectEq(client.port.sent.last.variables['rememberMe'], true);
   client.server.set('me', VendureFixtures.currentUser(seed: 4));
@@ -1543,7 +1377,7 @@ Future<String?> req14CustomerAuthAndVerification() async {
   );
   expectEq(meEnvelope.data?.me?.id, 'id-4');
   expectEq(client.port.sent.last.rootField, 'me');
-  return 'WORKAROUND arrrrny/zuraffa_codegen#1983';
+  return null;
 }
 
 /// REQ-15 — generated customer profile and address descriptors.
@@ -1570,8 +1404,7 @@ Future<String?> req15CustomerProfileAndAddresses() async {
     document: updateCustomerPasswordDocument,
     apqHash: updateCustomerPasswordApqHash,
     variables: UpdateCustomerPasswordVariablesMockData.single(),
-    validData: unionRootData('updateCustomerPassword', successWire),
-    untypedRoot: true,
+    validData: UpdateCustomerPasswordDataMockData.single().toWire(),
   );
   checkOp(
     requestUpdateCustomerEmailAddressOperation,
@@ -1579,8 +1412,7 @@ Future<String?> req15CustomerProfileAndAddresses() async {
     document: requestUpdateCustomerEmailAddressDocument,
     apqHash: requestUpdateCustomerEmailAddressApqHash,
     variables: RequestUpdateCustomerEmailAddressVariablesMockData.single(),
-    validData: unionRootData('requestUpdateCustomerEmailAddress', successWire),
-    untypedRoot: true,
+    validData: RequestUpdateCustomerEmailAddressDataMockData.single().toWire(),
   );
   checkOp(
     updateCustomerEmailAddressOperation,
@@ -1588,8 +1420,7 @@ Future<String?> req15CustomerProfileAndAddresses() async {
     document: updateCustomerEmailAddressDocument,
     apqHash: updateCustomerEmailAddressApqHash,
     variables: UpdateCustomerEmailAddressVariablesMockData.single(),
-    validData: unionRootData('updateCustomerEmailAddress', successWire),
-    untypedRoot: true,
+    validData: UpdateCustomerEmailAddressDataMockData.single().toWire(),
   );
   checkOp(
     createCustomerAddressOperation,
