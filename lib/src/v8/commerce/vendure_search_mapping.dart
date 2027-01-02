@@ -248,19 +248,35 @@ SearchResult searchResultFromSearch(SearchCatalogDataSearchItems item) =>
 /// The union the SearchResult fragment selects inline (`__typename` plus the
 /// branch's fields), mapped onto the domain union.
 SearchResultPrice _price(Object raw) {
+  // The generated DTO (8.0.0-dev.79) hands over an already-typed
+  // SearchResultPrice; the raw full-schema wire arrives as a Map. Accept both.
+  if (raw is SearchResultPrice) return raw;
   final map = raw is Map ? raw : const <String, Object?>{};
-  switch (map['__typename']) {
+  // zuraffa_codegen 8.0.0-dev.79 emits the union wire with a `kind`
+  // discriminator and nested `singlePrice`/`priceRange` payloads; the older
+  // full-schema wire inlines `__typename` with the branch fields. Accept both.
+  final tag = map['kind'] is String ? map['kind'] : map['__typename'];
+  final inner = (map['singlePrice'] is Map)
+      ? (map['singlePrice'] as Map).cast<String, Object?>()
+      : (map['priceRange'] is Map
+            ? (map['priceRange'] as Map).cast<String, Object?>()
+            : null);
+  switch (tag) {
+    case 'search_result_price_price_range':
     case 'PriceRange':
+      final priceRange = inner ?? map;
       return SearchResultPricePriceRange.fromTrusted(
         priceRange: PriceRange.fromTrusted(
-          min: _asDouble(map['min'], field: 'price.min'),
-          max: _asDouble(map['max'], field: 'price.max'),
+          min: _asDouble(priceRange['min'], field: 'price.min'),
+          max: _asDouble(priceRange['max'], field: 'price.max'),
         ),
       );
+    case 'search_result_price_single_price':
     case 'SinglePrice':
+      final singlePrice = inner ?? map;
       return SearchResultPriceSinglePrice.fromTrusted(
         singlePrice: SinglePrice.fromTrusted(
-          value: _asDouble(map['value'], field: 'price.value'),
+          value: _asDouble(singlePrice['value'], field: 'price.value'),
         ),
       );
   }

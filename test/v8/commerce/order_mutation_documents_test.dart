@@ -5,7 +5,7 @@
 import 'package:test/test.dart';
 import 'package:vendure/testing.dart';
 import 'package:vendure/vendure.dart';
-import 'package:zuraffa_codegen/src/graphql/document/graphql_document.dart';
+import 'package:zuraffa_codegen/graphql.dart';
 import 'package:zuraffa_core/runtime.dart';
 
 ZfaContext contextOf(FakeVendureClient client) =>

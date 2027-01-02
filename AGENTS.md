@@ -15,7 +15,29 @@ file and the fleet file disagree, the fleet file wins unless this file is
 MORE restrictive for this repo.
 <!-- fleet-agents-pointer:end -->
 
-# Agent Guidelines for zuraffa_intents
+# Agent Guidelines for zuraffa_vendure
+
+## Regenerating the entity tree
+
+`lib/src/domain/entities/**` is generated — never hand-edit it. Regenerate it
+after touching `tool/fixtures/*.graphql` or the codegen slice:
+
+```sh
+dart run tool/generate_shop_api.dart
+dart run build_runner build --delete-conflicting-outputs
+dart run zuraffa_ci:api_summary --write
+```
+
+The regenerated golden is verified by `dart run zuraffa_ci:api_summary --check`
+(or `test/api_surface_test.dart`) and the diff reviewed before committing: a
+naive regeneration has been observed to drop `toWire` entries and an intent
+`call` in some zuraffa_ci resolutions (the pinned 1.5.15 here is byte-identical
+to `api.txt`), so never commit a regenerated golden unverified.
+
+- `tool/fixtures/*.graphql` are hand-curated inputs (the Vendure shop/admin
+  SDL). They are never generated and must carry a provenance header.
+- Never edit `lib/src/domain/entities/**` by hand: a wrong emission is a
+  codegen misfire, not a local fix — report it upstream.
 
 <!-- misfire-rule:begin -->
 ## ZURAFFA MISFIRE RULE (HARD, NON-NEGOTIABLE — HARDCODED TOP RULE)

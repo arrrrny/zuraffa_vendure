@@ -1,5 +1,3 @@
-// Part of remove_coupon_code_operation.dart (zuraffa_codegen output).
-// Extracted into this sibling part to meet the 600-LOC ceiling; do not edit directly.
 part of '../remove_coupon_code_operation.dart';
 
 @ZorphyValue()

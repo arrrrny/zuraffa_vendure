@@ -29,11 +29,7 @@ library;
 import 'dart:io';
 
 import 'package:vendure/src/v8/commerce/vendure_commerce_documents.dart';
-import 'package:zuraffa_codegen/src/graphql/codegen/graphql_slice_generator.dart';
-import 'package:zuraffa_codegen/src/graphql/document/graphql_document.dart';
-import 'package:zuraffa_codegen/src/graphql/mapping/type_mapper.dart';
-import 'package:zuraffa_codegen/src/graphql/sdl/sdl_parser.dart';
-import 'package:zuraffa_codegen/src/graphql/types/graphql_type.dart';
+import 'package:zuraffa_codegen/graphql.dart';
 
 const String _sdlPath = 'tool/fixtures/vendure-shop-api.graphql';
 const String _adminSdlPath = 'tool/fixtures/vendure-admin-api.graphql';
